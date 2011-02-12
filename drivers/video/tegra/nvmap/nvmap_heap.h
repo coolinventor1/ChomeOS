@@ -51,6 +51,9 @@ struct nvmap_heap_block *nvmap_heap_alloc(struct nvmap_heap *heap, size_t len,
 
 struct nvmap_heap *nvmap_block_to_heap(struct nvmap_heap_block *b);
 
+int nvmap_flush_heap_block(struct nvmap_client *client,
+	struct nvmap_heap_block *block, size_t len, unsigned int prot);
+
 void nvmap_heap_free(struct nvmap_heap_block *block);
 
 int nvmap_heap_create_group(struct nvmap_heap *heap,

@@ -28,7 +28,6 @@
 
 #include <mach/iomap.h>
 #include <mach/pinmux.h>
-#include <mach/suspend.h>
 
 #include "clock.h"
 #include "fuse.h"

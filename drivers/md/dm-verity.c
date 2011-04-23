@@ -131,9 +131,9 @@ struct dm_verity_io {
 	int error;
 	atomic_t pending;
 
-	sector_t sector;  /* unaligned, converted to target sector */
-	sector_t block;  /* aligned block index */
-	sector_t count;  /* aligned count in blocks */
+	sector_t sector;  /* converted to target sector */
+	unsigned int block;  /* block index */
+	unsigned int count;  /* count in blocks */
 };
 
 struct verity_config {
@@ -273,8 +273,7 @@ static struct dm_verity_io *verity_io_alloc(struct dm_target *ti,
 	io->block = (to_bytes(sector)) >> VERITY_BLOCK_SHIFT;
 	io->count = bio->bi_size >> VERITY_BLOCK_SHIFT;
 
-	DMDEBUG("io_alloc for %llu blocks starting at %llu",
-		ULL(io->count), ULL(io->block));
+	DMDEBUG("io_alloc for %u blocks starting at %u", io->count, io->block);
 
 	atomic_set(&io->pending, 0);
 
@@ -570,7 +569,7 @@ static void verity_return_bio_to_caller(struct dm_verity_io *io)
 static bool verity_is_bht_populated(struct dm_verity_io *io)
 {
 	struct verity_config *vc = io->target->private;
-	sector_t count;
+	unsigned int count;
 
 	for (count = 0; count < io->count; ++count)
 		if (!dm_bht_is_populated(&vc->bht, io->block + count))
@@ -602,14 +601,14 @@ static void verity_dec_pending(struct dm_verity_io *io)
 		verity_stats_verify_queue_inc(vc);
 		INIT_DELAYED_WORK(&io->work, kverityd_verify);
 		queue_delayed_work(vc->verify_queue, &io->work, 0);
-		REQTRACE("Block %llu+ is being queued for verify (io:%p)",
-			 ULL(io->block), io);
+		REQTRACE("Block %u+ is being queued for verify (io:%p)",
+			 io->block, io);
 	} else {
 		INIT_DELAYED_WORK(&io->work, kverityd_io);
 		queue_delayed_work(vc->io_queue, &io->work, HZ/10);
 		verity_stats_total_requeues_inc(vc);
-		REQTRACE("Block %llu+ is being requeued for io (io:%p)",
-			 ULL(io->block), io);
+		REQTRACE("Block %u+ is being requeued for io (io:%p)",
+			 io->block, io);
 	}
 
 done:
@@ -781,20 +780,17 @@ static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 static void kverityd_io_bht_populate(struct dm_verity_io *io)
 {
 	struct verity_config *vc = io->target->private;
-	sector_t count;
+	unsigned int block;
 
 	/* Submits an io request for each missing block of block hashes.
 	 * The last one to return will then enqueue this on the
 	 * io workqueue.
 	 */
-	REQTRACE("populating %llu starting at block %llu (io:%p)",
-		 ULL(io->count), ULL(io->block), io);
-	for (count = 0; count < io->count; ++count) {
-		unsigned int block = (unsigned int)(io->block + count);
+	REQTRACE("populating %u starting at block %u (io:%p)",
+		 io->count, io->block, io);
+	for (block = io->block; block < io->block + io->count; ++block) {
 		int populated;
 
-		/* Check for truncation. */
-		VERITY_BUG_ON((sector_t)(block) < io->block);
 		/* populate for each block */
 		DMDEBUG("Calling dm_bht_populate for %u (io:%p)", block, io);
 		populated = dm_bht_populate(&vc->bht, io, block);
@@ -809,8 +805,8 @@ static void kverityd_io_bht_populate(struct dm_verity_io *io)
 			break;
 		}
 	}
-	REQTRACE("Block %llu+ initiated %d requests (io: %p)",
-		 ULL(io->block), atomic_read(&io->pending) - 1, io);
+	REQTRACE("Block %u+ initiated %d requests (io: %p)",
+		 io->block, atomic_read(&io->pending) - 1, io);
 
 	/* If I/O requests were issues on behalf of populate, then the last
 	 * request will result in a requeue.  If all data was pending from

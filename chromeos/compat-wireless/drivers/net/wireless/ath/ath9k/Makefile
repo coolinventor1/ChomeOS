@@ -9,9 +9,9 @@ ath9k-y +=	beacon.o \
 
 ath9k-$(CONFIG_PCI) += pci.o
 ath9k-$(CONFIG_ATHEROS_AR71XX) += ahb.o
-ath9k-$(CONFIG_ATH9K_DEBUGFS) += debug.o
+ath9k-y += debug.o
 
-obj-$(CONFIG_ATH9K) += ath9k.o
+obj-m += ath9k.o
 
 ath9k_hw-y:=	\
 		ar9002_hw.o \
@@ -35,9 +35,9 @@ ath9k_hw-y:=	\
 		ar9003_eeprom.o \
 		ar9003_paprd.o
 
-obj-$(CONFIG_ATH9K_HW) += ath9k_hw.o
+obj-m += ath9k_hw.o
 
-obj-$(CONFIG_ATH9K_COMMON) += ath9k_common.o
+obj-m += ath9k_common.o
 ath9k_common-y:=	common.o
 
 ath9k_htc-y +=	htc_hst.o \

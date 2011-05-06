@@ -22,6 +22,12 @@ extern bool chromeos_is_devmode(void);
  */
 extern int chromeos_set_need_recovery(void);
 
+/*
+ * Set the bit telling the firmware to due a debug reboot which will
+ * preserve the crash RAM.
+ */
+extern int chromeos_set_dbg_reset(void);
+
 #else
 
 /* Stubbed-out versions so we can keep code common */
@@ -36,6 +42,11 @@ static inline bool chromeos_is_devmode(void)
 }
 
 static inline int chromeos_set_need_recovery(void)
+{
+	return -ENODEV;
+}
+
+static inline int chromeos_set_dbg_reset(void)
 {
 	return -ENODEV;
 }

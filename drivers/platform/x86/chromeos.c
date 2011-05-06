@@ -44,6 +44,8 @@ static int chromeos_write_nvram(unsigned offset, u8 value);
  */
 #define RECOVERY_OFFSET              2
 #define VBNV_RECOVERY_RW_INVALID_OS  0x43
+#define BOOT_OFFSET                  1
+#define BOOT_DEBUG_RESET_MODE        0x80
 
 bool chromeos_is_devmode(void)
 {
@@ -87,7 +89,7 @@ int chromeos_set_need_recovery(void)
 		/* Use fixed location to request recovery reboot. */
 		struct chromeos_acpi_datum *chnv = &chromeos_acpi_if_data.chnv;
 		chromeos_set_nvram_flag(chnv->cad_value,
-					       CHNV_RECOVERY_FLAG);
+					CHNV_RECOVERY_FLAG);
 		return 0;
 	}
 
@@ -98,6 +100,24 @@ int chromeos_set_need_recovery(void)
 	return -EINVAL;
 }
 EXPORT_SYMBOL(chromeos_set_need_recovery);
+
+int chromeos_set_dbg_reset(void)
+{
+	if (chromeos_on_legacy_firmware()) {
+		/* Use fixed location to request recovery reboot. */
+		struct chromeos_acpi_datum *chnv = &chromeos_acpi_if_data.chnv;
+		chromeos_set_nvram_flag(chnv->cad_value,
+					CHNV_DEBUG_RESET_FLAG);
+		return 0;
+	}
+
+	if (chromeos_nvram_buffer_available) {
+		return chromeos_write_nvram(BOOT_OFFSET,
+					    BOOT_DEBUG_RESET_MODE);
+	}
+	return -EINVAL;
+}
+EXPORT_SYMBOL(chromeos_set_dbg_reset);
 
 bool chromeos_initialized(void)
 {

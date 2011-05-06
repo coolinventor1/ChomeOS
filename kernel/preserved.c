@@ -4,6 +4,16 @@
  * This file is released under the GPLv2: see the file COPYING for details.
  */
 
+/*
+ * The ifdefs below allow this file to be built without all the dependencies
+ * which that feature adds.
+ */
+#if defined(CONFIG_RTC_CLASS)	/* for rtc_read/write_time() */		&& \
+    defined(CONFIG_ACPI_SLEEP)	/* for acpi_S3_reboot() */		&& \
+    defined(CONFIG_SUSPEND)	/* for acpi_S3_reboot() */
+#define CHROMEOS_S3_REBOOT
+#endif
+
 #include <linux/chromeos_platform.h>
 #include <linux/debugfs.h>
 #include <linux/init.h>
@@ -11,11 +21,11 @@
 #include <linux/magic.h>
 #include <linux/mm.h>
 #include <linux/mutex.h>
-#include <linux/nvram.h>
 #include <linux/preserved.h>
 #include <linux/reboot.h>
+#ifdef CHROMEOS_S3_REBOOT
 #include <linux/rtc.h>
-#include <linux/sysctl.h>
+#endif
 #include <linux/uaccess.h>
 
 /*
@@ -23,41 +33,7 @@
  * boot firmware: although it reserves an area of RAM for our use, and that
  * area has been seen to be preserved across ordinary reboot, that can only
  * be guaranteed if we approach reboot from the S3 suspend-to-RAM state.
- *
- * In /sys/devices/platform/chromeos_acpi/CHNV, the ChromeOS ACPI driver
- * reports an offset in /dev/nvram at which a flag can be set before entering
- * S3: to tell the firmware to reboot instead of resume when awakened.
- *
- * The ifdefs below allow this file to be built without all the dependencies
- * which that feature adds.  And even when it is built in, by default we go
- * to a simple reboot, unless the required nvram offset has been written into
- * /sys/kernel/debug/preserved/chnv here.
  */
-#if defined(CONFIG_PROC_SYSCTL)	/* for proc_dointvec_minmax() */	&& \
-    defined(CONFIG_NVRAM)	/* for nvram_read/write_byte () */	&& \
-    defined(CONFIG_RTC_CLASS)	/* for rtc_read/write_time() */		&& \
-    defined(CONFIG_ACPI_SLEEP)	/* for acpi_S3_reboot() */		&& \
-    defined(CONFIG_SUSPEND)	/* for acpi_S3_reboot() */
-
-#define CHROMEOS_S3_REBOOT
-
-#define NVRAM_BYTES (128 - NVRAM_FIRST_BYTE)	/* from drivers/char/nvram.c */
-#define CHNV_DEBUG_RESET_FLAG	0x40		/* magic flag for S3 reboot */
-#define AWAKEN_AFTER_SECONDS	2		/* 1 might fire too early?? */
-
-/*
- * ACPI reports offset in NVRAM of CHromeos NVram byte used to program BIOS:
- * that offset is expected to be 94 (0x5e) when it is supported.  We shall
- * rely upon userspace to pass it here from the chromeos_acpi driver;
- * or leave it at -1, in which case a simple reboot works for now.
- */
-static int chromeos_nvram_index = -1;
-
-#else /* !CHROMEOS_S3_REBOOT */
-
-#define chromeos_nvram_index	-1
-
-#endif /* CHROMEOS_S3_REBOOT */
 
 #define CHROMEOS_PRESERVED_RAM_ADDR 0x00f00000	/* 15MB */
 #define CHROMEOS_PRESERVED_RAM_SIZE 0x00100000	/*  1MB */
@@ -159,12 +135,12 @@ out:
 	return error;
 }
 
+/*
+ * A write to kcrash does nothing but reset both kcrash and utrace.
+ */
 static ssize_t kcrash_write(struct file *file, const char __user *buf,
 				size_t count, loff_t *ppos)
 {
-	/*
-	 * A write to kcrash does nothing but reset both kcrash and utrace.
-	 */
 	mutex_lock(&preserved_mutex);
 	if (preserved_is_valid()) {
 		preserved->cursor = 0;
@@ -314,44 +290,6 @@ static const struct file_operations utrace_operations = {
 };
 
 #ifdef CHROMEOS_S3_REBOOT
-/*
- * chnv read and write chromeos_nvram_index like a /proc/sys sysctl value
- * (debugfs builtins are designed for unsigned values without rangechecking).
- */
-static int minus_one = -1;
-static int nvram_max = NVRAM_BYTES - 1;
-static struct ctl_table chnv_ctl = {
-	.procname	= "chnv",
-	.data		= &chromeos_nvram_index,
-	.maxlen		= sizeof(int),
-	.mode		= 0644,
-	.proc_handler	= &proc_dointvec_minmax,
-	.extra1		= &minus_one,
-	.extra2		= &nvram_max,
-};
-
-static ssize_t chnv_read(struct file *file, char __user *buf,
-				size_t count, loff_t *ppos)
-{
-	return proc_dointvec_minmax(&chnv_ctl, 0,
-		(void __user *)buf, &count, ppos) ? : count;
-}
-
-static ssize_t chnv_write(struct file *file, const char __user *buf,
-				size_t count, loff_t *ppos)
-{
-	return proc_dointvec_minmax(&chnv_ctl, 1,
-		(void __user *)buf, &count, ppos) ? : count;
-}
-
-static const struct file_operations chnv_operations = {
-	.read	= chnv_read,
-	.write	= chnv_write,
-};
-
-/*
- * For emergency_restart: at the time of a bug, oops or panic.
- */
 
 static int rtc_may_wakeup(struct device *dev, void *data)
 {
@@ -383,38 +321,12 @@ static int set_rtc_alarm(int seconds)
 	return rtc_set_alarm(rtc, &alarm);
 }
 
+#define AWAKEN_AFTER_SECONDS 2 /* 1 might fire too early?? */
+
 static void chromeos_S3_reboot(void)
 {
-	unsigned char chromeos_nvram_flags;
-	int error;
-
-	/*
-	 * Overly paranoid, but just reboot if chnv has been corrupted.
-	 */
-	if (chromeos_nvram_index < 0 ||
-	    chromeos_nvram_index >= NVRAM_BYTES) {
-		printk(KERN_ERR "S3 reboot: chromeos_nvram_index=%d\n",
-					    chromeos_nvram_index);
-		return;
-	}
-
-	/*
-	 * Tell the ChromeOS BIOS to use S3 to preserve RAM,
-	 * but then to reboot instead of resuming.
-	 */
-	chromeos_nvram_flags = nvram_read_byte(chromeos_nvram_index);
-	if (chromeos_nvram_flags & CHNV_DEBUG_RESET_FLAG) {
-		printk(KERN_ERR "S3 reboot: chromeos_nvram_flags=0x%08x\n",
-					    chromeos_nvram_flags);
-		return;
-	}
-	chromeos_nvram_flags |= CHNV_DEBUG_RESET_FLAG;
-	nvram_write_byte(chromeos_nvram_flags, chromeos_nvram_index);
-
-	/*
-	 * Must set an alarm to awaken from S3 to reboot.
-	 */
-	error = set_rtc_alarm(AWAKEN_AFTER_SECONDS);
+	/* Must set an alarm to awaken from S3 to reboot. */
+	int error = set_rtc_alarm(AWAKEN_AFTER_SECONDS);
 	if (error) {
 		printk(KERN_ERR "S3 reboot: set_rtc_alarm()=%d\n", error);
 		return;
@@ -422,11 +334,13 @@ static void chromeos_S3_reboot(void)
 
 	acpi_S3_reboot();
 }
+
 #else /* !CHROMEOS_S3_REBOOT */
 
 static inline void chromeos_S3_reboot(void)
 {
 }
+
 #endif /* CHROMEOS_S3_REBOOT */
 
 static void kcrash_append(unsigned int log_size)
@@ -480,12 +394,11 @@ static void kcrash_preserve(bool first_time)
 
 void emergency_restart(void)	/* overriding the __weak one in kernel/sys.c */
 {
-	/*
-	 * Initialize a good header if that's not already been done.
-	 */
 	if (preserved_is_valid() || preserved_make_valid()) {
+		int s3_reboot = chromeos_set_dbg_reset() >= 0;
+
 		printk(KERN_INFO "Preserving kcrash across %sreboot\n",
-			(chromeos_nvram_index == -1) ? "" : "S3 ");
+		       (s3_reboot) ? "S3 " : "");
 
 		/*
 		 * Copy printk's log_buf (kmsg or dmesg) into our preserved buf,
@@ -493,13 +406,11 @@ void emergency_restart(void)	/* overriding the __weak one in kernel/sys.c */
 		 */
 		kcrash_preserve(true);
 
-		if (chromeos_nvram_index != -1) {
+		if (s3_reboot)
 			chromeos_S3_reboot();
-			/*
-			 * It's an error if we reach here, so rewrite the log.
-			 */
-			kcrash_preserve(false);
-		}
+
+		/* It's an error if we reach here, so rewrite the log. */
+		kcrash_preserve(false);
 	}
 	machine_emergency_restart();
 }
@@ -549,10 +460,6 @@ static int __init preserved_init(void)
 		 */
 		dir = debugfs_create_dir("preserved", NULL);
 		if (dir && !IS_ERR(dir)) {
-#ifdef CHROMEOS_S3_REBOOT
-			debugfs_create_file("chnv", S_IFREG|S_IRUGO|S_IWUSR,
-						dir, NULL, &chnv_operations);
-#endif
 			debugfs_create_file("kcrash", S_IFREG|S_IRUSR|S_IWUSR,
 						dir, NULL, &kcrash_operations);
 			debugfs_create_file("utrace", S_IFREG|S_IRUSR|S_IWUGO,

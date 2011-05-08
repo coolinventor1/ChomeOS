@@ -22,6 +22,8 @@
 
 #include <asm/uaccess.h>
 
+#include <generated/mach-types.h>
+
 #include <dngl_stats.h>
 #include <dhd.h>
 #include <dhdioctl.h>
@@ -50,6 +52,7 @@ u32 wl_dbg_level = WL_DBG_ERR | WL_DBG_INFO;
 
 #define WL_4329_FW_FILE "brcm/bcm4329-fullmac-4.bin"
 #define WL_4329_NVRAM_FILE "brcm/bcm4329-fullmac-4.txt"
+#define WL_4329_NH610_NVRAM_FILE "brcm/NH610.nvram_.txt"
 
 /*
 ** cfg80211_ops api/callback list
@@ -4175,7 +4178,10 @@ s8 *wl_cfg80211_get_nvramname(void)
 	struct wl_priv *wl;
 
 	wl = WL_PRIV_GET();
-	strcpy(wl->fw->nvram_name, WL_4329_NVRAM_FILE);
+	if (machine_is_arthur())
+		strcpy(wl->fw->nvram_name, WL_4329_NH610_NVRAM_FILE);
+	else
+		strcpy(wl->fw->nvram_name, WL_4329_NVRAM_FILE);
 	return wl->fw->nvram_name;
 }
 

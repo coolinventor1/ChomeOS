@@ -1,0 +1,497 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAABn//9Ms\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "CYAPA_DEV_NORMAL",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Mo\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "CYAPA_MAX_TOUCHES",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Mk\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "touches   ... please find/replace throughout",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Ow\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "s/gestures_count/gesture_count",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "misc_sem isn\u0027t a very descriptive name.  Perhaps \"reg_io_sem\"?",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Os\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "Members misc_open_count and fw_work_mode should be synced...\n... or synced when they are accessed by an interrupt working thread routine.",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Og\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "used to synchronously invoke function cyapa_misc_llseek()",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Oc\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "platform",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "Maybe rename constants to:\nCYAPA_POLLING_INTERVAL_TIME_ACTIVE\nand\nCYAPA_POLLING_INTERVAL_TIME_LOWPOWER",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "When requested IRQ number is not available, the trackpad driver falls back to using polling mode.  In this case, do not actually enable/disable irq.",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "Disable interrupt and wait for I2C bus before reading.",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OM\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "Disable interrupt and wait for I2C bus before writing.",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "what does this memset() do?",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9OA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "s/readed/read",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9N8\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "length + 1 can\u0027t be \u003e 256, since you\u0027ve declared length as u8 here.  Is writing a single 256-byte buffer allowed?\n\nIs it true that write is length limited, but \"read\" (cyapa_i2c_reg_read_block()) is unlimited?  For that function, length was \u0027int\u0027.",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9N0\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "s/read/write",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Nw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "copy data to be written to I2C slave device",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9No\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "s/writen/written",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Nk\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "write",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Ng\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "s/Bellow program/The following programs \n...  cyapa_misc_dev",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9NY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "X Input Driver\n\n(no need to specify which one)",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9NQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "... is 256",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9M8\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "platform",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9NI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "What else could down_to_polling_mode be besides \"true\" or \"false\"?\n\nelse if ((regval \u0026 MASK) !\u003d MASK) {",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9NE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "default ... interval",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9NA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "no tab after 1000",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9M4\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "platform",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9M0\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "platform",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//9Mw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-10T09:05:15Z",
+      "side": 1,
+      "message": "platform",
+      "revId": "2c9b75d2792c218cc82054c7cc0421c47d2da237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

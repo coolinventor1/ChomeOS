@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAABn//85Y\u003d",
+        "filename": "drivers/platform/x86/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2011-05-10T22:31:55Z",
+      "side": 1,
+      "message": "Note that this will write the entire byte, when you actually should be setting just bit 7.  That\u0027ll wipe out the firmware try B count, and whatever else we eventually use bits 6:4 for.\n\nWould be better to read the byte, set the bit, and write it back.",
+      "revId": "565c4566728e71b83886607c5910c6f17a5efbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAABn//85k\u003d",
+        "filename": "include/linux/chromeos_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2011-05-10T22:31:55Z",
+      "side": 1,
+      "message": "due -\u003e do",
+      "revId": "565c4566728e71b83886607c5910c6f17a5efbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -694,6 +694,7 @@ struct tegra_board_emc_table kaen_emc[] = {
 #define RAM_CODE_SHIFT 4
 
 
+#ifdef CONFIG_MACH_KAEN
 void __init kaen_emc_init(void)
 {
 	u32 reg;
@@ -715,6 +716,7 @@ void __init kaen_emc_init(void)
 			       kaen_emc[ram_id].table_size);
 	}
 }
+#endif
 
 static const struct tegra_emc_table aebl_emc_tables[] = {
 	{
@@ -841,11 +843,13 @@ void __init seaboard_emc_init(void)
 	}
 }
 
+#ifdef CONFIG_MACH_AEBL
 void __init aebl_emc_init(void)
 {
 	BUG_ON(!machine_is_aebl());
 	tegra_init_emc(aebl_emc_tables, ARRAY_SIZE(aebl_emc_tables));
 }
+#endif
 
 
 static const struct tegra_emc_table arthur_emc_tables[] = {
@@ -952,8 +956,10 @@ static const struct tegra_emc_table arthur_emc_tables[] = {
 	}
 };
 
+#ifdef CONFIG_MACH_ARTHUR
 void __init arthur_emc_init(void)
 {
 	BUG_ON(!machine_is_arthur());
 	tegra_init_emc(arthur_emc_tables, ARRAY_SIZE(arthur_emc_tables));
 }
+#endif

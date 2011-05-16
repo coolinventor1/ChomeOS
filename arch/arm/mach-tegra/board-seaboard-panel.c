@@ -256,7 +256,7 @@ static struct tegra_fb_data arthur_fb_data = {
 	.win		= 0,
 	.xres		= 1366,
 	.yres		= 910,
-	.bits_per_pixel	= 24,
+	.bits_per_pixel	= 32,
 };
 
 static struct tegra_fb_data seaboard_hdmi_fb_data = {

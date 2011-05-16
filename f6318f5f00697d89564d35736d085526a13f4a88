@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAC3///9o\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000186
+      },
+      "writtenOn": "2011-05-16T14:28:23Z",
+      "side": 1,
+      "message": "It would be nice if you could make all the columns line up.",
+      "revId": "f6318f5f00697d89564d35736d085526a13f4a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

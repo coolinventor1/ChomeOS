@@ -178,7 +178,10 @@ void tegra_init_emc(const struct tegra_emc_table *table, int table_size)
 	unsigned long max = 0;
 	int i;
 
-	BUG_ON(!table);
+	if (!table) {
+		c->max_rate = clk_get_rate_locked(c);
+		return;
+	}
 
 	tegra_emc_table = table;
 	tegra_emc_table_size = table_size;

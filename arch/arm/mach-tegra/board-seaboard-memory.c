@@ -263,6 +263,7 @@ void __init seaboard_emc_init(void)
 			ARRAY_SIZE(seaboard_emc_tables_hynix_380Mhz));
 		pr_info("Tegra EMC table in use: Hynix 380MHz\n");
 	} else {
+		tegra_init_emc(NULL, 0);
 		pr_err("EMC table not found for Tegra SKU %d. " \
 		       "System stability might be compromised\n", tegra_sku_id);
 	}
@@ -728,6 +729,7 @@ void __init kaen_emc_init(void)
 	ram_id = (reg & RAM_ID_MASK) >> RAM_CODE_SHIFT;
 
 	if (ram_id >= ARRAY_SIZE(kaen_emc) || !kaen_emc[ram_id].table) {
+		tegra_init_emc(NULL, 0);
 		pr_err("EMC table for ram id %d not found. " \
 		       "System stability might be compromised\n", ram_id);
 	} else {

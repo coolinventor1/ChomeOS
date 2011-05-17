@@ -79,7 +79,7 @@ static int tegra_camera_enable(struct nvhost_device *ndev)
 	/* Set up GPIOs. */
 	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWR_EN, 1);
 	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_RST, 1);
-	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWDN, 0);
+	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWDN, 0); /* Active low */
 
 	/* Give the sensor time to come out of reset.  The OV9740 needs
 	 * 8192 clock cycles (from vi_sensor clock) before the first I2C
@@ -99,7 +99,7 @@ exit:
 
 static void tegra_camera_disable(struct nvhost_device *ndev)
 {
-	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWDN, 1);
+	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWDN, 0);
 	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_RST, 0);
 	gpio_set_value(TEGRA_CAMERA_GPIO_CAM_PWR_EN, 0);
 	gpio_set_value_cansleep(TEGRA_CAMERA_GPIO_PMU, 0);

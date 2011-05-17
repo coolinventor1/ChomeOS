@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH///xo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T18:21:37Z",
+      "side": 1,
+      "message": "Please provide a standalone description here, especially since that bug is not public. There\u0027s nothing confidential with the contents of this patch, as far as I know.",
+      "revId": "71ad4f27dadb457a07aef3a007cbfb0c115c2a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

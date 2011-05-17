@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH///wk\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T18:34:49Z",
+      "side": 1,
+      "message": "isn\u0027t the resolution 1368x910?",
+      "revId": "fd3c91cb862de206cfcb77c3a804d7de419eb586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH///wg\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T18:34:49Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be changed globally, you should just override for arthur. The systems with 18-bit panels need depth to be set to 18 as far as I know.",
+      "revId": "fd3c91cb862de206cfcb77c3a804d7de419eb586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

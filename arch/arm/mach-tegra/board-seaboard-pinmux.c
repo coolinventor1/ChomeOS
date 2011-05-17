@@ -69,6 +69,11 @@ static __initdata struct tegra_drive_pingroup_config seaboard_drive_pinmux[] = {
 	VI_CSI_DRIVE(VI1),
 };
 
+/* we use seaboard_pinmux for kaen, and save those differ to seaboard here */
+static __initdata struct tegra_pingroup_config kaen_pinmux[] = {
+	{TEGRA_PINGROUP_CDEV2, TEGRA_MUX_OSC,           TEGRA_PUPD_NORMAL,    TEGRA_TRI_NORMAL}
+};
+
 static __initdata struct tegra_pingroup_config seaboard_pinmux[] = {
 	{TEGRA_PINGROUP_ATA,   TEGRA_MUX_IDE,           TEGRA_PUPD_NORMAL,    TEGRA_TRI_NORMAL},
 	{TEGRA_PINGROUP_ATB,   TEGRA_MUX_SDIO4,         TEGRA_PUPD_NORMAL,    TEGRA_TRI_NORMAL},
@@ -245,4 +250,12 @@ void __init seaboard_pinmux_init(void)
 					ARRAY_SIZE(seaboard_drive_pinmux));
 
 	tegra_gpio_config(gpio_table, ARRAY_SIZE(gpio_table));
+}
+
+void __init kaen_pinmux_init(void)
+{
+	seaboard_pinmux_init();
+
+	/* update pinmux that differ to seaboard for kaen */
+	tegra_pinmux_config_table(kaen_pinmux, ARRAY_SIZE(kaen_pinmux));
 }

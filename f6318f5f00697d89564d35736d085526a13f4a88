@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAC3///mU\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000188
+      },
+      "writtenOn": "2011-05-17T00:47:58Z",
+      "side": 1,
+      "message": "I agree, but what do you think it should be changed to? Resolution * bytes per pixel * double buffering \u003d 1368 * 768 * 4 * 2? That would be 0x804000 which is twice the current size.",
+      "parentUuid": "AAAAC3///5U\u003d",
+      "revId": "f6318f5f00697d89564d35736d085526a13f4a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAC3///9o\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAC3///mY\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000188
+      },
+      "writtenOn": "2011-05-17T00:47:58Z",
+      "side": 1,
+      "message": "They do when you look at them in an editor. I\u0027m not sure why they don\u0027t here.",
+      "parentUuid": "AAAAC3///9o\u003d",
+      "revId": "f6318f5f00697d89564d35736d085526a13f4a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAC3///5Y\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2011-05-16T17:29:44Z",
       "side": 1,
       "message": "Does this need change too?",
+      "revId": "f6318f5f00697d89564d35736d085526a13f4a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAC3///mc\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000188
+      },
+      "writtenOn": "2011-05-17T00:47:58Z",
+      "side": 1,
+      "message": "Yes, I think it needs to change to 24.",
+      "parentUuid": "AAAAC3///5Y\u003d",
       "revId": "f6318f5f00697d89564d35736d085526a13f4a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

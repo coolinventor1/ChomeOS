@@ -27,6 +27,8 @@
 #include <mach/iomap.h>
 #include <linux/err.h>
 
+#include <generated/mach-types.h>
+
 #include "board-seaboard.h"
 #include "gpio-names.h"
 
@@ -315,3 +317,29 @@ int __init seaboard_power_init(void)
 
 	return 0;
 }
+
+static int __init seaboard_power_off_1v5(void)
+{
+	int ret;
+
+	if (machine_is_arthur())
+		return 0;
+
+	ret = gpio_request(TPS_GPIO_BASE, "vdd_1v5");
+	if (ret < 0)
+		goto fail;
+
+	ret = gpio_direction_output(TPS_GPIO_BASE, 1);
+	if (ret < 0)
+		goto fail;
+
+	gpio_export(TPS_GPIO_BASE, false);
+	return 0;
+
+fail:
+	pr_err("%s: gpio_request failed #%d\n", __func__, TPS_GPIO_BASE);
+	gpio_free(TPS_GPIO_BASE);
+	return ret;
+}
+
+late_initcall(seaboard_power_off_1v5);

@@ -104,7 +104,7 @@ void i915_backlight_init(struct drm_device *dev)
 
 	dev_priv->backlight = bd;
 	bd->props.max_brightness = MAX_BRIGHTNESS;
-	bd->props.brightness = 0;
+	bd->props.brightness = MAX_BRIGHTNESS;
 	backlight_update_status(bd);
 	return;
 }

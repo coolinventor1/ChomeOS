@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//+dk\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-19T20:38:08Z",
+      "side": 1,
+      "message": "Not sure if you have to set aside for 1368*\u003cx\u003e or 1366*\u003cx\u003e. I have a memory of it being configured for 1368 but skipping the last two pixels.",
+      "revId": "2a6deea773c9b0c1c0e1d729745450b9e45e019a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

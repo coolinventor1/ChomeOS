@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//+wI\u003d",
+        "filename": "arch/arm/mach-tegra/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-05-19T10:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADH///FI\u003d",
+      "revId": "1bc1a055625c3f9c315106d67b7cde84aa991ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH///FE\u003d",
         "filename": "arch/arm/mach-tegra/clock.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-05-18T20:38:56Z",
       "side": 1,
       "message": "I think you can also remove the do...while bracing here, and in clk_lock_save().",
+      "revId": "1bc1a055625c3f9c315106d67b7cde84aa991ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//+wM\u003d",
+        "filename": "arch/arm/mach-tegra/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-05-19T10:00:52Z",
+      "side": 1,
+      "message": "After remove the do...while loop, the checkpath.pl shows an error.\nERROR: Marcos with multiple statements should be enclosed in a do - while loop",
+      "parentUuid": "AAAADH///FE\u003d",
       "revId": "1bc1a055625c3f9c315106d67b7cde84aa991ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAADH//+V0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-05-20T00:49:52Z",
+      "side": 1,
+      "message": "As Robert points out, this is out of date.",
+      "revId": "2a6deea773c9b0c1c0e1d729745450b9e45e019a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//+dk\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 3

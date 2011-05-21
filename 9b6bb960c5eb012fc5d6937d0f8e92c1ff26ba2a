@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//9lE\u003d",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2011-05-21T01:50:22Z",
+      "side": 1,
+      "message": "Do you intend for this to happen for all the codec types above (262,267,268,269,270,272)?\n\nBeing protected by the subsystem ID probably makes the code correct, but you might want to move the case 0x10ec0272: up to after the previous break so that this check is only made for the one codec?\n\nIf you do that I would add a /* Fall through */ comment after your code to make it clear that the lack of break is deliberate but Olof can advise if that is kernel style or not.",
+      "revId": "9b6bb960c5eb012fc5d6937d0f8e92c1ff26ba2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

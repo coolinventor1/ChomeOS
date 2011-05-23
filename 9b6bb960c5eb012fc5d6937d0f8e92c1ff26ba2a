@@ -16,6 +16,24 @@
       "revId": "9b6bb960c5eb012fc5d6937d0f8e92c1ff26ba2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//9U0\u003d",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-23T18:28:24Z",
+      "side": 1,
+      "message": "A comment to explicitly say /* Fall through */ is good; otherwise someone might come along and \"fix\" the \"bug\".",
+      "parentUuid": "AAAADH//9lE\u003d",
+      "revId": "9b6bb960c5eb012fc5d6937d0f8e92c1ff26ba2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

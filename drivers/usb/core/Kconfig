@@ -148,3 +148,10 @@ config USB_OTG_BLACKLIST_HUB
 	  and software costs by not supporting external hubs.  So
 	  are "Embedded Hosts" that don't offer OTG support.
 
+config USB_OPPORTUNISTIC_PERSIST
+	bool "Opportunistic persist framework usage"
+	depends on USB_SUSPEND && EXPERIMENTAL
+	default n
+	help
+	  Try to save time during the devices resume phase by disabling
+	  the USB-persist framework on peripherals that need a resume-reset.

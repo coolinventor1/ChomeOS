@@ -819,11 +819,13 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 			if (portchange)
 				set_bit(port1, hub->change_bits);
 
+#ifdef CONFIG_USB_ALWAYS_PERSIST
 		} else if (udev->persist_enabled) {
 #ifdef CONFIG_PM
 			udev->reset_resume = 1;
 #endif
 			set_bit(port1, hub->change_bits);
+#endif
 
 		} else {
 			/* The power session is gone; tell khubd */

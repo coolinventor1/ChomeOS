@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//8mc\u003d",
+        "filename": "init/calibrate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-05-24T21:56:45Z",
+      "side": 1,
+      "message": "maybe we don\u0027t want to display that for each core on each resume.",
+      "revId": "6089cb75a43b8b64424ab7fc77fbe246c253e0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//9AI\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-pinmux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2011-05-24T02:18:04Z",
+      "side": 1,
+      "message": "I don\u0027t know whether it is okay to change one entry of pinmux later or not. Maybe Jordan can answer this question?",
+      "parentUuid": "AAAADH//9TU\u003d",
+      "revId": "270e4cb5f1841bbeebd919b39a11f133933f6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//9TY\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2011-05-23T18:56:32Z",
       "side": 1,
       "message": "Since the common_init function calls pinmux first, just call it before calling common_init() here, and leave that as a void function.  Rename that one __seaboard_common_init to avoid having name clashes (since it\u0027s not truly global across all tegra2 platforms).",
+      "revId": "270e4cb5f1841bbeebd919b39a11f133933f6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//9AA\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2011-05-24T02:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADH//9TY\u003d",
       "revId": "270e4cb5f1841bbeebd919b39a11f133933f6c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

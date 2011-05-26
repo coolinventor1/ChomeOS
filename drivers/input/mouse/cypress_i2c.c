@@ -39,67 +39,6 @@
  * Cypress I2C APA trackpad driver version is defined as below:
  * CYAPA_MAJOR_VER.CYAPA_MINOR_VER.CYAPA_REVISION_VER
  */
-#define CYAPA_MAJOR_VER		0
-#define CYAPA_MINOR_VER		9
-#define CYAPA_REVISION_VER	8
-
-/* macro definication for gestures. */
-/* --------------------------------------------------------------- */
-/* |-          bit 7 - 5         -|-           bit 4 -0         -| */
-/* |------------------------------|----------------------------- | */
-/* |-        finger number       -|-        gesture id          -| */
-/* --------------------------------------------------------------- */
-#define GESTURE_FINGERS(x) (((x) << 5) & 0xE0)
-#define GESTURE_INDEX(x) ((x) & 0x1F)
-#define GESTURE_ID_CODE(finger, index) \
-	(GESTURE_FINGERS(finger) | GESTURE_INDEX(index))
-#define GESTURE_DECODE_FINGERS(x)	(((x) >> 5) & 0x07)
-#define GESTURE_DECODE_INDEX(x)	((x) & 0x1F)
-
-#define GESTURE_NONE	0x00
-/* 0-finger gestures. */
-#define GESTURE_PALM_REJECTION	GESTURE_ID_CODE(0, 1)
-/* 1-finger gestures. */
-#define GESTURE_SINGLE_TAP	GESTURE_ID_CODE(1, 0)
-#define GESTURE_DOUBLE_TAP	GESTURE_ID_CODE(1, 1)
-/*
- * one finger click and hold for more than defined time,
- * then to do something.
-*/
-#define GESTURE_TAP_AND_HOLD	GESTURE_ID_CODE(1, 2)
-#define GESTURE_EDGE_MOTION	GESTURE_ID_CODE(1, 3)
-#define GESTURE_FLICK		GESTURE_ID_CODE(1, 4)
-/* GESTURE_DRAG : double click and hold, then move for drag.*/
-#define GESTURE_DRAG		GESTURE_ID_CODE(1, 5)
-/* Depending on PSOC user module, it will give four different ID when scroll.*/
-#define GESTURE_SCROLL_UP	GESTURE_ID_CODE(1, 6)
-#define GESTURE_SCROLL_DOWN	GESTURE_ID_CODE(1, 7)
-#define GESTURE_SCROLL_LEFT	GESTURE_ID_CODE(1, 8)
-#define GESTURE_SCROLL_RIGHT	GESTURE_ID_CODE(1, 9)
-
-/* 2-finger gestures */
-#define GESTURE_2F_ZOOM_IN	GESTURE_ID_CODE(2, 0)
-#define GESTURE_2F_ZOOM_OUT	GESTURE_ID_CODE(2, 1)
-#define GESTURE_2F_SCROLL_UP	GESTURE_ID_CODE(2, 2)
-#define GESTURE_2F_SCROLL_DOWN	GESTURE_ID_CODE(2, 3)
-#define GESTURE_2F_SCROLL_LEFT	GESTURE_ID_CODE(2, 4)
-#define GESTURE_2F_SCROLL_RIGHT	GESTURE_ID_CODE(2, 5)
-#define GESTURE_2F_ROTATE	GESTURE_ID_CODE(2, 6)
-#define GESTURE_2F_PINCH	GESTURE_ID_CODE(2, 7)
-/* Activates the Right Click action */
-#define GESTURE_2F_TAP		GESTURE_ID_CODE(2, 8)
-/* Single-Finger click and hold while a second finger is moving for dragging. */
-#define GESTURE_2F_DRAG		GESTURE_ID_CODE(2, 9)
-#define GESTURE_2F_FLICK	GESTURE_ID_CODE(2, 10)
-
-/* 3-finger gestures */
-#define GESTURE_3F_FLICK	GESTURE_ID_CODE(3, 0)
-
-/* 4-finger gestures */
-#define GESTURE_4F_FLICK	GESTURE_ID_CODE(4, 0)
-
-/* 5-finger gestures */
-#define GESTURE_5F_FLICK	GESTURE_ID_CODE(5, 0)
 
 #define CYAPA_MT_MAX_TOUCH  255
 #define CYAPA_MT_MAX_WIDTH  255
@@ -137,45 +76,38 @@
 #define VALID_DATA_BIT_MASK 0x08
 #define DEV_STATUS_MASK 0x03
 
+/* macro for register map group offset. */
 #define CYAPA_REG_MAP_SIZE  256
+
+#define GEN2_REG_OFFSET_DATA_BASE     0x0000
+#define GEN2_REG_OFFSET_CONTROL_BASE  0x0029
+#define GEN2_REG_OFFSET_COMMAND_BASE  0x0049
+#define GEN2_REG_OFFSET_QUERY_BASE   0x004B
+#define GEN3_REG_OFFSET_DATA_BASE     0x0000
+#define GEN3_REG_OFFSET_CONTROL_BASE  0x0000
+#define GEN3_REG_OFFSET_COMMAND_BASE  0x0028
+#define GEN3_REG_OFFSET_QUERY_BASE   0x002A
+
+#define CYAPA_GEN2_OFFSET_SOFT_RESET GEN2_REG_OFFSET_COMMAND_BASE
+#define CYAPA_GEN3_OFFSET_SOFT_RESET GEN3_REG_OFFSET_COMMAND_BASE
+
 
 /*
  * APA trackpad device states.
  * Used in register 0x00, bit1-0, DeviceStatus field.
-*/
+ */
 enum cyapa_devicestate {
 	CYAPA_DEV_NORMAL = 0x03,
-    /*
-     * After trackpad booted, and can report data, it should set this value.
-     * Other values stand for trackpad device is in abnormal state.
-     * It may need to be reset.
-     * Other values are defined later if needed.
-    */
+	/*
+	 * After trackpad booted, and can report data, it should set this value.
+	 * Other values stand for trackpad device is in abnormal state.
+	 * It may need to be reset.
+	 * Other values are defined later if needed.
+	 */
 };
 
 #define CYAPA_MAX_TOUCHES (MAX_FINGERS)
 #define CYAPA_ONE_TIME_GESTURES  (1)
-struct cyapa_touch_gen1 {
-	u8 rel_xy;
-	u8 rel_x;
-	u8 rel_y;
-};
-
-struct cyapa_reg_data_gen1 {
-	u8 tap_motion;
-	s8 deltax;
-	s8 deltay;
-	u8 reserved1;
-	u8 reserved2;
-
-	struct cyapa_touch_gen1 touch1;
-	u8 touch_fingers;
-	u8 feature_config;
-	u8 avg_pressure;  /* average of all touched fingers. */
-	u8 gesture_status;
-	struct cyapa_touch_gen1 touches[CYAPA_MAX_TOUCHES-1];
-};
-
 struct cyapa_touch_gen2 {
 	u8 xy;
 	u8 x;
@@ -187,6 +119,7 @@ struct cyapa_touch {
 	int x;
 	int y;
 	int pressure;
+	int tracking_id;
 };
 
 struct cyapa_gesture {
@@ -209,9 +142,23 @@ struct cyapa_reg_data_gen2 {
 	struct cyapa_gesture gesture[CYAPA_ONE_TIME_GESTURES];
 };
 
+struct cyapa_touch_gen3 {
+	u8 xy;
+	u8 x;
+	u8 y;
+	u8 pressure;
+	u8 tracking_id;
+};
+
+struct cyapa_reg_data_gen3 {
+	u8 device_status;
+	u8 finger_btn;
+	struct cyapa_touch_gen3 touches[CYAPA_MAX_TOUCHES];
+};
+
 union cyapa_reg_data {
-	struct cyapa_reg_data_gen1 gen1_data;
 	struct cyapa_reg_data_gen2 gen2_data;
+	struct cyapa_reg_data_gen3 gen3_data;
 };
 
 struct cyapa_report_data {
@@ -897,35 +844,165 @@ static void cyapa_remove_proc_entires(void)
 }
 
 
-#define REG_OFFSET_DATA_BASE     0x0000
-#define REG_OFFSET_CONTROL_BASE  0x0029
-#define REG_OFFSET_COMMAND_BASE  0x0049
-#define REG_OFFSET_QUERY_BASE   0x004B
+/*
+ **************************************************************
+ * Cypress i2c trackpad input device driver.
+ **************************************************************
+*/
 static void cyapa_get_reg_offset(struct cyapa_i2c *touch)
 {
-	touch->data_base_offset = REG_OFFSET_DATA_BASE;
-	touch->control_base_offset = REG_OFFSET_CONTROL_BASE;
-	touch->command_base_offset = REG_OFFSET_COMMAND_BASE;
-	touch->query_base_offset = REG_OFFSET_QUERY_BASE;
+	if (touch->pdata->gen == CYAPA_GEN2) {
+		touch->data_base_offset = GEN2_REG_OFFSET_DATA_BASE;
+		touch->control_base_offset = GEN2_REG_OFFSET_CONTROL_BASE;
+		touch->command_base_offset = GEN2_REG_OFFSET_COMMAND_BASE;
+		touch->query_base_offset = GEN2_REG_OFFSET_QUERY_BASE;
+	} else {
+		touch->data_base_offset = GEN3_REG_OFFSET_DATA_BASE;
+		touch->control_base_offset = GEN3_REG_OFFSET_CONTROL_BASE;
+		touch->command_base_offset = GEN3_REG_OFFSET_COMMAND_BASE;
+		touch->query_base_offset = GEN3_REG_OFFSET_QUERY_BASE;
+	}
+}
 
-	/* this function will be updated later depending firmware support. */
+/*
+ * this function read product id from trackpad device
+ * and use it to verify trackpad firmware protocol
+ * is consistent with platfrom data setting or not.
+ */
+static int cyapa_get_and_verify_firmware(struct cyapa_i2c *touch,
+	unsigned char *query_data, unsigned short offset, int length)
+{
+	int i;
+	int loop = 5;
+	int ret_read_size = 0;
+	unsigned char unique_str[] = {'C', 'Y', 'T', 'R', 'A'};
+
+	while (loop--) {
+		ret_read_size = cyapa_i2c_reg_read_block(touch,
+				offset,
+				length,
+				(char *)query_data);
+		if (ret_read_size == length)
+			break;
+
+		/*
+		 * When trackpad device booted for the firstl time after
+		 * updated new firmware, it needs to do calibrations for
+		 * all sensers before use it, so for the first time boot up,
+		 * trackpad device needs nearly 2 seconds for all
+		 * senser's calibration operation. It's ONLY required
+		 * in the first boot time.
+		 * So here, do much more time delay wating for
+		 * trackpad device ready for use.
+		 * And if it's not the first time booting up, this time
+		 * delay will always not be executed.
+		 */
+		ssleep(1);
+	}
+	if (loop < 0)
+		return -EIO;  /* i2c bus operation error. */
+
+	for (i = 0; i < sizeof(unique_str); i++) {
+		if (query_data[i] != unique_str[i])
+			break;
+	}
+
+	if (i == sizeof(unique_str))
+		return 1;  /* read and verify firmware successfully. */
+	else
+		return 0;  /* unknown firmware query data. */
+}
+
+static void cyapa_determine_firmware_gen(struct cyapa_i2c *touch)
+{
+	int ret;
+	unsigned long flags;
+	unsigned short offset;
+	unsigned char query_data[40];
+
+	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	if (touch->fw_work_mode != CYAPA_STREAM_MODE) {
+		/* firmware works in bootloader mode. */
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+		return;
+	}
+	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+
+	/* determine firmware protocol consistent with driver setting. */
+	if (touch->pdata->gen == CYAPA_GEN2)
+		offset = GEN2_REG_OFFSET_QUERY_BASE;
+	else
+		offset = GEN3_REG_OFFSET_QUERY_BASE;
+	memset(query_data, 0, sizeof(query_data));
+	ret = cyapa_get_and_verify_firmware(touch, query_data, offset, 16);
+	if (ret == 1) {
+		/*
+		 * current firmware protocol is consistent with the generation
+		 * set in platform data.
+		 */
+		return;
+	}
+
+	if (touch->pdata->gen == CYAPA_GEN2) {
+		/* guess its gen3 firmware protocol. */
+		offset = GEN3_REG_OFFSET_QUERY_BASE;
+		memset(query_data, 0, sizeof(query_data));
+		ret = cyapa_get_and_verify_firmware(touch,
+					query_data, offset, 24);
+		if (ret == 1) {
+			/* gen3 firmware protocol is verified successfully. */
+			touch->pdata->gen = query_data[20] & 0x0F;
+		}
+	} else {
+		/* guess its gen2 firmware protocol. */
+		offset = GEN2_REG_OFFSET_QUERY_BASE;
+		memset(query_data, 0, sizeof(query_data));
+		ret = cyapa_get_and_verify_firmware(touch,
+					query_data, offset, 16);
+		if (ret == 1) {
+			/* gen2 firmware protocol is verified successfully. */
+			touch->pdata->gen = CYAPA_GEN2;
+		}
+	}
+
+	/*
+	 * when i2c bus I/O failed, ret < 0,
+	 * it's unable to guess firmware protocol,
+	 * so keep the default gen setting in platform data.
+	 *
+	 * when not gen2, gen3 or later protocol firmware, ret == 0,
+	 * this trackpad driver may unable to support this device,
+	 * so, here also keep the default value set in platform data.
+	 */
+
+	return;
 }
 
 static void cyapa_get_query_data(struct cyapa_i2c *touch)
 {
+	unsigned long flags;
 	char query_data[40];
+	int query_bytes;
 	int ret_read_size = 0;
 	int i;
 
-	/* only the firmware with GEN2 protocol support MT protocol.*/
-	if (touch->pdata->gen != CYAPA_GEN2) {
+	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	if (touch->fw_work_mode != CYAPA_STREAM_MODE) {
+		/* firmware works in bootloader mode. */
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 		return;
 	}
+	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
-	memset(query_data, 0, 40);
+	/* query data is supported only in GEN2 or later firmware protocol. */
+	if (touch->pdata->gen == CYAPA_GEN2)
+		query_bytes = 38;
+	else
+		query_bytes = 27;
+	memset(query_data, 0, sizeof(query_data));
 	ret_read_size = cyapa_i2c_reg_read_block(touch,
 				touch->query_base_offset,
-				38,
+				query_bytes,
 				query_data);
 	if (ret_read_size < 0)
 		return;
@@ -952,76 +1029,82 @@ static void cyapa_get_query_data(struct cyapa_i2c *touch)
 	touch->hw_maj_ver = query_data[17];
 	touch->hw_min_ver = query_data[18];
 
-	for (i = 0; i < 13; i++)
-		touch->capability[i] = query_data[19+i];
+	if (touch->pdata->gen == CYAPA_GEN2) {
+		for (i = 0; i < 13; i++)
+			touch->capability[i] = query_data[19+i];
 
-	touch->max_abs_x =
-		(((query_data[32] & 0xF0) << 4) | query_data[33]);
-	touch->max_abs_y =
-		(((query_data[32] & 0x0F) << 8) | query_data[34]);
+		touch->max_abs_x =
+			(((query_data[32] & 0xF0) << 4) | query_data[33]);
+		touch->max_abs_y =
+			(((query_data[32] & 0x0F) << 8) | query_data[34]);
 
-	touch->physical_size_x =
-		(((query_data[35] & 0xF0) << 4) | query_data[36]);
-	touch->physical_size_y =
-		(((query_data[35] & 0x0F) << 8) | query_data[37]);
-	if (!touch->physical_size_x || !touch->physical_size_y) {
-		touch->physical_size_x = 105;
-		touch->physical_size_y = 60;
+		touch->physical_size_x =
+			(((query_data[35] & 0xF0) << 4) | query_data[36]);
+		touch->physical_size_y =
+			(((query_data[35] & 0x0F) << 8) | query_data[37]);
+	} else {
+		touch->max_abs_x =
+			(((query_data[21] & 0xF0) << 4) | query_data[22]);
+		touch->max_abs_y =
+			(((query_data[21] & 0x0F) << 8) | query_data[23]);
+
+		touch->physical_size_x =
+			(((query_data[24] & 0xF0) << 4) | query_data[25]);
+		touch->physical_size_y =
+			(((query_data[24] & 0x0F) << 8) | query_data[26]);
 	}
 }
 
-static int cyapa_i2c_reconfig(struct cyapa_i2c *touch)
+/* 300 is only a little more then max actual string length. */
+#define MAX_OUTPUT_STRING_LENGTH 300
+static int cyapa_i2c_reconfig(struct cyapa_i2c *touch, int boot)
 {
-	int regval = 0;
-	int retval = 0;
+	unsigned long flags;
+	char buf[MAX_OUTPUT_STRING_LENGTH];
 
-	if (touch->pdata->gen == CYAPA_GEN1) {
-		/* trackpad gen1 firmware. */
-		regval = cyapa_i2c_reg_read_byte(touch, DEV_POWER_REG);
+	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	if (touch->fw_work_mode != CYAPA_STREAM_MODE) {
+		/* firmware works in bootloader mode. */
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+		return -EINVAL;
+	}
+	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
-		if ((touch->down_to_polling_mode == true)
-			&& ((regval & INTERRUPT_MODE_MASK)
-				== INTERRUPT_MODE_MASK)) {
-			/* reset trackpad to polling mode. */
-			regval &= (~INTERRUPT_MODE_MASK);
-			retval = cyapa_i2c_reg_write_byte(touch, DEV_POWER_REG,
-						(u8)(regval & 0xff));
-			/*
-			 * Whether reset interrupt mode bit success or failed.
-			 * because platform doesn't support interrupt mode,
-			 * so driver will just use polling mode.
-			 */
-		} else if ((touch->down_to_polling_mode == false)
-			&& ((regval & INTERRUPT_MODE_MASK)
-				!= INTERRUPT_MODE_MASK)) {
-			/* reset trackpad to interrupt mode. */
-			regval |= INTERRUPT_MODE_MASK;
-			retval = cyapa_i2c_reg_write_byte(touch, DEV_POWER_REG,
-						(u8)(regval & 0xff));
-			if (retval)
-				touch->down_to_polling_mode = true;
-		}
-	} else {
-		/* trackpad gen2 firmware. default is interrupt mode. */
-		cyapa_get_reg_offset(touch);
-		cyapa_get_query_data(touch);
-
-		pr_info("Cypress Trackpad Information:\n");
-		pr_info("\t\t\tProduction ID:  %s\n",
-			touch->product_id);
-		pr_info("\t\t\tFirmware version:  %d.%d\n",
-			touch->fw_maj_ver, touch->fw_min_ver);
-		pr_info("\t\t\tHardware version:  %d.%d\n",
-			touch->hw_maj_ver, touch->hw_min_ver);
-		pr_info("\t\t\tDriver Version:  %d.%d.%d\n",
-			CYAPA_MAJOR_VER, CYAPA_MINOR_VER, CYAPA_REVISION_VER);
-		pr_info("\t\t\tMax ABS X,Y:   %d,%d\n",
-			touch->max_abs_x, touch->max_abs_y);
-		pr_info("\t\t\tPhysical Size X,Y:   %d,%d\n",
-			touch->physical_size_x, touch->physical_size_y);
+	/*
+	 * only support trackpad firmware gen2 or later protocol.
+	 */
+	cyapa_determine_firmware_gen(touch);
+	if (touch->pdata->gen < CYAPA_GEN2) {
+		pr_info("cyapa driver unknown firmware protocol version.\n");
+		return -EINVAL;
 	}
 
-	return retval;
+	cyapa_get_reg_offset(touch);
+	cyapa_get_query_data(touch);
+
+	if (boot) {
+		/* output in one time, avoid multi-lines output be separated. */
+		memset(buf, 0, sizeof(buf));
+		sprintf(buf, "Cypress Trackpad Information:\n" \
+			"    Production ID:  %s\n" \
+			"    Protocol Generation:  %d\n" \
+			"    Firmware version:  %d.%d\n" \
+			"    Hardware version:  %d.%d\n" \
+			"    Driver Version:  %d.%d.%d\n" \
+			"    Max ABS X,Y:   %d,%d\n" \
+			"    Physical Size X,Y:   %d,%d\n",
+			touch->product_id,
+			touch->pdata->gen,
+			touch->fw_maj_ver, touch->fw_min_ver,
+			touch->hw_maj_ver, touch->hw_min_ver,
+			CYAPA_MAJOR_VER, CYAPA_MINOR_VER, CYAPA_REVISION_VER,
+			touch->max_abs_x, touch->max_abs_y,
+			touch->physical_size_x, touch->physical_size_y
+			);
+		pr_info("%s", buf);
+	}
+
+	return 0;
 }
 
 static int cyapa_i2c_reset_config(struct cyapa_i2c *touch)
@@ -1032,21 +1115,20 @@ static int cyapa_i2c_reset_config(struct cyapa_i2c *touch)
 static int cyapa_verify_data_device(struct cyapa_i2c *touch,
 				union cyapa_reg_data *reg_data)
 {
-	struct cyapa_reg_data_gen1 *data_gen1 = NULL;
-	struct cyapa_reg_data_gen2 *data_gen2 = NULL;
+	unsigned char device_status;
+	unsigned char flag;
+	unsigned char *reg = (unsigned char *)reg_data;
 
-	if (touch->pdata->gen == CYAPA_GEN1) {
-		data_gen1 = &reg_data->gen1_data;
-		if ((data_gen1->tap_motion & VALID_DATA_BIT_MASK) != VALID_DATA_BIT_MASK)
-			return -EINVAL;
-	} else {
-		data_gen2 = &reg_data->gen2_data;
-		if ((data_gen2->device_status & INT_SRC_BIT_MASK) != INT_SRC_BIT_MASK)
-			return -EINVAL;
+	device_status = *reg;
+	flag = *(reg + 1);
+	if ((device_status & INT_SRC_BIT_MASK) != INT_SRC_BIT_MASK)
+		return -EINVAL;
 
-		if ((data_gen2->device_status & DEV_STATUS_MASK) != CYAPA_DEV_NORMAL)
-			return -EBUSY;
-	}
+	if ((flag & VALID_DATA_BIT_MASK) != VALID_DATA_BIT_MASK)
+		return -EINVAL;
+
+	if ((device_status & DEV_STATUS_MASK) != CYAPA_DEV_NORMAL)
+		return -EBUSY;
 
 	return 0;
 }
@@ -1059,73 +1141,18 @@ static inline void cyapa_report_fingers(struct input_dev *input, int fingers)
 	input_report_key(input, BTN_TOOL_QUADTAP, (fingers > 3));
 }
 
-static void cyapa_parse_gen1_data(struct cyapa_i2c *touch,
-		struct cyapa_reg_data_gen1 *reg_data,
-		struct cyapa_report_data *report_data)
-{
-	int i;
-	int index = 0;
-
-	/* parse gestures and button data */
-	report_data->button = reg_data->tap_motion & 0x01;
-
-	/* get relative delta X and delta Y. */
-	report_data->rel_deltaX = reg_data->deltax;
-	/* The Y directory of trackpad is the oppsite of Screen. */
-	report_data->rel_deltaY = -reg_data->deltay;
-
-	if (reg_data->tap_motion & 0x02) {
-		report_data->gestures[index++].id
-			= GESTURE_SINGLE_TAP;
-	}
-
-	if (reg_data->tap_motion & 0x04) {
-		report_data->gestures[index++].id
-			= GESTURE_DOUBLE_TAP;
-	}
-
-	report_data->gesture_count = index;
-
-	/* pase fingers touch data */
-	report_data->touch_fingers
-		= ((reg_data->touch_fingers > CYAPA_MAX_TOUCHES) ?
-			(CYAPA_MAX_TOUCHES) : (reg_data->touch_fingers));
-	report_data->avg_pressure = reg_data->avg_pressure;
-	report_data->touches[0].x =
-		((reg_data->touch1.rel_xy & 0xF0) << 4)
-			| reg_data->touch1.rel_x;
-	report_data->touches[0].y =
-		((reg_data->touch1.rel_xy & 0x0F) << 8)
-			| reg_data->touch1.rel_y;
-	report_data->touches[0].pressure = CYAPA_DEFAULT_TOUCH_PRESSURE;
-
-	for (i = 0; i < (CYAPA_MAX_TOUCHES-1); i++) {
-		report_data->touches[i+1].x =
-				((reg_data->touches[i].rel_xy & 0xF0) << 4)
-				| reg_data->touches[i].rel_x;
-		report_data->touches[i+1].y =
-				((reg_data->touches[i].rel_xy & 0x0F) << 8)
-				| reg_data->touches[i].rel_y;
-		report_data->touches[i+1].pressure =
-			CYAPA_DEFAULT_TOUCH_PRESSURE;
-	}
-
-	/* DEBUG: dump parsed report data */
-	cyapa_dump_report_data(__func__, report_data);
-}
-
 static void cyapa_parse_gen2_data(struct cyapa_i2c *touch,
 		struct cyapa_reg_data_gen2 *reg_data,
 		struct cyapa_report_data *report_data)
 {
 	int i;
 
-	/* bit2-middle button; bit1-right button; bit0-left buttom. */
+	/* bit2-middle button; bit1-right button; bit0-left button. */
 	report_data->button = reg_data->relative_flags & 0x07;
 
 	/* get relative delta X and delta Y. */
 	report_data->rel_deltaX = reg_data->deltax;
-	/* The Y directory of trackpad is the oppsite of Screen. */
+	/* The Y directory of trackpad is opposite of Screen. */
 	report_data->rel_deltaY = -reg_data->deltay;
 
 	/* copy fingers touch data */
@@ -1157,6 +1184,39 @@ static void cyapa_parse_gen2_data(struct cyapa_i2c *touch,
 	cyapa_dump_report_data(__func__, report_data);
 }
 
+static void cyapa_parse_gen3_data(struct cyapa_i2c *touch,
+		struct cyapa_reg_data_gen3 *reg_data,
+		struct cyapa_report_data *report_data)
+{
+	int i;
+	int fingers;
+
+	/* only report left button. */
+	report_data->button = reg_data->finger_btn & 0x01;
+	/* parse finger number touched. */
+	fingers = (reg_data->finger_btn >> 4) & 0x0F;
+	report_data->touch_fingers
+		= (fingers > CYAPA_MAX_TOUCHES) ?
+			CYAPA_MAX_TOUCHES : fingers;
+
+	/* parse data for each touched finger. */
+	for (i = 0; i < report_data->touch_fingers; i++) {
+		report_data->touches[i].x =
+			((reg_data->touches[i].xy & 0xF0) << 4)
+				| reg_data->touches[i].x;
+		report_data->touches[i].y =
+			((reg_data->touches[i].xy & 0x0F) << 8)
+				| reg_data->touches[i].y;
+		report_data->touches[i].pressure
+			= reg_data->touches[i].pressure;
+		report_data->touches[i].tracking_id
+			= reg_data->touches[i].tracking_id;
+	}
+
+	/* DEBUG: dump parsed report data */
+	cyapa_dump_report_data(__func__, report_data);
+}
+
 static int cyapa_handle_input_report_data(struct cyapa_i2c *touch,
 		struct cyapa_report_data *report_data)
 {
@@ -1174,12 +1234,15 @@ static int cyapa_handle_input_report_data(struct cyapa_i2c *touch,
 				CYAPA_MT_TOUCH_MAJOR : 0);
 		input_report_abs(input, ABS_MT_PRESSURE,
 			report_data->touches[i].pressure);
+		if (touch->pdata->gen > CYAPA_GEN2)
+			input_report_abs(input, ABS_MT_TRACKING_ID,
+				report_data->touches[i].tracking_id);
 		input_mt_sync(input);
 	}
 
 	/*
 	 * report mouse device data.
-	 * always track the first finger.
+	 * always track the first finger,
 	 * when detached multi-finger touched.
 	 */
 	input_report_key(input, BTN_TOUCH, (report_data->touch_fingers > 0));
@@ -1202,20 +1265,19 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 	int ret_read_size = -1;
 	int read_length = 0;
 	union cyapa_reg_data reg_data;
-	struct cyapa_reg_data_gen1 *gen1_data;
 	struct cyapa_reg_data_gen2 *gen2_data;
+	struct cyapa_reg_data_gen3 *gen3_data;
 	struct cyapa_report_data report_data;
 
 	memset(&reg_data, 0, sizeof(union cyapa_reg_data));
 
 	/* read register data from trackpad. */
-	gen1_data = &reg_data.gen1_data;
 	gen2_data = &reg_data.gen2_data;
-	read_length = CYAPA_REL_REG_DATA_SIZE;
-	if (touch->pdata->gen == CYAPA_GEN1)
-		read_length = (int)sizeof(struct cyapa_reg_data_gen1);
-	else
+	gen3_data = &reg_data.gen3_data;
+	if (touch->pdata->gen == CYAPA_GEN2)
 		read_length = (int)sizeof(struct cyapa_reg_data_gen2);
+	else
+		read_length = (int)sizeof(struct cyapa_reg_data_gen3);
 
 	ret_read_size = cyapa_i2c_reg_read_block(touch,
 					DATA_REG_START_OFFSET,
@@ -1229,10 +1291,10 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 
 	/* process and parse raw data read from Trackpad. */
 	memset(&report_data, 0, sizeof(struct cyapa_report_data));
-	if (touch->pdata->gen == CYAPA_GEN1)
-		cyapa_parse_gen1_data(touch, gen1_data, &report_data);
-	else
+	if (touch->pdata->gen == CYAPA_GEN2)
 		cyapa_parse_gen2_data(touch, gen2_data, &report_data);
+	else
+		cyapa_parse_gen3_data(touch, gen3_data, &report_data);
 
 	/* report data to input subsystem. */
 	return cyapa_handle_input_report_data(touch, &report_data);
@@ -1240,7 +1302,7 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 
 /* Control the Device polling rate / Work Handler sleep time */
 static unsigned long cyapa_i2c_adjust_delay(struct cyapa_i2c *touch,
-			bool have_data)
+		bool have_data)
 {
 	unsigned long delay, nodata_count_thres;
 
@@ -1442,6 +1504,8 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 		0, touch->max_abs_x, 0, 0);
 	input_set_abs_params(input, ABS_MT_POSITION_Y,
 		0, touch->max_abs_y, 0, 0);
+	if (touch->pdata->gen > CYAPA_GEN2)
+		input_set_abs_params(input, ABS_MT_TRACKING_ID, 0, 15, 0, 0);
 
 	__set_bit(EV_KEY, input->evbit);
 	__set_bit(BTN_TOUCH, input->keybit);

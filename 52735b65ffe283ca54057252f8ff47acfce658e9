@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//7Qs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "query",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7Qo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7Qk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Remove these two lines",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7QM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Please specify how to actually test these new /proc files",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7Ko\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Handle count \u003c strlen(str)+1",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7Kw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Casting a void pointer is redundant. The conversion from void pointer to any other pointer type is guaranteed by the C programming language.",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7KU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "Handle error for this function?",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7KM\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "not needed.",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//7KA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-27T01:19:56Z",
+      "side": 1,
+      "message": "snprintf() directly into buf, and save the temporary buf",
+      "revId": "52735b65ffe283ca54057252f8ff47acfce658e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

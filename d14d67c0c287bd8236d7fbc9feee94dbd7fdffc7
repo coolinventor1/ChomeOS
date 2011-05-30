@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//6aU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-30T23:34:56Z",
+      "side": 1,
+      "message": "Since you always return the complete value, should you set eof?\n(same for all other proc_read_*()",
+      "revId": "d14d67c0c287bd8236d7fbc9feee94dbd7fdffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6aQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-30T23:34:56Z",
+      "side": 1,
+      "message": "Actually, 9:\nsince you are including \"\\n\"\n(same in all other proc_read)",
+      "revId": "d14d67c0c287bd8236d7fbc9feee94dbd7fdffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

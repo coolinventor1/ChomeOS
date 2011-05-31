@@ -40,16 +40,14 @@
  * Cypress I2C APA trackpad driver version is defined as below:
  * CYAPA_MAJOR_VER.CYAPA_MINOR_VER.CYAPA_REVISION_VER
  */
-#define CYAPA_MAJOR_VER		0
-#define CYAPA_MINOR_VER		9
-#define CYAPA_REVISION_VER	8
+#define CYAPA_MAJOR_VER	1
+#define CYAPA_MINOR_VER	0
+#define CYAPA_REVISION_VER	0
 
 #define CYAPA_MT_MAX_TOUCH  255
 #define CYAPA_MT_MAX_WIDTH  255
 
-/* max gesture index value for each fingers type is 31. 0~21.*/
 #define MAX_FINGERS	5
-/* parameter value for input_report_key(BTN_TOOL_WIDTH) */
 #define CYAPA_TOOL_WIDTH 50
 #define CYAPA_DEFAULT_TOUCH_PRESSURE 50
 #define CYAPA_MT_TOUCH_MAJOR  50
@@ -79,6 +77,7 @@
 #define VALID_DATA_BIT_MASK 0x08
 #define DEV_STATUS_MASK 0x03
 
+/* macro for register map group offset. */
 #define CYAPA_REG_MAP_SIZE  256
 
 #define GEN2_REG_OFFSET_DATA_BASE     0x0000
@@ -92,18 +91,20 @@
 
 #define CYAPA_GEN2_OFFSET_SOFT_RESET GEN2_REG_OFFSET_COMMAND_BASE
 #define CYAPA_GEN3_OFFSET_SOFT_RESET GEN3_REG_OFFSET_COMMAND_BASE
+
+
 /*
  * APA trackpad device states.
  * Used in register 0x00, bit1-0, DeviceStatus field.
-*/
+ */
 enum cyapa_devicestate {
 	CYAPA_DEV_NORMAL = 0x03,
-    /*
-     * After trackpad booted, and can report data, it should set this value.
-     * Other values stand for trackpad device is in abnormal state.
-     * It may need to be reset.
-     * Other values are defined later if needed.
-    */
+	/*
+	 * After trackpad booted, and can report data, it should set this value.
+	 * Other values stand for trackpad device is in abnormal state.
+	 * It may need to be reset.
+	 * Other values are defined later if needed.
+	 */
 };
 
 #define CYAPA_MAX_TOUCHES (MAX_FINGERS)
@@ -210,6 +211,7 @@ struct cyapa_i2c {
 	struct i2c_client	*client;
 	struct input_dev	*input;
 	struct delayed_work dwork;
+	/* synchronize accessing dwork data structure. */
 	spinlock_t lock;
 	int no_data_count;
 	int scan_ms;
@@ -422,11 +424,18 @@ static int cyapa_wait_for_i2c_bus_ready(struct cyapa_i2c *touch)
 	return 0;
 }
 
+/*
+ * cyapa_i2c_reg_write_byte - write one byte to i2c register map.
+ * @touch - private data structure of the trackpad driver.
+ * @reg - the offset value of the i2c register map from offset 0;
+ * @val - the value should be written to the register map.
+ *
+ * This function returning negative errno else zero on success.
+ */
 static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 {
 	int ret;
 
-	/* avoid trackpad interrupt breaks I2C write operation. */
 	ret = cyapa_wait_for_i2c_bus_ready(touch);
 	if (ret < 0)
 		return ret;
@@ -440,6 +449,15 @@ static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 }
 
 /*
+ * cyapa_i2c_reg_write_block - read a continuely block data from trackpad
+ *	i2c register map.
+ * @touch - private data structure of the trackpad driver.
+ * @reg - the offset value of the i2c register map from offset 0;
+ * @length - length of the block should be read in bytes.
+ * @values - pointer to the buffer that used to store register block valuse read.
+ *
+ * Returns negative errno, or else the number of bytes written.
+ *
  * Note:
  * In trackpad device, the memory block allocated for I2C register map
  * is 256 bytes, so the max read block for I2C bus is 256 bytes.
@@ -485,6 +503,15 @@ error:
 }
 
 /*
+ * cyapa_i2c_reg_write_block - write a continually block data to trackpad
+ *	i2c register map.
+ * @touch - private data structure of the trackpad driver.
+ * @reg - the offset value of the i2c register map from offset 0;
+ * @length - length of the block should be written in bytes.
+ * @values -pointer to the block data buffur that will be written.
+ *
+ * Returns negative errno, or else the number of bytes written.
+ *
  * Note:
  * In trackpad device, the memory block allocated for I2C register map
  * is 256 bytes, so the max write block for I2C bus is 256 bytes.
@@ -503,7 +530,6 @@ static s32 cyapa_i2c_reg_write_block(struct cyapa_i2c *touch, u16 reg,
 		return retval;
 
 	/*
-	 * depending on PSOC easy I2C read operations.
 	 * step1: write data to easy I2C in one command.
 	 */
 	buf[0] = (u8)reg;
@@ -1043,10 +1069,13 @@ static void cyapa_update_firmware_dispatch(struct cyapa_i2c *touch)
 	/* do something here to update trackpad firmware. */
 }
 
+
 /*
- ***************************************************************
- * Cypress i2c trackpad input device driver.
- ***************************************************************
+ *******************************************************************
+ * below routines export interfaces to /proc file system.
+ * so user can get firmware/driver/hardware information using cat command.
+ * e.g.: use "cat /proc/cyapa/firmware_version" to get firmware version.
+ *******************************************************************
  */
 int cyapa_proc_read_firmware_version(char *buf, char **start,
 		off_t offset, int count, int *eof, void *data)
@@ -1192,6 +1221,12 @@ static void cyapa_remove_proc_entires(void)
 	remove_proc_entry("cyapa", NULL);
 }
 
+
+/*
+ **************************************************************
+ * Cypress i2c trackpad input device driver.
+ **************************************************************
+*/
 static void cyapa_get_reg_offset(struct cyapa_i2c *touch)
 {
 	if (touch->pdata->gen == CYAPA_GEN2) {
@@ -1487,12 +1522,12 @@ static void cyapa_parse_gen2_data(struct cyapa_i2c *touch,
 {
 	int i;
 
-	/* bit2-middle button; bit1-right button; bit0-left buttom. */
+	/* bit2-middle button; bit1-right button; bit0-left button. */
 	report_data->button = reg_data->relative_flags & 0x07;
 
 	/* get relative delta X and delta Y. */
 	report_data->rel_deltaX = reg_data->deltax;
-	/* The Y directory of trackpad is the oppsite of Screen. */
+	/* The Y direction of trackpad is opposite of Screen. */
 	report_data->rel_deltaY = -reg_data->deltay;
 
 	/* copy fingers touch data */
@@ -1650,7 +1685,7 @@ static void cyapa_send_mta_event(struct cyapa_i2c *touch,
 
 	/*
 	 * report mouse device data.
-	 * always track the first finger.
+	 * always track the first finger,
 	 * when detached multi-finger touched.
 	 */
 	input_report_key(input, BTN_TOUCH, (report_data->touch_fingers > 0));
@@ -1717,7 +1752,7 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 	return cyapa_handle_input_report_data(touch, &report_data);
 }
 
-/* Control the Device polling rate / Work Handler sleep time */
+/* Control driver polling read rate and work Handler sleep time */
 static unsigned long cyapa_i2c_adjust_delay(struct cyapa_i2c *touch,
 		bool have_data)
 {
@@ -1848,11 +1883,6 @@ static void cyapa_i2c_close(struct input_dev *input)
 
 	if (0 == touch->open_count) {
 		spin_lock_irqsave(&touch->lock, flags);
-		/*
-		 * Since the mouse, wheel, and kbd input_dev all use the same
-		 * open and close routines, only cancel the delayed work routine
-		 * when all there drivers are closed.
-		 */
 		cancel_delayed_work_sync(&touch->dwork);
 		spin_unlock_irqrestore(&touch->lock, flags);
 	}

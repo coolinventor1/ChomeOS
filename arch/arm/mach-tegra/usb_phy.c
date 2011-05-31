@@ -574,7 +574,7 @@ static int ulpi_phy_power_on(struct tegra_usb_phy *phy)
 
 	if (!phy->ulpi_initialized) {
 		gpio_direction_output(config->reset_gpio, 0);
-		msleep(5);
+		udelay(1);
 		gpio_direction_output(config->reset_gpio, 1);
 	}
 
@@ -609,7 +609,13 @@ static int ulpi_phy_power_on(struct tegra_usb_phy *phy)
 
 	if (!phy->ulpi_initialized) {
 		/* Fix VbusInvalid due to floating VBUS */
-		ret = otg_io_write(phy->ulpi, 0x40, 0x08);
+		if (phy->mode == TEGRA_USB_PHY_MODE_HOST) {
+			/* Enable AutoResume to reduce suspend recovery time
+			 * to be less than 1ms, recommented by PHY data sheet.
+			 */
+			ret = otg_io_write(phy->ulpi, 0x50, 0x08);
+		} else
+			ret = otg_io_write(phy->ulpi, 0x40, 0x08);
 		if (ret) {
 			pr_err("%s: ulpi write failed\n", __func__);
 			return ret;

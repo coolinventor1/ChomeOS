@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//6UI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "add MT-B protocol support",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Ts\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "1. Detect MT-B capable firmware:\n    firmware protocol \u003d\u003d CYAPA_GEN2 use MT-A\n    firmware protocol \u003e\u003d CYAPA_GEN3 use MT-B\n2. Process tracking ID reported by MT-B capable firmware\n3. Report input events to user space using MT-B protocol",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Tk\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Why 2* ?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6TY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Is this still used? Or should be removed with gen1 stuff?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6PA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Please document what these fields are.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Pc\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "What exactly is this \"tracking_id\"?\n\nIs it the ID that the firmware uses to track an individual contact?\n\nIs it always a number between 0..CYAPA_MAX_TOUCHES-1?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6O8\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "please document the bits of this field.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Hc\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Does report_data contain a complete list of every contact present on the touchpad?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6P0\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "What do the other 3 bits of finger_btn represent?\nIs the firmware detecting \u0027button zones\u0027?\n\nIf so, then report any button as left button:\n\nreport_data-\u003ebutton \u003d (reg_data-\u003efinger_btn \u0026 0x0f) ? 1 : 0;",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6QE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "parse number of touching fingers",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6HY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Does the _dump_ function support gen3?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6G4\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Why do you need this function?\n\nCan\u0027t you just use the tracking_id as the slotnum?",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Gw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "soltnum \u003d report_data-\u003etouches[i].tracking_id;",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Qo\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "What are you using ABS_MT_TOUCH_MAJOR to report?\n\nIf gen3 does not yet support \"width\", don\u0027t report TOUCH_MAJOR.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6RE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "not needed.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6RM\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Don\u0027t read from a device directly into a struct like this.\nYou will run into endian and alignment issues on different platforms (x86 vs arm).\nRead into a byte array, then parse the byte values and assign to the fields of the struct.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//6Qs\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-05-31T21:28:31Z",
+      "side": 1,
+      "message": "Please don\u0027t announce support for abs_params that you don\u0027t actually support.\nYou can\u0027t \"Reserve\" for future devices.\nWhen future devices add support, the driver can start announcing support for this new abs axis.\nIn fact, that is how user space can tell the difference.",
+      "revId": "b5796dada3da53cf5845937e22ecaeda012d9a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

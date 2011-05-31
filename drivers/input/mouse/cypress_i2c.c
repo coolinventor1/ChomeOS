@@ -225,11 +225,19 @@ struct cyapa_i2c {
 	int physical_size_y;
 };
 
+static unsigned char bl_switch_active[] = {0x00, 0xFF, 0x38,
+		0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+static unsigned char bl_switch_idle[] = {0x00, 0xFF, 0x3B,
+		0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+static unsigned char bl_app_launch[] = {0x00, 0xFF, 0xA5,
+		0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+
 /* global pointer to trackpad touch data structure. */
 static struct cyapa_i2c *global_touch;
 
 static int cyapa_get_query_data(struct cyapa_i2c *touch);
 static int cyapa_i2c_reconfig(struct cyapa_i2c *touch, int boot);
+static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch);
 static void cyapa_get_reg_offset(struct cyapa_i2c *touch);
 static int cyapa_determine_firmware_gen(struct cyapa_i2c *touch);
 static int cyapa_create_input_dev(struct cyapa_i2c *touch);
@@ -617,6 +625,67 @@ static ssize_t cyapa_misc_write(struct file *file, const char __user *usr_buf,
 	return ret;
 }
 
+int cyapa_get_trackpad_run_mode(struct cyapa_i2c *touch,
+		struct cyapa_trackpad_run_mode *run_mode)
+{
+	char status[16];
+	int retry = 5;
+
+	/* reset to unknow status. */
+	run_mode->run_mode = 0xFF;
+	run_mode->bootloader_state = 0xFF;
+
+	do {
+		/* get trackpad status. */
+		memset(status, 0, sizeof(status));
+		if ((cyapa_i2c_reg_read_block(touch, 0, 16, status) != 16)
+			&& (retry >= 0)) {
+			/*
+			 * maybe, firmware is switching its states,
+			 * wait for a moment.
+			 */
+			mdelay(300);
+			continue;
+		}
+
+		/* verify run mode and status. */
+		if ((status[0x00] == 0x8F) && ((status[0x01] & 0x08) == 0x08)
+			&& !((status[0x01] & 0x10) && (status[0x0D] == 0xC0)
+				&& (status[0x0E] == 0xC1)
+				&& (status[0x0F] == 0xC2))) {
+			run_mode->run_mode = CYAPA_OPERATIONAL_MODE;
+			run_mode->bootloader_state = 0xFF;
+
+			return 0;
+		}
+
+		if ((status[0x01] & 0x80) == 0x80) {
+			/* trackpad is busying. */
+			mdelay(300);
+			continue;
+		}
+
+		if ((status[0x01] & 0x10) == 0x10) {
+			run_mode->run_mode = CYAPA_BOOTLOADER_MODE;
+			if ((status[0x02] & 0x20) == 0x20)
+				run_mode->bootloader_state
+					= CYAPA_BOOTLOADER_ACTIVE_STATE;
+			else
+				run_mode->bootloader_state
+					= CYAPA_BOOTLOADER_IDLE_STATE;
+
+			return 0;
+		}
+	} while (retry-- > 0);
+
+	if (retry < 0) {
+		/* firmware may in unknown state. */
+		pr_err("cyapa unknow trackpad firmware state.\n");
+		return -EINVAL;
+	}
+
+	return 0;
+}
 static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		unsigned long arg)
 {
@@ -1417,7 +1486,7 @@ static struct cyapa_i2c *cyapa_i2c_touch_create(struct i2c_client *client)
 	touch->client = client;
 	touch->down_to_polling_mode = false;
 	global_touch = touch;
-	touch->fw_work_mode = CYAPA_STREAM_MODE;
+	touch->fw_work_mode = CYAPA_BOOTLOAD_MODE;
 	touch->misc_open_count = 0;
 	sema_init(&touch->reg_io_sem, 1);
 	spin_lock_init(&touch->miscdev_spinlock);
@@ -1500,11 +1569,69 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 	return retval;
 }
 
+static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
+{
+	int ret;
+	int retry = 15;
+	unsigned long flags;
+	struct cyapa_trackpad_run_mode run_mode;
+
+	do {
+		if (cyapa_get_trackpad_run_mode(touch, &run_mode) < 0) {
+			mdelay(300);
+			continue;
+		}
+
+		if (run_mode.run_mode == CYAPA_OPERATIONAL_MODE) {
+			spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+			touch->fw_work_mode = CYAPA_STREAM_MODE;
+			spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+			break;
+		}
+
+		if ((run_mode.run_mode == CYAPA_BOOTLOADER_MODE)
+			&& (run_mode.bootloader_state
+				== CYAPA_BOOTLOADER_ACTIVE_STATE)) {
+			/* bootloader active state. */
+			ret = cyapa_i2c_reg_write_block(touch, 0,
+				(u8)sizeof(bl_switch_idle), bl_switch_idle);
+
+			if (ret != sizeof(bl_switch_idle))
+				continue;
+
+			/* wait bootloader switching to idle state. */
+			mdelay(300);
+			continue;
+		}
+
+		if ((run_mode.run_mode == CYAPA_BOOTLOADER_MODE)
+			&& (run_mode.bootloader_state
+				== CYAPA_BOOTLOADER_IDLE_STATE)) {
+			/* send command switch to operational mode. */
+			ret = cyapa_i2c_reg_write_block(touch, 0,
+				(u8)sizeof(bl_app_launch), bl_app_launch);
+
+			if (ret != sizeof(bl_app_launch))
+				continue;
+
+			/* wait firmware ready. */
+			mdelay(300);
+			continue;
+		}
+	} while (retry--);
+
+	if (retry < 0)
+		return -EIO;
+
+	return 0;
+}
+
 static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 			       const struct i2c_device_id *dev_id)
 {
 	int retval = 0;
 	struct cyapa_i2c *touch;
+	unsigned long flags;
 
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
 		return -EIO;
@@ -1523,6 +1650,17 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 			goto err_mem_free;
 		}
 	}
+
+	/*
+	 * when firmware waiting in bootloader mode,
+	 * the trackpad is unusable.
+	 * so driver must send commands to make firmware
+	 * switch to operational mode.
+	 */
+	retval = cyapa_check_exit_bootloader(touch);
+	if (retval < 0)
+		pr_warning("cyapa exit bootloader mode failed, %d,"
+			"continue.\n", retval);
 
 	/*
 	 * set irq number for interrupt mode.
@@ -1556,7 +1694,17 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 		pr_warning("IRQ request failed: %d," \
 			"falling back to polling mode.\n", retval);
 
+		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
 		touch->down_to_polling_mode = true;
+		touch->bl_irq_enable = 0;
+		touch->irq_enabled = 0;
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+	} else {
+		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+		touch->down_to_polling_mode = false;
+		touch->bl_irq_enable = 1;
+		touch->irq_enabled = 1;
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 	}
 
 	/*

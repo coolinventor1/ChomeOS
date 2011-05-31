@@ -26,6 +26,7 @@
 #include <linux/uaccess.h>
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
+#include <linux/input/mt.h>
 
 #include <linux/cyapa.h>
 
@@ -51,6 +52,7 @@
 #define CYAPA_TOOL_WIDTH 50
 #define CYAPA_DEFAULT_TOUCH_PRESSURE 50
 #define CYAPA_MT_TOUCH_MAJOR  50
+#define MAX_MT_SLOTS  (2 * MAX_FINGERS)
 
 /* When in IRQ mode read the device every THREAD_IRQ_SLEEP_SECS */
 #define CYAPA_THREAD_IRQ_SLEEP_SECS	2
@@ -105,6 +107,7 @@ struct cyapa_touch {
 	int x;
 	int y;
 	int pressure;
+	int tracking_id;
 };
 
 struct cyapa_gesture {
@@ -127,8 +130,23 @@ struct cyapa_reg_data_gen2 {
 	struct cyapa_gesture gesture[CYAPA_ONE_TIME_GESTURES];
 };
 
+struct cyapa_touch_gen3 {
+	u8 xy;
+	u8 x;
+	u8 y;
+	u8 pressure;
+	u8 tracking_id;
+};
+
+struct cyapa_reg_data_gen3 {
+	u8 device_status;
+	u8 finger_btn;
+	struct cyapa_touch_gen3 touches[CYAPA_MAX_TOUCHES];
+};
+
 union cyapa_reg_data {
 	struct cyapa_reg_data_gen2 gen2_data;
+	struct cyapa_reg_data_gen3 gen3_data;
 };
 
 struct cyapa_report_data {
@@ -145,6 +163,13 @@ struct cyapa_report_data {
 	/* in gen1 and gen2, only 1 gesture will be reported at a time. */
 	int gesture_count;
 	struct cyapa_gesture gestures[CYAPA_ONE_TIME_GESTURES];
+};
+
+
+struct cyapa_mt_slot {
+	struct cyapa_touch contact;
+	bool touch_state;  /* true: is touched, false: not touched. */
+	bool slot_updated;
 };
 
 /* The main device structure */
@@ -174,6 +199,7 @@ struct cyapa_i2c {
 	unsigned short command_base_offset;
 	unsigned short query_base_offset;
 
+	struct cyapa_mt_slot mt_slots[MAX_MT_SLOTS];
 
 	/* read from query data region. */
 	char product_id[16];
@@ -858,7 +884,111 @@ static void cyapa_parse_gen2_data(struct cyapa_i2c *touch,
 	cyapa_dump_report_data(__func__, report_data);
 }
 
-static int cyapa_handle_input_report_data(struct cyapa_i2c *touch,
+static void cyapa_parse_gen3_data(struct cyapa_i2c *touch,
+		struct cyapa_reg_data_gen3 *reg_data,
+		struct cyapa_report_data *report_data)
+{
+	int i;
+	int fingers;
+
+	/* only report left button. */
+	report_data->button = reg_data->finger_btn & 0x01;
+	/* parse finger number touched. */
+	fingers = (reg_data->finger_btn >> 4) & 0x0F;
+	report_data->touch_fingers
+		= (fingers > CYAPA_MAX_TOUCHES) ?
+			CYAPA_MAX_TOUCHES : fingers;
+
+	/* parse data for each touched finger. */
+	for (i = 0; i < report_data->touch_fingers; i++) {
+		report_data->touches[i].x =
+			((reg_data->touches[i].xy & 0xF0) << 4)
+				| reg_data->touches[i].x;
+		report_data->touches[i].y =
+			((reg_data->touches[i].xy & 0x0F) << 8)
+				| reg_data->touches[i].y;
+		report_data->touches[i].pressure
+			= reg_data->touches[i].pressure;
+		report_data->touches[i].tracking_id
+			= reg_data->touches[i].tracking_id;
+	}
+
+	/* DEBUG: dump parsed report data */
+	cyapa_dump_report_data(__func__, report_data);
+}
+
+
+static int cyapa_find_mt_slot(struct cyapa_i2c *touch,
+		struct cyapa_touch *contact)
+{
+	int i;
+	int empty_slot = -1;
+
+	for (i = 0; i < MAX_MT_SLOTS; i++) {
+		if (touch->mt_slots[i].contact.tracking_id == contact->tracking_id
+			&& touch->mt_slots[i].touch_state)
+			return i;
+
+		if (!touch->mt_slots[i].touch_state && empty_slot == -1)
+			empty_slot = i;
+	}
+
+	return empty_slot;
+}
+
+static void cyapa_update_mt_slots(struct cyapa_i2c *touch,
+		struct cyapa_report_data *report_data)
+{
+	int i;
+	int slotnum;
+
+	for (i = 0; i < report_data->touch_fingers; i++) {
+		slotnum = cyapa_find_mt_slot(touch, &report_data->touches[i]);
+		if (slotnum < 0)
+			continue;
+
+		memcpy(&touch->mt_slots[slotnum].contact, &report_data->touches[i],
+				sizeof(struct cyapa_touch));
+		touch->mt_slots[slotnum].slot_updated = true;
+		touch->mt_slots[slotnum].touch_state = true;
+	}
+}
+
+static void cyapa_send_mtb_event(struct cyapa_i2c *touch,
+		struct cyapa_report_data *report_data)
+{
+	int i;
+	struct cyapa_mt_slot *slot;
+	struct input_dev *input = touch->input;
+
+	cyapa_update_mt_slots(touch, report_data);
+
+	for (i = 0; i < MAX_MT_SLOTS; i++) {
+		slot = &touch->mt_slots[i];
+		if (!slot->slot_updated == true)
+			slot->touch_state = false;
+
+		input_mt_slot(input, i);
+		input_mt_report_slot_state(input, MT_TOOL_FINGER, slot->touch_state);
+		if (slot->touch_state) {
+			input_report_abs(input, ABS_MT_POSITION_X, slot->contact.x);
+			input_report_abs(input, ABS_MT_POSITION_Y, slot->contact.y);
+			input_report_abs(input, ABS_MT_TOUCH_MAJOR,
+				slot->contact.pressure > 0 ? CYAPA_MT_TOUCH_MAJOR : 0);
+			input_report_abs(input, ABS_MT_PRESSURE, slot->contact.pressure);
+		}
+		slot->slot_updated = false;
+	}
+
+	input_mt_report_pointer_emulation(input, true);
+	input_sync(input);
+}
+
+/*
+ * for compatible with gen2 and previous firmware
+ * that do not support MT-B protocol
+ */
+static void cyapa_send_mta_event(struct cyapa_i2c *touch,
 		struct cyapa_report_data *report_data)
 {
 	int i;
@@ -894,6 +1024,15 @@ static int cyapa_handle_input_report_data(struct cyapa_i2c *touch,
 	input_report_key(input, BTN_LEFT, report_data->button & 0x01);
 
 	input_sync(input);
+}
+
+static int cyapa_handle_input_report_data(struct cyapa_i2c *touch,
+		struct cyapa_report_data *report_data)
+{
+	if (touch->pdata->gen > CYAPA_GEN2)
+		cyapa_send_mtb_event(touch, report_data);
+	else
+		cyapa_send_mta_event(touch, report_data);
 
 	return report_data->touch_fingers | (report_data->button & 0x01);
 }
@@ -904,13 +1043,18 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 	int read_length = 0;
 	union cyapa_reg_data reg_data;
 	struct cyapa_reg_data_gen2 *gen2_data;
+	struct cyapa_reg_data_gen3 *gen3_data;
 	struct cyapa_report_data report_data;
 
 	memset(&reg_data, 0, sizeof(union cyapa_reg_data));
 
 	/* read register data from trackpad. */
 	gen2_data = &reg_data.gen2_data;
+	gen3_data = &reg_data.gen3_data;
+	if (touch->pdata->gen == CYAPA_GEN2)
 		read_length = (int)sizeof(struct cyapa_reg_data_gen2);
+	else
+		read_length = (int)sizeof(struct cyapa_reg_data_gen3);
 
 	ret_read_size = cyapa_i2c_reg_read_block(touch,
 					DATA_REG_START_OFFSET,
@@ -924,7 +1068,10 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 
 	/* process and parse raw data read from Trackpad. */
 	memset(&report_data, 0, sizeof(struct cyapa_report_data));
+	if (touch->pdata->gen == CYAPA_GEN2)
 		cyapa_parse_gen2_data(touch, gen2_data, &report_data);
+	else
+		cyapa_parse_gen3_data(touch, gen3_data, &report_data);
 
 	/* report data to input subsystem. */
 	return cyapa_handle_input_report_data(touch, &report_data);
@@ -1134,6 +1281,11 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 		0, touch->max_abs_x, 0, 0);
 	input_set_abs_params(input, ABS_MT_POSITION_Y,
 		0, touch->max_abs_y, 0, 0);
+	input_set_abs_params(input, ABS_MT_PRESSURE, 0, 255, 0, 0);
+	if (touch->pdata->gen > CYAPA_GEN2)
+		retval = input_mt_init_slots(input, MAX_MT_SLOTS);
+	if (retval < 0)
+		return retval;
 
 	__set_bit(EV_KEY, input->evbit);
 	__set_bit(BTN_TOUCH, input->keybit);
@@ -1143,8 +1295,6 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 	__set_bit(BTN_TOOL_QUADTAP, input->keybit);
 
 	__set_bit(BTN_LEFT, input->keybit);
-
-	input_set_events_per_packet(input, 60);
 
 	/* Register the device in input subsystem */
 	retval = input_register_device(touch->input);
@@ -1233,6 +1383,8 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 err_mem_free:
 	/* release previous allocated input_dev instances. */
 	if (touch->input) {
+		if (touch->input->mt)
+			input_mt_destroy_slots(touch->input);
 		input_free_device(touch->input);
 		touch->input = NULL;
 	}
@@ -1250,8 +1402,11 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 	if (touch->down_to_polling_mode == false)
 		free_irq(client->irq, touch);
 
-	if (touch->input)
+	if (touch->input) {
+		if (touch->input->mt)
+			input_mt_destroy_slots(touch->input);
 		input_unregister_device(touch->input);
+	}
 	kfree(touch);
 	global_touch = NULL;
 

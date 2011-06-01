@@ -574,7 +574,7 @@ static int ulpi_phy_power_on(struct tegra_usb_phy *phy)
 
 	if (!phy->ulpi_initialized) {
 		gpio_direction_output(config->reset_gpio, 0);
-		msleep(5);
+		udelay(1);
 		gpio_direction_output(config->reset_gpio, 1);
 	}
 

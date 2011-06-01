@@ -42,8 +42,10 @@
 #include <mach/pinmux-t2.h>
 #include <mach/kbc.h>
 #include <mach/suspend.h>
+#include <mach/system.h>
 #include <mach/seaboard_audio.h>
 
+#include <asm/cacheflush.h>
 #include <asm/mach-types.h>
 #include <asm/mach/arch.h>
 
@@ -53,7 +55,10 @@
 #include "devices.h"
 #include "gpio-names.h"
 
+extern void setup_mm_for_reboot(int);
 extern void tegra_throttling_enable(bool);
+
+static void (*legacy_arm_pm_restart)(char mode, const char *cmd);
 
 static struct plat_serial8250_port debug_uart_platform_data[] = {
 	{
@@ -869,6 +874,48 @@ static void __init tegra_seaboard_init(void)
 	seaboard_sensors_init();
 }
 
+/* Architecture-specific restart for Kaen and other boards, where a GPIO line
+ * is used to reset CPU and TPM together.
+ *
+ * Most of this function mimicks arm_machine_restart in process.c.  On boards
+ * that don't implement the reset hardware we fall back to the old method.
+ */
+static void kaen_machine_restart(char mode, const char *cmd)
+{
+	/* Disable interrupts first */
+	local_irq_disable();
+	local_fiq_disable();
+
+	/*
+	 * Tell the mm system that we are going to reboot -
+	 * we may need it to insert some 1:1 mappings so that
+	 * soft boot works.
+	 */
+	setup_mm_for_reboot(mode);
+
+	/* We must flush the L2 cache for preserved / kcrashmem */
+	outer_flush_all();
+
+	/* Clean and invalidate caches */
+	flush_cache_all();
+
+	/* Turn off caching */
+	cpu_proc_fin();
+
+	/* Push out any further dirty data, and ensure cache is empty */
+	flush_cache_all();
+
+	/* First, try rebooting by resetting CPU and TPM via GPIO */
+	if (gpio_request(TEGRA_GPIO_RESET, "restart")) {
+		printk("restart: GPIO request failed\n");
+	} else {
+		printk("restart: issuing GPIO reset\n");
+		gpio_direction_output(TEGRA_GPIO_RESET, 0);
+	}
+	printk("restart: GPIO reset failed, trying legacy reboot\n");
+	legacy_arm_pm_restart(mode, cmd);
+}
+
 static void __init tegra_kaen_init(void)
 {
 	struct clk *c, *p;
@@ -909,6 +956,8 @@ static void __init tegra_kaen_init(void)
 	seaboard_i2c_init();
 
 	kaen_sensors_init();
+	legacy_arm_pm_restart = arm_pm_restart;
+	arm_pm_restart = kaen_machine_restart;
 }
 
 static void __init tegra_aebl_init(void)

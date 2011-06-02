@@ -22,13 +22,14 @@
 #include <linux/clk.h>
 #include <linux/mtd/mtd.h>
 #include <linux/mtd/partitions.h>
-#include <linux/dma-mapping.h>
 #include <linux/fsl_devices.h>
+#include <linux/dma-mapping.h>
 #include <linux/pda_power.h>
 #include <linux/io.h>
 #include <linux/gpio.h>
 #include <linux/i2c.h>
 #include <linux/i2c-tegra.h>
+#include <linux/delay.h>
 #include <linux/platform_data/tegra_usb.h>
 
 #include <sound/wm8903.h>
@@ -39,13 +40,16 @@
 #include <asm/setup.h>
 
 #include <mach/harmony_audio.h>
+#include <mach/i2s.h>
 #include <mach/iomap.h>
 #include <mach/irqs.h>
 #include <mach/sdhci.h>
 #include <mach/nand.h>
 #include <mach/pinmux.h>
 #include <mach/pinmux-t2.h>
+#include <mach/kbc.h>
 #include <mach/suspend.h>
+#include <mach/clk.h>
 #include <mach/usb_phy.h>
 
 #include "board.h"
@@ -53,6 +57,30 @@
 #include "clock.h"
 #include "devices.h"
 #include "gpio-names.h"
+
+/* NVidia bootloader tags */
+#define ATAG_NVIDIA		0x41000801
+
+#define ATAG_NVIDIA_RM			0x1
+#define ATAG_NVIDIA_DISPLAY		0x2
+#define ATAG_NVIDIA_FRAMEBUFFER		0x3
+#define ATAG_NVIDIA_CHIPSHMOO		0x4
+#define ATAG_NVIDIA_CHIPSHMOOPHYS	0x5
+#define ATAG_NVIDIA_PRESERVED_MEM_0	0x10000
+#define ATAG_NVIDIA_PRESERVED_MEM_N	2
+#define ATAG_NVIDIA_FORCE_32		0x7fffffff
+
+struct tag_tegra {
+	__u32 bootarg_key;
+	__u32 bootarg_len;
+	char bootarg[1];
+};
+
+static int __init parse_tag_nvidia(const struct tag *tag)
+{
+	return 0;
+}
+__tagtable(ATAG_NVIDIA, parse_tag_nvidia);
 
 static struct tegra_utmip_config utmi_phy_config = {
 	.hssync_start_delay = 0,
@@ -109,6 +137,8 @@ static struct tegra_nand_chip_parms nand_chip_parms[] = {
 	},
 };
 
+/* FIXME: Should honor partition layout: i.e. parse MBR etc ...
+ */
 /* Current layout is:
  *
  * BCT @ 0 (0x300000)        -- boot config table
@@ -314,6 +344,7 @@ static struct platform_device *harmony_devices[] __initdata = {
 	&tegra_nand_device,
 	&tegra_gart_device,
 	&pda_power_device,
+
 	&tegra_sdhci_device1,
 	&tegra_sdhci_device2,
 	&tegra_sdhci_device4,
@@ -427,6 +458,49 @@ static __initdata struct tegra_clk_init_table harmony_clk_init_table[] = {
 	{ NULL,		NULL,		0,		0},
 };
 
+static struct tegra_kbc_wake_key harmony_wake_cfg[] = {
+	[0] = {
+		.row = 1,
+		.col = 7,
+	},
+	[1] = {
+		.row = 15,
+		.col = 0,
+	},
+};
+
+static struct tegra_kbc_platform_data harmony_kbc_platform_data = {
+	.debounce_cnt = 2,
+	.repeat_cnt = 5 * 32,
+	.use_ghost_filter = true,
+	.wake_cnt = ARRAY_SIZE(harmony_wake_cfg),
+	.wake_cfg = harmony_wake_cfg,
+};
+
+static void harmony_kbc_init(void)
+{
+	struct tegra_kbc_platform_data *data = &harmony_kbc_platform_data;
+	int i, j;
+
+	BUG_ON((KBC_MAX_ROW + KBC_MAX_COL) > KBC_MAX_GPIO);
+	/*
+	 * Setup the pin configuration information.
+	 */
+	for (i = 0; i < KBC_MAX_ROW; i++) {
+		data->pin_cfg[i].num = i;
+		data->pin_cfg[i].is_row = true;
+	}
+
+	for (j = 0; j < KBC_MAX_COL; j++) {
+		data->pin_cfg[i + j].num = j;
+		data->pin_cfg[i + j].is_row = false;
+	}
+
+	tegra_kbc_device.dev.platform_data = data;
+
+	platform_device_register(&tegra_kbc_device);
+}
+
 static struct tegra_sdhci_platform_data sdhci_pdata1 = {
 	.cd_gpio	= -1,
 	.wp_gpio	= -1,
@@ -475,10 +549,13 @@ static void __init tegra_harmony_init(void)
 	harmony_regulator_init();
 	harmony_panel_init();
 	harmony_i2c_init();
+	harmony_kbc_init();
 }
 
 MACHINE_START(HARMONY, "harmony")
 	.boot_params  = 0x00000100,
+	.phys_io        = IO_APB_PHYS,
+	.io_pg_offst    = ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.fixup		= tegra_harmony_fixup,
 	.map_io         = tegra_map_common_io,
 	.init_early	= tegra_init_early,

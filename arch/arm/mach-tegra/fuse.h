@@ -44,6 +44,7 @@ extern int tegra_cpu_process_id;
 extern int tegra_core_process_id;
 extern u64 tegra_chip_uid;
 
+unsigned int tegra_spare_fuse(int bit);
 void tegra_init_fuse(void);
 u32 tegra_fuse_readl(unsigned long offset);
 void tegra_fuse_writel(u32 value, unsigned long offset);

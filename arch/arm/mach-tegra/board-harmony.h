@@ -19,6 +19,10 @@
 
 #define HARMONY_GPIO_TPS6586X(_x_)	(TEGRA_NR_GPIOS + (_x_))
 #define HARMONY_GPIO_WM8903(_x_)	(HARMONY_GPIO_TPS6586X(4) + (_x_))
+#define TPS_GPIO_BASE			TEGRA_NR_GPIOS
+
+#define TEGRA_CAMERA_GPIO_PMU		(TPS_GPIO_BASE + 1)
+#define TPS_GPIO_WWAN_PWR		(TPS_GPIO_BASE + 2)
 
 #define TEGRA_GPIO_SD2_CD		TEGRA_GPIO_PI5
 #define TEGRA_GPIO_SD2_WP		TEGRA_GPIO_PH1
@@ -39,8 +43,8 @@
 #define TEGRA_GPIO_EN_VDD_PNL		TEGRA_GPIO_PC6
 #define TEGRA_GPIO_HDMI_HPD		TEGRA_GPIO_PN7
 
-void harmony_pinmux_init(void);
-int harmony_regulator_init(void);
-int harmony_panel_init(void);
+extern void harmony_pinmux_init(void);
+extern int harmony_regulator_init(void);
+extern int harmony_panel_init(void);
 
-#endif
+#endif /* _MACH_TEGRA_BOARD_HARMONY_H */

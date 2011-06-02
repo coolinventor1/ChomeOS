@@ -2,7 +2,7 @@
  * EHCI-compliant USB host controller driver for NVIDIA Tegra SoCs
  *
  * Copyright (C) 2010 Google, Inc.
- * Copyright (C) 2009 NVIDIA Corporation
+ * Copyright (C) 2009 - 2011 NVIDIA Corporation
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -22,8 +22,21 @@
 #include <linux/irq.h>
 #include <linux/usb/otg.h>
 #include <mach/usb_phy.h>
+#include <mach/iomap.h>
+
+#define TEGRA_USB_PORTSC_PHCD			(1 << 23)
+
+#define TEGRA_USB_SUSP_CTRL_OFFSET		0x400
+#define TEGRA_USB_SUSP_CLR			(1 << 5)
+#define TEGRA_USB_PHY_CLK_VALID			(1 << 7)
+#define TEGRA_USB_SRT				(1 << 25)
+
+#define TEGRA_LVL2_CLK_GATE_OVRB		0xfc
+#define TEGRA_USB2_CLK_OVR_ON			(1 << 10)
 
 #define TEGRA_USB_DMA_ALIGN 32
+
+#define STS_SRI	(1<<7)	/*	SOF Recieved	*/
 
 struct tegra_ehci_hcd {
 	struct ehci_hcd *ehci;
@@ -35,6 +48,7 @@ struct tegra_ehci_hcd {
 	int bus_suspended;
 	int port_resuming;
 	int power_down_on_bus_suspend;
+	struct delayed_work work;
 	enum tegra_usb_phy_port_speed port_speed;
 };
 
@@ -58,66 +72,6 @@ static void tegra_ehci_power_down(struct usb_hcd *hcd)
 	clk_disable(tegra->emc_clk);
 }
 
-static int tegra_ehci_internal_port_reset(
-	struct ehci_hcd	*ehci,
-	u32 __iomem	*portsc_reg
-)
-{
-	u32		temp;
-	unsigned long	flags;
-	int		retval = 0;
-	int		i, tries;
-	u32		saved_usbintr;
-
-	spin_lock_irqsave(&ehci->lock, flags);
-	saved_usbintr = ehci_readl(ehci, &ehci->regs->intr_enable);
-	/* disable USB interrupt */
-	ehci_writel(ehci, 0, &ehci->regs->intr_enable);
-	spin_unlock_irqrestore(&ehci->lock, flags);
-
-	/* Here we have to do Port Reset at most twice for
-	 * Port Enable bit to be set.
-	 */
-	for (i = 0; i < 2; i++) {
-		temp = ehci_readl(ehci, portsc_reg);
-		temp |= PORT_RESET;
-		ehci_writel(ehci, temp, portsc_reg);
-		mdelay(10);
-		temp &= ~PORT_RESET;
-		ehci_writel(ehci, temp, portsc_reg);
-		mdelay(1);
-		tries = 100;
-		do {
-			mdelay(1);
-			/* Up to this point, Port Enable bit is
-			 * expected to be set after 2 ms waiting.
-			 * USB1 usually takes extra 45 ms, for safety
-			 * , we take 100 ms as timeout.
-			 */
-			temp = ehci_readl(ehci, portsc_reg);
-		} while (!(temp & PORT_PE) && tries--);
-		if (temp & PORT_PE)
-			break;
-	}
-	if (i == 2)
-		retval = -ETIMEDOUT;
-
-	/* Clear Connect Status Change bit if it's set.
-	 * We can't clear PORT_PEC. It will also cause PORT_PE to be cleared.
-	 */
-	if (temp & PORT_CSC)
-		ehci_writel(ehci, PORT_CSC, portsc_reg);
-
-	/* Write to clear any interrupt status bits that might be set
-	 * during port reset. */
-	temp = ehci_readl(ehci, &ehci->regs->status);
-	ehci_writel(ehci, temp, &ehci->regs->status);
-
-	/* restore original interrupt enable bits */
-	ehci_writel(ehci, saved_usbintr, &ehci->regs->intr_enable);
-	return retval;
-}
-
 static int tegra_ehci_hub_control(
 	struct usb_hcd	*hcd,
 	u16		typeReq,
@@ -128,11 +82,18 @@ static int tegra_ehci_hub_control(
 )
 {
 	struct ehci_hcd	*ehci = hcd_to_ehci(hcd);
-	struct tegra_ehci_hcd *tegra = dev_get_drvdata(hcd->self.controller);
+	int		ports = HCS_N_PORTS(ehci->hcs_params);
+	u32		temp, status;
 	u32 __iomem	*status_reg;
-	u32		temp;
+	u32		usbsts_reg;
 	unsigned long	flags;
 	int		retval = 0;
+	unsigned	selector;
+	struct		tegra_ehci_hcd *tegra =
+				dev_get_drvdata(hcd->self.controller);
+	bool		hsic = false;
+
+	hsic = (tegra->phy->usb_phy_type == TEGRA_USB_PHY_TYPE_HSIC);
 
 	status_reg = &ehci->regs->port_status[(wIndex & 0xff) - 1];
 
@@ -147,18 +108,15 @@ static int tegra_ehci_hub_control(
 		temp = ehci_readl(ehci, status_reg) & ~PORT_RWC_BITS;
 		ehci_writel(ehci, temp & ~PORT_PE, status_reg);
 		goto done;
-	}
-
-	else if (typeReq == GetPortStatus) {
+	} else if (typeReq == GetPortStatus) {
 		temp = ehci_readl(ehci, status_reg);
 		if (tegra->port_resuming && !(temp & PORT_SUSPEND)) {
 			/* Resume completed, re-enable disconnect detection */
 			tegra->port_resuming = 0;
 			tegra_usb_phy_postresume(tegra->phy);
 		}
-	}
-
-	else if (typeReq == SetPortFeature && wValue == USB_PORT_FEAT_SUSPEND) {
+	} else if ((typeReq == SetPortFeature) &&
+		   (wValue == USB_PORT_FEAT_SUSPEND)) {
 		temp = ehci_readl(ehci, status_reg);
 		if ((temp & PORT_PE) == 0 || (temp & PORT_RESET) != 0) {
 			retval = -EPIPE;
@@ -179,13 +137,6 @@ static int tegra_ehci_hub_control(
 
 		set_bit((wIndex & 0xff) - 1, &ehci->suspended_ports);
 		goto done;
-	}
-
-	/* For USB1 port we need to issue Port Reset twice internally */
-	if (tegra->phy->instance == 0 &&
-	   (typeReq == SetPortFeature && wValue == USB_PORT_FEAT_RESET)) {
-		spin_unlock_irqrestore(&ehci->lock, flags);
-		return tegra_ehci_internal_port_reset(ehci, status_reg);
 	}
 
 	/*
@@ -211,6 +162,28 @@ static int tegra_ehci_hub_control(
 
 		ehci->reset_done[wIndex-1] = jiffies + msecs_to_jiffies(25);
 
+		ehci_dbg(ehci, "%s:USBSTS = 0x%x", __func__,
+			ehci_readl(ehci, &ehci->regs->status));
+		usbsts_reg = ehci_readl(ehci, &ehci->regs->status);
+		ehci_writel(ehci, usbsts_reg, &ehci->regs->status);
+		usbsts_reg = ehci_readl(ehci, &ehci->regs->status);
+		udelay(20);
+
+		if (handshake(ehci, &ehci->regs->status,
+				STS_SRI, STS_SRI, 2000))
+			pr_err("%s: timeout set for STS_SRI\n", __func__);
+
+		usbsts_reg = ehci_readl(ehci, &ehci->regs->status);
+		ehci_writel(ehci, usbsts_reg, &ehci->regs->status);
+
+		if (handshake(ehci, &ehci->regs->status, STS_SRI, 0, 2000))
+			pr_err("%s: timeout clear STS_SRI\n", __func__);
+
+		if (handshake(ehci, &ehci->regs->status,
+				STS_SRI, STS_SRI, 2000))
+			pr_err("%s: timeout set STS_SRI\n", __func__);
+
+		udelay(20);
 		temp &= ~(PORT_RWC_BITS | PORT_WAKE_BITS);
 		/* start resume signalling */
 		ehci_writel(ehci, temp | PORT_RESUME, status_reg);
@@ -231,6 +204,77 @@ static int tegra_ehci_hub_control(
 		goto done;
 	}
 
+	/* Handle port reset here */
+#ifdef CONFIG_ARCH_TEGRA_2x_SOC
+	if ((hsic) && (typeReq == SetPortFeature) &&
+		((wValue == USB_PORT_FEAT_RESET) ||
+		 (wValue == USB_PORT_FEAT_POWER))) {
+#else
+	if ((hsic) && (typeReq == SetPortFeature) &&
+		(wValue == USB_PORT_FEAT_POWER)) {
+#endif
+		selector = wIndex >> 8;
+		wIndex &= 0xff;
+		if (!wIndex || wIndex > ports) {
+			retval = -EPIPE;
+			goto done;
+		}
+		wIndex--;
+		status = 0;
+		temp = ehci_readl(ehci, status_reg);
+		if (temp & PORT_OWNER)
+			goto done;
+		temp &= ~PORT_RWC_BITS;
+
+		switch (wValue) {
+#ifdef CONFIG_ARCH_TEGRA_2x_SOC
+		case USB_PORT_FEAT_RESET:
+		{
+			if (temp & PORT_RESUME) {
+				retval = -EPIPE;
+				goto done;
+			}
+			/* line status bits may report this as low speed,
+			* which can be fine if this root hub has a
+			* transaction translator built in.
+			*/
+			if (((temp & (PORT_PE|PORT_CONNECT)) == PORT_CONNECT)
+					&& !ehci_is_TDI(ehci) &&
+					PORT_USB11(temp)) {
+				ehci_dbg(ehci,
+					"port %d low speed --> companion\n",
+					wIndex + 1);
+				temp |= PORT_OWNER;
+				ehci_writel(ehci, temp, status_reg);
+			} else {
+				ehci_vdbg(ehci, "port %d reset\n", wIndex + 1);
+				temp &= ~PORT_PE;
+				/*
+				* caller must wait, then call GetPortStatus
+				* usb 2.0 spec says 50 ms resets on root
+				*/
+				ehci->reset_done[wIndex] =
+					jiffies + msecs_to_jiffies(50);
+				ehci_writel(ehci, temp, status_reg);
+				if (hsic && (wIndex == 0))
+					tegra_usb_phy_bus_reset(tegra->phy);
+			}
+
+			break;
+		}
+#endif
+		case USB_PORT_FEAT_POWER:
+		{
+			if (HCS_PPC(ehci->hcs_params))
+				ehci_writel(ehci, temp|PORT_POWER, status_reg);
+			if (hsic && (wIndex == 0))
+				tegra_usb_phy_bus_connect(tegra->phy);
+			break;
+		}
+		}
+		goto done;
+	}
+
 	spin_unlock_irqrestore(&ehci->lock, flags);
 
 	/* Handle the hub control events here */
@@ -243,8 +287,11 @@ done:
 static void tegra_ehci_restart(struct usb_hcd *hcd)
 {
 	struct ehci_hcd *ehci = hcd_to_ehci(hcd);
+	struct tegra_ehci_hcd *tegra = dev_get_drvdata(hcd->self.controller);
+	unsigned int temp;
 
 	ehci_reset(ehci);
+	tegra_ehci_post_reset(tegra->phy);
 
 	/* setup the frame list and Async q heads */
 	ehci_writel(ehci, ehci->periodic_dma, &ehci->regs->frame_list);
@@ -254,38 +301,21 @@ static void tegra_ehci_restart(struct usb_hcd *hcd)
 	ehci->command |= CMD_RUN;
 	ehci_writel(ehci, ehci->command, &ehci->regs->command);
 
+	/* Enable the root Port Power */
+	if (HCS_PPC(ehci->hcs_params)) {
+		temp = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		ehci_writel(ehci, temp|PORT_POWER, &ehci->regs->port_status[0]);
+	}
+
 	down_write(&ehci_cf_port_reset_rwsem);
+	hcd->state = HC_STATE_RUNNING;
 	ehci_writel(ehci, FLAG_CF, &ehci->regs->configured_flag);
 	/* flush posted writes */
 	ehci_readl(ehci, &ehci->regs->command);
 	up_write(&ehci_cf_port_reset_rwsem);
-}
 
-/*
- * Force HC to halt state from unknown (EHCI spec section 2.3)
- *
- * Copied from ehci_halt of "ehci-hcd.c".
- * In order for Wake-on-Connect interrupt to work, we remove code that clears
- * USB Interrupt (USBINTR) Enable register.
- * We don't clear CONFIGFLAG (&hcd->flags) register as well in order
- * to keep port routing to current host controller for next hot-plug
- * event to be detected.
- */
-static int tegra_ehci_halt(struct ehci_hcd *ehci)
-{
-	u32 temp = ehci_readl(ehci, &ehci->regs->status);
-
-	if (ehci_is_TDI(ehci) && tdi_in_host_mode(ehci) == 0)
-		return 0;
-
-	if ((temp & STS_HALT) != 0)
-		return 0;
-
-	temp = ehci_readl(ehci, &ehci->regs->command);
-	temp &= ~CMD_RUN;
-	ehci_writel(ehci, temp, &ehci->regs->command);
-	return handshake(ehci, &ehci->regs->status,
-		STS_HALT, STS_HALT, 16 * 125);
+	/* Turn On Interrupts */
+	ehci_writel(ehci, INTR_MASK, &ehci->regs->intr_enable);
 }
 
 static int tegra_usb_suspend(struct usb_hcd *hcd)
@@ -293,12 +323,15 @@ static int tegra_usb_suspend(struct usb_hcd *hcd)
 	struct tegra_ehci_hcd *tegra = dev_get_drvdata(hcd->self.controller);
 	struct ehci_regs __iomem *hw = tegra->ehci->regs;
 	unsigned long flags;
+	int hsic = 0;
+
+	hsic = (tegra->phy->usb_phy_type == TEGRA_USB_PHY_TYPE_HSIC);
 
 	spin_lock_irqsave(&tegra->ehci->lock, flags);
 
 	tegra->port_speed = (readl(&hw->port_status[0]) >> 26) & 0x3;
-
-	tegra_ehci_halt(tegra->ehci);
+	ehci_halt(tegra->ehci);
+	clear_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
 
 	spin_unlock_irqrestore(&tegra->ehci->lock, flags);
 
@@ -309,9 +342,13 @@ static int tegra_usb_suspend(struct usb_hcd *hcd)
 static int tegra_usb_resume(struct usb_hcd *hcd)
 {
 	struct tegra_ehci_hcd *tegra = dev_get_drvdata(hcd->self.controller);
+	struct usb_device *udev = hcd->self.root_hub;
 	struct ehci_hcd	*ehci = hcd_to_ehci(hcd);
 	struct ehci_regs __iomem *hw = ehci->regs;
 	unsigned long val;
+	int hsic = 0;
+
+	hsic = (tegra->phy->usb_phy_type == TEGRA_USB_PHY_TYPE_HSIC);
 
 	set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
 	tegra_ehci_power_up(hcd);
@@ -397,8 +434,19 @@ static int tegra_usb_resume(struct usb_hcd *hcd)
 restart:
 	if (tegra->port_speed <= TEGRA_USB_PHY_PORT_SPEED_HIGH)
 		tegra_ehci_phy_restore_end(tegra->phy);
+	if (hsic) {
+		val = readl(&hw->port_status[0]);
+		if (!((val & PORT_POWER) && (val & PORT_PE))) {
+			tegra_ehci_restart(hcd);
+			usb_set_device_state(udev, USB_STATE_CONFIGURED);
+		}
+		tegra_usb_phy_bus_idle(tegra->phy);
+		if (!tegra_usb_phy_is_device_connected(tegra->phy))
+			schedule_delayed_work(&tegra->work, 50);
+	} else {
+		tegra_ehci_restart(hcd);
+	}
 
-	tegra_ehci_restart(hcd);
 	return 0;
 }
 
@@ -412,11 +460,15 @@ static void tegra_ehci_shutdown(struct usb_hcd *hcd)
 		tegra_ehci_power_up(hcd);
 
 	ehci_shutdown(hcd);
+
+	/* we are ready to shut down, powerdown the phy */
+	tegra_ehci_power_down(hcd);
 }
 
 static int tegra_ehci_setup(struct usb_hcd *hcd)
 {
 	struct ehci_hcd *ehci = hcd_to_ehci(hcd);
+	struct tegra_ehci_hcd *tegra = dev_get_drvdata(hcd->self.controller);
 	int retval;
 
 	/* EHCI registers start at offset 0x100 */
@@ -430,9 +482,14 @@ static int tegra_ehci_setup(struct usb_hcd *hcd)
 	/* cache this readonly data; minimize chip reads */
 	ehci->hcs_params = readl(&ehci->caps->hcs_params);
 
+#ifndef CONFIG_ARCH_TEGRA_2x_SOC
+	ehci->has_hostpc = 1;
+#endif
+
 	/* switch to host mode */
 	hcd->has_tt = 1;
 	ehci_reset(ehci);
+	tegra_ehci_post_reset(tegra->phy);
 
 	retval = ehci_halt(ehci);
 	if (retval)
@@ -460,7 +517,6 @@ static int tegra_ehci_bus_suspend(struct usb_hcd *hcd)
 		tegra_usb_suspend(hcd);
 		tegra->bus_suspended = 1;
 	}
-
 	return error_status;
 }
 
@@ -565,6 +621,169 @@ static void tegra_ehci_unmap_urb_for_dma(struct usb_hcd *hcd, struct urb *urb)
 	free_temp_buffer(urb);
 }
 
+static void tegra_hsic_connection_work(struct work_struct *work)
+{
+	struct tegra_ehci_hcd *tegra =
+		container_of(work, struct tegra_ehci_hcd, work.work);
+	if (tegra_usb_phy_is_device_connected(tegra->phy)) {
+		cancel_delayed_work(&tegra->work);
+		return;
+	}
+	schedule_delayed_work(&tegra->work, jiffies + msecs_to_jiffies(50));
+	return;
+}
+
+#ifdef CONFIG_USB_EHCI_ONOFF_FEATURE
+/* Stored ehci handle for hsic insatnce */
+struct usb_hcd *ehci_handle;
+int ehci_tegra_irq;
+
+static ssize_t show_ehci_power(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "EHCI Power %s\n", (ehci_handle) ? "on" : "off");
+}
+
+static ssize_t store_ehci_power(struct device *dev,
+		struct device_attribute *attr,
+		const char *buf, size_t count)
+{
+	int power_on;
+	int retval;
+	struct tegra_ehci_hcd *tegra = dev_get_drvdata(dev);
+	struct usb_hcd *hcd = ehci_to_hcd(tegra->ehci);
+
+	if (sscanf(buf, "%d", &power_on) != 1)
+		return -EINVAL;
+
+	if (power_on == 0 && ehci_handle != NULL) {
+		usb_remove_hcd(hcd);
+		tegra_ehci_power_down(hcd);
+		ehci_handle = NULL;
+	} else if (power_on == 1) {
+		if (ehci_handle)
+			usb_remove_hcd(hcd);
+		tegra_ehci_power_up(hcd);
+		retval = usb_add_hcd(hcd, ehci_tegra_irq,
+					IRQF_DISABLED | IRQF_SHARED);
+		if (retval < 0)
+			printk(KERN_ERR "power_on error\n");
+		ehci_handle = hcd;
+	}
+
+	return count;
+}
+
+static DEVICE_ATTR(ehci_power, S_IRUSR | S_IRGRP | S_IWUSR | S_IWGRP,
+		show_ehci_power, store_ehci_power);
+
+static inline int create_ehci_sys_file(struct ehci_hcd *ehci)
+{
+	return device_create_file(ehci_to_hcd(ehci)->self.controller,
+							&dev_attr_ehci_power);
+}
+
+static inline void remove_ehci_sys_file(struct ehci_hcd *ehci)
+{
+	device_remove_file(ehci_to_hcd(ehci)->self.controller,
+						&dev_attr_ehci_power);
+}
+
+static int ehci_tegra_wait_register(void __iomem *reg, u32 mask, u32 result)
+{
+	unsigned long timeout = 50000;
+
+	do {
+		if ((readl(reg) & mask) == result)
+			return 0;
+		udelay(1);
+		timeout--;
+	} while (timeout);
+	return -1;
+}
+
+
+void tegra_ehci_recover_rx_error(void)
+{
+	struct ehci_hcd *ehci;
+	unsigned long val;
+	struct usb_hcd *hcd = ehci_handle;
+
+	if (hcd) {
+		ehci  = hcd_to_ehci(ehci_handle);
+		pr_info("{ RX_ERR_HANDLING_START\n");
+		/* (0) set CLK_RST_..._LVL2_CLK_GATE_OVRB_0 USB2_CLK_OVR_ON = 1
+		 */
+		val = readl((IO_ADDRESS(TEGRA_CLK_RESET_BASE) +
+				TEGRA_LVL2_CLK_GATE_OVRB));
+		val |= TEGRA_USB2_CLK_OVR_ON;
+		writel(val, (IO_ADDRESS(TEGRA_CLK_RESET_BASE) +
+				TEGRA_LVL2_CLK_GATE_OVRB));
+		/* (1) set PORTSC SUSP = 1 */
+		val = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		ehci_writel(ehci, val|PORT_SUSPEND,
+				&ehci->regs->port_status[0]);
+		/* (2) wait until PORTSC SUSP = 1 */
+		if (handshake(ehci, &ehci->regs->port_status[0], PORT_SUSPEND,
+							PORT_SUSPEND, 5000)) {
+			pr_err("%s: timeout waiting for PORT_SUSPEND = 1\n",
+					__func__);
+			return;
+		}
+		/* (3) set PORTSC PHCD = 1 */
+		val = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		ehci_writel(ehci, val | TEGRA_USB_PORTSC_PHCD,
+				&ehci->regs->port_status[0]);
+		/* (4) wait until SUSP_CTRL PHY_VALID = 0 */
+		if (ehci_tegra_wait_register(
+				hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET,
+				TEGRA_USB_PHY_CLK_VALID, 0) < 0) {
+			pr_err("%s: TEGRA_USB_PHY_CLK_VALID = 0 timeout\n",
+					__func__);
+			return;
+		}
+		/* (5) set SUSP_CTRL SUSP_CLR = 1 */
+		val = readl(hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET);
+		writel((val | TEGRA_USB_SUSP_CLR),
+			(hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET));
+		/* (6) set SUSP_CTRL SUSP_CLR = 0 */
+		val = readl(hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET);
+		val &= ~(TEGRA_USB_SUSP_CLR);
+		writel(val, (hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET));
+		/* (7) wait until SUSP_CTRL PHY_VALID = 1 */
+		if (ehci_tegra_wait_register(
+			hcd->regs + TEGRA_USB_SUSP_CTRL_OFFSET,
+			TEGRA_USB_PHY_CLK_VALID, TEGRA_USB_PHY_CLK_VALID) < 0) {
+			pr_err("%s: TEGRA_USB_PHY_CLK_VALID = 1 timeout\n",
+					__func__);
+			return;
+		}
+		/* (8) set PORTSC SRT = 1 */
+		val = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		ehci_writel(ehci, val | TEGRA_USB_SRT,
+				&ehci->regs->port_status[0]);
+		/* (9) set PORTSC FPR = 1 */
+		val = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		ehci_writel(ehci, val | PORT_RESUME,
+				&ehci->regs->port_status[0]);
+		/* (10) wait until PORTSC FPR = 0 */
+		if (handshake(ehci, &ehci->regs->port_status[0], PORT_RESUME,
+								0, 5000)) {
+			pr_err("%s: PORT_RESUME = 1 timeout\n", __func__);
+			return;
+		}
+		/* (11) set PORTSC SRT = 0 */
+		val = ehci_readl(ehci, &ehci->regs->port_status[0]);
+		val &= ~(TEGRA_USB_SRT);
+		ehci_writel(ehci, val, &ehci->regs->port_status[0]);
+		pr_info("}\n");
+	}
+}
+EXPORT_SYMBOL(tegra_ehci_recover_rx_error);
+
+#endif
+
 static const struct hc_driver tegra_ehci_hc_driver = {
 	.description		= hcd_name,
 	.product_desc		= "Tegra EHCI Host Controller",
@@ -645,7 +864,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 	}
 
 	clk_enable(tegra->emc_clk);
-	clk_set_rate(tegra->emc_clk, 400000000);
+	clk_set_rate(tegra->emc_clk, 300000000);
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!res) {
@@ -662,8 +881,10 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		goto fail_io;
 	}
 
+	INIT_DELAYED_WORK(&tegra->work, tegra_hsic_connection_work);
+
 	tegra->phy = tegra_usb_phy_open(instance, hcd->regs, pdata->phy_config,
-						TEGRA_USB_PHY_MODE_HOST);
+				TEGRA_USB_PHY_MODE_HOST, pdata->phy_type);
 	if (IS_ERR(tegra->phy)) {
 		dev_err(&pdev->dev, "Failed to open USB phy\n");
 		err = -ENXIO;
@@ -688,6 +909,13 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 	}
 	set_irq_flags(irq, IRQF_VALID);
 
+#ifdef CONFIG_USB_EHCI_ONOFF_FEATURE
+	if (instance == 1) {
+		ehci_tegra_irq = irq;
+		create_ehci_sys_file(tegra->ehci);
+	}
+#endif
+
 #ifdef CONFIG_USB_OTG_UTILS
 	if (pdata->operating_mode == TEGRA_USB_OTG) {
 		tegra->transceiver = otg_get_transceiver();
@@ -702,6 +930,10 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		goto fail;
 	}
 
+#ifdef CONFIG_USB_EHCI_ONOFF_FEATURE
+	if (instance == 1)
+		ehci_handle = hcd;
+#endif
 	return err;
 
 fail:
@@ -734,7 +966,7 @@ static int tegra_ehci_resume(struct platform_device *pdev)
 	struct tegra_ehci_hcd *tegra = platform_get_drvdata(pdev);
 	struct usb_hcd *hcd = ehci_to_hcd(tegra->ehci);
 
-	if (tegra->bus_suspended)
+	if ((tegra->bus_suspended) && (tegra->power_down_on_bus_suspend))
 		return 0;
 
 	return tegra_usb_resume(hcd);
@@ -745,7 +977,7 @@ static int tegra_ehci_suspend(struct platform_device *pdev, pm_message_t state)
 	struct tegra_ehci_hcd *tegra = platform_get_drvdata(pdev);
 	struct usb_hcd *hcd = ehci_to_hcd(tegra->ehci);
 
-	if (tegra->bus_suspended)
+	if ((tegra->bus_suspended) && (tegra->power_down_on_bus_suspend))
 		return 0;
 
 	if (time_before(jiffies, tegra->ehci->next_statechange))
@@ -770,9 +1002,20 @@ static int tegra_ehci_remove(struct platform_device *pdev)
 	}
 #endif
 
+#ifdef CONFIG_USB_EHCI_ONOFF_FEATURE
+	if (tegra->phy->instance == 1) {
+		remove_ehci_sys_file(hcd_to_ehci(hcd));
+		ehci_handle = NULL;
+	}
+#endif
+
+	/* Turn Off Interrupts */
+	ehci_writel(tegra->ehci, 0, &tegra->ehci->regs->intr_enable);
+	clear_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
 	usb_remove_hcd(hcd);
 	usb_put_hcd(hcd);
-
+	cancel_delayed_work(&tegra->work);
+	tegra_usb_phy_power_off(tegra->phy);
 	tegra_usb_phy_close(tegra->phy);
 	iounmap(hcd->regs);
 

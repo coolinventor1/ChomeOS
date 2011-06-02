@@ -585,6 +585,27 @@ static void __init request_standard_resources(struct machine_desc *mdesc)
  * a param_struct).  The list is terminated with a zero-length tag (this tag
  * is not parsed in any way).
  */
+#ifdef CONFIG_MACH_VENTANA
+/* Fastboot bootloader passes this tag to make bootloader to os transition
+ * smooth. But with new dc driver, this tag is no longer in use.
+ * This dummy tag handler is just to avoid debug spewing and unaccounted
+ * tag ignoring.
+ */
+#define	ATAG_NVIDIA		0x41000801
+struct tag_tegra {
+	__u32 bootarg_key;
+	__u32 bootarg_len;
+	char bootarg[1];
+};
+
+static int __init parse_tag_nvidia(const struct tag *tag)
+{
+	return 0;
+}
+
+__tagtable(ATAG_NVIDIA, parse_tag_nvidia);
+#endif /* CONFIG_MACH_VENTANA */
+
 static int __init parse_tag_core(const struct tag *tag)
 {
 	if (tag->hdr.size > 2) {

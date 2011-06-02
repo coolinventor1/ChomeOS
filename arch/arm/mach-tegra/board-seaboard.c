@@ -28,6 +28,7 @@
 #include <linux/gpio_keys.h>
 #include <mach/usb_phy.h>
 #include <linux/platform_data/tegra_usb.h>
+#include <linux/mfd/tps6586x.h>
 #include <linux/nct1008.h>
 #include <linux/power/bq20z75.h>
 #include <linux/cyapa.h>
@@ -188,6 +189,22 @@ static struct tegra_ulpi_config ulpi_phy_config = {
 	.clk = "cdev2",
 };
 
+static struct usb_phy_plat_data tegra_usb_phy_pdata[] = {
+	[0] = {
+			.instance = 0,
+			.vbus_irq = TEGRA_NR_IRQS + TPS6586X_INT_USB_DET,
+			.vbus_gpio = TEGRA_GPIO_PD0,
+	},
+	[1] = {
+			.instance = 1,
+			.vbus_gpio = -1,
+	},
+	[2] = {
+			.instance = 2,
+			.vbus_gpio = TEGRA_GPIO_PD3,
+	},
+};
+
 static struct tegra_ehci_platform_data tegra_ehci_pdata[] = {
 	[0] = {
 		.phy_config = &utmi_phy_config[0],
@@ -198,6 +215,7 @@ static struct tegra_ehci_platform_data tegra_ehci_pdata[] = {
 		.phy_config = &ulpi_phy_config,
 		.operating_mode = TEGRA_USB_HOST,
 		.power_down_on_bus_suspend = 1,
+		.phy_type = TEGRA_USB_PHY_TYPE_LINK_ULPI,
 	},
 	[2] = {
 		.phy_config = &utmi_phy_config[1],
@@ -629,24 +647,8 @@ static void register_ehci_device(struct platform_device *pdev)
 
 static int seaboard_ehci_init(void)
 {
-	int gpio_status;
-
-	/* If we ever have a derivative that doesn't use USB1, make the code
-	 * below conditional
-	 */
-	BUG_ON(!tegra_ehci1_device.dev.platform_data);
-	gpio_status = gpio_request(TEGRA_GPIO_USB1, "VBUS_USB1");
-	if (gpio_status < 0) {
-		pr_err("VBUS_USB1 request GPIO FAILED\n");
-		WARN_ON(1);
-	}
-
-	gpio_status = gpio_direction_output(TEGRA_GPIO_USB1, 1);
-	if (gpio_status < 0) {
-		pr_err("VBUS_USB1 request GPIO DIRECTION FAILED\n");
-		WARN_ON(1);
-	}
-	gpio_set_value(TEGRA_GPIO_USB1, 1);
+	int arysiz = ARRAY_SIZE(tegra_usb_phy_pdata);
+	tegra_usb_phy_init(tegra_usb_phy_pdata, arysiz);
 
 	register_ehci_device(&tegra_ehci1_device);
 	register_ehci_device(&tegra_ehci2_device);
@@ -1057,6 +1059,8 @@ static const char *seaboard_dt_board_compat[] = {
 
 MACHINE_START(SEABOARD, "seaboard")
 	.boot_params    = 0x00000100,
+	.phys_io	= IO_APB_PHYS,
+	.io_pg_offst	= ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.map_io         = tegra_map_common_io,
 	.init_early     = tegra_init_early,
 	.init_irq       = tegra_init_irq,
@@ -1072,6 +1076,8 @@ static const char *kaen_dt_board_compat[] = {
 
 MACHINE_START(KAEN, "kaen")
 	.boot_params    = 0x00000100,
+	.phys_io	= IO_APB_PHYS,
+	.io_pg_offst	= ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.map_io         = tegra_map_common_io,
 	.init_early     = tegra_init_early,
 	.init_irq       = tegra_init_irq,
@@ -1087,6 +1093,8 @@ static const char *aebl_dt_board_compat[] = {
 
 MACHINE_START(AEBL, "aebl")
 	.boot_params    = 0x00000100,
+	.phys_io	= IO_APB_PHYS,
+	.io_pg_offst	= ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.map_io         = tegra_map_common_io,
 	.init_early     = tegra_init_early,
 	.init_irq       = tegra_init_irq,
@@ -1102,6 +1110,8 @@ static const char *wario_dt_board_compat[] = {
 
 MACHINE_START(WARIO, "wario")
 	.boot_params    = 0x00000100,
+	.phys_io	= IO_APB_PHYS,
+	.io_pg_offst	= ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.map_io         = tegra_map_common_io,
 	.init_early     = tegra_init_early,
 	.init_irq       = tegra_init_irq,
@@ -1117,6 +1127,8 @@ static const char *arthur_dt_board_compat[] = {
 
 MACHINE_START(ARTHUR, "arthur")
 	.boot_params    = 0x00000100,
+	.phys_io	= IO_APB_PHYS,
+	.io_pg_offst	= ((IO_APB_VIRT) >> 18) & 0xfffc,
 	.map_io         = tegra_map_common_io,
 	.init_early     = tegra_init_early,
 	.init_irq       = tegra_init_irq,

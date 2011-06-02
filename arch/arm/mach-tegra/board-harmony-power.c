@@ -20,11 +20,25 @@
 #include <linux/gpio.h>
 #include <linux/io.h>
 #include <linux/regulator/machine.h>
+#include <linux/regulator/fixed.h>
 #include <linux/mfd/tps6586x.h>
-
+#include <linux/power/gpio-charger.h>
+#include <linux/pda_power.h>
+#include <linux/resource.h>
+#include <mach/suspend.h>
 #include <mach/irqs.h>
 #include <mach/iomap.h>
 
+#include <linux/err.h>
+
+#include <generated/mach-types.h>
+#include <linux/platform_device.h>
+
+#include "gpio-names.h"
+#include "fuse.h"
+#include "power.h"
+#include "wakeups-t2.h"
+#include "board.h"
 #include "board-harmony.h"
 
 #define PMC_CTRL		0x0
@@ -41,26 +55,36 @@ static struct regulator_consumer_supply tps658621_sm2_supply[] = {
 };
 static struct regulator_consumer_supply tps658621_ldo0_supply[] = {
 	REGULATOR_SUPPLY("pex_clk", NULL),
+	REGULATOR_SUPPLY("vdd_ldo0", NULL),
+	REGULATOR_SUPPLY("p_cam_avdd", NULL),
 };
 static struct regulator_consumer_supply tps658621_ldo1_supply[] = {
 	REGULATOR_SUPPLY("vdd_plla_p_c", NULL),
 	REGULATOR_SUPPLY("vdd_pllm", NULL),
 	REGULATOR_SUPPLY("vdd_pllu", NULL),
 	REGULATOR_SUPPLY("vdd_pllx", NULL),
+	REGULATOR_SUPPLY("vdd_ldo1", NULL),
+	REGULATOR_SUPPLY("avdd_pll", NULL),
 };
 static struct regulator_consumer_supply tps658621_ldo2_supply[] = {
 	REGULATOR_SUPPLY("vdd_rtc", NULL),
+	REGULATOR_SUPPLY("vdd_ldo2", NULL),
+	REGULATOR_SUPPLY("vdd_aon", NULL),
 };
 static struct regulator_consumer_supply tps658621_ldo3_supply[] = {
 	REGULATOR_SUPPLY("avdd_usb", NULL),
 	REGULATOR_SUPPLY("avdd_usb_pll", NULL),
+	REGULATOR_SUPPLY("vdd_ldo3", NULL),
 };
 static struct regulator_consumer_supply tps658621_ldo4_supply[] = {
 	REGULATOR_SUPPLY("avdd_osc", NULL),
-	REGULATOR_SUPPLY("vddio_sys", NULL),
+	REGULATOR_SUPPLY("vddio_sys", "panjit_touch"),
+	REGULATOR_SUPPLY("vdd_ldo4", NULL),
 };
 static struct regulator_consumer_supply tps658621_ldo5_supply[] = {
-	REGULATOR_SUPPLY("vcore_mmc", NULL),
+	REGULATOR_SUPPLY("vdd_ldo5", NULL),
+	REGULATOR_SUPPLY("vcore_mmc", "sdhci-tegra.1"),
+	REGULATOR_SUPPLY("vcore_mmc", "sdhci-tegra.3"),
 };
 static struct regulator_consumer_supply tps658621_ldo6_supply[] = {
 	REGULATOR_SUPPLY("avdd_vdac", NULL),
@@ -77,7 +101,38 @@ static struct regulator_consumer_supply tps658621_ldo9_supply[] = {
 	REGULATOR_SUPPLY("avdd_amp", NULL),
 };
 
-#define HARMONY_REGULATOR_INIT(_id, _minmv, _maxmv)			\
+/*
+ * Current TPS6586x is known for having a voltage glitch if current load changes
+ * from low to high in auto PWM/PFM mode for CPU's Vdd line.
+ */
+static struct tps6586x_settings sm1_config = {
+	.sm_pwm_mode = PWM_ONLY,
+};
+
+static struct regulator_consumer_supply wwan_pwr_consumer_supply[] = {
+	REGULATOR_SUPPLY("vcc_modem3v", NULL),
+};
+
+static struct regulator_init_data wwan_pwr_initdata = {
+	.consumer_supplies = wwan_pwr_consumer_supply,
+	.num_consumer_supplies = 1,
+	.constraints = {
+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
+		.always_on = 1,
+	},
+};
+
+static struct fixed_voltage_config wwan_pwr = {
+	.supply_name		= "si4825",
+	.microvolts		= 3300000, /* 3.3V */
+	.gpio			= TPS_GPIO_WWAN_PWR,
+	.startup_delay		= 0,
+	.enable_high		= 1,
+	.enabled_at_boot	= 1,
+	.init_data		= &wwan_pwr_initdata,
+};
+
+#define HARMONY_REGULATOR_INIT(_id, _minmv, _maxmv, on, config)		\
 	static struct regulator_init_data _id##_data = {		\
 		.constraints = {					\
 			.min_uV = (_minmv)*1000,			\
@@ -87,29 +142,52 @@ static struct regulator_consumer_supply tps658621_ldo9_supply[] = {
 			.valid_ops_mask = (REGULATOR_CHANGE_MODE |	\
 					   REGULATOR_CHANGE_STATUS |	\
 					   REGULATOR_CHANGE_VOLTAGE),	\
+			.always_on = on,				\
+			.apply_uV = (_minmv == _maxmv),			\
 		},							\
 		.num_consumer_supplies = ARRAY_SIZE(tps658621_##_id##_supply),\
 		.consumer_supplies = tps658621_##_id##_supply,		\
+		.driver_data = config,					\
 	}
 
-HARMONY_REGULATOR_INIT(sm0, 725, 1500);
-HARMONY_REGULATOR_INIT(sm1, 725, 1500);
-HARMONY_REGULATOR_INIT(sm2, 3000, 4550);
-HARMONY_REGULATOR_INIT(ldo0, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo1, 725, 1500);
-HARMONY_REGULATOR_INIT(ldo2, 725, 1500);
-HARMONY_REGULATOR_INIT(ldo3, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo4, 1700, 2475);
-HARMONY_REGULATOR_INIT(ldo5, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo6, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo7, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo8, 1250, 3300);
-HARMONY_REGULATOR_INIT(ldo9, 1250, 3300);
+#define ON	1
+#define OFF	0
+
+HARMONY_REGULATOR_INIT(sm0,   725, 1500,  ON, NULL);
+HARMONY_REGULATOR_INIT(sm1,   725, 1500,  ON, &sm1_config);
+HARMONY_REGULATOR_INIT(sm2,  3000, 4550,  ON, NULL);
+HARMONY_REGULATOR_INIT(ldo0, 1250, 3300, OFF, NULL);
+HARMONY_REGULATOR_INIT(ldo1,  725, 1500,  ON, NULL);
+HARMONY_REGULATOR_INIT(ldo2,  725, 1500, OFF, NULL);
+HARMONY_REGULATOR_INIT(ldo3, 1250, 3300,  ON, NULL);
+HARMONY_REGULATOR_INIT(ldo4, 1700, 2475,  ON, NULL);
+HARMONY_REGULATOR_INIT(ldo5, 1250, 3300,  ON, NULL);
+HARMONY_REGULATOR_INIT(ldo6, 1250, 1800, OFF, NULL);
+HARMONY_REGULATOR_INIT(ldo7, 1250, 3300, OFF, NULL);
+HARMONY_REGULATOR_INIT(ldo8, 1250, 3300, OFF, NULL);
+HARMONY_REGULATOR_INIT(ldo9, 1250, 3300,  ON, NULL);
+
+static struct tps6586x_rtc_platform_data rtc_data = {
+	.irq = TEGRA_NR_IRQS + TPS6586X_INT_RTC_ALM1,
+	.start = {
+		.year = 2009,
+		.month = 1,
+		.day = 1,
+	},
+	.cl_sel = TPS6586X_RTC_CL_SEL_1_5PF /* use lowest (external 20pF cap) */
+};
 
 #define TPS_REG(_id, _data)			\
 	{					\
 		.id = TPS6586X_ID_##_id,	\
 		.name = "tps6586x-regulator",	\
+		.platform_data = _data,		\
+	}
+
+#define TPS_GPIO_FIXED_REG(_id, _data)		\
+	{					\
+		.id = _id,			\
+		.name = "reg-fixed-voltage",	\
 		.platform_data = _data,		\
 	}
 
@@ -127,6 +205,12 @@ static struct tps6586x_subdev_info tps_devs[] = {
 	TPS_REG(LDO_7, &ldo7_data),
 	TPS_REG(LDO_8, &ldo8_data),
 	TPS_REG(LDO_9, &ldo9_data),
+	TPS_GPIO_FIXED_REG(0, &wwan_pwr),
+	{
+		.id	= 0,
+		.name	= "tps6586x-rtc",
+		.platform_data = &rtc_data,
+	},
 };
 
 static struct tps6586x_platform_data tps_platform = {
@@ -144,10 +228,36 @@ static struct i2c_board_info __initdata harmony_regulators[] = {
 	},
 };
 
+static struct tegra_suspend_platform_data harmony_suspend_data = {
+	/*
+	 * Check power on time and crystal oscillator start time
+	 * for appropriate settings.
+	 */
+	.cpu_timer	= 2000,
+	.cpu_off_timer	= 100,
+	.suspend_mode	= TEGRA_SUSPEND_LP0,
+	.core_timer	= 0x7e7e,
+	.core_off_timer = 0xf,
+	.separate_req	= true,
+	.corereq_high	= false,
+	.sysclkreq_high	= true,
+	.wake_enb	= TEGRA_WAKE_GPIO_PV2 | TEGRA_WAKE_GPIO_PY6,
+	.wake_high	= 0,
+	.wake_low	= TEGRA_WAKE_GPIO_PV2 | TEGRA_WAKE_GPIO_PY6,
+	.wake_any	= 0,
+};
+
 int __init harmony_regulator_init(void)
 {
 	void __iomem *pmc = IO_ADDRESS(TEGRA_PMC_BASE);
 	u32 pmc_ctrl;
+	void __iomem *chip_id = IO_ADDRESS(TEGRA_APB_MISC_BASE) + 0x804;
+	u32 minor;
+
+	minor = (readl(chip_id) >> 16) & 0xf;
+	/* A03 (but not A03p) chips do not support LP0 */
+	if (minor == 3 && !(tegra_spare_fuse(18) || tegra_spare_fuse(19)))
+		harmony_suspend_data.suspend_mode = TEGRA_SUSPEND_LP1;
 
 	/* configure the power management controller to trigger PMU
 	 * interrupts when low
@@ -155,7 +265,14 @@ int __init harmony_regulator_init(void)
 	pmc_ctrl = readl(pmc + PMC_CTRL);
 	writel(pmc_ctrl | PMC_CTRL_INTR_LOW, pmc + PMC_CTRL);
 
+	/* set initial_mode to MODE_FAST for SM1 */
+	sm1_data.constraints.initial_mode = REGULATOR_MODE_FAST;
+
 	i2c_register_board_info(4, harmony_regulators, 1);
+
+	regulator_has_full_constraints();
+
+	tegra_init_suspend(&harmony_suspend_data);
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//4AE\u003d",
+        "filename": "arch/arm/kernel/setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:25:33Z",
+      "side": 1,
+      "message": "is this going to be printed twice if CONFIG_DEBUG_LL is defined?",
+      "revId": "b4cea86d541cee878fb3e079b826ba375b65ab83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//3/s\u003d",
+        "filename": "arch/arm/kernel/setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:31:53Z",
+      "side": 1,
+      "message": "I thought I saw a macro for this loop in an earlier CL as well as a function to dump the list of machines and wait forever in case there is no match.\nCan it be not used here?",
+      "revId": "30fe86d80ae3b66a197208902aec9efbbb03ebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "defaa191c488628f476dfadaf64d7677e8c2a6ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//3+A\u003d",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:48:22Z",
+      "side": 1,
+      "message": "I believe the address is defined as the physical address that the CPU sees it at; there should be no overlap of that or there would be no way to program both devices from the CPU.",
+      "parentUuid": "AAAADH//3/k\u003d",
+      "revId": "defaa191c488628f476dfadaf64d7677e8c2a6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//3+0\u003d",
+        "filename": "arch/arm/boot/dts/tegra-seaboard.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:40:22Z",
+      "side": 1,
+      "message": "this and GPIO info should be filled out by u-boot.",
+      "revId": "7933bf4b87e8a30da98d74016c013d905422c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

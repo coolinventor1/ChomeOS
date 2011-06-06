@@ -23,7 +23,7 @@
 
 #include <linux/ctype.h>
 
-#define DRIVER_VERSION "1.0.110+google"
+#define DRIVER_VERSION "1.0.110+google+w0"
 #define DRIVER_AUTHOR "Qualcomm Innovation Center"
 #define DRIVER_DESC "gobi"
 
@@ -248,9 +248,9 @@ static void qcnet_urbhook(struct urb *urb)
 		DBG("urb finished with error %d\n", urb->status);
 	}
 
-	spin_lock_irqsave(&worker->active_lock, flags);
+	spin_lock_irqsave(&worker->urbs_lock, flags);
 	worker->active = ERR_PTR(-EAGAIN);
-	spin_unlock_irqrestore(&worker->active_lock, flags);
+	spin_unlock_irqrestore(&worker->urbs_lock, flags);
 	/* XXX-fix race against qcnet_stop()? */
 	wake_worker(worker);
 	usb_free_urb(urb);
@@ -262,8 +262,9 @@ static void qcnet_txtimeout(struct net_device *netdev)
 	struct qcusbnet *dev;
 	struct worker *worker;
 	struct urbreq *req;
-	unsigned long activeflags, listflags;
+	unsigned long listflags;
 	struct usbnet *usbnet = netdev_priv(netdev);
+	struct urb *urb = NULL;
 
 	if (!usbnet || !usbnet->net) {
 		DBG("failed to get usbnet device\n");
@@ -279,11 +280,9 @@ static void qcnet_txtimeout(struct net_device *netdev)
 
 	DBG("\n");
 
-	spin_lock_irqsave(&worker->active_lock, activeflags);
-	if (worker->active)
-		usb_kill_urb(worker->active);
-	spin_unlock_irqrestore(&worker->active_lock, activeflags);
-
+	/* First, empty the list of pending urbs. This prevents a race where we
+	 * kill the active urb, then we wake up and pull something out of the
+	 * list to schedule again. */
 	spin_lock_irqsave(&worker->urbs_lock, listflags);
 	list_for_each_safe(node, tmp, &worker->urbs) {
 		req = list_entry(node, struct urbreq, node);
@@ -291,8 +290,14 @@ static void qcnet_txtimeout(struct net_device *netdev)
 		list_del(&req->node);
 		kfree(req);
 	}
+	if (worker->active) {
+		urb = worker->active;
+		worker->active = NULL;
+	}
 	spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 
+	if (urb)
+		usb_kill_urb(urb);
 	wake_worker(worker);
 }
 
@@ -310,7 +315,7 @@ static int worker_should_wake(struct worker *worker)
 static int qcnet_worker(void *arg)
 {
 	struct list_head *node, *tmp;
-	unsigned long activeflags, listflags;
+	unsigned long listflags;
 	struct urbreq *req;
 	int status;
 	struct usb_device *usbdev;
@@ -332,47 +337,35 @@ static int qcnet_worker(void *arg)
 			break;
 		atomic_dec(&worker->work_count);
 
-		spin_lock_irqsave(&worker->active_lock, activeflags);
+		spin_lock_irqsave(&worker->urbs_lock, listflags);
 		if (IS_ERR(worker->active) && PTR_ERR(worker->active) == -EAGAIN) {
 			worker->active = NULL;
-			spin_unlock_irqrestore(&worker->active_lock, activeflags);
-			usb_autopm_put_interface(worker->iface);
-			spin_lock_irqsave(&worker->active_lock, activeflags);
-		}
-
-		if (worker->active) {
-			spin_unlock_irqrestore(&worker->active_lock, activeflags);
-			continue;
-		}
-
-		spin_lock_irqsave(&worker->urbs_lock, listflags);
-		if (list_empty(&worker->urbs)) {
 			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
-			spin_unlock_irqrestore(&worker->active_lock, activeflags);
+			usb_autopm_put_interface(worker->iface);
+			spin_lock_irqsave(&worker->urbs_lock, listflags);
+		}
+
+		if (worker->active || list_empty(&worker->urbs)) {
+			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 			continue;
 		}
 
 		req = list_first_entry(&worker->urbs, struct urbreq, node);
 		list_del(&req->node);
-		spin_unlock_irqrestore(&worker->urbs_lock, listflags);
-
 		worker->active = req->urb;
-		spin_unlock_irqrestore(&worker->active_lock, activeflags);
+		spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 
 		status = usb_autopm_get_interface(worker->iface);
 		if (status < 0) {
 			DBG("unable to autoresume interface: %d\n", status);
-			if (status == -EPERM) {
+
+			if (status == -EPERM)
 				qc_suspend(worker->iface, PMSG_SUSPEND);
-			}
 
 			spin_lock_irqsave(&worker->urbs_lock, listflags);
 			list_add(&req->node, &worker->urbs);
-			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
-
-			spin_lock_irqsave(&worker->active_lock, activeflags);
 			worker->active = NULL;
-			spin_unlock_irqrestore(&worker->active_lock, activeflags);
+			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 
 			continue;
 		}
@@ -380,10 +373,10 @@ static int qcnet_worker(void *arg)
 		status = usb_submit_urb(worker->active, GFP_KERNEL);
 		if (status < 0) {
 			DBG("Failed to submit URB: %d.  Packet dropped\n", status);
-			spin_lock_irqsave(&worker->active_lock, activeflags);
+			spin_lock_irqsave(&worker->urbs_lock, listflags);
 			usb_free_urb(worker->active);
 			worker->active = NULL;
-			spin_unlock_irqrestore(&worker->active_lock, activeflags);
+			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 			usb_autopm_put_interface(worker->iface);
 			wake_worker(worker);
 		}
@@ -391,13 +384,11 @@ static int qcnet_worker(void *arg)
 		kfree(req);
 	}
 
-	spin_lock_irqsave(&worker->active_lock, activeflags);
+	spin_lock_irqsave(&worker->urbs_lock, listflags);
 	if (worker->active) {
 		usb_kill_urb(worker->active);
 	}
-	spin_unlock_irqrestore(&worker->active_lock, activeflags);
 
-	spin_lock_irqsave(&worker->urbs_lock, listflags);
 	list_for_each_safe(node, tmp, &worker->urbs) {
 		req = list_entry(node, struct urbreq, node);
 		usb_free_urb(req->urb);
@@ -501,7 +492,6 @@ static int qcnet_open(struct net_device *netdev)
 	INIT_LIST_HEAD(&dev->worker.urbs);
 	dev->worker.active = NULL;
 	spin_lock_init(&dev->worker.urbs_lock);
-	spin_lock_init(&dev->worker.active_lock);
 	atomic_set(&dev->worker.work_count, 0);
 	init_waitqueue_head(&dev->worker.waitq);
 

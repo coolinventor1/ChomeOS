@@ -55,7 +55,6 @@ struct worker {
 	struct list_head urbs;
 	spinlock_t urbs_lock;
 	struct urb *active;
-	spinlock_t active_lock;
 	struct usb_interface *iface;
 };
 

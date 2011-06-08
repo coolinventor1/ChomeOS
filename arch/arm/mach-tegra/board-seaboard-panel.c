@@ -211,6 +211,38 @@ static struct tegra_dc_mode seaboard_panel_modes[] = {
 	},
 };
 
+static struct tegra_dc_mode kaen_panel_modes[] = {
+	{
+		.pclk = 70600000,
+		.h_ref_to_sync = 11,
+		.v_ref_to_sync = 1,
+		.h_sync_width = 58,
+		.v_sync_width = 4,
+		.h_back_porch = 58,
+		.v_back_porch = 4,
+		.h_active = 1366,
+		.v_active = 768,
+		.h_front_porch = 58,
+		.v_front_porch = 4,
+	},
+};
+
+static struct tegra_dc_mode aebl_panel_modes[] = {
+	{
+		.pclk = 70600000,
+		.h_ref_to_sync = 11,
+		.v_ref_to_sync = 1,
+		.h_sync_width = 58,
+		.v_sync_width = 4,
+		.h_back_porch = 58,
+		.v_back_porch = 4,
+		.h_active = 1366,
+		.v_active = 768,
+		.h_front_porch = 58,
+		.v_front_porch = 4,
+	},
+};
+
 static struct tegra_dc_mode wario_panel_modes[] = {
 	{
 		.pclk = 62200000,
@@ -416,6 +448,24 @@ int __init seaboard_panel_init(void)
 	seaboard_panel_gpio_init();
 	return seaboard_panel_register_devices();
 }
+
+#ifdef CONFIG_MACH_KAEN
+int __init kaen_panel_init(void)
+{
+	seaboard_panel_gpio_init();
+	seaboard_disp1_out.modes = kaen_panel_modes;
+	return seaboard_panel_register_devices();
+}
+#endif
+
+#ifdef CONFIG_MACH_AEBL
+int __init aebl_panel_init(void)
+{
+	seaboard_panel_gpio_init();
+	seaboard_disp1_out.modes = aebl_panel_modes;
+	return seaboard_panel_register_devices();
+}
+#endif
 
 #ifdef CONFIG_MACH_WARIO
 int __init wario_panel_init(void)

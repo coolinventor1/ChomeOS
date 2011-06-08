@@ -317,18 +317,18 @@ void cyapa_dump_report_data(const char *func,
 
 	pr_info("%s: ------------------------------------\n", func);
 	pr_info("%s: report_data.button = 0x%02x\n",
-			func, report_data->button);
+		func, report_data->button);
 	pr_info("%s: report_data.avg_pressure = %d\n",
-			func, report_data->avg_pressure);
+		func, report_data->avg_pressure);
 	pr_info("%s: report_data.touch_fingers = %d\n",
-			func, report_data->touch_fingers);
+		func, report_data->touch_fingers);
 	for (i = 0; i < report_data->touch_fingers; i++) {
 		pr_info("%s: report_data.touches[%d].x = %d\n",
-				func, i, report_data->touches[i].x);
+			func, i, report_data->touches[i].x);
 		pr_info("%s: report_data.touches[%d].y = %d\n",
-				func, i, report_data->touches[i].y);
+			func, i, report_data->touches[i].y);
 		pr_info("%s: report_data.touches[%d].pressure = %d\n",
-				func, i, report_data->touches[i].pressure);
+			func, i, report_data->touches[i].pressure);
 		pr_info("%s: report_data.touches[%d].tracking_id = %d\n",
 			func, i, report_data->touches[i].tracking_id);
 	}
@@ -459,7 +459,7 @@ static int cyapa_wait_for_i2c_bus_ready(struct cyapa_i2c *touch)
 
 static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 {
-	int ret = 0;
+	int ret;
 
 	/* avoid trackpad interrupt breaks I2C write operation. */
 	ret = cyapa_wait_for_i2c_bus_ready(touch);
@@ -480,9 +480,9 @@ static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
  * is 256 bytes, so the max read block for I2C bus is 256 bytes.
  */
 static s32 cyapa_i2c_reg_read_block(struct cyapa_i2c *touch, u16 reg,
-				int length, char *values)
+		int length, char *values)
 {
-	int retval = 0;
+	int retval;
 	u8 buf[1];
 
 	retval = cyapa_wait_for_i2c_bus_ready(touch);
@@ -525,11 +525,13 @@ error:
  * is 256 bytes, so the max write block for I2C bus is 256 bytes.
  */
 static s32 cyapa_i2c_reg_write_block(struct cyapa_i2c *touch, u16 reg,
-				int length, const char *values)
+		int length, const char *values)
 
 {
-	int retval = 0;
+	int retval;
 	u8 buf[CYAPA_REG_MAP_SIZE + 1];
+
+	cyapa_dump_data_block(__func__, reg, length, (void *)values);
 
 	retval = cyapa_wait_for_i2c_bus_ready(touch);
 	if (retval < 0)
@@ -662,7 +664,7 @@ static int cyapa_miscdev_rw_params_check(struct cyapa_i2c *touch,
 	 * application may read/write 0 length byte
 	 * to reset read/write pointer to offset.
 	 */
-	max_offset = (length == 0) ? offset: (length - 1 + offset);
+	max_offset = (length == 0) ? offset : (length - 1 + offset);
 
 	/* max registers contained in one register map in bytes is 256. */
 	if (cyapa_pos_validate(offset) && cyapa_pos_validate(max_offset))
@@ -677,7 +679,7 @@ static int cyapa_miscdev_rw_params_check(struct cyapa_i2c *touch,
 static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 		size_t count, loff_t *offset)
 {
-	int ret = 0;
+	int ret;
 	int reg_len = (int)count;
 	unsigned long reg_offset = *offset;
 	char reg_buf[CYAPA_REG_MAP_SIZE];
@@ -688,7 +690,7 @@ static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 		return ret;
 
 	ret = cyapa_i2c_reg_read_block(touch, (u16)reg_offset,
-					reg_len, reg_buf);
+				reg_len, reg_buf);
 	if (ret < 0) {
 		pr_err("cyapa trackpad I2C read FAILED.\n");
 		return ret;
@@ -712,7 +714,7 @@ static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 static ssize_t cyapa_misc_write(struct file *file, const char __user *usr_buf,
 		size_t count, loff_t *offset)
 {
-	int ret = 0;
+	int ret;
 	unsigned long reg_offset = *offset;
 	char reg_buf[CYAPA_REG_MAP_SIZE];
 	struct cyapa_i2c *touch = (struct cyapa_i2c *)file->private_data;
@@ -916,8 +918,10 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		unsigned long arg)
 {
 	int ret = 0;
+	int ioctl_len;
 	struct cyapa_i2c *touch = (struct cyapa_i2c *)file->private_data;
 	struct cyapa_misc_ioctl_data ioctl_data;
+	struct cyapa_trackpad_run_mode run_mode;
 	unsigned char buf[8];
 
 	if (touch == NULL) {
@@ -926,7 +930,8 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 	}
 
 	/* copy to kernel space. */
-	if (copy_from_user(&ioctl_data, (u8 *)arg, sizeof(struct cyapa_misc_ioctl_data)))
+	ioctl_len = sizeof(struct cyapa_misc_ioctl_data);
+	if (copy_from_user(&ioctl_data, (u8 *)arg, ioctl_len))
 		return -EINVAL;
 
 	switch (cmd) {
@@ -934,12 +939,13 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 16)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 16;
 		if (copy_to_user(ioctl_data.buf, touch->product_id, 16))
 				return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data,
-			sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -947,7 +953,6 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 3)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
 		ioctl_data.len = 3;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = (unsigned char)CYAPA_MAJOR_VER;
@@ -955,8 +960,7 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		buf[2] = (unsigned char)CYAPA_REVISION_VER;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data,
-			sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -964,14 +968,16 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 2)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 2;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = touch->fw_maj_ver;
 		buf[1] = touch->fw_min_ver;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data, sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -979,14 +985,16 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 2)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 2;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = touch->hw_maj_ver;
 		buf[1] = touch->hw_min_ver;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data, sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -1743,7 +1751,7 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 
 /* Control the Device polling rate / Work Handler sleep time */
 static unsigned long cyapa_i2c_adjust_delay(struct cyapa_i2c *touch,
-			bool have_data)
+		bool have_data)
 {
 	unsigned long delay, nodata_count_thres;
 
@@ -1814,7 +1822,14 @@ static void cyapa_i2c_reschedule_work(struct cyapa_i2c *touch,
 	 * change the scheduled time that's why we have to cancel it first.
 	 */
 	__cancel_delayed_work(&touch->dwork);
-	schedule_delayed_work(&touch->dwork, delay);
+	if (touch->bl_irq_enable) {
+		/*
+		 * check bl_irq_enable value to avoid mistriggered interrupt
+		 * when switching from operational mode
+		 * to bootloader mode.
+		 */
+		schedule_delayed_work(&touch->dwork, delay);
+	}
 
 	spin_unlock_irqrestore(&touch->lock, flags);
 }
@@ -1850,7 +1865,7 @@ static int cyapa_i2c_open(struct input_dev *input)
 		 * increased.
 		 */
 		cyapa_i2c_reschedule_work(touch,
-				msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
+			msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
 	}
 
 	return 0;
@@ -1910,7 +1925,7 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 
 	input = touch->input = input_allocate_device();
 	if (!touch->input) {
-		pr_err("Allocate memory for Input device failed, %d\n", retval);
+		pr_err("Allocate memory for Input device failed\n");
 		return -ENOMEM;
 	}
 
@@ -2025,7 +2040,7 @@ static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
 static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 			       const struct i2c_device_id *dev_id)
 {
-	int retval = 0;
+	int retval;
 	struct cyapa_i2c *touch;
 	unsigned long flags;
 
@@ -2145,6 +2160,8 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 {
 	struct cyapa_i2c *touch = i2c_get_clientdata(client);
 
+	cancel_delayed_work_sync(&touch->dwork);
+
 	if (touch->down_to_polling_mode == false)
 		free_irq(client->irq, touch);
 
@@ -2190,7 +2207,7 @@ static int cyapa_i2c_resume(struct device *dev)
 	}
 
 	cyapa_i2c_reschedule_work(touch,
-			msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
+		msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
 
 	return 0;
 }

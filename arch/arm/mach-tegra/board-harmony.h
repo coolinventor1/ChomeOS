@@ -40,7 +40,7 @@
 #define TEGRA_GPIO_HDMI_HPD		TEGRA_GPIO_PN7
 
 void harmony_pinmux_init(void);
-int harmony_regulator_init(void);
 int harmony_panel_init(void);
+int harmony_power_init(void);
 
 #endif

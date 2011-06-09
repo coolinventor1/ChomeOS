@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//2N4\u003d",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19655,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-09T00:18:08Z",
+      "side": 1,
+      "message": "Oh, nevermind.",
+      "parentUuid": "AAAADH//2OU\u003d",
+      "revId": "e6ae4dbe189902bcc3bb186f810f8315810d5494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2OY\u003d",
         "filename": "sound/pci/hda/patch_realtek.c",
         "patchSetId": 1

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//2Fo\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-memory.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2011-06-09T02:17:32Z",
+      "side": 1,
+      "message": "For Kaen DVT2, reusing the row 0 and row 1 of the BCT, and abandoning support for the EVT units which used these rows to indicate T20 (istead of T25)",
+      "revId": "01414a5e9835eee983eb1cf1acd62e421861a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//2F0\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-pinmux.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2011-06-09T02:17:32Z",
+      "side": 1,
+      "message": "Calling out this fixup as being related to 26Mhz crystal instead of calling it \"kaen dvt2\", since the same function will be needed for Aebl.  Another CL coming later might include a call to this unconditionally from the Aebl pinmux setup.",
+      "revId": "01414a5e9835eee983eb1cf1acd62e421861a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//2F4\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-pinmux.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2011-06-09T02:17:32Z",
+      "side": 1,
+      "message": "Using the tegra_pinmux_config_table() functional call even though there\u0027s just one row in the table, because the tegra_pinmux_config_pingroup function is not part of the public interface (not in the .h file).",
+      "revId": "01414a5e9835eee983eb1cf1acd62e421861a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

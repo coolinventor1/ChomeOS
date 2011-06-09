@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//170\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T06:08:07Z",
+      "side": 1,
+      "message": "GEN2",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//17o\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T06:08:07Z",
+      "side": 1,
+      "message": "What is the difference between MAX_MT_SLOTS and CYAPA_MAX_TOUCHES.\n\nWhy 2*MAX_FINGERS?\n\nIf the firmware tracks 5 fingers, then tracking_id should always be a number between 0 and 4.\n\nFor MT-B: MAX_FINGERS \u003d\u003d MAX_MT_SLOTS \u003d\u003d CYAPA_MAX_TOUCHES \u003d\u003d 5",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//17k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T06:08:07Z",
+      "side": 1,
+      "message": "Why is the range 0-15?  Shouldn\u0027t it be 0-4, if there are 5 fingers, there should be 5 slots, and hence, 5 tracking_ids.",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//17g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T06:08:07Z",
+      "side": 1,
+      "message": "interrupt\n\nNo \u0027.\u0027\n\nWhat does interrupt mean?",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

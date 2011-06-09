@@ -467,7 +467,7 @@ static int cyapa_wait_for_i2c_bus_ready(struct cyapa_i2c *touch)
  */
 static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 {
-	int ret = 0;
+	int ret;
 
 	ret = cyapa_wait_for_i2c_bus_ready(touch);
 	if (ret < 0)
@@ -499,7 +499,7 @@ static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 static s32 cyapa_i2c_reg_read_block(struct cyapa_i2c *touch, u16 reg,
 		int length, char *values)
 {
-	int retval = 0;
+	int retval;
 	u8 buf[1];
 
 	retval = cyapa_wait_for_i2c_bus_ready(touch);
@@ -554,8 +554,10 @@ static s32 cyapa_i2c_reg_write_block(struct cyapa_i2c *touch, u16 reg,
 		int length, const char *values)
 
 {
-	int retval = 0;
+	int retval;
 	u8 buf[CYAPA_REG_MAP_SIZE + 1];
+
+	cyapa_dump_data_block(__func__, reg, length, (void *)values);
 
 	retval = cyapa_wait_for_i2c_bus_ready(touch);
 	if (retval < 0)
@@ -702,7 +704,7 @@ static int cyapa_miscdev_rw_params_check(struct cyapa_i2c *touch,
 static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 		size_t count, loff_t *offset)
 {
-	int ret = 0;
+	int ret;
 	int reg_len = (int)count;
 	unsigned long reg_offset = *offset;
 	char reg_buf[CYAPA_REG_MAP_SIZE];
@@ -737,7 +739,7 @@ static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 static ssize_t cyapa_misc_write(struct file *file, const char __user *usr_buf,
 		size_t count, loff_t *offset)
 {
-	int ret = 0;
+	int ret;
 	unsigned long reg_offset = *offset;
 	char reg_buf[CYAPA_REG_MAP_SIZE];
 	struct cyapa_i2c *touch = (struct cyapa_i2c *)file->private_data;
@@ -962,12 +964,13 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 16)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 16;
 		if (copy_to_user(ioctl_data.buf, touch->product_id, 16))
 				return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data,
-			sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -975,7 +978,6 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 3)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
 		ioctl_data.len = 3;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = (unsigned char)CYAPA_MAJOR_VER;
@@ -983,8 +985,7 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		buf[2] = (unsigned char)CYAPA_REVISION_VER;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data,
-			sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -992,14 +993,16 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 2)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 2;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = touch->fw_maj_ver;
 		buf[1] = touch->fw_min_ver;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data, sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -1007,14 +1010,16 @@ static long cyapa_misc_ioctl(struct file *file, unsigned int cmd,
 		if (!ioctl_data.buf || ioctl_data.len < 2)
 			return -EINVAL;
 
-		cyapa_get_query_data(touch);
+		ret = cyapa_get_query_data(touch);
+		if (ret < 0)
+			return ret;
 		ioctl_data.len = 2;
 		memset(buf, 0, sizeof(buf));
 		buf[0] = touch->hw_maj_ver;
 		buf[1] = touch->hw_min_ver;
 		if (copy_to_user(ioctl_data.buf, buf, ioctl_data.len))
 			return -EIO;
-		if (copy_to_user((void *)arg, &ioctl_data, sizeof(struct cyapa_misc_ioctl_data)))
+		if (copy_to_user((void *)arg, &ioctl_data, ioctl_len))
 			return -EIO;
 		return ioctl_data.len;
 
@@ -1849,7 +1854,14 @@ static void cyapa_i2c_reschedule_work(struct cyapa_i2c *touch,
 	 * change the scheduled time that's why we have to cancel it first.
 	 */
 	__cancel_delayed_work(&touch->dwork);
-	schedule_delayed_work(&touch->dwork, delay);
+	if (touch->bl_irq_enable) {
+		/*
+		 * check bl_irq_enable value to avoid mistriggered interrupt
+		 * when switching from operational mode
+		 * to bootloader mode.
+		 */
+		schedule_delayed_work(&touch->dwork, delay);
+	}
 
 	spin_unlock_irqrestore(&touch->lock, flags);
 }
@@ -1900,11 +1912,6 @@ static void cyapa_i2c_close(struct input_dev *input)
 
 	if (0 == touch->open_count) {
 		spin_lock_irqsave(&touch->lock, flags);
-		/*
-		 * Since the mouse, wheel, and kbd input_dev all use the same
-		 * open and close routines, only cancel the delayed work routine
-		 * when all there drivers are closed.
-		 */
 		cancel_delayed_work_sync(&touch->dwork);
 		spin_unlock_irqrestore(&touch->lock, flags);
 	}
@@ -1945,7 +1952,7 @@ static int cyapa_create_input_dev(struct cyapa_i2c *touch)
 
 	input = touch->input = input_allocate_device();
 	if (!touch->input) {
-		pr_err("Allocate memory for Input device failed, %d\n", retval);
+		pr_err("Allocate memory for Input device failed\n");
 		return -ENOMEM;
 	}
 
@@ -2062,7 +2069,7 @@ static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
 static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 			       const struct i2c_device_id *dev_id)
 {
-	int retval = 0;
+	int retval;
 	struct cyapa_i2c *touch;
 	unsigned long flags;
 
@@ -2182,6 +2189,8 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 {
 	struct cyapa_i2c *touch = i2c_get_clientdata(client);
 
+	cancel_delayed_work_sync(&touch->dwork);
+
 	if (touch->down_to_polling_mode == false)
 		free_irq(client->irq, touch);
 
@@ -2227,7 +2236,7 @@ static int cyapa_i2c_resume(struct device *dev)
 	}
 
 	cyapa_i2c_reschedule_work(touch,
-			msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
+		msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
 
 	return 0;
 }

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//15A\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T07:39:09Z",
+      "side": 1,
+      "message": "As we know, max 5 fingers are supported.\nSo assume max 5 fingers touched, then leave and touched again as quickly as possible, no finger leave will be reported thirough driver, but firmware can detect them, so for this special state, the previous 5 fingers touched should be canceled and new 5 fingers touch should be reported though driver, so we set this value to 2*MAX_FINGERS.",
+      "parentUuid": "AAAADH//17o\u003d",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//17k\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2011-06-09T06:08:07Z",
       "side": 1,
       "message": "Why is the range 0-15?  Shouldn\u0027t it be 0-4, if there are 5 fingers, there should be 5 slots, and hence, 5 tracking_ids.",
+      "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//148\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T07:39:09Z",
+      "side": 1,
+      "message": "firmware can track more contacts then 5 since finger will touch and leave, and right now the max value support is 0-15, so is 16 tracking_ids.",
+      "parentUuid": "AAAADH//17k\u003d",
       "revId": "9c4c4d1506d2149676f94de538e72196aa360cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

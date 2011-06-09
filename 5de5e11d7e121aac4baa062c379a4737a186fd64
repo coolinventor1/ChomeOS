@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//10U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T10:01:55Z",
+      "side": 1,
+      "message": "Process",
+      "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//10E\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T10:01:55Z",
+      "side": 1,
+      "message": "Please add comment from Patch 6 to source code.",
+      "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//10I\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T10:01:55Z",
+      "side": 1,
+      "message": "Please add comment from Patch 6 to source code.",
+      "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

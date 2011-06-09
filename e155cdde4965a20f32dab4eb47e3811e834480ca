@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//11k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T09:37:07Z",
+      "side": 1,
+      "message": "Will use strncmp instead.\nBecuase we only compare 5 signature characters.",
+      "parentUuid": "AAAADH//16c\u003d",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//15U\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 5
@@ -81,6 +99,24 @@
       "writtenOn": "2011-06-09T07:02:11Z",
       "side": 1,
       "message": "why 16?\n\nuse #define",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//13k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T09:37:07Z",
+      "side": 1,
+      "message": "First 16 bytes is alwyas used to store cypress Trackpad device production ID.",
+      "parentUuid": "AAAADH//15U\u003d",
       "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//13g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T09:37:07Z",
+      "side": 1,
+      "message": "read gen3 query data.",
+      "parentUuid": "AAAADH//15Q\u003d",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//15Y\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 5
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//11g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T09:37:07Z",
+      "side": 1,
+      "message": "20 is the offset of firmware protocol generation register in query data group.",
+      "parentUuid": "AAAADH//15Y\u003d",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//14w\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 5
@@ -132,6 +204,24 @@
       "writtenOn": "2011-06-09T07:02:11Z",
       "side": 1,
       "message": "Use: #define    or   sizeof()",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//11c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-09T09:37:07Z",
+      "side": 1,
+      "message": "fixed size, 38 bytes for gen2 query data group. 27 bytes for gen3 query data group.",
+      "parentUuid": "AAAADH//14w\u003d",
       "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//17M\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "align",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//17I\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "align",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//16g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "char* unique_str \u003d \"CYTRA\";",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//16c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "strcmp(query_data, unique_str)",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//15U\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "why 16?\n\nuse #define",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//15Q\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "why 24?\n\nuse #define",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//15Y\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "why 20?\n\nuse #define",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14w\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "Use: #define    or   sizeof()",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14s\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "change:  unknown -\u003e unsupported",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14o\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "not necessary.",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "why not just use pr_info(   ); for the whole string, instead of using buf?",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "reg[0]",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//14c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-09T07:02:11Z",
+      "side": 1,
+      "message": "reg[1]",
+      "revId": "e155cdde4965a20f32dab4eb47e3811e834480ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -587,7 +587,9 @@ static int write_sync(struct qcusbnet *dev, struct buffer *buf, u16 cid)
 		if (result == -EPERM) {
 			qc_suspend(dev->iface, PMSG_SUSPEND);
 		}
+		usb_free_urb(urb);
 		buffer_put(buf);
+		kref_put(&ctx->ref, writectx_release);
 		return result;
 	}
 
@@ -598,6 +600,7 @@ static int write_sync(struct qcusbnet *dev, struct buffer *buf, u16 cid)
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		usb_autopm_put_interface(dev->iface);
 		buffer_put(buf);
+		kref_put(&ctx->ref, writectx_release);
 		return -EINVAL;
 	}
 
@@ -613,6 +616,7 @@ static int write_sync(struct qcusbnet *dev, struct buffer *buf, u16 cid)
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		usb_autopm_put_interface(dev->iface);
 		buffer_put(buf);
+		kref_put(&ctx->ref, writectx_release);
 		return result;
 	}
 

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//1TU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-10T02:51:13Z",
+      "side": 1,
+      "message": "In the special case, where a finger is removed and makes contact between two packets, there will be two touches for that finger, with different tracking_ids. Thus, the maximum number of slots must be twice the maximum number of fingers.",
+      "parentUuid": "AAAADH//10E\u003d",
+      "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//10I\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 7
@@ -47,6 +65,24 @@
       "writtenOn": "2011-06-09T10:01:55Z",
       "side": 1,
       "message": "Please add comment from Patch 6 to source code.",
+      "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1TQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-10T02:51:13Z",
+      "side": 1,
+      "message": "it is incremented every time a finger makes contact with the touchpad.",
+      "parentUuid": "AAAADH//10I\u003d",
       "revId": "5de5e11d7e121aac4baa062c379a4737a186fd64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

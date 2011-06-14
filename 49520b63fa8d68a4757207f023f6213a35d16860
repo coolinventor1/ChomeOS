@@ -16,6 +16,24 @@
       "revId": "49520b63fa8d68a4757207f023f6213a35d16860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX///zQ\u003d",
+        "filename": "drivers/staging/ath6kl/os/linux/ar6000_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000510
+      },
+      "writtenOn": "2011-06-14T15:49:49Z",
+      "side": 1,
+      "message": "I got a similar comment from upstream and I removed the null checks altogether in v2. Currently buf is set in all valid cases and in invalid cases the function will return before the buf is accessed. And compiler will warn anyway if buf is used uninitialised.",
+      "parentUuid": "AAAADH//0m0\u003d",
+      "revId": "49520b63fa8d68a4757207f023f6213a35d16860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

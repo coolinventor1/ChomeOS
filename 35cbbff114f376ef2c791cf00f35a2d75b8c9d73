@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADX///Qc\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-15T09:41:03Z",
+      "side": 1,
+      "message": "This is not required, report_data-\u003etouch_fingers has made sure that tracking_id \u003d\u003d  -1 won\u0027t be printed out.",
+      "parentUuid": "AAAADX///Q8\u003d",
+      "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADX///Q4\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2011-06-15T09:26:38Z",
       "side": 1,
       "message": "reg_data-\u003etouches[i].tracking_id \u003d -1;",
+      "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX///QY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-15T09:41:03Z",
+      "side": 1,
+      "message": "This is not required, report_data-\u003etouch_fingers has made sure that tracking_id \u003d\u003d  -1 won\u0027t be printed out.",
+      "parentUuid": "AAAADX///Q4\u003d",
       "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADX///QU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-15T09:41:03Z",
+      "side": 1,
+      "message": "I have had added it in next \"update support for processing different firmware protocols\" patch.",
+      "parentUuid": "AAAADX///Qo\u003d",
+      "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADX///Qs\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2011-06-15T09:26:38Z",
       "side": 1,
       "message": "80 columns",
+      "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX///QQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-15T09:41:03Z",
+      "side": 1,
+      "message": "for easy readable.",
+      "parentUuid": "AAAADX///Qs\u003d",
       "revId": "35cbbff114f376ef2c791cf00f35a2d75b8c9d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

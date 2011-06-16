@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+a8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-16T10:54:35Z",
+      "side": 1,
+      "message": "The cyapa driver currently supports two different touchpad firmware protocol generations, GEN2 and GEN3.\n\nAdd support for determining the firmware protocol generation, and for then initializing the driver appropriately.",
+      "revId": "48a64e87a0cbc9d5201f032bc1497d4ba91d43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//+bM\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-16T10:54:35Z",
+      "side": 1,
+      "message": "Probably \"Product ID:\"",
+      "revId": "48a64e87a0cbc9d5201f032bc1497d4ba91d43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//+bI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-16T10:54:35Z",
+      "side": 1,
+      "message": "Version",
+      "revId": "48a64e87a0cbc9d5201f032bc1497d4ba91d43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//+bE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-16T10:54:35Z",
+      "side": 1,
+      "message": "Version",
+      "revId": "48a64e87a0cbc9d5201f032bc1497d4ba91d43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

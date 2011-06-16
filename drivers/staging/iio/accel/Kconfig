@@ -62,6 +62,16 @@ config KXSD9
 	  Say yes here to build support for the Kionix KXSD9 accelerometer.
 	  Currently this only supports the device via an SPI interface.
 
+config KXTF9
+	tristate "Kionix KXTF9 Accelerometer Driver"
+	depends on I2C
+	help
+	  Say Y here if you have a Kionix KXTF9 accelerometer.
+	  Currently this only supports the device on an I2C interface.
+
+	  This driver can also be built as a module.  If so, the module
+	  will be called kxtf9.
+
 config LIS3L02DQ
 	tristate "ST Microelectronics LIS3L02DQ Accelerometer Driver"
 	depends on SPI

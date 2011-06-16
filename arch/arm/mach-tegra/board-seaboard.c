@@ -561,6 +561,10 @@ static struct i2c_board_info __initdata mpu3050_device = {
 	.irq            = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MPU3050_IRQ),
 };
 
+static struct i2c_board_info __initdata kxtf9_device = {
+	I2C_BOARD_INFO("kxtf9", 0x0F),
+};
+
 static const u8 mxt_config_data[] = {
 	/* MXT_GEN_COMMAND(6) */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -694,6 +698,7 @@ static void __init seaboard_i2c_register_devices(void)
 	i2c_register_board_info(0, &isl29018_device, 1);
 	i2c_register_board_info(0, &mxt_device, 1);
 	i2c_register_board_info(0, &mpu3050_device, 1);
+	i2c_register_board_info(0, &kxtf9_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
@@ -719,6 +724,7 @@ static void __init kaen_i2c_register_devices(void)
 	i2c_register_board_info(0, &isl29018_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
 	i2c_register_board_info(0, &mpu3050_device, 1);
+	i2c_register_board_info(0, &kxtf9_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
@@ -744,6 +750,7 @@ static void __init wario_i2c_register_devices(void)
 	i2c_register_board_info(0, &isl29018_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
 	i2c_register_board_info(0, &mpu3050_device, 1);
+	i2c_register_board_info(0, &kxtf9_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
@@ -769,6 +776,7 @@ static void __init aebl_i2c_register_devices(void)
 	i2c_register_board_info(0, &isl29018_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
 	i2c_register_board_info(0, &mpu3050_device, 1);
+	i2c_register_board_info(0, &kxtf9_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 

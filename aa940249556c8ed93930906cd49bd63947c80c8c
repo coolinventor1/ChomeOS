@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+KA\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-16T21:45:49Z",
+      "side": 1,
+      "message": "Nit: 0xf",
+      "revId": "aa940249556c8ed93930906cd49bd63947c80c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

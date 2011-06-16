@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+Y4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-16T15:54:36Z",
+      "side": 1,
+      "message": "This only affects seaboard, so this should be CHROMIUM: arm: tegra: seaboard.",
+      "revId": "11f3fdfae41163382dcf169a99fb01d906fb3fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

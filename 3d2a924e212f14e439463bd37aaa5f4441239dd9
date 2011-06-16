@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+lk\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-16T01:40:13Z",
+      "side": 1,
+      "message": "Please give this GPIO a symbolic name in board-seaboard.h.",
+      "revId": "3d2a924e212f14e439463bd37aaa5f4441239dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//99E\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T04:38:52Z",
+      "side": 1,
+      "message": "no space after \u0027\u003d\u0027",
+      "revId": "3951fdc0bcd4d89aac5832af2f9f847e64eac94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

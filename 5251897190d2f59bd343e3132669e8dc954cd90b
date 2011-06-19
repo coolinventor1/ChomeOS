@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//9gk\u003d",
+        "filename": "drivers/input/mouse/synaptics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2011-06-19T20:24:08Z",
+      "side": 1,
+      "message": "one too many tabs?",
+      "revId": "5251897190d2f59bd343e3132669e8dc954cd90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

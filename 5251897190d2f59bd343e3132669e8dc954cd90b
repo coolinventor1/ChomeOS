@@ -16,6 +16,24 @@
       "revId": "5251897190d2f59bd343e3132669e8dc954cd90b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//9bM\u003d",
+        "filename": "drivers/input/mouse/synaptics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-20T06:23:00Z",
+      "side": 1,
+      "message": "Actually, this is a gerrit issue.  It messes up formatting when \u0027\\t\u0027 is in the character before a tab stop.\nFor confirmation, see other lines with \u0027tab before tab stop\u0027:\n45, 51, 86, 97, 98, 99, ...",
+      "parentUuid": "AAAADX//9gk\u003d",
+      "revId": "5251897190d2f59bd343e3132669e8dc954cd90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

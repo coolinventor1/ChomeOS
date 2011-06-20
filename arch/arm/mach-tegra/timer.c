@@ -27,11 +27,14 @@
 #include <linux/clocksource.h>
 #include <linux/clk.h>
 #include <linux/io.h>
+#include <linux/mm.h>
+#include <linux/bootstage.h>
 
 #include <asm/mach/time.h>
 #include <asm/localtimer.h>
 #include <asm/sched_clock.h>
 
+#include <mach/hardware.h>
 #include <mach/iomap.h>
 #include <mach/irqs.h>
 #include <mach/suspend.h>
@@ -328,5 +331,16 @@ EXPORT_SYMBOL(tegra_lp2_set_trigger);
 unsigned long tegra_lp2_timer_remain(void)
 {
 	return timer_readl(TIMER4_BASE + TIMER_PCR) & 0x1ffffffful;
+}
+
+unsigned long timer_get_us(void)
+{
+
+	struct timerus {
+		unsigned int cntr_1us;
+	} *timer_base;
+
+	timer_base = (struct timerus *) IO_ADDRESS(TEGRA_TMRUS_BASE);
+	return readl(&timer_base->cntr_1us);
 }
 

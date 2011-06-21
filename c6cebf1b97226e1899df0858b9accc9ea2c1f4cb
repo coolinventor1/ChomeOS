@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn///d0\u003d",
+        "filename": "lib/bust_spinlocks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-21T15:37:22Z",
+      "side": 1,
+      "message": "It feels like this should be a parameter to bust_spinlocks(), but I imagine the plumbing would be too great, right?\n\nAnother option is just to reimplement this function since it is weakly linked. Is the console_unblank() ok?",
+      "revId": "c6cebf1b97226e1899df0858b9accc9ea2c1f4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//+HM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "ABI: cyapa: document cyapa sysfs interfaces in ABI/testing\n\nAdd descriptions for the following cyapa sysfs interfaces ot ABI/testing/sysfs-i2c-cyapa:\n\n  * product_id,\n  * driver_version\n  * firmware_version\n  * hardware_version\n  * protocol_version",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+HI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "TEST\u003dRead ABI/testing/sysfs-i2c-cyapa\n     Test the following commands:",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+HE\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "Query product ID from trackpad.",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Gc\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "where X is a decimal digit (0 to 9).",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+G0\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "17 including \u0027\\0\u0027",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+HA\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "Query driver version.",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+G4\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "where X is a decimal digit (0 to 9).",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+G8\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "9 bytes including terminating \u0027\\0\u0027",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+GY\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "Query firmware version from trackpad.",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+GU\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "Query hardware version from trackpad.",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+GQ\u003d",
+        "filename": "Documentation/ABI/testing/sysfs-i2c-cyapa",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-23T03:05:47Z",
+      "side": 1,
+      "message": "Query i2c register map protocol version from trackpad.",
+      "revId": "811ef310cbf92d8a9f5106cb09ee6562d0089612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

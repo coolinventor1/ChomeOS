@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//+Aw\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-06-23T15:22:07Z",
+      "side": 1,
+      "message": "Looks clean, but I wonder if we can finally gut this code in favor of the code in dm-verity which spins and waits for the device to come up.\n\nWas it failing with /dev/sda3 and/or UUID+1?  I believe our ideal path will be to remove all this code and let dm-verity spin on the dm_get_devcie.  And then we can try to get dm_get_device to support name_to_dev_t syntax (PARTUUID\u003d%U,PARTNR\u003d1).\n\nWhat do you think?",
+      "revId": "bf6b61d48b69434eb6bd3191db5b243e7ad4060b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//91E\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-06-23T18:01:35Z",
+      "side": 1,
+      "message": "optional: Would prefer moving of this data be in its own CL.",
+      "revId": "1e2c942105cd2aff394575aa41c4a86da29247dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//91I\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-06-23T18:01:35Z",
+      "side": 1,
+      "message": "I\u0027d rather see this table moved to a separate file, since this file is getting awfully big.\n\nWhere did these tables come from?  Are they common to everyone using a max98095, or are they specific to our board?  If specific to our board, maybe \"board-arthur-audio.c\"?  If everyone using a max98095 has the same tables, these probably belong in a totally different location.\n\nWill let Olof have final say (if he wants), but my preference is a separate file.",
+      "revId": "1e2c942105cd2aff394575aa41c4a86da29247dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//91k\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-06-23T18:01:35Z",
+      "side": 1,
+      "message": "Probably better not to change this spacing.  Even though it was \u003e 80 chars wide, the old format matches all of the \"*-pinmux.c\" files.",
+      "revId": "1e2c942105cd2aff394575aa41c4a86da29247dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

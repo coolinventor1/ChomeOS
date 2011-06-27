@@ -19,9 +19,15 @@ enum bootstage_id {
 unsigned long timer_get_us(void);
 #ifdef CONFIG_BOOTSTAGE
 unsigned long bootstage_mark(enum bootstage_id id, const char *name);
+int write_bootstage_dt(char *buf, int size);
 #else
 static inline unsigned long bootstage_mark(enum bootstage_id id,
 		const char *name)
+{
+	return 0;
+}
+
+static inline int write_bootstage_dt(char *buf, int size)
 {
 	return 0;
 }

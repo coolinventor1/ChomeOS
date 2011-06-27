@@ -97,6 +97,16 @@ config DEVKMEM
 	  kind of kernel debugging operations.
 	  When in doubt, say "N".
 
+config DEVANONSHM
+	bool "/dev/anonshm virtual device support"
+	default n
+	help
+	  Say Y here if you want to support the /dev/anonshm device. The
+	  /dev/anonshm device is only needed if userland software needs
+	  anonymous, shared, remappable pages and there are no 'exec'
+	  mounts.
+ 	  When in doubt, say "N".
+
 config BFIN_JTAG_COMM
 	tristate "Blackfin JTAG Communication"
 	depends on BLACKFIN

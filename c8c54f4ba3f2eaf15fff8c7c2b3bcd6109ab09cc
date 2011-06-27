@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//8fw\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-27T18:01:09Z",
+      "side": 1,
+      "message": "-ENOENT instead, maybe (same below)",
+      "revId": "c8c54f4ba3f2eaf15fff8c7c2b3bcd6109ab09cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//8fs\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-27T18:01:09Z",
+      "side": 1,
+      "message": "Don\u0027t need parens for priv-\u003eagm_pending",
+      "revId": "c8c54f4ba3f2eaf15fff8c7c2b3bcd6109ab09cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//8fo\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-27T18:01:09Z",
+      "side": 1,
+      "message": "The double switch here is a little confusing. Maybe rename the local num_fingers to something more destinct, or at least add a short comment explaining differences. Nothing too verbose.\n\nThe whole switch statement is getting a bit long too. Would it make sense to break out the inner cases as helper functions instead?",
+      "revId": "c8c54f4ba3f2eaf15fff8c7c2b3bcd6109ab09cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

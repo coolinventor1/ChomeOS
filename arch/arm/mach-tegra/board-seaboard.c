@@ -1189,6 +1189,7 @@ void __init tegra_ventana_init(void)
 
 	platform_add_devices(ventana_devices, 1);
 	seaboard_panel_init();
+	ventana_emc_init();
 	seaboard_i2c_register_devices();
 	seaboard_i2c_init();
 	ventana_charge_init();

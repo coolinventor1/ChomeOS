@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//8Ag\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-28T06:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//8gg\u003d",
+      "revId": "615bd537cf0d1a16326b323323f8c6678f132f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//8gk\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2011-06-27T17:52:39Z",
       "side": 1,
       "message": "I would do int fuzz \u003d 0; at declaration time and then an open-coded if() here instead (not worrying about setting to 0 for the else case).",
+      "revId": "615bd537cf0d1a16326b323323f8c6678f132f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//8Ac\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-28T06:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//8gk\u003d",
       "revId": "615bd537cf0d1a16326b323323f8c6678f132f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

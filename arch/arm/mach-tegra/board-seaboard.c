@@ -1119,6 +1119,82 @@ static void __init tegra_arthur_init(void)
 	seaboard_i2c_init();
 }
 
+#ifdef CONFIG_MACH_VENTANA
+
+#define GPIO_KEY(_id, _gpio, _iswake)		\
+	{					\
+		.code = _id,			\
+		.gpio = TEGRA_GPIO_##_gpio,	\
+		.active_low = 1,		\
+		.desc = #_id,			\
+		.type = EV_KEY,			\
+		.wakeup = _iswake,		\
+		.debounce_interval = 10,	\
+	}
+
+static struct gpio_keys_button ventana_keys[] = {
+	[0] = GPIO_KEY(KEY_MENU,	PQ3, 0),
+	[1] = GPIO_KEY(KEY_HOME,	PQ1, 0),
+	[2] = GPIO_KEY(KEY_BACK,	PQ2, 0),
+	[3] = GPIO_KEY(KEY_VOLUMEUP,	PQ5, 0),
+	[4] = GPIO_KEY(KEY_VOLUMEDOWN,	PQ4, 0),
+	[5] = GPIO_KEY(KEY_POWER,	PV2, 1),
+};
+
+static struct gpio_keys_platform_data ventana_keys_data = {
+	.buttons	= ventana_keys,
+	.nbuttons	= ARRAY_SIZE(ventana_keys),
+};
+
+static struct wm8903_platform_data ventana_wm8903_pdata = {
+	.irq_active_low = 0,
+	.micdet_cfg = 0x83,
+	.micdet_delay = 0,
+	.gpio_base = SEABOARD_GPIO_WM8903(0),
+	.gpio_cfg = {
+		WM8903_GPIO_NO_CONFIG,
+		WM8903_GPIO_NO_CONFIG,
+		0,
+		WM8903_GPn_FN_MICBIAS_CURRENT_DETECT
+			<< WM8903_GP4_FN_SHIFT,
+		WM8903_GPIO_NO_CONFIG,
+	},
+};
+
+static struct platform_device *ventana_devices[] __initdata = {
+	&tegra_i2s_device2,
+};
+
+void __init tegra_ventana_init(void)
+{
+	tegra_init_suspend(&seaboard_suspend);
+
+	__init_debug_uart_D();
+
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+
+	ventana_pinmux_amend();
+	ventana_regulator_amend();
+	seaboard_gpio_keys_device.dev.platform_data = &ventana_keys_data;
+
+	/* Ventana audio */
+	wm8903_device.platform_data = &ventana_wm8903_pdata;
+	tegra_gpio_enable(TEGRA_GPIO_PW2);	/* hp_det */
+	tegra_gpio_enable(TEGRA_GPIO_PX0);	/* int_mic */
+	tegra_gpio_enable(TEGRA_GPIO_PX3);	/* cdc irq */
+
+	seaboard_common_init();
+
+	platform_add_devices(ventana_devices, 1);
+	seaboard_panel_init();
+	seaboard_i2c_register_devices();
+	seaboard_i2c_init();
+	ventana_charge_init();
+}
+#endif /* CONFIG_MACH_VENTANA */
+
 static const char *seaboard_dt_board_compat[] = {
 	"nvidia,seaboard",
 	NULL
@@ -1193,3 +1269,20 @@ MACHINE_START(ARTHUR, "arthur")
 	.init_machine   = tegra_arthur_init,
 	.dt_compat	= arthur_dt_board_compat,
 MACHINE_END
+
+#ifdef CONFIG_MACH_VENTANA
+static const char *ventana_dt_board_compat[] = {
+	"nvidia,ventana",
+	NULL
+};
+
+MACHINE_START(VENTANA, "ventana")
+	.boot_params    = 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq       = tegra_init_irq,
+	.timer          = &tegra_timer,
+	.init_machine	= tegra_ventana_init,
+	.dt_compat	= ventana_dt_board_compat,
+MACHINE_END
+#endif /* CONFIG_MACH_VENTANA */

@@ -108,4 +108,16 @@ static inline void arthur_emc_init(void) { return; }
 static inline int arthur_panel_init(void) { return 0; }
 #endif
 
+#ifdef CONFIG_MACH_VENTANA
+void ventana_pinmux_amend(void);
+void ventana_regulator_amend(void);
+void ventana_emc_init(void);
+int ventana_charge_init(void);
+#else /* CONFIG_MACH_VENTANA */
+static inline void ventana_pinmux_amend(void) { return; }
+static inline void ventana_regulator_amend(void) { return; }
+static inline void ventana_emc_init(void) { return; }
+static inline int ventana_charge_init(void) { return 0; }
+#endif /* CONFIG_MACH_VENTANA */
+
 #endif

@@ -339,3 +339,36 @@ int __init seaboard_power_init(void)
 
 	return 0;
 }
+
+#ifdef CONFIG_MACH_VENTANA
+#define VENTANA_REGULATOR_AMEND(_id, _minmv, _maxmv, on)	\
+	_id##_data.constraints.min_uV = (_minmv)*1000;		\
+	_id##_data.constraints.max_uV = (_maxmv)*1000;		\
+	_id##_data.constraints.always_on = on;			\
+	_id##_data.constraints.apply_uV = (_minmv == _maxmv);
+
+void __init ventana_regulator_amend(void)
+{
+	VENTANA_REGULATOR_AMEND(sm0,   725, 1500,  true);
+	VENTANA_REGULATOR_AMEND(sm1,   725, 1500,  true);
+	VENTANA_REGULATOR_AMEND(sm2,  3000, 4550,  true);
+	VENTANA_REGULATOR_AMEND(ldo0, 1250, 3300, false);
+	VENTANA_REGULATOR_AMEND(ldo1,  725, 1500,  true);
+	VENTANA_REGULATOR_AMEND(ldo2,  725, 1500, false);
+	VENTANA_REGULATOR_AMEND(ldo3, 1250, 3300,  true);
+	VENTANA_REGULATOR_AMEND(ldo4, 1700, 2475,  true);
+	VENTANA_REGULATOR_AMEND(ldo5, 1250, 3300,  true);
+	VENTANA_REGULATOR_AMEND(ldo6, 1250, 1800, false);
+	VENTANA_REGULATOR_AMEND(ldo7, 1250, 3300, false);
+	VENTANA_REGULATOR_AMEND(ldo8, 1250, 3300, false);
+	VENTANA_REGULATOR_AMEND(ldo9, 1250, 3300,  true);
+}
+
+int __init ventana_charge_init(void)
+{
+	gpio_request(TEGRA_GPIO_PR6, "chg_disable");
+	gpio_direction_output(TEGRA_GPIO_PR6, 0);
+	tegra_gpio_enable(TEGRA_GPIO_PR6);
+	return 0;
+}
+#endif /* CONFIG_MACH_VENTANA */

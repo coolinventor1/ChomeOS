@@ -75,37 +75,20 @@ int seaboard_power_init(void);
 int seaboard_sensors_init(void);
 void seaboard_emc_init(void);
 
-#ifdef CONFIG_MACH_WARIO
 int wario_panel_init(void);
-#else
-static inline int wario_panel_init(void) { return 0; }
-#endif
+int wario_sensors_init(void);
 
 void kaen_pinmux_init(void);
-#ifdef CONFIG_MACH_KAEN
 int kaen_sensors_init(void);
 void kaen_emc_init(void);
-#else
-static inline int kaen_sensors_init(void) { return 0; }
-static inline void kaen_emc_init(void) { return; }
-#endif
 
 void aebl_pinmux_init(void);
-#ifdef CONFIG_MACH_AEBL
 int aebl_sensors_init(void);
 void aebl_emc_init(void);
-#else
-static inline int aebl_sensors_init(void) { return 0; }
-static inline void aebl_emc_init(void) { return; }
-#endif
 
 void arthur_pinmux_init(void);
-#ifdef CONFIG_MACH_ARTHUR
+int  arthur_sensors_init(void);
 void arthur_emc_init(void);
-int arthur_panel_init(void);
-#else
-static inline void arthur_emc_init(void) { return; }
-static inline int arthur_panel_init(void) { return 0; }
-#endif
+int  arthur_panel_init(void);
 
 #endif

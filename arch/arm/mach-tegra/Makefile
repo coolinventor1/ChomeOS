@@ -57,6 +57,8 @@ obj-${CONFIG_MACH_SEABOARD}             += board-seaboard-power.o
 obj-${CONFIG_MACH_SEABOARD}             += board-seaboard-sensors.o
 obj-${CONFIG_MACH_KAEN}			+= board-kaen-sensors.o
 obj-${CONFIG_MACH_AEBL}			+= board-aebl-sensors.o
+obj-${CONFIG_MACH_ARTHUR}		+= board-arthur-sensors.o
+obj-${CONFIG_MACH_WARIO}		+= board-wario-sensors.o
 
 obj-${CONFIG_MACH_TEGRA_DT}             += board-dt.o
 

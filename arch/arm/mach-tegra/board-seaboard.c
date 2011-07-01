@@ -90,7 +90,7 @@ static __initdata struct tegra_clk_init_table seaboard_clk_init_table[] = {
 	{ "pll_c_out1", "pll_c",        108000000,      true},
 	{ "3d",         "pll_c",        300000000,      false},
 	{ "2d",         "pll_c",        300000000,      false},
-	{ "vi",         "pll_c",        150000000,       true},
+	{ "vi",         "pll_c",        150000000,      false},
 	{ "vi_sensor",  "pll_c",        24000000,       false},
 	{ "epp",        "pll_c",        300000000,      false},
 	{ "mpe",        "pll_c",        100000000,      false},

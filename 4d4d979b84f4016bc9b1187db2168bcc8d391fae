@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//4ao\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-06T19:35:08Z",
+      "side": 1,
+      "message": "Why not just make this a value instead of a pointer?  The size is constant.  Makes the code simpler.",
+      "revId": "4d4d979b84f4016bc9b1187db2168bcc8d391fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

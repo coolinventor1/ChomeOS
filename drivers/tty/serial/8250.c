@@ -40,6 +40,7 @@
 #include <linux/nmi.h>
 #include <linux/mutex.h>
 #include <linux/slab.h>
+#include <linux/async.h>
 
 #include <asm/io.h>
 #include <asm/irq.h>
@@ -3290,7 +3291,7 @@ void serial8250_unregister_port(int line)
 }
 EXPORT_SYMBOL(serial8250_unregister_port);
 
-static int __init serial8250_init(void)
+static int __init serial8250_init_async(void)
 {
 	int ret;
 
@@ -3359,6 +3360,12 @@ static void __exit serial8250_exit(void)
 #else
 	uart_unregister_driver(&serial8250_reg);
 #endif
+}
+
+static int __init serial8250_init(void)
+{
+	async_schedule(serial8250_init_async, NULL);
+	return 0;
 }
 
 module_init(serial8250_init);

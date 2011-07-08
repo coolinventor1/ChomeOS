@@ -127,5 +127,10 @@ static inline int arthur_panel_init(void) { return 0; }
 #endif
 
 void ventana_pinmux_init(void);
+#ifdef CONFIG_MACH_VENTANA
+void ventana_emc_init(void);
+#else /* CONFIG_MACH_VENTANA */
+static inline void ventana_emc_init(void) { return; }
+#endif /* CONFIG_MACH_VENTANA */
 
 #endif

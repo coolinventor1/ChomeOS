@@ -1584,6 +1584,7 @@ struct block_device *lookup_bdev(const char *pathname)
 		return ERR_PTR(-EINVAL);
 
 	error = kern_path(pathname, LOOKUP_FOLLOW, &path);
+	printk(KERN_INFO "lookup_bdev: '%s' -> %p", pathname, error);
 	if (error)
 		return ERR_PTR(error);
 

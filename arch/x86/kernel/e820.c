@@ -45,6 +45,8 @@ unsigned long pci_mem_start = 0xaeedbabe;
 EXPORT_SYMBOL(pci_mem_start);
 #endif
 
+static u64 e820_mem_size_limit;
+
 /*
  * This function checks if any part of the range <start,end> is mapped
  * with type.
@@ -122,6 +124,14 @@ static void __init __e820_add_region(struct e820map *e820x, u64 start, u64 size,
 
 void __init e820_add_region(u64 start, u64 size, int type)
 {
+	/* Don't add memory above user specified limit */
+	if (type == E820_RAM && e820_mem_size_limit != 0) {
+		if (start > e820_mem_size_limit)
+			return;
+		if (start + size > e820_mem_size_limit)
+			size = e820_mem_size_limit - start;
+	}
+
 	__e820_add_region(&e820, start, size, type);
 }
 
@@ -862,6 +872,8 @@ static int __init parse_memopt(char *p)
 	/* don't remove all of memory when handling "mem={invalid}" param */
 	if (mem_size == 0)
 		return -EINVAL;
+
+	e820_mem_size_limit = mem_size;
 	e820_remove_range(mem_size, ULLONG_MAX - mem_size, E820_RAM, 1);
 
 	return 0;
@@ -905,9 +917,10 @@ static int __init parse_memmap_opt(char *p)
 	} else if (*p == '$') {
 		start_at = memparse(p+1, &p);
 		e820_add_region(start_at, mem_size, E820_RESERVED);
-	} else
+	} else {
+		e820_mem_size_limit = mem_size;
 		e820_remove_range(mem_size, ULLONG_MAX - mem_size, E820_RAM, 1);
-
+	}
 	return *p == '\0' ? 0 : -EINVAL;
 }
 early_param("memmap", parse_memmap_opt);

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//1TA\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:00:37Z",
+      "side": 1,
+      "message": "...so nvram is on mmc even if we booted from USB?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1S8\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:00:37Z",
+      "side": 1,
+      "message": "This case is being treated as an error case by _chromeos_read() and _chromeos_write() I think.  ...and they\u0027ll return it like an error code.  ...need to look closer at submit_bio() to see what it leaves in bi_private.  Certainly we init it to be a pointer to something on the stack.",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1SU\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:00:37Z",
+      "side": 1,
+      "message": "Can you really do this after blkdev_put?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

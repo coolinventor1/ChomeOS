@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//1b8\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-07-14T02:29:53Z",
+      "side": 1,
+      "message": "This has been done, so probably can remove this, or make it a TODO to deprecate this code",
+      "revId": "6f0afdc33cc4b23f7ad461ff0a034a33ca8b49a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

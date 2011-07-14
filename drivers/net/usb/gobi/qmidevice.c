@@ -148,15 +148,24 @@ static int resubmit_int_urb(struct urb *urb)
 {
 	int status;
 	int interval;
-	if (!urb || !urb->dev)
+
+	if (!urb) {
+		WRN("urb is NULL\n");
 		return -EINVAL;
+	}
+
+	if (!urb->dev) {
+		WRN("urb->dev is NULL\n");
+		return -EINVAL;
+	}
+
 	interval = urb->dev->speed == USB_SPEED_HIGH ? 7 : 3;
 	usb_fill_int_urb(urb, urb->dev, urb->pipe, urb->transfer_buffer,
 	                 urb->transfer_buffer_length, urb->complete,
 	                 urb->context, interval);
 	status = usb_submit_urb(urb, GFP_ATOMIC);
 	if (status)
-		DBG("status %d", status);
+		WRN("failed to resubmit int urb: %d\n", status);
 	return status;
 }
 
@@ -174,23 +183,23 @@ static void read_callback(struct urb *urb)
 	u16 tid;
 
 	if (!urb) {
-		DBG("bad read URB\n");
+		WRN("urb is NULL\n");
 		return;
 	}
 
 	dev = urb->context;
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return;
 	}
 
 	if (urb->status) {
-		DBG("Read status = %d\n", urb->status);
+		WRN("urb status = %d\n", urb->status);
 		resubmit_int_urb(dev->qmi.inturb);
 		return;
 	}
 
-	DBG("Read %d bytes\n", urb->actual_length);
+	DBG("read %d bytes\n", urb->actual_length);
 
 	data = urb->transfer_buffer;
 	size = urb->actual_length;
@@ -201,13 +210,13 @@ static void read_callback(struct urb *urb)
 
 	result = qmux_parse(&cid, data, size);
 	if (result < 0) {
-		DBG("Read error parsing QMUX %d\n", result);
+		WRN("failed to parse read: %d\n", result);
 		resubmit_int_urb(dev->qmi.inturb);
 		return;
 	}
 
 	if (size < result + 3) {
-		DBG("Data buffer too small to parse\n");
+		WRN("data buffer too small\n");
 		resubmit_int_urb(dev->qmi.inturb);
 		return;
 	}
@@ -224,19 +233,16 @@ static void read_callback(struct urb *urb)
 			copy = kmalloc(size, GFP_ATOMIC);
 			memcpy(copy, data, size);
 			if (!client_addread(dev, client->cid, tid, copy, size)) {
-				DBG("Error allocating pReadMemListEntry "
-					  "read will be discarded\n");
+				WRN("failed to add read; discarding\n");
 				kfree(copy);
 				spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 				resubmit_int_urb(dev->qmi.inturb);
 				return;
 			}
 
-			DBG("Creating new readListEntry for client 0x%04X, TID %x\n",
-			    cid, tid);
-
 			client_notify(dev, client->cid, tid);
 
+			/* TODO(ttuttle): Why? */
 			if (cid >> 8 != 0xff)
 				break;
 		}
@@ -252,12 +258,12 @@ static void int_callback(struct urb *urb)
 	struct qcusbnet *dev = (struct qcusbnet *)urb->context;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return;
 	}
 
 	if (urb->status) {
-		DBG("Int status = %d\n", urb->status);
+		WRN("urb status = %d\n", urb->status);
 		if (urb->status != -EOVERFLOW)
 			return;
 	} else {
@@ -275,7 +281,7 @@ static void int_callback(struct urb *urb)
 				 * it will be resubmitted in read_callback */
 				return;
 			}
-			DBG("Error submitting Read URB %d\n", status);
+			WRN("failed to submit read urb: %d\n", status);
 		} else if ((urb->actual_length == 16) &&
 			   (*(u64 *)urb->transfer_buffer == CDC_CONNECTION_SPEED_CHANGE)) {
 			/* if upstream or downstream is 0, stop traffic.
@@ -289,7 +295,7 @@ static void int_callback(struct urb *urb)
 				DBG("resuming traffic due to CONNECTION_SPEED_CHANGE\n");
 			}
 		} else {
-			DBG("ignoring invalid interrupt in packet\n");
+			WRN("invalid interrupt\n");
 			if (qcusbnet_debug)
 				print_hex_dump(KERN_INFO, "gobi-int: ",
 				               DUMP_PREFIX_OFFSET, 16, 1,
@@ -305,49 +311,50 @@ static void int_callback(struct urb *urb)
 int qc_startread(struct qcusbnet *dev)
 {
 	int interval;
+	int status;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
 	dev->qmi.readurb = usb_alloc_urb(0, GFP_KERNEL);
 	if (!dev->qmi.readurb) {
-		DBG("Error allocating read urb\n");
+		WRN("failed to allocate read urb\n");
 		return -ENOMEM;
 	}
 
 	dev->qmi.inturb = usb_alloc_urb(0, GFP_KERNEL);
 	if (!dev->qmi.inturb) {
+		WRN("failed to allocate int urb\n");
 		usb_free_urb(dev->qmi.readurb);
-		DBG("Error allocating int urb\n");
 		return -ENOMEM;
 	}
 
 	dev->qmi.readbuf = kmalloc(DEFAULT_READ_URB_LENGTH, GFP_KERNEL);
 	if (!dev->qmi.readbuf) {
+		WRN("failed to allocate read buffer\n");
 		usb_free_urb(dev->qmi.readurb);
 		usb_free_urb(dev->qmi.inturb);
-		DBG("Error allocating read buffer\n");
 		return -ENOMEM;
 	}
 
 	dev->qmi.intbuf = kmalloc(DEFAULT_READ_URB_LENGTH, GFP_KERNEL);
 	if (!dev->qmi.intbuf) {
+		WRN("failed to allocate int buffer\n");
 		usb_free_urb(dev->qmi.readurb);
 		usb_free_urb(dev->qmi.inturb);
 		kfree(dev->qmi.readbuf);
-		DBG("Error allocating int buffer\n");
 		return -ENOMEM;
 	}
 
 	dev->qmi.readsetup = kmalloc(sizeof(*dev->qmi.readsetup), GFP_KERNEL);
 	if (!dev->qmi.readsetup) {
+		WRN("failed to allocate setup packet buffer\n");
 		usb_free_urb(dev->qmi.readurb);
 		usb_free_urb(dev->qmi.inturb);
 		kfree(dev->qmi.readbuf);
 		kfree(dev->qmi.intbuf);
-		DBG("Error allocating setup packet buffer\n");
 		return -ENOMEM;
 	}
 
@@ -363,18 +370,21 @@ int qc_startread(struct qcusbnet *dev)
 			 usb_rcvintpipe(dev->usbnet->udev, 0x81),
 			 dev->qmi.intbuf, DEFAULT_READ_URB_LENGTH,
 			 int_callback, dev, interval);
-	return usb_submit_urb(dev->qmi.inturb, GFP_KERNEL);
+	status = usb_submit_urb(dev->qmi.inturb, GFP_KERNEL);
+	if (status != 0)
+		WRN("failed to submit int urb: %d\n", status);
+	return status;
 }
 
 void qc_stopread(struct qcusbnet *dev)
 {
 	if (dev->qmi.readurb) {
-		DBG("Killing read URB\n");
+		DBG("killing read urb\n");
 		usb_kill_urb(dev->qmi.readurb);
 	}
 
 	if (dev->qmi.inturb) {
-		DBG("Killing int URB\n");
+		DBG("killing int urb\n");
 		usb_kill_urb(dev->qmi.inturb);
 	}
 
@@ -402,7 +412,7 @@ static int read_async(struct qcusbnet *dev, u16 cid, u16 tid,
 	unsigned long flags;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
@@ -410,7 +420,7 @@ static int read_async(struct qcusbnet *dev, u16 cid, u16 tid,
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find matching client ID 0x%04X\n", cid);
+		WRN("could not find client with cid 0x%04X\n", cid);
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		return -ENXIO;
 	}
@@ -425,7 +435,7 @@ static int read_async(struct qcusbnet *dev, u16 cid, u16 tid,
 	}
 
 	if (!client_addnotify(dev, cid, tid, hook, data))
-		DBG("Unable to register for notification\n");
+		WRN("failed to add notify\n");
 
 	spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 	return 0;
@@ -433,7 +443,6 @@ static int read_async(struct qcusbnet *dev, u16 cid, u16 tid,
 
 static void upsem(struct qcusbnet *dev, u16 cid, void *data)
 {
-	DBG("0x%04X\n", cid);
 	up((struct semaphore *)data);
 }
 
@@ -449,7 +458,7 @@ static int read_sync(struct qcusbnet *dev, void **buf, u16 cid, u16 tid)
 	u16 size;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
@@ -457,7 +466,7 @@ static int read_sync(struct qcusbnet *dev, void **buf, u16 cid, u16 tid)
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find matching client ID 0x%04X\n", cid);
+		WRN("could not find client with cid 0x%04X\n", cid);
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		return -ENXIO;
 	}
@@ -465,7 +474,7 @@ static int read_sync(struct qcusbnet *dev, void **buf, u16 cid, u16 tid)
 	while (!client_delread(dev, cid, tid, &data, &size)) {
 		sema_init(&sem, 0);
 		if (!client_addnotify(dev, cid, tid, upsem, &sem)) {
-			DBG("unable to register for notification\n");
+			WRN("failed to add notify\n");
 			spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 			return -EFAULT;
 		}
@@ -474,7 +483,7 @@ static int read_sync(struct qcusbnet *dev, void **buf, u16 cid, u16 tid)
 
 		result = down_interruptible(&sem);
 		if (result) {
-			DBG("Interrupted %d\n", result);
+			DBG("interrupted: %d\n", result);
 			spin_lock_irqsave(&dev->qmi.clients_lock, flags);
 			list_for_each(node, &client->notifies) {
 				notify = list_entry(node, struct notifyreq, node);
@@ -490,7 +499,7 @@ static int read_sync(struct qcusbnet *dev, void **buf, u16 cid, u16 tid)
 		}
 
 		if (!device_valid(dev)) {
-			DBG("Invalid device!\n");
+			WRN("invalid device\n");
 			return -ENXIO;
 		}
 
@@ -540,20 +549,20 @@ static int write_sync(struct qcusbnet *dev, struct buffer *data_buf, u16 cid)
 	unsigned long flags;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
 	ctx = kmalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx) {
-		DBG("no memory for write context");
+		WRN("failed to allocate write context\n");
 		return -ENOMEM;
 	}
 
 	urb = usb_alloc_urb(0, GFP_KERNEL);
 	if (!urb) {
-		DBG("URB mem error\n");
 		kfree(ctx);
+		WRN("failed to allocate urb\n");
 		return -ENOMEM;
 	}
 
@@ -608,6 +617,7 @@ static int write_sync(struct qcusbnet *dev, struct buffer *data_buf, u16 cid)
 	spin_lock_irqsave(&dev->qmi.clients_lock, flags);
 
 	if (!client_addurb(dev, cid, urb)) {
+		WRN("failed to add urb\n");
 		usb_free_urb(urb);
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		usb_autopm_put_interface(dev->iface);
@@ -617,9 +627,10 @@ static int write_sync(struct qcusbnet *dev, struct buffer *data_buf, u16 cid)
 
 	result = usb_submit_urb(urb, GFP_KERNEL);
 	if (result < 0)	{
-		DBG("submit URB error %d\n", result);
+		WRN("failed to submit urb: %d\n", result);
 
 		removed_urb = client_delurb(dev, cid, urb);
+		/* TODO(ttuttle): Does this want to be WARN_ON? */
 		BUG_ON(urb != removed_urb);
 		usb_free_urb(urb);
 
@@ -633,14 +644,14 @@ static int write_sync(struct qcusbnet *dev, struct buffer *data_buf, u16 cid)
 	result = down_interruptible(&ctx->sem);
 	kref_put(&ctx->ref, writectx_release);
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
 	usb_autopm_put_interface(dev->iface);
 	spin_lock_irqsave(&dev->qmi.clients_lock, flags);
 	if (client_delurb(dev, cid, urb) != urb) {
-		DBG("Didn't get write URB back\n");
+		WRN("didn't get write urb back\n");
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		return -EINVAL;
 	}
@@ -650,16 +661,102 @@ static int write_sync(struct qcusbnet *dev, struct buffer *data_buf, u16 cid)
 		if (!urb->status) {
 			result = buffer_size(data_buf);
 		} else {
-			DBG("bad status = %d\n", urb->status);
+			WRN("urb status = %d\n", urb->status);
 			result = urb->status;
 		}
 	} else {
-		DBG("Interrupted %d !!!\n", result);
-		DBG("Device may be in bad state and need reset !!!\n");
+		WRN("interrupted: %d\n", result);
+		WRN("(modem may need to be reset)\n");
 	}
 
 	usb_free_urb(urb);
 	return result;
+}
+
+static int cid_alloc(struct qcusbnet *dev, u8 type, u16 *cid_out)
+{
+	struct buffer *wbuf;
+	void *rbuf;
+	u8 tid;
+	u16 size;
+	int result;
+
+	do {
+		tid = atomic_add_return(1, &dev->qmi.qmitid);
+	} while (tid == 0);
+
+	wbuf = qmictl_new_getcid(tid, type);
+	if (!wbuf) {
+		WRN("failed to create getcid request\n");
+		return -ENOMEM;
+	}
+
+	result = write_sync(dev, wbuf, QMICTL);
+	buffer_put(wbuf);
+	if (result < 0) {
+		WRN("failed to write getcid request: %d\n", result);
+		return result;
+	}
+
+	result = read_sync(dev, &rbuf, QMICTL, tid);
+	if (result < 0) {
+		WRN("failed to read alloccid response: %d\n", result);
+		return result;
+	}
+
+	size = result;
+
+	result = qmictl_alloccid_resp(rbuf, size, cid_out);
+	kfree(rbuf);
+	if (result < 0) {
+		WRN("failed to parse alloccid response: %d\n", result);
+		return result;
+	}
+
+	return 0;
+}
+
+static int cid_free(struct qcusbnet *dev, u16 cid)
+{
+	struct buffer *wbuf;
+	void *rbuf;
+	u8 tid;
+	u16 size;
+	int result;
+
+	do {
+		tid = atomic_add_return(1, &dev->qmi.qmitid);
+	} while (tid == 0);
+
+	wbuf = qmictl_new_releasecid(tid, cid);
+	if (!wbuf) {
+		WRN("failed to create releasecid request\n");
+		return -ENOMEM;
+	}
+
+	result = write_sync(dev, wbuf, QMICTL);
+	buffer_put(wbuf);
+	if (result < 0) {
+		WRN("failed to write releasecid request: %d\n", result);
+		return result;
+	}
+
+	result = read_sync(dev, &rbuf, QMICTL, tid);
+	if (result < 0) {
+		WRN("failed to read freecid response: %d\n", result);
+		return result;
+	}
+
+	size = result;
+
+	result = qmictl_freecid_resp(rbuf, size);
+	kfree(rbuf);
+	if (result < 0) {
+		WRN("failed to parse freecid response: %d\n", result);
+		return result;
+	}
+
+	return 0;
 }
 
 static int client_alloc(struct qcusbnet *dev, u8 type)
@@ -667,56 +764,33 @@ static int client_alloc(struct qcusbnet *dev, u8 type)
 	u16 cid;
 	struct client *client;
 	int result;
-	struct buffer *wbuf;
-	void *rbuf;
-	u16 rbufsize;
 	unsigned long flags;
-	u8 tid;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
 	if (type) {
-		tid = atomic_add_return(1, &dev->qmi.qmitid);
-		if (!tid)
-			atomic_add_return(1, &dev->qmi.qmitid);
-		wbuf = qmictl_new_getcid(tid, type);
-		if (!wbuf)
-			return -ENOMEM;
-		result = write_sync(dev, wbuf, QMICTL);
-		buffer_put(wbuf);
-
-		if (result < 0)
-			return result;
-
-		result = read_sync(dev, &rbuf, QMICTL, tid);
+		result = cid_alloc(dev, type, &cid);
 		if (result < 0) {
-			DBG("bad read data %d\n", result);
+			WRN("failed to allocate cid: %d\n", result);
 			return result;
 		}
-		rbufsize = result;
-
-		result = qmictl_alloccid_resp(rbuf, rbufsize, &cid);
-		kfree(rbuf);
-
-		if (result < 0)
-			return result;
 	} else {
 		cid = 0;
 	}
 
 	spin_lock_irqsave(&dev->qmi.clients_lock, flags);
 	if (client_bycid(dev, cid)) {
-		DBG("Client memory already exists\n");
+		WRN("duplicate cid 0x%04X\n", cid);
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		return -ETOOMANYREFS;
 	}
 
 	client = kmalloc(sizeof(*client), GFP_ATOMIC);
 	if (!client) {
-		DBG("Error allocating read list\n");
+		WRN("failed to allocate client\n");
 		spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 		return -ENOMEM;
 	}
@@ -733,45 +807,14 @@ static int client_alloc(struct qcusbnet *dev, u8 type)
 static void client_free(struct qcusbnet *dev, u16 cid)
 {
 	struct list_head *node, *tmp;
-	int result;
 	struct client *client;
 	struct urb *urb;
 	void *data;
 	u16 size;
-	struct buffer *wbuf;
-	void *rbuf;
-	u16 rbufsize;
 	unsigned long flags;
-	u8 tid;
-
-	DBG("releasing 0x%04X\n", cid);
 
 	if (cid != QMICTL) {
-		tid = atomic_add_return(1, &dev->qmi.qmitid);
-		if (!tid)
-			tid = atomic_add_return(1, &dev->qmi.qmitid);
-		wbuf = qmictl_new_releasecid(tid, cid);
-		if (!wbuf) {
-			DBG("memory error\n");
-		} else {
-			result = write_sync(dev, wbuf, QMICTL);
-			buffer_put(wbuf);
-
-			if (result < 0) {
-				DBG("bad write status %d\n", result);
-			} else {
-				result = read_sync(dev, &rbuf, QMICTL, tid);
-				if (result < 0) {
-					DBG("bad read status %d\n", result);
-				} else {
-					rbufsize = result;
-					result = qmictl_freecid_resp(rbuf, rbufsize);
-					kfree(rbuf);
-					if (result < 0)
-						DBG("error %d parsing response\n", result);
-				}
-			}
-		}
+		cid_free(dev, cid);
 	}
 
 	spin_lock_irqsave(&dev->qmi.clients_lock, flags);
@@ -805,7 +848,7 @@ struct client *client_bycid(struct qcusbnet *dev, u16 cid)
 	struct client *client;
 
 	if (!device_valid(dev))	{
-		DBG("Invalid device\n");
+		WRN("invalid device\n");
 		return NULL;
 	}
 
@@ -817,7 +860,7 @@ struct client *client_bycid(struct qcusbnet *dev, u16 cid)
 			return client;
 	}
 
-	DBG("Could not find client mem 0x%04X\n", cid);
+	DBG("no client with cid 0x%04X\n", cid);
 	return NULL;
 }
 
@@ -831,13 +874,13 @@ static bool client_addread(struct qcusbnet *dev, u16 cid, u16 tid, void *data,
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client\n");
 		return false;
 	}
 
 	req = kmalloc(sizeof(*req), GFP_ATOMIC);
 	if (!req) {
-		DBG("Mem error\n");
+		WRN("failed to allocate req\n");
 		return false;
 	}
 
@@ -861,7 +904,7 @@ static bool client_delread(struct qcusbnet *dev, u16 cid, u16 tid, void **data,
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client with cid 0x%04X\n", cid);
 		return false;
 	}
 
@@ -878,7 +921,7 @@ static bool client_delread(struct qcusbnet *dev, u16 cid, u16 tid, void **data,
 		DBG("skipping 0x%04X data TID = %x\n", cid, req->tid);
 	}
 
-	DBG("No read memory to pop, Client 0x%04X, TID = %x\n", cid, tid);
+	DBG("no read with cid 0x%04X, tid 0x%04X to delete\n", cid, tid);
 	return false;
 }
 
@@ -893,13 +936,13 @@ static bool client_addnotify(struct qcusbnet *dev, u16 cid, u16 tid,
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client with cid 0x%04X\n", cid);
 		return false;
 	}
 
 	req = kmalloc(sizeof(*req), GFP_ATOMIC);
 	if (!req) {
-		DBG("Mem error\n");
+		WRN("failed to allocate req\n");
 		return false;
 	}
 
@@ -921,7 +964,7 @@ static bool client_notify(struct qcusbnet *dev, u16 cid, u16 tid)
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client with cid 0x%04X\n", cid);
 		return false;
 	}
 
@@ -948,7 +991,8 @@ static bool client_notify(struct qcusbnet *dev, u16 cid, u16 tid)
 		return true;
 	}
 
-	DBG("no one to notify for TID %x\n", tid);
+	WRN("no notify for cid 0x%04X, tid 0x%04X to call\n", cid, tid);
+
 	return false;
 }
 
@@ -961,13 +1005,13 @@ static bool client_addurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client with cid 0x%04X\n", cid);
 		return false;
 	}
 
 	req = kmalloc(sizeof(*req), GFP_ATOMIC);
 	if (!req) {
-		DBG("Mem error\n");
+		WRN("failed to allocate req\n");
 		return false;
 	}
 
@@ -987,7 +1031,7 @@ static struct urb *client_delurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 
 	client = client_bycid(dev, cid);
 	if (!client) {
-		DBG("Could not find this client's memory 0x%04X\n", cid);
+		WRN("failed to find client with cid 0x%04X\n", cid);
 		return NULL;
 	}
 
@@ -1000,7 +1044,11 @@ static struct urb *client_delurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 			return urb;
 		}
 	}
-	DBG("No matching URB's to pop\n");
+	if (urb) {
+		/* Only warn if we didn't find a specific URB we were looking
+		   for. */
+		WRN("no req with cid 0x%04X, urb %p to delete\n", cid, urb);
+	}
 	return NULL;
 }
 
@@ -1020,7 +1068,7 @@ static int devqmi_open(struct inode *inode, struct file *file)
 
 	file->private_data = kmalloc(sizeof(struct qmihandle), GFP_KERNEL);
 	if (!file->private_data) {
-		DBG("Mem error\n");
+		WRN("failed to allocate struct qmihandle\n");
 		return -ENOMEM;
 	}
 
@@ -1042,37 +1090,39 @@ static long devqmi_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 
 	DBG("%p %04x %08x", handle, handle->cid, cmd);
 
-	if (handle->dev->dying) {
-		DBG("Dying device");
+	if (!device_valid(handle->dev)) {
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
-	if (!device_valid(handle->dev)) {
-		DBG("Invalid device!\n");
+	if (handle->dev->dying) {
+		WRN("dying device\n");
 		return -ENXIO;
 	}
 
 	switch (cmd) {
-	case IOCTL_QMI_GET_SERVICE_FILE:
 
+	case IOCTL_QMI_GET_SERVICE_FILE:
 		DBG("Setting up QMI for service %lu\n", arg);
-		if (!(u8)arg) {
-			DBG("Cannot use QMICTL from userspace\n");
+		if (((u8)arg) == 0) {
+			DBG("cannot use QMICTL from userspace\n");
 			return -EINVAL;
 		}
 
 		if (handle->cid != (u16)-1) {
-			DBG("Close the current connection before opening a new one\n");
+			DBG("cid already set\n");
 			return -EBADR;
 		}
 
 		result = client_alloc(handle->dev, (u8)arg);
-		if (result < 0)
+		if (result < 0) {
+			WRN("failed to allocate client: %d\n", result);
 			return result;
+		}
+
 		handle->cid = result;
 
 		return 0;
-		break;
 
 	/* Okay, all aboard the nasty hack express. If we don't have this
 	 * ioctl() (and we just rely on userspace to close() the file
@@ -1088,31 +1138,30 @@ static long devqmi_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	 * altogether).
 	 */
 	case IOCTL_QMI_CLOSE:
-		DBG("Tearing down QMI for service %lu", arg);
 		if (handle->cid == (u16)-1) {
-			DBG("no qmi cid");
+			DBG("no cid\n");
 			return -EBADR;
 		}
 
 		file->private_data = NULL;
 		client_free(handle->dev, handle->cid);
 		kfree(handle);
+
 		return 0;
-		break;
 
 	case IOCTL_QMI_GET_DEVICE_VIDPID:
 		if (!arg) {
-			DBG("Bad VIDPID buffer\n");
+			DBG("GET_DEVICE_VIDPID: bad VIDPID buffer\n");
 			return -EINVAL;
 		}
 
 		if (!handle->dev->usbnet) {
-			DBG("Bad usbnet\n");
+			WRN("GET_DEVICE_VIDPID: dev->usbnet is NULL\n");
 			return -ENOMEM;
 		}
 
 		if (!handle->dev->usbnet->udev) {
-			DBG("Bad udev\n");
+			WRN("GET_DEVICE_VIDPID: dev->usbnet->udev is NULL\n");
 			return -ENOMEM;
 		}
 
@@ -1120,26 +1169,34 @@ static long devqmi_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 			  + le16_to_cpu(handle->dev->usbnet->udev->descriptor.idProduct));
 
 		result = copy_to_user((unsigned int *)arg, &vidpid, 4);
-		if (result)
-			DBG("Copy to userspace failure\n");
+		if (result) {
+			DBG("GET_DEVICE_VIDPID: copy_to_user failed: %d\n",
+			    result);
+			return result;
+		}
 
-		return result;
-		break;
+		return 0;
 
 	case IOCTL_QMI_GET_DEVICE_MEID:
 		if (!arg) {
-			DBG("Bad MEID buffer\n");
+			DBG("GET_DEVICE_MEID: bad MEID buffer\n");
 			return -EINVAL;
 		}
 
 		result = copy_to_user((unsigned int *)arg, &handle->dev->meid[0], 14);
-		if (result)
-			DBG("copy to userspace failure\n");
+		if (result) {
+			DBG("GET_DEVICE_MEID: copy_to_user failed: %d\n",
+			    result);
+			return result;
+		}
 
-		return result;
-		break;
+		return 0;
+
 	default:
+		/* TODO(ttuttle): insert 410 inside joke */
+		DBG("unknown ioctl %d\n", cmd);
 		return -EBADRQC;
+
 	}
 }
 
@@ -1153,61 +1210,65 @@ static int devqmi_compat_ioctl(struct file *file, unsigned int cmd, unsigned lon
 static int devqmi_release(struct inode *inode, struct file *file)
 {
 	struct qmihandle *handle = (struct qmihandle *)file->private_data;
-	if (!handle)
-		return 0;
-	file->private_data = NULL;
-	if (handle->cid != (u16)-1)
-		client_free(handle->dev, handle->cid);
-	qcusbnet_put(handle->dev);
-	kfree(handle);
+
+	if (handle) {
+		file->private_data = NULL;
+		if (handle->cid != (u16)-1)
+			client_free(handle->dev, handle->cid);
+		qcusbnet_put(handle->dev);
+		kfree(handle);
+	}
+
 	return 0;
 }
 
 static ssize_t devqmi_read(struct file *file, char __user *buf, size_t size,
 			   loff_t *pos)
 {
-	int result;
+	int result, status;
 	void *data = NULL;
 	void *smalldata;
 	struct qmihandle *handle = (struct qmihandle *)file->private_data;
 
 	if (!handle) {
-		DBG("Bad file data\n");
+		WRN("handle is NULL\n");
 		return -EBADF;
 	}
 
 	if (handle->dev->dying) {
-		DBG("Dying device");
+		WRN("device is dying\n");
 		return -ENXIO;
 	}
 
 	if (!device_valid(handle->dev)) {
-		DBG("Invalid device!\n");
+		WRN("invalid device\n");
 		return -ENXIO;
 	}
 
 	if (handle->cid == (u16)-1) {
-		DBG("Client ID must be set before reading 0x%04X\n",
-		    handle->cid);
+		DBG("cid is not set\n");
 		return -EBADR;
 	}
 
 	result = read_sync(handle->dev, &data, handle->cid, 0);
-	if (result <= 0)
+	if (result <= 0) {
+		WRN("read_sync failed: %d\n", result);
 		return result;
+	}
 
 	result -= qmux_size;
 	smalldata = data + qmux_size;
 
 	if (result > size) {
-		DBG("Read data is too large for amount user has requested\n");
+		DBG("read data is too large\n");
 		kfree(data);
 		return -EOVERFLOW;
 	}
 
-	if (copy_to_user(buf, smalldata, result)) {
-		DBG("Error copying read data to user\n");
-		result = -EFAULT;
+	status = copy_to_user(buf, smalldata, result);
+	if (status) {
+		WRN("copy_to_user failed: %d\n", status);
+		result = status;
 	}
 
 	kfree(data);
@@ -1222,31 +1283,35 @@ static ssize_t devqmi_write(struct file *file, const char __user * buf,
 	struct qmihandle *handle = (struct qmihandle *)file->private_data;
 
 	if (!handle) {
-		DBG("Bad file data\n");
+		WRN("handle is NULL\n");
 		return -EBADF;
 	}
 
 	if (!device_valid(handle->dev)) {
-		DBG("Invalid device! Updating f_ops\n");
+		WRN("invalid device\n");
+		/* TODO(ttuttle): what the hell is this for: */
 		file->f_op = file->f_dentry->d_inode->i_fop;
 		return -ENXIO;
 	}
 
 	if (handle->cid == (u16)-1) {
-		DBG("Client ID must be set before writing 0x%04X\n",
-			  handle->cid);
+		WRN("cid is not set\n");
 		return -EBADR;
 	}
 
-	if (size + qmux_size <= size)
+	if (size + qmux_size <= size) {
+		DBG("size too big\n");
 		return -EINVAL;
+	}
 
 	wbuf = buffer_new(size + qmux_size);
-	if (!wbuf)
+	if (!wbuf) {
+		WRN("failed to allocate buffer\n");
 		return -ENOMEM;
+	}
 	status = copy_from_user(buffer_data(wbuf) + qmux_size, buf, size);
 	if (status) {
-		DBG("Unable to copy data from userspace %d\n", status);
+		WRN("copy_from_user failed: %d\n", status);
 		buffer_put(wbuf);
 		return status;
 	}
@@ -1282,7 +1347,7 @@ int qc_register(struct qcusbnet *dev)
 	}
 
 	if (!qmi_ready(dev, 30000)) {
-		DBG("Device unresponsive to QMI\n");
+		WRN("device unresponsive to QMI\n");
 		return -ETIMEDOUT;
 	}
 
@@ -1308,19 +1373,19 @@ int qc_register(struct qcusbnet *dev)
 
 	result = cdev_add(&dev->qmi.cdev, devno, 1);
 	if (result) {
-		DBG("error adding cdev\n");
+		WRN("failed to add cdev: %d\n", result);
 		return result;
 	}
 
 	name = strstr(dev->usbnet->net->name, "usb");
 	if (!name) {
-		DBG("Bad net name: %s\n", dev->usbnet->net->name);
+		WRN("bad net name: %s\n", dev->usbnet->net->name);
 		return -ENXIO;
 	}
 	name += strlen("usb");
 	qmiidx = simple_strtoul(name, NULL, 10);
 	if (qmiidx < 0) {
-		DBG("Bad minor number\n");
+		WRN("bad minor number: %s\n", name);
 		return -ENXIO;
 	}
 
@@ -1339,7 +1404,6 @@ void qc_deregister(struct qcusbnet *dev)
 	dev->dying = true;
 	list_for_each_safe(node, tmp, &dev->qmi.clients) {
 		client = list_entry(node, struct client, node);
-		DBG("release 0x%04X\n", client->cid);
 		client_free(dev, client->cid);
 	}
 
@@ -1363,7 +1427,7 @@ static bool qmi_ready(struct qcusbnet *dev, u16 timeout)
 	u8 tid;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device\n");
+		WRN("invalid device\n");
 		return -EFAULT;
 	}
 
@@ -1426,19 +1490,15 @@ static void wds_callback(struct qcusbnet *dev, u16 cid, void *data)
 	struct net_device_stats *stats = &(dev->usbnet->net->stats);
 
 	struct qmiwds_stats dstats = {
-		.txok = (u32)-1,
-		.rxok = (u32)-1,
-		.txerr = (u32)-1,
-		.rxerr = (u32)-1,
-		.txofl = (u32)-1,
-		.rxofl = (u32)-1,
-		.txbytesok = (u64)-1,
-		.rxbytesok = (u64)-1,
+		.txok      = (u32)-1,      .rxok = (u32)-1,
+		.txerr     = (u32)-1,     .rxerr = (u32)-1,
+		.txofl     = (u32)-1,     .rxofl = (u32)-1,
+		.txbytesok = (u64)-1, .rxbytesok = (u64)-1,
 	};
 	unsigned long flags;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device\n");
+		WRN("invalid device\n");
 		return;
 	}
 
@@ -1447,7 +1507,7 @@ static void wds_callback(struct qcusbnet *dev, u16 cid, void *data)
 	spin_unlock_irqrestore(&dev->qmi.clients_lock, flags);
 
 	if (!ret) {
-		DBG("WDS callback failed to get data\n");
+		WRN("no read found\n");
 		return;
 	}
 
@@ -1456,7 +1516,7 @@ static void wds_callback(struct qcusbnet *dev, u16 cid, void *data)
 
 	result = qmiwds_event_resp(rbuf, rbufsize, &dstats);
 	if (result < 0) {
-		DBG("bad WDS packet\n");
+		WRN("failed to parse event response\n");
 	} else {
 		if (dstats.txofl != (u32)-1)
 			stats->tx_fifo_errors = dstats.txofl;
@@ -1500,58 +1560,67 @@ static void wds_callback(struct qcusbnet *dev, u16 cid, void *data)
 	kfree(rbuf);
 
 	result = read_async(dev, cid, 0, wds_callback, data);
-	if (result != 0)
-		DBG("unable to setup next async read\n");
+	if (result != 0) {
+		WRN("failed to set up async read: %d\n", result);
+	}
 }
 
 static int setup_wds_callback(struct qcusbnet *dev)
 {
-	int result;
-	struct buffer *buf;
+	struct buffer *wbuf;
 	u16 cid;
+	int result;
 
 	if (!device_valid(dev)) {
-		DBG("Invalid device\n");
+		WRN("invalid device\n");
 		return -EFAULT;
 	}
 
 	result = client_alloc(dev, QMIWDS);
-	if (result < 0)
+	if (result < 0) {
+		WRN("failed to allocate client\n");
 		return result;
+	}
 	cid = result;
 
-	buf = qmiwds_new_seteventreport(1);
-	if (!buf)
+	wbuf = qmiwds_new_seteventreport(1);
+	if (!wbuf) {
+		WRN("failed to create seteventreport request\n");
 		return -ENOMEM;
+	}
 
-	result = write_sync(dev, buf, cid);
-	buffer_put(buf);
-
+	result = write_sync(dev, wbuf, cid);
+	buffer_put(wbuf);
 	if (result < 0) {
+		WRN("failed to write seteventreport request: %d\n", result);
 		return result;
 	}
 
-	buf = qmiwds_new_getpkgsrvcstatus(2);
-	if (buf == NULL)
+	wbuf = qmiwds_new_getpkgsrvcstatus(2);
+	if (!wbuf) {
+		WRN("failed to create getpkgsrvcstatus request\n");
 		return -ENOMEM;
+	}
 
-	result = write_sync(dev, buf, cid);
-	buffer_put(buf);
-
-	if (result < 0)
+	result = write_sync(dev, wbuf, cid);
+	buffer_put(wbuf);
+	if (result < 0) {
+		WRN("failed to write getpkgsrvcstatus request: %d\n", result);
 		return result;
+	}
 
 	result = read_async(dev, cid, 0, wds_callback, NULL);
 	if (result) {
-		DBG("unable to setup async read\n");
+		WRN("failed to set up async read: %d\n", result);
 		return result;
 	}
 
+	/* TODO(ttuttle): lol magic numbers */
 	result = usb_control_msg(dev->usbnet->udev,
 				 usb_sndctrlpipe(dev->usbnet->udev, 0),
 				 0x22, 0x21, 1, 0, NULL, 0, 100);
 	if (result < 0) {
-		DBG("Bad SetControlLineState status %d\n", result);
+		WRN("wtf: Bad SetControlLineState status %d\n", result);
 		return result;
 	}
 
@@ -1561,42 +1630,51 @@ static int setup_wds_callback(struct qcusbnet *dev)
 static int qmidms_getmeid(struct qcusbnet *dev)
 {
 	int result;
+	u16 cid;
 	struct buffer *wbuf;
 	void *rbuf;
-	u16 rbufsize;
-	u16 cid;
+	u16 size;
 
 	if (!device_valid(dev))	{
-		DBG("Invalid device\n");
+		WRN("invalid device\n");
 		return -EFAULT;
 	}
 
 	result = client_alloc(dev, QMIDMS);
-	if (result < 0)
+	/* TODO(ttuttle): free client if we error out */
+	if (result < 0) {
+		WRN("failed to allocate client\n");
 		return result;
+	}
 	cid = result;
 
 	wbuf = qmidms_new_getmeid(1);
-	if (!wbuf)
+	if (!wbuf) {
+		WRN("failed to create getmeid request\n");
 		return -ENOMEM;
+	}
 
 	result = write_sync(dev, wbuf, cid);
 	buffer_put(wbuf);
-
-	if (result < 0)
+	if (result < 0) {
+		WRN("failed to write getmeid request\n");
 		return result;
+	}
 
 	result = read_sync(dev, &rbuf, cid, 1);
-	if (result < 0)
+	if (result < 0) {
+		WRN("failed to read meid response\n");
 		return result;
-	rbufsize = result;
+	}
+	size = result;
 
-	result = qmidms_meid_resp(rbuf, rbufsize, &dev->meid[0], 14);
+	result = qmidms_meid_resp(rbuf, size, &dev->meid[0], 14);
 	kfree(rbuf);
 
 	if (result < 0) {
-		DBG("bad get MEID resp\n");
+		WRN("failed to parse meid response\n");
 		memset(&dev->meid[0], '0', 14);
+		/* TODO(ttuttle): Do this in other failure cases? */
 	}
 
 	client_free(dev, cid);

@@ -50,6 +50,108 @@
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1SI\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "nit: pr_err() like other cases?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1R8\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "goto err?  ...here and elsewhere",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1SA\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "Do we still need to pass in the nonvolatile-cache now that we\u0027re not reading it?  ...could just get nv_size from nonvolatile-context-size...",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1R4\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "optional nit: worth it to check proplen with BUG_ON?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1R0\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "Don\u0027t know what these numbers look like, but there seems like at least one redundant check.\n\n* (nv_offset + nv_size) must be expected to be small (\u003c\u003d SECTOR_SIZE), so probably no overflow expected?\n* If no overflow then don\u0027t need to check (nv_offset \u003e SECTOR_SIZE).",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1Rs\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T17:24:39Z",
+      "side": 1,
+      "message": "You store this in a u64, but read it as a 32-bit value.  Ever expect more than 2^31 sectors?  Should you check proplen here and handle 64-bit reads?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

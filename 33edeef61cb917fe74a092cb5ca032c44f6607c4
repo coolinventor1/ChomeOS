@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//1FE\u003d",
+        "filename": "chromeos/config/i386/config.common.i386",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2011-07-14T20:39:12Z",
+      "side": 1,
+      "message": "Do we really need this in the patch?",
+      "revId": "33edeef61cb917fe74a092cb5ca032c44f6607c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1FI\u003d",
+        "filename": "chromeos/config/x86_64/config.common.x86_64",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2011-07-14T20:39:12Z",
+      "side": 1,
+      "message": "Do we really need this in the patch?",
+      "revId": "33edeef61cb917fe74a092cb5ca032c44f6607c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

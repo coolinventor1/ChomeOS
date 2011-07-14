@@ -73,21 +73,13 @@ int qc_suspend(struct usb_interface *iface, pm_message_t event)
 	struct usbnet *usbnet;
 	struct qcusbnet *dev;
 
-	if (!iface)
-		return -ENOMEM;
+	BUG_ON(!iface);
 
 	usbnet = usb_get_intfdata(iface);
-
-	if (!usbnet || !usbnet->net) {
-		DBG("failed to get netdevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!usbnet || !usbnet->net);
 
 	dev = (struct qcusbnet *)usbnet->data[0];
-	if (!dev) {
-		DBG("failed to get QMIDevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!dev);
 
 	if (!(event.event & PM_EVENT_AUTO)) {
 		DBG("device suspended to power level %d\n",
@@ -115,21 +107,13 @@ static int qc_resume(struct usb_interface *iface)
 	int ret;
 	int oldstate;
 
-	if (iface == 0)
-		return -ENOMEM;
+	BUG_ON(!iface);
 
 	usbnet = usb_get_intfdata(iface);
-
-	if (!usbnet || !usbnet->net) {
-		DBG("failed to get netdevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!usbnet || !usbnet->net);
 
 	dev = (struct qcusbnet *)usbnet->data[0];
-	if (!dev) {
-		DBG("failed to get QMIDevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!dev);
 
 	oldstate = iface->dev.power.power_state.event;
 	iface->dev.power.power_state.event = PM_EVENT_ON;
@@ -140,13 +124,13 @@ static int qc_resume(struct usb_interface *iface)
 
 		ret = usbnet_resume(iface);
 		if (ret) {
-			DBG("usbnet_resume error %d\n", ret);
+			WRN("usbnet_resume failed: %d\n", ret);
 			return ret;
 		}
 
 		ret = qc_startread(dev);
 		if (ret) {
-			DBG("qc_startread error %d\n", ret);
+			WRN("qc_startread failed: %d\n", ret);
 			return ret;
 		}
 	} else {
@@ -166,13 +150,13 @@ static int qcnet_bind(struct usbnet *usbnet, struct usb_interface *iface)
 	struct usb_host_endpoint *out = NULL;
 
 	if (iface->num_altsetting != 1) {
-		DBG("invalid num_altsetting %u\n", iface->num_altsetting);
+		WRN("invalid num_altsetting %u", iface->num_altsetting);
 		return -EINVAL;
 	}
 
 	if (iface->cur_altsetting->desc.bInterfaceNumber != 0
 	    && iface->cur_altsetting->desc.bInterfaceNumber != 5) {
-		DBG("invalid interface %d\n",
+		WRN("invalid interface %d",
 			  iface->cur_altsetting->desc.bInterfaceNumber);
 		return -EINVAL;
 	}
@@ -181,7 +165,7 @@ static int qcnet_bind(struct usbnet *usbnet, struct usb_interface *iface)
 	for (i = 0; i < numends; i++) {
 		endpoint = iface->cur_altsetting->endpoint + i;
 		if (!endpoint) {
-			DBG("invalid endpoint %u\n", i);
+			WRN("invalid endpoint %u", i);
 			return -EINVAL;
 		}
 
@@ -194,13 +178,13 @@ static int qcnet_bind(struct usbnet *usbnet, struct usb_interface *iface)
 	}
 
 	if (!in || !out) {
-		DBG("invalid endpoints\n");
+		WRN("invalid endpoints\n");
 		return -EINVAL;
 	}
 
 	if (usb_set_interface(usbnet->udev,
 			      iface->cur_altsetting->desc.bInterfaceNumber, 0))	{
-		DBG("unable to set interface\n");
+		WRN("unable to set interface\n");
 		return -EINVAL;
 	}
 
@@ -281,7 +265,7 @@ static void qcnet_bg_startxmit(struct work_struct *work)
 
 	status = usb_autopm_get_interface(dev->iface);
 	if (status < 0) {
-		printk(KERN_WARNING "gobi: can't autoresume interface: %d", status);
+		WRN("failed to autoresume interface: %d", status);
 		if (status == -EPERM)
 			qc_suspend(dev->iface, PMSG_SUSPEND);
 		/* We could just drop the packet here, right...? It seems like
@@ -310,7 +294,7 @@ static void qcnet_bg_startxmit(struct work_struct *work)
 	dev->active = req->urb;
 	status = usb_submit_urb(dev->active, GFP_KERNEL);
 	if (status < 0) {
-		printk(KERN_WARNING "gobi: couldn't submit, packet dropped: %d", status);
+		WRN("failed to submit urb: %d (packet dropped)", status);
 		usb_free_urb(dev->active);
 		dev->active = NULL;
 		usb_autopm_put_interface(dev->iface);
@@ -328,14 +312,14 @@ static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 	struct qcusbnet *dev = (struct qcusbnet *)usbnet->data[0];
 
 	if (qc_isdown(dev, DOWN_DRIVER_SUSPENDED)) {
-		DBG("device is suspended\n");
+		WRN("device is suspended");
 		dump_stack();
 		return NETDEV_TX_BUSY;
 	}
 
 	req = kmalloc(sizeof(*req), GFP_ATOMIC);
 	if (!req) {
-		DBG("unable to allocate URBList memory\n");
+		WRN("failed to allocate urbreq");
 		return NETDEV_TX_BUSY;
 	}
 
@@ -343,7 +327,7 @@ static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 
 	if (!req->urb) {
 		kfree(req);
-		DBG("unable to allocate URB\n");
+		WRN("failed to allocate urb");
 		return NETDEV_TX_BUSY;
 	}
 
@@ -351,7 +335,7 @@ static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 	if (!data) {
 		usb_free_urb(req->urb);
 		kfree(req);
-		DBG("unable to allocate URB data\n");
+		WRN("failed to allocate data buffer");
 		return NETDEV_TX_BUSY;
 	}
 	memcpy(data, skb->data, skb->len);
@@ -377,16 +361,10 @@ static int qcnet_open(struct net_device *netdev)
 	struct qcusbnet *dev;
 	struct usbnet *usbnet = netdev_priv(netdev);
 
-	if (!usbnet) {
-		DBG("failed to get usbnet device\n");
-		return -ENXIO;
-	}
+	BUG_ON(!usbnet);
 
 	dev = (struct qcusbnet *)usbnet->data[0];
-	if (!dev) {
-		DBG("failed to get QMIDevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!dev);
 
 	qc_cleardown(dev, DOWN_NET_IFACE_STOPPED);
 	if (dev->open) {
@@ -406,16 +384,10 @@ int qcnet_stop(struct net_device *netdev)
 	struct qcusbnet *dev;
 	struct usbnet *usbnet = netdev_priv(netdev);
 
-	if (!usbnet || !usbnet->net) {
-		DBG("failed to get netdevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!usbnet);
 
 	dev = (struct qcusbnet *)usbnet->data[0];
-	if (!dev) {
-		DBG("failed to get QMIDevice\n");
-		return -ENXIO;
-	}
+	BUG_ON(!dev);
 
 	qc_setdown(dev, DOWN_NET_IFACE_STOPPED);
 
@@ -496,20 +468,25 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 
 	status = usbnet_probe(iface, vidpids);
 	if (status < 0) {
-		DBG("usbnet_probe failed %d\n", status);
+		WRN("usbnet_probe failed: %d", status);
 		return status;
 	}
 
 	usbnet = usb_get_intfdata(iface);
 
-	if (!usbnet || !usbnet->net) {
-		DBG("failed to get netdevice\n");
+	if (!usbnet) {
+		WRN("usbnet is NULL");
+		return -ENXIO;
+	}
+
+	if (!usbnet->net) {
+		WRN("usbnet->net is NULL");
 		return -ENXIO;
 	}
 
 	dev = kmalloc(sizeof(struct qcusbnet), GFP_KERNEL);
 	if (!dev) {
-		DBG("failed to allocate device buffers\n");
+		WRN("failed to allocate struct qcusbnet");
 		return -ENOMEM;
 	}
 
@@ -519,11 +496,12 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 
 	netdevops = kmalloc(sizeof(struct net_device_ops), GFP_KERNEL);
 	if (!netdevops) {
-		DBG("failed to allocate net device ops\n");
+		WRN("failed to allocate net device ops\n");
 		return -ENOMEM;
 	}
 	memcpy(netdevops, usbnet->net->netdev_ops, sizeof(struct net_device_ops));
 
+	/* TODO(ttuttle): Can we just make a static copy of this? */
 	dev->open = netdevops->ndo_open;
 	netdevops->ndo_open = qcnet_open;
 	dev->stop = netdevops->ndo_stop;
@@ -612,7 +590,7 @@ static int __init modinit(void)
 {
 	devclass = class_create(THIS_MODULE, "QCQMI");
 	if (IS_ERR(devclass)) {
-		DBG("error at class_create %ld\n", PTR_ERR(devclass));
+		WRN("class_create failed: %ld", PTR_ERR(devclass));
 		return -ENOMEM;
 	}
 	printk(KERN_INFO "%s: %s\n", DRIVER_DESC, DRIVER_VERSION);

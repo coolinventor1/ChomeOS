@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1SE\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Yeah, we use the first few bytes of the MBR to store the system-wide NVRAM -- there was no other nonvolatile storage that could handle lots of write cycles (i.e. SPI flash isn\u0027t good for it).",
+      "parentUuid": "AAAADn//1TA\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1S8\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-14T17:00:37Z",
       "side": 1,
       "message": "This case is being treated as an error case by _chromeos_read() and _chromeos_write() I think.  ...and they\u0027ll return it like an error code.  ...need to look closer at submit_bio() to see what it leaves in bi_private.  Certainly we init it to be a pointer to something on the stack.",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1D8\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "It\u0027s used to pass up an error from blknv_endio:\n\n        complete((struct completion *)bio-\u003ebi_private);\n        bio-\u003ebi_private \u003d (void *)err;\n\nThat looks racy though, so I\u0027ll swap the two above lines (with a local variable).\n\nAlso, ret can always be assigned, no need for the if/else, also fixed.\n\nI added a comment for future readers of this code.",
+      "parentUuid": "AAAADn//1S8\u003d",
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1SM\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Nope, good catch. Should be between the bio_put and blkdev_put.",
+      "parentUuid": "AAAADn//1SU\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1SI\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2011-07-14T17:24:39Z",
       "side": 1,
       "message": "nit: pr_err() like other cases?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1D0\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "I didn\u0027t want to print an error when the platform isn\u0027t found, since we might be booting with this option enabled but on non-chromeos platform and there\u0027s no need to be loud there.",
+      "parentUuid": "AAAADn//1SI\u003d",
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1Ds\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Sloppy by me. Done.",
+      "parentUuid": "AAAADn//1R8\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1RQ\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2011-07-14T17:33:06Z",
       "side": 1,
       "message": "Should you of_node_put in these cases also?\n\nYou could move all of this into a function which takes fw_dn as an arg",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1Cc\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Like Doug pointed out above, by goto err it\u0027s handled.",
+      "parentUuid": "AAAADn//1RQ\u003d",
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1Dk\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "See my todo comment -- I want to use it to make sure we found the right block device.",
+      "parentUuid": "AAAADn//1SA\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1R4\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -132,6 +258,24 @@
       "writtenOn": "2011-07-14T17:24:39Z",
       "side": 1,
       "message": "optional nit: worth it to check proplen with BUG_ON?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1Cg\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "I\u0027ve added checks to the if, since an invalid-size property means we should just behave like it isn\u0027t there.",
+      "parentUuid": "AAAADn//1R4\u003d",
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1DY\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Yeah, the test was from before but I added the offset+size check, which indeed makes some of the others redundant. It probably doesn\u0027t make sense to check for !nv_size here as well, so removing that.",
+      "parentUuid": "AAAADn//1R0\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1Rs\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//1DQ\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Ah, good point. We don\u0027t anticipate that in real life but it\u0027s sane to check for it.",
+      "parentUuid": "AAAADn//1Rs\u003d",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1RI\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 6
@@ -183,6 +363,24 @@
       "writtenOn": "2011-07-14T17:33:06Z",
       "side": 1,
       "message": "Do you want a pr_debug() for this?",
+      "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1DU\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-14T21:19:36Z",
+      "side": 1,
+      "message": "Hmm, it\u0027s easy to find in the device tree after boot though.",
+      "parentUuid": "AAAADn//1RI\u003d",
       "revId": "3058abe42abeb4a3acf9ef1b3e48abe4c2a6eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

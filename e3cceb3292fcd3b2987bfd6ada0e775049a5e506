@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//1YI\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "Meant to leave DEBUG in?",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1YM\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "Don\u0027t lose track of Simon\u0027s comment on Patch set 2 (AKA TODO is not right anymore).",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1Xo\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "optional nit: CHROMEOS_LEGACY_SUPPORT instead?  That might make it clearer that we support legacy mode but still prefer/support the FDT instead?",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1XM\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "You removed the user of dbg_fops but not the definition.  I think chromeos_write() is not needed either then?  Anything else?\n\nIs the debugfs not needed anymore?",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1X4\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "optional nit: would prefer to have \"debugfs_entry \u003d NULL;\" be after the first \"if\" to keep all of the debugfs_entry stuff together.",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//1YY\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-07-14T03:59:53Z",
+      "side": 1,
+      "message": "nit: pr_err() to match other cases?",
+      "revId": "e3cceb3292fcd3b2987bfd6ada0e775049a5e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

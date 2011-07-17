@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//0Bo\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-17T02:31:30Z",
+      "side": 1,
+      "message": "can we move that up before the list_empty test and so avoid re-adding the entry ?",
+      "revId": "5a732afadf9c46dbfb53ba2cdd9d4e867fc10b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

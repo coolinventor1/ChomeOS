@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//zoY\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-07-18T22:17:37Z",
+      "side": 1,
+      "message": "I prefer it as part of the target args.",
+      "parentUuid": "AAAADn//zss\u003d",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//zso\u003d",
         "filename": "init/do_mounts_dm.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//zoU\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-07-18T22:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//zso\u003d",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//zr8\u003d",
         "filename": "init/do_mounts_dm.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2011-07-18T21:00:15Z",
       "side": 1,
       "message": "Hrm seems like you shoudl alloc once and strncpy for repeated attempts.  Just seems wrong to kstrdup and kfree in aloop, but maybe that\u0027s just me :)",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//zoQ\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-07-18T22:17:37Z",
+      "side": 1,
+      "message": "We kstrdup() once per target; we can\u0027t allocate it in advance unless we first look through all the targets to find the one with the largest args, which I guess we could do, but it seems unnecessary.",
+      "parentUuid": "AAAADn//zr8\u003d",
       "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

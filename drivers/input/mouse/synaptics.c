@@ -410,6 +410,14 @@ static void synaptics_pt_create(struct psmouse *psmouse)
  *	Functions to interpret the absolute mode packets
  ****************************************************************************/
 
+static void synaptics_mt_state_set(struct synaptics_mt_state *state, int count,
+				   int sgm, int agm)
+{
+	state->count = count;
+	state->sgm = sgm;
+	state->agm = agm;
+}
+
 static int synaptics_parse_hw_state(const unsigned char buf[],
 				    struct synaptics_data *priv,
 				    struct synaptics_hw_state *hw)
@@ -447,6 +455,8 @@ static int synaptics_parse_hw_state(const unsigned char buf[],
 				|| SYN_CAP_IMAGE_SENSOR(priv->ext_cap_0c))
 				&& hw->w == 2) {
 			int type; /* Packet type */
+
+			priv->agm_pending = true;
 
 			type = (buf[5] & 0x30) >> 4;
 
@@ -554,7 +564,6 @@ static void synaptics_report_slot_empty(struct input_dev *dev)
 	input_mt_report_slot_state(dev, MT_TOOL_FINGER, false);
 }
 
-
 static void synaptics_report_slot_sgm(struct input_dev *dev,
 				      const struct synaptics_hw_state *sgm)
 {
@@ -576,24 +585,16 @@ static void synaptics_report_slot_agm(struct input_dev *dev,
 	input_report_abs(dev, ABS_MT_PRESSURE, agm->z);
 }
 
-static void synaptics_image_sensor_process(struct psmouse *psmouse,
-					   struct synaptics_hw_state *sgm)
+static void synaptics_report_mt(struct psmouse *psmouse,
+				const struct synaptics_hw_state *sgm)
 {
 	struct input_dev *dev = psmouse->dev;
 	struct synaptics_data *priv = psmouse->private;
 	struct synaptics_hw_state *agm = &priv->agm;
-	int count;
+	struct synaptics_mt_state *new_mt_state = &agm->mt_state;
+	struct synaptics_mt_state *old_mt_state = &priv->mt_state;
 
-	if (sgm->z == 0)
-		count = 0;
-	else if (sgm->w >= 4)
-		count = 1;
-	else if (sgm->w == 0)
-		count = 2;
-	else
-		count = 3;
-
-	switch (count) {
+	switch (new_mt_state->count) {
 	case 0:
 		input_mt_slot(dev, 0);
 		synaptics_report_slot_empty(dev);
@@ -602,26 +603,219 @@ static void synaptics_image_sensor_process(struct psmouse *psmouse,
 		break;
 	case 1:
 		input_mt_slot(dev, 0);
-		synaptics_report_slot_sgm(dev, sgm);
+		if (new_mt_state->sgm == 0)
+			synaptics_report_slot_sgm(dev, sgm);
+		else
+			synaptics_report_slot_empty(dev);
 		input_mt_slot(dev, 1);
-		synaptics_report_slot_empty(dev);
+		if (new_mt_state->sgm != 0)
+			synaptics_report_slot_sgm(dev, sgm);
+		else
+			synaptics_report_slot_empty(dev);
 		break;
-	case 2:
-	case 3: /* Fall-through case */
+	default:
+		/*
+		 * For all other finger counts, report sgm in 0 and agm in 1,
+		 * but only if they haven't changed.
+		 * If they HAVE changed, instead of reporting the new contact,
+		 * we must first invalidate the old tracking id by emptying the
+		 * slot.
+		 */
 		input_mt_slot(dev, 0);
-		synaptics_report_slot_sgm(dev, sgm);
+		if ((old_mt_state->sgm == -1) ||
+				(old_mt_state->sgm == new_mt_state->sgm))
+			synaptics_report_slot_sgm(dev, sgm);
+		else
+			synaptics_report_slot_empty(dev);
+
 		input_mt_slot(dev, 1);
-		synaptics_report_slot_agm(dev, agm);
+		if ((old_mt_state->agm == -1) ||
+				(old_mt_state->agm == new_mt_state->agm))
+			synaptics_report_slot_agm(dev, agm);
+		else
+			synaptics_report_slot_empty(dev);
 		break;
 	}
 
 	/* Don't use active slot count to generate BTN_TOOL events. */
 	input_mt_report_pointer_emulation(dev, false);
 	/* Send the number of fingers reported by trackpad itself. */
-	input_mt_report_finger_count(dev, count);
+	input_mt_report_finger_count(dev, new_mt_state->count);
 
 	input_report_key(dev, BTN_LEFT, sgm->left);
 	input_sync(dev);
+}
+
+static void synaptics_image_sensor_process(struct psmouse *psmouse,
+					   struct synaptics_hw_state *sgm)
+{
+	struct synaptics_data *priv = psmouse->private;
+	struct synaptics_hw_state *agm = &priv->agm;
+	struct synaptics_mt_state *new_mt_state = &agm->mt_state;
+	struct synaptics_mt_state *old_mt_state = &priv->mt_state;
+
+	if (sgm->z == 0)
+		new_mt_state->count = 0;
+	else if (sgm->w >= 4)
+		new_mt_state->count = 1;
+	else if (sgm->w == 0)
+		new_mt_state->count = 2;
+	else if (sgm->w == 1 && new_mt_state->count < 3)
+		new_mt_state->count = 3;
+
+	if (new_mt_state->count == 0) {
+		synaptics_mt_state_set(new_mt_state, 0, -1, -1);
+		goto process_mt_data_done;
+	}
+
+	/*
+	 * If the last agm was (0,0,0), then SGM is in fw_slot[0], and any
+	 * other fingers have been removed.
+	 */
+	if (priv->agm_pending && agm->z == 0) {
+		synaptics_mt_state_set(new_mt_state, 1, 0, -1);
+		goto process_mt_data_done;
+	}
+
+	/*
+	 * Update slots in response to number of fingers changing from
+	 * old_num_fingers to new_num_fingers.
+	 */
+	switch (new_mt_state->count) {
+	case 1:
+		switch (old_mt_state->count) {
+		case 0:
+			synaptics_mt_state_set(new_mt_state, 1, 0, -1);
+			break;
+		case 1:
+			/*
+			 * If received AGM and previous SGM slot was 0, or
+			 * there was no SGM slot, then switch SGM slot to 1.
+			 *
+			 * The "SGM slot = 0" case happens with very rapid
+			 * "drum roll" gestures, where slot 0 finger is lifted
+			 * and a new slot 1 finger touches within one reporting
+			 * interval.
+			 * The "no SGM slot" case happens if initially two
+			 * or more fingers tap briefly, and all but one lift
+			 * before the end of the first reporting interval.
+			 * (In these cases, slot 0 becomes empty, only
+			 * slot 1, is reported with the SGM)
+			 *
+			 * Else if there was no previous SGM, use slot 0.
+			 *
+			 * Else, reuse the current SGM slot.
+			 */
+
+			if (priv->agm_pending && old_mt_state->sgm <= 0)
+				synaptics_mt_state_set(new_mt_state, 1, 1, -1);
+			else if (old_mt_state->sgm < 0)
+				synaptics_mt_state_set(new_mt_state, 1, 0, -1);
+			break;
+		case 2:
+			/*
+			 * Since the last agm was NOT (0,0,0):
+			 * The finger in fw_slot[0] was removed.
+			 * Thus, the finger that was the AGM is now the SGM,
+			 * but still in its same fw_slot, and there is no AGM.
+			 */
+			synaptics_mt_state_set(new_mt_state, 1,
+					       old_mt_state->agm, -1);
+			break;
+		case 3:
+			/*
+			 * Since last AGM was not (0,0,0), we don't know which
+			 * finger is left. So empty all slots.
+			 * The slot gets filled on a subsequent 1->1
+			 */
+			synaptics_mt_state_set(new_mt_state, 0, -1, -1);
+			break;
+		}
+		break;
+
+	case 2:
+		switch (old_mt_state->count) {
+		case 0:
+			synaptics_mt_state_set(new_mt_state, 2, 0, 1);
+			break;
+		case 1:
+			/*
+			 * If previous fw_slot[0] was SGM,
+			 * then fw_slot[1] is now AGM.
+			 * Otherwise, fw_slot[0] is now SGM,
+			 * and the fw_slot that previously had the SGM now has
+			 * AGM.
+			 * In both cases, the SGM is now fw_slot[0].
+			 */
+			if (old_mt_state->sgm <= 1)
+				synaptics_mt_state_set(new_mt_state, 2, 0, 1);
+			else
+				synaptics_mt_state_set(new_mt_state, 2, 0,
+						       old_mt_state->sgm);
+			break;
+		case 2:
+			/*
+			 * agm_mt_state either hasn't changed, or was updated
+			 * by a recently received AGM-CONTACT packet.
+			 */
+			break;
+		case 3:
+			/*
+			 * 3->2 transitions have two unsolvable problems:
+			 *  1) no indication is given which finger was removed
+			 *  2) no way to tell if agm packet was for finger 3
+			 *     before 3->2, or finger 2 after 3->2.
+			 *
+			 * So, empty all slots.
+			 * The slots get filled on a subsequent 2->2
+			 */
+			synaptics_mt_state_set(new_mt_state, 0, -1, -1);
+			break;
+		}
+		break;
+
+	case 3:
+		switch (old_mt_state->count) {
+		case 0:
+			synaptics_mt_state_set(new_mt_state, 3, 0, 2);
+			break;
+		case 1:
+			/*
+			 * If old SGM was slot 2 or higher, that slot is now
+			 * AGM, with one of the new fingers in slot 0 as SGM.
+			 * Otherwise, the 3 used slots are 0,1,2.
+			 */
+			if (old_mt_state->sgm <= 2)
+				synaptics_mt_state_set(new_mt_state, 3, 0, 2);
+			else
+				synaptics_mt_state_set(new_mt_state, 3, 0,
+						       old_mt_state->sgm);
+			break;
+		case 2:
+			/* On 2->3 transitions, we are given no indication
+			 * which finger was added.
+			 * We don't even know what finger the current AGM packet
+			 * contained.
+			 * So, empty all slots.
+			 * The slots get filled on a subsequent 3->3
+			 */
+			synaptics_mt_state_set(new_mt_state, 0, -1, -1);
+			break;
+		case 3:
+			/*
+			 * agm_mt_state either hasn't changed, or was updated
+			 * by a recently received AGM-CONTACT packet.
+			 */
+			break;
+		}
+		break;
+	}
+
+process_mt_data_done:
+	synaptics_report_mt(psmouse, sgm);
+	synaptics_mt_state_set(old_mt_state, new_mt_state->count,
+			       new_mt_state->sgm, new_mt_state->agm);
+	priv->agm_pending = false;
 }
 
 /*

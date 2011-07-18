@@ -730,6 +730,11 @@ static void synaptics_image_sensor_process(struct psmouse *psmouse,
 			 */
 			synaptics_mt_state_set(new_mt_state, 0, -1, -1);
 			break;
+
+		case 4:
+		case 5:
+			/* agm_mt_state was updated by AGM-CONTACT packet */
+			break;
 		}
 		break;
 
@@ -771,6 +776,11 @@ static void synaptics_image_sensor_process(struct psmouse *psmouse,
 			 */
 			synaptics_mt_state_set(new_mt_state, 0, -1, -1);
 			break;
+
+		case 4:
+		case 5:
+			/* agm_mt_state was updated by AGM-CONTACT packet */
+			break;
 		}
 		break;
 
@@ -807,7 +817,17 @@ static void synaptics_image_sensor_process(struct psmouse *psmouse,
 			 * by a recently received AGM-CONTACT packet.
 			 */
 			break;
+
+		case 4:
+		case 5:
+			/* agm_mt_state was updated by AGM-CONTACT packet */
+			break;
 		}
+		break;
+
+	case 4:
+	case 5:
+		/* agm_mt_state was updated by AGM-CONTACT packet */
 		break;
 	}
 
@@ -1018,6 +1038,9 @@ static void set_input_params(struct input_dev *dev, struct synaptics_data *priv)
 
 		input_abs_set_res(dev, ABS_MT_POSITION_X, priv->x_res);
 		input_abs_set_res(dev, ABS_MT_POSITION_Y, priv->y_res);
+
+		__set_bit(BTN_TOOL_QUADTAP, dev->keybit);
+		__set_bit(BTN_TOOL_QUINTTAP, dev->keybit);
 
 	} else if (SYN_CAP_ADV_GESTURE(priv->ext_cap_0c)) {
 		__set_bit(INPUT_PROP_SEMI_MT, dev->propbit);

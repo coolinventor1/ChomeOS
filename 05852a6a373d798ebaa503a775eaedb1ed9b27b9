@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//zss\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-18T21:00:15Z",
+      "side": 1,
+      "message": "Hrm. I\u0027m torn.  Because of the existing \"root_wait\" approach, I\u0027d be inclined to see this as a \"dm_root_wait\" option, buuut it is cleaner to make it part of the target args.",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//zso\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-18T21:00:15Z",
+      "side": 1,
+      "message": "nit: please use DMDEBUG",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//zr8\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-18T21:00:15Z",
+      "side": 1,
+      "message": "Hrm seems like you shoudl alloc once and strncpy for repeated attempts.  Just seems wrong to kstrdup and kfree in aloop, but maybe that\u0027s just me :)",
+      "revId": "05852a6a373d798ebaa503a775eaedb1ed9b27b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

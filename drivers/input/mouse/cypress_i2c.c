@@ -2135,6 +2135,7 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 		touch->down_to_polling_mode = false;
 		touch->bl_irq_enable = 1;
 		touch->irq_enabled = 1;
+		enable_irq_wake(touch->irq);
 		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 	}
 
@@ -2186,8 +2187,10 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 
 	cancel_delayed_work_sync(&touch->dwork);
 
-	if (touch->down_to_polling_mode == false)
-		free_irq(client->irq, touch);
+	if (touch->down_to_polling_mode == false) {
+		disable_irq_wake(touch->irq);
+		free_irq(touch->irq, touch);
+	}
 
 	if (touch->input) {
 		if (touch->input->mt)

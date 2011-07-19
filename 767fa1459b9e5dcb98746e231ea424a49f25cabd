@@ -16,6 +16,24 @@
       "revId": "767fa1459b9e5dcb98746e231ea424a49f25cabd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//zak\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2136,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-19T06:10:51Z",
+      "side": 1,
+      "message": "I would agree if bl_irq_enable was a bool, but it\u0027s an int, so 1 makes some sense.",
+      "parentUuid": "AAAADn//zbA\u003d",
+      "revId": "767fa1459b9e5dcb98746e231ea424a49f25cabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

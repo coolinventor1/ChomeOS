@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//zbA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2136,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-19T06:01:27Z",
+      "side": 1,
+      "message": "For a different patch:\n\nShould these be \"true\" \u0026 \"false\", instead of 1 and 0?\n(same in \"if (ret)\", above).",
+      "revId": "767fa1459b9e5dcb98746e231ea424a49f25cabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

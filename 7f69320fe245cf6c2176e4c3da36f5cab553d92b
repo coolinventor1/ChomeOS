@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//zbQ\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-19T05:52:09Z",
+      "side": 1,
+      "message": "\u0027rootwait\u0027 waits forever, while \u0027rootdelay\u003dfoo\u0027 waits for foo seconds. Here it seems a little random that it will wait for 5 seconds instead. I\u0027d say wait forever, or introduce a delay parameter for consistency.",
+      "revId": "7f69320fe245cf6c2176e4c3da36f5cab553d92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

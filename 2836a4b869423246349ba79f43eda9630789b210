@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//yO0\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-20T18:52:21Z",
+      "side": 1,
+      "message": "While you\u0027re in here, will you switch these?  We use UUID always now, so we might as well optimize for our usecase :)",
+      "revId": "2836a4b869423246349ba79f43eda9630789b210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//yOs\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-20T18:52:21Z",
+      "side": 1,
+      "message": "wait should not be a separate comma separated region. It should be in the first.  The format is:\n\ndm\u003d\"\u003cdo_mounts_dm_space_separated_args,dm_table_entries\u003e\"\n\nE.g.,\n dm\u003d\"vroot none ro,0 1740800 verity 673ba5d4-9432-a746-baef-71ccc2be230e+1 673ba5d4-9432-a746-baef-71ccc2be230e+1 1740800 0 sha1 66859881602a5bf957983b4a0fb85503969beb48\"\n\nSo it could be:\n\ndm\u003d\"vroot none ro wait,0 1740800 verity 673ba5d4-9432-a746-baef-71ccc2be230e+1 673ba5d4-9432-a746-baef-71ccc2be230e+1 1740800 0 sha1 66859881602a5bf957983b4a0fb85503969beb48\"\n\nIf you want to change the parsing to support making wait optional, that\u0027s fine -- if not just use wait or nowait.  You\u0027d just read in ro or rw, then check if the next char is a comma or a space, then go from there.  Your call.\n\n(This was part of why I suggested a separate cmdline argument rather than putting it in dm\u003d\"\".)",
+      "revId": "2836a4b869423246349ba79f43eda9630789b210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//yOY\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-20T18:52:21Z",
+      "side": 1,
+      "message": "It would make sense here to place in a call to wait for hte devices to settle, but that is usually in the do_mounts.c code, so maybe it\u0027s fine as is :)",
+      "revId": "2836a4b869423246349ba79f43eda9630789b210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

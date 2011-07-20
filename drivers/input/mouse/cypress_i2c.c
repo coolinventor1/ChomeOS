@@ -281,17 +281,17 @@ struct cyapa_i2c {
 	struct mutex misc_mutex;
 	int misc_open_count;
 	/*
-	 * 0 - interrupt is disable for I2C bus I/O.
-	 * 1 - interrupt is enabled for I2C bus I/O.
+	 * false - interrupt is disable for I2C bus I/O.
+	 * true - interrupt is enabled for I2C bus I/O.
 	 */
-	int irq_enabled;
+	bool irq_enabled;
 	/*
 	 * indicate interrupt supported or not by trackpad device
 	 * when it's working under firmware bootloader mode.
-	 * 0 - interrupt is not supported.
-	 * 1 - interrupt is supported.
+	 * false - interrupt is not supported.
+	 * true - interrupt is supported.
 	 */
-	int bl_irq_enable;
+	bool bl_irq_enable;
 	enum cyapa_work_mode fw_work_mode;
 
 	struct i2c_client	*client;
@@ -304,7 +304,7 @@ struct cyapa_i2c {
 	int open_count;
 
 	int irq;
-	int down_to_polling_mode;
+	bool down_to_polling_mode;
 	struct cyapa_platform_data *pdata;
 	unsigned short data_base_offset;
 	unsigned short control_base_offset;
@@ -455,9 +455,9 @@ static void cyapa_bl_enable_irq(struct cyapa_i2c *touch)
 		goto out;
 
 	if (!touch->bl_irq_enable)
-		touch->bl_irq_enable = 1;
+		touch->bl_irq_enable = true;
 	if (!touch->irq_enabled) {
-		touch->irq_enabled = 1;
+		touch->irq_enabled = true;
 		enable_irq(touch->irq);
 	}
 
@@ -474,9 +474,9 @@ static void cyapa_bl_disable_irq(struct cyapa_i2c *touch)
 		goto out;
 
 	if (!touch->bl_irq_enable)
-		touch->bl_irq_enable = 0;
+		touch->bl_irq_enable = false;
 	if (!touch->irq_enabled) {
-		touch->irq_enabled = 0;
+		touch->irq_enabled = false;
 		disable_irq(touch->irq);
 	}
 
@@ -2127,14 +2127,14 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 
 		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
 		touch->down_to_polling_mode = true;
-		touch->bl_irq_enable = 0;
-		touch->irq_enabled = 0;
+		touch->bl_irq_enable = false;
+		touch->irq_enabled = false;
 		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 	} else {
 		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
 		touch->down_to_polling_mode = false;
-		touch->bl_irq_enable = 1;
-		touch->irq_enabled = 1;
+		touch->bl_irq_enable = ture;
+		touch->irq_enabled = true;
 		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 	}
 

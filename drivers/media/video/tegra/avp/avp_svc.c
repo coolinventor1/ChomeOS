@@ -690,6 +690,10 @@ struct avp_svc_info *avp_svc_init(struct platform_device *pdev,
 		avp_svc->clks[mod->clk_req].clk = clk;
 		avp_svc->clks[mod->clk_req].mod = mod;
 		avp_svc->clks[mod->clk_req].refcnt = 0;
+
+		/* set the VDE rate to max rate */
+		if (i == AVP_MODULE_ID_VDE)
+			clk_set_rate(clk, ULONG_MAX);
 	}
 
 	avp_svc->sclk = clk_get(&pdev->dev, "sclk");
@@ -707,10 +711,11 @@ struct avp_svc_info *avp_svc_init(struct platform_device *pdev,
 	}
 
 	/*
-	 * The emc is a shared clock, it will be set to the highest
+	 * The sclk/emc is a shared clock, it will be set to the highest
 	 * requested rate from any user.  Set the rate to ULONG_MAX to
 	 * always request the max rate whenever this request is enabled
 	 */
+	clk_set_rate(avp_svc->sclk, ULONG_MAX);
 	clk_set_rate(avp_svc->emcclk, ULONG_MAX);
 
 	avp_svc->rpc_node = rpc_node;

@@ -158,6 +158,25 @@ static int tegra_ehci_hub_control(
 			/* Resume completed, re-enable disconnect detection */
 			tegra->port_resuming = 0;
 			tegra_usb_phy_postresume(tegra->phy);
+			/*
+			 * After tegra_usb_phy_postresume is called, host
+			 * may "disconnect" and "connect" within 20 ms and
+			 * causes bit 1 of PORTSC to be set if device is
+			 * connected.
+			 * This disconnection will let driver hub.c think
+			 * device is removed from USB bus. So device will
+			 * be "logically disconnected".
+			 * This "logically disconnected" will make Bootable
+			 * USB disk to be enumerated with new device address.
+			 * Therefore causing Bootable USB disk unable to be
+			 * accessed normally.
+			 */
+			spin_unlock_irqrestore(&ehci->lock, flags);
+			msleep(20);
+
+			/* Handle the hub control events here */
+			return ehci_hub_control(hcd, typeReq, wValue, wIndex,
+				buf, wLength);
 		}
 	}
 

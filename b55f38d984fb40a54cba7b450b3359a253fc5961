@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//xiA\u003d",
+        "filename": "drivers/usb/host/ehci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-21T16:59:20Z",
+      "side": 1,
+      "message": "you can do up to 1 second of active waiting here ?\nI\u0027m not sure this is acceptable for the whole system latency.",
+      "revId": "b55f38d984fb40a54cba7b450b3359a253fc5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//xdg\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T17:53:08Z",
+      "side": 1,
+      "message": "Could you avoid the duplicate code by using a do/while?",
+      "revId": "2836a4b869423246349ba79f43eda9630789b210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//yOY\u003d",
         "filename": "init/do_mounts_dm.c",
         "patchSetId": 3

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//w60\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:02:19Z",
+      "side": 1,
+      "message": "This doesn\u0027t look correct.  You are always setting the two OP_POWER_MODE_MASK (0x0C) bits.  It think you mean:\n\n power |\u003d ((power_mode \u003c\u003c OP_POWER_MODE_SHIFT) \u0026 OP_POWER_MODE_MASK);",
+      "revId": "fc9c65a59849979a04b8a0453e8f85d73652aefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w6w\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:02:19Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "fc9c65a59849979a04b8a0453e8f85d73652aefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

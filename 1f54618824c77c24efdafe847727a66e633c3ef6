@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//w2c\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-22T05:02:49Z",
+      "side": 1,
+      "message": "akpm already pulled that change in, but I need to post an issue  he caught.  When we do switch over, we\u0027ll need to update all the build scripts too.  Right now, it wouldn\u0027t matter though because we still do the interception in dm-verity itself.  So this could have the \"new\" thing and then when we\u0027re ready to cut over, we can just drop the code from verity.\n\nSo, unless this is blocking another change, I think it\u0027d make sense to pull in the almost-upstream code here since checking for PARTUUID\u003d is much nicer than detecting if it is a uuid  and will make the code look more like name_to_dev_t should (and hopefully dm-devel will take it :).",
+      "parentUuid": "AAAADn//yDE\u003d",
+      "revId": "1f54618824c77c24efdafe847727a66e633c3ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//xfQ\u003d",
         "filename": "drivers/md/dm-table.c",
         "patchSetId": 1

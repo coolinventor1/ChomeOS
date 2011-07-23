@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//wWw\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/ar9003_phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-07-23T00:42:26Z",
+      "side": 1,
+      "message": "It looks like it\u0027s zero\u0027s as part of setting up the data structures.",
+      "parentUuid": "AAAADn//wbo\u003d",
+      "revId": "66efe4abb291368d7455e869b2537016ded382cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//wbk\u003d",
         "filename": "drivers/net/wireless/ath/ath9k/ar9003_phy.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-22T22:25:40Z",
       "side": 1,
       "message": "Does bb_hang_rx_ofdm ever get reset to false after being set to true here?",
+      "revId": "66efe4abb291368d7455e869b2537016ded382cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//wWo\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/ar9003_phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-07-23T00:42:26Z",
+      "side": 1,
+      "message": "Not that I see.  The comment above says it wants to disable phy_restart forever after the first BB panic.  I don\u0027t claim this makes a lot of sense but we\u0027ve also never seen this issue reported (this CL is part of other mods that do correct issues we\u0027ve seen).  Will loop in Senthil privately to comment (can\u0027t add him as a reviewer).",
+      "parentUuid": "AAAADn//wbk\u003d",
       "revId": "66efe4abb291368d7455e869b2537016ded382cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//v8E\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2011-07-25T22:49:31Z",
+      "side": 1,
+      "message": "Should this also check for revision \u003d 3? I don\u0027t see fb_edid_add_monspecs protecting itself from bad revisions.",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

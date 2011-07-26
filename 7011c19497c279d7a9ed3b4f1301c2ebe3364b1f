@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vLU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T20:19:56Z",
+      "side": 1,
+      "message": "I am a bit concerned with this assignment. ret can be set to values other than those defined in enum cyapa_detect_status which seems problematic.\n\nIdeally, I think this should be cleaned up and touch-\u003edetect_status should only be set to values defined in enum_cyapa_detect_status.  However, I see a similar assignment in existing code couple of lines below.  Will leave it to Dudley \u0026 Daniel on whether to clean up as part of this CL or a subsequent one.",
+      "revId": "7011c19497c279d7a9ed3b4f1301c2ebe3364b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

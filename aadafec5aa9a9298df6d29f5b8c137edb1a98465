@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vGU\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:51:50Z",
+      "side": 1,
+      "message": "You\u0027ll probably want:  sscanf(str + 47, \"%d%c\", offset, unreached) \u003d\u003d 1;  since otherwise random noise can trail it.  (It\u0027s what I did to address this when akpm raised it. %n works to but is more work :p )",
+      "revId": "aadafec5aa9a9298df6d29f5b8c137edb1a98465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vF8\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:51:50Z",
+      "side": 1,
+      "message": "If you want, you could just move the isdevuuid() into devt_from_partuuid since the return code is the same. THen you won\u0027t need uuid or offset in this scope.",
+      "revId": "aadafec5aa9a9298df6d29f5b8c137edb1a98465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vGM\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:51:50Z",
+      "side": 1,
+      "message": "What were you getting without the return?  I expect you would\u0027ve ended up with whatever open_dev returns when it fails to open it.",
+      "revId": "aadafec5aa9a9298df6d29f5b8c137edb1a98465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

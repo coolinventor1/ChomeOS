@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//vFY\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-07-26T21:07:24Z",
+      "side": 1,
+      "message": "Fair point, but would it be okay with you if that were a different change?  The old code also allocated this memory with vmalloc, just in tegra_edid_create() instead of here.",
+      "parentUuid": "AAAADn//vUo\u003d",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//v8E\u003d",
         "filename": "drivers/video/tegra/dc/edid.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//vFQ\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-07-26T21:07:24Z",
+      "side": 1,
+      "message": "Yes.  It\u0027s required to make sure that the structure isn\u0027t freed (i.e., its refcount goes to 0) between when we get its pointer out of edid-\u003edata and when we call kref_get() on it.\n\nSee Documentation/kref.txt, rule #3.",
+      "parentUuid": "AAAADn//vVg\u003d",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//vVw\u003d",
         "filename": "drivers/video/tegra/dc/edid.h",
         "patchSetId": 1
@@ -64,6 +100,24 @@
       "writtenOn": "2011-07-26T16:34:23Z",
       "side": 1,
       "message": "IMO it\u0027s a bit error prone to use different types here. Can you make XX_get_data/XX_put_data symmetric ? (ie use \"struct tegra_edid *edid\" as parameter for tegra_edid_put_data)\n\nUpdate: I got it while reading edid.c, edid-\u003edata pointer have changed before we put the ref counter. So maybe you can add a comment.",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vFM\u003d",
+        "filename": "drivers/video/tegra/dc/edid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-07-26T21:07:24Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll add a comment.\n\nThanks for the review.",
+      "parentUuid": "AAAADn//vVw\u003d",
       "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

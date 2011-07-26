@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vII\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:21:22Z",
+      "side": 1,
+      "message": "This approach is different than init. In init, it forks based on if PARTUUID\u003d is the beginning of the path.  That is reserved and no other device naming schemes can really use it.  In this case, you fall through if the UUID mismatches or if the PARTNROFF is weird.  That means that you change will allow a device node named \"PARTUUID\u003d/yerma\" which lives in \"/\" while name_to_dev_t will not.\n\nTechnically, I think this impl is fine, but the mismatched behavior could cause issue if the name_to_dev_t changes do actually make it upstream (as they are now only in the -mm pool).\n\n[[\n\nhttp://userweb.kernel.org/~akpm/mmotm/broken-out/init-add-root\u003dpartuuid\u003duuid-partnroff\u003d%25d-support.patch\n\n]]",
+      "revId": "56585428ef3ac6e4a8f23765a797aaef1a353eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vIE\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:21:22Z",
+      "side": 1,
+      "message": "drop this KERN_INFO.",
+      "revId": "56585428ef3ac6e4a8f23765a797aaef1a353eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vIU\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:21:22Z",
+      "side": 1,
+      "message": "With your design, this isn\u0027y bogus. It just means it doesn\u0027t match any available partitions.\n\nDMWARN(\"get-device: unknown partuuid \u0027%s\u0027\", path);\n\nor \"partuuid \u0027%s\u0027 unmatched\nor ... not found.\n:p",
+      "revId": "56585428ef3ac6e4a8f23765a797aaef1a353eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

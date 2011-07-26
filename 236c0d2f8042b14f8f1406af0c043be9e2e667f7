@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vI0\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-pinmux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-07-26T20:56:24Z",
+      "side": 1,
+      "message": "Is this line change related to this CL (turning off vbus)?",
+      "revId": "236c0d2f8042b14f8f1406af0c043be9e2e667f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vIM\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-07-26T20:56:24Z",
+      "side": 1,
+      "message": "You may want to clear the corresponding vbus_gpio field to 0 for these error conditions (failure on gpio_request and gpio_direction_output).\nSame for the TEGRA_GPIO_USB1 case above.",
+      "revId": "236c0d2f8042b14f8f1406af0c043be9e2e667f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

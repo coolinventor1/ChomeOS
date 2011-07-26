@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vsY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T02:29:36Z",
+      "side": 1,
+      "message": "I am not too familiar with the register definition for this device, so this is probably a naive question: did you mean binary here instead of hex? this has bits 0 \u0026 4 set.  the mask \u0026 shift definitions above seem to indicate that you probably wanted bit 0 \u0026 1 instead.\nSame comment for the PWR_MODE_LIGHT_SLEEP definition below.",
+      "revId": "542aa417d98929b6699871f4f171d48890a12462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vsQ\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T02:29:36Z",
+      "side": 1,
+      "message": "not sure if the above is quite correct.  If the two POWER_MODE bits are set they will not reflect the new power_mode setting since you are ORing in. Maybe you want to mask off the two bits in line 2098 first?  Something along the following lines:\n\npower \u003d cyapa_i2c_reg_read_byte(touch, REG_OFFSET_POWER_MODE) \u0026 ~OP_POWER_MODE_MASK;",
+      "revId": "542aa417d98929b6699871f4f171d48890a12462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vrw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T02:29:36Z",
+      "side": 1,
+      "message": "lines 2234 \u0026 2235 appear on 2238 \u0026 2239.  Maybe maybe move the if check from line 2233 to after 2239 and avoid the duplicate code?",
+      "revId": "542aa417d98929b6699871f4f171d48890a12462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vrs\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T02:29:36Z",
+      "side": 1,
+      "message": "under what situations would touch be NULL?  Probably useful to add a comment.",
+      "revId": "542aa417d98929b6699871f4f171d48890a12462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vro\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-07-26T02:29:36Z",
+      "side": 1,
+      "message": "would wake from trackpad work in this from power state?",
+      "revId": "542aa417d98929b6699871f4f171d48890a12462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

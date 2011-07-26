@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vJI\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:00:30Z",
+      "side": 1,
+      "message": "This plus a strlen check is all the patch to name_to_dev_t does.  Validating the uuid is really just an extra exercise.",
+      "revId": "83996acc2eaa286c17d28d33c4402f2f9480ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vJE\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T20:00:30Z",
+      "side": 1,
+      "message": "don\u0027t like the sscanf code?",
+      "revId": "83996acc2eaa286c17d28d33c4402f2f9480ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vD0\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T21:29:56Z",
+      "side": 1,
+      "message": "this can go in the local if scope for if (uuid_str...",
+      "revId": "63a4e69cda9b61d37695bd8808b76ec76eac83d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vD4\u003d",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-26T21:29:56Z",
+      "side": 1,
+      "message": "Why not just fold this into the sscanf format?\n\nuuid_str + 36, \"/PARTNROFF\u003d%d%c\"",
+      "revId": "63a4e69cda9b61d37695bd8808b76ec76eac83d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

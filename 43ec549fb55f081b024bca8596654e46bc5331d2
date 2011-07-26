@@ -16,6 +16,24 @@
       "revId": "43ec549fb55f081b024bca8596654e46bc5331d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vtY\u003d",
+        "filename": "drivers/media/video/tegra/avp/avp_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2011-07-26T01:44:40Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "AAAADn//wFQ\u003d",
+      "revId": "43ec549fb55f081b024bca8596654e46bc5331d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

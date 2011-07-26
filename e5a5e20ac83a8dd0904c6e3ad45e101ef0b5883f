@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAADn//vUo\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-26T16:34:23Z",
+      "side": 1,
+      "message": "using vmalloc\u0027ed memory for data transfered from hardware might lead to issues.\natm the I2C driver is probably copying data one byte at a time so it probably works well, but a DMA-enabled driver would break.",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//v8E\u003d",
         "filename": "drivers/video/tegra/dc/edid.c",
         "patchSetId": 1
@@ -13,6 +30,40 @@
       "writtenOn": "2011-07-25T22:49:31Z",
       "side": 1,
       "message": "Should this also check for revision \u003d 3? I don\u0027t see fb_edid_add_monspecs protecting itself from bad revisions.",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVg\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-26T16:34:23Z",
+      "side": 1,
+      "message": "Is this mutex useful ?\nI fail to see what is it protecting us against ?",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVw\u003d",
+        "filename": "drivers/video/tegra/dc/edid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-26T16:34:23Z",
+      "side": 1,
+      "message": "IMO it\u0027s a bit error prone to use different types here. Can you make XX_get_data/XX_put_data symmetric ? (ie use \"struct tegra_edid *edid\" as parameter for tegra_edid_put_data)\n\nUpdate: I got it while reading edid.c, edid-\u003edata pointer have changed before we put the ref counter. So maybe you can add a comment.",
       "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

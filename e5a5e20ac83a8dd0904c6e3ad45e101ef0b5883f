@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//vEw\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-26T21:15:47Z",
+      "side": 1,
+      "message": "Yes, no problem",
+      "parentUuid": "AAAADn//vFY\u003d",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//v8E\u003d",
         "filename": "drivers/video/tegra/dc/edid.c",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "Yes.  It\u0027s required to make sure that the structure isn\u0027t freed (i.e., its refcount goes to 0) between when we get its pointer out of edid-\u003edata and when we call kref_get() on it.\n\nSee Documentation/kref.txt, rule #3.",
       "parentUuid": "AAAADn//vVg\u003d",
+      "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vEQ\u003d",
+        "filename": "drivers/video/tegra/dc/edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-26T21:15:47Z",
+      "side": 1,
+      "message": "Ok, thanks for the explanation",
+      "parentUuid": "AAAADn//vFQ\u003d",
       "revId": "e5a5e20ac83a8dd0904c6e3ad45e101ef0b5883f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

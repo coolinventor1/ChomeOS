@@ -156,6 +156,14 @@
 #define CYAPA_GEN2_OFFSET_SOFT_RESET  GEN2_REG_OFFSET_COMMAND_BASE
 #define CYAPA_GEN3_OFFSET_SOFT_RESET  GEN3_REG_OFFSET_COMMAND_BASE
 
+#define REG_OFFSET_POWER_MODE (GEN3_REG_OFFSET_COMMAND_BASE + 1)
+#define OP_POWER_MODE_MASK   0xC0
+#define OP_POWER_MODE_SHIFT  6
+#define PWR_MODE_FULL_ACTIVE 3
+#define PWR_MODE_LIGHT_SLEEP 2
+#define PWR_MODE_DEEP_SLEEP  0
+#define SET_POWER_MODE_DELAY 10000  /* unit: us */
+
 /*
  * Driver detecting status for trackpad device
  * when driver is initializing or resuming.
@@ -482,7 +490,7 @@ out:
 	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 }
 
-static int cyapa_wait_for_i2c_bus_ready(struct cyapa_i2c *touch)
+static int cyapa_acquire_i2c_bus(struct cyapa_i2c *touch)
 {
 	cyapa_disable_irq(touch);
 	if (down_interruptible(&touch->reg_io_sem)) {
@@ -491,6 +499,27 @@ static int cyapa_wait_for_i2c_bus_ready(struct cyapa_i2c *touch)
 	}
 
 	return 0;
+}
+
+static void cyapa_release_i2c_bus(struct cyapa_i2c *touch)
+{
+	up(&touch->reg_io_sem);
+	cyapa_enable_irq(touch);
+}
+
+static s32 cyapa_i2c_reg_read_byte(struct cyapa_i2c *touch, u16 reg)
+{
+	int ret;
+
+	ret = cyapa_acquire_i2c_bus(touch);
+	if (ret < 0)
+		return ret;
+
+	ret = i2c_smbus_read_byte_data(touch->client, (u8)reg);
+
+	cyapa_release_i2c_bus(touch);
+
+	return ret;
 }
 
 /*
@@ -505,14 +534,13 @@ static s32 cyapa_i2c_reg_write_byte(struct cyapa_i2c *touch, u16 reg, u8 val)
 {
 	int ret;
 
-	ret = cyapa_wait_for_i2c_bus_ready(touch);
+	ret = cyapa_acquire_i2c_bus(touch);
 	if (ret < 0)
 		return ret;
 
 	ret = i2c_smbus_write_byte_data(touch->client, (u8)reg, val);
 
-	up(&touch->reg_io_sem);
-	cyapa_enable_irq(touch);
+	cyapa_release_i2c_bus(touch);
 
 	return ret;
 }
@@ -538,7 +566,7 @@ static s32 cyapa_i2c_reg_read_block(struct cyapa_i2c *touch, u16 reg,
 	int ret;
 	u8 buf[1];
 
-	ret = cyapa_wait_for_i2c_bus_ready(touch);
+	ret = cyapa_acquire_i2c_bus(touch);
 	if (ret < 0)
 		return ret;
 
@@ -566,8 +594,7 @@ static s32 cyapa_i2c_reg_read_block(struct cyapa_i2c *touch, u16 reg,
 	cyapa_dump_data_block(__func__, (u8)reg, ret, values);
 
 error:
-	up(&touch->reg_io_sem);
-	cyapa_enable_irq(touch);
+	cyapa_release_i2c_bus(touch);
 
 	return ret;
 }
@@ -595,7 +622,7 @@ static s32 cyapa_i2c_reg_write_block(struct cyapa_i2c *touch, u16 reg,
 
 	cyapa_dump_data_block(__func__, reg, length, (void *)values);
 
-	ret = cyapa_wait_for_i2c_bus_ready(touch);
+	ret = cyapa_acquire_i2c_bus(touch);
 	if (ret < 0)
 		return ret;
 
@@ -617,8 +644,7 @@ static s32 cyapa_i2c_reg_write_block(struct cyapa_i2c *touch, u16 reg,
 			ret, length);
 
 error:
-	up(&touch->reg_io_sem);
-	cyapa_enable_irq(touch);
+	cyapa_release_i2c_bus(touch);
 
 	return (ret < 0) ? ret : (ret - 1);
 }
@@ -2066,6 +2092,25 @@ static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
 	return 0;
 }
 
+static int cyapa_set_power_mode(struct cyapa_i2c *touch, u8 power_mode)
+{
+	int ret;
+	u8 power;
+	int tries = 3;
+
+	power = cyapa_i2c_reg_read_byte(touch, REG_OFFSET_POWER_MODE);
+	power &= ~OP_POWER_MODE_MASK;
+	power |= ((power_mode << OP_POWER_MODE_SHIFT) & OP_POWER_MODE_MASK);
+	do {
+		ret = cyapa_i2c_reg_write_byte(touch,
+				REG_OFFSET_POWER_MODE, power);
+		/* sleep at least 10 ms. */
+		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);
+	} while ((ret != 0) && (tries-- > 0));
+
+	return ret;
+}
+
 static void cyapa_detect_work_handler(struct work_struct *work)
 {
 	int ret;
@@ -2074,24 +2119,52 @@ static void cyapa_detect_work_handler(struct work_struct *work)
 		container_of(work, struct cyapa_i2c, detect_work);
 	struct i2c_client *client = touch->client;
 
-	ret = cyapa_check_exit_bootloader(touch);
+	/*
+	 * when waking up, the first step that driver should do is to
+	 * set trackpad device to full active mode. Do other read/write
+	 * operations may get invalid data or get failed.
+	 */
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
 	if (touch->detect_status == CALLER_RESUME_ROUTINE) {
-		if (ret < 0)
-			touch->detect_status = ret;
-		else
-			touch->detect_status = CYAPA_DETECT_DONE_SUCCESS;
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+
+		ret = cyapa_set_power_mode(touch, PWR_MODE_FULL_ACTIVE);
+		if (ret < 0) {
+			pr_err("wake up cyapa trackpad device failed\n");
+			goto out;
+		}
+	}
+	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+
+	ret = cyapa_check_exit_bootloader(touch);
+	if (ret < 0) {
+		pr_err("cyapa check and exit bootloader failed.\n");
+		goto out;
+	}
+
+	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	if (touch->detect_status == CALLER_RESUME_ROUTINE) {
 		/* re-enable interrupt work handler routine. */
 		if (touch->irq_enabled)
 			touch->bl_irq_enable = true;
 		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
+		ret = cyapa_i2c_reset_config(touch);
+		if (ret < 0) {
+			pr_err("reset and config trackpad device failed.\n");
+			goto out;
+		}
+
+		cyapa_i2c_reschedule_work(touch,
+			msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
+
+		/* trackpad device resumed from sleep state successfully. */
+		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+		touch->detect_status = CYAPA_DETECT_DONE_SUCCESS;
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 		return;
 	}
 	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
-
-	if (ret < 0)
-		goto out;
 
 	/*
 	 * set irq number for interrupt mode.
@@ -2173,6 +2246,11 @@ static void cyapa_detect_work_handler(struct work_struct *work)
 
 out:
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	if (touch->detect_status == CALLER_RESUME_ROUTINE) {
+		touch->detect_status = CYAPA_DETECT_DONE_FAILED;
+		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+		return;
+	}
 	touch->detect_status = CYAPA_DETECT_DONE_FAILED;
 	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
@@ -2289,12 +2367,30 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 #ifdef CONFIG_PM
 static int cyapa_i2c_suspend(struct device *dev)
 {
+	int ret;
 	struct i2c_client *client = to_i2c_client(dev);
 	struct cyapa_i2c *touch = i2c_get_clientdata(client);
 
+	/*
+	 * When cyapa driver probing failed and haven't been removed,
+	 * then when system do suspending, the value of touch is NULL.
+	 * e.g.: this situation will happen when system booted
+	 * without trackpad connected.
+	 */
+	if (!touch)
+		return 0;
+
+	if (touch->detect_wq)
+		flush_workqueue(touch->detect_wq);
+
 	cancel_delayed_work_sync(&touch->dwork);
 
-	return 0;
+	/* set trackpad device to light sleep mode. */
+	ret = cyapa_set_power_mode(touch, PWR_MODE_LIGHT_SLEEP);
+	if (ret < 0)
+		pr_err("suspend cyapa trackpad device failed, %d\n", ret);
+
+	return ret;
 }
 
 static int cyapa_i2c_resume(struct device *dev)
@@ -2302,6 +2398,15 @@ static int cyapa_i2c_resume(struct device *dev)
 	int ret;
 	struct i2c_client *client = to_i2c_client(dev);
 	struct cyapa_i2c *touch = i2c_get_clientdata(client);
+
+	/*
+	 * When cyapa driver probing failed and haven't been removed,
+	 * then when system do suspending, the value of touch is NULL.
+	 * e.g.: this situation will happen when system booted
+	 * without trackpad connected.
+	 */
+	if (!touch)
+		return 0;
 
 	if (touch->pdata->wakeup) {
 		ret = touch->pdata->wakeup();
@@ -2311,14 +2416,11 @@ static int cyapa_i2c_resume(struct device *dev)
 		}
 	}
 
-	ret = cyapa_i2c_reset_config(touch);
-	if (ret) {
-		pr_err("reset and config trackpad device failed: %d\n", ret);
+	ret = cyapa_i2c_detect(touch, CALLER_RESUME_ROUTINE);
+	if (ret < 0) {
+		pr_err("cyapa i2c trackpad device detect failed, %d\n", ret);
 		return ret;
 	}
-
-	cyapa_i2c_reschedule_work(touch,
-		msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
 
 	return 0;
 }

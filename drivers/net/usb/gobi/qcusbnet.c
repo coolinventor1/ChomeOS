@@ -228,8 +228,10 @@ static void qcnet_bg_complete(struct work_struct *work)
 
 static void qcnet_complete(struct urb *urb)
 {
-	struct qcusbnet *dev = urb->context;
+	struct sk_buff *skb = urb->context;
+	struct qcusbnet *dev = *(struct qcusbnet **)skb->cb;
 	queue_work(dev->workqueue, &dev->complete);
+	dev_kfree_skb_any(skb);
 }
 
 static void qcnet_bg_txtimeout(struct work_struct *work)
@@ -307,8 +309,7 @@ static void qcnet_bg_startxmit(struct work_struct *work)
 static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 {
 	unsigned long listflags;
-	struct urbreq *req;
-	void *data;
+	struct urbreq *req = NULL;
 	struct usbnet *usbnet = netdev_priv(netdev);
 	struct qcusbnet *dev = (struct qcusbnet *)usbnet->data[0];
 
@@ -321,29 +322,20 @@ static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 	req = kmalloc(sizeof(*req), GFP_ATOMIC);
 	if (!req) {
 		GOBI_ERROR("failed to allocate urbreq");
-		return NETDEV_TX_BUSY;
+		goto err;
 	}
 
 	req->urb = usb_alloc_urb(0, GFP_ATOMIC);
 
 	if (!req->urb) {
-		kfree(req);
 		GOBI_ERROR("failed to allocate urb");
-		return NETDEV_TX_BUSY;
+		goto err;
 	}
 
-	data = kmalloc(skb->len, GFP_ATOMIC);
-	if (!data) {
-		usb_free_urb(req->urb);
-		kfree(req);
-		GOBI_ERROR("failed to allocate data buffer");
-		return NETDEV_TX_BUSY;
-	}
-	memcpy(data, skb->data, skb->len);
-
+	/* urb->context points to skb, skb->cb points to dev */
 	usb_fill_bulk_urb(req->urb, dev->usbnet->udev, dev->usbnet->out,
-			  data, skb->len, qcnet_complete, dev);
-	req->urb->transfer_flags |= URB_FREE_BUFFER;
+			  skb->data, skb->len, qcnet_complete, skb);
+	*(struct qcusbnet **)skb->cb = dev;
 
 	spin_lock_irqsave(&dev->urbs_lock, listflags);
 	list_add_tail(&req->node, &dev->urbs);
@@ -352,9 +344,19 @@ static int qcnet_startxmit(struct sk_buff *skb, struct net_device *netdev)
 	queue_work(dev->workqueue, &dev->startxmit);
 
 	netdev->trans_start = jiffies;
-	dev_kfree_skb_any(skb);
 
 	return NETDEV_TX_OK;
+
+err:
+	if (req) {
+		/* usb_free_urb(NULL) is safe, says checkpatch... */
+		usb_free_urb(req->urb);
+		kfree(req);
+	}
+
+	dev_kfree_skb_any(skb);
+
+	return NETDEV_TX_BUSY;
 }
 
 static int qcnet_open(struct net_device *netdev)

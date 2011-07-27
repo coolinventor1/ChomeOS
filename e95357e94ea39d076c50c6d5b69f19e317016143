@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//uyU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-27T07:27:10Z",
+      "side": 1,
+      "message": "input: cyapa: confingure trackpad interrupt to wakeup system",
+      "revId": "e95357e94ea39d076c50c6d5b69f19e317016143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//uyY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-27T07:27:10Z",
+      "side": 1,
+      "message": "Currently, the trackpad cannot wake the system from sleep because its interrupt line is not configured as a system wake up source.\n\nThis patch configures the configure trackpad interrupt to wake the system up during interrupt initialization.",
+      "revId": "e95357e94ea39d076c50c6d5b69f19e317016143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//uTk\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-27T21:27:10Z",
+      "side": 1,
+      "message": "?",
+      "revId": "a66596133728f1ed4a41a3e02dc454f844c5c543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//uTo\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-27T21:27:10Z",
+      "side": 1,
+      "message": "?",
+      "revId": "a66596133728f1ed4a41a3e02dc454f844c5c543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//uTc\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-27T21:27:10Z",
+      "side": 1,
+      "message": "free skb???? or not?  Please find out what is right.  Probably this is correct, but I want to be sure.",
+      "revId": "a66596133728f1ed4a41a3e02dc454f844c5c543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

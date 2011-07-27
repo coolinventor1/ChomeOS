@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//uNQ\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-27T22:02:26Z",
+      "side": 1,
+      "message": "I looked at some more code.  My previous comment was probably wrong.  If we return something other than NETDEV_TX_OK, I think we need to leave the SKB alone.  We should not free it.  Please confirm by reading code.",
+      "revId": "854d00eab4c745d8ccf83a8b4558131edd8aed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

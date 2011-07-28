@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//t1I\u003d",
+        "filename": "net/mac80211/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2011-07-28T16:03:36Z",
+      "side": 1,
+      "message": "Trailing space.",
+      "revId": "3d6438d992d0a3e49b6a1ee6d6aa714072afffe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

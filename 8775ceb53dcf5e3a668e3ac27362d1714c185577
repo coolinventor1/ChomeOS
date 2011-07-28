@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//tvg\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-07-28T17:52:58Z",
+      "side": 1,
+      "message": "Turns out we never need to free the urb, because it will never be set if we get here.  At one point in the patch list we had 3 or 4 goto err, and so this made sense.  It seems to make less sense now that we have less things to clean up.\n\nSo... at minimum, I think the usb_free_usb is never needed and should disappear, but maybe we should go back to just having the return NETDEV_TX_BUSY in the code -- since we no longer have many clean ups to do.",
+      "revId": "8775ceb53dcf5e3a668e3ac27362d1714c185577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

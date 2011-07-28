@@ -48,6 +48,22 @@ enum {
 	TPS6586X_INT_RTC_ALM2,
 };
 
+enum tps6586x_slew_rate_settings {
+	TPS6586x_SLEW_RATE_INSTANTLY,
+	TPS6586x_SLEW_RATE_110UV,
+	TPS6586x_SLEW_RATE_220UV,
+	TPS6586x_SLEW_RATE_440UV,
+	TPS6586x_SLEW_RATE_880UV,
+	TPS6586x_SLEW_RATE_1760UV,
+	TPS6586x_SLEW_RATE_3520UV,
+	TPS6586x_SLEW_RATE_7040UV,
+	TPS6586X_SLEW_RATE_DEFAULT,
+};
+
+struct tps6586x_settings {
+	enum tps6586x_slew_rate_settings slew_rate;
+};
+
 struct tps6586x_subdev_info {
 	int		id;
 	const char	*name;

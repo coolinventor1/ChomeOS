@@ -36,6 +36,32 @@
 #include "gpio-names.h"
 #include "board-seaboard.h"
 
+static void _enable_backlight(struct work_struct *);
+static void _disable_backlight_vdd(struct work_struct *);
+static DECLARE_DELAYED_WORK(enable_backlight, _enable_backlight);
+static DECLARE_DELAYED_WORK(disable_backlight_vdd, _disable_backlight_vdd);
+
+static int panel_is_enabled;
+static u64 rtc_val_while_panel_off;
+/*
+ * en_lcdvdd_en_data_ms: delay between panel_vdd-rising and data-rising
+ * en_lvds_en_blvdd_ms: delay between data-rising and backlight_vdd-rising
+ * en_blvdd_en_pwm_ms: delay between backlight_vdd-rising and pwm-rising
+ * en_pwm_en_bl_ms: delay between pwm-rising and backlight_en-rising
+ * dis_lvds_dis_lcdvdd_ms: delay between data-falling and panel_vdd-falling
+ * dis_bl_dis_lvds_ms: delay between backlight_en-falling and data-falling
+ * dis_pwm_dis_blvdd_ms: delay between pwm-falling and backlight_vdd-falling
+ * lcdvdd_off_on_ms: delay between turning panel_vdd off and on
+ */
+static int en_lcdvdd_en_data_ms = 0;
+static int en_lvds_en_blvdd_ms = 0;
+static int en_blvdd_en_pwm_ms = 0;
+static int en_pwm_en_bl_ms = 0;
+static int dis_lvds_dis_lcdvdd_ms = 0;
+static int dis_bl_dis_lvds_ms = 0;
+static int dis_pwm_dis_blvdd_ms = 0;
+static int lcdvdd_off_on_ms = 0;
+
 static int seaboard_backlight_init(struct device *dev) {
 	int ret;
 
@@ -55,11 +81,68 @@ static void seaboard_backlight_exit(struct device *dev) {
 	gpio_free(TEGRA_GPIO_BACKLIGHT);
 }
 
+static void tegra_msleep(int ms)
+{
+	if (ms<20)
+		usleep_range(ms*1000, 20000);
+	else
+		msleep(ms);
+}
+
+static void _enable_backlight(struct work_struct *ws)
+{
+	gpio_set_value(TEGRA_GPIO_BACKLIGHT, 1);
+}
+
+static void _disable_backlight_vdd(struct work_struct *ws)
+{
+	gpio_set_value(SEABOARD_GPIO_BACKLIGHT_VDD, 0);
+	rtc_val_while_panel_off = tegra_rtc_read_ms();
+}
+
 static int seaboard_backlight_notify(struct device *unused, int brightness)
 {
-	gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, !!brightness);
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, !!brightness);
-	gpio_set_value(TEGRA_GPIO_BACKLIGHT, !!brightness);
+	u64 current_rtc_val;
+
+	if (panel_is_enabled && !brightness) {
+		gpio_set_value(TEGRA_GPIO_BACKLIGHT, 0);
+		tegra_msleep(dis_bl_dis_lvds_ms);
+
+		gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 0);
+		tegra_msleep(dis_lvds_dis_lcdvdd_ms);
+
+		gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, 0);
+
+		schedule_delayed_work(&disable_backlight_vdd,
+		                      msecs_to_jiffies(dis_pwm_dis_blvdd_ms));
+
+		panel_is_enabled = 0;
+	} else if (!panel_is_enabled && brightness) {
+		current_rtc_val = tegra_rtc_read_ms() - rtc_val_while_panel_off;
+		if ((int)current_rtc_val < lcdvdd_off_on_ms ) {
+			/*
+			 * According to panel specification, the delay should
+			 * be at least 500ms between panel_vdd OFF and ON
+			 * to aviod abnormal display.
+			 */
+			tegra_msleep(lcdvdd_off_on_ms - (int)current_rtc_val);
+		}
+
+		gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, 1);
+		tegra_msleep(en_lcdvdd_en_data_ms);
+
+	 	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 1);
+		tegra_msleep(en_lvds_en_blvdd_ms);
+
+		gpio_set_value(SEABOARD_GPIO_BACKLIGHT_VDD, 1);
+		tegra_msleep(en_blvdd_en_pwm_ms);
+
+		schedule_delayed_work(&enable_backlight,
+		                      msecs_to_jiffies(en_pwm_en_bl_ms));
+
+		panel_is_enabled = 1;
+	}
+
 	return brightness;
 }
 
@@ -87,13 +170,11 @@ static struct platform_device seaboard_backlight_device = {
 
 static int seaboard_panel_enable(void)
 {
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 1);
 	return 0;
 }
 
 static int seaboard_panel_disable(void)
 {
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 0);
 	return 0;
 }
 
@@ -413,6 +494,8 @@ static void __init seaboard_common_panel_gpio_init(void)
 
 	gpio_request(TEGRA_GPIO_HDMI_HPD, "hdmi_hpd");
 	gpio_direction_input(TEGRA_GPIO_HDMI_HPD);
+
+	panel_is_enabled = 1;
 }
 
 static void __init seaboard_panel_gpio_init(void)
@@ -447,6 +530,16 @@ static int __init seaboard_panel_register_devices(void)
 
 int __init seaboard_panel_init(void)
 {
+	if (machine_is_aebl() || machine_is_kaen()) {
+		en_lcdvdd_en_data_ms = 4;
+		en_lvds_en_blvdd_ms = 203;
+		en_blvdd_en_pwm_ms = 20;
+		en_pwm_en_bl_ms = 20;
+		dis_lvds_dis_lcdvdd_ms = 4;
+		dis_bl_dis_lvds_ms = 203;
+		dis_pwm_dis_blvdd_ms = 20;
+		lcdvdd_off_on_ms = 500;
+	}
 	seaboard_panel_gpio_init();
 	return seaboard_panel_register_devices();
 }

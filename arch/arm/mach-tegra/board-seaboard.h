@@ -93,6 +93,7 @@ int seaboard_panel_init(void);
 int seaboard_power_init(void);
 int seaboard_sensors_init(void);
 void seaboard_emc_init(void);
+u64 tegra_rtc_read_ms(void);
 
 #ifdef CONFIG_MACH_WARIO
 int wario_panel_init(void);

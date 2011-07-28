@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//t70\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-07-28T08:01:11Z",
+      "side": 1,
+      "message": "This sleep is must. Firmware needs some time to wake up.",
+      "parentUuid": "AAAADn//uxo\u003d",
+      "revId": "7011c19497c279d7a9ed3b4f1301c2ebe3364b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//vLU\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 5

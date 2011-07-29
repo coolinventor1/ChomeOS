@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3///6Q\u003d",
+        "filename": "kernel/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "Why not just:\n\nobj-$(CONFIG_SECOMP_FILTER) +\u003d seccomp_filter.o",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///3o\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "Nit: Since you\u0027re calling kallsyms_lookup()\n\n#include \u003clinux/kallsyms.h\u003e",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///0o\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "Should this be near (right after) syscall_nr_to_meta?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///0c\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "When does it return EINVAL?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///0I\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "Maybe use kref instead of creating another reference counting implementation?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///z8\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "How is this used? I don\u0027t see a caller.",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///yo\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "Isn\u0027t this impossible?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///yw\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T20:28:43Z",
+      "side": 1,
+      "message": "This seems unnecessary.",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

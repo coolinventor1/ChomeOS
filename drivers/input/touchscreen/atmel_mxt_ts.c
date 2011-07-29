@@ -11,6 +11,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -327,15 +329,16 @@ static bool mxt_object_writable(unsigned int type)
 static void mxt_dump_message(struct device *dev,
 				  struct mxt_message *message)
 {
-	dev_dbg(dev, "reportid:\t0x%x\n", message->reportid);
-	dev_dbg(dev, "message1:\t0x%x\n", message->message[0]);
-	dev_dbg(dev, "message2:\t0x%x\n", message->message[1]);
-	dev_dbg(dev, "message3:\t0x%x\n", message->message[2]);
-	dev_dbg(dev, "message4:\t0x%x\n", message->message[3]);
-	dev_dbg(dev, "message5:\t0x%x\n", message->message[4]);
-	dev_dbg(dev, "message6:\t0x%x\n", message->message[5]);
-	dev_dbg(dev, "message7:\t0x%x\n", message->message[6]);
-	dev_dbg(dev, "checksum:\t0x%x\n", message->checksum);
+  if(message->reportid == 0xff) return;
+	dev_err(dev, "reportid:\t0x%x\n", message->reportid);
+	dev_err(dev, "message1:\t0x%x\n", message->message[0]);
+	dev_err(dev, "message2:\t0x%x\n", message->message[1]);
+	dev_err(dev, "message3:\t0x%x\n", message->message[2]);
+	dev_err(dev, "message4:\t0x%x\n", message->message[3]);
+	dev_err(dev, "message5:\t0x%x\n", message->message[4]);
+	dev_err(dev, "message6:\t0x%x\n", message->message[5]);
+	dev_err(dev, "message7:\t0x%x\n", message->message[6]);
+	dev_err(dev, "checksum:\t0x%x\n", message->checksum);
 }
 
 static int mxt_check_bootloader(struct i2c_client *client,
@@ -654,6 +657,16 @@ static int mxt_check_reg_init(struct mxt_data *data)
 		if (!mxt_object_writable(object->type))
 			continue;
 
+		dev_err(dev, "Object %d, Size %d, Inst %d", object->type,
+				object->size + 1, object->instances + 1);
+	}
+
+	for (i = 0; i < data->info.object_num; i++) {
+		object = data->object_table + i;
+
+		if (!mxt_object_writable(object->type))
+			continue;
+
 		for (j = 0;
 		     j < (object->size + 1) * (object->instances + 1);
 		     j++) {
@@ -888,6 +901,64 @@ static void mxt_calc_resolution(struct mxt_data *data)
 	}
 }
 
+
+static ssize_t mxt_object_set(struct device *dev,
+                              struct device_attribute *attr, const char *buf, size_t count)
+{
+
+  int error;
+
+  if(count != 8) {
+    dev_err(dev, "wrong format");
+  } else {
+    u8 type = (buf[0] - '0') * 10 + (buf[1] - '0');
+    u8 pos = (buf[2] - '0') * 10 + (buf[3] - '0');
+    u8 val = (buf[4] - '0') * 100 + (buf[5] - '0') * 10 + (buf[6] - '0');
+    dev_err(dev, "Setting object %d pos %d to %d", type, pos, val);
+
+	if(val > 255) {
+		dev_err(dev, "error : value to be set larger than 255");
+		return count;
+	}
+
+    //    return count;
+
+    struct mxt_data *data = dev_get_drvdata(dev);    
+    struct mxt_object *object = mxt_get_object(data, type);
+	struct input_dev *input_dev = data->input_dev;
+
+	disable_irq(data->irq);
+
+	mutex_lock(&input_dev->mutex);
+	mxt_write_object(data, type, pos, val);
+
+	/* Backup to memory */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+			MXT_COMMAND_BACKUPNV,
+			MXT_BACKUP_VALUE);
+	msleep(MXT_BACKUP_TIME);
+
+	/* Soft reset */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+			MXT_COMMAND_RESET, 1);
+	msleep(MXT_RESET_TIME);
+
+	mutex_unlock(&input_dev->mutex);
+
+	enable_irq(data->irq);
+
+	//	error = mxt_make_highchg(data);
+	//	if (error)
+	//		return error;
+
+	//    print_ctrl(data);
+
+  }
+
+  return count;
+
+}
+
 static ssize_t mxt_object_show(struct device *dev,
 				    struct device_attribute *attr, char *buf)
 {
@@ -1031,7 +1102,7 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	return count;
 }
 
-static DEVICE_ATTR(object, 0444, mxt_object_show, NULL);
+static DEVICE_ATTR(object, 0666, mxt_object_show, mxt_object_set);
 static DEVICE_ATTR(update_fw, 0664, NULL, mxt_update_fw_store);
 
 static struct attribute *mxt_attrs[] = {

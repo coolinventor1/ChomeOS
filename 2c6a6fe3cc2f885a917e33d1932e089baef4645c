@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3///oM\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T22:58:26Z",
+      "side": 1,
+      "message": "idiom is to name these _alloc",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///0o\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -132,6 +149,40 @@
       "writtenOn": "2011-07-29T20:28:43Z",
       "side": 1,
       "message": "This seems unnecessary.",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///nQ\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T22:58:26Z",
+      "side": 1,
+      "message": "Could you use krealloc instead?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///nA\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-29T22:58:26Z",
+      "side": 1,
+      "message": "Could you use krealloc instead?",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

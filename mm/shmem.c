@@ -1568,9 +1568,15 @@ out_nomem:
 
 static int shmem_mmap(struct file *file, struct vm_area_struct *vma)
 {
+	struct inode *inode = file->f_path.dentry->d_inode;
+	struct shmem_sb_info *sb_info = SHMEM_SB(inode->i_sb);
+
 	file_accessed(file);
 	vma->vm_ops = &shmem_vm_ops;
 	vma->vm_flags |= VM_CAN_NONLINEAR;
+
+	if (sb_info->may_exec)
+		vma->vm_flags |= VM_MAYEXEC;
 	return 0;
 }
 
@@ -2201,6 +2207,9 @@ static int shmem_parse_options(char *options, struct shmem_sb_info *sbinfo,
 			continue;
 		if ((value = strchr(this_char,'=')) != NULL) {
 			*value++ = 0;
+		} else if (!strcmp(this_char,"may_exec")) {
+			sbinfo->may_exec = 1;
+			continue;
 		} else {
 			printk(KERN_ERR
 			    "tmpfs: No value for mount option '%s'\n",
@@ -2296,6 +2305,7 @@ static int shmem_remount_fs(struct super_block *sb, int *flags, char *data)
 	sbinfo->max_blocks  = config.max_blocks;
 	sbinfo->max_inodes  = config.max_inodes;
 	sbinfo->free_inodes = config.max_inodes - inodes;
+	sbinfo->may_exec    = config.may_exec;
 
 	mpol_put(sbinfo->mpol);
 	sbinfo->mpol        = config.mpol;	/* transfers initial ref */
@@ -2319,6 +2329,8 @@ static int shmem_show_options(struct seq_file *seq, struct vfsmount *vfs)
 		seq_printf(seq, ",uid=%u", sbinfo->uid);
 	if (sbinfo->gid != 0)
 		seq_printf(seq, ",gid=%u", sbinfo->gid);
+	if (sbinfo->may_exec)
+		seq_printf(seq, ",may_exec");
 	shmem_show_mpol(seq, sbinfo->mpol);
 	return 0;
 }

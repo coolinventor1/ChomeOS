@@ -96,6 +96,7 @@ static __initdata struct tegra_clk_init_table seaboard_clk_init_table[] = {
         { "uartb",      "pll_p",        216000000,      true},
         { "uartd",      "pll_p",        216000000,      true},
 	{ "pwm",        "clk_m",        12000000,       false},
+	{ "blink",	"clk_32k",	32768,	        false},
 	{ NULL,		NULL,		0,		0},
 };
 

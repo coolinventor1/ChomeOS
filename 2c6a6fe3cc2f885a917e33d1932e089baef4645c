@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3///n4\u003d",
+        "filename": "kernel/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "This was for when they both shared a private header file. I saw symbol resolution issues.  That is no longer the case and may have been some other problem to begin with anyway!",
+      "parentUuid": "AAAAD3///6Q\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///3o\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-29T20:28:43Z",
       "side": 1,
       "message": "Nit: Since you\u0027re calling kallsyms_lookup()\n\n#include \u003clinux/kallsyms.h\u003e",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+yo\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAD3///3o\u003d",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//+yA\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Done\n\nHrm I thought _alloc was used when paired with an _init, and _new otherwise.",
+      "parentUuid": "AAAAD3///oM\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///0o\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2011-07-29T20:28:43Z",
       "side": 1,
       "message": "Should this be near (right after) syscall_nr_to_meta?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///o4\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Well it needs to be outside of the ifdef. Basically the code is structured so that if ftrace ever accepts my tweaks, I can kill _all_ of the #ifdef\u0027d code earlier.  We\u0027d still need this to wrap the ftrace syscall_nr_to_meta behavior.\n\nI realize it\u0027s ugly but I figured it was better than having one-more .c file that wrapped it then adding a header to pull the symbols in.",
+      "parentUuid": "AAAAD3///0o\u003d",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3///ow\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Ah yeah this isn\u0027t quite right. I\u0027ll fix it:\n\nReturns -EINVAL if an event_id has no matching system call. -ENOSYS is returned if there is no available mapping from event_id to system call or if the call is made in compat mode.",
+      "parentUuid": "AAAAD3///0c\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///0I\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2011-07-29T20:28:43Z",
       "side": 1,
       "message": "Maybe use kref instead of creating another reference counting implementation?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///ok\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Done.\n\nWow never heard of it and no one mentioned it upstream. This is really great to see because it means we can start to address refcount overflows!",
+      "parentUuid": "AAAAD3///0I\u003d",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3///og\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Next patch in the series",
+      "parentUuid": "AAAAD3///z8\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///yo\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2011-07-29T20:28:43Z",
       "side": 1,
       "message": "Isn\u0027t this impossible?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///oY\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "strlcpy returns how much it _would_ have copied even if ithe copy is limited to the max size.  It\u0027s like snprintf in that way.",
+      "parentUuid": "AAAAD3///yo\u003d",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3///oQ\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "Yeah - as long as consumers of the function only copy_to_user up to the ret amount, there\u0027s no risk of info leak.  I was just worried a bufsize copy could leak kernel memory.  Given that this isn\u0027t performance sensitive code, I\u0027d be inclined to keep this unless you feel strongly it\u0027s a waste!",
+      "parentUuid": "AAAAD3///yw\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///nQ\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//+xY\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "The mutex guard makes it safe to modify the current-\u003eseccomp but it doesn\u0027t make it safe to in-place modify the struct because other processes (fork) may have a reference.  If the refcount \u003e 1 then we\u0027d be affecting their filters.  Instead we need to kmemdup and manage refs, etc.",
+      "parentUuid": "AAAAD3///nQ\u003d",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///nA\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 3
@@ -183,6 +363,24 @@
       "writtenOn": "2011-07-29T22:58:26Z",
       "side": 1,
       "message": "Could you use krealloc instead?",
+      "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+w0\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-02T21:34:00Z",
+      "side": 1,
+      "message": "We could krealloc here as an optimization if there are no other consumers, but that\u0027s just more code instead of less :/",
+      "parentUuid": "AAAAD3///nA\u003d",
       "revId": "2c6a6fe3cc2f885a917e33d1932e089baef4645c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

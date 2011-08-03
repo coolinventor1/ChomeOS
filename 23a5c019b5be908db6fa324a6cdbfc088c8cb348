@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//960\u003d",
+        "filename": "include/linux/seccomp.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-03T18:59:00Z",
+      "side": 1,
+      "message": "Nit: since we\u0027re defensively making filter the non-consecutive value of 13, let\u0027s have the comment reflect that in our tree anyway",
+      "revId": "23a5c019b5be908db6fa324a6cdbfc088c8cb348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

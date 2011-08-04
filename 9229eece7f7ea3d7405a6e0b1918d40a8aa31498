@@ -1,0 +1,582 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//9VI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Commit message format should be like:\n\nInput: elantech: \u003cshort message ~ 60 chars\u003e\n\n\u003cMore details\u003e\n\nBUG\u003dchrome-os-partner:\u003cbug ID as filed on http://code.google.com/p/chrome-os-partner/issues\u003e\nTEST\u003d\u003cHow to test this particular change\u003e",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9SY\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "No need to do this yourself, just use:\n\ninput_mt_report_pointer_emulation(dev, true);",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9So\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no, BTN_5 is not 5 fingers on touchpad.",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Sc\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "No need to do this yourself, just use:\n\ninput_mt_report_pointer_emulation(dev, true);",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9SM\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "remove extra space after \u003c\u003d",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9U8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "To reduce one indent level:\n\n  if (!(packet[0 + index] \u0026 0xe0))\n    continue;\n  ...",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9U4\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Isn\u0027t this equivalent:\n\n  motion_x_value \u003d (signed char)packet[1 + index];",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9U0\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Too many ():\n\nreturn ((packet[0] \u0026 0x0c) !\u003d 0x04 || (packet[3] \u0026 0x0f) !\u003d 0x02) ? -1 : 0",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Uw\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Too many ()",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Uo\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Uk\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Ug\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UY\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Just use memcmp().  Please don\u0027t reinvent :)",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UU\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "static?!?\nThis isn\u0027t reentrant!\nPlease store prev_packet as state in etd.",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UQ\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "packet_length \u003d (etd-\u003ehw_version \u003d\u003d 1) ? 4 : 6;",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UI\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Pull memcmp() outside the switch, since it is common to all hardware versions.\n\nIf same, no need to goto, just return PSMOUSE_FULL_PACKET.",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UE\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "remove extra line",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UM\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Use memcpy()",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9UA\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Use memmove()",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9T8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "No space before label",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Ts\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no need for rc;\n\nno need to initialize i",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9T4\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "just return -1;",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Tc\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Please reduce to less than 80 chars",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9T0\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "just return -1",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Tw\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Sw\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Do these trackpads have a physical button located underneath the pad (aka clickpad, or button pad)?\n\nIf so:\n\t__set_bit(INPUT_PROP_BUTTONPAD, dev-\u003epropbit);\n\t__clear_bit(BTN_RIGHT, dev-\u003ekeybit);\n\t__clear_bit(BTN_MIDDLE, dev-\u003ekeybit);",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9TA\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "BTN_5 does not mean 5-finger tap.\nWhat do you use this key for?",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9S0\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "If this driver uses 5 slots, it does not implement implement SEMI_MT, it implements MT-B.",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9S4\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Do you really support Touch Minor?  (finger width along minor axis).  I don\u0027t think so.  Did you really mean ABS_MT_PRESSURE?\n\nmin/max of valid ABS_MT_TOUCH_MAJOR / ABS_MT_PRESSURE should probably match that of ABS_TOOL_WIDTH / ABS_PRESSURE",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9S8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "No. Do not initialize TRACKING_ID like this.\n\nTRACKING_ID is already initialized correctly by input_mt_init_slots().",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9Ss\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "What is the physical resolution of these trackpads in \"reported sense pixels per mm\"?  Can this be read from trackpad firmware?",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9TU\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "please reduce to less than 80 chars",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9TM\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9SI\u003d",
+        "filename": "drivers/input/mouse/elantech.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-04T11:34:48Z",
+      "side": 1,
+      "message": "Too many tabs?",
+      "revId": "9229eece7f7ea3d7405a6e0b1918d40a8aa31498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

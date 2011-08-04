@@ -222,9 +222,10 @@ static void alloc_handle(struct nvmap_client *client, size_t align,
 		/* increment the committed IOVM space prior to allocation
 		 * to avoid race conditions with other threads simultaneously
 		 * allocating. */
-		commit = atomic_add_return(reserved, &client->iovm_commit);
+		commit = atomic_add_return(reserved,
+					    &client->iovm_commit);
 
-		if (commit < client->iovm_limit)
+		if (commit < client->iovm_limit || client->super)
 			ret = handle_page_alloc(client, h, false);
 		else
 			ret = -ENOMEM;
@@ -486,10 +487,10 @@ struct nvmap_handle_ref *nvmap_duplicate_handle_id(struct nvmap_client *client,
 
 	/* verify that adding this handle to the process' access list
 	 * won't exceed the IOVM limit */
-	if (h->heap_pgalloc && !h->pgalloc.contig && !client->super) {
+	if (h->heap_pgalloc && !h->pgalloc.contig) {
 		int oc;
 		oc = atomic_add_return(h->size, &client->iovm_commit);
-		if (oc > client->iovm_limit) {
+		if (oc > client->iovm_limit && !client->super) {
 			atomic_sub(h->size, &client->iovm_commit);
 			nvmap_handle_put(h);
 			nvmap_err(client, "duplicating %p in %s over-commits"

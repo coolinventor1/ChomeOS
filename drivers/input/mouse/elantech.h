@@ -16,6 +16,7 @@
 /*
  * Command values for Synaptics style queries
  */
+#define ETP_FW_ID_QUERY			0x00
 #define ETP_FW_VERSION_QUERY		0x01
 #define ETP_CAPABILITIES_QUERY		0x02
 
@@ -24,6 +25,7 @@
  */
 #define ETP_REGISTER_READ		0x10
 #define ETP_REGISTER_WRITE		0x11
+#define ETP_REGISTER_READWRITE		0x00
 
 /*
  * Hardware version 2 custom PS/2 command value
@@ -60,9 +62,9 @@
  */
 #define ETP_EDGE_FUZZ_V1		32
 
-#define ETP_XMIN_V1			(  0 + ETP_EDGE_FUZZ_V1)
+#define ETP_XMIN_V1			(0 + ETP_EDGE_FUZZ_V1)
 #define ETP_XMAX_V1			(576 - ETP_EDGE_FUZZ_V1)
-#define ETP_YMIN_V1			(  0 + ETP_EDGE_FUZZ_V1)
+#define ETP_YMIN_V1			(0 + ETP_EDGE_FUZZ_V1)
 #define ETP_YMAX_V1			(384 - ETP_EDGE_FUZZ_V1)
 
 /*
@@ -72,10 +74,15 @@
  */
 #define ETP_EDGE_FUZZ_V2		8
 
-#define ETP_XMIN_V2			(   0 + ETP_EDGE_FUZZ_V2)
+#define ETP_XMIN_V2			(0 + ETP_EDGE_FUZZ_V2)
 #define ETP_XMAX_V2			(1152 - ETP_EDGE_FUZZ_V2)
-#define ETP_YMIN_V2			(   0 + ETP_EDGE_FUZZ_V2)
-#define ETP_YMAX_V2			( 768 - ETP_EDGE_FUZZ_V2)
+#define ETP_YMIN_V2			(0 + ETP_EDGE_FUZZ_V2)
+#define ETP_YMAX_V2			(768 - ETP_EDGE_FUZZ_V2)
+
+#define ETP_PMIN_V2			0
+#define ETP_PMAX_V2			255
+#define ETP_WMIN_V2			0
+#define ETP_WMAX_V2			15
 
 /*
  * For two finger touches the coordinate of each finger gets reported
@@ -83,10 +90,34 @@
  */
 #define ETP_2FT_FUZZ			4
 
-#define ETP_2FT_XMIN			(  0 + ETP_2FT_FUZZ)
+#define ETP_2FT_XMIN			(0 + ETP_2FT_FUZZ)
 #define ETP_2FT_XMAX			(288 - ETP_2FT_FUZZ)
-#define ETP_2FT_YMIN			(  0 + ETP_2FT_FUZZ)
+#define ETP_2FT_YMIN			(0 + ETP_2FT_FUZZ)
 #define ETP_2FT_YMAX			(192 - ETP_2FT_FUZZ)
+
+/*
+ * For version 3 hardware there's a command to let us know
+ * the maximum x and y, these macros are here so I can easily
+ * test different edge fuzz values.
+ */
+#define ETP_EDGE_FUZZ_V3		0
+
+#define ETP_XMIN_V3			(0 + ETP_EDGE_FUZZ_V3)
+#define ETP_YMIN_V3			(0 + ETP_EDGE_FUZZ_V3)
+
+typedef enum {
+	PACKET_STATUS,
+	PACKET_HEAD,
+	PACKET_MOTION,
+	PACKET_UNKNOWN
+} packet_type_t;
+
+struct elantech_finger_state {
+	unsigned int x;
+	unsigned int y;
+	unsigned char pres;
+	unsigned char width;
+};
 
 struct elantech_data {
 	unsigned char reg_10;
@@ -100,11 +131,22 @@ struct elantech_data {
 	unsigned char reg_26;
 	unsigned char debug;
 	unsigned char capabilities;
-	bool paritycheck;
 	bool jumpy_cursor;
+	bool reports_pressure;
 	unsigned char hw_version;
 	unsigned int fw_version;
 	unsigned int single_finger_reports;
+	unsigned int etp_y_max;
+	unsigned int etp_2ft_ymax;
+	unsigned char num_fingers;
+	unsigned char prev_num_fingers;
+	unsigned char head_cnt;
+	unsigned char motion_cnt;
+	unsigned int palm;
+	struct elantech_finger_state finger[5];
+	bool finger_status[5];
+	bool prev_finger_status[5];
+	int finger_id;
 	unsigned char parity[256];
 };
 

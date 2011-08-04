@@ -16,6 +16,7 @@
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/input.h>
+#include <linux/input/mt.h>
 #include <linux/serio.h>
 #include <linux/libps2.h>
 #include "psmouse.h"
@@ -83,12 +84,6 @@ static int elantech_read_reg(struct psmouse *psmouse, unsigned char reg,
 	unsigned char param[3];
 	int rc = 0;
 
-	if (reg < 0x10 || reg > 0x26)
-		return -1;
-
-	if (reg > 0x11 && reg < 0x20)
-		return -1;
-
 	switch (etd->hw_version) {
 	case 1:
 		if (psmouse_sliced_command(psmouse, ETP_REGISTER_READ) ||
@@ -107,12 +102,27 @@ static int elantech_read_reg(struct psmouse *psmouse, unsigned char reg,
 			rc = -1;
 		}
 		break;
+
+	case 3:
+	case 4:
+		if (elantech_ps2_command(psmouse,  NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse,  NULL, ETP_REGISTER_READWRITE) ||
+		    elantech_ps2_command(psmouse,  NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse,  NULL, reg) ||
+		    elantech_ps2_command(psmouse, param, PSMOUSE_CMD_GETINFO)) {
+			rc = -1;
+		}
+		break;
 	}
 
-	if (rc)
+	if (rc) {
 		pr_err("failed to read register 0x%02x.\n", reg);
-	else
-		*val = param[0];
+	} else {
+		if (etd->hw_version != 4)
+			*val = param[0];
+		else
+			*val = param[0] | param[1];
+	}
 
 	return rc;
 }
@@ -125,12 +135,6 @@ static int elantech_write_reg(struct psmouse *psmouse, unsigned char reg,
 {
 	struct elantech_data *etd = psmouse->private;
 	int rc = 0;
-
-	if (reg < 0x10 || reg > 0x26)
-		return -1;
-
-	if (reg > 0x11 && reg < 0x20)
-		return -1;
 
 	switch (etd->hw_version) {
 	case 1:
@@ -147,6 +151,32 @@ static int elantech_write_reg(struct psmouse *psmouse, unsigned char reg,
 		    elantech_ps2_command(psmouse, NULL, ETP_REGISTER_WRITE) ||
 		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
 		    elantech_ps2_command(psmouse, NULL, reg) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, val) ||
+		    elantech_ps2_command(psmouse, NULL, PSMOUSE_CMD_SETSCALE11)) {
+			rc = -1;
+		}
+		break;
+
+	case 3:
+		if (elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_REGISTER_READWRITE) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, reg) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, val) ||
+		    elantech_ps2_command(psmouse, NULL, PSMOUSE_CMD_SETSCALE11)) {
+			rc = -1;
+		}
+		break;
+
+	case 4:
+		if (elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_REGISTER_READWRITE) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, reg) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
+		    elantech_ps2_command(psmouse, NULL, ETP_REGISTER_READWRITE) ||
 		    elantech_ps2_command(psmouse, NULL, ETP_PS2_CUSTOM_COMMAND) ||
 		    elantech_ps2_command(psmouse, NULL, val) ||
 		    elantech_ps2_command(psmouse, NULL, PSMOUSE_CMD_SETSCALE11)) {
@@ -222,7 +252,8 @@ static void elantech_report_absolute_v1(struct psmouse *psmouse)
 		input_report_abs(dev, ABS_X,
 			((packet[1] & 0x0c) << 6) | packet[2]);
 		input_report_abs(dev, ABS_Y,
-			ETP_YMAX_V1 - (((packet[1] & 0x03) << 8) | packet[3]));
+				 etd->etp_y_max -
+				 (((packet[1] & 0x03) << 8) | packet[3]));
 	}
 
 	input_report_key(dev, BTN_TOOL_FINGER, fingers == 1);
@@ -242,15 +273,38 @@ static void elantech_report_absolute_v1(struct psmouse *psmouse)
 	input_sync(dev);
 }
 
+static void elantech_set_slot(struct input_dev *dev, int slot, bool active,
+			      unsigned int x, unsigned int y)
+{
+	input_mt_slot(dev, slot);
+	input_mt_report_slot_state(dev, MT_TOOL_FINGER, active);
+	if (active) {
+		input_report_abs(dev, ABS_MT_POSITION_X, x);
+		input_report_abs(dev, ABS_MT_POSITION_Y, y);
+	}
+}
+
+/* x1 < x2 and y1 < y2 when two fingers, x = y = 0 when not pressed */
+static void elantech_report_semi_mt_data(struct input_dev *dev,
+					 unsigned int num_fingers,
+					 unsigned int x1, unsigned int y1,
+					 unsigned int x2, unsigned int y2)
+{
+	elantech_set_slot(dev, 0, num_fingers != 0, x1, y1);
+	elantech_set_slot(dev, 1, num_fingers == 2, x2, y2);
+}
+
 /*
  * Interpret complete data packets and report absolute mode input events for
  * hardware version 2. (6 byte packets)
  */
 static void elantech_report_absolute_v2(struct psmouse *psmouse)
 {
+	struct elantech_data *etd = psmouse->private;
 	struct input_dev *dev = psmouse->dev;
 	unsigned char *packet = psmouse->packet;
-	int fingers, x1, y1, x2, y2;
+	unsigned int fingers, x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+	unsigned int width = 0, pres = 0;
 
 	/* byte 0: n1  n0   .   .   .   .   R   L */
 	fingers = (packet[0] & 0xc0) >> 6;
@@ -267,17 +321,21 @@ static void elantech_report_absolute_v2(struct psmouse *psmouse)
 		/* pass through... */
 	case 1:
 		/*
-		 * byte 1:  .   .   .   .   .  x10 x9  x8
+		 * byte 1:  .   .   .   .  x11 x10 x9  x8
 		 * byte 2: x7  x6  x5  x4  x4  x2  x1  x0
 		 */
-		input_report_abs(dev, ABS_X,
-			((packet[1] & 0x07) << 8) | packet[2]);
+		x1 = ((packet[1] & 0x0f) << 8) | packet[2];
 		/*
-		 * byte 4:  .   .   .   .   .   .  y9  y8
+		 * byte 4:  .   .   .   .  y11 y10 y9  y8
 		 * byte 5: y7  y6  y5  y4  y3  y2  y1  y0
 		 */
-		input_report_abs(dev, ABS_Y,
-			ETP_YMAX_V2 - (((packet[4] & 0x03) << 8) | packet[5]));
+		y1 = etd->etp_y_max - (((packet[4] & 0x0f) << 8) | packet[5]);
+
+		input_report_abs(dev, ABS_X, x1);
+		input_report_abs(dev, ABS_Y, y1);
+
+		pres = (packet[1] & 0xf0) | ((packet[4] & 0xf0) >> 4);
+		width = ((packet[0] & 0x30) >> 2) | ((packet[3] & 0x30) >> 4);
 		break;
 
 	case 2:
@@ -289,39 +347,315 @@ static void elantech_report_absolute_v2(struct psmouse *psmouse)
 		 */
 		x1 = ((packet[0] & 0x10) << 4) | packet[1];
 		/* byte 2: ay7 ay6 ay5 ay4 ay3 ay2 ay1 ay0 */
-		y1 = ETP_2FT_YMAX - (((packet[0] & 0x20) << 3) | packet[2]);
+		y1 = etd->etp_2ft_ymax -
+			(((packet[0] & 0x20) << 3) | packet[2]);
 		/*
 		 * byte 3:  .   .  by8 bx8  .   .   .   .
 		 * byte 4: bx7 bx6 bx5 bx4 bx3 bx2 bx1 bx0
 		 */
 		x2 = ((packet[3] & 0x10) << 4) | packet[4];
 		/* byte 5: by7 by8 by5 by4 by3 by2 by1 by0 */
-		y2 = ETP_2FT_YMAX - (((packet[3] & 0x20) << 3) | packet[5]);
+		y2 = etd->etp_2ft_ymax -
+			(((packet[3] & 0x20) << 3) | packet[5]);
 		/*
 		 * For compatibility with the X Synaptics driver scale up
 		 * one coordinate and report as ordinary mouse movent
 		 */
 		input_report_abs(dev, ABS_X, x1 << 2);
 		input_report_abs(dev, ABS_Y, y1 << 2);
-		/*
-		 * For compatibility with the proprietary X Elantech driver
-		 * report both coordinates as hat coordinates
-		 */
-		input_report_abs(dev, ABS_HAT0X, x1);
-		input_report_abs(dev, ABS_HAT0Y, y1);
-		input_report_abs(dev, ABS_HAT1X, x2);
-		input_report_abs(dev, ABS_HAT1Y, y2);
+
+		/* Unknown so just report sensible values */
+		pres = 127;
+		width = 7;
 		break;
 	}
 
+	elantech_report_semi_mt_data(dev, fingers, x1, y1, x2, y2);
 	input_report_key(dev, BTN_TOOL_FINGER, fingers == 1);
 	input_report_key(dev, BTN_TOOL_DOUBLETAP, fingers == 2);
 	input_report_key(dev, BTN_TOOL_TRIPLETAP, fingers == 3);
 	input_report_key(dev, BTN_TOOL_QUADTAP, fingers == 4);
 	input_report_key(dev, BTN_LEFT, packet[0] & 0x01);
 	input_report_key(dev, BTN_RIGHT, packet[0] & 0x02);
+	if (etd->reports_pressure) {
+		input_report_abs(dev, ABS_PRESSURE, pres);
+		input_report_abs(dev, ABS_TOOL_WIDTH, width);
+	}
 
 	input_sync(dev);
+}
+
+/*
+ * firmware tells us there's noise.
+ */
+static int debounce(unsigned char *packet)
+{
+	unsigned int x = ((packet[1] & 0x0f) << 8) | packet[2];
+	unsigned int y = ((packet[4] & 0x0f) << 8) | packet[5];
+
+	if (x == 0xfff && y == 0xfff)
+		return -1;
+
+	return 0;
+}
+
+/*
+ * Interpret complete data packets and report absolute mode input events for
+ * hardware version 3. (12 byte packets for two fingers)
+ */
+static void elantech_report_absolute_v3(struct psmouse *psmouse,
+						packet_type_t type)
+{
+	struct input_dev *dev = psmouse->dev;
+	struct elantech_data *etd = psmouse->private;
+	unsigned char *packet = psmouse->packet;
+	unsigned int fingers = 0, x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+	unsigned int width = 0, pres = 0;
+
+	if (type == PACKET_HEAD) {
+		/* byte 0: n1  n0   .   .   .   .   R   L */
+		fingers = (packet[0] & 0xc0) >> 6;
+
+		switch (fingers) {
+		case 3:
+			if (debounce(packet))
+				return;
+
+		case 1:
+			/*
+			 * byte 1:  .   .   .   .  x11 x10 x9  x8
+			 * byte 2: x7  x6  x5  x4  x4  x2  x1  x0
+			 */
+			x1 = ((packet[1] & 0x0f) << 8) | packet[2];
+			/*
+			 * byte 4:  .   .   .   .  y11 y10 y9  y8
+			 * byte 5: y7  y6  y5  y4  y3  y2  y1  y0
+			 */
+			y1 = etd->etp_y_max -
+				(((packet[4] & 0x0f) << 8) | packet[5]);
+
+			input_report_abs(dev, ABS_X, x1);
+			input_report_abs(dev, ABS_Y, y1);
+			break;
+
+		case 2:
+			/*
+			 * byte 1:   .    .    .    .  ax11 ax10 ax9  ax8
+			 * byte 2: ax7  ax6  ax5  ax4  ax3  ax2  ax1  ax0
+			 */
+			etd->finger[0].x = ((packet[1] & 0x0f) << 8) |
+						packet[2];
+			/*
+			 * byte 4:   .    .    .    .  ay11 ay10 ay9  ay8
+			 * byte 5: ay7  ay6  ay5  ay4  ay3  ay2  ay1  ay0
+			 */
+			etd->finger[0].y = etd->etp_y_max -
+				(((packet[4] & 0x0f) << 8) | packet[5]);
+			return;
+		}
+	}
+
+	if (type == PACKET_MOTION) {
+		fingers = 2;
+		x1 = etd->finger[0].x;
+		y1 = etd->finger[0].y;
+		x2 = ((packet[1] & 0x0f) << 8) | packet[2];
+		y2 = etd->etp_y_max - (((packet[4] & 0x0f) << 8) | packet[5]);
+		input_report_abs(dev, ABS_X, x1);
+		input_report_abs(dev, ABS_Y, y1);
+	}
+
+	pres = (packet[1] & 0xf0) | ((packet[4] & 0xf0) >> 4);
+	width = ((packet[0] & 0x30) >> 2) | ((packet[3] & 0x30) >> 4);
+
+	input_report_key(dev, BTN_TOUCH, fingers != 0);
+	elantech_report_semi_mt_data(dev, fingers, x1, y1, x2, y2);
+	input_report_key(dev, BTN_TOOL_FINGER, fingers == 1);
+	input_report_key(dev, BTN_TOOL_DOUBLETAP, fingers == 2);
+	input_report_key(dev, BTN_TOOL_TRIPLETAP, fingers == 3);
+	input_report_key(dev, BTN_LEFT, packet[0] & 0x01);
+	input_report_key(dev, BTN_RIGHT, packet[0] & 0x02);
+	input_report_abs(dev, ABS_PRESSURE, pres);
+	input_report_abs(dev, ABS_TOOL_WIDTH, width);
+
+	input_sync(dev);
+}
+
+
+static void mt_report_v4(struct psmouse *psmouse)
+{
+	struct input_dev *dev = psmouse->dev;
+	struct elantech_data *etd = psmouse->private;
+	int id;
+
+	id = etd->finger_id - 1;
+	input_mt_slot(dev, id);
+	input_mt_report_slot_state(dev, MT_TOOL_FINGER, 1);
+	input_report_abs(dev, ABS_MT_TRACKING_ID, etd->finger_id);
+	if (etd->finger[id].x >= 1)
+		input_report_abs(dev, ABS_MT_POSITION_X, etd->finger[id].x);
+	else
+		input_report_abs(dev, ABS_MT_POSITION_X, 1);
+	input_report_abs(dev, ABS_MT_POSITION_X, etd->finger[id].x);
+	input_report_abs(dev, ABS_MT_POSITION_Y, etd->finger[id].y);
+	input_report_abs(dev, ABS_MT_TOUCH_MAJOR, etd->finger[id].width);
+	input_report_abs(dev, ABS_MT_TOUCH_MINOR, etd->finger[id].pres);
+	input_mt_sync(dev);
+
+}
+
+static void do_report_v4(struct psmouse *psmouse)
+{
+	struct input_dev *dev = psmouse->dev;
+	struct elantech_data *etd = psmouse->private;
+	unsigned char *packet = psmouse->packet;
+	unsigned int num_fingers = etd->num_fingers, x , y;
+	unsigned int width, pres, id;
+
+	id = etd->finger_id - 1;
+	x = etd->finger[id].x;
+	y = etd->finger[id].y;
+	width =  etd->finger[id].width;
+	pres = etd->finger[id].pres;
+
+	input_report_key(dev, BTN_TOUCH, num_fingers != 0);
+	input_report_key(dev, BTN_TOOL_FINGER, num_fingers == 1);
+	input_report_key(dev, BTN_TOOL_DOUBLETAP, num_fingers == 2);
+	input_report_key(dev, BTN_TOOL_TRIPLETAP, num_fingers == 3);
+	input_report_key(dev, BTN_TOOL_QUADTAP, num_fingers == 4);
+	input_report_key(dev, BTN_5, num_fingers == 5);
+	input_report_key(dev, BTN_LEFT, (packet[0] & 0x01) == 1);
+	input_report_key(dev, BTN_RIGHT, (packet[0] & 0x02) == 2);
+	input_report_key(dev, BTN_MIDDLE, (packet[0] & 0x03) == 3);
+
+	if (num_fingers == 1) {
+		input_report_abs(dev, ABS_X, x);
+		input_report_abs(dev, ABS_Y, y);
+		input_report_abs(dev, ABS_PRESSURE, pres);
+		input_report_abs(dev, ABS_TOOL_WIDTH, width);
+	}
+	input_sync(dev);
+}
+
+static void process_packet_status(struct psmouse *psmouse)
+{
+	struct input_dev *dev = psmouse->dev;
+	unsigned char *packet = psmouse->packet;
+	struct elantech_data *etd = psmouse->private;
+	int index;
+	static int prev_num_fingers;
+
+	/* reset all temp data */
+	etd->num_fingers = 0;
+
+	/* how many fingers do we track */
+	etd->finger_status[0] = packet[1] & 0x01;
+	etd->finger_status[1] = (packet[1] & 0x02) >> 1;
+	etd->finger_status[2] = (packet[1] & 0x04) >> 2;
+	etd->finger_status[3] = (packet[1] & 0x08) >> 3;
+	etd->finger_status[4] = (packet[1] & 0x10) >> 4;
+
+	etd->num_fingers = 0;
+	for (index = 0; index < 5; index++)
+		etd->num_fingers += etd->finger_status[index];
+
+	etd->palm = ((packet[5] & 0x7F) | (packet[4] & 0x80));
+
+	/* notify finger state change */
+	for (index = 0; index < 5; index++) {
+		if (!etd->finger_status[index] &&
+		    etd->prev_finger_status[index]) {
+			input_mt_slot(dev, index);
+			input_mt_report_slot_state(dev, MT_TOOL_FINGER, 0);
+			input_report_abs(dev, ABS_MT_TOUCH_MAJOR, 0);
+			input_report_abs(dev, ABS_MT_TOUCH_MINOR, 0);
+		}
+		etd->prev_finger_status[index] = etd->finger_status[index];
+	}
+	if (etd->num_fingers <=  prev_num_fingers)
+		do_report_v4(psmouse);
+
+	prev_num_fingers = etd->num_fingers;
+	/* wait for next round */
+}
+
+static void process_packet_head(struct psmouse *psmouse)
+{
+	struct elantech_data *etd = psmouse->private;
+	unsigned char *packet = psmouse->packet;
+	unsigned int id = (packet[3] & 0xe0) >> 5;
+	int mk_value;
+	int index;
+
+	if (id != 0) {
+		etd->finger_id = id;
+		index = id - 1;
+		etd->finger[index].x = ((packet[1] & 0x0f) << 8) |
+					packet[2];
+		etd->finger[index].y = etd->etp_y_max -
+					(((packet[4] & 0x0f) << 8) |
+					    packet[5]);
+		etd->finger[index].pres = (packet[1] & 0xf0) |
+					 ((packet[4] & 0xf0) >> 4);
+		mk_value = (packet[0] & 0xf0) >> 4;
+		if (mk_value)
+			etd->finger[index].width = (packet[0] & 0xf0) >> 4;
+		else
+			etd->finger[index].width = 2;
+	}
+
+	mt_report_v4(psmouse);
+	do_report_v4(psmouse);
+
+}
+
+static void process_packet_motion(struct psmouse *psmouse)
+{
+	struct elantech_data *etd = psmouse->private;
+	unsigned char *packet = psmouse->packet;
+	unsigned int id, index, i;
+	int weighted;
+	int motion_x_value, motion_y_value;
+
+	if (packet[0] & 0x10)
+		weighted = 5;
+	else
+		weighted = 1;
+
+	for (i = 0 ; i < 2 ; i++) {
+		index = i * 3;
+		if (packet[0 + index] & 0xe0) {
+			etd->finger_id = (packet[0 + index] & 0xe0) >> 5;
+			id = etd->finger_id - 1;
+			if ((packet[1 + index] & 0x80) == 0)
+				motion_x_value = packet[1 + index];
+			else
+				motion_x_value = (packet[1 + index] & 0x7f) - 0x80;
+
+			if ((packet[2 + index] & 0x80) == 0)
+				motion_y_value = packet[2 + index];
+			else
+				motion_y_value = (packet[2 + index] & 0x7f) - 0x80;
+
+			etd->finger[id].x += motion_x_value * weighted;
+			etd->finger[id].y -= motion_y_value * weighted;
+			mt_report_v4(psmouse);
+		}
+	}
+	do_report_v4(psmouse);
+}
+
+static void elantech_report_absolute_v4(struct psmouse *psmouse,
+					packet_type_t type)
+{
+
+	if (type == PACKET_STATUS)
+		process_packet_status(psmouse);
+	else if (type == PACKET_HEAD)
+		process_packet_head(psmouse);
+	else if (type == PACKET_MOTION)
+		process_packet_motion(psmouse);
+
 }
 
 static int elantech_check_parity_v1(struct psmouse *psmouse)
@@ -348,12 +682,73 @@ static int elantech_check_parity_v1(struct psmouse *psmouse)
 	       etd->parity[packet[3]] == p3;
 }
 
+static int packet_simple_check_v2(struct psmouse *psmouse)
+{
+	unsigned char *packet = psmouse->packet;
+
+	if (((packet[0] & 0x0c) != 0x04) ||
+	    ((packet[3] & 0x0f) != 0x02))
+		return -1;
+
+	return 0;
+}
+
+static packet_type_t determine_packet(struct psmouse *psmouse, int version)
+{
+	unsigned char *packet = psmouse->packet;
+
+	switch (version) {
+	case 3:
+		if (((packet[0] & 0x0c) == 0x04) &&
+		    ((packet[3] & 0x0f) == 0x02))
+			return PACKET_HEAD;
+
+		else if (((packet[0] & 0x0c) == 0x0c) &&
+			 ((packet[3] & 0x0e) == 0x0c))
+			return PACKET_MOTION;
+		break;
+
+	case 4:
+		if (((packet[0] & 0x0c) == 0x04) &&
+		    ((packet[3] & 0x1f) == 0x10))
+			return PACKET_STATUS;
+
+		else if (((packet[0] & 0x0c) == 0x04) &&
+			 ((packet[3] & 0x1f) == 0x11))
+			return PACKET_HEAD;
+
+		else if (((packet[0] & 0x0c) == 0x04) &&
+			 ((packet[3] & 0x1f) == 0x12))
+			return PACKET_MOTION;
+		break;
+	}
+
+	return PACKET_UNKNOWN;
+}
+
+static int the_same_data_check(int packet_length, unsigned char *packet,
+			       unsigned char *prev_packet)
+{
+	int index;
+
+	for (index = 0; index < packet_length; index++) {
+		if (prev_packet[index] != packet[index])
+			return -1;
+	}
+	return 0;
+}
+
 /*
  * Process byte stream from mouse and handle complete packets
  */
 static psmouse_ret_t elantech_process_byte(struct psmouse *psmouse)
 {
 	struct elantech_data *etd = psmouse->private;
+	unsigned char *packet = psmouse->packet;
+	static unsigned char prev_packet[6] = {0};
+	packet_type_t type;
+	int index;
+	int packet_length;
 
 	if (psmouse->pktcnt < psmouse->pktsize)
 		return PSMOUSE_GOOD_DATA;
@@ -361,21 +756,71 @@ static psmouse_ret_t elantech_process_byte(struct psmouse *psmouse)
 	if (etd->debug > 1)
 		elantech_packet_dump(psmouse->packet, psmouse->pktsize);
 
+	if (etd->hw_version == 1)
+		packet_length = 4;
+	else
+		packet_length = 6;
+
 	switch (etd->hw_version) {
 	case 1:
-		if (etd->paritycheck && !elantech_check_parity_v1(psmouse))
-			return PSMOUSE_BAD_DATA;
+		if (!the_same_data_check(packet_length, packet, prev_packet))
+			goto the_same_data;
+
+		if (!elantech_check_parity_v1(psmouse))
+			goto shift_data;
 
 		elantech_report_absolute_v1(psmouse);
 		break;
 
 	case 2:
-		/* We don't know how to check parity in protocol v2 */
+		if (!the_same_data_check(packet_length, packet, prev_packet))
+			goto the_same_data;
+
+		if (packet_simple_check_v2(psmouse))
+			goto shift_data;
+
 		elantech_report_absolute_v2(psmouse);
+		break;
+
+	case 3:
+		if (!the_same_data_check(packet_length, packet, prev_packet))
+			goto the_same_data;
+
+		type = determine_packet(psmouse, 3);
+		if (type == PACKET_UNKNOWN)
+			goto shift_data;
+
+
+		elantech_report_absolute_v3(psmouse, type);
+		break;
+
+	case 4:
+		if (!the_same_data_check(packet_length, packet, prev_packet))
+			goto the_same_data;
+
+		if (etd->debug > 0)
+			elantech_packet_dump(psmouse->packet, psmouse->pktsize);
+
+		type = determine_packet(psmouse, 4);
+		if (type == PACKET_UNKNOWN)
+			goto shift_data;
+
+		elantech_report_absolute_v4(psmouse, type);
 		break;
 	}
 
+	for (index = 0 ; index < packet_length ; index++)
+		prev_packet[index] = packet[index];
+
+the_same_data:
 	return PSMOUSE_FULL_PACKET;
+shift_data:
+	packet_length -= 1;
+	for (index = 0 ; index < packet_length  ; index++)
+		prev_packet[index] = packet[index + 1];
+
+	psmouse->pktcnt -= 1;
+	return PSMOUSE_GOOD_DATA;
 }
 
 /*
@@ -407,8 +852,18 @@ static int elantech_set_absolute_mode(struct psmouse *psmouse)
 		    elantech_write_reg(psmouse, 0x11, etd->reg_11) ||
 		    elantech_write_reg(psmouse, 0x21, etd->reg_21)) {
 			rc = -1;
-			break;
 		}
+		break;
+
+	case 3:
+		etd->reg_10 = 0x0b;
+		if (elantech_write_reg(psmouse, 0x10, etd->reg_10))
+			rc = -1;
+		break;
+	case 4:
+		if (elantech_write_reg(psmouse, 0x07, 0x01))
+			rc = -1;
+		goto skip;
 	}
 
 	if (rc == 0) {
@@ -436,26 +891,94 @@ static int elantech_set_absolute_mode(struct psmouse *psmouse)
 		}
 	}
 
+ skip:
 	if (rc)
 		pr_err("failed to initialise registers.\n");
 
 	return rc;
 }
 
+static int set_edge(struct psmouse *psmouse, int *etp_x_max, int *etp_y_max,
+			int *etp_2ft_ymax)
+{
+	struct elantech_data *etd = psmouse->private;
+	unsigned char param[3];
+	int i = 0, rc = 0;
+
+	switch (etd->hw_version) {
+	case 1:
+		*etp_x_max = ETP_XMAX_V1;
+		*etp_y_max = ETP_YMAX_V1;
+		break;
+
+	case 2:
+		if (etd->fw_version == 0x020800 ||
+		    etd->fw_version == 0x020b00 ||
+		    etd->fw_version == 0x020030) {
+			*etp_x_max = ETP_XMAX_V2;
+			*etp_y_max = ETP_YMAX_V2;
+			*etp_2ft_ymax = ETP_2FT_YMAX;
+		} else {
+			if (synaptics_send_cmd(psmouse, ETP_CAPABILITIES_QUERY, param)) {
+				rc = -1;
+				goto out;
+			}
+
+			i = (etd->fw_version > 0x020800 && etd->fw_version < 0x020900) ? 1 : 2;
+			*etp_x_max = (param[1] - i) * 64;
+			*etp_y_max = (param[2] - i) * 64;
+			*etp_2ft_ymax = (*etp_y_max - i) * 64 / 4;
+		}
+		break;
+
+	case 3:
+	case 4:
+		if (synaptics_send_cmd(psmouse, ETP_FW_ID_QUERY, param)) {
+			rc = -1;
+			goto out;
+		}
+
+		*etp_x_max = (0x0f & param[0]) << 8 | param[1];
+		*etp_y_max = (0xf0 & param[0]) << 4 | param[2];
+		break;
+	}
+
+ out:
+	return rc;
+}
+
+static int set_width(struct psmouse *psmouse, unsigned char *width)
+{
+	unsigned char param[3];
+
+	if (synaptics_send_cmd(psmouse, 0x03, param))
+		return -1;
+
+	*width = param[2];
+	return 0;
+}
+
 /*
  * Set the appropriate event bits for the input subsystem
  */
-static void elantech_set_input_params(struct psmouse *psmouse)
+static int elantech_set_input_params(struct psmouse *psmouse)
 {
 	struct input_dev *dev = psmouse->dev;
 	struct elantech_data *etd = psmouse->private;
+	unsigned char width;
+	unsigned int etp_x_max = 0, etp_y_max = 0, etp_2ft_ymax = 0;
+	int index;
 
+	if (set_edge(psmouse, &etp_x_max, &etp_y_max, &etp_2ft_ymax))
+		return -1;
+	__set_bit(EV_SYN, dev->evbit);
 	__set_bit(EV_KEY, dev->evbit);
 	__set_bit(EV_ABS, dev->evbit);
 	__clear_bit(EV_REL, dev->evbit);
 
 	__set_bit(BTN_LEFT, dev->keybit);
 	__set_bit(BTN_RIGHT, dev->keybit);
+	__set_bit(BTN_MIDDLE, dev->keybit);
 
 	__set_bit(BTN_TOUCH, dev->keybit);
 	__set_bit(BTN_TOOL_FINGER, dev->keybit);
@@ -470,20 +993,63 @@ static void elantech_set_input_params(struct psmouse *psmouse)
 			__set_bit(BTN_FORWARD, dev->keybit);
 			__set_bit(BTN_BACK, dev->keybit);
 		}
-		input_set_abs_params(dev, ABS_X, ETP_XMIN_V1, ETP_XMAX_V1, 0, 0);
-		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V1, ETP_YMAX_V1, 0, 0);
+		input_set_abs_params(dev, ABS_X, ETP_XMIN_V1, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V1, etp_y_max, 0, 0);
 		break;
 
 	case 2:
 		__set_bit(BTN_TOOL_QUADTAP, dev->keybit);
-		input_set_abs_params(dev, ABS_X, ETP_XMIN_V2, ETP_XMAX_V2, 0, 0);
-		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V2, ETP_YMAX_V2, 0, 0);
-		input_set_abs_params(dev, ABS_HAT0X, ETP_2FT_XMIN, ETP_2FT_XMAX, 0, 0);
-		input_set_abs_params(dev, ABS_HAT0Y, ETP_2FT_YMIN, ETP_2FT_YMAX, 0, 0);
-		input_set_abs_params(dev, ABS_HAT1X, ETP_2FT_XMIN, ETP_2FT_XMAX, 0, 0);
-		input_set_abs_params(dev, ABS_HAT1Y, ETP_2FT_YMIN, ETP_2FT_YMAX, 0, 0);
+		input_set_abs_params(dev, ABS_X, ETP_XMIN_V2, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V2, etp_y_max, 0, 0);
+		if (etd->reports_pressure) {
+			input_set_abs_params(dev, ABS_PRESSURE, ETP_PMIN_V2,
+					     ETP_PMAX_V2, 0, 0);
+			input_set_abs_params(dev, ABS_TOOL_WIDTH, ETP_WMIN_V2,
+					     ETP_WMAX_V2, 0, 0);
+		}
+		__set_bit(INPUT_PROP_SEMI_MT, dev->propbit);
+		input_mt_init_slots(dev, 2);
+		input_set_abs_params(dev, ABS_MT_POSITION_X, ETP_XMIN_V2, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_MT_POSITION_Y, ETP_YMIN_V2, etp_y_max, 0, 0);
+		break;
+
+	case 3:
+		input_set_abs_params(dev, ABS_X, ETP_XMIN_V3, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V3, etp_y_max, 0, 0);
+		input_set_abs_params(dev, ABS_PRESSURE, ETP_PMIN_V2, ETP_PMAX_V2, 0, 0);
+		input_set_abs_params(dev, ABS_TOOL_WIDTH, ETP_WMIN_V2, ETP_WMAX_V2, 0, 0);
+		__set_bit(INPUT_PROP_SEMI_MT, dev->propbit);
+		input_mt_init_slots(dev, 2);
+		input_set_abs_params(dev, ABS_MT_POSITION_X, ETP_XMIN_V3, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_MT_POSITION_Y, ETP_YMIN_V3, etp_y_max, 0, 0);
+		break;
+
+	case 4:
+		if (set_width(psmouse, &width))
+			return -1;
+		for (index = 0 ; index < 5 ; index++)
+			etd->prev_finger_status[index] = 1;
+
+		__set_bit(BTN_TOOL_QUADTAP, dev->keybit);
+		__set_bit(BTN_5, dev->keybit);
+		input_mt_init_slots(dev, 5);
+		input_set_abs_params(dev, ABS_X, ETP_XMIN_V3, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_Y, ETP_YMIN_V3, etp_y_max, 0, 0);
+		input_set_abs_params(dev, ABS_PRESSURE, ETP_PMIN_V2, 255, 0, 0);
+		input_set_abs_params(dev, ABS_TOOL_WIDTH, ETP_WMIN_V2, width, 0, 0);
+		__set_bit(INPUT_PROP_SEMI_MT, dev->propbit);
+		input_set_abs_params(dev, ABS_MT_POSITION_X, ETP_XMIN_V3, etp_x_max, 0, 0);
+		input_set_abs_params(dev, ABS_MT_POSITION_Y, ETP_YMIN_V3, etp_y_max, 0, 0);
+		input_set_abs_params(dev, ABS_MT_TOUCH_MAJOR, 0, 15, 0, 0);
+		input_set_abs_params(dev, ABS_MT_TOUCH_MINOR, 0, 255, 0, 0);
+		input_set_abs_params(dev, ABS_MT_TRACKING_ID, 0, 5, 0, 0);
 		break;
 	}
+
+	etd->etp_y_max = etp_y_max;
+	etd->etp_2ft_ymax = etp_2ft_ymax;
+
+	return 0;
 }
 
 struct elantech_attr_data {
@@ -563,7 +1129,6 @@ ELANTECH_INT_ATTR(reg_24, 0x24);
 ELANTECH_INT_ATTR(reg_25, 0x25);
 ELANTECH_INT_ATTR(reg_26, 0x26);
 ELANTECH_INT_ATTR(debug, 0);
-ELANTECH_INT_ATTR(paritycheck, 0);
 
 static struct attribute *elantech_attrs[] = {
 	&psmouse_attr_reg_10.dattr.attr,
@@ -576,7 +1141,6 @@ static struct attribute *elantech_attrs[] = {
 	&psmouse_attr_reg_25.dattr.attr,
 	&psmouse_attr_reg_26.dattr.attr,
 	&psmouse_attr_debug.dattr.attr,
-	&psmouse_attr_paritycheck.dattr.attr,
 	NULL
 };
 
@@ -625,7 +1189,7 @@ int elantech_detect(struct psmouse *psmouse, bool set_properties)
 	 * Report this in case there are Elantech models that use a different
 	 * set of magic numbers
 	 */
-	if (param[0] != 0x3c || param[1] != 0x03 || param[2] != 0xc8) {
+	if (param[0] != 0x3c || param[1] != 0x03 || !(param[2] == 0xc8 || param[2] == 0x00)) {
 		pr_debug("unexpected magic knock result 0x%02x, 0x%02x, 0x%02x.\n",
 			 param[0], param[1], param[2]);
 		return -1;
@@ -655,7 +1219,6 @@ int elantech_detect(struct psmouse *psmouse, bool set_properties)
 
 	if (set_properties) {
 		psmouse->vendor = "Elantech";
-		psmouse->name = "Touchpad";
 	}
 
 	return 0;
@@ -689,6 +1252,28 @@ static int elantech_reconnect(struct psmouse *psmouse)
 }
 
 /*
+ * get hardware version.
+ */
+static unsigned char determine_hw_ver(unsigned int fw_version)
+{
+	/*
+	 * Assume every version greater than this is new EeePC style
+	 * hardware with 6 byte packets, except 0x020600
+	 */
+	if (fw_version < 0x020030 || fw_version == 0x020600)
+		return 1;
+
+	else if (fw_version < 0x150600)
+		return 2;
+
+	else if (fw_version < 0x160000)
+		return 3;
+
+	else
+		return 4;
+}
+
+/*
  * Initialize the touchpad and create sysfs entries
  */
 int elantech_init(struct psmouse *psmouse)
@@ -714,30 +1299,27 @@ int elantech_init(struct psmouse *psmouse)
 	}
 
 	etd->fw_version = (param[0] << 16) | (param[1] << 8) | param[2];
+	etd->hw_version = determine_hw_ver(etd->fw_version);
+	if (etd->hw_version == 4)
+		psmouse->name = "ETF2000 Click-Pad Touchpad";
 
-	/*
-	 * Assume every version greater than this is new EeePC style
-	 * hardware with 6 byte packets
-	 */
-	if (etd->fw_version >= 0x020030) {
-		etd->hw_version = 2;
+	if (etd->hw_version > 1) {
 		/* For now show extra debug information */
 		etd->debug = 1;
-		/* Don't know how to do parity checking for version 2 */
-		etd->paritycheck = 0;
-	} else {
-		etd->hw_version = 1;
-		etd->paritycheck = 1;
+
+		if (etd->fw_version >= 0x020800)
+			etd->reports_pressure = true;
+
 	}
 
-	pr_info("assuming hardware version %d, firmware version %d.%d.%d\n",
+	pr_info("assuming hardware version %d (with firmware version 0x%02x%02x%02x)\n",
 		etd->hw_version, param[0], param[1], param[2]);
 
 	if (synaptics_send_cmd(psmouse, ETP_CAPABILITIES_QUERY, param)) {
 		pr_err("failed to query capabilities.\n");
 		goto init_fail;
 	}
-	pr_info("Synaptics capabilities query result 0x%02x, 0x%02x, 0x%02x.\n",
+	pr_debug("Elantech capabilities query result 0x%02x, 0x%02x, 0x%02x.\n",
 		param[0], param[1], param[2]);
 	etd->capabilities = param[0];
 
@@ -747,7 +1329,7 @@ int elantech_init(struct psmouse *psmouse)
 	 * to jump. Enable a workaround.
 	 */
 	if (etd->fw_version == 0x020022 || etd->fw_version == 0x020600) {
-		pr_info("firmware version 2.0.34/2.6.0 detected, enabling jumpy cursor workaround\n");
+		pr_info("buggy firmware detected, enabling jumpy cursor workaround\n");
 		etd->jumpy_cursor = true;
 	}
 
@@ -756,7 +1338,10 @@ int elantech_init(struct psmouse *psmouse)
 		goto init_fail;
 	}
 
-	elantech_set_input_params(psmouse);
+	if (elantech_set_input_params(psmouse)) {
+		pr_err("elantech_set_input_params failed.\n");
+		goto init_fail;
+	}
 
 	error = sysfs_create_group(&psmouse->ps2dev.serio->dev.kobj,
 				   &elantech_attr_group);
@@ -764,11 +1349,11 @@ int elantech_init(struct psmouse *psmouse)
 		pr_err("failed to create sysfs attributes, error: %d.\n", error);
 		goto init_fail;
 	}
-
+	psmouse->model = 4;
 	psmouse->protocol_handler = elantech_process_byte;
 	psmouse->disconnect = elantech_disconnect;
 	psmouse->reconnect = elantech_reconnect;
-	psmouse->pktsize = etd->hw_version == 2 ? 6 : 4;
+	psmouse->pktsize = etd->hw_version > 1 ? 6 : 4;
 
 	return 0;
 

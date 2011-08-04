@@ -1144,5 +1144,12 @@ config RAMOOPS
 	  This enables panic and oops messages to be logged to a circular
 	  buffer in RAM where it can be read back at some later point.
 
+	  The buffer must survive after a restart in order to retrieve the
+	  data. Data is saved in records in the circular buffer.
+
+	  Parameters can be set either through module parameters or platform
+	  data.
+
+
 endmenu
 

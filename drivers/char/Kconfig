@@ -1144,5 +1144,49 @@ config RAMOOPS
 	  This enables panic and oops messages to be logged to a circular
 	  buffer in RAM where it can be read back at some later point.
 
+	  The buffer must survive after a restart in order to retrieve the
+	  data. Data is saved in records in the circular buffer.
+
+	  Parameters can be set either through module parameters or platform
+	  data.
+
+config RAMOOPS_RAM_START
+        hex "Physical address of preserved RAM" if (RAMOOPS)
+        default "0"
+        ---help---
+          Address of the memory area that is used for logging using ramoops.
+	  This value can also be set through platform data.
+
+          For this feature to be useful, the selected memory area must be
+          preserved across reboot, so not used by the boot loader, for example.
+
+config RAMOOPS_RAM_SIZE
+        hex "Size of preserved RAM" if (RAMOOPS)
+        default "0"
+        ---help---
+          Size of the memory area that is used for logging using ramoops.
+	  This value can also be set through platform data.
+
+          For this feature to be useful, the selected memory area must be
+          preserved across reboot, so not used by the boot loader, for example.
+
+config RAMOOPS_RECORD_SIZE
+        hex "Size of a single dump logged in RAM" if (RAMOOPS)
+        default "0x00001000"
+        ---help---
+          This is the size of a single dump which is logged in RAM. Should be
+	  set according to the level of detail needed in the dump.
+	  This value can also be set through platform data.
+
+	  Must be divisible by RAMOOPS_RAM_SIZE.
+
+config RAMOOPS_DUMP_OOPS
+        hex "Flag to dump oopses and panics or only panics" if (RAMOOPS)
+        default "1"
+        ---help---
+	  If flag is set to 0 dump oopses and panics.
+	  If flag is set to 1 dump only panics
+	  This value can also be set through platform data.
+
 endmenu
 

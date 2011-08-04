@@ -379,10 +379,6 @@
 		CALL(sys_fanotify_init)
 		CALL(sys_fanotify_mark)
 		CALL(sys_prlimit64)
-#ifndef syscalls_counted
-.equ syscalls_padding, ((NR_syscalls + 3) & ~3) - NR_syscalls
-#define syscalls_counted
+#ifndef NO_PAD_SYSCALLS
+#include "calls_padding.S"
 #endif
-.rept syscalls_padding
-		CALL(sys_ni_syscall)
-.endr

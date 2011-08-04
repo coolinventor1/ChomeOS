@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//83g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-04T23:29:24Z",
+      "side": 1,
+      "message": "4249 is not an audio specific HDMI bug.\nIsmail just opened chromium-os:18741.\nPlease update the commit messages for these 3 HDMI audio CLs to refer to this BUG.",
+      "revId": "31f1a150352171da407262812af9001e872f9ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

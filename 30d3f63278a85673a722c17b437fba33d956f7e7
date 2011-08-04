@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//9eA\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-04T01:09:05Z",
+      "side": 1,
+      "message": "It looks like for the worst case of 48000, there are 16384 possible values of n.  Doing up to 16384 64-bit divides seems pretty painful.\n\nI think this can be decomposed into the following:\n\ncts/n \u003d pll / (128 * fs * pll_div)\n\n, where we\u0027re really just looking for the smallest possible integer values of cts and n.  In other words, fraction reduction.\n\nI think this could be reduced to:\n #include \u003clinux/gcd.h\u003e\n cts \u003d pll_rate;\n n \u003d 128 * fs * pll_div;\n common_divisor \u003d gcd(cts, n);\n cts /\u003d common_divisor;\n n /\u003d common_divisor;\n /* check if things are within range */\n\n\nThis also has the benefit that it all fits in 32-bit math, so no need to do the painful 64-bit divides.\n\nI hope I got that right...",
+      "revId": "30d3f63278a85673a722c17b437fba33d956f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//9fs\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-04T01:09:05Z",
+      "side": 1,
+      "message": "Are these values somehow better than those derived in tegra_hdmi_calc_audio_cts_n() for the frequencies in the table?\n\nIf not, then it seems better to just delete the tables and always derive cts and n.",
+      "revId": "30d3f63278a85673a722c17b437fba33d956f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

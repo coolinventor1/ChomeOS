@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//9dA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-04T01:24:29Z",
+      "side": 1,
+      "message": "fair enough",
+      "parentUuid": "AAAAD3//9fo\u003d",
+      "revId": "f9eba4cf1edbd82e32a3b0a5351c3ac87c40ae14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3//9gE\u003d",
         "filename": "drivers/video/tegra/dc/hdmi.c",
         "patchSetId": 1

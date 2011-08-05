@@ -16,6 +16,24 @@
       "revId": "4ee5a6bf58052ddead28108282c51bd30861a441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//8go\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-05T16:21:48Z",
+      "side": 1,
+      "message": "In practice, tegra_hdmi_calc_audio_cts_n won\u0027t ever fail; I enumerated all possible pixel clocks we can generate and calculated checked that the algorithm generates valid CTS/N values in all cases (and logically, it\u0027s finding a ration between two clocks derived from the same source with a simple divider, so there is always a ratio to be found).\n\nHowever, your suggested change does make logical sense; I\u0027ll update the patch.\n\nRelated, I assume your concern comes from the fact that tegra_dc_hdmi_enable sets dc-\u003edvi\u003dtrue if tegra_dc_hdmi_setup_audio fails, which seems totally bogus, since the audio frequency can change dynamically. In fact, the whole way HDMI-vs-DVI and when audio info-frames are set up looks pretty bogus to me; audio is always enabled whenever the display is turned on at an arbitrary 44.1KHz even if the audio driver hasn\u0027t indicated that it\u0027s playing a stream, and not torn down when audio playback is stopped, various one-time setup is repeated each time the audio frequency is set, etc. It seems like it\u0027d be a good idea to clean this up sometime. However, I\u0027d rather not change all that in this patch series.",
+      "parentUuid": "AAAAD3//8hc\u003d",
+      "revId": "4ee5a6bf58052ddead28108282c51bd30861a441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

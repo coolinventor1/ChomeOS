@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//8hc\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000186
+      },
+      "writtenOn": "2011-08-05T16:06:31Z",
+      "side": 1,
+      "message": "I don\u0027t know all the intricasies of this HDMI code, but I am concerned\nabout the following:\n\n  o HDMI output is enabled\n  o Something is played with a frequency different than 44100.\n  o This function is called with a value that results in\n    \u0027tegra_dc_hdmi_setup_audio\u0027 failing and returning a non-zero\n    value.\n\nIt seems to me, that this would cause \u0027hdmi-\u003eaudio_freq\u0027 to have a bad\nvalue, which would result in HDMI sound not working until this\nfunction is called with a valid frequency.\n\nWould it not be better to save the frequency only if it can be used?\nIn other words, move line 736 below 740?",
+      "revId": "4ee5a6bf58052ddead28108282c51bd30861a441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

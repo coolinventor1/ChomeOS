@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//8is\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-08-05T15:51:21Z",
+      "side": 1,
+      "message": "All this initialization part has become a bit long and complicated.\nCan you extract that code and put it in a tegra_usb_phy_vbus_init(struct tegra_usb_phy *phy) function in usb_phy.c ?\nand just call it twice from here for each utmi_phy_config ?",
+      "revId": "803898d460dc78bb9d6e098885c463947252a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

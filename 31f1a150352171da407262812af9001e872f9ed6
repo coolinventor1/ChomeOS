@@ -16,6 +16,24 @@
       "revId": "31f1a150352171da407262812af9001e872f9ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//8tk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-05T03:27:42Z",
+      "side": 1,
+      "message": "I believe bug 4249 is the correct bug; all the DC driver rework to support arbitrary video modes was done as part of that bug, and these changes are part of that same work. The fact these changes affect audio and that bug wasn\u0027t filed specifically for audio doesn\u0027t seem relevant.\n\nEither way, bug 18741 isn\u0027t the correct bug; these changes do nothing to address that bug (which is due to a missing audio daemon/controller/... and/or UCM usage in ChromeOS)",
+      "parentUuid": "AAAAD3//83g\u003d",
+      "revId": "31f1a150352171da407262812af9001e872f9ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

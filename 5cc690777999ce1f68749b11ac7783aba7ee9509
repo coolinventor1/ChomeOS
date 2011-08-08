@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//7lg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-08T20:26:17Z",
+      "side": 1,
+      "message": "Change \"arm\" to \"staging:iio:light\".",
+      "revId": "5cc690777999ce1f68749b11ac7783aba7ee9509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7Xs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-08T20:26:17Z",
+      "side": 1,
+      "message": "\"This recovers sensor operation after a brownout.\"",
+      "revId": "5cc690777999ce1f68749b11ac7783aba7ee9509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7lQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-08T20:26:17Z",
+      "side": 1,
+      "message": "^have^hand^",
+      "revId": "5cc690777999ce1f68749b11ac7783aba7ee9509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

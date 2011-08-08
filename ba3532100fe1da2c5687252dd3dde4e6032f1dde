@@ -34,6 +34,24 @@
       "revId": "ba3532100fe1da2c5687252dd3dde4e6032f1dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7jk\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-08-08T18:03:19Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I meant -- convert x86 to usecs as well.",
+      "parentUuid": "AAAAD3//7kE\u003d",
+      "revId": "ba3532100fe1da2c5687252dd3dde4e6032f1dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

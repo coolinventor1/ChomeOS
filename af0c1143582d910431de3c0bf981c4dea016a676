@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//7Ik\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-08T22:23:08Z",
+      "side": 1,
+      "message": "optional nit: mark n_max and n_ideal values as \u0027const\u0027 to make it easier to know that they don\u0027t change in this function.",
+      "revId": "af0c1143582d910431de3c0bf981c4dea016a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7I4\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-08T22:23:08Z",
+      "side": 1,
+      "message": "...so this is the same as:\n\n n \u003d n * (n_ideal / n)\n\nCorrect me if I\u0027m wrong, but I believe that:\n\n n \u003c\u003d n_ideal\n\n...this is because the divide rounds down.  We also know that:\n\n n_ideal \u003c\u003d n_max\n\n...because when we initialize n_ideal we are dividing by a larger number.  This implies that:\n\n n \u003c\u003d n_max\n\n...so why do we need the \"if\" test below?  Either it is unnecessary or there is a logic error somewhere (either in my thought process or the existing code).",
+      "revId": "af0c1143582d910431de3c0bf981c4dea016a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "ba3532100fe1da2c5687252dd3dde4e6032f1dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7kE\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-08T17:58:07Z",
+      "side": 1,
+      "message": "on x86 we have cycles from TSC which doesn\u0027t make any sense on ARM processors.  We could convert x86 to print out usec though",
+      "parentUuid": "AAAAD3//7l4\u003d",
+      "revId": "ba3532100fe1da2c5687252dd3dde4e6032f1dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

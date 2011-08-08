@@ -33,6 +33,24 @@
       "revId": "af0c1143582d910431de3c0bf981c4dea016a676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//7H8\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-08T22:28:40Z",
+      "side": 1,
+      "message": "Yeah, that condition is redundant.\n\nEarlier, there was a loop so that n was multiplied by increasing numbers over and over until some condition was hit, in order to try and get as near n_ideal as possible, and I thought that loop could have gone too far, so I added the check. I didn\u0027t remove it when I simplified the code that found the n nearest n_ideal. Thinking back, it may not have been necessary with the loop either though.",
+      "parentUuid": "AAAAD3//7I4\u003d",
+      "revId": "af0c1143582d910431de3c0bf981c4dea016a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

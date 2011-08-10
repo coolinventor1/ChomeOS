@@ -16,6 +16,91 @@
       "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//5/8\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2011-08-10T07:28:04Z",
+      "side": 1,
+      "message": "This one should be\nKEY(6, 0, KEY_RO)",
+      "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//5/0\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2011-08-10T07:28:04Z",
+      "side": 1,
+      "message": "This one should be\n\nKEY(9, 2, KEY_102ND)",
+      "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//5/w\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2011-08-10T07:28:04Z",
+      "side": 1,
+      "message": "This one should be\n\nKEY(13, 2, KEY_YEN)\n\nKEY_YEN is 0x7d, so this is equal.",
+      "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//5/s\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2011-08-10T07:28:04Z",
+      "side": 1,
+      "message": "KEY(15, 1, KEY_MUHENKAN)",
+      "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//5/o\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2011-08-10T07:28:04Z",
+      "side": 1,
+      "message": "KEY(15, 3, KEY_HENKAN)",
+      "revId": "c6990eb2aa75cbd57a990d6890f8144bfe0d1a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

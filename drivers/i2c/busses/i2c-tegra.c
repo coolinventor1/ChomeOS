@@ -149,6 +149,7 @@ struct tegra_i2c_dev {
 	int msg_err;
 	u8 *msg_buf;
 	size_t msg_buf_remaining;
+	atomic_t is_filling;
 	int msg_read;
 	int msg_transfer_complete;
 	bool is_suspended;
@@ -291,6 +292,8 @@ static int tegra_i2c_fill_tx_fifo(struct tegra_i2c_dev *i2c_dev)
 	size_t buf_remaining = i2c_dev->msg_buf_remaining;
 	int words_to_transfer;
 
+	atomic_set(&i2c_dev->is_filling, 1);
+
 	val = i2c_readl(i2c_dev, I2C_FIFO_STATUS);
 	tx_fifo_avail = (val & I2C_FIFO_STATUS_TX_MASK) >>
 		I2C_FIFO_STATUS_TX_SHIFT;
@@ -322,6 +325,9 @@ static int tegra_i2c_fill_tx_fifo(struct tegra_i2c_dev *i2c_dev)
 	BUG_ON(tx_fifo_avail > 0 && buf_remaining > 0);
 	i2c_dev->msg_buf_remaining = buf_remaining;
 	i2c_dev->msg_buf = buf;
+
+	atomic_set(&i2c_dev->is_filling, 0);
+
 	return 0;
 }
 
@@ -404,6 +410,9 @@ static irqreturn_t tegra_i2c_isr(int irq, void *dev_id)
 	u32 status;
 	const u32 status_err = I2C_INT_NO_ACK | I2C_INT_ARBITRATION_LOST;
 	struct tegra_i2c_dev *i2c_dev = dev_id;
+
+	if (atomic_read(&i2c_dev->is_filling))
+		dev_err(i2c_dev->dev, "ISR while filling (!)\n");
 
 	status = i2c_readl(i2c_dev, I2C_INT_STATUS);
 
@@ -532,13 +541,14 @@ static int tegra_i2c_xfer_msg(struct tegra_i2c_bus *i2c_bus,
 		int_mask |= I2C_INT_TX_FIFO_DATA_REQ;
 	tegra_i2c_unmask_irq(i2c_dev, int_mask);
 	dev_dbg(i2c_dev->dev, "unmasked irq: %02x\n",
-		i2c_readl(i2c_dev, I2C_INT_MASK));
+			i2c_readl(i2c_dev, I2C_INT_MASK));
 
 	ret = wait_for_completion_timeout(&i2c_dev->msg_complete, TEGRA_I2C_TIMEOUT);
 	tegra_i2c_mask_irq(i2c_dev, int_mask);
 
 	if (WARN_ON(ret == 0)) {
-		dev_err(i2c_dev->dev, "i2c transfer timed out\n");
+		dev_err(i2c_dev->dev, "i2c transfer timed out: stop=%d\n",
+			stop);
 
 		tegra_i2c_init(i2c_dev);
 		return -ETIMEDOUT;

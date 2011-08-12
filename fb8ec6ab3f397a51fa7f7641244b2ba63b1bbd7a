@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//3oU\u003d",
+        "filename": "arch/arm/mach-tegra/usb_phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-08-12T16:59:39Z",
+      "side": 1,
+      "message": "Why do you put this large 20ms delay ?",
+      "revId": "fb8ec6ab3f397a51fa7f7641244b2ba63b1bbd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

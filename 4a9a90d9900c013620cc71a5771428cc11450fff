@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//3tU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-12T15:56:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure there\u0027s really a good upstream for this file.  If so, it would be good to upstream.  If not, you should prefix with CHROMIUM: to indicate that it hasn\u0027t been upstreamed yet.  http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq",
+      "revId": "4a9a90d9900c013620cc71a5771428cc11450fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//3tc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-12T15:56:54Z",
+      "side": 1,
+      "message": "BUG\u003dNone and TEST\u003dNone is discouraged.  \n\nDo you have any more details about the problem that this bug is fixing?  If we\u0027re seeing actual failures, it would be good to describe them in a bug so we can understand them and confirm that they\u0027re fixed.\n\n...if we have understanding of the failures, it would be good to test for them then describe that in the TEST\u003d field.\n\nIf this bug is fixing a problem that is strictly theoretical (discovered by code inspection), the filed bug could say that and talk about why it\u0027s hard to verify.",
+      "revId": "4a9a90d9900c013620cc71a5771428cc11450fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

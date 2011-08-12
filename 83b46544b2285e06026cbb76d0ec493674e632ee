@@ -138,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//31s\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:58:07Z",
+      "side": 1,
+      "message": "No else { }",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3//35Q\u003d",
         "filename": "drivers/input/mouse/elantech.c",
         "patchSetId": 2
@@ -149,6 +166,23 @@
       "writtenOn": "2011-08-12T07:11:35Z",
       "side": 1,
       "message": "packet",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//31Y\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:58:07Z",
+      "side": 1,
+      "message": "I thought these packet types are for v4, not v3?\n\nFor v3, it isn\u0027t really a MOTION packet, right?",
       "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

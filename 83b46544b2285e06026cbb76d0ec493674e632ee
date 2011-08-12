@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//36k\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "number of fingers on touchpad",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//364\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "Uses spaces, not tab\n\nHere, and several other lines below...",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//36o\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "number of fingers",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//36s\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "The packet format is exactly the same for two finger touch, except the hardware sends two 6 byte packets.  The first packet contains data for the first finger, the second packet has data for the second finger.  So for two finger touch a total of 12 bytes are sent.",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//36I\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "... y2 \u003d 0;",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//36M\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "unsigned int width \u003d 0, pres \u003d 0;",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//354\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "switch (fingers) {\n  case 1:\n  case 3:",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//358\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "...\n  if (fingers \u003d\u003d 3 \u0026\u0026 debounce(x1, y1))\n    return;",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//35Q\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "packet",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//35M\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "No else",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//35A\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "0xce or 0xcf?  Why check different bits in the second case?",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//35I\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "no else",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//34w\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "Too many tabs?",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//348\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "No  { }",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//344\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "No { }",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//34Y\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "/* ... */",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//34g\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "Align ETP with dev",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//35g\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T07:11:35Z",
+      "side": 1,
+      "message": "etd-\u003ejumpy_cursor \u003d (etd-\u003efw_version \u003d\u003d 0x020022 || etd-\u003efw_version \u003d\u003d 0x020600);",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

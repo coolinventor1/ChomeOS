@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH///z8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-15T19:28:07Z",
+      "side": 1,
+      "message": "Yah, this doesn\u0027t exist upstream (yet?) so I will tag the changes with CHROMIUM.",
+      "parentUuid": "AAAAD3//3tU\u003d",
+      "revId": "4a9a90d9900c013620cc71a5771428cc11450fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3//3tc\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "we might be able to verify it by turning on a kernel config\nlike: CONFIG_DEBUG_SPINLOCK_SLEEP \nand observing a sleeping while atomic warning and then applying the patch and seeing that go away",
       "parentUuid": "AAAAD3//3tc\u003d",
+      "revId": "4a9a90d9900c013620cc71a5771428cc11450fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH///0A\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-15T19:28:07Z",
+      "side": 1,
+      "message": "This repro was a rare occurance where during a cpu load of 50%, the semaphore in the iovmm code was take while holding a spinlock. I don\u0027t know of a directed way of testing this, so this change is more theoretical, will update the commit msg.",
+      "parentUuid": "AAAAD3//3d8\u003d",
       "revId": "4a9a90d9900c013620cc71a5771428cc11450fff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH///dw\u003d",
+        "filename": "drivers/net/wireless/ath/ath6kl/init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-16T00:58:42Z",
+      "side": 1,
+      "message": "optional: Would it be better to have the caller supply the buffer and length, to avoid needing a static?",
+      "revId": "aa566914a29f33f381eef0501831a87770f62a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

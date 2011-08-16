@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//3y8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000769
+      },
+      "writtenOn": "2011-08-16T10:17:00Z",
+      "side": 1,
+      "message": "Yes. I borrowed the enum to distinguish the two-finger packets for v3.",
+      "parentUuid": "AAAAD3//31Y\u003d",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3//35M\u003d",
         "filename": "drivers/input/mouse/elantech.c",
         "patchSetId": 2
@@ -217,6 +235,24 @@
       "writtenOn": "2011-08-12T07:11:35Z",
       "side": 1,
       "message": "0xce or 0xcf?  Why check different bits in the second case?",
+      "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//3y4\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000769
+      },
+      "writtenOn": "2011-08-16T10:17:00Z",
+      "side": 1,
+      "message": "Some models have the last bit reserved, and don\u0027t seam to use it. But I can\u0027t confirm this from our firmware guys. So I use 0xe, in case there are some mysterious hardware around.",
+      "parentUuid": "AAAAD3//35A\u003d",
       "revId": "83b46544b2285e06026cbb76d0ec493674e632ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

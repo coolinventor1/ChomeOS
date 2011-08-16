@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH///Vo\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-16T08:14:53Z",
+      "side": 1,
+      "message": "tab -\u003e spaces",
+      "revId": "9b58ada67ccd33e55e405263f9bfd4dcc709f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH///Vg\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-16T08:14:53Z",
+      "side": 1,
+      "message": "tabs-\u003espaces",
+      "revId": "9b58ada67ccd33e55e405263f9bfd4dcc709f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH///VU\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-16T08:14:53Z",
+      "side": 1,
+      "message": "What does this do if there are three fingers?",
+      "revId": "9b58ada67ccd33e55e405263f9bfd4dcc709f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH///VY\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-16T08:14:53Z",
+      "side": 1,
+      "message": "No { }",
+      "revId": "9b58ada67ccd33e55e405263f9bfd4dcc709f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH///Vc\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-16T08:14:53Z",
+      "side": 1,
+      "message": "No { }",
+      "revId": "9b58ada67ccd33e55e405263f9bfd4dcc709f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

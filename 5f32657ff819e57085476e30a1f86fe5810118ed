@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//+Uc\u003d",
+        "filename": "drivers/i2c/i2c-monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2011-08-17T15:58:14Z",
+      "side": 1,
+      "message": "Vertical alignment (number of tabs) here and in other places is wrong.  Perhaps a problem with gerrit?",
+      "revId": "5f32657ff819e57085476e30a1f86fe5810118ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+UU\u003d",
+        "filename": "drivers/i2c/i2c-monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2011-08-17T15:58:14Z",
+      "side": 1,
+      "message": "Is !bytes the standard kernel idiom for bytes \u003d\u003d 0?  If not, I prefer the latter form.",
+      "revId": "5f32657ff819e57085476e30a1f86fe5810118ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+UI\u003d",
+        "filename": "drivers/i2c/i2c-monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2011-08-17T15:58:14Z",
+      "side": 1,
+      "message": "Same here: easier to read as if (num \u003d\u003d 0 || msgs \u003d\u003d NULL)",
+      "revId": "5f32657ff819e57085476e30a1f86fe5810118ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+UE\u003d",
+        "filename": "drivers/i2c/i2c-monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2011-08-17T15:58:14Z",
+      "side": 1,
+      "message": "typo: notifications",
+      "revId": "5f32657ff819e57085476e30a1f86fe5810118ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

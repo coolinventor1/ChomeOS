@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//+YI\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T14:08:41Z",
+      "side": 1,
+      "message": "Yes!  Nice catch.  Seems like I should just do a break and save some code.",
+      "parentUuid": "AAAAEH//+ig\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//+nU\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-08-17T02:33:22Z",
       "side": 1,
       "message": "Why is this no longer a BUG_ON?  It should never happen.",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+YA\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T14:08:41Z",
+      "side": 1,
+      "message": "I got rid of the BUG_ON because I could not 100% convince myself that some other code (client_free) would not get called when we release the clients_lock.  In the old version we held the clients_lock from the time we did client_addurb until this here, so it was not an issue.\n\nIf you can explain why client_free CANNOT be called while a thread is in this function, then I\u0027ll go back to BUG_ON.",
+      "parentUuid": "AAAAEH//+nU\u003d",
       "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//+X8\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T14:08:41Z",
+      "side": 1,
+      "message": "Probably because device_valid() would cause client_bycid to return NULL?  But I\u0027ve looked and that is not the case.  \n\nSo I think the reason that we hand code the loop here is to just hold the lock for the entire loop.  Which is a poor argument because *before* it was implicitly released in client_notify, and now it is explicitly released in the code here. \n\nBUT since we should only have a single client it seems like we should be able to clean this up a little more as you suggest.",
+      "parentUuid": "AAAAEH//+iY\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//+ic\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2011-08-17T02:33:22Z",
       "side": 1,
       "message": "Do we want an assertion here on whether the device is locked?  (Should it always be unlocked?)",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+Xw\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T14:08:41Z",
+      "side": 1,
+      "message": "Absolutely not!  Another thread could lock it :-)",
+      "parentUuid": "AAAAEH//+ic\u003d",
       "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

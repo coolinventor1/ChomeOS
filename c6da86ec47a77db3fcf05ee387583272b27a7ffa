@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//+D4\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: No need to wake_up() if any unpins happened? ...old code had that, I think. Was it not needed?\n\nA: I am not sure why this is not done now. I am following up on this offline.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+DQ\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: The \"\u003e\" part is just being paranoid, right? You\u0027re trying to detect an empty iovm, which should be exactly \"\u003d\u003d\" to the iovm_limit, right?\n\nWhy is the retry only needed in the empty iovmm case? Can\u0027t there still be fragmentation that will be fixed in the \"almost empty\" case?\n\nA: Yes the \"\u003e\" is just being more careful (paranoid).",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+DA\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: Ah, I see. If we\u0027re doing a list of pins, the last pin will attempt to evict everything it can, but won\u0027t be able to evict anything that was pinned. ...by unpinning everything we know about, we think that might fix something so we re-try afterwards.\n\n...how well did you test this part? I\u0027m only going on code inspection (so I totally could be wrong), but it seems to me that this isn\u0027t going to do what you think. Specifically, I don\u0027t think that the unpin loop is going to actually return all memory to the iovm space, is it? That looks like it might only happen when we have a \"secure\" handle.\n\nThere may be some cases where allocation is fixed by your code here, but I think you\u0027d be much better off by running the whole eviction code.\n\n...hmmm, of course if my understanding is correct it means that you\u0027ll never end up in this if test (tegra_iovmm_get_max_free shouldn\u0027t be \u003d\u003d to iovm_limit), so maybe I\u0027m missing something.\n\nA: My tests don\u0027t hit this case from what I have seen. I will follow up more on this to double check the logic here.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+CU\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "C: nit: Probably don\u0027t need three exclamation points\n\nA: will remove.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+CE\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: Can you explain to me why this is a permanent failure?\n\nSpecifically: are there other clients of iovm that could be allocating between your check of get_max_free() your BUG_ON()? If so, it seems like there could be a race \nwhere you\u0027d hid the BUG_ON() where retrying would be just fine.\n\nIn the least, it seems like a WARN_ON() would be appropriate.\n\nA: Right now I don\u0027t think there are other clients of the iovmm code, though that is something I will have to double check. I suspect the BUG on is directed at the fact that if we are supposed to have enough memory and fail (assuming no race with other iovmm clients) then something bad must have happened.\n\nI think changing this to a WARN_ON makes sense and will change it assuming I don\u0027t run across some compelling reason not to.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+B8\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: nit: I know old code had it too, but it seems silly to have a separate call to pin_array_locked() when the first thing wait_event_interruptible() does it call it again.\n\nhttp://lxr.linux.no/linux+v2.6.38/include/linux/wait.h#L296\n\nA: Yah that does seem silly, I\u0027ll change that.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+AY\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T19:37:52Z",
+      "side": 1,
+      "message": "Q: Error case is when any signal comes through, right? ...otherwise we\u0027ll wait forever for the lock to happen.\n\nA: Yes.",
+      "revId": "c6da86ec47a77db3fcf05ee387583272b27a7ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

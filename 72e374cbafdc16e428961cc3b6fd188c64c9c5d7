@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//92A\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-08-17T22:16:01Z",
+      "side": 1,
+      "message": "What happens if we tear the client down while we\u0027re here (e.g. due to an ioctl)? Does the urb get freed out from under us?",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//910\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-08-17T22:16:01Z",
+      "side": 1,
+      "message": "I *think* this is ok, as long as nobody adds any other notifies for this client...",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//91s\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-08-17T22:16:01Z",
+      "side": 1,
+      "message": "Can this be called unlocked? We should probably assert that we have a lock here.",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//90w\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T22:45:30Z",
+      "side": 1,
+      "message": "I don\u0027t think that can happen. See comments on previous patchset.\n\nBut if the client got torn down, then there is a possibility that the urb has disappeared.  For that to happen, it would have to have been deleted from the list (client_delurb).  Thus I claim we are protected by the comparisons, urb \u003d\u003d removed_urb.  If they fail we never touch the urb again.",
+      "parentUuid": "AAAAEH//92A\u003d",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//910\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//90o\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T22:45:30Z",
+      "side": 1,
+      "message": "Hmm.  I was trying to get the notifies done after the kfree(client), but that is not possible because some of the notifies do a look up from cid to client.  So the client structure has to stay around -- and the lock needs to be released.\n\nSo this code is better in practice than the old code because it re-enables interrupts, but it does not address the problem of releasing the spinlock to do the notify --- but perhaps not as well done in that we do not know that this list is empty after we retake the lock.  New fix coming.",
+      "parentUuid": "AAAAEH//910\u003d",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//91s\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2011-08-17T22:16:01Z",
       "side": 1,
       "message": "Can this be called unlocked? We should probably assert that we have a lock here.",
+      "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//90g\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T22:45:30Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "AAAAEH//91s\u003d",
       "revId": "72e374cbafdc16e428961cc3b6fd188c64c9c5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

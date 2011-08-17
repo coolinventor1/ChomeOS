@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//+ig\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T02:33:22Z",
+      "side": 1,
+      "message": "Do we want to at least try client_notify_list before returning here?",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+nU\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T02:33:22Z",
+      "side": 1,
+      "message": "Why is this no longer a BUG_ON?  It should never happen.",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+iY\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T02:33:22Z",
+      "side": 1,
+      "message": "I\u0027m probably forgetting something, but is there a reason we can\u0027t just use client_bycid and then list_del instead of a loop here?  (Do we promise that, when the notify hooks are called, the client will still exist?  I don\u0027t think so.)",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+ic\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T02:33:22Z",
+      "side": 1,
+      "message": "Do we want an assertion here on whether the device is locked?  (Should it always be unlocked?)",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAEH//+e8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-17T03:59:35Z",
+      "side": 1,
+      "message": "BUG\u003dchromium-os:19264",
+      "revId": "acabbb5ecde1302bb9b9e5b073b455f2fcce92f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//+gI\u003d",
         "filename": "Documentation/input/elantech.txt",
         "patchSetId": 4

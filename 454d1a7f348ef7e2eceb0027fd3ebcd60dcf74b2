@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//+To\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T16:02:33Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right; if we deregister the device between usb_submit_urb failing and us relocking the list, the urb could have vanished.\n\n...actually, qc_deregister loops over the client list without taking the lock, and none of the functions that call it seem to either.  And we don\u0027t check dev-\u003edying here either.  I posit that, unless we check dev-\u003edying after we take the lock, we may race badly with qc_deregister.  (I think the easier solution is to have qc_deregister take the lock, but I haven\u0027t thought that through at all yet.)",
+      "parentUuid": "AAAAEH//+YA\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//+iY\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 2
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "Absolutely not!  Another thread could lock it :-)",
       "parentUuid": "AAAAEH//+ic\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+Tg\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-08-17T16:02:33Z",
+      "side": 1,
+      "message": "Oh, sorry, I meant whether *our* thread has locked the device.",
+      "parentUuid": "AAAAEH//+Xw\u003d",
       "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

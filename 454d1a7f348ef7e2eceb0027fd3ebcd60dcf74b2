@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//+FA\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T18:37:10Z",
+      "side": 1,
+      "message": "Okay -- so it probably is safe to leave it as  BUG_ON.  Lets not though right now.  We can run with it this was for a while and see if we get GOBI_ERRORs printed.  Handling the error is fine and should not mean that we have corrupted state, so I do not feel that we need to BUG_ON.",
+      "parentUuid": "AAAAEH//+To\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//+iY\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 2
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "Oh, sorry, I meant whether *our* thread has locked the device.",
       "parentUuid": "AAAAEH//+Xw\u003d",
+      "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+Eo\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-08-17T18:37:10Z",
+      "side": 1,
+      "message": "I think that can only be done with the proper lock debug flags.  It might be reasonable to add a might_sleep() here, but that\u0027s probably overkill",
+      "parentUuid": "AAAAEH//+Tg\u003d",
       "revId": "454d1a7f348ef7e2eceb0027fd3ebcd60dcf74b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

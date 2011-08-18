@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//9bs\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:16:41Z",
+      "side": 1,
+      "message": "If this is buggy, then use timer_get_us() for now, and put a TODO(your ldap) in here",
+      "revId": "09dfd32f81e12ba407dec5c47255af952e33dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

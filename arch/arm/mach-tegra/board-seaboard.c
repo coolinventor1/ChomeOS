@@ -34,6 +34,7 @@
 #include <linux/rfkill-gpio.h>
 #include <linux/leds.h>
 #include <linux/leds_pwm.h>
+#include <linux/memblock.h>
 
 #include <sound/max98095.h>
 #include <sound/wm8903.h>
@@ -1364,6 +1365,25 @@ void __init tegra_ventana_init(void)
 	seaboard_i2c_init();
 }
 
+void __init tegra_common_reserve(void)
+{
+	unsigned long fb_size;
+
+	/*
+	 * reserve the first 4k bytes of physical memory, reset/interrupt
+	 * vectors, etc. are located there.
+	 */
+	if (memblock_reserve(0x0, 4096) < 0)
+		pr_warn("Cannot reserve first 4K of memory for safety\n");
+
+	/*
+	 * reserve 128MB for carveout, 1368*910*4*2 (=9959040) for fb_size,
+	 * and 0 for fb2_size.
+	 */
+	fb_size = round_up((1368 * 910 * 4 * 2), PAGE_SIZE);
+	tegra_reserve(SZ_128M, fb_size, 0);
+}
+
 static const char *seaboard_dt_board_compat[] = {
 	"nvidia,seaboard",
 	NULL
@@ -1377,6 +1397,7 @@ MACHINE_START(SEABOARD, "seaboard")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_seaboard_init,
 	.dt_compat	= seaboard_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char *kaen_dt_board_compat[] = {
@@ -1392,6 +1413,7 @@ MACHINE_START(KAEN, "kaen")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_kaen_init,
 	.dt_compat	= kaen_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char *aebl_dt_board_compat[] = {
@@ -1407,6 +1429,7 @@ MACHINE_START(AEBL, "aebl")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_aebl_init,
 	.dt_compat	= aebl_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char const *asymptote_dt_board_compat[] = {
@@ -1422,6 +1445,7 @@ MACHINE_START(ASYMPTOTE, "asymptote")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_asymptote_init,
 	.dt_compat	= asymptote_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char *wario_dt_board_compat[] = {
@@ -1437,6 +1461,7 @@ MACHINE_START(WARIO, "wario")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_wario_init,
 	.dt_compat	= wario_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char *arthur_dt_board_compat[] = {
@@ -1452,6 +1477,7 @@ MACHINE_START(ARTHUR, "arthur")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_arthur_init,
 	.dt_compat	= arthur_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END
 
 static const char *ventana_dt_board_compat[] = {
@@ -1467,4 +1493,5 @@ MACHINE_START(VENTANA, "ventana")
 	.timer          = &tegra_timer,
 	.init_machine	= tegra_ventana_init,
 	.dt_compat	= ventana_dt_board_compat,
+	.reserve	= tegra_common_reserve,
 MACHINE_END

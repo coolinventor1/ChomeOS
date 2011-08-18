@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAEH//9ns\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-18T07:23:28Z",
+      "side": 1,
+      "message": "Input: cyapa - release spinlock before canceling delayed work",
+      "revId": "f0563871d0929382983d99806aec8bba55df5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9nw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-18T07:23:28Z",
+      "side": 1,
+      "message": "Because cancel_delayed_work_sync() may sleep when syncing working thread, we must release spinlock first, or else it will cause a spinlock error.",
+      "revId": "f0563871d0929382983d99806aec8bba55df5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//9n4\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 1

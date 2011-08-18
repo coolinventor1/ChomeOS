@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//9SE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T19:32:09Z",
+      "side": 1,
+      "message": "Do you mean something like:\n\nManually verified that the total time reported by U-Boot is added to the boot time reported by the kernel, so that the kernel totals represent time since reset\n\nor similar?",
+      "revId": "026e449c318c40427cbea95ece4596def34d20a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

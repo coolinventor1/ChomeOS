@@ -16,6 +16,24 @@
       "revId": "e45475f40b4604c909b3fcf57a5b8bb0f6ad55b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8yw\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000769
+      },
+      "writtenOn": "2011-08-19T04:05:27Z",
+      "side": 1,
+      "message": "Yes, sorry my bad. I\u0027ll fix it right away.",
+      "parentUuid": "AAAAEH//8zY\u003d",
+      "revId": "e45475f40b4604c909b3fcf57a5b8bb0f6ad55b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

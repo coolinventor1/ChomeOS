@@ -25,6 +25,9 @@
 
 #define TEGRA_USB_DMA_ALIGN 32
 
+#define PORT_SPEED_MASK		(3 << 26)
+#define PORT_SPEED_RESERVED	(3 << 26)
+
 struct tegra_ehci_hcd {
 	struct ehci_hcd *ehci;
 	struct tegra_usb_phy *phy;
@@ -135,7 +138,7 @@ static int tegra_ehci_hub_control(
 	u32 __iomem	*status_reg;
 	u32		temp;
 	unsigned long	flags;
-	int		retval = 0;
+	int		i, retval = 0;
 
 	status_reg = &ehci->regs->port_status[(wIndex & 0xff) - 1];
 
@@ -158,6 +161,48 @@ static int tegra_ehci_hub_control(
 			/* Resume completed, re-enable disconnect detection */
 			tegra->port_resuming = 0;
 			tegra_usb_phy_postresume(tegra->phy);
+			/*
+			 * After tegra_usb_phy_postresume is called, device
+			 * may temporarily "disconnect". This causes
+			 * bit 1 (connect status change) of PORTSC to be set.
+			 * This disconnection will let driver hub.c think
+			 * device is removed from USB bus. So device will
+			 * be "logically disconnected".
+			 * This behavior will make Bootable USB disk to be
+			 * enumerated with new device address.
+			 * Therefore causing Bootable USB disk unable to be
+			 * accessed normally.
+			 * If device is possibly connected, we wait until
+			 * bit 0 of PORTSC to be set for signal to be stable
+			 * in 120 ms. This is for PORTSC to report real
+			 * connection state in the future.
+			 * Based on page 150, Figure 7-29 of USB2.0 spec,
+			 * t1 is 20 ms that is the value root hub
+			 * returns in hub descriptor for VBus to be ON if it's
+			 * turned off in system suspend state and
+			 * t2 is 100 ms when "connect detected".
+			 * We use t1+t2 (20+100 ms) as timeout time.
+			 * In section 7.1.7.3 of USB 2.0 spec,
+			 * "t2 must be less than 100 ms for all hub and device
+			 * implementations".
+			 * For developers who have trouble with USB disks that
+			 * don't follow spec timing, please change timeout time
+			 * from "i < 120" to "i < 1000" or extend it longer
+			 * for your local test.
+			 */
+			if ((temp & PORT_SPEED_MASK) !=
+				 PORT_SPEED_RESERVED ||
+				(temp & PORT_CSC)) {
+				for (i = 0; i < 120; i++) {
+					spin_unlock_irqrestore(&ehci->lock,
+						flags);
+					usleep_range(1000, 1001);
+					spin_lock_irqsave(&ehci->lock, flags);
+					temp = ehci_readl(ehci, status_reg);
+					if (temp & PORT_CONNECT)
+						break;
+				}
+			}
 		}
 	}
 

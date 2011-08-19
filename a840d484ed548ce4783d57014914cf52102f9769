@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//8wE\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-19T05:55:49Z",
+      "side": 1,
+      "message": "Seth Forshee sees these packets with 1 and 2 finger touches on the Samsung NF310, but since you only check it in the 3 finger he gets some reports with negative values for the y position.",
+      "revId": "a840d484ed548ce4783d57014914cf52102f9769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8wI\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-19T05:55:49Z",
+      "side": 1,
+      "message": "According to Seth Forshee:\n\nonly report the ABS_[XY] coordinates when fingers !\u003d 0. The\nxorg synaptics module sees the values reported in that case as legitimate. This is causing me to see strange behaviors when scrolling with two-finger drags",
+      "revId": "a840d484ed548ce4783d57014914cf52102f9769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

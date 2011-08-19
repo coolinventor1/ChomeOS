@@ -16,6 +16,24 @@
       "revId": "09dfd32f81e12ba407dec5c47255af952e33dcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//83o\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000574
+      },
+      "writtenOn": "2011-08-19T01:47:15Z",
+      "side": 1,
+      "message": "this one is OK. tegra_clocksource_read is the same as timer_get_us. So this function is accurate.",
+      "parentUuid": "AAAAEH//9bs\u003d",
+      "revId": "09dfd32f81e12ba407dec5c47255af952e33dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

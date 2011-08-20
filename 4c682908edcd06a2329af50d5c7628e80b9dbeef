@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//8H0\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-20T00:51:23Z",
+      "side": 0,
+      "message": "did you miss a (nr \u003e\u003d NR_syscalls) removal here?",
+      "revId": "4c682908edcd06a2329af50d5c7628e80b9dbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//8DY\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-20T02:31:15Z",
+      "side": 1,
+      "message": "I think you said you going to change that to a WARN_ON() in the previous patch, but reading Kirill\u0027s comment he seems to say that we should use BUG_ON in order to kill the process.  Have we decided that BUG_ON is better here ?",
+      "revId": "bfb9137049661131be9b368b2c69fccc2592a396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8Dg\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-20T02:31:15Z",
+      "side": 1,
+      "message": "nit: don\u0027t really need to initialize this as we assign to it right away",
+      "revId": "bfb9137049661131be9b368b2c69fccc2592a396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

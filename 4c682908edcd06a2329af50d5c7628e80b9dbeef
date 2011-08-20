@@ -16,6 +16,24 @@
       "revId": "4c682908edcd06a2329af50d5c7628e80b9dbeef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8EY\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-20T01:29:09Z",
+      "side": 0,
+      "message": "The next CL (needed by) moves the #ifdef above this function. This CL just nuked NR_syscalls from all \"my\" code but left it for the CONFIG_FTRACE_SYSCALLS wrapper garbage.",
+      "parentUuid": "AAAAEH//8H0\u003d",
+      "revId": "4c682908edcd06a2329af50d5c7628e80b9dbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

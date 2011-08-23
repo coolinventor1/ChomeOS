@@ -101,6 +101,24 @@
       "revId": "6a79a38ff7d5418b34b985e409163a10276146f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7Hg\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-23T07:19:23Z",
+      "side": 1,
+      "message": "Since you check \"fingers \u003d\u003d ..\" below, it might be cleaner not to define a new variable (touch), and just use fingers !\u003d 0.",
+      "parentUuid": "AAAAEH//7IE\u003d",
+      "revId": "6a79a38ff7d5418b34b985e409163a10276146f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

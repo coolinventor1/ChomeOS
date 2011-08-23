@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//7Lg\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-23T05:20:27Z",
+      "side": 1,
+      "message": "What is actually going on here? It seems like you read the clock into ts, then overwrite it?",
+      "revId": "772d60069b7e8c8c2bbbd7c6809c8f4fd7bf432d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

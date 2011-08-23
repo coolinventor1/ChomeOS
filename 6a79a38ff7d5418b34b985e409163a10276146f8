@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//7HU\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-23T07:25:48Z",
+      "side": 1,
+      "message": "OK! Oops....  Just noticed code \u0026 comment both use 9 bits ...",
+      "parentUuid": "AAAAEH//7H8\u003d",
+      "revId": "6a79a38ff7d5418b34b985e409163a10276146f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7H0\u003d",
         "filename": "drivers/input/mouse/elantech.c",
         "patchSetId": 1
@@ -81,6 +99,24 @@
       "writtenOn": "2011-08-23T07:08:57Z",
       "side": 1,
       "message": "The code does not match the comment.  Comment indicates 10 bit y, but code uses 9-bit",
+      "revId": "6a79a38ff7d5418b34b985e409163a10276146f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7HY\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-23T07:25:48Z",
+      "side": 1,
+      "message": "OK! Oops....  Just noticed code \u0026 comment both use 9 bits",
+      "parentUuid": "AAAAEH//7H4\u003d",
       "revId": "6a79a38ff7d5418b34b985e409163a10276146f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

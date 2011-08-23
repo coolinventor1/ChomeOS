@@ -16,6 +16,24 @@
       "revId": "e560d2d16671fa35fe327034d25d10cdb75ba87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7FU\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000769
+      },
+      "writtenOn": "2011-08-23T09:31:57Z",
+      "side": 1,
+      "message": "but this would make me calculate x, y twice if packet is not debounce, which is the majority of the case.",
+      "parentUuid": "AAAAEH//7Gk\u003d",
+      "revId": "e560d2d16671fa35fe327034d25d10cdb75ba87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

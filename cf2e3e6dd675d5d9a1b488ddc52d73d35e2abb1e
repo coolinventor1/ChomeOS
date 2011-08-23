@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//7Cg\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-23T15:41:17Z",
+      "side": 1,
+      "message": "can you just declare this inside the block now?  I don\u0027t see it used across loops or outside of it.",
+      "revId": "cf2e3e6dd675d5d9a1b488ddc52d73d35e2abb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7CI\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-23T15:41:17Z",
+      "side": 1,
+      "message": "Might make sense to add a:\n   wait_for_device_probe();\ncall (which is what md does on autodetect as well)\n\nAlso, msleep(100) and  async_synchronize_full() would likely be plenty on repeated loops based on what do_mounts.c does.\n\nShould we include a maximum wait-time so that when it falls through the normal list of partitions will be emitted by do_mounts.c (unless root_wait is _also_ specified)?",
+      "revId": "cf2e3e6dd675d5d9a1b488ddc52d73d35e2abb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7CE\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-23T15:41:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be here.  If the last log message said \".... [waiting]\" then that should be enough.",
+      "revId": "cf2e3e6dd675d5d9a1b488ddc52d73d35e2abb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7Cc\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-23T15:41:17Z",
+      "side": 1,
+      "message": "hrm I know that before the params was being kfree()d during cleanup.  Now it may be freed initially after target addition.  Do you know if that\u0027s safe or if, on success, it needs to stick around?  I can\u0027t recall from when I first looked at this.\n\nTo keep the same behavior, this would end up looking like\n\nif (!ret) {\n  kfree(target-\u003eparams);\n  target-\u003eparams \u003d params;\n}\n\n\nBut that seems nasty if you can avoid it and keep things as is.",
+      "revId": "cf2e3e6dd675d5d9a1b488ddc52d73d35e2abb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

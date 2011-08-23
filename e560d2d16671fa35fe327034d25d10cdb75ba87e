@@ -34,6 +34,41 @@
       "revId": "e560d2d16671fa35fe327034d25d10cdb75ba87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7D4\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000759
+      },
+      "writtenOn": "2011-08-23T12:42:07Z",
+      "side": 1,
+      "message": "When number of finger changes. F/W would provides data of the \u0027debounce\u0027 to inform driver that the F/W  is in debounce status.\nIf you treat debounce data as PACKET_BAD_DATA, psmouse will reconnect Touch Pad when it gets PACKET_BAD_DATA six times.\n\nMaybe you need another of packet type and name, like PACKET_DEBOUNCE_DATA.",
+      "parentUuid": "AAAAEH//7Gk\u003d",
+      "revId": "e560d2d16671fa35fe327034d25d10cdb75ba87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7D0\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000759
+      },
+      "writtenOn": "2011-08-23T12:42:07Z",
+      "side": 1,
+      "message": "if (packet_type \u003d\u003d PACKET_DEBOUNCE_DATA)\n       return PSMOUSE_FULL_PACKET;\n\nHere returns PSMOUSE_FULL_PACKET when packet_type is PACKET_DEBOUNCE_DATA.",
+      "revId": "e560d2d16671fa35fe327034d25d10cdb75ba87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

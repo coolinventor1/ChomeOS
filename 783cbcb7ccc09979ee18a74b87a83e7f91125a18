@@ -16,6 +16,24 @@
       "revId": "783cbcb7ccc09979ee18a74b87a83e7f91125a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7BA\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-23T16:17:55Z",
+      "side": 1,
+      "message": "Nope, I think he has it right... check out arch/s390/kernel/time.c which has a very similar function called clocksource_default_clock and it\u0027s function signature is identical",
+      "parentUuid": "AAAAEH//7Jk\u003d",
+      "revId": "783cbcb7ccc09979ee18a74b87a83e7f91125a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

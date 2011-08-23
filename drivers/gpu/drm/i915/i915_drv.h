@@ -36,6 +36,7 @@
 #include <linux/io-mapping.h>
 #include <linux/i2c.h>
 #include <drm/intel-gtt.h>
+#include <linux/backlight.h>
 
 #ifdef CONFIG_DRM_I915_DIRECT_BACKLIGHT
 #include <linux/backlight.h>
@@ -674,6 +675,7 @@ typedef struct drm_i915_private {
 	int child_dev_num;
 	struct child_device_config *child_dev;
 	struct drm_connector *int_lvds_connector;
+	struct drm_connector *int_edp_connector;
 
 	bool mchbar_need_disable;
 
@@ -702,10 +704,8 @@ typedef struct drm_i915_private {
 
 	/* list of fbdev register on this device */
 	struct intel_fbdev *fbdev;
-#ifdef CONFIG_DRM_I915_DIRECT_BACKLIGHT
-	/* direct backlight interface */
+
 	struct backlight_device *backlight;
-#endif
 } drm_i915_private_t;
 
 struct drm_i915_gem_object {

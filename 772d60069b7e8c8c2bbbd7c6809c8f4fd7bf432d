@@ -16,6 +16,24 @@
       "revId": "772d60069b7e8c8c2bbbd7c6809c8f4fd7bf432d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//62g\u003d",
+        "filename": "arch/arm/mach-tegra/timer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000574
+      },
+      "writtenOn": "2011-08-23T19:15:57Z",
+      "side": 1,
+      "message": "read_boot_clock returns the time when the system starts, and the time should have the same start point as the time returned by read_persistent_clock(). \n\nIn our case, we want to get the time when the machine powers on. By subtracting the current time with the value from the tegra timer register, we can get the time when the machine powers on.",
+      "parentUuid": "AAAAEH//7Lg\u003d",
+      "revId": "772d60069b7e8c8c2bbbd7c6809c8f4fd7bf432d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//680\u003d",
+        "filename": "arch/arm/boot/dts/tegra2_aebl.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-08-23T17:23:54Z",
+      "side": 1,
+      "message": "atheros,board-id",
+      "revId": "6b000453d75e2c317ec5a3bfd0ab826a7eaf52e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//68s\u003d",
+        "filename": "arch/arm/boot/dts/tegra2_kaen.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-08-23T17:23:54Z",
+      "side": 1,
+      "message": "atheros,board-id",
+      "revId": "6b000453d75e2c317ec5a3bfd0ab826a7eaf52e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//68o\u003d",
+        "filename": "drivers/net/wireless/ath/ath6kl/init.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-08-23T17:23:54Z",
+      "side": 1,
+      "message": "I would do:\n\n#else\nstatic inline book check_device_tree(struct ath6kl *ar)\n{\n        return false;\n}\n#endif\n\n\nhere instead, and do away with the #ifdef in the code below.",
+      "revId": "6b000453d75e2c317ec5a3bfd0ab826a7eaf52e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

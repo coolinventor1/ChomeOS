@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//6Z8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-24T04:29:26Z",
+      "side": 1,
+      "message": "You still need \"input_report_key(dev, BTN_TOUCH, 0)\" when fingers \u003d 0\n\n... \n  input_report_key(dev, BTN_TOUCH, fingers !\u003d 0);\n  if (fingers !\u003d 0) {\n   input_report_abs(X);\n   input_report_abs(Y);\n   // PRESS \u0026 WIDTH?\n   // I don\u0027t know, maybe it is ok to report 0 for these when fingers \u003d 0, or maybe report nothing at all.  Perhaps ask for guidance from upstream.\n  }",
+      "revId": "a86f1e733712a74640ca7965690516cc3726a673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

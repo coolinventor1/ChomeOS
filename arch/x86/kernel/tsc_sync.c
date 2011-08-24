@@ -20,6 +20,8 @@
 #include <linux/smp.h>
 #include <linux/nmi.h>
 #include <asm/tsc.h>
+#include <asm/tsc_sync.h>
+#include <asm/idle.h>
 
 /*
  * Entry/exit counters that make sure that both CPUs
@@ -38,6 +40,13 @@ static __cpuinitdata arch_spinlock_t sync_lock = __ARCH_SPIN_LOCK_UNLOCKED;
 static __cpuinitdata cycles_t last_tsc;
 static __cpuinitdata cycles_t max_warp;
 static __cpuinitdata int nr_warps;
+static __cpuinitdata cycles_t master_tsc;
+
+/*
+ * We only want to sync the TSC between CPUs at boot time, not at sleep events
+ * so we define a per cpu flag to keep count of that
+ */
+DEFINE_PER_CPU(unsigned int, tsc_synced);
 
 /*
  * TSC-warp measurement loop running on both CPUs:
@@ -68,6 +77,10 @@ static __cpuinit void check_tsc_warp(void)
 		now = get_cycles();
 		rdtsc_barrier();
 		last_tsc = now;
+		/*
+		 * printk(KERN_DEBUG "TSC cpu: %d prev %llu now %llu - %lld\n",
+		 *	smp_processor_id(), prev, now, prev-now);
+		 */
 		arch_spin_unlock(&sync_lock);
 
 		/*
@@ -86,9 +99,18 @@ static __cpuinit void check_tsc_warp(void)
 		 * Outside the critical section we can now see whether
 		 * we saw a time-warp of the TSC going backwards:
 		 */
-		if (unlikely(prev > now)) {
+		if (unlikely((prev < now - 1000) || (prev > now + 1000))) {
 			arch_spin_lock(&sync_lock);
-			max_warp = max(max_warp, prev - now);
+
+			if (prev > now)
+				max_warp = max(max_warp, prev - now);
+			else
+				max_warp = max(max_warp, now - prev);
+			/*
+			 * printk(KERN_DEBUG "Warped %lld, max_warp now %d, "
+			 *	"nr_warps %d\n", prev - now, max_warp,
+			 *	nr_warps);
+			 */
 			nr_warps++;
 			arch_spin_unlock(&sync_lock);
 		}
@@ -106,6 +128,7 @@ void __cpuinit check_tsc_sync_source(int cpu)
 {
 	int cpus = 2;
 
+	printk(KERN_DEBUG "check tsc sync source\n");
 	/*
 	 * No need to check if we already know that the TSC is not
 	 * synchronized:
@@ -130,16 +153,40 @@ void __cpuinit check_tsc_sync_source(int cpu)
 	 */
 	while (atomic_read(&start_count) != cpus-1)
 		cpu_relax();
+
+	/*
+	 * Save the current tsc in the variable
+	 */
+	printk(KERN_DEBUG "updating tsc value\n");
+	rdtsc_barrier();
+	master_tsc = get_cycles();
+	rdtsc_barrier();
+	/*
+	 * printk(KERN_DEBUG "TSC: Saving tsc in master tsc: %llu, cpu %d\n",
+	 *	master_tsc, smp_processor_id());
+	 */
+
 	/*
 	 * Trigger the target to continue into the measurement too:
 	 */
 	atomic_inc(&start_count);
+
+	/*
+	 * Update last tsc to current tsc so that it won't be out of sync
+	 * the first time we check it
+	 */
+	rdtsc_barrier();
+	last_tsc = get_cycles();
+	rdtsc_barrier();
 
 	check_tsc_warp();
 
 	while (atomic_read(&stop_count) != cpus-1)
 		cpu_relax();
 
+	if (nr_warps) {
+		pr_warning("TSC sync : nr warps = %d\n", nr_warps);
+	}
 	if (nr_warps) {
 		pr_warning("TSC synchronization [CPU#%d -> CPU#%d]:\n",
 			smp_processor_id(), cpu);
@@ -157,7 +204,7 @@ void __cpuinit check_tsc_sync_source(int cpu)
 	atomic_set(&start_count, 0);
 	nr_warps = 0;
 	max_warp = 0;
-	last_tsc = 0;
+	/* last_tsc = master_tsc; */
 
 	/*
 	 * Let the target continue with the bootup:
@@ -172,17 +219,28 @@ void __cpuinit check_tsc_sync_target(void)
 {
 	int cpus = 2;
 
+	printk(KERN_DEBUG "check tsc sync target cpu %d\n", smp_processor_id());
+
 	if (unsynchronized_tsc() || boot_cpu_has(X86_FEATURE_TSC_RELIABLE))
 		return;
 
-	/*
-	 * Register this CPU's participation and wait for the
-	 * source CPU to start the measurement:
-	 */
 	atomic_inc(&start_count);
 	while (atomic_read(&start_count) != cpus)
 		cpu_relax();
+	/*
+	 * Update TSC from master
+	 */
 
+	write_tsc(master_tsc & 0xFFFFFFFF, (master_tsc) >> 32);
+
+	/*
+	 * printk(KERN_DEBUG "TSC: Wrote tsc: %llu on cpu %d\n",
+	 *	master_tsc, smp_processor_id());
+	 */
+	/*
+	 * Check the TSC sync only once, since after the CPU comes back we
+	 * will sync it anyway
+	 */
 	check_tsc_warp();
 
 	/*

@@ -23,4 +23,10 @@ extern int reboot_force;
 
 long do_arch_prctl(struct task_struct *task, int code, unsigned long addr);
 
+#ifdef CONFIG_TSC_RESYNC
+extern int tsc_resync_init(void);
+#else
+#define tsc_resync_init()		(0)
+#endif
+
 #endif /* _ASM_X86_PROTO_H */

@@ -2211,3 +2211,37 @@ source "crypto/Kconfig"
 source "arch/x86/kvm/Kconfig"
 
 source "lib/Kconfig"
+
+menu "TSC specific options"
+
+config TSC_RESYNC
+	bool "Resync TSC on C-state transitions"
+	depends on SMP && HPET_TIMER && !PARAVIRT
+	default n
+	help
+	  Resync TSC to the HPET on systems that have Constant TSC
+	  which stops on C-state transitions. The sync is done when
+	  exiting C3+ states or periodically. This allows the TSC
+	  to be used as a reliable clocksource which should improve
+	  performance when compared to the HPET time source.
+
+config TSC_RESYNC_PERIODIC
+	bool "Resync TSC periodically"
+	depends on TSC_RESYNC
+	default n
+	help
+	  Resync TSC peridically to avoid the drift that can occur
+	  on systems which are busy and which would otherwise go
+	  for long periods of time (hundreds of seconds) without
+	  doing a resync.
+
+config TSC_RESYNC_DEBUG
+	bool "TSC Resync debugging"
+	depends on TSC_RESYNC
+	default n
+	help
+	  Enable TSC Resync debug code. Currently allows you to
+	  adjust the interval for periodic TSC resyncs while the
+	  system is running.
+
+endmenu

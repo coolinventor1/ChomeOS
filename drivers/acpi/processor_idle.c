@@ -59,6 +59,8 @@
 #include <acpi/processor.h>
 #include <asm/processor.h>
 
+#include <asm/idle.h>
+
 #define PREFIX "ACPI: "
 
 #define ACPI_PROCESSOR_CLASS            "processor"
@@ -78,6 +80,49 @@ module_param(bm_check_disable, uint, 0000);
 
 static unsigned int latency_factor __read_mostly = 2;
 module_param(latency_factor, uint, 0644);
+
+static DEFINE_PER_CPU(unsigned char, is_idle);
+
+#ifdef CONFIG_TSC_RESYNC
+static ATOMIC_NOTIFIER_HEAD(idle_notifier);
+
+void idle_notifier_register(struct notifier_block *n)
+{
+	atomic_notifier_chain_register(&idle_notifier, n);
+}
+EXPORT_SYMBOL_GPL(idle_notifier_register);
+
+void idle_notifier_unregister(struct notifier_block *n)
+{
+	atomic_notifier_chain_unregister(&idle_notifier, n);
+}
+EXPORT_SYMBOL_GPL(idle_notifier_unregister);
+
+void enter_idle(void)
+{
+	percpu_write(is_idle, 1);
+	atomic_notifier_call_chain(&idle_notifier, IDLE_START, NULL);
+}
+
+static void __exit_idle(void)
+{
+	if (x86_test_and_clear_bit_percpu(0, is_idle) == 0)
+		return;
+	atomic_notifier_call_chain(&idle_notifier, IDLE_END, NULL);
+}
+#else
+inline void enter_idle(void) {}
+static inline void __exit_idle(void) {}
+#endif
+
+/* Called from interrupts to signify idle end */
+void exit_idle(void)
+{
+	/* idle loop has pid 0 */
+	if (current->pid)
+		return;
+	__exit_idle();
+}
 
 static int disabled_by_idle_boot_param(void)
 {
@@ -277,8 +322,11 @@ static void tsc_check_state(int state)
 		/*FALL THROUGH*/
 	default:
 		/* TSC could halt in idle, so notify users */
-		if (state > ACPI_STATE_C1)
-			mark_tsc_unstable("TSC halts in idle");
+		/*
+		 * if (state > ACPI_STATE_C1)
+		 *	mark_tsc_unstable("TSC halts in idle");
+		 */
+		;
 	}
 }
 #else
@@ -879,10 +927,14 @@ static int acpi_idle_enter_bm(struct cpuidle_device *dev,
 	if (acpi_idle_suspend)
 		return(acpi_idle_enter_c1(dev, state));
 
+	/* printk("Entering %s\n", state->name); */
+
 	if (!cx->bm_sts_skip && acpi_idle_bm_check()) {
 		if (dev->safe_state) {
+			int ret;
 			dev->last_state = dev->safe_state;
-			return dev->safe_state->enter(dev, dev->safe_state);
+			ret = dev->safe_state->enter(dev, dev->safe_state);
+			return ret;
 		} else {
 			local_irq_disable();
 			acpi_safe_halt();
@@ -912,6 +964,11 @@ static int acpi_idle_enter_bm(struct cpuidle_device *dev,
 
 	/* Tell the scheduler that we are going deep-idle: */
 	sched_clock_idle_sleep_event();
+
+	if (cx->type == ACPI_STATE_C3)
+		enter_idle();
+
+
 	/*
 	 * Must be done before busmaster disable as we might need to
 	 * access HPET !
@@ -949,6 +1006,10 @@ static int acpi_idle_enter_bm(struct cpuidle_device *dev,
 		c3_cpu_count--;
 		spin_unlock(&c3_lock);
 	}
+
+	if (cx->type == ACPI_STATE_C3)
+		exit_idle();
+
 	kt2 = ktime_get_real();
 	idle_time_ns = ktime_to_ns(ktime_sub(kt2, kt1));
 	idle_time = idle_time_ns;

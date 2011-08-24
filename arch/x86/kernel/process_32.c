@@ -38,6 +38,7 @@
 #include <linux/uaccess.h>
 #include <linux/io.h>
 #include <linux/kdebug.h>
+#include <linux/notifier.h>
 
 #include <asm/pgtable.h>
 #include <asm/system.h>
@@ -58,6 +59,7 @@
 #include <asm/debugreg.h>
 
 asmlinkage void ret_from_fork(void) __asm__("ret_from_fork");
+
 
 /*
  * Return saved PC of a blocked thread.

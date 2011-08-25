@@ -131,8 +131,10 @@ unsigned long bootstage_mark_early(const char *name)
 
 	mutex_lock(&bootstage_mutex);
 
-	if (num_bootstages >= cap_bootstages)
+	if (num_bootstages >= cap_bootstages) {
+		mutex_unlock(&bootstage_mutex);
 		return -1;
+	}
 
 	ret = __bootstage_mark_early(num_bootstages, name);
 	num_bootstages++;

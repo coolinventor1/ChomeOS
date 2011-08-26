@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//4uk\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-26T17:04:16Z",
+      "side": 1,
+      "message": "I would prefer\n\nif (num_bootstages \u003c cap_bootstages) {\n   ret \u003d __bootstage_mark_early(num_bootstages, name);\n   num_bootstages++;\n}",
+      "revId": "6b7e1421e56bdbf48ff729f4da8b31b9fea55e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

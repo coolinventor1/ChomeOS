@@ -1208,6 +1208,8 @@ static int ath6kl_init(struct net_device *dev)
 	if (!status)
 		goto ath6kl_init_done;
 
+	ar->wdev->wiphy->flags |= WIPHY_FLAG_SUPPORTS_FW_ROAM;
+
 err_htc_stop:
 	htc_stop(ar->htc_target);
 err_rxbuf_cleanup:

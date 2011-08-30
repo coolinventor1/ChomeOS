@@ -33,6 +33,24 @@
       "revId": "1f36e71e1361b36d5da6b9101529f70c9e871e61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX///VY\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-08-30T02:46:24Z",
+      "side": 1,
+      "message": "yes, It may confuse us.\nBecause the function cyapa_i2c_reset_config() may return failure, and also want to make the code for open_count++ seperately and clearly, so do it like this.",
+      "parentUuid": "AAAAEH//4Xs\u003d",
+      "revId": "1f36e71e1361b36d5da6b9101529f70c9e871e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

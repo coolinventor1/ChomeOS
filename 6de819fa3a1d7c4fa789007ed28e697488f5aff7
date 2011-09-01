@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//+DA\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-01T03:10:29Z",
+      "side": 1,
+      "message": "The above is racy -- you might do the reset twice since you drop the lock. In other words, as you drop the lock to call reset, a second open can come in, test open_count and see that it\u0027s still 0, and go down the same path again.\n\nYou need to rethink the locking and the reference counting here. Maybe switch to an atomic variable instead.",
+      "revId": "6de819fa3a1d7c4fa789007ed28e697488f5aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//+C8\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-01T03:10:29Z",
+      "side": 1,
+      "message": "This will only happen if reset fails, right? Just increase open_count in that case too and you don\u0027t have to special case it any more.",
+      "revId": "6de819fa3a1d7c4fa789007ed28e697488f5aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

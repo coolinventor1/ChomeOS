@@ -811,6 +811,10 @@ static void __init __seaboard_common_init(void)
 	/* Power up WLAN */
 	gpio_request(TEGRA_GPIO_PK6, "wlan_pwr_rst");
 	gpio_direction_output(TEGRA_GPIO_PK6, 1);
+	mdelay(100);
+	gpio_direction_output(TEGRA_GPIO_PK6, 0);
+	mdelay(100);
+	gpio_direction_output(TEGRA_GPIO_PK6, 1);
 
 	tegra_sdhci_device1.dev.platform_data = &sdhci_pdata1;
 	tegra_sdhci_device3.dev.platform_data = &sdhci_pdata3;

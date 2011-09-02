@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//9Ng\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2011-09-02T15:39:54Z",
+      "side": 1,
+      "message": "extra blank line",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//9Q4\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
@@ -64,6 +81,23 @@
       "writtenOn": "2011-09-02T09:51:16Z",
       "side": 1,
       "message": "Is this just for touchpads, or a general fix to the driver for touchscreens as well?",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Nk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2011-09-02T15:39:54Z",
+      "side": 1,
+      "message": "I think Table 5-7 in the protocol guide says TCHAMPLITUDE\nis \"(sum of measured deltas)\", do we still need to multiply it by area ?",
       "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

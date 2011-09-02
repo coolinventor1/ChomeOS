@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//9QQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T10:51:53Z",
+      "side": 1,
+      "message": "Let\u0027s try to share this same driver between touchpad and touchscreen. To do this, we only want to advertise the button iff we detect that it is implemented.  So, perhaps we can do something like this:\n\n  // First, do the mxt initialization to load objects\n  error \u003d mxt_initialize(...);\n  object \u003d mxt_get_object(data, MXT_SPT_GPIOPWM_T19);\n  if (object)\n    __set_bit(BTN_LEFT, input_dev-\u003ekeybit);",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//9Q8\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2

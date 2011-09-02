@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//9RQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "Please create an issue tracker issue",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Q4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "(See below...)\n\n  unsigned int left:1;",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9RM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "It would be nicer to add a \"left\" member to the mxt_data struct:\n\n struct {\n   ...\n   unsigned left:1;\n   ...\n }\n...\n\n  {\n    struct device *dev \u003d \u0026data-\u003eclient-\u003edev;\n    data-\u003eleft \u003d (message-\u003emessage[0] \u0026 MXT_GPIO1_MASK) ? 0 : 1;\n    dev_dbg(dev, \"Left Button state: %d\\n\", data-\u003eleft);\n  }\n\nThen, report data-\u003eleft with everything else in mxt_input_report().",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9RA\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "Is this just for touchpads, or a general fix to the driver for touchscreens as well?",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Q0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be any reason to scan for the objects inside the loop.  Probably we eventualyl would want something like this:\n\n{\n  ...\n  struct mxt_object *touch_multi;\n  struct mxt_object *gpiopwm;\n  ...\n  touch_multi \u003d mxt_get_object(data, MXT_TOUCH_MULTI_T9);\n  touch_multi_max \u003d touch_multi-\u003emax_reportid;\n  touch_multi_min \u003d touch_multi-\u003emax_reportid - touch_multi-\u003enum_report_ids + 1;\n\n  gpiopwm \u003d mxt_get_object(data, MXT_SPT_GPIOPWM_T19);\n  gpiopwm_max \u003d gpiopwm-\u003emax_reportid;\n  gpiopwm_min \u003d gpiopwm-\u003emax_reportid - gpiopwm-\u003enum_report_ids + 1;\n\n  do {\n    if (mxt_read_message(data, \u0026message)) {\n      dev_err(dev, \"Failed to read message\\n\");\n      return IRQ_HANDLED;\n    }\n\n    reportid \u003d message.reportid;\n    switch (reportid) {\n    case touch_multi_min ... touch_multi_max:\n      mxt_input_touchevent(data, \u0026message, reportid - touch_muti_min);\n      break;\n    case gpio_min ... gpio_max:\n      mxt_input_button(data, \u0026message);\n      break;\n    case 0xff:\n      mxt_input_report(data);  // After removing mxt_input_report from mxt_input_touchevent();\n      break;\n    default:\n      dev_dbg(dev, \"unknown reportid %d\\n\", reportid);\n      break;\n    }\n\n    mxt_dump_message(dev, \u0026message);\n\n  } while (reportid !\u003d 0xff);\n\n  return IRQ_HANDLED;\n}",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Q8\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-09-02T09:51:16Z",
+      "side": 1,
+      "message": "use:\n  input_abs_set_res(input_dev, ABS_X, MXT_PIXELS_PER_MM);",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

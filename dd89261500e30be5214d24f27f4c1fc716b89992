@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//8+0\u003d",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-09-02T20:03:09Z",
+      "side": 1,
+      "message": "Seems like we\u0027ll accept a lot of wierd data. There is a lack of tokenization. Wouldn\u0027t \u0027rowait\u0027 would parse fine here.",
+      "revId": "dd89261500e30be5214d24f27f4c1fc716b89992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

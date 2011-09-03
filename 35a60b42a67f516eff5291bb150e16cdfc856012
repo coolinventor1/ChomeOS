@@ -138,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//8rY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2011-09-03T00:22:36Z",
+      "side": 1,
+      "message": "can you try adding __set_bit(BTN_TOOL_FINGER, input_dev-\u003ekeybit);\n?\n\nThat may help udev (and thus X) detect this as being a touchpad driver. djkurtz likely knows more about this than i do.",
+      "revId": "35a60b42a67f516eff5291bb150e16cdfc856012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//9Q8\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2

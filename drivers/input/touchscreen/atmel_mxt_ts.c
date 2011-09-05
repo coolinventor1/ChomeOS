@@ -513,23 +513,19 @@ static int mxt_write_object(struct mxt_data *data,
 	return mxt_write_reg(data->client, reg + offset, val);
 }
 
-static void mxt_input_report(struct mxt_data *data, int single_id)
+static void mxt_input_report(struct mxt_data *data)
 {
 	struct mxt_finger *finger = data->finger;
 	struct input_dev *input_dev = data->input_dev;
-	int status = finger[single_id].status;
 	int finger_num = 0;
 	int id;
 
 	for (id = 0; id < MXT_MAX_FINGER; id++) {
-		if (!finger[id].status)
-			continue;
-
 		input_mt_slot(input_dev, id);
 		input_mt_report_slot_state(input_dev, MT_TOOL_FINGER,
-				finger[id].status != MXT_RELEASE);
+				finger[id].status != 0);
 
-		if (finger[id].status != MXT_RELEASE) {
+		if (finger[id].status) {
 			finger_num++;
 			input_report_abs(input_dev, ABS_MT_TOUCH_MAJOR,
 					finger[id].area);
@@ -539,20 +535,11 @@ static void mxt_input_report(struct mxt_data *data, int single_id)
 					finger[id].y);
 			input_report_abs(input_dev, ABS_MT_PRESSURE,
 					finger[id].pressure);
-		} else {
-			finger[id].status = 0;
 		}
 	}
 
 	input_report_key(input_dev, BTN_TOUCH, finger_num > 0);
-
-	if (status != MXT_RELEASE) {
-		input_report_abs(input_dev, ABS_X, finger[single_id].x);
-		input_report_abs(input_dev, ABS_Y, finger[single_id].y);
-		input_report_abs(input_dev,
-				 ABS_PRESSURE, finger[single_id].pressure);
-	}
-
+	input_mt_report_pointer_emulation(input_dev, true);
 	input_sync(input_dev);
 }
 
@@ -572,8 +559,7 @@ static void mxt_input_touchevent(struct mxt_data *data,
 		if (status & MXT_RELEASE) {
 			dev_dbg(dev, "[%d] released\n", id);
 
-			finger[id].status = MXT_RELEASE;
-			mxt_input_report(data, id);
+			finger[id].status = 0;
 		}
 		return;
 	}
@@ -593,17 +579,13 @@ static void mxt_input_touchevent(struct mxt_data *data,
 	pressure = message->message[5];
 
 	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d\n", id,
-		status & MXT_MOVE ? "moved" : "pressed",
-		x, y, area);
+		status & MXT_MOVE ? "moved" : "pressed", x, y, area);
 
-	finger[id].status = status & MXT_MOVE ?
-				MXT_MOVE : MXT_PRESS;
+	finger[id].status = status & MXT_MOVE ? MXT_MOVE : MXT_PRESS;
 	finger[id].x = x;
 	finger[id].y = y;
 	finger[id].area = area;
 	finger[id].pressure = pressure;
-
-	mxt_input_report(data, id);
 }
 
 static irqreturn_t mxt_interrupt(int irq, void *dev_id)
@@ -617,6 +599,13 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 	u8 max_reportid;
 	u8 min_reportid;
 
+	/* Get valid reportid range */
+	object = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
+	if (!object)
+		goto end;
+	max_reportid = object->max_reportid;
+	min_reportid = max_reportid - object->num_report_ids + 1;
+
 	do {
 		if (mxt_read_message(data, &message)) {
 			dev_err(dev, "Failed to read message\n");
@@ -624,22 +613,14 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 		}
 
 		reportid = message.reportid;
-
-		/* whether reportid is thing of MXT_TOUCH_MULTI_T9 */
-		object = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
-		if (!object)
-			goto end;
-
-		max_reportid = object->max_reportid;
-		min_reportid = max_reportid - object->num_report_ids + 1;
 		id = reportid - min_reportid;
-
 		if (reportid >= min_reportid && reportid <= max_reportid)
 			mxt_input_touchevent(data, &message, id);
 		else
 			mxt_dump_message(dev, &message);
 	} while (reportid != 0xff);
 
+	mxt_input_report(data);
 end:
 	return IRQ_HANDLED;
 }
@@ -1129,12 +1110,9 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	__set_bit(BTN_TOUCH, input_dev->keybit);
 
 	/* For single touch */
-	input_set_abs_params(input_dev, ABS_X,
-			     0, data->max_x, 0, 0);
-	input_set_abs_params(input_dev, ABS_Y,
-			     0, data->max_y, 0, 0);
-	input_set_abs_params(input_dev, ABS_PRESSURE,
-			     0, 255, 0, 0);
+	input_set_abs_params(input_dev, ABS_X, 0, data->max_x, 0, 0);
+	input_set_abs_params(input_dev, ABS_Y, 0, data->max_y, 0, 0);
+	input_set_abs_params(input_dev, ABS_PRESSURE, 0, 255, 0, 0);
 
 	/* For multi touch */
 	input_mt_init_slots(input_dev, MXT_MAX_FINGER);

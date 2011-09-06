@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//8Jg\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-06T21:10:32Z",
+      "side": 1,
+      "message": "please put these in order",
+      "revId": "080b8f1a9c5dd67cabff3776fa566d0f99d7309b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8JI\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-06T21:10:32Z",
+      "side": 1,
+      "message": "can these just be static const ints for int_callback()?",
+      "revId": "080b8f1a9c5dd67cabff3776fa566d0f99d7309b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8I8\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-06T21:10:32Z",
+      "side": 1,
+      "message": "buf[0]",
+      "revId": "080b8f1a9c5dd67cabff3776fa566d0f99d7309b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8I4\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-06T21:10:32Z",
+      "side": 1,
+      "message": "buf[1]",
+      "revId": "080b8f1a9c5dd67cabff3776fa566d0f99d7309b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8JE\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-06T21:10:32Z",
+      "side": 1,
+      "message": "is there a constant for this in usb.h?",
+      "revId": "080b8f1a9c5dd67cabff3776fa566d0f99d7309b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//6rY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-09T00:49:16Z",
+      "side": 1,
+      "message": "The old patch registered ...",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//6rM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-09T00:49:16Z",
+      "side": 1,
+      "message": "Registering a notifier ...",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//6qY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-09T00:49:16Z",
+      "side": 1,
+      "message": "Obviously you must have seen some cases of the scheduling while atomic.  Can you put those in a bug report, then refer to it here?  Ideally you could include the stack trace that you saw when you saw the problem and any steps that reproduce the bug.",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//6qk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-09T00:49:16Z",
+      "side": 1,
+      "message": "Seems like you really should force the system to 850mV first, maybe by using the userspace governor.  Otherwise it\u0027s really not a great test.",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

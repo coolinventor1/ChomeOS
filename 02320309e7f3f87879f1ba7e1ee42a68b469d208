@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//6g4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-09-09T12:13:34Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll correct the sentence in the next patch set.",
+      "parentUuid": "AAAAEX//6rY\u003d",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//6rM\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-09-09T00:49:16Z",
       "side": 1,
       "message": "Registering a notifier ...",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//6g0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-09-09T12:13:34Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll correct the sentence in the next patch set.",
+      "parentUuid": "AAAAEX//6rM\u003d",
       "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//6gw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-09-09T12:13:34Z",
+      "side": 1,
+      "message": "I\u0027ve file chrome-os-partner:5901. I\u0027ll update the bug number in the next patch set.",
+      "parentUuid": "AAAAEX//6qY\u003d",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//6qk\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2011-09-09T00:49:16Z",
       "side": 1,
       "message": "Seems like you really should force the system to 850mV first, maybe by using the userspace governor.  Otherwise it\u0027s really not a great test.",
+      "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//6gs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2011-09-09T12:13:34Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll try to test the patch with vdd_cpu\u003d850mV and then update in the next patch set.",
+      "parentUuid": "AAAAEX//6qk\u003d",
       "revId": "02320309e7f3f87879f1ba7e1ee42a68b469d208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

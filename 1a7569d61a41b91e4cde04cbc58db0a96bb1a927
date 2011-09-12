@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFX///6s\u003d",
+        "filename": "drivers/usb/storage/realtek_cr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-09-12T22:17:07Z",
+      "side": 1,
+      "message": "Would be nice to have #define instead of hard coding the address here.  But, I observe similar code in various other places in the driver so the new code is consistent with existing code ;)\n\nLets fix this and other places in a subsequent cleanup CL.",
+      "revId": "1a7569d61a41b91e4cde04cbc58db0a96bb1a927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFX///6c\u003d",
+        "filename": "drivers/usb/storage/realtek_cr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-09-12T22:17:07Z",
+      "side": 1,
+      "message": "nit: suggest changing \"12\" to sizeof(cmnd).",
+      "revId": "1a7569d61a41b91e4cde04cbc58db0a96bb1a927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFX//9FE\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000843
+      },
+      "writtenOn": "2011-09-16T04:42:11Z",
+      "side": 1,
+      "message": "As the macro used during the struct initialization multiplies by 1000, when accessing elements within the struct directly we need to do the same.  Please change to the following:\nldo6_data.constraints.max_uV \u003d 3300000;",
+      "revId": "5c47e9a57a77baf5751029ce6fec2259824a3200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFX//9FA\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000843
+      },
+      "writtenOn": "2011-09-16T04:42:11Z",
+      "side": 1,
+      "message": "As the macro used during the struct initialization multiplies by 1000, when accessing elements within the struct directly we need to do the same.  Please change to the following:\nldo6_data.constraints.min_uV \u003d 3300000;",
+      "revId": "5c47e9a57a77baf5751029ce6fec2259824a3200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFX//9E8\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000843
+      },
+      "writtenOn": "2011-09-16T04:42:11Z",
+      "side": 1,
+      "message": "We need to modify the always_on element in the same way as the macro.  Please change to the following:\nldo6_data.constraints.always_on \u003d true;",
+      "revId": "5c47e9a57a77baf5751029ce6fec2259824a3200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

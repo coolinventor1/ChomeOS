@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFX//8mk\u003d",
+        "filename": "drivers/video/tegra/dc/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-16T23:00:13Z",
+      "side": 1,
+      "message": "Instead of adding 2 new variables and 5 new tests, I would add one variable: int_flags, and set that at the first instance to either H_BLANK_INT or FRAME_END_INT, then or that variable in instead of using the constants there too. One test, one variable.",
+      "revId": "7e8999962ddc5cff95db4ce63fe48a50e5bd3f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

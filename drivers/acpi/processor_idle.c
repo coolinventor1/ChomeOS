@@ -41,6 +41,8 @@
 #include <linux/clockchips.h>
 #include <linux/cpuidle.h>
 #include <linux/irqflags.h>
+#include <asm/tsc.h>
+#include <asm/tsc_sync.h>
 
 /*
  * Include the apic definitions for x86 to have the APIC timer related defines
@@ -867,6 +869,9 @@ static int acpi_idle_enter_simple(struct cpuidle_device *dev,
 		}
 	}
 
+	if (cx->type == ACPI_STATE_C3)
+		enter_idle();
+
 	/*
 	 * Must be done before busmaster disable as we might need to
 	 * access HPET !
@@ -880,6 +885,10 @@ static int acpi_idle_enter_simple(struct cpuidle_device *dev,
 	/* Tell the scheduler that we are going deep-idle: */
 	sched_clock_idle_sleep_event();
 	acpi_idle_do_entry(cx);
+
+	if (cx->type == ACPI_STATE_C3)
+		exit_idle();
+
 	kt2 = ktime_get_real();
 	idle_time_ns = ktime_to_ns(ktime_sub(kt2, kt1));
 	idle_time = idle_time_ns;
@@ -918,6 +927,7 @@ static int acpi_idle_enter_bm(struct cpuidle_device *dev,
 	s64 idle_time_ns;
 	s64 idle_time;
 
+	cycles_t before, after;
 
 	pr = __this_cpu_read(processors);
 

@@ -5,6 +5,7 @@
  *	All Rights Reserved
  *
  *	Author: md@google.com
+ *	Modified by: sergiu@chromium.org
  */
 
 
@@ -38,6 +39,7 @@ static DEFINE_SEQLOCK(ref_clock_lock);
 
 static uint64_t		ref_clock_base;
 static uint32_t		ref_clock_last;
+static uint32_t		ref_clock_tsc_read_cost;
 
 static uint64_t		ref_clock_frequency;
 static unsigned long	ref_clock_update_interval;
@@ -136,10 +138,11 @@ static int ref_clock_tsc_read(uint64_t *tsc, uint64_t *ref)
  */
 static int __init ref_clock_calibrate(void)
 {
-	uint64_t	ref_start, ref_now, ref_diff;
-	cycles_t	tsc_start, tsc_now;
-	uint64_t	loop_count = ref_clock_frequency >> 7;	/* 1/128 sec */
+	uint64_t	ref_base, ref_start, ref_now, ref_diff;
+	cycles_t	tsc_base, tsc_start, tsc_now;
+	uint64_t	loop_count = ref_clock_frequency;	/* 1 sec */
 
+#if 0
 	if (ref_clock_tsc_read(&tsc_start, &ref_start) != 0)
 		return -1;
 
@@ -149,10 +152,38 @@ static int __init ref_clock_calibrate(void)
 
 	if (ref_clock_tsc_read(&tsc_now, &ref_now) != 0)
 		return -1;
+#else
+	/*
+	 * Scale factor requires we get the tick boundary for the lower
+	 * resolution clock
+	 */
+	if (ref_clock_tsc_read(&tsc_base, &ref_base) != 0)
+		return -1;
+
+	if (ref_clock_tsc_read(&tsc_start, &ref_base) != 0)
+		return -1;
+
+	/* ref_clock_tsc_read_cost = (tsc_start - tsc_base) */
+	ref_clock_tsc_read_cost = (tsc_start - tsc_base);
+
+	do {
+		if (ref_clock_tsc_read(&tsc_start, &ref_start) != 0)
+			return -1;
+	} while (ref_start == ref_base);
+	/* TICK! */
+	do {
+		if (ref_clock_tsc_read(&tsc_now, &ref_now) != 0)
+			return -1;
+	} while ((ref_now - ref_start) < loop_count);
+	/* TOCK! */
+#endif
 
 	ref2cyc_scale = (tsc_now - tsc_start) << 32;
 	ref_diff = ref_now - ref_start;
 	do_div(ref2cyc_scale, ref_diff);
+
+	printk(KERN_DEBUG "ref_clock_tsc_read_cost = %lld\n",
+		(int64_t)(ref_clock_tsc_read_cost));
 
 	return 0;
 }
@@ -246,6 +277,7 @@ static int tsc_resync_update_tsc(int64_t delta)
 {
 	unsigned long flags;
 	unsigned nmi_before, nmi_after;
+	uint64_t tsc;
 
 	local_irq_save(flags);
 	nmi_before = __get_cpu_var(irq_stat).__nmi_count;
@@ -279,13 +311,21 @@ static int tsc_resync_update_tsc(int64_t delta)
  */
 inline void tsc_resync(void)
 {
-	uint64_t	ref;
+	uint64_t	ref, ref_start, ref_base;
 	uint64_t	tsc;
 
 	do {
+		ref_base = ref_clock();
+		do {
+			ref_start = ref_clock();
+		} while (ref_start == ref_base);
 		if (ref_clock_tsc_read(&tsc, &ref) != 0)
 			return;
 	} while (tsc_resync_update_tsc(ref2cycles(ref) - tsc) != 0);
+	/*
+	 * printk(KERN_DEBUG "Updated the TSC on processor %d by %lld\n",
+	 *	 smp_processor_id(), (ref2cycles(ref) - tsc));
+	 */
 }
 
 
@@ -422,7 +462,8 @@ __setup("tsc_resync=", tsc_resync_setup);
  * interval is set to 100ms.
  */
 
-static unsigned long tsc_resync_interval = HZ/10;
+/* Resync was set initially to 1/10 sec, now set to 20 sec for debugging */
+static unsigned long tsc_resync_interval = HZ*20;
 
 static DEFINE_PER_CPU(struct timer_list, tsc_periodic_resync_timer);
 
@@ -450,7 +491,6 @@ static int __init tsc_periodic_resync_init(void)
 		t->expires = jiffies + tsc_resync_interval;
 		add_timer_on(t, cpu);
 	}
-
 	return 0;
 }
 late_initcall(tsc_periodic_resync_init);

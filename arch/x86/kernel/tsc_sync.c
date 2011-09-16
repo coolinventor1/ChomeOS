@@ -40,7 +40,8 @@ static __cpuinitdata arch_spinlock_t sync_lock = __ARCH_SPIN_LOCK_UNLOCKED;
 static __cpuinitdata cycles_t last_tsc;
 static __cpuinitdata cycles_t max_warp;
 static __cpuinitdata int nr_warps;
-static __cpuinitdata cycles_t master_tsc;
+static __cpuinitdata cycles_t master_tsc_2;
+static __cpuinitdata cycles_t latency;
 
 /*
  * We only want to sync the TSC between CPUs at boot time, not at sleep events
@@ -99,18 +100,13 @@ static __cpuinit void check_tsc_warp(void)
 		 * Outside the critical section we can now see whether
 		 * we saw a time-warp of the TSC going backwards:
 		 */
-		if (unlikely((prev < now - 1000) || (prev > now + 1000))) {
+		if (unlikely(prev > now + 400)) {
 			arch_spin_lock(&sync_lock);
 
-			if (prev > now)
-				max_warp = max(max_warp, prev - now);
-			else
-				max_warp = max(max_warp, now - prev);
-			/*
-			 * printk(KERN_DEBUG "Warped %lld, max_warp now %d, "
-			 *	"nr_warps %d\n", prev - now, max_warp,
-			 *	nr_warps);
-			 */
+			max_warp = max(max_warp, prev - now);
+			printk(KERN_DEBUG "Warped %lld, max_warp now %d,"
+				"nr_warps %d\n", prev - now,
+				(int)max_warp, (int)nr_warps);
 			nr_warps++;
 			arch_spin_unlock(&sync_lock);
 		}
@@ -127,6 +123,7 @@ static __cpuinit void check_tsc_warp(void)
 void __cpuinit check_tsc_sync_source(int cpu)
 {
 	int cpus = 2;
+	cycles_t master_tsc;
 
 	printk(KERN_DEBUG "check tsc sync source\n");
 	/*
@@ -151,13 +148,13 @@ void __cpuinit check_tsc_sync_source(int cpu)
 	/*
 	 * Wait for the target to arrive:
 	 */
-	while (atomic_read(&start_count) != cpus-1)
+	while (atomic_read(&start_count) != 1)
 		cpu_relax();
 
 	/*
 	 * Save the current tsc in the variable
 	 */
-	printk(KERN_DEBUG "updating tsc value\n");
+	/* printk(KERN_DEBUG "updating tsc value\n"); */
 	rdtsc_barrier();
 	master_tsc = get_cycles();
 	rdtsc_barrier();
@@ -169,17 +166,32 @@ void __cpuinit check_tsc_sync_source(int cpu)
 	/*
 	 * Trigger the target to continue into the measurement too:
 	 */
-	atomic_inc(&start_count);
+	atomic_inc(&start_count); /* 2 */
+
+	/*
+	 * Wait for the target to arrive after reading and writing the tsc
+	 */
+	while (atomic_read(&start_count) != 3)
+		cpu_relax();
+
+
+	rdtsc_barrier();
+	master_tsc_2 = get_cycles();
+	rdtsc_barrier();
+
+	latency = (master_tsc_2 - master_tsc)>>1;
+	last_tsc = master_tsc_2;
+
+	atomic_inc(&start_count); /* 4 */
 
 	/*
 	 * Update last tsc to current tsc so that it won't be out of sync
-	 * the first time we check it
+	 * the first time we check it.
 	 */
-	rdtsc_barrier();
-	last_tsc = get_cycles();
-	rdtsc_barrier();
 
 	check_tsc_warp();
+	printk(KERN_DEBUG "TSC Latency was %llu cycles, %llu\n",
+		(uint64_t)latency, master_tsc_2);
 
 	while (atomic_read(&stop_count) != cpus-1)
 		cpu_relax();
@@ -204,7 +216,7 @@ void __cpuinit check_tsc_sync_source(int cpu)
 	atomic_set(&start_count, 0);
 	nr_warps = 0;
 	max_warp = 0;
-	/* last_tsc = master_tsc; */
+	last_tsc = master_tsc_2;
 
 	/*
 	 * Let the target continue with the bootup:
@@ -218,20 +230,45 @@ void __cpuinit check_tsc_sync_source(int cpu)
 void __cpuinit check_tsc_sync_target(void)
 {
 	int cpus = 2;
+	int i;
+	cycles_t my_tsc;
 
 	printk(KERN_DEBUG "check tsc sync target cpu %d\n", smp_processor_id());
 
 	if (unsynchronized_tsc() || boot_cpu_has(X86_FEATURE_TSC_RELIABLE))
 		return;
 
-	atomic_inc(&start_count);
-	while (atomic_read(&start_count) != cpus)
+	atomic_inc(&start_count);  /* 1 */
+
+	while (atomic_read(&start_count) != 2)
 		cpu_relax();
+
+	/*
+	 * Read and write the TSC twice to record how long it takes
+	 */
+	for (i = 0; i < 2; i++) {
+		rdtsc_barrier();
+		my_tsc = get_cycles();
+		rdtsc_barrier();
+		write_tsc(my_tsc & 0xFFFFFFFF, (my_tsc) >> 32);
+	}
+
+	atomic_inc(&start_count);  /* 3 */
+
+	/*
+	 * Wait while the source computes the latency
+	 */
+	while (atomic_read(&start_count) != 4)
+		cpu_relax();
+
 	/*
 	 * Update TSC from master
 	 */
 
-	write_tsc(master_tsc & 0xFFFFFFFF, (master_tsc) >> 32);
+	my_tsc = master_tsc_2 + latency;
+	write_tsc(my_tsc & 0xFFFFFFFF, (my_tsc) >> 32);
+
+	printk(KERN_DEBUG "Updated TSC to %llu in target\n", my_tsc);
 
 	/*
 	 * printk(KERN_DEBUG "TSC: Wrote tsc: %llu on cpu %d\n",

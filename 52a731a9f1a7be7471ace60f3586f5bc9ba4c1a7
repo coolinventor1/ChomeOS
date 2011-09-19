@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn////E\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-19T03:57:00Z",
+      "side": 1,
+      "message": "Obviously wrong. If you ever hit this path, you will do a double unlock on the spinlock, one here and one when you exit the if () {} block.",
+      "revId": "52a731a9f1a7be7471ace60f3586f5bc9ba4c1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

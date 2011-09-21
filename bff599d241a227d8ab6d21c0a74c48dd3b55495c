@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//+24\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/nvmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "Just ditch the filenames alltogether. They serve no purpose.",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+20\u003d",
+        "filename": "arch/arm/mach-tegra/iovmm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "Why void casting?",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+2o\u003d",
+        "filename": "drivers/video/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "You are now adding more and more internal nobs for the carve out, that people building the kernel are unlikely to know if they want on or off.\n\nWhen would anyone ever want to turn it off? Or on? Should that just be the default and the knob removed alltogether?",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+2k\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_handle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "Just use pr_dbg instead",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+2g\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_handle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "This does horrible, horrible things to the readability of this code. Please do this cleaner.",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+2c\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_handle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "/* AP20 requires alignment */\n\nshould be sufficient -- it\u0027s mostly irrelevant if newer hardware has looser restrictions since code is common.",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+2U\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T18:04:10Z",
+      "side": 1,
+      "message": "Yay, nice.",
+      "revId": "bff599d241a227d8ab6d21c0a74c48dd3b55495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1144,5 +1144,13 @@ config RAMOOPS
 	  This enables panic and oops messages to be logged to a circular
 	  buffer in RAM where it can be read back at some later point.
 
+config KEYSTASH
+	tristate "Keystash"
+	depends on RAMOOPS
+	default n
+	help
+	  Enables userspace key storage in persistent RAM. Keys stored this way
+	  persist across reboots but not across power cycles.
+
 endmenu
 

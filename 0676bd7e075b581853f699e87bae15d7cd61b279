@@ -2,6 +2,159 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAFn//9wo\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "chromium.org?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9vo\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "The mask is a bit of  a hack - is there not an offset you can use instead of UART_BASE? If not can you create TEGRA_DEBUG_UART_OFFSET\n\nMaybe I misunderstand",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9vs\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "80col",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9uY\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "But doesn\u0027t this get instantiated in the code each time? Does this bloat the kernel or is it not too bad?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9uk\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "Would a better label be something like try_uart?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9u8\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "This is going to create quite a bit of code and is pretty ugly. Would it not be better to have a table of addresses to check, and then loop through the table? Is the problem the lack of registers? If so, you could store them somewhere at the top of this function.",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9v0\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "Ick, should not you just check for non-zero?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9uo\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "remove beq, use strneb",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9wM\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "I think you can just use the same number for these labels instead of numbering from 1001 if you want to.",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9x4\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 2
@@ -30,6 +183,40 @@
       "writtenOn": "2011-09-22T23:14:50Z",
       "side": 1,
       "message": ")",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9ww\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "Remove this?\n\nAlso should debug_uart_shift be an enum or #define?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9w8\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:38:08Z",
+      "side": 1,
+      "message": "blank line after this?",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

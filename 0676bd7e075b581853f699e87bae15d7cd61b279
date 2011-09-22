@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//9x4\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:14:50Z",
+      "side": 1,
+      "message": "What is this for? Also comment style:\n\n/*\n * References:\n...",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9yA\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-09-22T23:14:50Z",
+      "side": 1,
+      "message": ")",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9P0\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:51:07Z",
+      "side": 1,
+      "message": "I\u0027m nearly certain that we can\u0027t have single-kernel if (for whatever reason) we need to a different PAGE_OFFSET and PHYS_OFFSET for two different CPUs.\n\nEvidence that supports this:\n\n1. arch/arm/mach-tegra/tegra2_save.S also uses PAGE_OFFSET and PHYS_OFFSET (directly) to convert from a virtual to a physical address.\n\n2. arch/arm/kernel/head.S has two defines at the top:\n\n #define KERNEL_RAM_VADDR        (PAGE_OFFSET + TEXT_OFFSET)\n #define KERNEL_RAM_PADDR        (PHYS_OFFSET + TEXT_OFFSET)\n\n...it then proceeds to use these values in the assembly.  ...so if two different CPUs needed different values here, I\u0027m not sure how they could share kernels.",
+      "parentUuid": "AAAAFn//9RY\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9Sw\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 3
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Hmmm, it doesn\u0027t seem to be hanging right now.  I don\u0027t know if that\u0027s because all of the clocks are on or if somehow that read isn\u0027t hanging the CPU.  I will investigate and report back.",
       "parentUuid": "AAAAFn//9VM\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9Ow\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:51:07Z",
+      "side": 1,
+      "message": "I did some double-checking by running an experiment in u-boot, trying to read/write the various scratchpads.  The only clock that should be on is UARTD.\n\n Tegra2 # mw.l 0x7000601c 0x41\n Tegra2 # mw.l 0x7000605c 0x42\n Tegra2 # mw.l 0x7000621c 0x43\n Tegra2 # mw.l 0x7000631c 0x44\n Tegra2 # mw.l 0x7000641c 0x45\n Tegra2 # md.l 0x7000601c 1   \n 7000601c: 00000000    ....\n Tegra2 # md.l 0x7000605c 1\n 7000605c: 00000000    ....\n Tegra2 # md.l 0x7000621c 1\n 7000621c: 00000000    ....\n Tegra2 # md.l 0x7000631c 1\n 7000631c: 00000044    D...\n Tegra2 # md.l 0x7000641c 1\n 7000641c: 00000000    ....\n\nIt appears that the tegra is just ignoring these reads (and writes), which is a very reasonable thing to do.\n\nAs a side note: I\u0027d say that it\u0027s a CPU bug if reading memory in this case causes a hard hang.  It means that a kernel bug resulting in a read from a wrong address can hard-hang the system w/ no debugging info (no oops, etc).  Certainly it\u0027s not unheard of for this to happen (in fact, I recall it happening on some older chips I worked with), but I\u0027d actually consider it a bonus if this code helped detect such a problem early so that the CPU vendor could fix it in subsequent revisions of the chip.\n\nIs this OK, or would you rather I change it to check whether the clock is enabled.  That is certainly possible.\n\nThanks!",
+      "parentUuid": "AAAAFn//9Ro\u003d",
       "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

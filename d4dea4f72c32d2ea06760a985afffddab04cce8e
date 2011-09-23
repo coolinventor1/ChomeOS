@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9Io\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T20:58:57Z",
+      "side": 1,
+      "message": "Fair enough, thanks for the heads up.  ...if things are different upstream then I\u0027ll have some great reference code for how to do things right.  ;)",
+      "parentUuid": "AAAAFn//9Nk\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9Sw\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 3
@@ -226,6 +244,24 @@
       "side": 1,
       "message": "In my experience, it\u0027s typical for register accesses to unclocked HW to hang the system.\n\nOn T20 though, things do seem to behave as you describe.\n\nHowever, when I was porting the ASoC drivers to T30, I did find a few driver bugs where I2S registers were being accessed without clocks enabled, which IIRC did cause hangs. I have no idea if the same applies to UART registers on T30, but I wouldn\u0027t be remotely surprised.\n\nSo, for T20 given this works, it\u0027s probably fine, but be prepared to add the clock checks once T30 support is integrated.",
       "parentUuid": "AAAAFn//9Ow\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9IU\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T20:58:57Z",
+      "side": 1,
+      "message": "OK, thanks for the heads up.  I would still really push strongly to have this fixed in a future rev of the silicon for reasons above, but I will cede to the fact that it can happen.\n\n...this may push me over the edge away from the \u0027D\u0027 scheme to just picking the UART that has clocks enabled.  I may try to prototype that to see how it works.",
+      "parentUuid": "AAAAFn//9NU\u003d",
       "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

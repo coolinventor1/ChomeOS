@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAFn//9Mc\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-09-23T20:19:31Z",
+      "side": 1,
+      "message": "Perhaps for safety this code should be protected with a CONFIG_TEGRA_UART_AUTODETECT or similar in case there are bootloaders out there that leave random garbage in the scratch register.",
+      "revId": "fec0a8c1b01aedf4474e00fad55929edb81888b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9M8\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 4

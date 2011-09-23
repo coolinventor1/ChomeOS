@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9RY\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:14:02Z",
+      "side": 1,
+      "message": "Hmmm, I\u0027m not that familiar with it either--I swiped that part from the OMAP debug-macro.S and assumed that whoever wrote it knew what they were doing well enough.  I think that we might need to make these types of assumptions in this assembly code, though, since it runs pretty darn early.\n\nI\u0027ll do more digging here to see.",
+      "parentUuid": "AAAAFn//9To\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9Sw\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2011-09-23T18:52:27Z",
       "side": 1,
       "message": "Why not b 98f here, and have the following:\n\n/* When you jump to here we need to determine tegra_uart_config */\n98: get_uart_config_addr \\rp\n/* When you jump to here \\rp has addr of tegra_uart_config */\n99: ldr \\rv, [\\rp, #8] @ virt is 8 bytes after config\n\nThat\u0027d save running the \"have we initialized\" check at 10b, but I suppose would duplicate the get_uart_config_addr code at 98f.",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9SI\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:14:02Z",
+      "side": 1,
+      "message": "I\u0027d be cool with either, but leaning towards keeping the existing code because it\u0027s only called once per boot.  I\u0027d rather save a few bytes of kernel size rather than save a few instructions.\n\nIf you feel strongly, I\u0027m happy to change it, though.",
+      "parentUuid": "AAAAFn//9Sw\u003d",
       "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9SE\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:14:02Z",
+      "side": 1,
+      "message": "Done in next rev.",
+      "parentUuid": "AAAAFn//9VQ\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9VM\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9Ro\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:14:02Z",
+      "side": 1,
+      "message": "Hmmm, it doesn\u0027t seem to be hanging right now.  I don\u0027t know if that\u0027s because all of the clocks are on or if somehow that read isn\u0027t hanging the CPU.  I will investigate and report back.",
+      "parentUuid": "AAAAFn//9VM\u003d",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9VI\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2011-09-23T18:52:27Z",
       "side": 1,
       "message": "Why can\u0027t we just assign \"uart_base \u003d uarts[i]\" here? Is this something to do with the MMU having been set up later but not here? I\u0027m wondering why the read from UART_SCR above doesn\u0027t need this same mangling.",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9Rg\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T19:14:02Z",
+      "side": 1,
+      "message": "Doh!  ...yup, you\u0027re right.  This was an artifact from an earlier version of the code that was trying to share data between the C code and the assembly code (like the OMAP solution does).  Now that I gave up on that (it\u0027s kinda ugly), I can clean this up as you suggest.\n\nThanks!",
+      "parentUuid": "AAAAFn//9VI\u003d",
       "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

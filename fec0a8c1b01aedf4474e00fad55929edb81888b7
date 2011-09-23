@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9II\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T21:01:49Z",
+      "side": 1,
+      "message": "I could do that if people want, but I\u0027m not a huge fan of adding config options unless they are really necessary.  Do we know of a bootloader (that can\u0027t be fixed) that does leave such garbage in the scratch register where it might be confusing?  If not, I\u0027d rather avoid yet another config option.  At some point we need to trust the bootloader to set things up properly.",
+      "parentUuid": "AAAAFn//9Mc\u003d",
+      "revId": "fec0a8c1b01aedf4474e00fad55929edb81888b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9M8\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 4

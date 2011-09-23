@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//9To\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-09-23T18:52:27Z",
+      "side": 1,
+      "message": "Isn\u0027t that going to break single-kernel; are PAGE_OFFSET and PHYS_OFFSET the same for T20 and T30 for example? Sorry, I\u0027m not that familiar with memory mapping stuff on ARM.\n\nFor reference from arch/arm/include/asm/memory.h:\n#ifndef __ASSEMBLY__\n...\n#else\n#define __virt_to_phys(x)       ((x) - PAGE_OFFSET + PHYS_OFFSET)",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9Sw\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-09-23T18:52:27Z",
+      "side": 1,
+      "message": "Why not b 98f here, and have the following:\n\n/* When you jump to here we need to determine tegra_uart_config */\n98: get_uart_config_addr \\rp\n/* When you jump to here \\rp has addr of tegra_uart_config */\n99: ldr \\rv, [\\rp, #8] @ virt is 8 bytes after config\n\nThat\u0027d save running the \"have we initialized\" check at 10b, but I suppose would duplicate the get_uart_config_addr code at 98f.",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9VQ\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-09-23T18:52:27Z",
+      "side": 1,
+      "message": "Two blank lines here",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9VM\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-09-23T18:52:27Z",
+      "side": 1,
+      "message": "What if the clocks are off; can we guarantee that reading these registers won\u0027t cause a hang?",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9VI\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-09-23T18:52:27Z",
+      "side": 1,
+      "message": "Why can\u0027t we just assign \"uart_base \u003d uarts[i]\" here? Is this something to do with the MMU having been set up later but not here? I\u0027m wondering why the read from UART_SCR above doesn\u0027t need this same mangling.",
+      "revId": "d4dea4f72c32d2ea06760a985afffddab04cce8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9rQ\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9wo\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9vo\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-09-22T23:38:08Z",
       "side": 1,
       "message": "The mask is a bit of  a hack - is there not an offset you can use instead of UART_BASE? If not can you create TEGRA_DEBUG_UART_OFFSET\n\nMaybe I misunderstand",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9rM\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "...sure, I\u0027ll do that.  The way it is now is most similar to the old code, but that\u0027s really not a great reason to do it that way.",
+      "parentUuid": "AAAAFn//9vo\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9rI\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9vs\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9uY\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2011-09-22T23:38:08Z",
       "side": 1,
       "message": "But doesn\u0027t this get instantiated in the code each time? Does this bloat the kernel or is it not too bad?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9qs\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Yup, it does.  This is the way it happens in all other ARM boards.  For instance, here\u0027s the OMAP version: http://git.chromium.org/gitweb/?p\u003dchromiumos/third_party/kernel.git;a\u003dblob;f\u003darch/arm/mach-omap2/include/mach/debug-macro.S;hb\u003drefs/heads/chromeos-2.6.38\n\nI won\u0027t say that I like it, but it appears to be the way things are done?",
+      "parentUuid": "AAAAFn//9uY\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9qY\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "You mean as opposed to \"10\"?  I have no idea why all of these files seem to have numbers for these labels.  I assume it has to do with some sort of gcc-ism, like the branches that include \"f\" or \"b\" (for forward or backward).  I was following other examples as much as possible.",
+      "parentUuid": "AAAAFn//9uk\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9u8\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2011-09-22T23:38:08Z",
       "side": 1,
       "message": "This is going to create quite a bit of code and is pretty ugly. Would it not be better to have a table of addresses to check, and then loop through the table? Is the problem the lack of registers? If so, you could store them somewhere at the top of this function.",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9qI\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Yup, lack of registers sucks.  Again: I\u0027m trying to follow other examples in the kernel here.  \n\n...I could store some registers in space in the .data section, but it might get ugly because I\u0027m not sure there\u0027s a good way to know the \\rp and \\rv don\u0027t conflict with the registers I\u0027ve chosen.  It\u0027s just a bit of an awkward situation.",
+      "parentUuid": "AAAAFn//9u8\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9qA\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Yeah, I wanted to do that too, but unless I\u0027m missing something it doesn\u0027t work--I get a crash at bootup.\n\nI think the problem is the use of addruart in: \u003chttp://git.chromium.org/gitweb/?p\u003dchromiumos/third_party/kernel.git;a\u003dblob;f\u003darch/arm/kernel/head.S;hb\u003drefs/heads/chromeos-2.6.38\u003e.  I haven\u0027t gone through all of the work to validate that this is the problem, though (I might have just made a dumb mistake).\n\nSpecifically, that code looks at the results from addruart and maps them--a problem if the addruart is returning 0.\n\nI agree that it a pretty nasty hack to return IO_APB_PHYS and IO_APB_VIRT in the \"no uart\" case, but don\u0027t have another great suggestion...\n\nIf you think it\u0027s important, this would be a good excuse to fire up the JTAG debugger to confirm.",
+      "parentUuid": "AAAAFn//9v0\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9uo\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2011-09-22T23:38:08Z",
       "side": 1,
       "message": "remove beq, use strneb",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9qQ\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9uo\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9pw\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/debug-macro.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9wM\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9x4\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 2
@@ -166,6 +328,24 @@
       "writtenOn": "2011-09-22T23:14:50Z",
       "side": 1,
       "message": "What is this for? Also comment style:\n\n/*\n * References:\n...",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9rc\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Whoops!  ...this comment is a turd that I left in and meant to take out.  Sorry!",
+      "parentUuid": "AAAAFn//9x4\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//9rY\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9ww\u003d",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//9w8\u003d",
         "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
         "patchSetId": 2
@@ -217,6 +415,24 @@
       "writtenOn": "2011-09-22T23:38:08Z",
       "side": 1,
       "message": "blank line after this?",
+      "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//9rU\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/uncompress.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-23T01:09:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//9w8\u003d",
       "revId": "0676bd7e075b581853f699e87bae15d7cd61b279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

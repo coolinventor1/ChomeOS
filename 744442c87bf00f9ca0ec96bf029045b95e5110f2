@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//7UE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-09-27T22:48:05Z",
+      "side": 1,
+      "message": "looks like this change also removed monitor mode",
+      "revId": "744442c87bf00f9ca0ec96bf029045b95e5110f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

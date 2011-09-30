@@ -110,6 +110,7 @@ static struct tegra_utmip_config utmi_phy_config[] = {
 		.xcvr_setup = 15,
 		.xcvr_lsfslew = 2,
 		.xcvr_lsrslew = 2,
+		.xcvr_effect = 0,
 		.vbus_gpio = TEGRA_GPIO_USB1,
 	},
 	[1] = {
@@ -120,6 +121,7 @@ static struct tegra_utmip_config utmi_phy_config[] = {
 		.xcvr_setup = 8,
 		.xcvr_lsfslew = 2,
 		.xcvr_lsrslew = 2,
+		.xcvr_effect = 0,
 		.vbus_gpio = TEGRA_GPIO_USB3,
 		.shared_pin_vbus_en_oc = true,
 	},
@@ -1170,6 +1172,12 @@ static void __init tegra_kaen_init(void)
 
 	/* setting skew makes WIFI stable when sdmmc1 runs 48MHz. */
 	tegra_set_clock_readskew("sdmmc1", 8);
+
+	utmi_phy_config[0].xcvr_setup = 13;
+	/* xcvr_effect is only for USB1 to control FUSE_SETUP_SEL */
+	utmi_phy_config[0].xcvr_effect = 1;
+
+	utmi_phy_config[1].xcvr_setup = 13;
 
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];

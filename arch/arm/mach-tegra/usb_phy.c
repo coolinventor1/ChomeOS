@@ -195,6 +195,7 @@ static struct tegra_utmip_config utmip_default[] = {
 		.xcvr_setup = 9,
 		.xcvr_lsfslew = 1,
 		.xcvr_lsrslew = 1,
+		.xcvr_effect = 0,
 	},
 	[2] = {
 		.hssync_start_delay = 9,
@@ -204,6 +205,7 @@ static struct tegra_utmip_config utmip_default[] = {
 		.xcvr_setup = 9,
 		.xcvr_lsfslew = 2,
 		.xcvr_lsrslew = 2,
+		.xcvr_effect = 0,
 	},
 };
 
@@ -488,7 +490,8 @@ static int utmi_phy_power_on(struct tegra_usb_phy *phy)
 
 	if (phy->instance == 0) {
 		val = readl(base + UTMIP_SPARE_CFG0);
-		if (phy->mode == TEGRA_USB_PHY_MODE_DEVICE)
+		if (phy->mode == TEGRA_USB_PHY_MODE_DEVICE ||
+		    config->xcvr_effect)
 			val &= ~FUSE_SETUP_SEL;
 		else
 			val |= FUSE_SETUP_SEL;

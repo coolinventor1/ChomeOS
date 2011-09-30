@@ -28,6 +28,7 @@ struct tegra_utmip_config {
 	u8 xcvr_setup;
 	u8 xcvr_lsfslew;
 	u8 xcvr_lsrslew;
+	u8 xcvr_effect;
 	u8 vbus_gpio;
 	bool shared_pin_vbus_en_oc;
 };

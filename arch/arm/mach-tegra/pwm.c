@@ -69,13 +69,17 @@ int pwm_config(struct pwm_device *pwm, int duty_ns, int period_ns)
 {
 	unsigned long long c;
 	unsigned long rate, hz;
+	unsigned int remainder;
 	u32 val = 0;
 
 	/* convert from duty_ns / period_ns to a fixed number of duty
 	 * ticks per (1 << PWM_DUTY_WIDTH) cycles.
 	 */
 	c = duty_ns * ((1 << PWM_DUTY_WIDTH) - 1);
-	do_div(c, period_ns);
+	remainder = do_div(c, period_ns);
+	/* Use the remainder to decide whether to round up. */
+	if ((remainder << 1) >= period_ns || remainder > (period_ns >> 1))
+		++c;
 
 	val = (u32)c << PWM_DUTY_SHIFT;
 

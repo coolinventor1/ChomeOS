@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//4Hw\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-04T23:54:59Z",
+      "side": 1,
+      "message": "The above define changes are unrelated to this patch.",
+      "revId": "1a99344b8c314401816b6edbf49ca814f6f56b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

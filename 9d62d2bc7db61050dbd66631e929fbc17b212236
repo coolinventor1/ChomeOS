@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//4PM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-04T22:19:08Z",
+      "side": 1,
+      "message": "CHROMIUM: ARM: tegra: seaboard: \u003c...\u003e",
+      "revId": "9d62d2bc7db61050dbd66631e929fbc17b212236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

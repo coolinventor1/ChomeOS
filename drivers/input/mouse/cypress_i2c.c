@@ -2308,15 +2308,6 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 		return -ENOMEM;
 	}
 
-	/* First, initialize pdata */
-	if (touch->pdata->init) {
-		ret = touch->pdata->init();
-		if (ret) {
-			pr_err("board initialize failed: %d\n", ret);
-			goto err_mem_free;
-		}
-	}
-
 	touch->detect_wq = create_singlethread_workqueue("cyapa_detect_wq");
 	if (!touch->detect_wq) {
 		pr_err("failed to create cyapa trackpad detect workqueue.\n");
@@ -2410,14 +2401,6 @@ static int cyapa_i2c_resume(struct device *dev)
 	 */
 	if (!touch)
 		return 0;
-
-	if (touch->pdata->wakeup) {
-		ret = touch->pdata->wakeup();
-		if (ret) {
-			pr_err("wakeup failed, %d\n", ret);
-			return ret;
-		}
-	}
 
 	ret = cyapa_resume_detect(touch);
 	if (ret < 0) {

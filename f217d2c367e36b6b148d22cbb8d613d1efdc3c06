@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//4pk\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-04T17:26:56Z",
+      "side": 1,
+      "message": "Please don\u0027t add someone else\u0027s copyright to a file -- it\u0027s up to them to do so.\n\nAlso, \u0027The Chromium OS Authors\u0027 doesn\u0027t exist outside of the chromeos project, so it should be a Google copyright instead so you can keep the same one as you upstream.",
+      "revId": "f217d2c367e36b6b148d22cbb8d613d1efdc3c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

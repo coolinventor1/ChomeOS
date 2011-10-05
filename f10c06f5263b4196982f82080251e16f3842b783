@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//3fE\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-10-05T23:26:05Z",
+      "side": 1,
+      "message": "Done, also added code not to look for cbmem buffer unless this is run on a coreboot system. Have not tested yet, but will before proceeding.",
+      "parentUuid": "AAAAFn//3lc\u003d",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//3lg\u003d",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//3fA\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-10-05T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//3lg\u003d",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//3lk\u003d",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2011-10-05T20:58:59Z",
       "side": 1,
       "message": "Do we even need to match on sys vendor actually?  We could just rely on bios vendor \u003d coreboot and the fact that people have to know to enable this driver.",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//3e8\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-10-05T23:26:05Z",
+      "side": 1,
+      "message": "Dropped the vendor match requirement.",
+      "parentUuid": "AAAAFn//3lk\u003d",
       "revId": "f10c06f5263b4196982f82080251e16f3842b783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

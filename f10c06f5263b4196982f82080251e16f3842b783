@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//3lc\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-10-05T20:58:59Z",
+      "side": 1,
+      "message": "Checking cbmem first works for me.",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//3lg\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-10-05T20:58:59Z",
+      "side": 1,
+      "message": "This is now missing the \u0027return false\u0027 at the end of the function.",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//3lk\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-10-05T20:58:59Z",
+      "side": 1,
+      "message": "Do we even need to match on sys vendor actually?  We could just rely on bios vendor \u003d coreboot and the fact that people have to know to enable this driver.",
+      "revId": "f10c06f5263b4196982f82080251e16f3842b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

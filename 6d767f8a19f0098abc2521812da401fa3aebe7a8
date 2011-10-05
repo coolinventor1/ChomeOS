@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//3p8\u003d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000116
+      },
+      "writtenOn": "2011-10-05T20:07:31Z",
+      "side": 1,
+      "message": "We could set up enough of EBDA to provide the information on coreboot the same way.",
+      "parentUuid": "AAAAFn//3rs\u003d",
+      "revId": "6d767f8a19f0098abc2521812da401fa3aebe7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//3sA\u003d",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 1

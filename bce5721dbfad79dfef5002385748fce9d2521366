@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//3dI\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-06T00:04:44Z",
+      "side": 1,
+      "message": "pll_c is already enabled in common.c, it should not be needed here.",
+      "revId": "bce5721dbfad79dfef5002385748fce9d2521366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//3eI\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-06T00:04:44Z",
+      "side": 1,
+      "message": "Why is this clock enabled by default? The driver should be handling that, so you can set it to false here.",
+      "revId": "bce5721dbfad79dfef5002385748fce9d2521366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

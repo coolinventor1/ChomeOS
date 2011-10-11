@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//0PU\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-10-11T20:55:55Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the extra blank line here?",
+      "revId": "ddec0c12974855adcf0f547f3bcad455cff135fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

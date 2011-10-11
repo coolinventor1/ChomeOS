@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//0AQ\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-10-11T23:40:27Z",
+      "side": 1,
+      "message": "Ugh, yeah.  I keep having to fix this since my editor eats the space and I missed it in this rev.  Fixing...",
+      "parentUuid": "AAAAFn//0FM\u003d",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//0CY\u003d",
         "filename": "drivers/tty/serial/8250.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-10-11T23:26:33Z",
       "side": 1,
       "message": "If you want to avoid ALPHA_KLUDGE_MCR, then you could just do:\n\nAdd a local uart_config ptr (struct serial8250_config *cfg), then:\n\nif (cfg-\u003emcr_mask || cfg-\u003emcr_force) {\n    up-\u003emcr_mask \u003d cfg-\u003emcr_mask;\n    up-\u003emcr_force \u003d cfg-\u003emcr_force;\n}\n\n(Use the local pointer int he 3 lines before the test too)",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//0AI\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-10-11T23:40:27Z",
+      "side": 1,
+      "message": "Yes, I had something like this originally and was debating what I liked better.  I ended up choosing the test of ALPHA_KLUDGE_MCR because it means that once the ALPHA_KLUDGE_MCR is removed the \"if\" test can be totally killed (and someone will likely notice because they\u0027ll get a compile error).\n\n...also, since ALPHA_KLUDGE_MCR is actually 0, it means the \"if\" test will be compiled out on our code.\n\n...but if you think upstream would like your method better, I\u0027m happy to change it to that.  What do you think?",
+      "parentUuid": "AAAAFn//0CY\u003d",
       "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

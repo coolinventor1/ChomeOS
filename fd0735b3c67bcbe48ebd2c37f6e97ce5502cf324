@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//0F0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T22:52:23Z",
+      "side": 1,
+      "message": "UPSTREAM: as prefix, please",
+      "revId": "fd0735b3c67bcbe48ebd2c37f6e97ce5502cf324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//0Fw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T22:52:23Z",
+      "side": 1,
+      "message": "Add your own S-o-b line below the others, please.",
+      "revId": "fd0735b3c67bcbe48ebd2c37f6e97ce5502cf324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

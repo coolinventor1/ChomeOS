@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//0FM\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T23:26:33Z",
+      "side": 1,
+      "message": "Spurious whitespace change",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//0CY\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T23:26:33Z",
+      "side": 1,
+      "message": "If you want to avoid ALPHA_KLUDGE_MCR, then you could just do:\n\nAdd a local uart_config ptr (struct serial8250_config *cfg), then:\n\nif (cfg-\u003emcr_mask || cfg-\u003emcr_force) {\n    up-\u003emcr_mask \u003d cfg-\u003emcr_mask;\n    up-\u003emcr_force \u003d cfg-\u003emcr_force;\n}\n\n(Use the local pointer int he 3 lines before the test too)",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//0CQ\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T23:26:33Z",
+      "side": 1,
+      "message": "Same here, local variable and checking for mcr_mask/force being set.",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//0BY\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-11T23:26:33Z",
+      "side": 1,
+      "message": "And here too, I think.",
+      "revId": "14645fb62dff8acd25608e18a0866ea83bdc3c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

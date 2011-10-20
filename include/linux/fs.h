@@ -269,8 +269,13 @@ struct inodes_stat_t {
 #define IS_I_VERSION(inode)   __IS_FLG(inode, MS_I_VERSION)
 
 #define IS_NOQUOTA(inode)	((inode)->i_flags & S_NOQUOTA)
+#ifdef CONFIG_FS_ATTR_DAC_OVERRIDE
 #define IS_APPEND(inode)	((inode)->i_flags & S_APPEND)
 #define IS_IMMUTABLE(inode)	((inode)->i_flags & S_IMMUTABLE)
+#else
+#define IS_IMMUTABLE(inode)	0
+#define IS_APPEND(inode)	0
+#endif
 #define IS_POSIXACL(inode)	__IS_FLG(inode, MS_POSIXACL)
 
 #define IS_DEADDIR(inode)	((inode)->i_flags & S_DEAD)

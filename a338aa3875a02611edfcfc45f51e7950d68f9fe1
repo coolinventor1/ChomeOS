@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//v9s\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000054
+      },
+      "writtenOn": "2011-10-20T00:53:23Z",
+      "side": 1,
+      "message": "Thanks; wasn\u0027t sure of the boilerplate for this, and expected correction.  Now I know. :).",
+      "parentUuid": "AAAAFn//wtQ\u003d",
+      "revId": "a338aa3875a02611edfcfc45f51e7950d68f9fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//wtE\u003d",
         "filename": "drivers/hid/hid-primax.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2011-10-19T04:01:36Z",
       "side": 1,
       "message": "These are not the same comments as the patch you sent upstream?",
+      "revId": "a338aa3875a02611edfcfc45f51e7950d68f9fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//v94\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000054
+      },
+      "writtenOn": "2011-10-20T00:53:23Z",
+      "side": 1,
+      "message": "I fat-fingered a file copy direction; good catch; thanks!",
+      "parentUuid": "AAAAFn//wtE\u003d",
       "revId": "a338aa3875a02611edfcfc45f51e7950d68f9fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

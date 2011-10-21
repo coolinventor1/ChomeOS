@@ -1093,9 +1093,6 @@ static int ax88772_bind(struct usbnet *dev, struct usb_interface *intf)
 	dev->net->netdev_ops = &ax88772_netdev_ops;
 	dev->net->ethtool_ops = &ax88772_ethtool_ops;
 
-	if ((ret = ax88772_reset(dev)) < 0)
-		goto out;
-
 	/* Asix framing packs multiple eth frames into a 2K usb bulk transfer */
 	if (dev->driver_info->flags & FLAG_FRAMING_AX) {
 		/* hard_mtu  is still the default - the device does not support
@@ -1409,10 +1406,6 @@ static int ax88178_bind(struct usbnet *dev, struct usb_interface *intf)
 
 	phyid = asix_get_phyid(dev);
 	dbg("PHYID=0x%08x", phyid);
-
-	ret = ax88178_reset(dev);
-	if (ret < 0)
-		goto out;
 
 	/* Asix framing packs multiple eth frames into a 2K usb bulk transfer */
 	if (dev->driver_info->flags & FLAG_FRAMING_AX) {

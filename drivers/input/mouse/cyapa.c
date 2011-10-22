@@ -49,8 +49,27 @@
  */
 #define CYAPA_MAX_MT_SLOTS  (2 * CYAPA_MAX_TOUCHES)
 
+/* commands for read/write registers of Cypress trackpad */
+#define CYAPA_CMD_SOFT_RESET       0x00
+#define CYAPA_CMD_IO_SYNC          0x01
+#define CYAPA_CMD_DEV_STATUS       0x02
+#define CYAPA_CMD_GROUP_DATA       0x03
+#define CYAPA_CMD_GROUP_CTRL       0x04
+#define CYAPA_CMD_GROUP_CMD        0x05
+#define CYAPA_CMD_GROUP_QUERY      0x06
+#define CYAPA_CMD_BL_STATUS        0x07
+#define CYAPA_CMD_BL_HEAD          0x08
+#define CYAPA_CMD_BL_CMD           0x09
+#define CYAPA_CMD_BL_DATA          0x0A
+#define CYAPA_CMD_BL_ALL           0x0B
+#define CYAPA_CMD_BLK_PRODUCT_ID   0x0C
+#define CYAPA_CMD_BLK_HEAD         0x0D
+
 /* report data start reg offset address. */
 #define DATA_REG_START_OFFSET  0x0000
+
+#define BL_HEAD_CMD_STATUS_OFFSET 0x00
+#define BL_DATA_OFFSET 0x10
 
 /*
  * bit 7: Valid interrupt source
@@ -290,6 +309,7 @@ struct cyapa {
 	/* synchronize access to dwork. */
 	spinlock_t lock;
 	int irq;
+	struct cyapa_cmd_len *cmds;
 
 	struct cyapa_platform_data *pdata;
 
@@ -322,8 +342,47 @@ static int cyapa_get_query_data(struct cyapa *cyapa);
 static int cyapa_reconfig(struct cyapa *cyapa, int boot);
 static int cyapa_determine_firmware_gen(struct cyapa *cyapa);
 static int cyapa_create_input_dev(struct cyapa *cyapa);
+static void cyapa_update_protocol(struct cyapa *cyapa);
 static void cyapa_reschedule_work(struct cyapa *cyapa, unsigned long delay);
 
+struct cyapa_cmd_len {
+	unsigned char cmd;
+	unsigned char len;
+};
+
+static const struct cyapa_cmd_len cyapa_i2c_gen2_cmds[] = {
+	{CYAPA_GEN2_OFFSET_SOFT_RESET, 1},
+	{GEN2_REG_OFFSET_COMMAND_BASE + 1, 1},
+	{GEN2_REG_OFFSET_DATA_BASE, 1},
+	{GEN2_REG_OFFSET_DATA_BASE, sizeof(struct cyapa_reg_data_gen2)},
+	{GEN2_REG_OFFSET_CONTROL_BASE, 0},
+	{GEN2_REG_OFFSET_COMMAND_BASE, 0},
+	{GEN2_REG_OFFSET_QUERY_BASE, GEN2_QUERY_DATA_SIZE},
+	{BL_HEAD_CMD_STATUS_OFFSET, 3},
+	{BL_HEAD_CMD_STATUS_OFFSET, 16},
+	{BL_HEAD_CMD_STATUS_OFFSET, 16},
+	{BL_DATA_OFFSET, 16},
+	{BL_HEAD_CMD_STATUS_OFFSET, 32},
+	{GEN2_REG_OFFSET_QUERY_BASE, PRODUCT_ID_SIZE},
+	{GEN2_REG_OFFSET_DATA_BASE, 32}
+};
+
+static const struct cyapa_cmd_len cyapa_i2c_gen3_cmds[] = {
+	{CYAPA_GEN3_OFFSET_SOFT_RESET, 1},
+	{GEN3_REG_OFFSET_COMMAND_BASE + 1, 1},
+	{GEN3_REG_OFFSET_DATA_BASE, 1},
+	{GEN3_REG_OFFSET_DATA_BASE, sizeof(struct cyapa_reg_data_gen3)},
+	{GEN3_REG_OFFSET_CONTROL_BASE, 0},
+	{GEN3_REG_OFFSET_COMMAND_BASE, 0},
+	{GEN3_REG_OFFSET_QUERY_BASE, GEN3_QUERY_DATA_SIZE},
+	{BL_HEAD_CMD_STATUS_OFFSET, 3},
+	{BL_HEAD_CMD_STATUS_OFFSET, 16},
+	{BL_HEAD_CMD_STATUS_OFFSET, 16},
+	{BL_DATA_OFFSET, 16},
+	{BL_HEAD_CMD_STATUS_OFFSET, 32},
+	{GEN3_REG_OFFSET_QUERY_BASE, PRODUCT_ID_SIZE},
+	{GEN3_REG_OFFSET_DATA_BASE, 32}
+};
 
 #define BYTE_PER_LINE  8
 void cyapa_dump_data(struct cyapa *cyapa, size_t length, const u8 *data)
@@ -798,6 +857,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 		/* update firmware working mode state in driver. */
 		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
 		cyapa->fw_work_mode = CYAPA_STREAM_MODE;
+		cyapa_update_protocol(cyapa);
 		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 		/* reconfig and update firmware information. */
@@ -816,6 +876,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 	if (run_mode->rev_cmd != CYAPA_CMD_IDLE_TO_APP) {
 		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
 		cyapa->fw_work_mode = CYAPA_BOOTLOAD_MODE;
+		cyapa_update_protocol(cyapa);
 		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 	}
 
@@ -1063,6 +1124,14 @@ static const struct attribute_group cyapa_sysfs_group = {
  * Cypress i2c trackpad input device driver.
  **************************************************************
 */
+static void cyapa_update_protocol(struct cyapa *cyapa)
+{
+	if (cyapa->pdata->gen == CYAPA_GEN2)
+		cyapa->cmds = cyapa_i2c_gen2_cmds;
+	else
+		cyapa->cmds = cyapa_i2c_gen3_cmds;
+}
+
 /*
  * this function read product id from trackpad device
  * and use it to verify trackpad firmware protocol
@@ -1129,28 +1198,22 @@ static int cyapa_determine_firmware_gen(struct cyapa *cyapa)
 		 * set in platform data.
 		 */
 		return 0;
-	}
-
-	if (cyapa->pdata->gen == CYAPA_GEN2) {
+	} else if (cyapa->pdata->gen == CYAPA_GEN2) {
 		/* guess its gen3 firmware protocol. */
+		cyapa->pdata->gen = CYAPA_GEN3;
+		cyapa_update_protocol(cyapa);
 		offset = GEN3_REG_OFFSET_QUERY_BASE;
 		memset(query_data, 0, sizeof(query_data));
 		ret = cyapa_get_and_verify_firmware(cyapa,
 					query_data, offset, GEN3_QUERY_DATA_SIZE);
-		if (ret == 1) {
-			/* gen3 firmware protocol is verified successfully. */
-			cyapa->pdata->gen = query_data[REG_PROTOCOL_GEN_QUERY_OFFSET] & 0x0F;
-		}
 	} else {
 		/* guess its gen2 firmware protocol. */
 		offset = GEN2_REG_OFFSET_QUERY_BASE;
+		cyapa->pdata->gen = CYAPA_GEN2;
+		cyapa_update_protocol(cyapa);
 		memset(query_data, 0, sizeof(query_data));
 		ret = cyapa_get_and_verify_firmware(cyapa,
 					query_data, offset, PRODUCT_ID_SIZE);
-		if (ret == 1) {
-			/* gen2 firmware protocol is verified successfully. */
-			cyapa->pdata->gen = CYAPA_GEN2;
-		}
 	}
 
 	/*
@@ -1646,6 +1709,7 @@ static struct cyapa *cyapa_create(struct i2c_client *client)
 	cyapa->client = client;
 	global_cyapa = cyapa;
 	cyapa->fw_work_mode = CYAPA_BOOTLOAD_MODE;
+	cyapa_update_protocol(cyapa);
 	cyapa->misc_open_count = 0;
 	spin_lock_init(&cyapa->miscdev_spinlock);
 	mutex_init(&cyapa->misc_mutex);

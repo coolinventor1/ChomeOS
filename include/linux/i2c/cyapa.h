@@ -122,4 +122,29 @@ struct cyapa_trackpad_run_mode {
 #define CYAPA_GET_TRACKPAD_RUN_MODE CYAPA_IOC_R(0x40, 2)
 #define CYAYA_SEND_MODE_SWITCH_CMD CYAPA_IOC(0x50)
 
+
+struct cyapa_cmd_len {
+	unsigned char cmd;
+	unsigned char len;
+};
+
+/* commands for read/write registers of Cypress trackpad */
+#define CYAPA_CMD_IDX_SOFT_RESET       0x00
+#define CYAPA_CMD_IDX_IO_SYNC          0x01
+#define CYAPA_CMD_IDX_DEV_STATUS       0x02
+#define CYAPA_CMD_IDX_GROUP_DATA       0x03
+#define CYAPA_CMD_IDX_GROUP_CTRL       0x04
+#define CYAPA_CMD_IDX_GROUP_CMD        0x05
+#define CYAPA_CMD_IDX_GROUP_QUERY      0x06
+#define CYAPA_CMD_IDX_BL_STATUS        0x07
+#define CYAPA_CMD_IDX_BL_HEAD          0x08
+#define CYAPA_CMD_IDX_BL_CMD           0x09
+#define CYAPA_CMD_IDX_BL_DATA          0x0A
+#define CYAPA_CMD_IDX_BL_ALL           0x0B
+#define CYAPA_CMD_IDX_BLK_PRODUCT_ID   0x0C
+#define CYAPA_CMD_IDX_BLK_HEAD 0x0D
+
+#define MAX_CYAPA_CMD_IDX 16
+
+
 #endif  /* __LINUX_I2C_CYAPA_H */

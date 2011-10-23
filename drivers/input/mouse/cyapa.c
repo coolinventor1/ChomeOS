@@ -318,6 +318,7 @@ struct cyapa {
 	unsigned short command_base_offset;
 	unsigned short query_base_offset;
 	struct cyapa_cmd_len *cmds;
+	int smbus;
 
 	struct cyapa_mt_slot mt_slots[CYAPA_MAX_MT_SLOTS];
 
@@ -356,6 +357,55 @@ struct cyapa_cmd_len {
 	unsigned char len;
 };
 
+/*
+ * macros for SMBus communication
+ */
+#define SMBUS_READ   0x01
+#define SMBUS_WRITE 0x00
+#define SMBUS_ENCODE_IDX(cmd, idx) ((cmd) | (((idx) & 0x03) << 1))
+#define SMBUS_ENCODE_RW(cmd, rw) ((cmd) | ((rw) & 0x01))
+#define SMBUS_BYTE_BLOCK_CMD_MASK 0x80
+#define SMBUS_GROUP_BLOCK_CMD_MASK 0x40
+
+ /* for byte read/write command */
+#define CMD_RESET 0
+#define CMD_IO_SYNC 1
+#define CMD_DEV_STATUS 2
+#define SMBUS_BYTE_CMD(cmd) (((cmd) & 0x3F) << 1)
+#define CYAPA_SMBUS_RESET SMBUS_BYTE_CMD(CMD_RESET)
+#define CYAPA_SMBUS_IO_SYNC SMBUS_BYTE_CMD(CMD_IO_SYNC)
+#define CYAPA_SMBUS_DEV_STATUS SMBUS_BYTE_CMD(CMD_DEV_STATUS)
+
+ /* for group registers read/write command */
+#define REG_GROUP_DATA 0
+#define REG_GROUP_CTRL 1
+#define REG_GROUP_CMD 2
+#define REG_GROUP_QUERY 3
+#define SMBUS_GROUP_CMD(grp) (0x80 | (((grp) & 0x07) << 3))
+#define CYAPA_SMBUS_GROUP_DATA SMBUS_GROUP_CMD(REG_GROUP_DATA)
+#define CYAPA_SMBUS_GROUP_CTRL SMBUS_GROUP_CMD(REG_GROUP_CTRL)
+#define CYAPA_SMBUS_GROUP_CMD SMBUS_GROUP_CMD(REG_GROUP_CMD)
+#define CYAPA_SMBUS_GROUP_QUERY SMBUS_GROUP_CMD(REG_GROUP_QUERY)
+
+ /* for register block read/write command */
+#define CMD_BL_STATUS 0
+#define CMD_BL_HEAD 1
+#define CMD_BL_CMD 2
+#define CMD_BL_DATA 3
+#define CMD_BL_ALL 4
+#define CMD_BLK_PRODUCT_ID 5
+#define CMD_BLK_HEAD 6
+#define SMBUS_BLOCK_CMD(cmd) (0xC0 | (((cmd) & 0x1F) << 1))
+/* register block read/write command in bootloader mode */
+#define CYAPA_SMBUS_BL_STATUS SMBUS_BLOCK_CMD(CMD_BL_STATUS)
+#define CYAPA_SMBUS_BL_HEAD SMBUS_BLOCK_CMD(CMD_BL_HEAD)
+#define CYAPA_SMBUS_BL_CMD SMBUS_BLOCK_CMD(CMD_BL_CMD)
+#define CYAPA_SMBUS_BL_DATA SMBUS_BLOCK_CMD(CMD_BL_DATA)
+#define CYAPA_SMBUS_BL_ALL SMBUS_BLOCK_CMD(CMD_BL_ALL)
+/* register block read/write command in operational mode */
+#define CYAPA_SMBUS_BLK_PRODUCT_ID SMBUS_BLOCK_CMD(CMD_BLK_PRODUCT_ID)
+#define CYAPA_SMBUS_BLK_HEAD SMBUS_BLOCK_CMD(CMD_BLK_HEAD)
+
 static struct cyapa_cmd_len cyapa_i2c_gen2_cmds[MAX_CYAPA_CMD_IDX] = {
 	{CYAPA_GEN2_OFFSET_SOFT_RESET, 1},
 	{GEN2_REG_OFFSET_COMMAND_BASE + 1, 1},
@@ -388,6 +438,23 @@ static struct cyapa_cmd_len cyapa_i2c_gen3_cmds[MAX_CYAPA_CMD_IDX] = {
 	{BL_HEAD_CMD_STATUS_OFFSET, 32},
 	{GEN3_REG_OFFSET_QUERY_BASE, PRODUCT_ID_SIZE},
 	{GEN3_REG_OFFSET_DATA_BASE, 32}
+};
+
+static struct cyapa_cmd_len cyapa_smbus_cmds[MAX_CYAPA_CMD_IDX] = {
+	{CYAPA_SMBUS_RESET, 1},
+	{CYAPA_SMBUS_IO_SYNC, 1},
+	{CYAPA_SMBUS_DEV_STATUS, 1},
+	{CYAPA_SMBUS_GROUP_DATA, sizeof(struct cyapa_reg_data_gen3)},
+	{CYAPA_SMBUS_GROUP_CTRL, 0},
+	{CYAPA_SMBUS_GROUP_CMD, 2},
+	{CYAPA_SMBUS_GROUP_QUERY, GEN3_QUERY_DATA_SIZE},
+	{CYAPA_SMBUS_BL_STATUS, 3},
+	{CYAPA_SMBUS_BL_HEAD, 16},
+	{CYAPA_SMBUS_BL_CMD, 16},
+	{CYAPA_SMBUS_BL_DATA, 16},
+	{CYAPA_SMBUS_BL_ALL, 32},
+	{CYAPA_SMBUS_BLK_PRODUCT_ID, PRODUCT_ID_SIZE},
+	{CYAPA_SMBUS_BLK_HEAD, 16},
 };
 
 #define BYTE_PER_LINE  8
@@ -471,26 +538,27 @@ static void cyapa_bl_disable_irq(struct cyapa *cyapa)
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 }
 
-static s32 cyapa_reg_read_byte(struct cyapa *cyapa, u8 reg)
+static s32 cyapa_i2c_reg_read_byte(struct cyapa *cyapa, u8 reg)
 {
 	return i2c_smbus_read_byte_data(cyapa->client, reg);
 }
 
 /*
- * cyapa_reg_write_byte - write one byte to i2c register map.
+ * cyapa_i2c_reg_write_byte - write one byte to i2c register map.
  * @cyapa - private data structure of the trackpad driver.
  * @reg - the offset value of the i2c register map from offset 0.
  * @val - the value should be written to the register map.
  *
  * This function returns negative errno, else zero on success.
  */
-static s32 cyapa_reg_write_byte(struct cyapa *cyapa, u8 reg, u8 val)
+static s32 cyapa_i2c_reg_write_byte(struct cyapa *cyapa, u8 reg, u8 val)
 {
 	return i2c_smbus_write_byte_data(cyapa->client, reg, val);
 }
 
 /*
- * cyapa_reg_read_block - read a block of data from trackpad registers.
+ * cyapa_i2c_reg_read_block - read a block of data from trackpad registers
+ *      using i2c protocol.
  * @cyapa - private data structure of trackpad driver.
  * @reg - register at which to start reading.
  * @length - length of block to read, in bytes.
@@ -500,8 +568,8 @@ static s32 cyapa_reg_write_byte(struct cyapa *cyapa, u8 reg, u8 val)
  *
  * Note: The trackpad register block is 256 bytes.
  */
-static ssize_t cyapa_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
-				    u8 *values)
+static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
+					u8 *values)
 {
 	struct device *dev = &cyapa->client->dev;
 	ssize_t ret;
@@ -516,7 +584,8 @@ static ssize_t cyapa_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 }
 
 /*
- * cyapa_reg_write_block - write a block of data to trackpad registers.
+ * cyapa_i2c_reg_write_block - write a block of data to trackpad registers
+ *      using i2c protocol.
  * @cyapa - private data structure of trackpad driver.
  * @reg - register at which to start writing.
  * @length - length of block to write, in bytes.
@@ -526,8 +595,8 @@ static ssize_t cyapa_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
  *
  * Note: The trackpad register block is 256 bytes.
  */
-static ssize_t cyapa_reg_write_block(struct cyapa *cyapa, u8 reg,
-				     size_t len, const u8 *values)
+static ssize_t cyapa_i2c_reg_write_block(struct cyapa *cyapa, u8 reg,
+					 size_t len, const u8 *values)
 {
 	struct device *dev = &cyapa->client->dev;
 	ssize_t ret;
@@ -536,6 +605,135 @@ static ssize_t cyapa_reg_write_block(struct cyapa *cyapa, u8 reg,
 	cyapa_dump_data(cyapa, len, values);
 
 	ret = i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
+	return (ret == 0) ? len : ret;
+}
+
+static s32 cyapa_smbus_reg_read_byte(struct cyapa *cyapa, u8 cmd)
+{
+	u8 smbus_cmd = SMBUS_ENCODE_RW(cmd, SMBUS_READ);
+	return i2c_smbus_read_byte_data(cyapa->client, smbus_cmd);
+}
+
+/*
+ * cyapa_smbus_reg_write_byte - write one byte to i2c register map.
+ * @cyapa - private data structure of the trackpad driver.
+ * @cmd - the offset value of the i2c register map from offset 0.
+ * @val - the value should be written to the register map.
+ *
+ * This function returns negative errno, else zero on success.
+ */
+static s32 cyapa_smbus_reg_write_byte(struct cyapa *cyapa, u8 cmd, u8 val)
+{
+	u8 smbus_cmd = SMBUS_ENCODE_RW(cmd, SMBUS_WRITE);
+	return i2c_smbus_write_byte_data(cyapa->client, smbus_cmd, val);
+}
+
+/*
+ * cyapa_smbus_reg_read_block - read a block data from trackpad
+ *      i2c register map.
+ * @cyapa - private data structure of the trackpad driver.
+ * @cmd - the offset value of the i2c register map from offset 0.
+ * @length - length of the block to be read in bytes.
+ * @values - pointer to the buffer that used to store register block
+ *           values read.
+ *
+ * Returns negative errno, else the number of bytes written.
+ *
+ * Note:
+ * In trackpad device, the memory block allocated for I2C register map
+ * is 256 bytes, so the max read block for I2C bus is 256 bytes.
+ */
+static ssize_t cyapa_smbus_reg_read_block(struct cyapa *cyapa, u8 cmd, int len,
+				      u8 *values)
+{
+	ssize_t ret;
+	u8 index;
+	u8 smbus_cmd;
+	u8 *buf;
+	u8 smbus_buf[I2C_SMBUS_BLOCK_MAX + 1];
+	struct i2c_client *client = cyapa->client;
+
+	if (!(SMBUS_BYTE_BLOCK_CMD_MASK & cmd))
+		return -EINVAL;
+
+	if (SMBUS_GROUP_BLOCK_CMD_MASK & cmd) {
+		/* read specific block registers command. */
+		smbus_cmd = SMBUS_ENCODE_RW(cmd, SMBUS_READ);
+		ret = i2c_smbus_read_i2c_block_data(client, smbus_cmd, len+1,
+						    smbus_buf);
+		memcpy(values, &smbus_buf[1], smbus_buf[0]);
+		goto out;
+	}
+
+	for (index = 0; index < ((len / I2C_SMBUS_BLOCK_MAX) + 1); index++) {
+		smbus_cmd = SMBUS_ENCODE_IDX(cmd, index);
+		smbus_cmd = SMBUS_ENCODE_RW(smbus_cmd, SMBUS_READ);
+		buf = values + I2C_SMBUS_BLOCK_MAX * index;
+		ret = i2c_smbus_read_block_data(client, smbus_cmd, buf);
+		if (ret < 0)
+			goto out;
+	}
+
+out:
+	if (ret > 0) {
+		dev_dbg(dev, "read block reg: 0x%02x length: %d\n", reg, len);
+		cyapa_dump_data(cyapa, len, values);
+	}
+	return (ret > 0) ? len : ret;
+}
+
+/*
+ * cyapa_smbus_reg_write_block - write a block data to trackpad
+ *      i2c register map.
+ * @cyapa - private data structure of the trackpad driver.
+ * @cmd - the offset value of the i2c register map from offset 0.
+ * @length - length of the block to be written in bytes.
+ * @values - pointer to the block data buffur that will be written.
+ *
+ * Returns negative errno, else the number of bytes written.
+ *
+ * Note:
+ * In trackpad device, the memory block allocated for I2C register map
+ * is 256 bytes, so the max write block for I2C bus is 256 bytes.
+ */
+static ssize_t cyapa_smbus_reg_write_block(struct cyapa *cyapa, u8 cmd,
+					   ssize_t len, u8 *values)
+{
+	ssize_t ret;
+	u8 length;
+	u8 index;
+	u8 smbus_cmd;
+	u8 *buf;
+	struct i2c_client *client = cyapa->client;
+
+	if (!(SMBUS_BYTE_BLOCK_CMD_MASK & cmd))
+		return -EINVAL;
+
+	dev_dbg(dev, "write block cmd: 0x%02x length: %d\n", cmd, len);
+	cyapa_dump_data(cyapa, len, (void *)values);
+
+	if (SMBUS_GROUP_BLOCK_CMD_MASK & cmd) {
+		/* write specific block registers command. */
+		smbus_cmd = SMBUS_ENCODE_RW(cmd, SMBUS_WRITE);
+		ret = i2c_smbus_write_i2c_block_data(client, smbus_cmd, len,
+						     values);
+		goto out;
+	}
+
+	for (index = 0; index < ((len / I2C_SMBUS_BLOCK_MAX) + 1); index++) {
+		smbus_cmd = SMBUS_ENCODE_IDX(cmd, index);
+		smbus_cmd = SMBUS_ENCODE_RW(smbus_cmd, SMBUS_WRITE);
+		buf = values + I2C_SMBUS_BLOCK_MAX * index;
+		length = len - I2C_SMBUS_BLOCK_MAX * index;
+		length = (length > I2C_SMBUS_BLOCK_MAX) ? I2C_SMBUS_BLOCK_MAX
+							: length;
+		ret = i2c_smbus_write_i2c_block_data(client, smbus_cmd, length,
+						     buf);
+		if (ret < 0)
+			goto out;
+	}
+
+out:
 	return (ret == 0) ? len : ret;
 }
 
@@ -548,7 +746,10 @@ static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
 		return -EINVAL;
 	cmd = cyapa->cmds[cmd_idx].cmd;
 
-	ret = cyapa_reg_read_byte(cyapa, cmd);
+	if (cyapa->smbus)
+		ret = cyapa_smbus_reg_read_byte(cyapa, cmd);
+	else
+		ret = cyapa_i2c_reg_read_byte(cyapa, cmd);
 
 	return ret;
 }
@@ -562,7 +763,10 @@ static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
 		return -EINVAL;
 	cmd = cyapa->cmds[cmd_idx].cmd;
 
-	ret = cyapa_reg_write_byte(cyapa, cmd, value);
+	if (cyapa->smbus)
+		ret = cyapa_smbus_reg_write_byte(cyapa, cmd, value);
+	else
+		ret = cyapa_i2c_reg_write_byte(cyapa, cmd, value);
 
 	return ret;
 }
@@ -580,7 +784,10 @@ static s32 cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, int length,
 	len = cyapa->cmds[cmd_idx].len;
 	len = length > len ? len : length;
 
-	ret = cyapa_reg_read_block(cyapa, cmd, length, values);
+	if (cyapa->smbus)
+		ret = cyapa_smbus_reg_read_block(cyapa, cmd, length, values);
+	else
+		ret = cyapa_i2c_reg_read_block(cyapa, cmd, length, values);
 
 	return ret;
 }
@@ -598,7 +805,10 @@ static s32 cyapa_write_block(struct cyapa *cyapa, u8 cmd_idx, int length,
 	len = cyapa->cmds[cmd_idx].len;
 	len = length > len ? len : length;
 
-	ret = cyapa_reg_write_block(cyapa, cmd, length, values);
+	if (cyapa->smbus)
+		ret = cyapa_smbus_reg_write_block(cyapa, cmd, length, values);
+	else
+		ret = cyapa_i2c_reg_write_block(cyapa, cmd, length, values);
 
 	return ret;
 }
@@ -733,7 +943,8 @@ static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 	if (ret < 0)
 		return ret;
 
-	ret = cyapa_reg_read_block(cyapa, (u16)reg_offset, reg_len, reg_buf);
+	ret = cyapa_i2c_reg_read_block(cyapa, (u16)reg_offset, reg_len,
+				       reg_buf);
 	if (ret < 0) {
 		dev_err(dev, "I2C read FAILED.\n");
 		return ret;
@@ -769,7 +980,7 @@ static ssize_t cyapa_misc_write(struct file *file, const char __user *usr_buf,
 	if (copy_from_user(reg_buf, usr_buf, (int)count))
 		return -EINVAL;
 
-	ret = cyapa_reg_write_block(cyapa,
+	ret = cyapa_i2c_reg_write_block(cyapa,
 					(u16)reg_offset,
 					(int)count,
 					reg_buf);
@@ -871,7 +1082,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 	case CYAPA_CMD_IDLE_TO_ACTIVE:
 		cyapa_bl_disable_irq(cyapa);
 		/* send switch to active command. */
-		ret = cyapa_reg_write_block(cyapa, 0,
+		ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_switch_active), bl_switch_active);
 		if (ret != sizeof(bl_switch_active)) {
 			dev_err(dev, "send active switch cmd failed, %d\n",
@@ -883,7 +1094,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 	case CYAPA_CMD_ACTIVE_TO_IDLE:
 		cyapa_bl_disable_irq(cyapa);
 		/* send switch to idle command.*/
-		ret = cyapa_reg_write_block(cyapa, 0,
+		ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_switch_idle), bl_switch_idle);
 		if (ret != sizeof(bl_switch_idle)) {
 			dev_err(dev, "send idle switch cmd failed, %d\n",
@@ -894,7 +1105,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 
 	case CYAPA_CMD_IDLE_TO_APP:
 		/* send command switch operational mode.*/
-		ret = cyapa_reg_write_block(cyapa, 0,
+		ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_app_launch), bl_app_launch);
 		if (ret != sizeof(bl_app_launch)) {
 			dev_err(dev, "send applaunch cmd failed, %d\n",
@@ -1196,7 +1407,17 @@ static const struct attribute_group cyapa_sysfs_group = {
 */
 static void cyapa_update_protocol(struct cyapa *cyapa)
 {
-	if (cyapa->pdata->gen == CYAPA_GEN2) {
+	/*
+	 * Current smbus protocol not supported in bootloader mode.
+	 * So check if running in bootloader mode, not use smbus protocol
+	 * though smbus protocol supported flag is set.
+	 */
+	cyapa->smbus = cyapa->pdata->smbus;
+	if (cyapa->smbus) {
+		cyapa->cmds = cyapa_smbus_cmds;
+		return;
+	}
+	if (!cyapa->smbus && cyapa->pdata->gen == CYAPA_GEN2) {
 		cyapa->data_base_offset = GEN2_REG_OFFSET_DATA_BASE;
 		cyapa->control_base_offset = GEN2_REG_OFFSET_CONTROL_BASE;
 		cyapa->command_base_offset = GEN2_REG_OFFSET_COMMAND_BASE;
@@ -1328,7 +1549,7 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 	/* query data is supported only in GEN2 or later firmware protocol. */
-	if (cyapa->pdata->gen == CYAPA_GEN2)
+	if (!cyapa->smbus && cyapa->pdata->gen == CYAPA_GEN2)
 		query_bytes = GEN2_QUERY_DATA_SIZE;
 	else
 		query_bytes = GEN3_QUERY_DATA_SIZE;
@@ -1361,7 +1582,7 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 	cyapa->hw_maj_ver = query_data[17];
 	cyapa->hw_min_ver = query_data[18];
 
-	if (cyapa->pdata->gen == CYAPA_GEN2) {
+	if (!cyapa->smbus && cyapa->pdata->gen == CYAPA_GEN2) {
 		for (i = 0; i < 13; i++)
 			cyapa->capability[i] = query_data[19+i];
 
@@ -1408,7 +1629,7 @@ static int cyapa_reconfig(struct cyapa *cyapa, int boot)
 	 */
 	if (cyapa_determine_firmware_gen(cyapa) < 0)
 		return -EINVAL;
-	if (cyapa->pdata->gen < CYAPA_GEN2) {
+	if (!cyapa->smbus && cyapa->pdata->gen < CYAPA_GEN2) {
 		dev_err(dev, "unsupported firmware protocol version (%d).\n",
 			cyapa->pdata->gen);
 		return -EINVAL;
@@ -1660,7 +1881,7 @@ static void cyapa_send_mta_event(struct cyapa *cyapa,
 static int cyapa_handle_input_report_data(struct cyapa *cyapa,
 		struct cyapa_report_data *report_data)
 {
-	if (cyapa->pdata->gen > CYAPA_GEN2)
+	if (cyapa->smbus || cyapa->pdata->gen > CYAPA_GEN2)
 		cyapa_send_mtb_event(cyapa, report_data);
 	else
 		cyapa_send_mta_event(cyapa, report_data);
@@ -1680,7 +1901,7 @@ static bool cyapa_get_input(struct cyapa *cyapa)
 	/* read register data from trackpad. */
 	gen2_data = &reg_data.gen2_data;
 	gen3_data = &reg_data.gen3_data;
-	if (cyapa->pdata->gen == CYAPA_GEN2)
+	if (!cyapa->smbus && cyapa->pdata->gen == CYAPA_GEN2)
 		read_length = (int)sizeof(struct cyapa_reg_data_gen2);
 	else
 		read_length = (int)sizeof(struct cyapa_reg_data_gen3);
@@ -1696,7 +1917,7 @@ static bool cyapa_get_input(struct cyapa *cyapa)
 		return false;
 
 	/* process and parse raw data read from Trackpad. */
-	if (cyapa->pdata->gen == CYAPA_GEN2)
+	if (!cyapa->smbus && cyapa->pdata->gen == CYAPA_GEN2)
 		cyapa_parse_gen2_data(cyapa, gen2_data, &report_data);
 	else
 		cyapa_parse_gen3_data(cyapa, gen3_data, &report_data);
@@ -1840,7 +2061,7 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	input_set_abs_params(input, ABS_MT_POSITION_X, 0, cyapa->max_abs_x, 0, 0);
 	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, cyapa->max_abs_y, 0, 0);
 	input_set_abs_params(input, ABS_MT_PRESSURE, 0, 255, 0, 0);
-	if (cyapa->pdata->gen > CYAPA_GEN2) {
+	if (cyapa->smbus || cyapa->pdata->gen > CYAPA_GEN2) {
 		ret = input_mt_init_slots(input, CYAPA_MAX_MT_SLOTS);
 		if (ret < 0)
 			return ret;
@@ -1885,6 +2106,13 @@ static int cyapa_check_exit_bootloader(struct cyapa *cyapa)
 	unsigned long flags;
 	struct cyapa_trackpad_run_mode run_mode;
 
+	if (cyapa->smbus) {
+		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
+		cyapa->fw_work_mode = CYAPA_STREAM_MODE;
+		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
+		return 0;
+	}
+
 	do {
 		if ((cyapa_get_trackpad_run_mode(cyapa, &run_mode) < 0) &&
 			(tries > 0)) {
@@ -1903,7 +2131,7 @@ static int cyapa_check_exit_bootloader(struct cyapa *cyapa)
 			(run_mode.bootloader_state ==
 				CYAPA_BOOTLOADER_ACTIVE_STATE)) {
 			/* bootloader active state. */
-			ret = cyapa_reg_write_block(cyapa, 0,
+			ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_switch_idle), bl_switch_idle);
 
 			if (ret != sizeof(bl_switch_idle))
@@ -1918,7 +2146,7 @@ static int cyapa_check_exit_bootloader(struct cyapa *cyapa)
 			(run_mode.bootloader_state ==
 				CYAPA_BOOTLOADER_IDLE_STATE)) {
 			/* send command switch to operational mode. */
-			ret = cyapa_reg_write_block(cyapa, 0,
+			ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_app_launch), bl_app_launch);
 
 			if (ret != sizeof(bl_app_launch))
@@ -1942,11 +2170,11 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 	u8 power;
 	int tries = 3;
 
-	power = cyapa_reg_read_byte(cyapa, REG_OFFSET_POWER_MODE);
+	power = cyapa_i2c_reg_read_byte(cyapa, REG_OFFSET_POWER_MODE);
 	power &= ~OP_POWER_MODE_MASK;
 	power |= ((power_mode << OP_POWER_MODE_SHIFT) & OP_POWER_MODE_MASK);
 	do {
-		ret = cyapa_reg_write_byte(cyapa,
+		ret = cyapa_i2c_reg_write_byte(cyapa,
 				REG_OFFSET_POWER_MODE, power);
 		/* sleep at least 10 ms. */
 		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);

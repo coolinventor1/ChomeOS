@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//uCY\u003d",
+        "filename": "chromeos/config/config.common.chromeos",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-24T20:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//uGQ\u003d",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//uGE\u003d",
         "filename": "chromeos/drivers/fsm/Kconfig",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//uCA\u003d",
+        "filename": "chromeos/drivers/fsm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-24T20:56:07Z",
+      "side": 1,
+      "message": "There are benefits of keeping the chromeos changes in one place .. but either way is fine with me.",
+      "parentUuid": "AAAAFn//uGE\u003d",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//uF8\u003d",
         "filename": "chromeos/drivers/fsm/Kconfig",
         "patchSetId": 1
@@ -71,6 +107,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//uB8\u003d",
+        "filename": "chromeos/drivers/fsm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-24T20:56:07Z",
+      "side": 1,
+      "message": "Changed wording",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//uE8\u003d",
         "filename": "chromeos/drivers/fsm/chrome_fsm.c",
         "patchSetId": 1
@@ -82,6 +135,24 @@
       "writtenOn": "2011-10-24T19:56:22Z",
       "side": 1,
       "message": "2011?",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//uBs\u003d",
+        "filename": "chromeos/drivers/fsm/chrome_fsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-24T20:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//uE8\u003d",
       "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

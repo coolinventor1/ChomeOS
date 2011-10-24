@@ -1,0 +1,4 @@
+config CHROMEOS_KITCHENSINK
+	tristate "Chrome OS policy Module"
+	help
+	This module adds policy hooks for Chrome OS.

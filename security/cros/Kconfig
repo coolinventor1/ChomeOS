@@ -1,0 +1,6 @@
+config SECURITY_CROS
+	tristate "Chrome OS policy Module"
+	depends on SECURITY
+	default n
+	help
+	This module adds policy hooks for Chrome OS.

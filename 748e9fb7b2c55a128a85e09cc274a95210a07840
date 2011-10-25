@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//tkg\u003d",
+        "filename": "security/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-10-25T18:04:41Z",
+      "side": 1,
+      "message": "I would expect an addition here as well, to join the list of other LSMs.\n\n    default DEFAULT_SECURITY_CROS if SECURITY_CROS\n...\n    config DEFAULT_SECURITY_CROS\n        bool \"ChromeOS\" if SECURITY_CROS\u003dy",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tkc\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-10-25T18:04:41Z",
+      "side": 1,
+      "message": "The name here, in the missing Kconfig section I suggested, and the in the printks should all mostly match to avoid confusion. \"ChromeOS\" seems a bit generic, and I\u0027m not sure what \"FSM\" is intended to mean. \"ChromeOS LSM\" might work for the printks, and \"ChromeOS\" for the security_operations and Kconfig. I\u0027m open to suggestions, but I\u0027d like to see the name the same across all the places it might show up.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

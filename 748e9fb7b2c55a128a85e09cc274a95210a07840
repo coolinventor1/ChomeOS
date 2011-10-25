@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//tZg\u003d",
+        "filename": "security/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-10-25T19:54:32Z",
+      "side": 1,
+      "message": "Ah! You\u0027re totally right. I overlooked that you\u0027re not making a call to security_module_enable(). This is required for an upstream LSM.\n\nIf we\u0027re planning to never upstream it, I guess we can ignore the Kconfig selection and the calling of security_module_enable(). I think it would be nice to try to place nice with the other LSMs as much as possible, but I would defer to other opinion on this.",
+      "parentUuid": "AAAAFn//tbs\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tkc\u003d",
         "filename": "security/cros/chrome_fsm.c",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I am open to all name changes (Also I have to say I really liked Will\u0027s kitchensink).\n\nSo you are suggesting:\n\nSECURITY_CHROMEOS for kconfig\n\"CromeOS\" for security operations\n\"CromeOS LSM\" for panic / printk \n\nEveryone ok with these changes?",
       "parentUuid": "AAAAFn//tkc\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tZk\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-10-25T19:54:32Z",
+      "side": 1,
+      "message": "That would work for me. Will?",
+      "parentUuid": "AAAAFn//tbw\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

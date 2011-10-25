@@ -176,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//t/I\u003d",
+        "filename": "chromeos/drivers/fsm/chrome_fsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-25T15:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//uCk\u003d",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//uB4\u003d",
         "filename": "chromeos/drivers/fsm/chrome_fsm.c",
         "patchSetId": 1
@@ -187,6 +205,24 @@
       "writtenOn": "2011-10-24T20:53:46Z",
       "side": 1,
       "message": "Given that the kernel can only have 1 LSM enabled at a time, I would actually be curious about adding this to Yama instead of building a separate LSM. I don\u0027t feel too strongly about merging them, but I\u0027d like to get Yama into ChromeOS as well, and it\u0027d be nice to dodge the \"LSM stacking\" problem a little while longer if we can.\n\nhttp://kernel.ubuntu.com/git?p\u003dkees/linux-2.6.git;a\u003dshortlog;h\u003drefs/heads/yama",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//t+s\u003d",
+        "filename": "chromeos/drivers/fsm/chrome_fsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-25T15:09:10Z",
+      "side": 1,
+      "message": "I believe on the long run we need a rule based security module that can be configured from user space. (Similar to configuring a firewall).\nOtherwise I just don\u0027t see how we would upstream the changes required for a chromeos tailored security.\nAnd yes - adding this to an existing framework sounds like a good idea.",
+      "parentUuid": "AAAAFn//uB4\u003d",
       "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -210,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//t/Q\u003d",
+        "filename": "chromeos/drivers/fsm/chrome_fsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-25T15:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//uCQ\u003d",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//uCM\u003d",
         "filename": "chromeos/drivers/fsm/chrome_fsm.c",
         "patchSetId": 1
@@ -221,6 +275,24 @@
       "writtenOn": "2011-10-24T20:53:46Z",
       "side": 1,
       "message": "I would actually panic() instead of a printk. An LSM failing to initialize is a seriously unexpected situation, and may put a system at risk if it was built in, but fails to start.",
+      "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//t/M\u003d",
+        "filename": "chromeos/drivers/fsm/chrome_fsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-25T15:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//uCM\u003d",
       "revId": "c19f0d889665a079c957a8f06761061544ed22f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

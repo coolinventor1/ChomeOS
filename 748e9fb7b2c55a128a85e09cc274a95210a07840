@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAFn//tXo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "Our kernel patch subject is usually on the form:\n\nCHROMIUM: \u003csubsystem\u003e: \u003cfoo\u003e, so:\n\nCHROMIUM: security: initial chromeos security module\n\nwould be appropriate here.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tXk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "These two lines should go between the main description and the S-o-b/C-I.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tkg\u003d",
         "filename": "security/Kconfig",
         "patchSetId": 4
@@ -49,6 +83,108 @@
       "side": 1,
       "message": "Ah! You\u0027re totally right. I overlooked that you\u0027re not making a call to security_module_enable(). This is required for an upstream LSM.\n\nIf we\u0027re planning to never upstream it, I guess we can ignore the Kconfig selection and the calling of security_module_enable(). I think it would be nice to try to place nice with the other LSMs as much as possible, but I would defer to other opinion on this.",
       "parentUuid": "AAAAFn//tbs\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tXs\u003d",
+        "filename": "security/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "Extra blank line added here",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tX0\u003d",
+        "filename": "security/cros/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "default n is the default, no need to specify it.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tXw\u003d",
+        "filename": "security/cros/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "A little more descriptive help would be useful. What does it do?",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tYA\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "Actually, while we are using this boiler plate for all original code in Chromium{,OS}, it doesn\u0027t make sense to use it in the kernel. When you upstream, you need to put Google copyright on it, since \"The Chromium OS Authors\" don\u0027t exist outside of the project. Also, you should have a GPL v2 header, not BSD.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tX8\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "This is C, not lisp. :) Not a single one of these parens are needed.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//tX4\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-25T20:35:35Z",
+      "side": 1,
+      "message": "should be static as well",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

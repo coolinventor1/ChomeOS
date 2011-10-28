@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///VQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tXo\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tXk\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2011-10-25T20:35:35Z",
       "side": 1,
       "message": "These two lines should go between the main description and the S-o-b/C-I.",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///VM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tXk\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///VI\u003d",
+        "filename": "security/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tZg\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tXs\u003d",
         "filename": "security/Makefile",
         "patchSetId": 4
@@ -100,6 +154,24 @@
       "writtenOn": "2011-10-25T20:35:35Z",
       "side": 1,
       "message": "Extra blank line added here",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///VA\u003d",
+        "filename": "security/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tXs\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -123,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///U8\u003d",
+        "filename": "security/cros/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tX0\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tXw\u003d",
         "filename": "security/cros/Kconfig",
         "patchSetId": 4
@@ -134,6 +224,24 @@
       "writtenOn": "2011-10-25T20:35:35Z",
       "side": 1,
       "message": "A little more descriptive help would be useful. What does it do?",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///Uk\u003d",
+        "filename": "security/cros/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "I expect lots of functionality to be added here soon so this may not be the place.\nAny suggestion where to add a small documentation file?\nREADME in the source directory?",
+      "parentUuid": "AAAAFn//tXw\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///Uc\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tYA\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tX8\u003d",
         "filename": "security/cros/chrome_fsm.c",
         "patchSetId": 4
@@ -174,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///UI\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "haha - yeah - my optical pre-processing can detect inside/outside but does not do operator precedence :-)\nBut yeah I know there are not a lot of people loving parentheses.\n\n(Done)",
+      "parentUuid": "AAAAFn//tX8\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//tX4\u003d",
         "filename": "security/cros/chrome_fsm.c",
         "patchSetId": 4
@@ -185,6 +329,24 @@
       "writtenOn": "2011-10-25T20:35:35Z",
       "side": 1,
       "message": "should be static as well",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///UE\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAFn//tX4\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -238,6 +400,24 @@
       "side": 1,
       "message": "That would work for me. Will?",
       "parentUuid": "AAAAFn//tbw\u003d",
+      "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///T8\u003d",
+        "filename": "security/cros/chrome_fsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T16:31:21Z",
+      "side": 1,
+      "message": "OK - went with the chromium naming flavor - (not lsm as someone (msb?)  complaint about if being redundant)",
+      "parentUuid": "AAAAFn//tZk\u003d",
       "revId": "748e9fb7b2c55a128a85e09cc274a95210a07840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

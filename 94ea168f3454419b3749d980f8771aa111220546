@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///NE\u003d",
+        "filename": "chromeos/config/config.common.chromeos",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T22:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH///R0\u003d",
+      "revId": "94ea168f3454419b3749d980f8771aa111220546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH///Rk\u003d",
         "filename": "security/Kconfig",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2011-10-28T17:19:26Z",
       "side": 1,
       "message": "This is \"ChromiumOS\" here and \"Chromium OS\" in the error message code. It looks like the official name has the space in it, so probably change it here to match the error message.",
+      "revId": "94ea168f3454419b3749d980f8771aa111220546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///Mw\u003d",
+        "filename": "security/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T22:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH///Rk\u003d",
       "revId": "94ea168f3454419b3749d980f8771aa111220546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH///CQ\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T22:14:42Z",
+      "side": 1,
+      "message": "How about ( pid, procname, device) for now?\nWhile I do want to add functionality to convert a path back to a  string eventually ( for policy enforcement) such a change would significantly increase the risk of this patch and would require a much longer soaking  / testing time.",
+      "parentUuid": "AAAAGH///R8\u003d",
+      "revId": "94ea168f3454419b3749d980f8771aa111220546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH///SA\u003d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2011-10-28T17:19:26Z",
       "side": 1,
       "message": "Typo (chromumos -\u003e chromiumos)",
+      "revId": "94ea168f3454419b3749d980f8771aa111220546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH///LA\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-10-28T22:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH///SA\u003d",
       "revId": "94ea168f3454419b3749d980f8771aa111220546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1323,11 +1323,13 @@ static int hid_suspend(struct usb_interface *intf, pm_message_t message)
 			if (status < 0)
 				return status;
 		}
+
+		if (usbhid_wait_io(hid) < 0)
+			return -EIO;
+
 		spin_lock_irq(&usbhid->lock);
 		set_bit(HID_REPORTED_IDLE, &usbhid->iofl);
 		spin_unlock_irq(&usbhid->lock);
-		if (usbhid_wait_io(hid) < 0)
-			return -EIO;
 	}
 
 	if (!ignoreled && (message.event & PM_EVENT_AUTO)) {

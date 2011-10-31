@@ -255,7 +255,7 @@ struct cyapa {
 	/* synchronize access to dwork. */
 	spinlock_t lock;
 	int irq;
-	struct cyapa_cmd_len *cmds;
+	const struct cyapa_cmd_len *cmds;
 
 	struct cyapa_platform_data *pdata;
 
@@ -450,6 +450,42 @@ static ssize_t cyapa_reg_write_block(struct cyapa *cyapa, u8 reg,
 	return (ret == 0) ? len : ret;
 }
 
+static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
+{
+	u8 cmd;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	return cyapa_reg_read_byte(cyapa, cmd);
+}
+
+static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
+{
+	u8 cmd;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	return cyapa_reg_write_byte(cyapa, cmd, value);
+}
+
+static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
+{
+	u8 cmd;
+	size_t len;
+
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	len = cyapa->cmds[cmd_idx].len;
+
+	return cyapa_reg_read_block(cyapa, cmd, len, values);
+}
+
+static ssize_t cyapa_write_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
+{
+	u8 cmd;
+	size_t len;
+
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	len = cyapa->cmds[cmd_idx].len;
+
+	return cyapa_reg_write_block(cyapa, cmd, len, values);
+}
+
 
 /*
  **************************************************************
@@ -640,7 +676,12 @@ int cyapa_get_trackpad_run_mode(struct cyapa *cyapa,
 
 	do {
 		/* get trackpad status. */
-		ret = cyapa_reg_read_block(cyapa, 0, BL_HEAD_BYTES, status);
+		if (cyapa->fw_work_mode == CYAPA_STREAM_MODE)
+			ret = cyapa_read_block(cyapa, CYAPA_CMD_BLK_HEAD,
+					       status);
+		else
+			ret = cyapa_read_block(cyapa, CYAPA_CMD_BL_HEAD,
+					       status);
 		if ((ret != BL_HEAD_BYTES) && (tries > 0)) {
 			/*
 			 * maybe, firmware is switching its states,
@@ -703,8 +744,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 		/* do reset operation to switch to bootloader idle mode. */
 		cyapa_bl_disable_irq(cyapa);
 
-		ret = cyapa_reg_write_byte(cyapa, CYAPA_OFFSET_SOFT_RESET,
-					   0x01);
+		ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, 0x01);
 		if (ret < 0) {
 			dev_err(dev, "send firmware reset cmd failed, %d\n",
 				ret);
@@ -1046,19 +1086,18 @@ static void cyapa_update_protocol(struct cyapa *cyapa)
  * and use it to verify trackpad firmware protocol
  * is consistent with platform data setting or not.
  */
-static int cyapa_get_and_verify_firmware(struct cyapa *cyapa, u8 *query_data,
-					 unsigned short offset, int length)
+static int cyapa_get_and_verify_firmware(struct cyapa *cyapa, u8 cmd_idx,
+					 u8 *query_data)
 {
 	int loop = 20;
+	size_t len;
 	int ret_read_size;
 	char unique_str[] = "CYTRA";
 
+	len = cyapa->cmds[cmd_idx].len;
 	while (loop--) {
-		ret_read_size = cyapa_reg_read_block(cyapa,
-				offset,
-				length,
-				query_data);
-		if (ret_read_size == length)
+		ret_read_size = cyapa_read_block(cyapa, cmd_idx, query_data);
+		if (ret_read_size == len)
 			break;
 
 		/*
@@ -1071,7 +1110,7 @@ static int cyapa_get_and_verify_firmware(struct cyapa *cyapa, u8 *query_data,
 		msleep(250);
 	}
 	if (loop < 0)
-		return -EIO;  /* i2c bus operation error. */
+		return -EIO;  /* bus operation error. */
 
 	if (strncmp(query_data, unique_str, strlen(unique_str)) == 0)
 		return 1;  /* read and verify firmware successfully. */
@@ -1093,10 +1132,10 @@ static int cyapa_determine_firmware_gen(struct cyapa *cyapa)
 	}
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
-	/* determine firmware protocol consistent with driver setting. */
-	ret = cyapa_get_and_verify_firmware(cyapa, query_data,
-					    REG_OFFSET_QUERY_BASE,
-					    PRODUCT_ID_SIZE);
+	/* determine if the fw protocol is consistent with driver setting. */
+	ret = cyapa_get_and_verify_firmware(cyapa, CYAPA_CMD_BLK_PRODUCT_ID,
+					    query_data);
+
 	/*
 	 * If current firmware protocol could be read, return 0.
 	 * Even if it is not gen3, we still return 0.
@@ -1124,8 +1163,9 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 	}
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
-	ret_read_size = cyapa_reg_read_block(cyapa, REG_OFFSET_QUERY_BASE,
-					     QUERY_DATA_SIZE, query_data);
+	ret_read_size = cyapa_read_block(cyapa,
+					 CYAPA_CMD_GROUP_QUERY,
+					 query_data);
 	if (ret_read_size < 0)
 		return ret_read_size;
 
@@ -1331,11 +1371,9 @@ static bool cyapa_get_input(struct cyapa *cyapa)
 	struct cyapa_reg_data reg_data;
 	struct cyapa_report_data report_data;
 
-	/* read register data from trackpad. */
-	ret_read_size = cyapa_reg_read_block(cyapa,
-					DATA_REG_START_OFFSET,
-					sizeof(struct cyapa_reg_data),
-					(u8 *)&reg_data);
+	ret_read_size = cyapa_read_block(cyapa,
+					 CYAPA_CMD_GROUP_DATA,
+					 (u8 *)&reg_data);
 	if (ret_read_size < 0)
 		return false;
 

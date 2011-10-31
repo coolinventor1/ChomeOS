@@ -539,6 +539,70 @@ static ssize_t cyapa_reg_write_block(struct cyapa *cyapa, u8 reg,
 	return (ret == 0) ? len : ret;
 }
 
+static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
+{
+	int ret;
+	u8 cmd;
+
+	if (cmd_idx >= MAX_CYAPA_CMD_IDX)
+		return -EINVAL;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+
+	ret = cyapa_reg_read_byte(cyapa, cmd);
+
+	return ret;
+}
+
+static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
+{
+	int ret;
+	u8 cmd;
+
+	if (cmd_idx >= MAX_CYAPA_CMD_IDX)
+		return -EINVAL;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+
+	ret = cyapa_reg_write_byte(cyapa, cmd, value);
+
+	return ret;
+}
+
+static s32 cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, int length,
+			    u8 *values)
+{
+	int ret;
+	u8 cmd;
+	u8 len;
+
+	if (cmd_idx >= MAX_CYAPA_CMD_IDX)
+		return -EINVAL;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	len = cyapa->cmds[cmd_idx].len;
+	len = length > len ? len : length;
+
+	ret = cyapa_reg_read_block(cyapa, cmd, length, values);
+
+	return ret;
+}
+
+static s32 cyapa_write_block(struct cyapa *cyapa, u8 cmd_idx, int length,
+			     u8 *values)
+{
+	int ret;
+	u8 cmd;
+	u8 len;
+
+	if (cmd_idx >= MAX_CYAPA_CMD_IDX)
+		return -EINVAL;
+	cmd = cyapa->cmds[cmd_idx].cmd;
+	len = cyapa->cmds[cmd_idx].len;
+	len = length > len ? len : length;
+
+	ret = cyapa_reg_write_block(cyapa, cmd, length, values);
+
+	return ret;
+}
+
 
 /*
  **************************************************************
@@ -729,7 +793,12 @@ int cyapa_get_trackpad_run_mode(struct cyapa *cyapa,
 
 	do {
 		/* get trackpad status. */
-		ret = cyapa_reg_read_block(cyapa, 0, BL_HEAD_BYTES, status);
+		if (cyapa->fw_work_mode == CYAPA_STREAM_MODE)
+			ret = cyapa_read_block(cyapa, CYAPA_CMD_IDX_BLK_HEAD,
+					       BL_HEAD_BYTES, status);
+		else
+			ret = cyapa_read_block(cyapa, CYAPA_CMD_IDX_BL_HEAD,
+					       BL_HEAD_BYTES, status);
 		if ((ret != BL_HEAD_BYTES) && (tries > 0)) {
 			/*
 			 * maybe, firmware is switching its states,
@@ -785,19 +854,12 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 	unsigned long flags;
 	unsigned short reset_offset;
 
-	if (cyapa->pdata->gen == CYAPA_GEN3)
-		reset_offset = CYAPA_GEN3_OFFSET_SOFT_RESET;
-	else if (cyapa->pdata->gen == CYAPA_GEN2)
-		reset_offset = CYAPA_GEN2_OFFSET_SOFT_RESET;
-	else
-		return -EINVAL;
-
 	switch (run_mode->rev_cmd) {
 	case CYAPA_CMD_APP_TO_IDLE:
 		/* do reset operation to switch to bootloader idle mode. */
 		cyapa_bl_disable_irq(cyapa);
 
-		ret = cyapa_reg_write_byte(cyapa, reset_offset, 0x01);
+		ret = cyapa_write_byte(cyapa, CYAPA_CMD_IDX_SOFT_RESET, 0x01);
 		if (ret < 0) {
 			dev_err(dev, "send firmware reset cmd failed, %d\n",
 				ret);
@@ -1155,15 +1217,15 @@ static void cyapa_update_protocol(struct cyapa *cyapa)
  * is consistent with platform data setting or not.
  */
 static int cyapa_get_and_verify_firmware(struct cyapa *cyapa, u8 *query_data,
-					 unsigned short offset, int length)
+					 int length)
 {
 	int loop = 20;
 	int ret_read_size;
 	char unique_str[] = "CYTRA";
 
 	while (loop--) {
-		ret_read_size = cyapa_reg_read_block(cyapa,
-				offset,
+		ret_read_size = cyapa_read_block(cyapa,
+				CYAPA_CMD_IDX_GROUP_QUERY,
 				length,
 				query_data);
 		if (ret_read_size == length)
@@ -1191,7 +1253,6 @@ static int cyapa_determine_firmware_gen(struct cyapa *cyapa)
 {
 	int ret;
 	unsigned long flags;
-	unsigned short offset;
 	u8 query_data[40];
 
 	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
@@ -1203,12 +1264,8 @@ static int cyapa_determine_firmware_gen(struct cyapa *cyapa)
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 	/* determine firmware protocol consistent with driver setting. */
-	if (cyapa->pdata->gen == CYAPA_GEN2)
-		offset = GEN2_REG_OFFSET_QUERY_BASE;
-	else
-		offset = GEN3_REG_OFFSET_QUERY_BASE;
 	memset(query_data, 0, sizeof(query_data));
-	ret = cyapa_get_and_verify_firmware(cyapa, query_data, offset, PRODUCT_ID_SIZE);
+	ret = cyapa_get_and_verify_firmware(cyapa, query_data, PRODUCT_ID_SIZE);
 	if (ret == 1) {
 		/*
 		 * current firmware protocol is consistent with the generation
@@ -1219,20 +1276,22 @@ static int cyapa_determine_firmware_gen(struct cyapa *cyapa)
 
 	if (cyapa->pdata->gen == CYAPA_GEN2) {
 		/* guess its gen3 firmware protocol. */
-		offset = GEN3_REG_OFFSET_QUERY_BASE;
+		cyapa->pdata->gen = CYAPA_GEN3;
+		cyapa_update_protocol(cyapa);
 		memset(query_data, 0, sizeof(query_data));
 		ret = cyapa_get_and_verify_firmware(cyapa,
-					query_data, offset, GEN3_QUERY_DATA_SIZE);
+					query_data, GEN3_QUERY_DATA_SIZE);
 		if (ret == 1) {
 			/* gen3 firmware protocol is verified successfully. */
 			cyapa->pdata->gen = query_data[REG_PROTOCOL_GEN_QUERY_OFFSET] & 0x0F;
 		}
 	} else {
 		/* guess its gen2 firmware protocol. */
-		offset = GEN2_REG_OFFSET_QUERY_BASE;
+		cyapa->pdata->gen = CYAPA_GEN2;
+		cyapa_update_protocol(cyapa);
 		memset(query_data, 0, sizeof(query_data));
 		ret = cyapa_get_and_verify_firmware(cyapa,
-					query_data, offset, PRODUCT_ID_SIZE);
+					query_data, PRODUCT_ID_SIZE);
 		if (ret == 1) {
 			/* gen2 firmware protocol is verified successfully. */
 			cyapa->pdata->gen = CYAPA_GEN2;
@@ -1273,8 +1332,8 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 		query_bytes = GEN2_QUERY_DATA_SIZE;
 	else
 		query_bytes = GEN3_QUERY_DATA_SIZE;
-	ret_read_size = cyapa_reg_read_block(cyapa,
-				cyapa->query_base_offset,
+	ret_read_size = cyapa_read_block(cyapa,
+				CYAPA_CMD_IDX_GROUP_QUERY,
 				query_bytes,
 				query_data);
 	if (ret_read_size < 0)
@@ -1626,8 +1685,8 @@ static bool cyapa_get_input(struct cyapa *cyapa)
 	else
 		read_length = (int)sizeof(struct cyapa_reg_data_gen3);
 
-	ret_read_size = cyapa_reg_read_block(cyapa,
-					DATA_REG_START_OFFSET,
+	ret_read_size = cyapa_read_block(cyapa,
+					CYAPA_CMD_IDX_GROUP_DATA,
 					read_length,
 					(u8 *)&reg_data);
 	if (ret_read_size < 0)

@@ -667,15 +667,20 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 
 	status = qc_register(dev);
 	if (status) {
-		qc_deregister(dev);
-	} else {
-		iface->needs_remote_wakeup = 1;
-
-		mutex_lock(&qcusbnet_lock);
-		/* Give our initial ref to the list */
-		list_add(&dev->node, &qcusbnet_list);
-		mutex_unlock(&qcusbnet_lock);
+		GOBI_ERROR("qc_register failed: %d", status);
+		usbnet_disconnect(iface);
+		destroy_workqueue(dev->workqueue);
+		kfree(dev);
+		return status;
 	}
+
+	iface->needs_remote_wakeup = 1;
+
+	mutex_lock(&qcusbnet_lock);
+	/* Give our initial ref to the list */
+	list_add(&dev->node, &qcusbnet_list);
+	mutex_unlock(&qcusbnet_lock);
+
 	/* After calling qc_register, MEID is valid */
 	addr = &usbnet->net->dev_addr[0];
 	for (i = 0; i < 6; i++)

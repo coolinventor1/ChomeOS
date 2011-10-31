@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//+xo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:06:33Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed.  Both smbus \u0026 non-smbus pads start in bootloader \u003d\u003d i2c mode.  smbus only needs special handling after switching back into application (\"STREAM\"?) mode.",
+      "revId": "0fb8f8f36b851a22623595c6a342143c2a5564c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+xs\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:06:33Z",
+      "side": 1,
+      "message": "smbus mode should not need special handling like this.\nThe existing driver already checks the current operating mode on init and switches to application/STREAM mode automatically.  It\u0027s messy, needs serious cleanup, but should work.",
+      "revId": "0fb8f8f36b851a22623595c6a342143c2a5564c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

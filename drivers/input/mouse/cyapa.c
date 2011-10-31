@@ -923,7 +923,7 @@ static ssize_t cyapa_misc_read(struct file *file, char __user *usr_buf,
 	if (ret < 0)
 		return ret;
 
-	ret = cyapa_i2c_reg_read_block(cyapa, (u16)reg_offset, reg_len,
+	ret = cyapa_i2c_reg_read_block(cyapa, (u8)reg_offset, count,
 				       reg_buf);
 	if (ret < 0) {
 		dev_err(dev, "I2C read FAILED.\n");
@@ -961,8 +961,8 @@ static ssize_t cyapa_misc_write(struct file *file, const char __user *usr_buf,
 		return -EINVAL;
 
 	ret = cyapa_i2c_reg_write_block(cyapa,
-					(u16)reg_offset,
-					(int)count,
+					(u8)reg_offset,
+					count,
 					reg_buf);
 
 	*offset = (ret < 0) ? reg_offset : (reg_offset + ret);

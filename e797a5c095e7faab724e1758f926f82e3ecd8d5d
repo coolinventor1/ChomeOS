@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//+0k\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "bool",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+0U\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "These command macros have nice consistent names.  Can you go back to the previous patches and fix up the gen2/gen3 names to match.\n\nAlthough, I\u0027d much prefer to see 14 functions, one per command.",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+zQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "size_t len",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+0Q\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "Move debugging to the wrapper?",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+zM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "size_t len",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+x4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "fix grammar",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+x0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "There should really only be one command where this matters - the command that checks whether we are in bootloader or not.\nAll other commands are either bootloader commands, which always use i2c, or non-bootloader commands, which use smbus or i2c depending on cyapa-\u003epdata-\u003esmbus.",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+zE\u003d",
+        "filename": "include/linux/i2c/cyapa.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T16:00:28Z",
+      "side": 1,
+      "message": "bool",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

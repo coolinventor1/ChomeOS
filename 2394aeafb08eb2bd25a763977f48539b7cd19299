@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//+W0\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-01T01:58:42Z",
+      "side": 1,
+      "message": "Not sure why we really need to different cases \u003e 0 and \u003c 0, but I suppose it is harmless.",
+      "revId": "2394aeafb08eb2bd25a763977f48539b7cd19299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+Ws\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-01T01:58:42Z",
+      "side": 1,
+      "message": "Can this fail?",
+      "revId": "2394aeafb08eb2bd25a763977f48539b7cd19299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

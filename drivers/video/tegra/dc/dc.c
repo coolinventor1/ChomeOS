@@ -1075,15 +1075,24 @@ int tegra_dc_set_mode(struct tegra_dc *dc, const struct tegra_dc_mode *mode)
 }
 EXPORT_SYMBOL(tegra_dc_set_mode);
 
-static void tegra_dc_set_out(struct tegra_dc *dc, struct tegra_dc_out *out)
+/*
+ * Returns 0 on success or error code.
+ * In case of error the changes made to dc are not cancelled.
+ */
+static int tegra_dc_set_out(struct tegra_dc *dc, struct tegra_dc_out *out)
 {
+	int ret;
+
 	dc->out = out;
 
 	if (!dc->out->max_pclk_khz)
 		dc->out->max_pclk_khz = ULONG_MAX;
 
-	if (out->n_modes > 0)
-		tegra_dc_set_mode(dc, &dc->out->modes[0]);
+	if (out->n_modes > 0) {
+		ret = tegra_dc_set_mode(dc, &dc->out->modes[0]);
+		if (ret)
+			return ret;
+	}
 
 	switch (out->type) {
 	case TEGRA_DC_OUT_RGB:
@@ -1099,8 +1108,13 @@ static void tegra_dc_set_out(struct tegra_dc *dc, struct tegra_dc_out *out)
 		break;
 	}
 
-	if (dc->out_ops && dc->out_ops->init)
-		dc->out_ops->init(dc);
+	if (dc->out_ops && dc->out_ops->init) {
+		ret = dc->out_ops->init(dc);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
 }
 
 unsigned tegra_dc_get_out_height(struct tegra_dc *dc)
@@ -1679,10 +1693,15 @@ static int tegra_dc_probe(struct nvhost_device *ndev)
 
 	nvhost_set_drvdata(ndev, dc);
 
-	if (dc->pdata->default_out)
-		tegra_dc_set_out(dc, dc->pdata->default_out);
-	else
+	if (dc->pdata->default_out) {
+		if (tegra_dc_set_out(dc, dc->pdata->default_out)) {
+			dev_err(&ndev->dev, "Unable to set output.  "
+					"Probe failed.\n");
+			goto err_free_irq;
+		}
+	} else {
 		dev_err(&ndev->dev, "No default output specified.  Leaving output disabled.\n");
+	}
 
 	dc->vblank_syncpt = (dc->ndev->id == 0) ?
 		NVSYNCPT_VBLANK0 : NVSYNCPT_VBLANK1;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//98I\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-01T20:37:41Z",
+      "side": 1,
+      "message": "Please provide an automated testcase for this (open a bug to block 21954 for the testcase checkin).",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

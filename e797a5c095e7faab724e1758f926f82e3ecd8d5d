@@ -121,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//+Qo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-01T06:26:50Z",
+      "side": 1,
+      "message": "For the situation, trackpad using SMBus in operational mode, then when it be reset into bootloader mode, the protocol will switch to I2C gen3 commands. Also when switching from bootloader mode to SMBus protocol, the protocol needs to be set back to SMBus.\nSo I think only depending on cyapa-\u003epdata-\u003esmbus is not enough, may also need cyapa-\u003ecur_running_bus which identify current running bus protocol.",
+      "parentUuid": "AAAAGH//+x0\u003d",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//+zE\u003d",
         "filename": "include/linux/i2c/cyapa.h",
         "patchSetId": 6

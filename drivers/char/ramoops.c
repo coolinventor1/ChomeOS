@@ -2,6 +2,7 @@
  * RAM Oops/Panic logger
  *
  * Copyright (C) 2010 Marco Stornelli <marco.stornelli@gmail.com>
+ * Copyright (C) 2011 Kees Cook <keescook@chromium.org>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,6 +31,8 @@
 #include <linux/ioport.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
+#include <linux/proc_fs.h>
+#include <linux/seq_file.h>
 #include <linux/ramoops.h>
 
 #define RAMOOPS_KERNMSG_HDR "===="
@@ -62,8 +65,9 @@ static struct ramoops_context {
 	unsigned long size;
 	unsigned long record_size;
 	int dump_oops;
-	int count;
-	int max_count;
+	unsigned int count;
+	unsigned int max_count;
+	struct proc_dir_entry *proc_dir;
 } oops_cxt;
 
 static struct platform_device *dummy;
@@ -113,11 +117,44 @@ static void ramoops_do_dump(struct kmsg_dumper *dumper,
 	cxt->count = (cxt->count + 1) % cxt->max_count;
 }
 
+static int ramoops_seq_show(struct seq_file *seq, void *p)
+{
+	struct ramoops_context *cxt = &oops_cxt;
+	unsigned int count = (unsigned int)seq->private;
+	char *buf;
+
+	if (count >= cxt->max_count)
+		return 0;
+
+	buf = cxt->virt_addr + (count * cxt->record_size);
+	seq_puts(seq, buf);
+	return 0;
+}
+
+static int ramoops_proc_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, ramoops_seq_show, PDE(inode)->data);
+}
+
+static const struct file_operations ramoops_proc_ops = {
+	.owner = THIS_MODULE,
+	.open = ramoops_proc_open,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
 static int __init ramoops_probe(struct platform_device *pdev)
 {
 	struct ramoops_platform_data *pdata = pdev->dev.platform_data;
 	struct ramoops_context *cxt = &oops_cxt;
 	int err = -EINVAL;
+	int i;
+
+	/* Only a single ramoops area allowed at a time, so fail extra
+	   probes. */
+	if (cxt->max_count)
+		goto fail3;
 
 	if (!pdata->mem_size || !pdata->record_size) {
 		pr_err("The memory size and the record size must be "
@@ -175,12 +212,30 @@ static int __init ramoops_probe(struct platform_device *pdev)
 		goto fail1;
 	}
 
+	cxt->proc_dir = proc_mkdir("ramoops", NULL);
+	if (!cxt->proc_dir)
+		goto fail1;
+	for (i = 0; i < cxt->max_count; ++i) {
+		char buf[32];
+		struct proc_dir_entry *entry = NULL;
+
+		snprintf(buf, sizeof(buf), "%d", i);
+		entry = proc_create_data(buf, S_IRUSR, cxt->proc_dir,
+					 &ramoops_proc_ops, (void *)i);
+		if (!entry)
+			goto fail0;
+	}
+
 	return 0;
 
+fail0:
+	remove_proc_entry("ramoops", NULL);
+	cxt->proc_dir = NULL;
 fail1:
 	iounmap(cxt->virt_addr);
 fail2:
 	release_mem_region(cxt->phys_addr, cxt->size);
+	cxt->max_count = 0;
 fail3:
 	return err;
 }
@@ -189,11 +244,25 @@ static int __exit ramoops_remove(struct platform_device *pdev)
 {
 	struct ramoops_context *cxt = &oops_cxt;
 
+	if (cxt->proc_dir) {
+		char buf[32];
+		int i;
+
+		for (i = 0; i < cxt->max_count; ++i) {
+			snprintf(buf, sizeof(buf), "%d", i);
+			remove_proc_entry(buf, cxt->proc_dir);
+		}
+		remove_proc_entry("ramoops", NULL);
+		cxt->proc_dir = NULL;
+	}
+
 	if (kmsg_dump_unregister(&cxt->dump) < 0)
 		pr_warn("could not unregister kmsg_dumper\n");
 
 	iounmap(cxt->virt_addr);
 	release_mem_region(cxt->phys_addr, cxt->size);
+	cxt->max_count = 0;
+
 	return 0;
 }
 

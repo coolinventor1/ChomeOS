@@ -157,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//+PQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-01T08:19:18Z",
+      "side": 1,
+      "message": "Hi Dudley,\n\nYes I see this concern. I have a newer reference smbus driver (1.1.1) where you have done this. I will integrate your suggestion.",
+      "parentUuid": "AAAAGH//+Qo\u003d",
+      "revId": "e797a5c095e7faab724e1758f926f82e3ecd8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//+zE\u003d",
         "filename": "include/linux/i2c/cyapa.h",
         "patchSetId": 6

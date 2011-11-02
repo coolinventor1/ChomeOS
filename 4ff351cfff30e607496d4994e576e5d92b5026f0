@@ -34,6 +34,92 @@
       "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9cM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-02T18:21:35Z",
+      "side": 1,
+      "message": "bug 21954 is not blocked by another bug.",
+      "parentUuid": "AAAAGH//9uU\u003d",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9cI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-02T18:21:35Z",
+      "side": 1,
+      "message": "This is not the correct format for a Signed-off-by. Please use git commit -s.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9co\u003d",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-02T18:21:35Z",
+      "side": 1,
+      "message": "Please remove this unless you plan on keeping it up to date. I\u0027m worried this will get stale.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9cg\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-02T18:21:35Z",
+      "side": 1,
+      "message": "Nit. You could define and assign in one line.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9cU\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-02T18:21:35Z",
+      "side": 1,
+      "message": "Normally there isn\u0027t white-space here.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

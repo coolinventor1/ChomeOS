@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9XY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-11-02T21:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//9cM\u003d",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//9cI\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "writtenOn": "2011-11-02T18:21:35Z",
       "side": 1,
       "message": "This is not the correct format for a Signed-off-by. Please use git commit -s.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9Xg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-11-02T21:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//9cI\u003d",
       "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9Xk\u003d",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-11-02T21:10:53Z",
+      "side": 1,
+      "message": "Yes - I plan to move that out to a separate documentation file ( and then just refer to it) once added functionality requires it.",
+      "parentUuid": "AAAAGH//9co\u003d",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//9cg\u003d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -106,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9X8\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-11-02T21:10:53Z",
+      "side": 1,
+      "message": "Actually think it looks cleaner in two lines - but don\u0027t really care ( done)",
+      "parentUuid": "AAAAGH//9cg\u003d",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//9cU\u003d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -117,6 +189,24 @@
       "writtenOn": "2011-11-02T18:21:35Z",
       "side": 1,
       "message": "Normally there isn\u0027t white-space here.",
+      "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9X0\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000113
+      },
+      "writtenOn": "2011-11-02T21:10:53Z",
+      "side": 1,
+      "message": "I assume - remove extra line (done)",
+      "parentUuid": "AAAAGH//9cU\u003d",
       "revId": "4ff351cfff30e607496d4994e576e5d92b5026f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

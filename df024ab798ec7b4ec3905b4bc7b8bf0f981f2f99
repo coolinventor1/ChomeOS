@@ -70,6 +70,74 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8rc\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:45:29Z",
+      "side": 1,
+      "message": "We might be able to expose this from the firmware as either a DMI onboard device (type 41) or using a PNP device.\n\nIt doesn\u0027t help for discovering with a different firmware in the factory however.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8sE\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:45:29Z",
+      "side": 1,
+      "message": "Could this be discovered?  I have not tried this at all but something like it may work:\n\n----------\nstatic int __find_i2c_dev(struct device *dev, char *name)\n{\n  struct i2c_adapter *adap \u003d to_i2c_adapter(dev);\n  return strncmp(dev-\u003ename, name, strlen(name));\n}\nstruct device_driver *drv \u003d driver_find(\"i801_smbus\", \u0026pci_bus_type);\nstruct device *dev \u003d driver_find_device(drv, NULL, \"SMBus I801 adapter\", __find_i2c_dev);\nstruct i2c_adapter *adap \u003d to_i2c_adapter(dev);\nint bus_number \u003d adap-\u003enr;\n----------\n\nIt probably doesn\u0027t need to be this complicated either.  The i2c layer could really use a function like \"i2c_find_adapter\"...",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8uU\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:45:29Z",
+      "side": 1,
+      "message": "PM base is set by BIOS (dangerous to assume a constant) it can be read from 0:1f.0 reg 0x40.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8uY\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:45:29Z",
+      "side": 1,
+      "message": "GPIO base is also set by the BIOS, it can be read from PCI 0:1f.0 reg 0x48.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8u0\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -98,6 +166,23 @@
       "writtenOn": "2011-11-03T16:55:26Z",
       "side": 1,
       "message": "Change Tigerpoint to Cougarpoint (or something more generic).",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8uM\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:45:29Z",
+      "side": 1,
+      "message": "This is meant for factory firmwarea right?   I will help find a specific DMI token to key this on as it shouldn\u0027t be needed with our firmware.\n\nIt is too bad the linux gpio interface doesn\u0027t have a way to set pin state as native/gpio...",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "409fa91a0eb7189f6fefc34df2bcd4c3e82abd4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8aM\u003d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-03T22:11:17Z",
+      "side": 1,
+      "message": "Yes. We will want to support 64-bit kernels going forward.",
+      "parentUuid": "AAAAGH//8t8\u003d",
+      "revId": "409fa91a0eb7189f6fefc34df2bcd4c3e82abd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

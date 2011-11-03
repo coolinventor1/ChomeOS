@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//8eY\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-11-03T20:55:06Z",
+      "side": 1,
+      "message": "I see you fix a bug where the BLC_PWM_PCH_CTL2 register was getting reinitialized to the wrong field, saveBLC_PWM_CTL.\nTechnically that is a separate bug, but in this factory branch, no need to separate them.",
+      "revId": "c2f8b4907253e129ab8c62680108e5f0499a522d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

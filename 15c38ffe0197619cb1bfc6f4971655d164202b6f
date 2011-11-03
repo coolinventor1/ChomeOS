@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//83Y\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-03T10:28:17Z",
+      "side": 1,
+      "message": "when not CYAPA_CMD_IDLE_TO_APP command received, that means trackpad working under bootloader mode, so in bootloader mode, the touchpad_protocol should be CYTP_I2C. I think. Otherwise cyapa_update_protocol() fuciton will still set the cyapa-\u003ecmds to cyapa_smbus_cmds command set.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//83E\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-03T10:28:17Z",
+      "side": 1,
+      "message": "When smbus and touchpad_protocol fields are initialized, I suggest setting these value to the value set in platform_data.\nThis can reduce cyapa driver initialization time when verify firmware protocol.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//83Q\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-03T10:28:17Z",
+      "side": 1,
+      "message": "SMBus supported trackpad also support setting power mode, so here, also need to support SMBus read/write.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//83M\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-03T10:28:17Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

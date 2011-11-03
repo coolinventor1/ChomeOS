@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8qo\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:47:42Z",
+      "side": 1,
+      "message": "Make that Lumpy.",
+      "parentUuid": "AAAAGH//8wA\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8vc\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -200,6 +218,24 @@
       "writtenOn": "2011-11-03T16:55:26Z",
       "side": 1,
       "message": "This looks like board specific initialization that can be done by the BIOS.  Should it be moved to the BIOS?",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8qw\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-11-03T17:47:42Z",
+      "side": 1,
+      "message": "It is setup like this our BIOS now, but we may not have as much flexibility with the firmware used in the factory.",
+      "parentUuid": "AAAAGH//8v0\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -104,6 +104,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8tg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-03T17:35:11Z",
+      "side": 1,
+      "message": "no return?",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8tU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-03T17:35:11Z",
+      "side": 1,
+      "message": "no { }",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//83E\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -133,6 +167,24 @@
       "side": 1,
       "message": "So platform_data has been removed from board file. But also need to set these value to correct data that same as trackpad support, then can reduce the detecting time.",
       "parentUuid": "AAAAGH//83E\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8s4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-03T17:35:11Z",
+      "side": 1,
+      "message": "Dudley, the CYAPA always comes up in Bootloader mode, which means i2c protocol mode, since BL doesn\u0027t support i2c.\n\nThis patch is setting it up so that we are in i2c by default, we will switch to using SMBus later, after we leave the bootloader, determine that SMBus is supported on this host, and determine that SMBus is supported \u0026 required by the device.",
+      "parentUuid": "AAAAGH//82c\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

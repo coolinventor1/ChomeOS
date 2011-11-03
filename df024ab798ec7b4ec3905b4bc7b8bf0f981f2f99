@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8qc\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-03T17:54:41Z",
+      "side": 1,
+      "message": "This is just a default value. I actually discover the bus number with a udev rule and pass the bus number as a module param when i modprobe.",
+      "parentUuid": "AAAAGH//8sE\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8uU\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -167,6 +185,24 @@
       "writtenOn": "2011-11-03T16:55:26Z",
       "side": 1,
       "message": "Along similar lines, should I2C addr and IRQ be module params as well?",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8qU\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-03T17:54:41Z",
+      "side": 1,
+      "message": "I\u0027m going to investigate whether the I2C address can just be made a part of cyapa.",
+      "parentUuid": "AAAAGH//8u0\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -253,6 +289,24 @@
       "writtenOn": "2011-11-03T16:55:26Z",
       "side": 1,
       "message": "use \"bus\" instead of EDISON_TOUCHPAD_I2C_BUS.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8qM\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-03T17:54:41Z",
+      "side": 1,
+      "message": "Good catch. will do.",
+      "parentUuid": "AAAAGH//8uw\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

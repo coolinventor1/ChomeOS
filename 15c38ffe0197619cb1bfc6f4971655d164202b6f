@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//82c\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-11-03T10:38:25Z",
+      "side": 1,
+      "message": "So platform_data has been removed from board file. But also need to set these value to correct data that same as trackpad support, then can reduce the detecting time.",
+      "parentUuid": "AAAAGH//83E\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//83Q\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9

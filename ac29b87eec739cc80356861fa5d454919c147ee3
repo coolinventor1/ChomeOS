@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//8NA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-04T02:33:15Z",
+      "side": 1,
+      "message": "static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx) {\n  u8 cmd \u003d cyapa-\u003ecmds[cmd_idx].cmd;\n  if (cyapa-\u003esmbus \u0026\u0026 cyapa-\u003etouchpad_protocol \u003d\u003d CYTP_SMBUS)\n    cmd \u003d SMBUS_ENCODE_RW(cmd, SMBUS_READ);\n  return i2c_smbus_read_byte_data(cyapa-\u003eclient, cmd);\n}\n\n\nIf you do this and the same for byte_write, can you kill the helpers?",
+      "revId": "ac29b87eec739cc80356861fa5d454919c147ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8Mk\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-04T02:33:15Z",
+      "side": 1,
+      "message": "ugly, but ok",
+      "revId": "ac29b87eec739cc80356861fa5d454919c147ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8Oc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Actually this was fine, because in GROUP_BLOCK_CMD mode, it would only be able to copy I2C_SMBUS_BLOCK_MAX anyway. The +1 is for the length byte. For the GROUP_REGISTE ones, it\u0027s possible to ask for more, but in that command format, there is an index field.\n\nI suppose dudley should have checked that length is not greater than the max length.\n\nI\u0027m removing the i2c_smbus_read_i2c_block_data, so there should be no more extra buffer, no more length needed. yay!\n\nIt will break things for anyone trying smbus on an adapter that doesn\u0027t support block_reads though, but i\u0027ve already broken them by checking for that explicitly in check_adapter_functionality.",
+      "parentUuid": "AAAAGH//8vA\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8vU\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2011-11-03T17:01:19Z",
       "side": 1,
       "message": "check ret value before memcpy?\n\nSpaces: \"len + 1\"",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8Po\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "will remove the memcopy and the need for len.",
+      "parentUuid": "AAAAGH//8vU\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8Ps\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "I\u0027m removing this in favor of the real i2c_smbus_read_block_data as below. There is no reason to differentiate it. The i2c_smbus_read_block_data is tremendously faster.",
+      "parentUuid": "AAAAGH//8u4\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8vI\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -64,6 +118,24 @@
       "writtenOn": "2011-11-03T17:01:19Z",
       "side": 1,
       "message": "for (i \u003d 0; i * I2C_SMBUS_BLOCK_MAX \u003c len; i++)\n\nI don\u0027t even think the original math is correct.  If you want to read exactly I2C_SMBUS_BLOCK_MAX bytes, it would do two reads.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8PQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8vI\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8PM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8uk\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//83Y\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -98,6 +188,24 @@
       "writtenOn": "2011-11-03T10:28:17Z",
       "side": 1,
       "message": "when not CYAPA_CMD_IDLE_TO_APP command received, that means trackpad working under bootloader mode, so in bootloader mode, the touchpad_protocol should be CYTP_I2C. I think. Otherwise cyapa_update_protocol() fuciton will still set the cyapa-\u003ecmds to cyapa_smbus_cmds command set.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8WQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//83Y\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8X8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8tg\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8tU\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -132,6 +258,24 @@
       "writtenOn": "2011-11-03T17:35:11Z",
       "side": 1,
       "message": "no { }",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8X4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8tU\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -208,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8X0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//83Q\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//83M\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -225,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//8Xw\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//83M\u003d",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8uQ\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 9
@@ -236,6 +416,24 @@
       "writtenOn": "2011-11-03T17:01:19Z",
       "side": 1,
       "message": "Check before cyapa_create.  Return the result, use result to decide whether to create or not, and then set the cyapa adapter func.",
+      "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//8WU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-04T03:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8uQ\u003d",
       "revId": "15c38ffe0197619cb1bfc6f4971655d164202b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

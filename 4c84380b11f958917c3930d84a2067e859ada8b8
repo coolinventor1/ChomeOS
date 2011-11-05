@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX///0A\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-11-05T03:42:23Z",
+      "side": 1,
+      "message": "only lumpy here.",
+      "revId": "4c84380b11f958917c3930d84a2067e859ada8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///0I\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-11-05T03:42:23Z",
+      "side": 1,
+      "message": "Lets take this out.",
+      "revId": "4c84380b11f958917c3930d84a2067e859ada8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///0E\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-11-05T03:42:23Z",
+      "side": 1,
+      "message": "just lumpy here.",
+      "revId": "4c84380b11f958917c3930d84a2067e859ada8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

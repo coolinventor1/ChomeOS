@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///yo\u003d",
+        "filename": "drivers/platform/x86/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///zM\u003d",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///zU\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2011-11-05T16:15:46Z",
       "side": 1,
       "message": "please alphabetize",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///yk\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///zU\u003d",
       "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///yI\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "I\u0027ve set the default to 15 for lumpy. I can try Duncan\u0027s method to search for the Smbus adapter next. If so, we can get rid of the module param, but we still need the udev rule to modprobe this shim at the right time.",
+      "parentUuid": "AAAAGX///zA\u003d",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///y4\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2011-11-05T16:42:55Z",
       "side": 1,
       "message": "If you add a MODULE_DEVICE_TABLE here the module will auto-load on those machines.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///yg\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "The module needs to be loaded after i801smbus\u0027s i2c adapter is ready, so I don\u0027t think I can do that.",
+      "parentUuid": "AAAAGX///y4\u003d",
       "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///yY\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///zI\u003d",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///zE\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2011-11-05T16:42:55Z",
       "side": 1,
       "message": "Move these up to top of function.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///yc\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///zE\u003d",
       "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///yU\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///y0\u003d",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///yw\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 5
@@ -132,6 +258,24 @@
       "writtenOn": "2011-11-05T16:42:55Z",
       "side": 1,
       "message": "Same here, whenever you do a return in an else case, flip the test and return early instead and get a more straight execution of the function (and one less level of indentation).\n\nYou might want to switch to pr_debug() as well, since this will be called on every single kernel that happens to have the driver built-in instead of as a module.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///yQ\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T21:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGX///yw\u003d",
       "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

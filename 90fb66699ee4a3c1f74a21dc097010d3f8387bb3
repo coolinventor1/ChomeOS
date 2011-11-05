@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAGX///zM\u003d",
+        "filename": "drivers/platform/x86/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "It instantiates the device, but it doesn\u0027t depend on the driver being enabled. Sure, you won\u0027t get a working mouse without both but there doesn\u0027t need to be a config dependency.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///zU\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 5
@@ -13,6 +30,108 @@
       "writtenOn": "2011-11-05T16:15:46Z",
       "side": 1,
       "message": "please alphabetize",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///zA\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "This is pretty bad in that it should be better at figuring out what bus to register on at runtime, but given that all numbers are dynamic that is hard. And since there should be plans to move this to ACPI tabes down the road I\u0027m ok with this for now.\n\nMaybe set a default that works on lumpy for now instead of -1?",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///y4\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "If you add a MODULE_DEVICE_TABLE here the module will auto-load on those machines.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///zI\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "if (!adapter) {\n   ...\n}\n\nwith just regular fall-through saves you a level of indentation on the rest of the function.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///zE\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "Move these up to top of function.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///y0\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "It\u0027s not a \u0027not found\u0027, just a \u0027failed to register\u0027. The pairing of device and driver happens asyncronously.",
+      "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///yw\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-05T16:42:55Z",
+      "side": 1,
+      "message": "Same here, whenever you do a return in an else case, flip the test and return early instead and get a more straight execution of the function (and one less level of indentation).\n\nYou might want to switch to pr_debug() as well, since this will be called on every single kernel that happens to have the driver built-in instead of as a module.",
       "revId": "90fb66699ee4a3c1f74a21dc097010d3f8387bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

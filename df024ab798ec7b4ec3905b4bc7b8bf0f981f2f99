@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//7o0\u003d",
+        "filename": "drivers/platform/x86/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8wg\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8wU\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-11-03T16:04:22Z",
       "side": 1,
       "message": "Comment style is nonstandard, just leave out the horizontal separators here and below.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///2I\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8wU\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///2A\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8qo\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8vc\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///18\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8vc\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8rc\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -99,6 +171,24 @@
       "writtenOn": "2011-11-03T17:45:29Z",
       "side": 1,
       "message": "We might be able to expose this from the firmware as either a DMI onboard device (type 41) or using a PNP device.\n\nIt doesn\u0027t help for discovering with a different firmware in the factory however.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///14\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8rc\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///1w\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Actually, removed. Not using it anyhow.",
+      "parentUuid": "AAAAGH//8uU\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8uY\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -168,6 +276,24 @@
       "writtenOn": "2011-11-03T17:45:29Z",
       "side": 1,
       "message": "GPIO base is also set by the BIOS, it can be read from PCI 0:1f.0 reg 0x48.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///1s\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Not using it anyhow.",
+      "parentUuid": "AAAAGH//8uY\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -209,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///1o\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "IRQ is pulled from dmi. The i2c device, I think should just be a define in cyapa.h.",
+      "parentUuid": "AAAAGH//8qU\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8v8\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -226,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///1k\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "AAAAGH//8v8\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8uM\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -237,6 +399,24 @@
       "writtenOn": "2011-11-03T17:45:29Z",
       "side": 1,
       "message": "This is meant for factory firmwarea right?   I will help find a specific DMI token to key this on as it shouldn\u0027t be needed with our firmware.\n\nIt is too bad the linux gpio interface doesn\u0027t have a way to set pin state as native/gpio...",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///1g\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "AAAAGH//8uM\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -278,6 +458,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///1c\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Confirmed not needed in factory. Removed.",
+      "parentUuid": "AAAAGH//8qw\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8uw\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -313,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///1Y\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAGH//8qM\u003d",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//8wc\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 2
@@ -324,6 +540,24 @@
       "writtenOn": "2011-11-03T16:04:22Z",
       "side": 1,
       "message": "This should be your google email address instead.",
+      "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///1U\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-05T02:39:55Z",
+      "side": 1,
+      "message": "changed to bleung@chromium.org. Done.",
+      "parentUuid": "AAAAGH//8wc\u003d",
       "revId": "df024ab798ec7b4ec3905b4bc7b8bf0f981f2f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

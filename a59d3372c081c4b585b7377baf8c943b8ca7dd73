@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX///aU\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-07T21:45:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this impossible?",
+      "revId": "a59d3372c081c4b585b7377baf8c943b8ca7dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///bA\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-07T21:45:45Z",
+      "side": 1,
+      "message": "Maybe move this declaration to where its used inside the for loop.",
+      "revId": "a59d3372c081c4b585b7377baf8c943b8ca7dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///as\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-07T21:45:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "a59d3372c081c4b585b7377baf8c943b8ca7dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///Y8\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-11-07T21:45:45Z",
+      "side": 1,
+      "message": "This might be redundant.",
+      "revId": "a59d3372c081c4b585b7377baf8c943b8ca7dd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

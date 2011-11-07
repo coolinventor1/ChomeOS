@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///jg\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-11-07T17:26:21Z",
+      "side": 1,
+      "message": "For ramoops, only the oops interface is supposed to write to the region. For something like keystash, we\u0027ll need \"write\", but I will handle that separately.",
+      "parentUuid": "AAAAGX///lA\u003d",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///lY\u003d",
         "filename": "drivers/char/ramoops.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2011-11-07T16:48:25Z",
       "side": 1,
       "message": "pr_err?",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///jY\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-11-07T17:26:21Z",
+      "side": 1,
+      "message": "This is a silent error because of how the kernel handles initializations. It will run this multiple times, so we\u0027d see harmless errors when it had, in fact, correctly set itself up. What I was more on the fence about was if it should report attachment (which it doesn\u0027t do right now).",
+      "parentUuid": "AAAAGX///lY\u003d",
       "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///jQ\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-11-07T17:26:21Z",
+      "side": 1,
+      "message": "It\u0027d be trivial to change, but based on other interfaces in /proc, it seems like the better place to me.",
+      "parentUuid": "AAAAGX///lc\u003d",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///lk\u003d",
         "filename": "drivers/char/ramoops.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///jM\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-11-07T17:26:21Z",
+      "side": 1,
+      "message": "Oh, yes, good catch.",
+      "parentUuid": "AAAAGX///lk\u003d",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///lQ\u003d",
         "filename": "drivers/char/ramoops.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2011-11-07T16:48:25Z",
       "side": 1,
       "message": "This is only reachable once, right?",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///jI\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-11-07T17:26:21Z",
+      "side": 1,
+      "message": "As long as the kernel isn\u0027t buggy yes, though I took defensive steps (cxt-\u003eproc_dir \u003d NULL at the end) anyway.",
+      "parentUuid": "AAAAGX///lQ\u003d",
       "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

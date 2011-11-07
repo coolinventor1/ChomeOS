@@ -16,6 +16,24 @@
       "revId": "fea2a8e59d8bdcc9ad273fbc6c9a7d9369541f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///Vk\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-11-07T22:13:30Z",
+      "side": 1,
+      "message": "...no, it\u0027s not; I\u0027m making it return -ENXIO instead.",
+      "parentUuid": "AAAAGX///WQ\u003d",
+      "revId": "fea2a8e59d8bdcc9ad273fbc6c9a7d9369541f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

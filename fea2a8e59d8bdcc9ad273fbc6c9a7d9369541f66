@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX///WQ\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-11-07T22:10:50Z",
+      "side": 1,
+      "message": "you are exiting with result \u003e 0, is that the intended API ?",
+      "revId": "fea2a8e59d8bdcc9ad273fbc6c9a7d9369541f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

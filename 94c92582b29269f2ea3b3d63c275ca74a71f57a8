@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX///lA\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-11-07T16:48:25Z",
+      "side": 1,
+      "message": "Any thoughts on .write support yet?  We\u0027ll need that if anything needs to go in from userspace - or did you want to tackle that separately?  It also means it can be cleared after its been read.",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///lY\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-11-07T16:48:25Z",
+      "side": 1,
+      "message": "pr_err?",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///lc\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-11-07T16:48:25Z",
+      "side": 1,
+      "message": "I still wonder if /proc is the right place (rather than using something like /dev/ramoops[0-n]), but this works for me!",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///lk\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-11-07T16:48:25Z",
+      "side": 1,
+      "message": "goto fail2; ?\n\n  fail2:\n         ctx-\u003eproc_dir \u003d NULL;\n         remove_proc_entry(\"ramoops\", NULL);",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///lQ\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-11-07T16:48:25Z",
+      "side": 1,
+      "message": "This is only reachable once, right?",
+      "revId": "94c92582b29269f2ea3b3d63c275ca74a71f57a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

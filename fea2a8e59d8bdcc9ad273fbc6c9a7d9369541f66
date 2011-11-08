@@ -34,6 +34,24 @@
       "revId": "fea2a8e59d8bdcc9ad273fbc6c9a7d9369541f66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//+ow\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-08T21:53:53Z",
+      "side": 1,
+      "message": "I assume that means another PATCH.",
+      "parentUuid": "AAAAGX///Vk\u003d",
+      "revId": "fea2a8e59d8bdcc9ad273fbc6c9a7d9369541f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

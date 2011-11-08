@@ -1311,6 +1311,7 @@ static int patch_cs420x(struct hda_codec *codec)
 enum {
 	CS421X_CDB4210,
 	CS421X_STUMPY,
+	CS421X_LUMPY,
 	CS421X_MODELS
 };
 
@@ -1318,6 +1319,7 @@ enum {
 static const char *cs421x_models[CS421X_MODELS] = {
 	[CS421X_CDB4210] = "cdb4210",
 	[CS421X_STUMPY] = "stumpy",
+	[CS421X_LUMPY] = "lumpy",
 };
 
 static struct snd_pci_quirk cs421x_cfg_tbl[] = {
@@ -1349,9 +1351,21 @@ static struct cs_pincfg stumpy_pincfgs[] = {
 	{} /* terminator */
 };
 
+/* Lumpy */
+static struct cs_pincfg lumpy_pincfgs[] = {
+	{ 0x05, 0x042110f0 },
+	{ 0x06, 0x901700f0 },
+	{ 0x07, 0x04a110f0 },
+	{ 0x08, 0x77a70037 },
+	{ 0x09, 0xb7a6003e },
+	{ 0x0a, 0x434510f0 },
+	{} /* terminator */
+};
+
 static struct cs_pincfg *cs421x_pincfgs[CS421X_MODELS] = {
 	[CS421X_CDB4210] = cdb4210_pincfgs,
 	[CS421X_STUMPY] = stumpy_pincfgs,
+	[CS421X_LUMPY] = lumpy_pincfgs,
 };
 
 static struct hda_verb cs421x_coef_init_verbs[] = {

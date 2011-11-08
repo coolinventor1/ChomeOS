@@ -24,10 +24,17 @@
 #include <linux/module.h>
 
 #define LUMPY_TOUCHPAD_I2C_ADDR    0x67 /* I2C address */
+#define LUMPY_ALS_I2C_ADDR         0x44
 static struct i2c_client *lumpy_tp;
+static struct i2c_client *lumpy_als;
 
 static struct i2c_board_info __initdata cyapa_device = {
 	I2C_BOARD_INFO(CYAPA_I2C_NAME, LUMPY_TOUCHPAD_I2C_ADDR),
+	.irq		= -1,
+};
+
+static struct i2c_board_info __initdata als_device = {
+	I2C_BOARD_INFO("isl29018", LUMPY_ALS_I2C_ADDR),
 	.irq		= -1,
 };
 
@@ -52,7 +59,7 @@ static int __find_i2c_adap(struct device *dev, void *data)
 
 static int lumpy_add_devices()
 {
-	const struct dmi_device *dmi_tp;
+	const struct dmi_device *dmi_dev;
 	struct dmi_dev_onboard *dev_data;
 	int type = DMI_DEV_TYPE_DEV_ONBOARD;
 	struct i2c_adapter *adapter;
@@ -70,13 +77,13 @@ static int lumpy_add_devices()
 	bus = adapter->nr;
 
 	/*  add cyapa */
-	dmi_tp = dmi_find_device(type, "trackpad", NULL);
-	if (!dmi_tp) {
+	dmi_dev = dmi_find_device(type, "trackpad", NULL);
+	if (!dmi_dev) {
 		pr_err("%s failed to dmi find device trackpad.\n",
 		       __func__);
 		return -ENODEV;
 	}
-	dev_data = (struct dmi_dev_onboard *)dmi_tp->device_data;
+	dev_data = (struct dmi_dev_onboard *)dmi_dev->device_data;
 	if (!dev_data) {
 		pr_err("%s failed to get device data from dmi.\n",
 		       __func__);
@@ -89,6 +96,28 @@ static int lumpy_add_devices()
 		       bus, LUMPY_TOUCHPAD_I2C_ADDR);
 		return -ENODEV;
 	}
+
+	/* add isl light sensor */
+	dmi_dev = dmi_find_device(type, "lightsensor", NULL);
+	if (!dmi_dev) {
+		pr_err("%s failed to dmi find device trackpad.\n",
+		       __func__);
+		return -ENODEV;
+	}
+	dev_data = (struct dmi_dev_onboard *)dmi_dev->device_data;
+	if (!dev_data) {
+		pr_err("%s failed to get device data from dmi.\n",
+		       __func__);
+		return -ENODEV;
+	}
+	als_device.irq = dev_data->instance;
+	lumpy_als = i2c_new_device(adapter, &als_device);
+	if (!lumpy_als) {
+		pr_err("%s failed to register device %d-%02x\n", __func__,
+		       bus, LUMPY_ALS_I2C_ADDR);
+		return -ENODEV;
+	}
+
 	i2c_put_adapter(adapter);
 	return 0;
 }
@@ -108,6 +137,10 @@ static void __exit chromeos_laptop_exit(void)
 	if (lumpy_tp) {
 		i2c_unregister_device(lumpy_tp);
 		lumpy_tp = NULL;
+	}
+	if (lumpy_als) {
+		i2c_unregister_device(lumpy_als);
+		lumpy_als = NULL;
 	}
 }
 

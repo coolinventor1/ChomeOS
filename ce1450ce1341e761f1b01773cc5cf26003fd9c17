@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//+dQ\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2011-11-09T01:08:58Z",
+      "side": 1,
+      "message": "next few lines need to be inside the else clause.",
+      "revId": "ce1450ce1341e761f1b01773cc5cf26003fd9c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

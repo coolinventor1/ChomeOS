@@ -16,6 +16,24 @@
       "revId": "0ff8b8352617589904c1d5d688f440f5dd19cde0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX///VY\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-11-09T15:30:08Z",
+      "side": 0,
+      "message": "I know; do you know of something like down_interruptible_timeout?  I didn\u0027t see such a thing in the semaphore API.",
+      "parentUuid": "AAAAGX///X8\u003d",
+      "revId": "0ff8b8352617589904c1d5d688f440f5dd19cde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1146,6 +1146,28 @@ void __init tegra_ventana_init(void)
 	seaboard_i2c_init();
 }
 
+/*
+ * reserve memory for RAMOOPS if configured.
+ */
+#if defined(CONFIG_CHROMEOS_RAMOOPS_RAM_START) && \
+	defined(CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE)
+void __init ramoops_reserve(void)
+{
+	phys_addr_t size = CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE;
+
+	/* Size must be 1M aligned or map_lowmem() crashes. */
+	size += (SZ_1M - 1) & CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE;
+	if (memblock_remove(CONFIG_CHROMEOS_RAMOOPS_RAM_START, size)) {
+		pr_err("Failed to remove ramoops %08x@%08x from memory\n",
+			size, CONFIG_CHROMEOS_RAMOOPS_RAM_START);
+	} else {
+		pr_info("Removed %x for ramoops space.\n", size);
+	}
+}
+#else
+#define ramoops_reserve()
+#endif
+
 void __init tegra_common_reserve(void)
 {
 	unsigned long fb_size;
@@ -1163,6 +1185,8 @@ void __init tegra_common_reserve(void)
 	 */
 	fb_size = round_up((1368 * 910 * 4 * 2), PAGE_SIZE);
 	tegra_reserve(256 * 1024 * 1024, fb_size, 0);
+
+	ramoops_reserve();
 }
 
 static const char *seaboard_dt_board_compat[] = {

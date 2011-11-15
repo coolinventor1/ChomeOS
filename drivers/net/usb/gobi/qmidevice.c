@@ -1813,41 +1813,43 @@ static int setup_wds_callback(struct qcusbnet *dev, int sync_flags)
 static int qmidms_getmeid(struct qcusbnet *dev, int sync_flags)
 {
 	int result;
-	u16 cid;
+	u16 cid = CID_NONE;
 	struct buffer *wbuf;
 	void *rbuf;
 	u16 size;
 
 	if (!device_valid(dev))	{
 		GOBI_ERROR("invalid device");
-		return -EFAULT;
+		result = -EFAULT;
+		goto fail;
 	}
 
 	result = client_alloc(dev, QMIDMS, sync_flags);
 	/* TODO(ttuttle): free client if we error out */
 	if (result < 0) {
 		GOBI_ERROR("failed to allocate client");
-		return result;
+		goto fail;
 	}
 	cid = result;
 
 	wbuf = qmidms_new_getmeid(1);
 	if (!wbuf) {
 		GOBI_ERROR("failed to create getmeid request");
-		return -ENOMEM;
+		result = -ENOMEM;
+		goto fail;
 	}
 
 	result = write_sync(dev, wbuf, cid, sync_flags);
 	buffer_put(wbuf);
 	if (result < 0) {
 		GOBI_ERROR("failed to write getmeid request");
-		return result;
+		goto fail;
 	}
 
 	result = read_sync(dev, &rbuf, cid, 1, sync_flags);
 	if (result < 0) {
 		GOBI_ERROR("failed to read meid response");
-		return result;
+		goto fail;
 	}
 	size = result;
 
@@ -1856,11 +1858,16 @@ static int qmidms_getmeid(struct qcusbnet *dev, int sync_flags)
 
 	if (result < 0) {
 		GOBI_ERROR("failed to parse meid response");
-		return result;
+		goto fail;
 	}
 
 	client_free(dev, cid, sync_flags);
 	return 0;
+
+fail:
+	if (cid != CID_NONE)
+		client_free(dev, cid, sync_flags);
+	return result;
 }
 
 module_param(qcusbnet2k_fwdelay, int, S_IRUGO | S_IWUSR);

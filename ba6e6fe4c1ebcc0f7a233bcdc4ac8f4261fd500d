@@ -33,6 +33,23 @@
       "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//7FQ\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-15T19:52:53Z",
+      "side": 1,
+      "message": "This should be handled by removing the memory from the passed-in memory map instead, i.e. through the device tree and/or command-line arguments.",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

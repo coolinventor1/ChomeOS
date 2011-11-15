@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//7Gg\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2011-11-15T19:49:31Z",
+      "side": 1,
+      "message": "This looks like the result will be 2X of RAMOOPS_RAM_SIZE. Did you mean:\nsize \u003d round_up(CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE, SZ_1M);",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//7GY\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2011-11-15T19:49:31Z",
+      "side": 1,
+      "message": "RAM_START probably also needs to be 1M aligned...but given this is a temp hack, not worry about this now.\n\nSame comment about making the alignment constraint a compile failure if not properly aligned.",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

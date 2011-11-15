@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//7dA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-15T08:37:33Z",
+      "side": 1,
+      "message": "I think you want to remove the second argument int boot here, since you are no longer using it whenever you call cyapa_reconfig.\n\nI understand that this function is going away the next patch, but this won\u0027t build as is.",
+      "revId": "26e7382bf6223caa231f006276a2a8bdf039c014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX//7DU\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-11-15T20:20:51Z",
+      "side": 1,
+      "message": "Good point.  I will take a look.",
+      "parentUuid": "AAAAGX//7Gg\u003d",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//7GY\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX//7DM\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-11-15T20:20:51Z",
+      "side": 1,
+      "message": "Yeah, I really just skipped that with the assumption that START was 1M aligned and size was not 1M aligned.  But I will take another look at that, too.",
+      "parentUuid": "AAAAGX//7GY\u003d",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//7FQ\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2011-11-15T19:52:53Z",
       "side": 1,
       "message": "This should be handled by removing the memory from the passed-in memory map instead, i.e. through the device tree and/or command-line arguments.",
+      "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//7C8\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-11-15T20:20:51Z",
+      "side": 1,
+      "message": "Yes, I see your point.\nBut this is inconsistent with the use of the CONFIG_CHROMEOS_RAMOOPS_RAM_{START|SIZE} as config options.\nWe should either use config options all the way, or we should use device tree parameters all the way.\nComments?",
+      "parentUuid": "AAAAGX//7FQ\u003d",
       "revId": "ba6e6fe4c1ebcc0f7a233bcdc4ac8f4261fd500d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

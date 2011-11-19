@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//4tw\u003d",
+        "filename": "chromeos/config/armel/chromeos-tegra2.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-19T01:41:53Z",
+      "side": 1,
+      "message": "Is this needed? Do we use vb2 for anything?",
+      "revId": "6bc434fa58c618d5d7b51e49ecd818d23ba2c42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//4tg\u003d",
+        "filename": "chromeos/config/armel/chromeos-tegra2.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-19T01:41:53Z",
+      "side": 1,
+      "message": "This is selected by CONFIG_VIDEO_TEGRA. Do we need to have it here?",
+      "revId": "6bc434fa58c618d5d7b51e49ecd818d23ba2c42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//4tY\u003d",
+        "filename": "chromeos/config/armel/chromeos-tegra2.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-19T01:41:53Z",
+      "side": 1,
+      "message": "This is selected by CONFIG_VIDEOBUF_DMA_NVMAP. Do we need to have it here?",
+      "revId": "6bc434fa58c618d5d7b51e49ecd818d23ba2c42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

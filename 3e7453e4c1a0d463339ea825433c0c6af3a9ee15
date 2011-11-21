@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//4bk\u003d",
+        "filename": "drivers/media/video/tegra_v4l2_camera.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-21T22:02:02Z",
+      "side": 1,
+      "message": "Just  curious: can those addresses be discontiguous? i.e. can there be holes (other than alignment etc. typical for the format) between y u and v?",
+      "revId": "3e7453e4c1a0d463339ea825433c0c6af3a9ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//4b8\u003d",
+        "filename": "drivers/media/video/tegra_v4l2_camera.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-21T22:02:02Z",
+      "side": 1,
+      "message": "If we cannot keep up with videobuf queueing new buffers, the work will not be re-inserted IIRC. The work function only services one buffer per call. Doesn\u0027t it potentially make this scenario possible: if two buffers are queued before first work is started, we don\u0027t capture the second buffer until a third one is queued and then we only capture the second one?\n\nDoesn\u0027t look like a regression though, so I\u0027m not marking it for fixing.",
+      "revId": "3e7453e4c1a0d463339ea825433c0c6af3a9ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

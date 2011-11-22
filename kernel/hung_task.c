@@ -102,8 +102,11 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 
 	touch_nmi_watchdog();
 
-	if (sysctl_hung_task_panic)
+	if (sysctl_hung_task_panic) {
+		if (sysctl_hung_task_panic > 1)
+			msleep(1000 * sysctl_hung_task_panic);
 		panic("hung_task: blocked tasks");
+	}
 }
 
 /*

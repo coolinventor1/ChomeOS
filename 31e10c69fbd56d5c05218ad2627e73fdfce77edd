@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//14g\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T11:04:16Z",
+      "side": 1,
+      "message": "Yes, I like mxt better than data, too.\nCan you make the first patchset of this series convert the entire driver to this naming convention?",
+      "revId": "31e10c69fbd56d5c05218ad2627e73fdfce77edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//14c\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T11:04:16Z",
+      "side": 1,
+      "message": "No \"!\u003d 0\" here or in suspend",
+      "revId": "31e10c69fbd56d5c05218ad2627e73fdfce77edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

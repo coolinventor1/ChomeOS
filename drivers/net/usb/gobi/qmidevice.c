@@ -1330,7 +1330,7 @@ static int devqmi_release(struct inode *inode, struct file *file)
 		file->private_data = NULL;
 		if (handle->cid != CID_NONE)
 			client_free(handle->dev, handle->cid,
-				    SYNC_UNINTERRUPTIBLE);
+				    SYNC_TIMEOUT);
 		qcusbnet_put(handle->dev);
 		kfree(handle);
 	}

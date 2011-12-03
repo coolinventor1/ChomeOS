@@ -11,6 +11,7 @@
  *
  */
 
+
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -180,6 +181,12 @@
 
 #define MXT_FWRESET_TIME	175	/* msec */
 
+/* MXT_SPT_GPIOPWM_T19 field */
+#define MXT_GPIO0_MASK		0x04
+#define MXT_GPIO1_MASK		0x08
+#define MXT_GPIO2_MASK		0x10
+#define MXT_GPIO3_MASK		0x20
+
 /* Command to unlock bootloader */
 #define MXT_UNLOCK_CMD_MSB	0xaa
 #define MXT_UNLOCK_CMD_LSB	0xdc
@@ -211,6 +218,9 @@
 #define MXT_MAX_AREA		0xff
 
 #define MXT_MAX_FINGER		10
+
+/* For CMT (must match XRANGE/YRANGE as defined in board config */
+#define MXT_PIXELS_PER_MM	20
 
 struct mxt_info {
 	u8 family_id;
@@ -556,6 +566,24 @@ static void mxt_input_report(struct mxt_data *data, int single_id)
 	input_sync(input_dev);
 }
 
+static void mxt_input_button(struct mxt_data *data, struct mxt_message *message)
+{
+	struct input_dev *input_dev = data->input_dev;
+	struct device *dev = &data->client->dev;
+
+	/* Active-low switch */
+	if ((message->message[0] & MXT_GPIO1_MASK) == 0) {
+		input_report_key(input_dev, BTN_LEFT, 1);
+		dev_dbg(dev, "Button state: 1\n");
+	}
+	if ((message->message[0] & MXT_GPIO1_MASK) == MXT_GPIO1_MASK) {
+		input_report_key(input_dev, BTN_LEFT, 0);
+		dev_dbg(dev, "Button state: 0\n");
+	}
+
+	input_sync(input_dev);
+}
+
 static void mxt_input_touchevent(struct mxt_data *data,
 				      struct mxt_message *message, int id)
 {
@@ -566,6 +594,7 @@ static void mxt_input_touchevent(struct mxt_data *data,
 	int y;
 	int area;
 	int pressure;
+	int delta;
 
 	/* Check the touch is present on the screen */
 	if (!(status & MXT_DETECT)) {
@@ -590,18 +619,18 @@ static void mxt_input_touchevent(struct mxt_data *data,
 		y = y >> 2;
 
 	area = message->message[4];
-	pressure = message->message[5];
+	delta = message->message[5];
 
-	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d\n", id,
+	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d, delta: %d\n", id,
 		status & MXT_MOVE ? "moved" : "pressed",
-		x, y, area);
+		x, y, area, delta);
 
 	finger[id].status = status & MXT_MOVE ?
 				MXT_MOVE : MXT_PRESS;
 	finger[id].x = x;
 	finger[id].y = y;
 	finger[id].area = area;
-	finger[id].pressure = pressure;
+	finger[id].pressure = delta * area;
 
 	mxt_input_report(data, id);
 }
@@ -634,10 +663,25 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 		min_reportid = max_reportid - object->num_report_ids + 1;
 		id = reportid - min_reportid;
 
-		if (reportid >= min_reportid && reportid <= max_reportid)
+		if (reportid >= min_reportid && reportid <= max_reportid) {
 			mxt_input_touchevent(data, &message, id);
-		else
-			mxt_dump_message(dev, &message);
+			goto end;
+		}
+
+		/* Check for button press */
+		object = mxt_get_object(data, MXT_SPT_GPIOPWM_T19);
+		if (!object)
+			goto end;
+
+		max_reportid = object->max_reportid;
+
+		if (reportid == max_reportid) {
+			mxt_input_button(data, &message);
+			goto end;
+		}
+
+		mxt_dump_message(dev, &message);
+
 	} while (reportid != 0xff);
 
 end:
@@ -1127,6 +1171,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	__set_bit(EV_ABS, input_dev->evbit);
 	__set_bit(EV_KEY, input_dev->evbit);
 	__set_bit(BTN_TOUCH, input_dev->keybit);
+	__set_bit(BTN_LEFT, input_dev->keybit);
 
 	/* For single touch */
 	input_set_abs_params(input_dev, ABS_X,
@@ -1135,6 +1180,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 			     0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_PRESSURE,
 			     0, 255, 0, 0);
+	input_dev->absinfo[ABS_X].resolution = MXT_PIXELS_PER_MM;
+	input_dev->absinfo[ABS_Y].resolution = MXT_PIXELS_PER_MM;
 
 	/* For multi touch */
 	input_mt_init_slots(input_dev, MXT_MAX_FINGER);
@@ -1146,6 +1193,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 			     0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_PRESSURE,
 			     0, 255, 0, 0);
+	input_dev->absinfo[ABS_MT_POSITION_X].resolution = MXT_PIXELS_PER_MM;
+	input_dev->absinfo[ABS_MT_POSITION_Y].resolution = MXT_PIXELS_PER_MM;
 
 	input_set_drvdata(input_dev, data);
 	i2c_set_clientdata(client, data);

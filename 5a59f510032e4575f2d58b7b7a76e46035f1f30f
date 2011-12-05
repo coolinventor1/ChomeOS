@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//zng\u003d",
+        "filename": "security/capability.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-12-05T18:14:20Z",
+      "side": 1,
+      "message": "Style elsewhere in this file seems to use a newline between { }",
+      "revId": "5a59f510032e4575f2d58b7b7a76e46035f1f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

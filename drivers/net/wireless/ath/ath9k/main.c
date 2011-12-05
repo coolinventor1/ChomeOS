@@ -2057,6 +2057,15 @@ static void ath9k_config_bss(struct ath_softc *sc, struct ieee80211_vif *vif)
 		/* Stop ANI */
 		sc->sc_flags &= ~SC_OP_ANI_RUN;
 		del_timer_sync(&common->ani.timer);
+
+		/*
+		 * Restore regulatory values that might be updated
+		 * by country IEs.
+		 */
+		if (!ath_is_world_regd(&common->regulatory) &&
+		    ath_is_world_regd(&common->reg_world_copy))
+			memcpy(&common->regulatory, &common->reg_world_copy,
+			       sizeof(struct ath_regulatory));
 	}
 }
 

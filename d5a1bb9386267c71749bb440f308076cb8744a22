@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX//y4g\u003d",
+        "filename": "include/linux/pid_namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-12-06T18:44:00Z",
+      "side": 1,
+      "message": "As far as I can see, there are no sysctl helpers that handle bool, which seems a bit crazy. To convert these, I need to invent a proc_doboolvec() or something. Is this worth it, especially since this structure isn\u0027t packed?",
+      "parentUuid": "AAAAGX//zD8\u003d",
+      "revId": "d5a1bb9386267c71749bb440f308076cb8744a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//zD4\u003d",
         "filename": "security/yama/yama_lsm.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX//y4w\u003d",
+        "filename": "security/yama/yama_lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-12-06T18:44:00Z",
+      "side": 1,
+      "message": "Yeah, I agree. This is why I tried to write it out as verbosely as possible in the function comment.",
+      "parentUuid": "AAAAGX//zD4\u003d",
+      "revId": "d5a1bb9386267c71749bb440f308076cb8744a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//zD0\u003d",
         "filename": "security/yama/yama_lsm.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2011-12-06T05:45:01Z",
       "side": 1,
       "message": "Could these be put in a helper that just takes a string for the operation that was denied, instead of having them open coded in all functions?",
+      "revId": "d5a1bb9386267c71749bb440f308076cb8744a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//y4s\u003d",
+        "filename": "security/yama/yama_lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2011-12-06T18:44:00Z",
+      "side": 1,
+      "message": "Ah, good idea. I will fix this.",
+      "parentUuid": "AAAAGX//zD0\u003d",
       "revId": "d5a1bb9386267c71749bb440f308076cb8744a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

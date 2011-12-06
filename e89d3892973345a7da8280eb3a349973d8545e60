@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//zDk\u003d",
+        "filename": "include/linux/security.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-12-06T05:47:10Z",
+      "side": 1,
+      "message": "I would give empty static inline definitions in an #else case here, thus avoiding any need for ifdefs in the C file.",
+      "revId": "e89d3892973345a7da8280eb3a349973d8545e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

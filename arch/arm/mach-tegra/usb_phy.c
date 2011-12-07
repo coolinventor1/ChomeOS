@@ -737,6 +737,16 @@ static void ulpi_phy_power_off(struct tegra_usb_phy *phy)
 	unsigned long val;
 	void __iomem *base = phy->regs;
 
+	/* Reduce suspend current in low power mode for unused function (OTG)
+	 * by disabling comparators.
+	 */
+	/* DrvVBus, IdPullup */
+	otg_io_write(phy->ulpi, 0x21, 0x0C);
+	/* SessEnd Rise, VBusValid Rise */
+	otg_io_write(phy->ulpi, 0x0A, 0x0F);
+	/* SessEnd Fall, VBusValid Fall */
+	otg_io_write(phy->ulpi, 0x0A, 0x12);
+
 	/* Clear WKDS/WKOC wake-on events that can cause the USB
 	 * Controller to immediately bring the ULPI PHY out of low power.
 	 * Don't clear USB_PORTSC1_WKCN, it may be set by upper layer driver.

@@ -522,11 +522,24 @@ static void ath_regd_sanitize(struct ath_regulatory *reg)
 	reg->current_rd = 0x64;
 }
 
-int ath_regd_init_from_eeprom(struct ath_regulatory *reg)
+static int __ath_regd_init(struct ath_regulatory *reg)
 {
 	struct country_code_to_enum_rd *country = NULL;
-	u16 regdmn = ath_regd_get_eepromRD(reg);
+	u16 regdmn;
 
+	if (!reg)
+		return -EINVAL;
+
+	ath_regd_sanitize(reg);
+
+	printk(KERN_DEBUG "ath: EEPROM regdomain: 0x%0x\n", reg->current_rd);
+
+	if (!ath_regd_is_eeprom_valid(reg)) {
+		printk(KERN_ERR "ath: Invalid EEPROM contents\n");
+		return -EINVAL;
+	}
+
+	regdmn = ath_regd_get_eepromRD(reg);
 	reg->country_code = ath_regd_get_default_country(regdmn);
 
 	if (reg->country_code == CTRY_DEFAULT &&
@@ -574,9 +587,14 @@ int ath_regd_init_from_eeprom(struct ath_regulatory *reg)
 		reg->alpha2[0] = '0';
 		reg->alpha2[1] = '0';
 	}
+
+	printk(KERN_DEBUG "ath: Country alpha2 being used: %c%c\n",
+		reg->alpha2[0], reg->alpha2[1]);
+	printk(KERN_DEBUG "ath: Regpair used: 0x%0x\n",
+		reg->regpair->regDmnEnum);
+
 	return 0;
 }
-EXPORT_SYMBOL(ath_regd_init_from_eeprom);
 
 int
 ath_regd_init(struct ath_regulatory *reg,
@@ -586,29 +604,9 @@ ath_regd_init(struct ath_regulatory *reg,
 {
 	int ret = 0;
 
-	if (!reg) {
-		ret = -EINVAL;
-		goto out;
-	}
-
-	ath_regd_sanitize(reg);
-
-	printk(KERN_DEBUG "ath: EEPROM regdomain: 0x%0x\n", reg->current_rd);
-
-	if (!ath_regd_is_eeprom_valid(reg)) {
-		printk(KERN_ERR "ath: Invalid EEPROM contents\n");
-		ret = -EINVAL;
-		goto out;
-	}
-
-	ret = ath_regd_init_from_eeprom(reg);
+	ret = __ath_regd_init(reg);
 	if (ret)
 		goto out;
-
-	printk(KERN_DEBUG "ath: Country alpha2 being used: %c%c\n",
-		reg->alpha2[0], reg->alpha2[1]);
-	printk(KERN_DEBUG "ath: Regpair used: 0x%0x\n",
-		reg->regpair->regDmnEnum);
 
 	ath_regd_init_wiphy(reg, wiphy, reg_notifier);
 out:

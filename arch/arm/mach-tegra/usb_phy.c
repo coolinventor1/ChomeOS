@@ -736,6 +736,25 @@ static void ulpi_phy_power_off(struct tegra_usb_phy *phy)
 {
 	unsigned long val;
 	void __iomem *base = phy->regs;
+	int ret;
+
+	/* Disable IdPullup (ID pin to VDD33 pull-up resistor)
+	 * and clear DrvVbus (bit 5) to 0 to not enabling external 5V supply
+	 * to drive 5V on VBus to reduce suspend current.
+	 */
+	ret = otg_io_write(phy->ulpi, 0x21, 0x0C);
+	if (ret)
+		pr_warning("%s: ulpi write failed\n", __func__);
+
+	/* Disable SessEnd, VBusValid Rise comparators to reduce current */
+	ret = otg_io_write(phy->ulpi, 0x0A, 0x0F);
+	if (ret)
+		pr_warning("%s: ulpi write failed\n", __func__);
+
+	/* Disable SessEnd, VBusValid Fall comparators to reduce current */
+	ret = otg_io_write(phy->ulpi, 0x0A, 0x12);
+	if (ret)
+		pr_warning("%s: ulpi write failed\n", __func__);
 
 	/* Clear WKDS/WKOC wake-on events that can cause the USB
 	 * Controller to immediately bring the ULPI PHY out of low power.

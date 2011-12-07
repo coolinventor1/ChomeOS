@@ -284,6 +284,7 @@ typedef struct drm_i915_private {
 	struct intel_gmbus {
 		struct i2c_adapter adapter;
 		struct i2c_adapter *force_bit;
+		struct i2c_adapter *quirkadapter;
 		u32 reg0;
 	} *gmbus;
 

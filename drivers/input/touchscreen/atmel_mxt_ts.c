@@ -22,6 +22,8 @@
 #include <linux/interrupt.h>
 #include <linux/slab.h>
 
+#define DEBUG 1
+
 /* Version */
 #define MXT_VER_20		20
 #define MXT_VER_21		21
@@ -514,13 +516,18 @@ static int mxt_write_object(struct mxt_data *data,
 {
 	struct mxt_object *object;
 	u16 reg;
+	int ret;
+	u8 readbackval;
 
 	object = mxt_get_object(data, type);
 	if (!object)
 		return -EINVAL;
 
 	reg = object->start_address;
-	return mxt_write_reg(data->client, reg + offset, val);
+	ret =  mxt_write_reg(data->client, reg + offset, val);
+//	mxt_read_reg(data->client, reg+offset, &readbackval);
+	pr_info ("write_reg val = %d ", val);
+	return ret;
 }
 
 static void mxt_input_report(struct mxt_data *data, int single_id)
@@ -717,6 +724,7 @@ static int mxt_check_reg_init(struct mxt_data *data)
 			}
 			mxt_write_object(data, object->type, j,
 					 pdata->config[config_offset]);
+			pr_info("0x%x\n", pdata->config[config_offset]);
 		}
 		index += (object->size + 1) * (object->instances + 1);
 	}
@@ -752,6 +760,8 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	u8 voltage;
 
 	/* Set touchscreen lines */
+	pr_info("x_line = %d\n", pdata->x_line);
+	pr_info("y_line = %d\n", pdata->y_line);
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_XSIZE,
 			pdata->x_line);
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_YSIZE,
@@ -951,6 +961,9 @@ static ssize_t mxt_object_show(struct device *dev,
 	int error;
 	u8 val;
 
+	mxt_check_reg_init(data);
+	return count;
+
 	for (i = 0; i < data->info.object_num; i++) {
 		object = data->object_table + i;
 
@@ -959,6 +972,8 @@ static ssize_t mxt_object_show(struct device *dev,
 				i + 1, object->type);
 		if (count >= PAGE_SIZE)
 			return PAGE_SIZE - 1;
+		pr_info("Object Table Element %d(Type %d)\n",
+		i + 1, object->type);
 
 		if (!mxt_object_readable(object->type)) {
 			count += snprintf(buf + count, PAGE_SIZE - count,
@@ -978,6 +993,7 @@ static ssize_t mxt_object_show(struct device *dev,
 					"\t[%2d]: %02x (%d)\n", j, val, val);
 			if (count >= PAGE_SIZE)
 				return PAGE_SIZE - 1;
+			pr_info("  Byte %d: 0x%x (%d)\n", j, val, val);
 		}
 
 		count += snprintf(buf + count, PAGE_SIZE - count, "\n");

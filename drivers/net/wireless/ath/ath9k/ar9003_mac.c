@@ -195,7 +195,7 @@ static bool ar9003_hw_get_isr(struct ath_hw *ah, enum ath9k_int *masked)
 static void ar9003_hw_fill_txdesc(struct ath_hw *ah, void *ds, u32 seglen,
 				  bool is_firstseg, bool is_lastseg,
 				  const void *ds0, dma_addr_t buf_addr,
-				  unsigned int qcu)
+				  unsigned int qcu, enum ath9k_key_type keyType)
 {
 	struct ar9003_txc *ads = (struct ar9003_txc *) ds;
 	unsigned int descid = 0;
@@ -218,18 +218,24 @@ static void ar9003_hw_fill_txdesc(struct ath_hw *ah, void *ds, u32 seglen,
 	ads->ctl10 |= (descid << AR_TxDescId_S);
 
 	if (is_firstseg) {
+		/*
+		 * Note: AR_EncrType is already setup in the first descriptor by
+		 * set11n_txdesc.
+		 */
 		ads->ctl12 |= (is_lastseg ? 0 : AR_TxMore);
 	} else if (is_lastseg) {
 		ads->ctl11 = 0;
 		ads->ctl12 = 0;
 		ads->ctl13 = AR9003TXC_CONST(ds0)->ctl13;
 		ads->ctl14 = AR9003TXC_CONST(ds0)->ctl14;
+		ads->ctl17 = SM(keyType, AR_EncrType);
 	} else {
 		/* XXX Intermediate descriptor in a multi-descriptor frame.*/
 		ads->ctl11 = 0;
 		ads->ctl12 = AR_TxMore;
 		ads->ctl13 = 0;
 		ads->ctl14 = 0;
+		ads->ctl17 = SM(keyType, AR_EncrType);
 	}
 }
 

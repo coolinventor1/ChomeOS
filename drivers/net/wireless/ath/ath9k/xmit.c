@@ -1803,7 +1803,8 @@ static struct ath_buf *ath_tx_setup_buffer(struct ieee80211_hw *hw,
 			    true,	/* last segment */
 			    ds,		/* first descriptor */
 			    bf->bf_buf_addr,
-			    txq->axq_qnum);
+			    txq->axq_qnum,
+			    fi->keytype);
 
 
 	return bf;

@@ -60,10 +60,10 @@ static inline bool ath9k_hw_getisr(struct ath_hw *ah, enum ath9k_int *masked)
 static inline void ath9k_hw_filltxdesc(struct ath_hw *ah, void *ds, u32 seglen,
 				  bool is_firstseg, bool is_lastseg,
 				  const void *ds0, dma_addr_t buf_addr,
-				  unsigned int qcu)
+				  unsigned int qcu, enum ath9k_key_type keyType)
 {
 	ath9k_hw_ops(ah)->fill_txdesc(ah, ds, seglen, is_firstseg, is_lastseg,
-				      ds0, buf_addr, qcu);
+				      ds0, buf_addr, qcu, keyType);
 }
 
 static inline int ath9k_hw_txprocdesc(struct ath_hw *ah, void *ds,

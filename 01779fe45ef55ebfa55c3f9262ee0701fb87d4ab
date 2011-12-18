@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//tnc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-12-18T20:57:34Z",
+      "side": 1,
+      "message": "what does \"frequently\" mean here?  Under what conditions does this happen?",
+      "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//tnY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-12-18T20:57:34Z",
+      "side": 1,
+      "message": "Does the chip always hang?  What\u0027s the right test to use to verify this fix?",
+      "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

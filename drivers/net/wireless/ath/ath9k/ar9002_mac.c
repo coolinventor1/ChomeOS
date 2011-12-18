@@ -178,7 +178,7 @@ static bool ar9002_hw_get_isr(struct ath_hw *ah, enum ath9k_int *masked)
 static void ar9002_hw_fill_txdesc(struct ath_hw *ah, void *ds, u32 seglen,
 				  bool is_firstseg, bool is_lastseg,
 				  const void *ds0, dma_addr_t buf_addr,
-				  unsigned int qcu)
+				  unsigned int qcu, enum ath9k_key_type keyType)
 {
 	struct ar5416_desc *ads = AR5416DESC(ds);
 

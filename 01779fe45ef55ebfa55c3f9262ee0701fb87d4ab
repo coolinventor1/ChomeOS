@@ -51,6 +51,24 @@
       "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//tlM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-12-19T16:12:57Z",
+      "side": 1,
+      "message": "Please specify what the chariot option is so we can repro the test to verify the fix.  Your reply indicates the chip hangs every time you supply a multi-descriptor encrypted tx request w/ the keytype field filled in for only the first descriptor.  If so I\u0027d expect this chip hang to happen a lot but we\u0027ve been running for 9+ months w/o it being obvious.  This seems unlikely so I wonder if some other condition is required to cause the chip hang?",
+      "parentUuid": "AAAAGX//tm0\u003d",
+      "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

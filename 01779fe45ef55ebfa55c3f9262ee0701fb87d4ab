@@ -33,6 +33,24 @@
       "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//tm0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2011-12-19T06:34:53Z",
+      "side": 1,
+      "message": "Chariot generates ethernet sized frames with 7/8/9 buffers during script initialization (when a certain option is specified in the \"run\noptions\"). With encryption enabled, AR9380/2 was hanging on these frames because it expected the keytype to be filled for each descriptor. Software has previously only set the key type          in the first descriptor. The 9380 descriptor.txt specifies that all descriptors should have the key type set correctly.\n\nMay be I should specify this in the commit log.",
+      "parentUuid": "AAAAGX//tnY\u003d",
+      "revId": "01779fe45ef55ebfa55c3f9262ee0701fb87d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

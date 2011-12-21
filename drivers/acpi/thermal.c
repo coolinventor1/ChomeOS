@@ -295,6 +295,7 @@ static int acpi_thermal_trips_update(struct acpi_thermal *tz, int flag)
 	int valid = 0;
 	int i;
 
+
 	/* Critical Shutdown */
 	if (flag & ACPI_TRIPS_CRITICAL) {
 		status = acpi_evaluate_integer(tz->device->handle,
@@ -532,6 +533,7 @@ static void acpi_thermal_check(void *data)
 
 /* sys I/F for generic thermal sysfs support */
 #define KELVIN_TO_MILLICELSIUS(t, off) (((t) - (off)) * 100)
+#define MILLICELSIUS_TO_KELVIN(t, off) (((t)/100) + (off))
 
 static int thermal_get_temp(struct thermal_zone_device *thermal,
 			    unsigned long *temp)
@@ -693,6 +695,54 @@ static int thermal_get_trip_temp(struct thermal_zone_device *thermal,
 	return -EINVAL;
 }
 
+static int thermal_set_trip_temp(struct thermal_zone_device *thermal,
+				 int trip, unsigned long new_temp)
+{
+	struct acpi_thermal *tz = thermal->devdata;
+	int i;
+	unsigned long temp_k;
+
+	if (!tz || trip < 0)
+		return -EINVAL;
+
+	temp_k = MILLICELSIUS_TO_KELVIN(new_temp, tz->kelvin_offset);
+
+	if (tz->trips.critical.flags.valid) {
+		if (!trip) {
+			tz->trips.critical.temperature = temp_k;
+			return 0;
+		}
+		trip--;
+	}
+
+	if (tz->trips.hot.flags.valid) {
+		if (!trip) {
+			tz->trips.hot.temperature = temp_k;
+			return 0;
+		}
+		trip--;
+	}
+
+	if (tz->trips.passive.flags.valid) {
+		if (!trip) {
+			tz->trips.passive.temperature = temp_k;
+			return 0;
+		}
+		trip--;
+	}
+
+	for (i = 0; i < ACPI_THERMAL_MAX_ACTIVE &&
+		tz->trips.active[i].flags.valid; i++) {
+		if (!trip) {
+			tz->trips.active[i].temperature = temp_k;
+			return 0;
+		}
+		trip--;
+	}
+
+	return -EINVAL;
+}
+
 static int thermal_get_crit_temp(struct thermal_zone_device *thermal,
 				unsigned long *temperature) {
 	struct acpi_thermal *tz = thermal->devdata;
@@ -820,6 +870,7 @@ static struct thermal_zone_device_ops acpi_thermal_zone_ops = {
 	.set_mode = thermal_set_mode,
 	.get_trip_type = thermal_get_trip_type,
 	.get_trip_temp = thermal_get_trip_temp,
+	.set_trip_temp = thermal_set_trip_temp,
 	.get_crit_temp = thermal_get_crit_temp,
 	.notify = thermal_notify,
 };
@@ -913,6 +964,8 @@ static void acpi_thermal_notify(struct acpi_device *device, u32 event)
 		acpi_thermal_check(tz);
 		break;
 	case ACPI_THERMAL_NOTIFY_THRESHOLDS:
+		printk(KERN_INFO "SN: acpi_thermal_notify: NOIFY_THRESHOLDS: SKIP\n");
+		break;
 		acpi_thermal_trips_update(tz, ACPI_TRIPS_REFRESH_THRESHOLDS);
 		acpi_thermal_check(tz);
 		acpi_bus_generate_proc_event(device, event, 0);
@@ -920,6 +973,8 @@ static void acpi_thermal_notify(struct acpi_device *device, u32 event)
 						  dev_name(&device->dev), event, 0);
 		break;
 	case ACPI_THERMAL_NOTIFY_DEVICES:
+		printk(KERN_INFO "SN: acpi_thermal_notify: NOTIFY_DEVICES: SKIP\n");
+		break;
 		acpi_thermal_trips_update(tz, ACPI_TRIPS_REFRESH_DEVICES);
 		acpi_thermal_check(tz);
 		acpi_bus_generate_proc_event(device, event, 0);

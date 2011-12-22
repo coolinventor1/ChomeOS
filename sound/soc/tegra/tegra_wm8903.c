@@ -627,7 +627,7 @@ static int __init tegra_wm8903_modinit(void)
 {
 	return platform_driver_register(&tegra_wm8903_driver);
 }
-module_init(tegra_wm8903_modinit);
+deferred_module_init(tegra_wm8903_modinit);
 
 static void __exit tegra_wm8903_modexit(void)
 {

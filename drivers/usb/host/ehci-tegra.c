@@ -660,6 +660,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 	int irq;
 	int instance = pdev->id;
 
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 	pdata = pdev->dev.platform_data;
 	if (!pdata) {
 		dev_err(&pdev->dev, "Platform data missing\n");
@@ -669,6 +670,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 	tegra = kzalloc(sizeof(struct tegra_ehci_hcd), GFP_KERNEL);
 	if (!tegra)
 		return -ENOMEM;
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 	hcd = usb_create_hcd(&tegra_ehci_hc_driver, &pdev->dev,
 					dev_name(&pdev->dev));
@@ -677,6 +679,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		err = -ENOMEM;
 		goto fail_hcd;
 	}
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 	platform_set_drvdata(pdev, tegra);
 
@@ -686,6 +689,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		err = PTR_ERR(tegra->clk);
 		goto fail_clk;
 	}
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 	err = clk_enable(tegra->clk);
 	if (err)
@@ -700,6 +704,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 
 	clk_enable(tegra->emc_clk);
 	clk_set_rate(tegra->emc_clk, 400000000);
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!res) {
@@ -715,6 +720,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		err = -ENOMEM;
 		goto fail_io;
 	}
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 	tegra->phy = tegra_usb_phy_open(instance, hcd->regs, pdata->phy_config,
 						TEGRA_USB_PHY_MODE_HOST);
@@ -724,6 +730,7 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 		goto fail_phy;
 	}
 
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 	err = tegra_usb_phy_power_on(tegra->phy);
 	if (err) {
 		dev_err(&pdev->dev, "Failed to power on the phy\n");
@@ -751,12 +758,14 @@ static int tegra_ehci_probe(struct platform_device *pdev)
 	}
 #endif
 
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 	err = usb_add_hcd(hcd, irq, IRQF_DISABLED | IRQF_SHARED);
 	if (err) {
 		dev_err(&pdev->dev, "Failed to add USB HCD\n");
 		goto fail;
 	}
 
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 	return err;
 
 fail:

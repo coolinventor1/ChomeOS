@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//rpU\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-12-22T03:32:35Z",
+      "side": 1,
+      "message": "unrelated change",
+      "revId": "e95ea927d7da26585e1dafeb8ab2df70fdcd6530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//ro8\u003d",
+        "filename": "drivers/tty/serial/8250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3433,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-12-22T03:32:35Z",
+      "side": 1,
+      "message": "The granularity of this isn\u0027t per-device, but global for the driver. So the description is a bit misleading.",
+      "revId": "e95ea927d7da26585e1dafeb8ab2df70fdcd6530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

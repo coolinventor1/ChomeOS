@@ -1317,11 +1317,13 @@ static int __init ehci_hcd_init(void)
 	}
 #endif
 
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 #ifdef PLATFORM_DRIVER
 	retval = platform_driver_register(&PLATFORM_DRIVER);
 	if (retval < 0)
 		goto clean0;
 #endif
+	printk(KERN_INFO "%s: %d\n", __func__, __LINE__);
 
 #ifdef PCI_DRIVER
 	retval = pci_register_driver(&PCI_DRIVER);

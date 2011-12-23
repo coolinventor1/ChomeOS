@@ -144,14 +144,22 @@ unsigned long bootstage_mark_early(const char *name)
 
 static int get_bootstage_text(char *buf, int size)
 {
-	int i;
 	int written = 0;
+	unsigned last = 0;
+	int i;
 
 	for (i = 0; i < num_bootstages; i++) {
-		int ret = scnprintf(buf + written, size - written, "%s\t%ld\n",
-				full_bootstages[i].name,
-				full_bootstages[i].time);
+		int ret;
+
+		ret = scnprintf(buf + written, size - written,
+			"[%5lu.%06lu]   [+%5lu.%06lu]   %s\n",
+			full_bootstages[i].time / 1000000,
+			full_bootstages[i].time % 1000000,
+			(full_bootstages[i].time - last) / 1000000,
+			(full_bootstages[i].time - last) % 1000000,
+			full_bootstages[i].name);
 		written += ret;
+		last = full_bootstages[i].time;
 		if (written == size && i < num_bootstages - 1) {
 			printk(KERN_WARNING "bootstage: buffer exhausted");
 			break;
@@ -166,7 +174,7 @@ static ssize_t bootstage_read(struct file *file, char __user *buf,
 	int err = 0;
 	char *lbuf;
 	int written = 0;
-	int size = (MAX_NAME + 10) * num_bootstages;
+	int size = (MAX_NAME + 2 * 20) * num_bootstages;
 
 	/*
 	 * If the user tries to continue reading,

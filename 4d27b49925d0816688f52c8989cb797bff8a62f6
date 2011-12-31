@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3///y8\u003d",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2011-12-31T06:17:21Z",
+      "side": 1,
+      "message": "Is this the errata described by:\n     \"enable the new errata that should help improve usb performance\"?\n\n1) I am all for multiple changes in one commit...but maybe commit message could say:\n    PL310_ERRATA_769419 enabled to improve USB performance. See \u003cURL\u003e for more details.\n\n2) CONFIG option is included but not enabled AFAICT.  So that\u0027s why I\u0027m primarily confused.",
+      "revId": "4d27b49925d0816688f52c8989cb797bff8a62f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

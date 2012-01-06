@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//9AA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-06T10:34:17Z",
+      "side": 1,
+      "message": "Just a nit:\nFor kernel patches I put the \"Signed-off-by\" line up above the BUG\u003d.\n\nThis makes it slightly easier to upstream the patches, since you can then just strip off everything after the S-o-b (BUG, TEST, Change-Id).",
+      "revId": "b7967ddca89c993c0b4b1be93382f81db0ddbf0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

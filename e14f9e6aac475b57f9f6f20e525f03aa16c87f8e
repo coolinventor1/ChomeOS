@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//9EI\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-06T06:59:08Z",
+      "side": 1,
+      "message": "buffer_ is an unusual name choice for the kernel, I would add an integer and switch to a    for (i \u003d 0; i \u003c count; i++)   with buffer[i]  instead.",
+      "revId": "e14f9e6aac475b57f9f6f20e525f03aa16c87f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//9Es\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-06T07:31:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this.  It may be returning \"written\" since it really has already written that many bytes, even if an error happened on byte \"written+1\".\n\nPlease send upstream and get feedback (but address my concern with a comment in the code).\n\nBTW, you might consider:\n  return retval ?: written;",
+      "revId": "d77afdeb4a0b7eeebe83c6fab458c4852071126b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

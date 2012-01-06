@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//9CM\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-06T08:20:28Z",
+      "side": 1,
+      "message": "Perhaps this should go above count \u003d 32?",
+      "revId": "282cafadaeb678c3e283ac29cf95e78bc5029611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//9CQ\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-06T08:20:28Z",
+      "side": 1,
+      "message": "It is probably ok to leave this variables initialized as before, and let the compiler do its job in optimizing the quick exit.",
+      "revId": "282cafadaeb678c3e283ac29cf95e78bc5029611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

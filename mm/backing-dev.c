@@ -336,8 +336,10 @@ void bdi_wakeup_thread_delayed(struct backing_dev_info *bdi)
 {
 	unsigned long timeout;
 
-	timeout = msecs_to_jiffies(dirty_writeback_interval * 10);
-	mod_timer(&bdi->wb.wakeup_timer, jiffies + timeout);
+	if (bdi->dev) {
+		timeout = msecs_to_jiffies(dirty_writeback_interval * 10);
+		mod_timer(&bdi->wb.wakeup_timer, jiffies + timeout);
+	}
 }
 
 /*

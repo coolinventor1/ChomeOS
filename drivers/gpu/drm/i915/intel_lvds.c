@@ -40,6 +40,13 @@
 #include "i915_drv.h"
 #include <linux/acpi.h>
 
+/* These EDID values correspond to the LTN121AT10-301 LVDS panel */
+static const u8 CROS_EDID_MFG_ID[2] = { 0x4c, 0xa3 };
+static const u8 CROS_EDID_PROD_CODE[2] = { 0x42, 0x31 };
+
+/* The clock rate to use when the LVDS panel is in downclocked mode */
+static const int CROS_LVDS_DOWNCLOCK_RATE = 56428;
+
 /* Private structure for the integrated LVDS support */
 struct intel_lvds {
 	struct intel_encoder base;
@@ -950,6 +957,26 @@ bool intel_lvds_init(struct drm_device *dev)
 		if (scan->type & DRM_MODE_TYPE_PREFERRED) {
 			intel_lvds->fixed_mode =
 				drm_mode_duplicate(dev, scan);
+
+		/*
+		 * Egregious hack alert! On ChromeOS devices Alex & Lumpy,
+		 * we have a display which exposes only one mode in the EDID.
+		 * This mode advertises a 60Hz refresh rate. In reality, we
+		 * can drive this display at 50Hz without flicker, so we fake
+		 * up a probed mode here with ~50Hz refresh to take advantage
+		 * of the LVDS downclocking feature the hardware gives us.
+		 */
+		if (!memcmp(intel_lvds->edid->mfg_id, CROS_EDID_MFG_ID,
+			    sizeof(CROS_EDID_MFG_ID))
+		 && !memcmp(intel_lvds->edid->prod_code, CROS_EDID_PROD_CODE,
+			    sizeof(CROS_EDID_PROD_CODE))) {
+			struct drm_display_mode *downclock_scan;
+
+			downclock_scan = drm_mode_duplicate(dev, scan);
+			downclock_scan->clock = CROS_LVDS_DOWNCLOCK_RATE;
+			drm_mode_probed_add(connector, downclock_scan);
+		}
+
 			intel_find_lvds_downclock(dev,
 						  intel_lvds->fixed_mode,
 						  connector);

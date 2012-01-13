@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//5tM\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-01-13T02:50:19Z",
+      "side": 1,
+      "message": "you probably want not to abbreviate those two? they\u0027re fairly short.",
+      "revId": "2f7bd799696a43a63e65f435014acdc539992272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5tI\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-01-13T02:50:19Z",
+      "side": 1,
+      "message": "I was wondering if it might be better to just set the dev_priv-\u003elvds_downclock here, since that would be symmetrical with intel_find_lvds_downclock",
+      "revId": "2f7bd799696a43a63e65f435014acdc539992272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5sc\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-01-13T02:50:19Z",
+      "side": 1,
+      "message": "I guess I\u0027m uncomfortable with intel_add_downclock_to_edid and intel_find_lvds_downclock being both called. My gut feeling is that add_downclock_to_edid should be called at the end of intel_find_lvds_downclock in case we didn\u0027t find anything.",
+      "revId": "2f7bd799696a43a63e65f435014acdc539992272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

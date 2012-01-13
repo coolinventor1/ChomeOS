@@ -16,6 +16,24 @@
       "revId": "c3f2db5124c2e24456ec98a6811a89f0a03444e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5Vo\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-01-13T19:49:59Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what you mean by \"exposing that mode\", are you suggesting removing the add to probed modes? I think it should be there just for completeness\u0027 sake.",
+      "parentUuid": "AAAAG3//5WY\u003d",
+      "revId": "c3f2db5124c2e24456ec98a6811a89f0a03444e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -37,7 +37,7 @@ struct queue {
 };
 
 struct serio_raw {
-	struct queue queue;
+	struct queue queue, debug_userland, debug_device;
 
 	char name[16];
 	struct kref kref;
@@ -276,14 +276,13 @@ static ssize_t serio_raw_read(struct file *file, char __user *buffer,
 			serio_raw_fetch_byte);
 }
 
-static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
-			       size_t count, loff_t *ppos)
+static ssize_t serio_raw_write_helper(struct serio_raw *serio_raw,
+		const char __user *buffer, size_t count, struct queue *queue)
 {
-	struct serio_raw_client *client = file->private_data;
-	struct serio_raw *serio_raw = client->serio_raw;
 	ssize_t written = 0;
 	int retval;
 	unsigned char c;
+	bool wakeup = false;
 
 	retval = mutex_lock_interruptible(&serio_raw_mutex);
 	if (retval)
@@ -302,16 +301,32 @@ static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 			retval = -EFAULT;
 			goto out;
 		}
+
 		if (serio_write(serio_raw->serio, c)) {
 			retval = -EIO;
 			goto out;
 		}
 		written++;
-	};
+
+		if (queue)
+			wakeup |= queue_write_byte(queue, c);
+	}
 
 out:
+	if (queue && wakeup)
+		queue_wakeup(queue);
 	mutex_unlock(&serio_raw_mutex);
-	return written;
+	return written ?: retval;
+}
+
+static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
+			       size_t count, loff_t *ppos)
+{
+	struct serio_raw_client *client = file->private_data;
+	struct serio_raw *serio_raw = client->serio_raw;
+	struct queue *queue = &serio_raw->debug_userland;
+
+	return serio_raw_write_helper(serio_raw, buffer, count, queue);
 }
 
 static unsigned int serio_raw_poll(struct file *file, poll_table *wait)
@@ -339,8 +354,119 @@ static const struct file_operations serio_raw_fops = {
  *             Interface with debugfs (file operations)              *
  *********************************************************************/
 
-static const struct file_operations debug_userland_fops = {};
-static const struct file_operations debug_device_fops = {};
+static int debug_open(struct inode *inode, struct file *file)
+{
+	struct serio_raw *serio_raw = inode->i_private;
+	int retval;
+
+	retval = mutex_lock_interruptible(&serio_raw_mutex);
+	if (retval)
+		return retval;
+
+	file->private_data = serio_raw;
+	kref_get(&serio_raw->kref);
+
+	mutex_unlock(&serio_raw_mutex);
+	return 0;
+}
+
+static int debug_release(struct inode *inode, struct file *file)
+{
+	struct serio_raw *serio_raw = file->private_data;
+
+	kref_put(&serio_raw->kref, serio_raw_free);
+
+	return 0;
+}
+
+static ssize_t debug_userland_read(struct file *file,
+		char __user *buffer, size_t count, loff_t *ppos)
+{
+	struct serio_raw *serio_raw = file->private_data;
+	struct queue *queue = &serio_raw->debug_userland;
+
+	return queue_read(queue, buffer, count,
+			NULL, file->f_flags & O_NONBLOCK,
+			queue_fetch_byte);
+}
+
+static ssize_t debug_device_read(struct file *file,
+		char __user *buffer, size_t count, loff_t *ppos)
+{
+	struct serio_raw *serio_raw = file->private_data;
+	struct queue *queue = &serio_raw->debug_device;
+
+	return queue_read(queue, buffer, count,
+			NULL, file->f_flags & O_NONBLOCK,
+			queue_fetch_byte);
+}
+
+static ssize_t debug_userland_write(struct file *file,
+		const char __user *buffer, size_t count, loff_t *ppos)
+{
+	struct serio_raw *serio_raw = file->private_data;
+	struct serio_raw_client *client;
+	size_t written = 0;
+
+	serio_pause_rx(serio_raw->serio);
+
+	for (written = 0; written < count; written++)
+		if (!queue_write_byte(&serio_raw->queue, buffer[written]))
+			break;
+	if (written) {
+		list_for_each_entry(client, &serio_raw->client_list, node)
+			kill_fasync(&client->fasync, SIGIO, POLL_IN);
+		queue_wakeup(&serio_raw->queue);
+	}
+
+	serio_continue_rx(serio_raw->serio);
+	return written ?: -EIO;
+}
+
+static ssize_t debug_device_write(struct file *file,
+		const char __user *buffer, size_t count, loff_t *ppos)
+{
+	struct serio_raw_client *client = file->private_data;
+	struct serio_raw *serio_raw = client->serio_raw;
+
+	return serio_raw_write_helper(serio_raw, buffer, count, NULL);
+}
+
+static unsigned int debug_userland_poll(struct file *file, poll_table *wait)
+{
+	struct serio_raw *serio_raw = file->private_data;
+	struct queue *queue = &serio_raw->debug_userland;
+
+	return queue_poll(queue, file, wait, NULL);
+}
+
+static unsigned int debug_device_poll(struct file *file, poll_table *wait)
+{
+	struct serio_raw *serio_raw = file->private_data;
+	struct queue *queue = &serio_raw->debug_device;
+
+	return queue_poll(queue, file, wait, NULL);
+}
+
+static const struct file_operations debug_userland_fops = {
+	.owner		= THIS_MODULE,
+	.open		= debug_open,
+	.release	= debug_release,
+	.read		= debug_userland_read,
+	.write		= debug_userland_write,
+	.poll		= debug_userland_poll,
+	.llseek		= noop_llseek,
+};
+
+static const struct file_operations debug_device_fops = {
+	.owner		= THIS_MODULE,
+	.open		= debug_open,
+	.release	= debug_release,
+	.read		= debug_device_read,
+	.write		= debug_device_write,
+	.poll		= debug_device_poll,
+	.llseek		= noop_llseek,
+};
 
 
 /*********************************************************************
@@ -359,6 +485,9 @@ static irqreturn_t serio_raw_interrupt(struct serio *serio, unsigned char data,
 			kill_fasync(&client->fasync, SIGIO, POLL_IN);
 		queue_wakeup(&serio_raw->queue);
 	}
+
+	if (queue_write_byte(&serio_raw->debug_device, data))
+		queue_wakeup(&serio_raw->debug_device);
 
 	return IRQ_HANDLED;
 }
@@ -380,6 +509,9 @@ static int serio_raw_debug_init(struct serio_raw *serio_raw)
 			&debug_device_fops);
 	if (!serio_raw->entry_device)
 		goto cleanup_userland;
+
+	queue_init(&serio_raw->debug_userland);
+	queue_init(&serio_raw->debug_device);
 
 	return 0;
 

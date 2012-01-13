@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAG3//5Yo\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-01-13T18:38:09Z",
+      "side": 1,
+      "message": "Oh ok, then let\u0027s leave them like that.",
+      "parentUuid": "AAAAG3//5bE\u003d",
+      "revId": "2f7bd799696a43a63e65f435014acdc539992272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAG3//5qQ\u003d",
         "filename": "drivers/gpu/drm/i915/intel_lvds.c",
         "patchSetId": 1

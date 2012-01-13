@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//5WY\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-01-13T19:43:43Z",
+      "side": 1,
+      "message": "So I guess the remaining question is do we want to expose that mode or not. Not sure if it\u0027d be that function\u0027s job to add a drm mode.",
+      "revId": "c3f2db5124c2e24456ec98a6811a89f0a03444e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

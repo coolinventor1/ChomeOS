@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAG3//5bE\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-01-13T18:23:07Z",
+      "side": 1,
+      "message": "These are the names that are used in the edid struct (include/drm/drm_edid.h), I replicated them here to reflect 1:1 mapping. Taking this into account, should I still expand them?",
+      "parentUuid": "AAAAG3//5rA\u003d",
+      "revId": "2f7bd799696a43a63e65f435014acdc539992272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAG3//5qQ\u003d",
         "filename": "drivers/gpu/drm/i915/intel_lvds.c",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHH////o\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001233
+      },
+      "writtenOn": "2012-01-14T20:06:43Z",
+      "side": 1,
+      "message": "John Linville regularly tags the wireless-testing repository. It would be good to use those for pulling in the code to have a fixed reference.",
+      "revId": "c23034a89b7c0f73a374ca95bfcffed78c1dc0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "ec26236f38cbdb59874589e0e48218ad26ddfaa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+Sw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2012-01-18T23:52:52Z",
+      "side": 1,
+      "message": "sorry, not used to the commits going in via gerrit having clean subject lines :)",
+      "parentUuid": "AAAAHn//+fc\u003d",
+      "revId": "ec26236f38cbdb59874589e0e48218ad26ddfaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1167,10 +1167,11 @@ static ssize_t mxt_object_show(struct device *dev,
 	int error;
 	u8 val;
 
-	mxt_check_reg_init(data);
-	return count;
+	//mxt_check_reg_init(data);
+	//return count;
 
-	for (i = 0; i < data->info.object_num; i++) {
+	for (i = 0; i < 15; i++) {
+	//for (i = 0; i < data->info.object_num; i++) {
 		object = data->object_table + i;
 
 		count += snprintf(buf + count, PAGE_SIZE - count,

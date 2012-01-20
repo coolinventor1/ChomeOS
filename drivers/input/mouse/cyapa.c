@@ -1887,6 +1887,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	}
 
 	enable_irq(cyapa->irq);
+	if (device_can_wakeup(dev))
+		enable_irq_wake(cyapa->irq);
 	return 0;
 
 err_free_device:
@@ -2038,9 +2040,6 @@ static int cyapa_suspend(struct device *dev)
 	ret = cyapa_set_power_mode(cyapa, power_mode);
 	if (ret < 0)
 		dev_err(dev, "set power mode failed, %d\n", ret);
-
-	if (device_may_wakeup(dev))
-		enable_irq_wake(cyapa->irq);
 	disable_irq(cyapa->irq);
 
 	return 0;
@@ -2052,9 +2051,6 @@ static int cyapa_resume(struct device *dev)
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 
 	enable_irq(cyapa->irq);
-	if (device_may_wakeup(dev))
-		disable_irq_wake(cyapa->irq);
-
 	cyapa_detect(cyapa);
 
 	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//+y0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-20T07:52:32Z",
+      "side": 1,
+      "message": "used to",
+      "revId": "6ae0548a8746494b0f169b4237020ed364f6e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+yw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-20T07:52:32Z",
+      "side": 1,
+      "message": "/dev/serio_raw*.  The device interface is used to communicate with ...",
+      "revId": "6ae0548a8746494b0f169b4237020ed364f6e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+ys\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-20T07:52:32Z",
+      "side": 1,
+      "message": "Maybe just user instead of userland (here \u0026 everywhere)",
+      "revId": "6ae0548a8746494b0f169b4237020ed364f6e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

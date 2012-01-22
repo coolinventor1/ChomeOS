@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//8YI\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-22T04:36:09Z",
+      "side": 1,
+      "message": "I would set the above at declaration time as:\n\nu8 cmd[12] \u003d { 0xff, 0x3c, ... etc } and then just set the addr values open coded like this. A little more compact that way.",
+      "revId": "84bc8928ee29aab4545781a5acc85f3d980c3bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

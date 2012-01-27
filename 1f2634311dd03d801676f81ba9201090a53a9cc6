@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//4eo\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "s/step/write_byte",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//4e8\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "break;",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//4e4\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "break;",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//4e0\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "no need for label",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//4fE\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "if (atexit)\n  atextit(...);",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//4fA\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:54:02Z",
+      "side": 1,
+      "message": "just pass NULL to mainloop",
+      "revId": "1f2634311dd03d801676f81ba9201090a53a9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

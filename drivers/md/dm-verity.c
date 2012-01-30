@@ -986,6 +986,29 @@ static int verity_map(struct dm_target *ti, struct bio *bio,
 	return DM_MAPIO_SUBMITTED;
 }
 
+static int verity_info_seq_show(struct seq_file *seq, void *offset)
+{
+	struct verity_config *vc = seq->private;
+
+	seq_printf(seq, "%s\tdevice_name\n", vc->name);
+	seq_printf(seq, "%u\tblock_size\n", VERITY_BLOCK_SIZE);
+	seq_printf(seq, "%u\tblock_shift\n", VERITY_BLOCK_SHIFT);
+
+	seq_printf(seq, "%lu\tdata_start_block\n", to_blocks(vc->start));
+	seq_printf(seq, "%lu\tdata_blocks\n", to_blocks(vc->size));
+
+	seq_printf(seq, "%lu\thash_start_block\n", to_blocks(vc->hash_start));
+	seq_printf(seq, "%lu\thash_blocks\n",
+		   to_blocks(dm_bht_sectors(&vc->bht)));
+
+	return 0;
+}
+
+static int verity_info_open_fs(struct inode *inode, struct file *file)
+{
+	return single_open(file, verity_info_seq_show, inode->i_private);
+}
+
 static int verity_stats_seq_show(struct seq_file *seq, void *offset)
 {
 	struct verity_config *vc = seq->private;
@@ -1026,6 +1049,14 @@ static int verity_stats_open_fs(struct inode *inode, struct file *file)
 	return single_open(file, verity_stats_seq_show, inode->i_private);
 }
 
+static const struct file_operations verity_info_fops = {
+	.owner = THIS_MODULE,
+	.open = verity_info_open_fs,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
 static const struct file_operations verity_stats_fops = {
 	.owner = THIS_MODULE,
 	.open = verity_stats_open_fs,
@@ -1036,15 +1067,20 @@ static const struct file_operations verity_stats_fops = {
 
 static int verity_init_debugfs(struct verity_config *vc)
 {
-	struct dentry *dir, *stats;
+	struct dentry *dir, *dent;
 
 	dir = debugfs_create_dir(vc->name, debugfs_root);
 	if (!dir || IS_ERR(dir))
 		goto cant_create_dir;
-	stats = debugfs_create_file("stats",
+	dent = debugfs_create_file("info",
+			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
+			dir, vc, &verity_info_fops);
+	if (!dent)
+		goto cant_create_file;
+	dent = debugfs_create_file("stats",
 			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
 			dir, vc, &verity_stats_fops);
-	if (!stats)
+	if (!dent)
 		goto cant_create_file;
 
 	vc->debugfs_dir = dir;

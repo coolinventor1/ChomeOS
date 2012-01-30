@@ -3,8 +3,7 @@
  * Copyright (C) 2003 Christophe Saout <christophe@saout.de>
  * Copyright (C) 2004 Clemens Fruhwirth <clemens@endorphin.org>
  * Copyright (C) 2006-2008 Red Hat, Inc. All rights reserved.
- * Copyright (C) 2010 The Chromium OS Authors <chromium-os-dev@chromium.org>
- *                    All Rights Reserved.
+ * Copyright (C) 2012 The Chromium OS Authors <chromium-os-dev@chromium.org>
  *
  * This file is released under the GPL.
  *

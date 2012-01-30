@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2010 The Chromium OS Authors <chromium-os-dev@chromium.org>
+ * Copyright (C) 2012 The Chromium OS Authors <chromium-os-dev@chromium.org>
  *                    All Rights Reserved.
  *
  * This file is released under the GPL.

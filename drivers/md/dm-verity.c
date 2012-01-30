@@ -140,6 +140,7 @@ struct verity_stats {
 /* per-requested-bio private data */
 enum verity_io_flags {
 	VERITY_IOFLAGS_CLONED = 0x1,	/* original bio has been cloned */
+	VERITY_IOFLAGS_COMPLETE = 0x1,	/* data block reads are complete*/
 };
 
 struct dm_verity_io {
@@ -614,7 +615,8 @@ static void verity_dec_pending(struct dm_verity_io *io)
 		goto io_error;
 
 	/* I/Os that were pending may now be ready */
-	if (verity_is_bht_populated(io)) {
+	if ((io->flags & VERITY_IOFLAGS_COMPLETE) &&
+			verity_is_bht_populated(io)) {
 		verity_stats_io_queue_dec(vc);
 		verity_stats_verify_queue_inc(vc);
 		INIT_DELAYED_WORK(&io->work, kverityd_verify);
@@ -857,6 +859,7 @@ static void kverityd_src_io_read_end(struct bio *clone, int error)
 	 */
 	bio_put(clone);
 
+	io->flags |= VERITY_IOFLAGS_COMPLETE;
 	verity_dec_pending(io);
 	DMDEBUG("all data has been loaded from the data device");
 }

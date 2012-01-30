@@ -70,6 +70,10 @@
 #define VERITY_BLOCK_SIZE 4096
 #define VERITY_BLOCK_SHIFT 12
 
+/* Convert sectors to blocks */
+#define to_blocks(sector)	(to_bytes(sector) >> VERITY_BLOCK_SHIFT)
+#define bytes_to_blocks(bytes)	((bytes) >> VERITY_BLOCK_SHIFT)
+
 /* Support additional tracing of requests */
 #ifdef CONFIG_DM_VERITY_TRACE
 #define VERITY_TRACE(param, fmt, args...) { \
@@ -280,8 +284,8 @@ static struct dm_verity_io *verity_io_alloc(struct dm_target *ti,
 	io->error = 0;
 
 	/* Adjust the sector by the virtual starting sector */
-	io->block = (to_bytes(sector)) >> VERITY_BLOCK_SHIFT;
-	io->count = bio->bi_size >> VERITY_BLOCK_SHIFT;
+	io->block = to_blocks(sector);
+	io->count = bytes_to_blocks(bio->bi_size);
 
 	DMDEBUG("io_alloc for %llu blocks starting at %llu",
 		ULL(io->count), ULL(io->block));
@@ -642,7 +646,7 @@ static int verity_verify(struct verity_config *vc,
 
 	VERITY_BUG_ON(bio == NULL);
 
-	block = to_bytes(bio->bi_sector) >> VERITY_BLOCK_SHIFT;
+	block = to_blocks(bio->bi_sector);
 
 	for (idx = bio->bi_idx; idx < bio->bi_vcnt; idx++) {
 		struct bio_vec *bv = bio_iovec_idx(bio, idx);
@@ -994,7 +998,7 @@ static int verity_stats_seq_show(struct seq_file *seq, void *offset)
 				"run.tot. = %lluMB\n",
 				stats->io_by_block_size[i],
 				1U << i, (2U << i) - 1,
-				1U << i << VERITY_BLOCK_SHIFT >> 10,
+				(1U << i << VERITY_BLOCK_SHIFT) >> 10,
 				((2U << i) - 1) << VERITY_BLOCK_SHIFT >> 10,
 				stats->io_size_by_block_size[i] >> 10,
 				running_total >> 20);
@@ -1193,7 +1197,7 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 
 	/* Calculate the blocks from the given device size */
 	vc->size = ti->len;
-	blocks = to_bytes(vc->size) >> VERITY_BLOCK_SHIFT;
+	blocks = to_blocks(vc->size);
 	if (dm_bht_create(&vc->bht, blocks, alg)) {
 		DMERR("failed to create required bht");
 		goto bad_bht;

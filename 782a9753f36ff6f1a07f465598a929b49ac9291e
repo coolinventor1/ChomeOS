@@ -16,6 +16,24 @@
       "revId": "782a9753f36ff6f1a07f465598a929b49ac9291e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//2uY\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-31T09:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//4m8\u003d",
+      "revId": "782a9753f36ff6f1a07f465598a929b49ac9291e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

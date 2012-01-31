@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//2TI\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-31T21:38:30Z",
+      "side": 1,
+      "message": "The config change should be in a separate CL.",
+      "revId": "9fe3b0ba7af87d5d17107916b6591b7ef35ca923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//2SQ\u003d",
+        "filename": "drivers/char/mem.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-31T21:38:30Z",
+      "side": 1,
+      "message": "We should probably name this chrome-low-mem for now, since if the name is kept the same as the upstream proposal, and the semantics change, there will be no easy way for userspace to tell which interface to use.",
+      "revId": "9fe3b0ba7af87d5d17107916b6591b7ef35ca923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//2TA\u003d",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-31T21:38:30Z",
+      "side": 1,
+      "message": "Ugh. I don\u0027t like having to put the fops in a kernel-wide include file just because the misc device uses them. But I guess it\u0027s ok for now and I don\u0027t have a better suggestion at the moment.",
+      "revId": "9fe3b0ba7af87d5d17107916b6591b7ef35ca923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

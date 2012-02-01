@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAHn//2Ak\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-02-01T07:58:42Z",
+      "side": 1,
+      "message": "As we disscussed before in cyapa_fw_update tool, after write read flash data command, some delay time (at least 1ms) should be added, otherwise, read command command may fetch old data before the new flash data be updated for the communication.",
+      "revId": "917f49554f6804e0b939a23537b49597c8ea4df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//7Aw\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//1kM\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-02T06:59:53Z",
+      "side": 1,
+      "message": "Ah, now I understand why you\u0027ve suggested passing NULL in earlier code review comments.",
+      "parentUuid": "AAAAHn//1kg\u003d",
+      "revId": "37f5b8befd972e21809aa86d43fb7b05fe523dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//1kk\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 3

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//1kg\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-02T05:48:37Z",
+      "side": 1,
+      "message": "You are always taking a slight performance hit, even when nobody is listening on the debug device. Perhaps you can detect that the file isn\u0027t open, and just skip this?\n\nIf the file isn\u0027t open, just pass NULL as the queue.",
+      "revId": "37f5b8befd972e21809aa86d43fb7b05fe523dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//1kk\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-02T05:48:37Z",
+      "side": 1,
+      "message": "You are always taking a slight performance hit, even when nobody is listening on the debug device.  Perhaps you can detect that the file isn\u0027t open, and just skip this?\n\nWhen the file is opened, you clear the queue anyway.",
+      "revId": "37f5b8befd972e21809aa86d43fb7b05fe523dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

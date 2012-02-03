@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//1Dw\u003d",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-02-03T17:52:33Z",
+      "side": 1,
+      "message": "Why not define this is lowmem_notify.c instead?",
+      "revId": "d90ef1ea931e6279063c17883f7814c1712489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//1D4\u003d",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-02-03T17:52:33Z",
+      "side": 1,
+      "message": "This formula is missing kernel memory that is not slab. How about instead:\n\nFreeMem \u003c threshold \u0026\u0026 (ActiveFile +InactiveFile ) \u003c (2 * min_filelist_kbytes)",
+      "revId": "d90ef1ea931e6279063c17883f7814c1712489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

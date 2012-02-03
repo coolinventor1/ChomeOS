@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//1CU\u003d",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-02-03T18:21:46Z",
+      "side": 1,
+      "message": "Because I want it to be inlined in the allocator fast path, which is in this file.  I took some measurements with perf and it makes a difference.\n\nI could define it in low-mem-notify.h though.  I\u0027ll do that.",
+      "parentUuid": "AAAAHn//1Dw\u003d",
+      "revId": "d90ef1ea931e6279063c17883f7814c1712489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//1D4\u003d",
         "filename": "mm/page_alloc.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2012-02-03T17:52:33Z",
       "side": 1,
       "message": "This formula is missing kernel memory that is not slab. How about instead:\n\nFreeMem \u003c threshold \u0026\u0026 (ActiveFile +InactiveFile ) \u003c (2 * min_filelist_kbytes)",
+      "revId": "d90ef1ea931e6279063c17883f7814c1712489e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//1CI\u003d",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-02-03T18:21:46Z",
+      "side": 1,
+      "message": "That\u0027s fine with me.  Where does the \"2\" come from, is it just an educated guess?\n\nThen threshold would be just \n\ntotalram_pages * user_selected_threshold\n\nand MemFree whatever is reported by /proc/meminfo, right?",
+      "parentUuid": "AAAAHn//1D4\u003d",
       "revId": "d90ef1ea931e6279063c17883f7814c1712489e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

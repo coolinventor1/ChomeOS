@@ -228,17 +228,47 @@ gmbus_xfer(struct i2c_adapter *adapter,
 	   struct i2c_msg *msgs,
 	   int num)
 {
+
+  struct i2c_adapter * adap;
 	struct intel_gmbus *bus = container_of(adapter,
 					       struct intel_gmbus,
 					       adapter);
 	struct drm_i915_private *dev_priv = adapter->algo_data;
-	int i, reg_offset;
-
-	if (bus->force_bit)
-		return intel_i2c_quirk_xfer(dev_priv,
-					    bus->force_bit, msgs, num);
-
+	int i, reg_offset, ret;
 	reg_offset = HAS_PCH_SPLIT(dev_priv->dev) ? PCH_GMBUS0 - GMBUS0 : 0;
+
+    if ((bus->reg0 & 0xff) == 0x2 && msgs[0].addr != 0x4b) {
+      pr_info("drm Discard non-0x4b msg %x", msgs[0].addr);
+      return -1;
+    }
+
+    mutex_lock(&dev_priv->gmbus_mutex);
+
+    if (!bus->force_bit) {
+      pr_info("create force_bit for %s", adapter->name);
+      bus->force_bit = intel_gpio_create(dev_priv, bus->reg0 & 0xff);
+    }
+
+    if (!bus->force_bit) {
+      pr_info("can't create force_bit for %s", adapter->name);
+      mutex_unlock(&dev_priv->gmbus_mutex);
+      return -1;
+    }
+
+    if ((bus->reg0 & 0xff) != 0x02) {
+    //      pr_info("bitbang read/write %s write len %d, %x\n", adapter->name, msgs[0].len, msgs[0].addr);
+        ret = intel_i2c_quirk_xfer(dev_priv,
+                                   bus->force_bit, msgs, num);
+        mutex_unlock(&dev_priv->gmbus_mutex);
+        return ret;
+    }
+
+	I915_WRITE(GMBUS1 + reg_offset, GMBUS_SW_CLR_INT);
+	I915_WRITE(GMBUS1 + reg_offset, 0);
+
+    //    if (adapter->name[11] != 'v') {
+    //      DRM_INFO("%s, gmbus xfer for msg addr %x", adapter->name, msgs[0].addr);
+    //    }
 
 	I915_WRITE(GMBUS0 + reg_offset, bus->reg0);
 
@@ -246,8 +276,11 @@ gmbus_xfer(struct i2c_adapter *adapter,
 		u16 len = msgs[i].len;
 		u8 *buf = msgs[i].buf;
 
+        //        if (adapter->name[11] == 'v')
+        //          DRM_INFO("%s, gmbus xfer for msg %d, len %d", adapter->name, i, len);
+
 		if (msgs[i].flags & I2C_M_RD) {
-			I915_WRITE(GMBUS1 + reg_offset,
+          I915_WRITE(GMBUS1 + reg_offset,
 				   GMBUS_CYCLE_WAIT | (i + 1 == num ? GMBUS_CYCLE_STOP : 0) |
 				   (len << GMBUS_BYTE_COUNT_SHIFT) |
 				   (msgs[i].addr << GMBUS_SLAVE_ADDR_SHIFT) |
@@ -255,25 +288,41 @@ gmbus_xfer(struct i2c_adapter *adapter,
 			POSTING_READ(GMBUS2+reg_offset);
 			do {
 				u32 val, loop = 0;
-
-				if (wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_RDY), 50))
+                int j;
+				if (wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_RDY), 50)) {
+                  if (adapter->name[11] == 'v')
+                    DRM_INFO("%s gmbus xfer I2C_M_RD timeout", adapter->name);
 					goto timeout;
-				if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER)
+                }
+				if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER) {
+                  if (adapter->name[11] == 'v')
+                    DRM_INFO("%s, gmbus xfer I2C_M_RD read fail %x", adapter->name, msgs[i].addr);
 					goto clear_err;
+                }
 
 				val = I915_READ(GMBUS3 + reg_offset);
+
 				do {
 					*buf++ = val & 0xff;
 					val >>= 8;
 				} while (--len && ++loop < 4);
+                //                if (adapter->name[11] == 'v') {
+                //                  for(j = 0; j < msgs[i].len; j++)
+                //                    DRM_INFO("%s, gmbus xfer I2C_M_RD read value %x", adapter->name, msgs[i].buf[j]);
+                //                }
 			} while (len);
 		} else {
-			u32 val, loop;
 
+			u32 val, loop;
+            int j;
 			val = loop = 0;
 			do {
 				val |= *buf++ << (8 * loop);
 			} while (--len && ++loop < 4);
+            if (adapter->name[11] == 'v') {
+              for(j = 0; j < msgs[i].len; j++)
+                DRM_INFO("%s, gmbus xfer WRITE %x", adapter->name, msgs[i].buf[j]);
+            }
 
 			I915_WRITE(GMBUS3 + reg_offset, val);
 			I915_WRITE(GMBUS1 + reg_offset,
@@ -284,10 +333,17 @@ gmbus_xfer(struct i2c_adapter *adapter,
 			POSTING_READ(GMBUS2+reg_offset);
 
 			while (len) {
-				if (wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_RDY), 50))
+              if (wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_RDY), 50)) {
+                if (adapter->name[11] == 'v')
+                  DRM_INFO("%s, gmbus xfer WRITE timeout", adapter->name);
 					goto timeout;
-				if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER)
-					goto clear_err;
+              }
+
+              if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER) {
+                if (adapter->name[11] == 'v')
+                  DRM_INFO("%s,gmbus xfer WRITE read fail %x", adapter->name, msgs[i].addr);
+                goto clear_err;
+              }
 
 				val = loop = 0;
 				do {
@@ -299,10 +355,16 @@ gmbus_xfer(struct i2c_adapter *adapter,
 			}
 		}
 
-		if (i + 1 < num && wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_WAIT_PHASE), 50))
-			goto timeout;
-		if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER)
-			goto clear_err;
+		if (i + 1 < num && wait_for(I915_READ(GMBUS2 + reg_offset) & (GMBUS_SATOER | GMBUS_HW_WAIT_PHASE), 50)) {
+          if (adapter->name[11] == 'v')
+            DRM_INFO("%s, gmbus xfer timeout", adapter->name);
+          goto timeout;
+        }
+		if (I915_READ(GMBUS2 + reg_offset) & GMBUS_SATOER) {
+          if (adapter->name[11] == 'v')
+            DRM_INFO("%s, gmbus xfer fail", adapter->name);
+          goto clear_err;
+        }
 	}
 
 	goto done;
@@ -319,20 +381,31 @@ done:
 	/* Mark the GMBUS interface as disabled. We will re-enable it at the
 	 * start of the next xfer, till then let it sleep.
 	 */
+	I915_WRITE(GMBUS1 + reg_offset, GMBUS_SW_CLR_INT);
 	I915_WRITE(GMBUS0 + reg_offset, 0);
+    mutex_unlock(&dev_priv->gmbus_mutex);
 	return i;
 
 timeout:
-	DRM_INFO("GMBUS timed out, falling back to bit banging on pin %d [%s]\n",
+	DRM_INFO("GMBUS timed out %x, falling back to bit banging on pin %d [%s]\n", msgs[0].addr,
 		 bus->reg0 & 0xff, bus->adapter.name);
+	I915_WRITE(GMBUS1 + reg_offset, GMBUS_SW_CLR_INT);
 	I915_WRITE(GMBUS0 + reg_offset, 0);
+
+    mutex_unlock(&dev_priv->gmbus_mutex);
+    return -1;
 
 	/* Hardware may not support GMBUS over these pins? Try GPIO bitbanging instead. */
 	bus->force_bit = intel_gpio_create(dev_priv, bus->reg0 & 0xff);
-	if (!bus->force_bit)
-		return -ENOMEM;
+	if (!bus->force_bit) {
+      mutex_unlock(&dev_priv->gmbus_mutex);
+      return -ENOMEM;
+    }
 
-	return intel_i2c_quirk_xfer(dev_priv, bus->force_bit, msgs, num);
+    adap = (bus->force_bit) ? bus->force_bit : bus->quirkadapter;
+    int r = intel_i2c_quirk_xfer(dev_priv, adap, msgs, num);
+    mutex_unlock(&dev_priv->gmbus_mutex);
+    return r;
 }
 
 static u32 gmbus_func(struct i2c_adapter *adapter)
@@ -374,6 +447,8 @@ int intel_setup_gmbus(struct drm_device *dev)
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	int ret, i;
 
+    mutex_init(&dev_priv->gmbus_mutex);
+
 	dev_priv->gmbus = kcalloc(sizeof(struct intel_gmbus), GMBUS_NUM_PORTS,
 				  GFP_KERNEL);
 	if (dev_priv->gmbus == NULL)
@@ -398,10 +473,10 @@ int intel_setup_gmbus(struct drm_device *dev)
 			goto err;
 
 		/* By default use a conservative clock rate */
-		bus->reg0 = i | GMBUS_RATE_100KHZ;
+		bus->reg0 = i | GMBUS_RATE_400KHZ;
 
 		/* XXX force bit banging until GMBUS is fully debugged */
-		bus->force_bit = intel_gpio_create(dev_priv, i);
+        bus->force_bit = intel_gpio_create(dev_priv, i);
 	}
 
 	intel_i2c_reset(dev_priv->dev);

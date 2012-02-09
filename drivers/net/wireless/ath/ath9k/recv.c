@@ -1754,9 +1754,20 @@ int ath_rx_tasklet(struct ath_softc *sc, int flush, bool hp)
 
 		retval = ath9k_rx_skb_preprocess(common, hw, hdr, &rs,
 						 rxs, &decrypt_error);
-		if (retval)
+		if (retval) {
+			if (rs.is_mybeacon)
+				printk(KERN_ERR "mybeacon ignored rs: "
+					"status %x phyerr %d\n",
+					rs.rs_status, rs.rs_phyerr);
 			goto requeue_drop_frag;
+		} else if (rs.is_mybeacon)
+			printk(KERN_ERR "received mybeacon");
 
+		if (rs.is_mybeacon) {
+			atomic_set(&sc->stop_rx_poll, 1);
+			mod_timer(&sc->rx_poll_timer,
+				  jiffies + msecs_to_jiffies(300));
+		}
 		rxs->mactime = (tsf & ~0xffffffffULL) | rs.rs_tstamp;
 		if (rs.rs_tstamp > tsf_lower &&
 		    unlikely(rs.rs_tstamp - tsf_lower > 0x10000000))

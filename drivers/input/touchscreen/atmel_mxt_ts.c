@@ -180,6 +180,12 @@
 
 #define MXT_FWRESET_TIME	175	/* msec */
 
+/* MXT_SPT_GPIOPWM_T19 field */
+#define MXT_GPIO0_MASK		0x04
+#define MXT_GPIO1_MASK		0x08
+#define MXT_GPIO2_MASK		0x10
+#define MXT_GPIO3_MASK		0x20
+
 /* Command to unlock bootloader */
 #define MXT_UNLOCK_CMD_MSB	0xaa
 #define MXT_UNLOCK_CMD_LSB	0xdc
@@ -211,6 +217,9 @@
 #define MXT_MAX_AREA		0xff
 
 #define MXT_MAX_FINGER		10
+
+/* For CMT (must match XRANGE/YRANGE as defined in board config */
+#define MXT_PIXELS_PER_MM	20
 
 struct mxt_info {
 	u8 family_id;
@@ -502,15 +511,21 @@ static int mxt_read_object(struct mxt_data *data,
 static int mxt_write_object(struct mxt_data *data,
 				 u8 type, u8 offset, u8 val)
 {
+	struct device *dev = &data->client->dev;
 	struct mxt_object *object;
 	u16 reg;
+	int ret;
+	u8 readbackval;
 
 	object = mxt_get_object(data, type);
 	if (!object)
 		return -EINVAL;
 
 	reg = object->start_address;
-	return mxt_write_reg(data->client, reg + offset, val);
+	ret = mxt_write_reg(data->client, reg + offset, val);
+	mxt_read_reg(data->client, reg + offset, &readbackval);
+	dev_dbg(dev, "write_reg val = %d readback = %d", val, readbackval);
+	return ret;
 }
 
 static void mxt_input_report(struct mxt_data *data, int single_id)
@@ -556,6 +571,20 @@ static void mxt_input_report(struct mxt_data *data, int single_id)
 	input_sync(input_dev);
 }
 
+static void mxt_input_button(struct mxt_data *data, struct mxt_message *message)
+{
+	struct input_dev *input_dev = data->input_dev;
+	struct device *dev = &data->client->dev;
+	int btn_state;
+
+	/* Active-low switch */
+	btn_state = (message->message[0] & MXT_GPIO3_MASK) ? 0 : 1;
+	input_report_key(input_dev, BTN_LEFT, btn_state);
+	dev_dbg(dev, "Button state: %d\n", btn_state);
+
+	input_sync(input_dev);
+}
+
 static void mxt_input_touchevent(struct mxt_data *data,
 				      struct mxt_message *message, int id)
 {
@@ -592,12 +621,10 @@ static void mxt_input_touchevent(struct mxt_data *data,
 	area = message->message[4];
 	pressure = message->message[5];
 
-	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d\n", id,
-		status & MXT_MOVE ? "moved" : "pressed",
-		x, y, area);
+	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d, amplitude: %d\n", id,
+		status & MXT_MOVE ? "moved" : "pressed", x, y, area, pressure);
 
-	finger[id].status = status & MXT_MOVE ?
-				MXT_MOVE : MXT_PRESS;
+	finger[id].status = status & MXT_MOVE ? MXT_MOVE : MXT_PRESS;
 	finger[id].x = x;
 	finger[id].y = y;
 	finger[id].area = area;
@@ -634,10 +661,25 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 		min_reportid = max_reportid - object->num_report_ids + 1;
 		id = reportid - min_reportid;
 
-		if (reportid >= min_reportid && reportid <= max_reportid)
+		if (reportid >= min_reportid && reportid <= max_reportid) {
 			mxt_input_touchevent(data, &message, id);
-		else
-			mxt_dump_message(dev, &message);
+			continue;
+		}
+
+		/* Check for button press */
+		object = mxt_get_object(data, MXT_SPT_GPIOPWM_T19);
+		if (!object)
+			goto end;
+
+		max_reportid = object->max_reportid;
+
+		if (reportid == max_reportid) {
+			mxt_input_button(data, &message);
+			continue;
+		}
+
+		mxt_dump_message(dev, &message);
+
 	} while (reportid != 0xff);
 
 end:
@@ -647,14 +689,24 @@ end:
 static int mxt_check_reg_init(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
-	struct mxt_object *object;
 	struct device *dev = &data->client->dev;
+	struct mxt_object *object;
 	int index = 0;
 	int i, j, config_offset;
 
 	if (!pdata->config) {
 		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
 		return 0;
+	}
+
+	for (i = 0; i < data->info.object_num; i++) {
+		object = data->object_table + i;
+
+		if (!mxt_object_writable(object->type))
+			continue;
+
+		dev_err(dev, "Object %d, Size %d, Inst %d", object->type,
+				object->size + 1, object->instances + 1);
 	}
 
 	for (i = 0; i < data->info.object_num; i++) {
@@ -673,6 +725,7 @@ static int mxt_check_reg_init(struct mxt_data *data)
 			}
 			mxt_write_object(data, object->type, j,
 					 pdata->config[config_offset]);
+			dev_dbg(dev, "0x%x\n", pdata->config[config_offset]);
 		}
 		index += (object->size + 1) * (object->instances + 1);
 	}
@@ -705,14 +758,18 @@ static int mxt_make_highchg(struct mxt_data *data)
 static void mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
+	struct device *dev = &data->client->dev;
 	u8 voltage;
 
 	/* Set touchscreen lines */
+	dev_dbg(dev, "x_line = %d\n", pdata->x_line);
+	dev_dbg(dev, "y_line = %d\n", pdata->y_line);
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_XSIZE,
 			pdata->x_line);
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_YSIZE,
 			pdata->y_line);
 
+#if 0
 	/* Set touchscreen orient */
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_ORIENT,
 			pdata->orient);
@@ -725,6 +782,7 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
 			MXT_TOUCH_TCHTHR, pdata->threshold);
 
+#endif
 	/* Set touchscreen resolution */
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
 			MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
@@ -848,6 +906,9 @@ static int mxt_initialize(struct mxt_data *data)
 
 	mxt_handle_pdata(data);
 
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x10);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x11);
+
 	/* Backup to memory */
 	mxt_write_object(data, MXT_GEN_COMMAND_T6,
 			MXT_COMMAND_BACKUPNV,
@@ -907,7 +968,7 @@ static ssize_t mxt_object_show(struct device *dev,
 	int error;
 	u8 val;
 
-	for (i = 0; i < data->info.object_num; i++) {
+	for (i = 0; i < 15; i++) {
 		object = data->object_table + i;
 
 		count += snprintf(buf + count, PAGE_SIZE - count,
@@ -915,6 +976,8 @@ static ssize_t mxt_object_show(struct device *dev,
 				i + 1, object->type);
 		if (count >= PAGE_SIZE)
 			return PAGE_SIZE - 1;
+		dev_err(dev, "Object Table Element %d (Type %d)\n",
+			i + 1, object->type);
 
 		if (!mxt_object_readable(object->type)) {
 			count += snprintf(buf + count, PAGE_SIZE - count,
@@ -934,6 +997,7 @@ static ssize_t mxt_object_show(struct device *dev,
 					"\t[%2d]: %02x (%d)\n", j, val, val);
 			if (count >= PAGE_SIZE)
 				return PAGE_SIZE - 1;
+			dev_err(dev, "  Byte %d: 0x%x (%d)\n", j, val, val);
 		}
 
 		count += snprintf(buf + count, PAGE_SIZE - count, "\n");
@@ -1111,7 +1175,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		goto err_free_mem;
 	}
 
-	input_dev->name = "Atmel maXTouch Touchscreen";
+	input_dev->name = "Atmel maXTouch Touchpad";
 	input_dev->id.bustype = BUS_I2C;
 	input_dev->dev.parent = &client->dev;
 	input_dev->open = mxt_input_open;
@@ -1127,6 +1191,9 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	__set_bit(EV_ABS, input_dev->evbit);
 	__set_bit(EV_KEY, input_dev->evbit);
 	__set_bit(BTN_TOUCH, input_dev->keybit);
+	__set_bit(BTN_TOOL_FINGER, input_dev->keybit);
+
+	__set_bit(BTN_LEFT, input_dev->keybit);
 
 	/* For single touch */
 	input_set_abs_params(input_dev, ABS_X,
@@ -1135,6 +1202,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 			     0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_PRESSURE,
 			     0, 255, 0, 0);
+	input_dev->absinfo[ABS_X].resolution = MXT_PIXELS_PER_MM;
+	input_dev->absinfo[ABS_Y].resolution = MXT_PIXELS_PER_MM;
 
 	/* For multi touch */
 	input_mt_init_slots(input_dev, MXT_MAX_FINGER);
@@ -1146,6 +1215,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 			     0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_PRESSURE,
 			     0, 255, 0, 0);
+	input_dev->absinfo[ABS_MT_POSITION_X].resolution = MXT_PIXELS_PER_MM;
+	input_dev->absinfo[ABS_MT_POSITION_Y].resolution = MXT_PIXELS_PER_MM;
 
 	input_set_drvdata(input_dev, data);
 	i2c_set_clientdata(client, data);

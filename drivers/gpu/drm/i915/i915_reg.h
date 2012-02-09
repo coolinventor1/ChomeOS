@@ -679,6 +679,7 @@
 #define   GMBUS_PORT_DPB	5 /* SDVO, HDMIB */
 				  /* 6 reserved */
 #define   GMBUS_PORT_DPD	7 /* HDMID */
+#define   GMBUS_PORT_MASK	0x07
 #define   GMBUS_NUM_PORTS       8
 #define GMBUS1			0x5104 /* command/status */
 #define   GMBUS_SW_CLR_INT	(1<<31)

@@ -278,6 +278,8 @@ typedef struct drm_i915_private {
 
 	const struct intel_device_info *info;
 
+	struct mutex gmbus_mutex;
+
 	int has_gem;
 	int relative_constants_mode;
 

@@ -208,8 +208,6 @@ intel_i2c_quirk_xfer(struct drm_i915_private *dev_priv,
 					       adapter);
 	int ret;
 
-	dev_dbg(dev, "quirk_xfer\n");
-
 	intel_i2c_reset(dev_priv->dev);
 
 	intel_i2c_quirk_set(dev_priv, true);
@@ -244,15 +242,6 @@ gmbus_xfer(struct i2c_adapter *adapter,
 		return -1;
 
 	mutex_lock(&dev_priv->gmbus_mutex);
-
-	if ((bus->reg0 & GMBUS_PORT_MASK) == GMBUS_PORT_VGADDC) {
-		if (num == 1) {
-			dev_dbg(dev, "bitbang write\n");
-			bus->force_bit = bus->quirkadapter;
-		} else {
-			bus->force_bit = NULL;
-		}
-	}
 
 	if (bus->force_bit) {
 		ret = intel_i2c_quirk_xfer(dev_priv, bus->force_bit, msgs,

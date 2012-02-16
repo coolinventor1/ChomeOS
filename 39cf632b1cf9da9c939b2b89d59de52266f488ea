@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//s2c\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:57:32Z",
+      "side": 1,
+      "message": "strcasecmp ... unless you really want to allow \"activeeverydayandnight\" to enable active mode.",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//s2Y\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:57:32Z",
+      "side": 1,
+      "message": "perhaps kstrtou16",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//s2A\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:57:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to do this immediately.  I\u0027d prefer that we allow this setting to ONLY control the idle value during autosuspend.  ACTIVE \u0026 OFF should be controlled via the normal kernel wakeup mechanisms.",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//s2I\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:57:32Z",
+      "side": 1,
+      "message": "return ret ?: count;",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//s2E\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:57:32Z",
+      "side": 1,
+      "message": "Why do you need a new group?",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//r+U\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-02-17T02:41:59Z",
+      "side": 1,
+      "message": "header file \u003casm/uaccess.h\u003e is required because interface copy_to_user() is used in function cyapa_debugfs_read_fw(), otherwise compile will encounter error.",
+      "revId": "573ea3f08141bad38b63580226c5eb321687b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

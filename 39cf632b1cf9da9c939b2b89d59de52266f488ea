@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sCE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-02-17T01:59:21Z",
+      "side": 1,
+      "message": "Assume the situation that user has attached a USB mouse, and he/she may just want to disable the trackpad, and after user unplugged the USB mouse, he/she will wants to reactive again, so I think supply the interface and do this immediately here is reasonable.",
+      "parentUuid": "AAAAHn//s2c\u003d",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s2Y\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4

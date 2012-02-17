@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sCY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-02-17T01:58:19Z",
+      "side": 1,
+      "message": "same as  above for active.",
+      "parentUuid": "AAAAHn//s2A\u003d",
+      "revId": "39cf632b1cf9da9c939b2b89d59de52266f488ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s2I\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4

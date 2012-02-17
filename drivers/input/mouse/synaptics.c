@@ -554,23 +554,59 @@ static void synaptics_report_semi_mt_slot(struct input_dev *dev, int slot,
 	}
 }
 
-static void synaptics_report_semi_mt_data(struct input_dev *dev,
+static bool finger_touched(const struct synaptics_hw_state *hw,
+			   bool report_semi_mt)
+{
+	if (report_semi_mt)
+		return (hw->z >= 25);
+	return (hw->z > 30);
+}
+
+static bool get_touched_finger_count(struct input_dev *dev,
 					  const struct synaptics_hw_state *a,
 					  const struct synaptics_hw_state *b,
 					  int num_fingers)
 {
-	if (num_fingers >= 2) {
+	int fingers = 0;
+	if ((num_fingers > 0) && finger_touched(a, true))
+		fingers++;
+	if ((num_fingers > 1) && finger_touched(b, true))
+		fingers++;
+	return fingers;
+}
+
+static int prev_num_fingers;
+
+/*
+ * Report the effective slot information. Return true if other information
+ * will be passed up to userspace, or false if this report should not be
+ * going further, i.e. should be dropped
+ */
+static bool synaptics_report_semi_mt_data(struct input_dev *dev,
+					  const struct synaptics_hw_state *a,
+					  const struct synaptics_hw_state *b,
+					  int num_fingers)
+{
+	bool process_it = false;
+	int fingers = get_touched_finger_count(dev, a, b, num_fingers);
+
+	if (fingers == 2) {
+		process_it = true;
 		synaptics_report_semi_mt_slot(dev, 0, true, min(a->x, b->x),
 					      min(a->y, b->y));
 		synaptics_report_semi_mt_slot(dev, 1, true, max(a->x, b->x),
 					      max(a->y, b->y));
-	} else if (num_fingers == 1) {
+	} else if (fingers == 1) {
+		process_it = true;
 		synaptics_report_semi_mt_slot(dev, 0, true, a->x, a->y);
 		synaptics_report_semi_mt_slot(dev, 1, false, 0, 0);
-	} else {
+	} else if (prev_num_fingers != 0) {
+		process_it = true;
 		synaptics_report_semi_mt_slot(dev, 0, false, 0, 0);
 		synaptics_report_semi_mt_slot(dev, 1, false, 0, 0);
 	}
+	prev_num_fingers = fingers;
+	return process_it;
 }
 
 static void synaptics_report_slot(struct input_dev *dev, int slot,
@@ -997,15 +1033,18 @@ static void synaptics_process_packet(struct psmouse *psmouse)
 	}
 
 	if (SYN_CAP_ADV_GESTURE(priv->ext_cap_0c))
-		synaptics_report_semi_mt_data(dev, &hw, &priv->agm,
-					      num_fingers);
+		if (!synaptics_report_semi_mt_data(dev, &hw, &priv->agm,
+						   num_fingers))
+			return;
 
 	/* Post events
 	 * BTN_TOUCH has to be first as mousedev relies on it when doing
 	 * absolute -> relative conversion
 	 */
-	if (hw.z > 30) input_report_key(dev, BTN_TOUCH, 1);
-	if (hw.z < 25) input_report_key(dev, BTN_TOUCH, 0);
+	if (finger_touched(&hw, false))
+		input_report_key(dev, BTN_TOUCH, 1);
+	if (hw.z < 25)
+		input_report_key(dev, BTN_TOUCH, 0);
 
 	if (num_fingers > 0) {
 		input_report_abs(dev, ABS_X, hw.x);
@@ -1304,6 +1343,7 @@ void __init synaptics_module_init(void)
 {
 	impaired_toshiba_kbc = dmi_check_system(toshiba_dmi_table);
 	broken_olpc_ec = dmi_check_system(olpc_dmi_table);
+	prev_num_fingers = 0;
 }
 
 int synaptics_init(struct psmouse *psmouse)

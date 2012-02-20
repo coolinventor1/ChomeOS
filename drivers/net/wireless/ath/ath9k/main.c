@@ -891,6 +891,7 @@ void ath_rx_poll_work(unsigned long data)
 
 	ar9003_hw_dump_ani_reg(ah);
 
+  #ifdef CONFIG_ATH9K_DEBUGFS
 	ath_dbg(common, ATH_DBG_RX_STUCK,
 		"%8s: %10u\n", "RXLP", sc->debug.stats.istats.rxlp);
 	ath_dbg(common, ATH_DBG_RX_STUCK,
@@ -918,6 +919,7 @@ void ath_rx_poll_work(unsigned long data)
 		"%8s: %10u\n", "CST", sc->debug.stats.istats.cst);
 	ath_dbg(common, ATH_DBG_RX_STUCK,
 		"%8s: %10u\n", "GTT", sc->debug.stats.istats.gtt);
+  #endif
 
 	ath_dbg(common, ATH_DBG_RX_STUCK, "Noise floor dump:\n");
 	ath_dbg(common, ATH_DBG_RX_STUCK,

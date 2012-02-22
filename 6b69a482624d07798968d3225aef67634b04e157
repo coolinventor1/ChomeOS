@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//pjE\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-22T02:19:47Z",
+      "side": 1,
+      "message": "fixup this one, too, while you are at it?",
+      "revId": "6b69a482624d07798968d3225aef67634b04e157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

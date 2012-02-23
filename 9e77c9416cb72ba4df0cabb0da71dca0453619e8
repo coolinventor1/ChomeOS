@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//oU0\u003d",
+        "filename": "drivers/net/r8169.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3779,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-02-23T05:13:31Z",
+      "side": 1,
+      "message": "Do we want to keep PMEStatus?\n\nAlso, instead of reverting the other commit, it\u0027s probably better to build this patch on top of that one.  This is in the wild hope that that patch gets accepted upstream.",
+      "revId": "9e77c9416cb72ba4df0cabb0da71dca0453619e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

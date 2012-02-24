@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//mto\u003d",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-24T17:08:11Z",
+      "side": 1,
+      "message": "init to 0",
+      "revId": "9217e7e16d338b5b64ae48a521022904be870142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//mtc\u003d",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-24T17:08:11Z",
+      "side": 1,
+      "message": "could move assignment to just about switch; I prefer to keep boolean assignments like this in \"straight line code\"",
+      "revId": "9217e7e16d338b5b64ae48a521022904be870142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//mtY\u003d",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-24T17:08:11Z",
+      "side": 1,
+      "message": "fwiw WLAN_EID_MESH_CONFIG is \u003e64",
+      "revId": "9217e7e16d338b5b64ae48a521022904be870142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//mtU\u003d",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-24T17:08:11Z",
+      "side": 1,
+      "message": "WLAN_EID_RANN is 126",
+      "revId": "9217e7e16d338b5b64ae48a521022904be870142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

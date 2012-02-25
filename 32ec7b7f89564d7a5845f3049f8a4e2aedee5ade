@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//l7U\u003d",
+        "filename": "net/mac80211/ieee80211_i.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-02-25T00:06:41Z",
+      "side": 1,
+      "message": "It seems the convention is to declare an enum with these names, together with supporting comments.  See ieee80211_packet_rx_flags below.",
+      "revId": "32ec7b7f89564d7a5845f3049f8a4e2aedee5ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//l5k\u003d",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-02-25T00:06:41Z",
+      "side": 1,
+      "message": "This variable should be declared inside the wile-loop at line 591.  It\u0027s local to that block.",
+      "revId": "32ec7b7f89564d7a5845f3049f8a4e2aedee5ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

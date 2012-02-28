@@ -39,7 +39,13 @@ int thread__set_comm(struct thread *self, const char *comm)
 	err = self->comm == NULL ? -ENOMEM : 0;
 	if (!err) {
 		self->comm_set = true;
-		map_groups__flush(&self->mg);
+		if (self->comm_count == 0) {
+			map_groups__flush(&self->mg);
+		} else if (self->comm_count >= 2) {
+			/* Confusing: too many renames or execs */
+			err = -ENOSYS;
+		}
+		self->comm_count++;
 	}
 	return err;
 }

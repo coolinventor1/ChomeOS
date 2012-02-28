@@ -14,6 +14,7 @@ struct thread {
 	pid_t			pid;
 	char			shortname[3];
 	bool			comm_set;
+	char			comm_count;
 	char			*comm;
 	int			comm_len;
 };

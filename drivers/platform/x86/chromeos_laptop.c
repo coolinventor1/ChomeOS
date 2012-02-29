@@ -24,8 +24,11 @@
 
 #define LUMPY_TOUCHPAD_I2C_ADDR    0x67 /* I2C address */
 #define LUMPY_ALS_I2C_ADDR         0x44
-static struct i2c_client *lumpy_tp;
-static struct i2c_client *lumpy_als;
+
+#define TAOS_ALS_I2C_ADDR          0x29
+
+static struct i2c_client *tp;
+static struct i2c_client *als;
 
 static struct i2c_board_info __initdata cyapa_device = {
 	I2C_BOARD_INFO("cyapa", LUMPY_TOUCHPAD_I2C_ADDR),
@@ -33,15 +36,50 @@ static struct i2c_board_info __initdata cyapa_device = {
 	.flags		= I2C_CLIENT_WAKE,
 };
 
-static struct i2c_board_info __initdata als_device = {
+static struct i2c_board_info __initdata isl_als_device = {
 	I2C_BOARD_INFO("isl29018", LUMPY_ALS_I2C_ADDR),
 	.irq		= -1,
+};
+
+static struct i2c_board_info __initdata tsl2583_als_device = {
+	I2C_BOARD_INFO("tsl2583", TAOS_ALS_I2C_ADDR),
+};
+
+static struct i2c_board_info __initdata tsl2563_als_device = {
+	I2C_BOARD_INFO("tsl2563", TAOS_ALS_I2C_ADDR),
 };
 
 static const struct dmi_system_id lumpy[] = {
 	{
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Lumpy"),
+		},
+	},
+	{ }
+};
+
+static const struct dmi_system_id alex[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Alex"),
+		},
+	},
+	{ }
+};
+
+static const struct dmi_system_id mario[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Mario"),
+		},
+	},
+	{ }
+};
+
+static const struct dmi_system_id zgb[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "ZGB"),
 		},
 	},
 	{ }
@@ -79,6 +117,17 @@ static struct i2c_client *add_smbus_device(struct i2c_adapter *adap,
 	return i2c_new_device(adap, info);
 }
 
+static struct device *find_smbus_i801()
+{
+	struct device *dev = NULL;
+	/* find the SMBus adapter */
+	dev = bus_find_device(&i2c_bus_type, NULL, "SMBus I801 adapter",
+			      __find_i2c_adap);
+	if (!dev)
+		pr_err("%s: no SMBus adapter found on system.\n", __func__);
+	return dev;
+}
+
 static int lumpy_add_devices(void)
 {
 	struct i2c_adapter *adapter;
@@ -86,24 +135,21 @@ static int lumpy_add_devices(void)
 	int bus;
 
 	/* find the SMBus adapter */
-	dev = bus_find_device(&i2c_bus_type, NULL, "SMBus I801 adapter",
-			      __find_i2c_adap);
-	if (!dev) {
-		pr_err("%s: no SMBus adapter found on system.\n", __func__);
+	dev = find_smbus_i801();
+	if (!dev)
 		return -ENXIO;
-	}
 	adapter = to_i2c_adapter(dev);
 	bus = adapter->nr;
 
 	/*  add cyapa */
-	lumpy_tp = add_smbus_device(adapter, "trackpad", &cyapa_device);
-	if (!lumpy_tp)
+	tp = add_smbus_device(adapter, "trackpad", &cyapa_device);
+	if (!tp)
 		pr_err("%s failed to register device %d-%02x\n",
 		       __func__, bus, LUMPY_TOUCHPAD_I2C_ADDR);
 
 	/* add isl light sensor */
-	lumpy_als = add_smbus_device(adapter, "lightsensor", &als_device);
-	if (!lumpy_als)
+	als = add_smbus_device(adapter, "lightsensor", &isl_als_device);
+	if (!als)
 		pr_err("%s failed to register device %d-%02x\n",
 		       __func__, bus, LUMPY_ALS_I2C_ADDR);
 
@@ -111,25 +157,105 @@ static int lumpy_add_devices(void)
 	return 0;
 }
 
+static int alex_add_devices(void)
+{
+	struct i2c_adapter *adapter;
+	struct device *dev = NULL;
+	int bus;
+
+	/* find the SMBus adapter */
+	dev = find_smbus_i801();
+	if (!dev)
+		return -ENXIO;
+	adapter = to_i2c_adapter(dev);
+	bus = adapter->nr;
+
+	/* add tsl2583 light sensor */
+	als = i2c_new_device(adapter, &tsl2583_als_device);
+	if (!als)
+		pr_err("%s failed to register device %d-%02x\n",
+		       __func__, bus, TAOS_ALS_I2C_ADDR);
+
+	i2c_put_adapter(adapter);
+	return 0;
+}
+
+static int mario_add_devices(void)
+{
+	struct i2c_adapter *adapter;
+	struct device *dev = NULL;
+	int bus;
+
+	/* find the SMBus adapter */
+	dev = find_smbus_i801();
+	if (!dev)
+		return -ENXIO;
+	adapter = to_i2c_adapter(dev);
+	bus = adapter->nr;
+
+	/* add tsl2563 light sensor */
+	als = i2c_new_device(adapter, &tsl2563_als_device);
+	if (!als)
+		pr_err("%s failed to register device %d-%02x\n",
+		       __func__, bus, TAOS_ALS_I2C_ADDR);
+
+	i2c_put_adapter(adapter);
+	return 0;
+}
+
+static int zgb_add_devices(void)
+{
+	struct i2c_adapter *adapter;
+	struct device *dev = NULL;
+	int bus;
+
+	/* find the SMBus adapter */
+	dev = find_smbus_i801();
+	if (!dev)
+		return -ENXIO;
+	adapter = to_i2c_adapter(dev);
+	bus = adapter->nr;
+
+	/* add tsl2563 light sensor */
+	als = i2c_new_device(adapter, &tsl2563_als_device);
+	if (!als)
+		pr_err("%s failed to register device %d-%02x\n",
+		       __func__, bus, TAOS_ALS_I2C_ADDR);
+
+	i2c_put_adapter(adapter);
+	return 0;
+}
 
 static int __init chromeos_laptop_init(void)
 {
-	if (!dmi_check_system(lumpy)) {
+	tp = als = NULL;
+	if (dmi_check_system(lumpy)) {
+		pr_debug("%s Adding Lumpy devices.\n", __func__);
+		return lumpy_add_devices();
+	} else if (dmi_check_system(alex)) {
+		pr_debug("%s Adding Alex devices.\n", __func__);
+		return alex_add_devices();
+	} else if (dmi_check_system(mario)) {
+		pr_debug("%s Adding Mario devices.\n", __func__);
+		return mario_add_devices();
+	} else if (dmi_check_system(zgb)) {
+		pr_debug("%s Adding ZGB devices.\n", __func__);
+		return zgb_add_devices();
+	} else {
 		pr_debug("%s unsupported system.\n", __func__);
 		return -ENODEV;
 	}
-	return lumpy_add_devices();
 }
 
 static void __exit chromeos_laptop_exit(void)
 {
-	if (lumpy_tp) {
-		i2c_unregister_device(lumpy_tp);
-		lumpy_tp = NULL;
+	if (tp) {
+		i2c_unregister_device(tp);
+		tp = NULL;
 	}
-	if (lumpy_als) {
-		i2c_unregister_device(lumpy_als);
-		lumpy_als = NULL;
+	if (als) {
+		i2c_unregister_device(als);
+		als = NULL;
 	}
 }
 

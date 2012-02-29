@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//i0U\u003d",
+        "filename": "net/mac80211/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-29T18:26:16Z",
+      "side": 1,
+      "message": "this could be combined with the new flags added below",
+      "revId": "7e66753f4db9dce14316d37e8bcb58f2483e3a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//i14\u003d",
+        "filename": "net/mac80211/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-29T18:26:16Z",
+      "side": 1,
+      "message": "\"data\" doesn\u0027t seem right, the flags you have indicate which frames had parsing errors",
+      "revId": "7e66753f4db9dce14316d37e8bcb58f2483e3a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//i1k\u003d",
+        "filename": "net/mac80211/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-29T18:26:16Z",
+      "side": 1,
+      "message": "this describes ie data; maybe valid_ie_data?",
+      "revId": "7e66753f4db9dce14316d37e8bcb58f2483e3a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//i1E\u003d",
+        "filename": "net/mac80211/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-29T18:26:16Z",
+      "side": 1,
+      "message": "it can be useful to know what the parse error(s) were; if you expand this to a bit mask of errors you can capture this data at no extra cost; this also allows subsequent checks of the data to add in flag bits for checks like where the frame was received off-channel (very useful when scanning)",
+      "revId": "7e66753f4db9dce14316d37e8bcb58f2483e3a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//izQ\u003d",
+        "filename": "net/mac80211/scan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-02-29T18:26:16Z",
+      "side": 1,
+      "message": "erp_info_len should be \u003d\u003d 1 or the data should not be used; I know this just perpetuates the previous logic...",
+      "revId": "7e66753f4db9dce14316d37e8bcb58f2483e3a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

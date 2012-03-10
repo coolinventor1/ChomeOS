@@ -156,6 +156,10 @@ static struct ftdi_sio_quirk ftdi_8u2232c_quirk = {
  * /sys/bus/usb/ftdi_sio/new_id, then send patch/report!
  */
 static struct usb_device_id id_table_combined [] = {
+	{ USB_DEVICE(GOOGLE_VID, GOOGLE_MINISERVO_V1_PID) },
+	{ USB_DEVICE(GOOGLE_VID, GOOGLE_SERVO_V1_PID) },
+	{ USB_DEVICE(GOOGLE_VID, GOOGLE_SERVO_V2_PID_0) },
+	{ USB_DEVICE(GOOGLE_VID, GOOGLE_SERVO_V2_PID_1) },
 	{ USB_DEVICE(FTDI_VID, FTDI_ZEITCONTROL_TAGTRACE_MIFARE_PID) },
 	{ USB_DEVICE(FTDI_VID, FTDI_CTI_MINI_PID) },
 	{ USB_DEVICE(FTDI_VID, FTDI_CTI_NANO_PID) },

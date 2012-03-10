@@ -1168,3 +1168,12 @@
  */
 /* TagTracer MIFARE*/
 #define FTDI_ZEITCONTROL_TAGTRACE_MIFARE_PID	0xF7C0
+
+/*
+ * Google Chrome OS Servo debug boards
+ */
+#define GOOGLE_VID		0x18d1
+#define GOOGLE_MINISERVO_V1_PID 0x5000
+#define GOOGLE_SERVO_V1_PID	0x5001
+#define GOOGLE_SERVO_V2_PID_0	0x5002
+#define GOOGLE_SERVO_V2_PID_1	0x5003

@@ -291,13 +291,11 @@ static bool ath_complete_reset(struct ath_softc *sc, bool start)
 		if (sc->sc_flags & SC_OP_BEACONS)
 			ath_set_beacon(sc);
 
-		if (sc->sc_flags & SC_OP_PRIM_STA_VIF)
-			mod_timer(&sc->rx_poll_timer,
-				  jiffies + msecs_to_jiffies(10));
 		ieee80211_queue_delayed_work(sc->hw, &sc->tx_complete_work, 0);
 		ieee80211_queue_delayed_work(sc->hw, &sc->hw_pll_work, HZ/2);
 		if (!common->disable_ani)
 			ath_start_ani(common);
+		ath_start_rx_poll(sc, 100);
 	}
 
 	if ((ah->caps.hw_caps & ATH9K_HW_CAP_ANT_DIV_COMB) && sc->ant_rx != 3) {
@@ -678,6 +676,97 @@ static void ath_node_detach(struct ath_softc *sc, struct ieee80211_sta *sta)
 		ath_tx_node_cleanup(sc, an);
 }
 
+void ath_reset_work(struct work_struct *work)
+{
+	struct ath_softc *sc = container_of(work, struct ath_softc,
+					    hw_reset_work);
+
+	ath_dbg(ath9k_hw_common(sc->sc_ah), ATH_DBG_RESET, "resetting chip\n");
+	spin_lock_bh(&sc->sc_pcu_lock);
+	ath_reset(sc, true);
+	spin_unlock_bh(&sc->sc_pcu_lock);
+}
+
+void ath_hw_check(struct work_struct *work)
+{
+	struct ath_softc *sc = container_of(work, struct ath_softc,
+						hw_check_work);
+	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
+	unsigned long flags;
+	int busy;
+
+	ath9k_ps_wakeup(sc);
+	if (ath9k_hw_check_alive(sc->sc_ah))
+		goto out;
+
+	spin_lock_irqsave(&common->cc_lock, flags);
+	busy = ath_update_survey_stats(sc);
+	spin_unlock_irqrestore(&common->cc_lock, flags);
+
+	ath_dbg(common, ATH_DBG_RESET, "Possible baseband hang, "
+		"busy=%d (try %d)\n", busy, sc->hw_busy_count + 1);
+	if (busy >= 99) {
+		if (++sc->hw_busy_count >= 3) {
+			spin_lock_bh(&sc->sc_pcu_lock);
+			ath_reset(sc, true);
+			spin_unlock_bh(&sc->sc_pcu_lock);
+		}
+	} else if (busy >= 0)
+		sc->hw_busy_count = 0;
+
+out:
+	ath9k_ps_restore(sc);
+}
+
+static void ath_hw_pll_rx_hang_check(struct ath_softc *sc, u32 pll_sqsum)
+{
+	static int count;
+	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
+
+	if (pll_sqsum >= 0x40000) {
+		count++;
+		if (count == 3) {
+			/* Rx is hung for more than 500ms. Reset it */
+			ath_dbg(common, ATH_DBG_RESET,
+				"Possible RX hang, resetting");
+			spin_lock_bh(&sc->sc_pcu_lock);
+			ath_reset(sc, true);
+			spin_unlock_bh(&sc->sc_pcu_lock);
+			count = 0;
+		}
+	} else
+		count = 0;
+}
+
+void ath_hw_pll_work(struct work_struct *work)
+{
+	struct ath_softc *sc = container_of(work, struct ath_softc,
+					    hw_pll_work.work);
+	u32 pll_sqsum;
+
+	if (AR_SREV_9485(sc->sc_ah)) {
+
+		ath9k_ps_wakeup(sc);
+		pll_sqsum = ar9003_get_pll_sqsum_dvc(sc->sc_ah);
+		ath9k_ps_restore(sc);
+
+		ath_hw_pll_rx_hang_check(sc, pll_sqsum);
+
+		ieee80211_queue_delayed_work(sc->hw, &sc->hw_pll_work, HZ/5);
+	}
+}
+
+void ath_start_rx_poll(struct ath_softc *sc, u32 nmsec)
+{
+	if (!AR_SREV_9300(sc->sc_ah))
+		return;
+
+	if (!(sc->sc_flags & SC_OP_PRIM_STA_VIF))
+		return;
+
+	mod_timer(&sc->rx_poll_timer, jiffies + msecs_to_jiffies(nmsec));
+}
+
 void ath_rx_poll_work(unsigned long data)
 {
 	struct ath_softc *sc = (struct ath_softc *)data;
@@ -688,21 +777,16 @@ void ath_rx_poll_work(unsigned long data)
 	static u32 iter, match_count;
 	static u64 last_run;
 	unsigned long flags;
-	u32 rx_clear, rx, tx, delay = 10, reg;
-	int i, j;
+	u32 rx_clear, rx, tx, reg;
+	int i, j, len;
 	u8 chainmask = (ah->rxchainmask << 3) | ah->rxchainmask;
-	u8 nread;
+	u8 nread, nmsec = 10, buf[200];
 
 	if (jiffies_to_msecs(jiffies - last_run) > 30)
 		iter = match_count = 0;
-	else {
-		if (atomic_read(&sc->stop_rx_poll) && iter) {
-			iter = match_count = 0;
-			return;
-		}
+	else
 		iter += 1;
-	}
-	sc->ps_flags |= PS_WAIT_FOR_BEACON;
+
 	ath9k_ps_wakeup(sc);
 
 	spin_lock_irqsave(&common->cc_lock, flags);
@@ -712,7 +796,6 @@ void ath_rx_poll_work(unsigned long data)
 	rx = common->cc_rxpoll.rx_frame * 100 / common->cc_rxpoll.cycles;
 	tx = common->cc_rxpoll.tx_frame * 100 / common->cc_rxpoll.cycles;
 	memset(&common->cc_rxpoll, 0, sizeof(common->cc_rxpoll));
-
 	spin_unlock_irqrestore(&common->cc_lock, flags);
 
 	ath_dbg(common, ATH_DBG_RX_STUCK,
@@ -726,8 +809,7 @@ void ath_rx_poll_work(unsigned long data)
 	ath_dbg(common, ATH_DBG_RX_STUCK, "IMR %08x IER %08x intr_cnt %d\n",
 		REG_READ(ah, AR_IMR), REG_READ(ah, AR_IER),
 		atomic_read(&ah->intr_ref_cnt));
-
-	ar9003_hw_dump_txdesc(ah);
+	ath_dbg(common, ATH_DBG_RX_STUCK, "ts tail %d\n", ah->ts_tail);
 
 	REG_SET_BIT(ah, AR_DIAG_SW, 0x8080000);
 	for (i = 0; i < 5; i++) {
@@ -906,42 +988,40 @@ void ath_rx_poll_work(unsigned long data)
 		"Chain | privNF | # Readings | NF Readings\n");
 	for (i = 0; i < 6; i++) {
 		if (!(chainmask & (1 << i)) ||
-				((i >= 3) && !conf_is_ht40(conf)))
+		    ((i >= 3) && !conf_is_ht40(conf)))
 			continue;
 
+		memset(buf, 0, sizeof(buf));
+		len = 0;
 		nread = 5 - h[i].invalidNFcount;
-		ath_dbg(common, ATH_DBG_RX_STUCK,
-		" %d\t %d\t %d\t\t", i, h[i].privNF, nread);
 		for (j = 0; j < nread; j++)
-			ath_dbg(common, ATH_DBG_RX_STUCK,
-				" %d", h[i].nfCalBuffer[j]);
-		ath_dbg(common, ATH_DBG_RX_STUCK, "\n");
+			len += snprintf(buf + len, sizeof(buf) - len,
+					"%d ", h[i].nfCalBuffer[j]);
+		ath_dbg(common, ATH_DBG_RX_STUCK, " %d\t %d\t %d\t\t %s",
+			i, h[i].privNF, nread, buf);
 	}
 
 	last_run = jiffies;
 	if (rx_clear > 98) {
-		ath_dbg(common, ATH_DBG_RX_STUCK,
-			"rx clear %d tx %d matched count %d\n",
-			rx_clear, tx, match_count);
-		if (match_count++ > 9) {
-			ath9k_ps_restore(sc);
-			ieee80211_queue_work(sc->hw, &sc->hw_reset_work);
-			iter = match_count = 0;
-			return;
-		}
-	} else if (ath9k_hw_detect_mac_hang(ah)) {
-		ath_dbg(common, ATH_DBG_RX_STUCK, "MAC hang signature found\n");
-		ath9k_ps_restore(sc);
-		ieee80211_queue_work(sc->hw, &sc->hw_reset_work);
+		ath_dbg(common, ATH_DBG_RESET,
+			"rx clear %d match count %d iteration %d\n",
+			rx_clear, match_count, iter);
+		if (match_count++ > 15)
+			goto queue_reset_work;
+	} else if (ath9k_hw_detect_mac_hang(ah))
+		goto queue_reset_work;
+	else if (iter >= 9) {
 		iter = match_count = 0;
-		return;
-	} else if (iter >= 15) {
-		iter = match_count = 0;
-		delay = 200;
+		nmsec = 200;
 	}
 	ath9k_ps_restore(sc);
-	atomic_set(&sc->stop_rx_poll, 0);
-	mod_timer(&sc->rx_poll_timer, jiffies + msecs_to_jiffies(delay));
+	ath_start_rx_poll(sc, nmsec);
+	return;
+
+queue_reset_work:
+	ath9k_ps_restore(sc);
+	ieee80211_queue_work(sc->hw, &sc->hw_reset_work);
+	iter = match_count = 0;
 }
 
 void ath9k_tasklet(unsigned long data)
@@ -1279,9 +1359,7 @@ static int ath_reset(struct ath_softc *sc, bool retry_tx)
 	if ((sc->sc_flags & SC_OP_BEACONS) || !(sc->sc_flags & (SC_OP_OFFCHANNEL)))
 		ath_set_beacon(sc);	/* restart beacons */
 
-	if (sc->sc_flags & SC_OP_PRIM_STA_VIF)
-		mod_timer(&sc->rx_poll_timer, jiffies + msecs_to_jiffies(300));
-
+	ath_start_rx_poll(sc, 300);
 	ath9k_hw_set_interrupts(ah);
 	ath9k_hw_enable_interrupts(ah);
 
@@ -2322,9 +2400,7 @@ static void ath9k_bss_iter(void *data, u8 *mac, struct ieee80211_vif *vif)
 		if (!common->disable_ani) {
 			sc->sc_flags |= SC_OP_ANI_RUN;
 			ath_start_ani(common);
-			atomic_set(&sc->stop_rx_poll, 0);
-			mod_timer(&sc->rx_poll_timer,
-				  jiffies + msecs_to_jiffies(300));
+			ath_start_rx_poll(sc, 300);
 		}
 
 	}

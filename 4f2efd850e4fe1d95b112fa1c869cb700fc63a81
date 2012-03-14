@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//VRg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-03-14T21:56:44Z",
+      "side": 1,
+      "message": "should be   object-\u003enum_report_ids * object-\u003einstances",
+      "revId": "4f2efd850e4fe1d95b112fa1c869cb700fc63a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

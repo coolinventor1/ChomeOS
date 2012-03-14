@@ -187,11 +187,16 @@ static struct i2c_client *add_gmbus_device(const char *name,
 		info->irq = dev_data->instance;
 	}
 
+
+
 	/* find the SMBus adapter */
 	bus = find_gmbus_i915();
 	if (bus < 0)
 		return NULL;
 	adapter = i2c_get_adapter(bus);
+	pr_info("%s found trackpad on bus %d irq = %d\n",
+		       __func__, bus, info->irq);
+
 
 	/* add the i2c device */
 	client = i2c_new_device(adapter, info);
@@ -297,6 +302,12 @@ static const struct dmi_system_id chromeos_laptop_dmi_table[] = {
 		.callback = setup_tp,
 	},
 	{
+		.ident = "Link - Touchpad",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+		.callback = setup_tp,
+	},	{
 		.ident = "Lumpy - Light Sensor",
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Lumpy"),

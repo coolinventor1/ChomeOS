@@ -358,12 +358,30 @@ gmbus_xfer(struct i2c_adapter *adapter,
 	goto done;
 
 clear_err:
+	/*
+	 * Wait for bus to IDLE before clearing NAK.
+	 * If we clear the NAK while bus is still active, then it will stay
+	 * active and the next transaction may fail.
+	 */
+	if (wait_for((I915_READ(GMBUS2 + reg_offset) & GMBUS_ACTIVE) == 0,
+		     10)) {
+		DRM_INFO("GMBUS [%s] timed out waiting for post-ACK IDLE\n",
+			 adapter->name);
+	}
+
 	/* Toggle the Software Clear Interrupt bit. This has the effect
 	 * of resetting the GMBUS controller and so clearing the
 	 * BUS_ERROR raised by the slave's NAK.
 	 */
 	I915_WRITE(GMBUS1 + reg_offset, GMBUS_SW_CLR_INT);
 	I915_WRITE(GMBUS1 + reg_offset, 0);
+	I915_WRITE(GMBUS0 + reg_offset, 0);
+
+	DRM_INFO("GMBUS [%s] NAK for addr: %04x %c(%d)\n",
+		 adapter->name, msgs[i].addr,
+		 (msgs[i].flags & I2C_M_RD) ? 'r' : 'w', msgs[i].len);
+
+	mutex_unlock(&dev_priv->gmbus_mutex);
 
 	/*
 	 * If no ACK is received during the address phase of a transaction,
@@ -372,7 +390,7 @@ clear_err:
 	 * So, we always return -ENXIO in all NAK cases, to ensure we send
 	 * it at least during the one case that is specified.
 	 */
-	ret = -ENXIO;
+	return -ENXIO;
 
 done:
 	if (gmbus2 & GMBUS_HW_WAIT_PHASE) {

@@ -297,9 +297,6 @@ static bool mxt_object_readable(unsigned int type)
 	case MXT_SPT_USERDATA_T38:
 	case MXT_SPT_DIGITIZER_T43:
 	case MXT_SPT_CTECONFIG_T46:
-	case MXT_ADAPTIVE_THRESHOLD_T55:
-	case MXT_SHIELDLESS_T56:
-	case MXT_EXTRA_TOUCH_DATA_T57:
 		return true;
 	default:
 		return false;
@@ -331,9 +328,9 @@ static bool mxt_object_writable(unsigned int type)
 	case MXT_SPT_CTECONFIG_T28:
 	case MXT_SPT_DIGITIZER_T43:
 	case MXT_SPT_CTECONFIG_T46:
-	case MXT_ADAPTIVE_THRESHOLD_T55:
-	case MXT_SHIELDLESS_T56:
-	case MXT_EXTRA_TOUCH_DATA_T57:
+//	case MXT_ADAPTIVE_THRESHOLD_T55:
+//	case MXT_SHIELDLESS_T56:
+//	case MXT_EXTRA_TOUCH_DATA_T57:
 		return true;
 	default:
 		return false;
@@ -845,10 +842,6 @@ static int mxt_initialize(struct mxt_data *data)
 			MXT_BACKUP_VALUE);
 	msleep(MXT_BACKUP_TIME);
 
-	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, 1);
-	msleep(MXT_RESET_TIME);
 
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,

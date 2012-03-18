@@ -838,6 +838,9 @@ static int mxt_initialize(struct mxt_data *data)
 			 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
 	msleep(MXT_BACKUP_TIME);
 
+	/* Calibrate */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_CALIBRATE, 1);
+
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,
 			     &info->matrix_xsize);

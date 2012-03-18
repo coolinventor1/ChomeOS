@@ -483,10 +483,13 @@ mxt_get_object(struct mxt_data *data, u8 type)
 }
 
 static int mxt_read_object(struct mxt_data *data, struct mxt_object *object,
-			   void *val)
+			   u8 instance, void *val)
 {
-	return mxt_read_reg(data->client, object->start_address, object->size,
-			    val);
+	u16 addr;
+
+	BUG_ON(instance >= object->instances);
+	addr = object->start_address + instance * object->size;
+	return mxt_read_reg(data->client, addr, object->size, val);
 }
 
 static int mxt_read_message(struct mxt_data *data,
@@ -504,17 +507,17 @@ static int mxt_read_message(struct mxt_data *data,
 			    message);
 }
 
-static int mxt_write_object(struct mxt_data *data,
-				 u8 type, u8 offset, u8 val)
+static int mxt_write_object(struct mxt_data *data, u8 type, u8 instance,
+			    u8 offset, u8 val)
 {
 	struct mxt_object *object;
 	u16 reg;
 
 	object = mxt_get_object(data, type);
-	if (!object || offset >= object->size)
+	if (!object || instance >= object->instances || offset >= object->size)
 		return -EINVAL;
 
-	reg = object->start_address;
+	reg = object->start_address + instance * object->size;
 	return mxt_write_reg(data->client, reg + offset, 1, &val);
 }
 
@@ -676,32 +679,32 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	u8 voltage;
 
 	/* Set touchscreen lines */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_XSIZE,
-			pdata->x_line);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_YSIZE,
-			pdata->y_line);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_XSIZE, pdata->x_line);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_YSIZE, pdata->y_line);
 
 	/* Set touchscreen orient */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_ORIENT,
-			pdata->orient);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_ORIENT, pdata->orient);
 
 	/* Set touchscreen burst length */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_BLEN, pdata->blen);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_BLEN, pdata->blen);
 
 	/* Set touchscreen threshold */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_TCHTHR, pdata->threshold);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_TCHTHR, pdata->threshold);
 
 	/* Set touchscreen resolution */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_XRANGE_MSB, (pdata->x_size - 1) >> 8);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_YRANGE_LSB, (pdata->y_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_YRANGE_MSB, (pdata->y_size - 1) >> 8);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_XRANGE_MSB, (pdata->x_size - 1) >> 8);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_YRANGE_LSB, (pdata->y_size - 1) & 0xff);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			 MXT_TOUCH_YRANGE_MSB, (pdata->y_size - 1) >> 8);
 
 	/* Set touchscreen voltage */
 	if (pdata->voltage) {
@@ -713,8 +716,8 @@ static void mxt_handle_pdata(struct mxt_data *data)
 			voltage = (pdata->voltage - MXT_VOLTAGE_DEFAULT) /
 				MXT_VOLTAGE_STEP;
 
-		mxt_write_object(data, MXT_SPT_CTECONFIG_T28,
-				MXT_CTE_VOLTAGE, voltage);
+		mxt_write_object(data, MXT_SPT_CTECONFIG_T28, 0,
+				 MXT_CTE_VOLTAGE, voltage);
 	}
 }
 
@@ -816,14 +819,12 @@ static int mxt_initialize(struct mxt_data *data)
 	mxt_handle_pdata(data);
 
 	/* Backup to memory */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_BACKUPNV,
-			MXT_BACKUP_VALUE);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
 	msleep(MXT_BACKUP_TIME);
 
 	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, 1);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_RESET, 1);
 	msleep(MXT_RESET_TIME);
 
 	/* Update matrix size at info struct */
@@ -869,42 +870,43 @@ static ssize_t mxt_object_show(struct device *dev,
 {
 	struct mxt_data *data = dev_get_drvdata(dev);
 	int count = 0;
-	int i, j;
+	int i, j, k;
 	int error;
-	u8 obuf[256];
 
 	for (i = 0; i < data->info.object_num; i++) {
 		struct mxt_object *object = &data->object_table[i];
 
-		count += snprintf(buf + count, PAGE_SIZE - count,
-				"Object[%d] (Type %d)\n",
-				i + 1, object->type);
-		if (count >= PAGE_SIZE)
-			return PAGE_SIZE - 1;
-
-		if (!mxt_object_readable(object->type)) {
-			count += snprintf(buf + count, PAGE_SIZE - count,
-					  "\n");
-			if (count >= PAGE_SIZE)
-				return PAGE_SIZE - 1;
+		if (!mxt_object_readable(object->type))
 			continue;
-		}
 
-		error = mxt_read_object(data, object, obuf);
-		if (error)
-			return error;
+		for (j = 0; j < object->instances; j++) {
+			u8 obuf[object->size];
 
-		for (j = 0; j < object->size; j++) {
 			count += snprintf(buf + count, PAGE_SIZE - count,
-					  "\t[%2d]: %02x (%d)\n", j, obuf[j],
-					  obuf[j]);
+					  "Object[%d] Type: T%d Instance: %d/%d\n",
+					  i + 1, object->type, j + 1,
+					  object->instances);
+			if (count >= PAGE_SIZE)
+				return PAGE_SIZE - 1;
+
+
+			error = mxt_read_object(data, object, j, obuf);
+			if (error)
+				return error;
+
+			for (k = 0; k < object->size; k++) {
+				count += snprintf(buf + count,
+						  PAGE_SIZE - count,
+						  "\t[%2d]: %02x (%d)\n",
+						  k, obuf[k], obuf[k]);
+				if (count >= PAGE_SIZE)
+					return PAGE_SIZE - 1;
+			}
+
+			count += snprintf(buf + count, PAGE_SIZE - count, "\n");
 			if (count >= PAGE_SIZE)
 				return PAGE_SIZE - 1;
 		}
-
-		count += snprintf(buf + count, PAGE_SIZE - count, "\n");
-		if (count >= PAGE_SIZE)
-			return PAGE_SIZE - 1;
 	}
 
 	return count;
@@ -917,17 +919,18 @@ static ssize_t mxt_object_store(struct device *dev,
 	struct mxt_data *data = dev_get_drvdata(dev);
 	int ret;
 	u32 param;
-	u8 type, offset, val;
+	u8 type, instance, offset, val;
 
 	ret = kstrtou32(buf, 16, &param);
 	if (ret < 0)
 		return -EINVAL;
 
-	type = (param & 0x00ff0000) >> 16;
-	offset = (param & 0x00ff00) >> 8;
-	val = param & 0x00ff;
+	type = (param & 0xff000000) >> 24;
+	instance = (param & 0x00ff0000) >> 16;
+	offset = (param & 0x0000ff00) >> 8;
+	val = param & 0x000000ff;
 
-	ret = mxt_write_object(data, type, offset, val);
+	ret = mxt_write_object(data, type, instance, offset, val);
 	if (ret)
 		return ret;
 
@@ -942,8 +945,8 @@ static ssize_t mxt_backupnv_store(struct device *dev,
 	int ret;
 
 	/* Backup non-volatile memory */
-	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, MXT_COMMAND_BACKUPNV,
-			       MXT_BACKUP_VALUE);
+	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			       MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
 	if (ret)
 		return ret;
 	msleep(MXT_BACKUP_TIME);
@@ -967,8 +970,8 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 	}
 
 	/* Change to the bootloader mode */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, MXT_BOOT_VALUE);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			 MXT_COMMAND_RESET, MXT_BOOT_VALUE);
 	msleep(MXT_RESET_TIME);
 
 	/* Change to slave address of bootloader */
@@ -1075,15 +1078,13 @@ static const struct attribute_group mxt_attr_group = {
 static void mxt_start(struct mxt_data *data)
 {
 	/* Touch enable */
-	mxt_write_object(data,
-			MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL, 0x83);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0x83);
 }
 
 static void mxt_stop(struct mxt_data *data)
 {
 	/* Touch disable */
-	mxt_write_object(data,
-			MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL, 0);
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0);
 }
 
 static int mxt_input_open(struct input_dev *dev)
@@ -1235,8 +1236,7 @@ static int mxt_resume(struct device *dev)
 	struct input_dev *input_dev = data->input_dev;
 
 	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, 1);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_RESET, 1);
 
 	msleep(MXT_RESET_TIME);
 

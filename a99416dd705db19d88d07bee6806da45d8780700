@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//Ryw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-19T11:39:15Z",
+      "side": 0,
+      "message": "It would be good to know why this soft reset is there in the first place before removing it.",
+      "revId": "a99416dd705db19d88d07bee6806da45d8780700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

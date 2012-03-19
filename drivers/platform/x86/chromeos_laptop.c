@@ -351,6 +351,21 @@ static int setup_cyapa_tp(const struct dmi_system_id *id)
 	return 0;
 }
 
+static int setup_lumpy(const struct dmi_system_id *id)
+{
+	/* first try to add atmel touchpad */
+	tp = add_i2c_device("trackpad", I2C_ADAPTER_VGADDC, &atmel_tp_device);
+	if (tp) {
+		/* if no atmel, then try to add cyapa touchpad */
+	        tp = add_smbus_device("trackpad", &cyapa_device);
+	}
+
+	/* try to add atmel touchscreen as well */
+	ts = add_i2c_device("touchscreen", I2C_ADAPTER_VGADDC,
+			    &atmel_ts_device);
+        return 0;
+}
+
 static int setup_isl29018_als(const struct dmi_system_id *id)
 {
 	/* add isl29018 light sensor */
@@ -374,11 +389,11 @@ static int setup_tsl2563_als(const struct dmi_system_id *id)
 
 static const struct dmi_system_id chromeos_laptop_dmi_table[] = {
 	{
-		.ident = "cyapa - Touchpad",
+		.ident = "Lumpy",
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Lumpy"),
 		},
-		.callback = setup_cyapa_tp,
+		.callback = setup_lumpy,
 	},
 	{
 		.ident = "atmel_ts - Touchpad",

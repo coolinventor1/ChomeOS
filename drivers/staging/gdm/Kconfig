@@ -2,3 +2,26 @@ config GCT_GDM
 	tristate "GCT WiMAX support"
 	help
 	  Support for the GCT WiMAX chip
+
+if GCT_GDM
+config GDM_QOS
+	bool "Enable QOS support"
+	default n
+
+config GDM_USB_PM
+	bool "Enable Power Managerment support"
+	default n
+
+config GDM_K_MODE
+	bool "Enable K Mode"
+	default n
+
+config GDM_WIMAX2
+	bool "Enable WIMAX2 support"
+	default n
+
+config GDM_HIF
+	bool "Enable HIF support instead of usb"
+	default n
+
+endif # GCT_GDM

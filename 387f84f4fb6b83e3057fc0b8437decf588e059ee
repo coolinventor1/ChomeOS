@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//QTs\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-03-20T19:59:27Z",
+      "side": 1,
+      "message": "This looks pretty good. Would you mind splitting off this change to a separate CL that we can submit not just for debugging?",
+      "revId": "387f84f4fb6b83e3057fc0b8437decf588e059ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

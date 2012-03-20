@@ -108,7 +108,7 @@ static void free_rx_struct(struct sdio_rx *r)
 static struct sdio_tx *get_tx_struct(struct tx_cxt *tx, int *no_spc)
 {
 	struct sdio_tx *t;
-	
+
 	if (list_empty(&tx->free_list))
 		return NULL;
 

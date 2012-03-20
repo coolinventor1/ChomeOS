@@ -124,7 +124,7 @@ static int download_image(struct usb_device *usbdev, struct file *filp, loff_t *
 		if (readn >= img_len)
 			break;
 	}
-	
+
 	if (readn < img_len) {
 		printk(KERN_ERR "gdmwm: Cannot read to the requested size. Read = %d Requested = %d\n", readn, img_len);
 		ret = -EIO;
@@ -379,4 +379,3 @@ int usb_emergency(struct usb_device *usbdev)
 out:
 	return ret;
 }
-

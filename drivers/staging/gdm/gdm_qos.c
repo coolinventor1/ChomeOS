@@ -1,9 +1,4 @@
 #include <linux/version.h>
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-#include <linux/netdevice.h>
-#include <linux/module.h>
-#include <asm/uaccess.h>
-#endif
 #include <linux/etherdevice.h>
 #include <asm/byteorder.h>
 
@@ -15,14 +10,6 @@
 #include "hci.h"
 #include "gdm_qos.h"
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
- #define list_for_each_entry_safe(pos, n, head, member)                  \
-         for (pos = list_entry((head)->next, typeof(*pos), member),      \
-                 n = list_entry(pos->member.next, typeof(*pos), member); \
-              &pos->member != (head);                                    \
-              pos = n, n = list_entry(n->member.next, typeof(*n), member))
-#endif
-
 #define B2H(x)		__be16_to_cpu(x)
 
 #undef dprintk
@@ -32,7 +19,7 @@
 #undef eprintk
 #define eprintk(fmt, args ...)	printk(" [QoS ERROR] " fmt, ## args)
 
-		
+
 #define MAX_FREE_LIST_CNT		32
 typedef struct {
 	struct list_head head;
@@ -48,7 +35,6 @@ static void init_qos_entry_list(void)
 	qos_free_list.cnt = 0;
 	INIT_LIST_HEAD(&qos_free_list.head);
 	spin_lock_init(&qos_free_list.lock);
-	
 }
 
 static void *alloc_qos_entry(void)
@@ -91,7 +77,7 @@ static void free_qos_entry_list(struct list_head *free_list)
 {
 	qos_entry_t *entry, *n;
 	int total_free = 0;
-	
+
 	list_for_each_entry_safe(entry, n, free_list, list) {
 		list_del(&entry->list);
 		kfree(entry);
@@ -112,7 +98,7 @@ void gdm_qos_init(void *nic_ptr)
 		qcb->csr[i].QoSBufCount = 0;
 		qcb->csr[i].Enabled = 0;
 	}
-	
+
 	qcb->qos_list_cnt = 0;
 	qcb->qos_null_idx = QOS_MAX-1;
 	qcb->qos_limit_size = 255;
@@ -139,7 +125,7 @@ void gdm_qos_release_list(void *nic_ptr)
 		qcb->csr[i].QoSBufCount = 0;
 		qcb->csr[i].Enabled = 0;
 	}
-	
+
 	qcb->qos_list_cnt = 0;
 	qcb->qos_null_idx = QOS_MAX-1;
 
@@ -160,7 +146,7 @@ static u32 chk_ipv4_rule(gdm_wimax_csr_t *csr, u8 *Stream, u8 *port)
 		if(((Stream[1] & csr->IPToSMask) < csr->IPToSLow) || ((Stream[1] & csr->IPToSMask) > csr->IPToSHigh))
 			return 1;
 	}
-	
+
 	if (csr->ClassifierRuleEnable&PROTOCOL) {
 		if(Stream[9] != csr->Protocol)
 			return 1;
@@ -199,13 +185,13 @@ static u32 get_qos_index(struct nic *nic, u8* iph, u8* tcpudph)
 {
 	u32	IP_Ver, Header_Len, i;
 	qos_cb_t *qcb = &nic->qos;
-	
+
 	if (iph == NULL || tcpudph == NULL)
 		return -1;
 
 	IP_Ver = (iph[0]>>4)&0xf;
 	Header_Len = iph[0]&0xf;
-	
+
 	if (IP_Ver == 4) {
 		for (i = 0; i < QOS_MAX; i++) {
 			if (qcb->csr[i].Enabled) {
@@ -216,7 +202,7 @@ static u32 get_qos_index(struct nic *nic, u8* iph, u8* tcpudph)
 			}
 		}
 	}
-	
+
 	return -1;
 }
 
@@ -243,14 +229,14 @@ static u32 extract_qos_list(struct nic *nic, struct list_head *head)
 			}
 		}
 	}
-	
+
 	return 0;
 }
 
 static void send_qos_list(struct nic *nic, struct list_head *head)
 {
 	qos_entry_t *entry, *n;
-	
+
 	list_for_each_entry_safe(entry, n, head, list) {
 		list_del(&entry->list);
 		free_qos_entry(entry);
@@ -312,12 +298,12 @@ out:
 static u32 get_csr(qos_cb_t *qcb, u32 SFID, int mode)
 {
 	int i;
-	
+
 	for (i = 0; i < qcb->qos_list_cnt; i++) {
 		if (qcb->csr[i].SFID == SFID)
 			return i;
 	}
-	
+
 	if (mode) {
 		for (i = 0; i < QOS_MAX; i++) {
 			if (qcb->csr[i].Enabled == 0) {
@@ -331,14 +317,14 @@ static u32 get_csr(qos_cb_t *qcb, u32 SFID, int mode)
 }
 
 #define QOS_CHANGE_DEL	0xFC
-#define QOS_ADD			0xFD
-#define QOS_REPORT			0xFE
+#define QOS_ADD		0xFD
+#define QOS_REPORT	0xFE
 
 void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 {
 	struct nic *nic = nic_ptr;
 	u32 i, SFID, index, pos;
-	u8 subCmdEvt;  
+	u8 subCmdEvt;
 	u8 len;
 	qos_cb_t *qcb = &nic->qos;
 	qos_entry_t *entry, *n;
@@ -365,7 +351,7 @@ void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 			}
 			qcb->csr[index].QoSBufCount = buf[(i*5)+10];
 		}
-		
+
 		extract_qos_list(nic, &send_list);
 		spin_unlock_irqrestore(&qcb->qos_lock, flags);
 		send_qos_list(nic, &send_list);
@@ -374,12 +360,12 @@ void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 	else if(subCmdEvt == QOS_ADD) {
 		pos = 5;
 		len = (u8)buf[pos++];
-		
+
 		SFID = ((buf[pos++]<<24)&0xff000000);
 		SFID += ((buf[pos++]<<16)&0xff0000);
 		SFID += ((buf[pos++]<<8)&0xff00);
 		SFID += (buf[pos++]);
-		
+
 		index = get_csr(qcb, SFID, 1);
 		if (index == -1) {
 			eprintk("QoS ERROR: csr Update Error\n");
@@ -422,7 +408,7 @@ void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 		qcb->csr[index].DstPortLow += buf[pos++];
 		qcb->csr[index].DstPortHigh = ((buf[pos++]<<8)&0xff00);
 		qcb->csr[index].DstPortHigh += buf[pos++];
-		
+
 		qcb->qos_limit_size = 254/qcb->qos_list_cnt;
 		spin_unlock_irqrestore(&qcb->qos_lock, flags);
 	}
@@ -447,7 +433,7 @@ void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 		qcb->csr[index].Enabled = 0;
 		qcb->qos_list_cnt--;
 		qcb->qos_limit_size = 254/qcb->qos_list_cnt;
-		
+
 		list_for_each_entry_safe(entry, n, &qcb->qos_list[index], list) {
 			list_move_tail(&entry->list, &free_list);
 		}
@@ -455,4 +441,3 @@ void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size)
 		free_qos_entry_list(&free_list);
 	}
 }
-

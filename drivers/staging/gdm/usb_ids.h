@@ -24,7 +24,7 @@
 
 #define USB_DEVICE_CDC_DATA(vid, pid)	\
 	{USB_DEVICE_INTF((vid), (pid), USB_CLASS_CDC_DATA)}
-	
+
 static const struct usb_device_id id_table[] = {
 	USB_DEVICE_BOOTLOADER(GCT_VID, GCT_PID1),
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID1),
@@ -43,7 +43,7 @@ static const struct usb_device_id id_table[] = {
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID1+0xd),
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID1+0xe),
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID1+0xf),
-	
+
 	USB_DEVICE_BOOTLOADER(GCT_VID, GCT_PID2),
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID2),
 	USB_DEVICE_CDC_DATA(GCT_VID, GCT_PID2+0x1),
@@ -67,4 +67,3 @@ static const struct usb_device_id id_table[] = {
 };
 
 #endif // __USB_IDS_H__
-

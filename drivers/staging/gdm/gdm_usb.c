@@ -5,10 +5,6 @@
 #include <asm/byteorder.h>
 
 #ifdef CONFIG_GDM_USB_PM
-#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,22)
-#error "Linux kernel version should be greater than 2.6.22 \
-	to enable USB suspend."
-#endif
 #ifndef CONFIG_USB_SUSPEND
 #error "USB host doesn't support USB Selective Suspend."
 #endif
@@ -18,14 +14,6 @@
 #include "gdm_wimax.h"
 #include "usb_boot.h"
 #include "hci.h"
-
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
- #define list_for_each_entry_safe(pos, n, head, member)                  \
-         for (pos = list_entry((head)->next, typeof(*pos), member),      \
-                 n = list_entry(pos->member.next, typeof(*pos), member); \
-              &pos->member != (head);                                    \
-              pos = n, n = list_entry(n->member.next, typeof(*n), member))
-#endif
 
 #include "usb_ids.h"
 
@@ -40,7 +28,7 @@ MODULE_DEVICE_TABLE(usb, id_table);
 
 #define GDM7205_PADDING		256
 
-#define H2B(x)		__cpu_to_be16(x) 
+#define H2B(x)		__cpu_to_be16(x)
 #define B2H(x)		__be16_to_cpu(x)
 #define DB2H(x)		__be32_to_cpu(x)
 
@@ -50,7 +38,7 @@ MODULE_DEVICE_TABLE(usb, id_table);
 
 static DECLARE_WAIT_QUEUE_HEAD(k_wait);
 static LIST_HEAD(k_list);
-static spinlock_t k_lock = SPIN_LOCK_UNLOCKED;
+static DEFINE_SPINLOCK(k_lock);
 static int k_mode_stop = 0;
 
 #define K_WAIT_TIME	(2 * HZ / 100)
@@ -86,11 +74,7 @@ static struct usb_tx *alloc_tx_struct(struct tx_cxt *tx)
 
 	memset(t, 0, sizeof(*t));
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	t->urb = usb_alloc_urb(0);
-#else
 	t->urb = usb_alloc_urb(0, GFP_ATOMIC);
-#endif
 	t->buf = (u8 *) kmalloc(TX_BUF_SIZE, GFP_ATOMIC);
 	if (t->urb == NULL || t->buf == NULL)
 		goto out;
@@ -126,11 +110,7 @@ static struct usb_rx *alloc_rx_struct(struct rx_cxt *rx)
 
 	memset(r, 0, sizeof(*r));
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	r->urb = usb_alloc_urb(0);
-#else
 	r->urb = usb_alloc_urb(0, GFP_ATOMIC);
-#endif
 	r->buf = (u8 *) kmalloc(RX_BUF_SIZE, GFP_ATOMIC);
 	if (r->urb == NULL || r->buf == NULL)
 		goto out;
@@ -159,7 +139,7 @@ static void free_rx_struct(struct usb_rx *r)
 static struct usb_tx *get_tx_struct(struct tx_cxt *tx, int *no_spc)
 {
 	struct usb_tx *t;
-	
+
 	if (list_empty(&tx->free_list)) {
 		*no_spc = 1;
 		return NULL;
@@ -169,10 +149,6 @@ static struct usb_tx *get_tx_struct(struct tx_cxt *tx, int *no_spc)
 	list_del(&t->list);
 
 	*no_spc = list_empty(&tx->free_list) ? 1 : 0;
-
-	#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	t->urb->transfer_flags = USB_QUEUE_BULK;
-	#endif
 
 	return t;
 }
@@ -199,10 +175,6 @@ static struct usb_rx *get_rx_struct(struct rx_cxt *rx)
 	r = list_entry(rx->free_list.next, struct usb_rx, list);
 	list_del(&r->list);
 	list_add_tail(&r->list, &rx->used_list);
-
-	#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	r->urb->transfer_flags = USB_QUEUE_BULK;
-	#endif
 
 	return r;
 }
@@ -291,12 +263,7 @@ static void release_usb(struct usbwm_dev *udev)
 	}
 }
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)) \
-	&& (LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19))
-static void gdm_usb_send_complete(struct urb *urb, struct pt_regs *regs)
-#else
 static void gdm_usb_send_complete(struct urb *urb)
-#endif
 {
 	struct usb_tx *t = urb->context;
 	struct tx_cxt *tx = t->tx_cxt;
@@ -419,11 +386,7 @@ static int gdm_usb_send(void *priv_dev, void *data, int len,
 	}
 #endif // CONFIG_K_MODE
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	ret = usb_submit_urb(t->urb);
-#else
 	ret = usb_submit_urb(t->urb, GFP_ATOMIC);
-#endif
 	if (ret)
 		goto send_fail;
 
@@ -443,21 +406,12 @@ out:
 
 send_fail:
 	t->callback = NULL;
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)) && (LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19))
-	gdm_usb_send_complete(t->urb, NULL);
-#else
 	gdm_usb_send_complete(t->urb);
-#endif
 	spin_unlock_irqrestore(&tx->lock, flags);
 	return ret;
 }
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)) \
-	&& (LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19))
-static void gdm_usb_rcv_complete(struct urb *urb, struct pt_regs *regs)
-#else
 static void gdm_usb_rcv_complete(struct urb *urb)
-#endif
 {
 	struct usb_rx *r = urb->context;
 	struct rx_cxt *rx = r->rx_cxt;
@@ -495,16 +449,13 @@ static void gdm_usb_rcv_complete(struct urb *urb)
 				printk("WIMAX ==> START SDU TX\n");
 #endif
 				list_for_each_entry(t, &tx->sdu_list, list) {
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-					usb_submit_urb(t->urb);        
-#else
-					usb_submit_urb(t->urb, GFP_ATOMIC);   
-#endif
+					usb_submit_urb(t->urb, GFP_ATOMIC);
 				}
 				/*
-				 * If free buffer for sdu tx doesn't exist, then tx queue 
-				 * should not be woken. For this reason, don't pass the command,
-				 * START_SDU_TX.
+				 * If free buffer for sdu tx doesn't
+				 * exist, then tx queue should not be
+				 * woken. For this reason, don't pass
+				 * the command, START_SDU_TX.
 				 */
 				if (list_empty(&tx->free_list))
 					urb->actual_length = 0;
@@ -558,11 +509,7 @@ static int gdm_usb_receive(void *priv_dev,
 			gdm_usb_rcv_complete,
 			r);
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	return usb_submit_urb(r->urb);        
-#else
-	return usb_submit_urb(r->urb, GFP_ATOMIC);   
-#endif
+	return usb_submit_urb(r->urb, GFP_ATOMIC);
 }
 
 #ifdef CONFIG_GDM_USB_PM
@@ -588,11 +535,7 @@ static void do_pm_control(struct work_struct *work)
 
 			if (ret) {
 				t->callback = NULL;
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)) && (LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19))
-				gdm_usb_send_complete(t->urb, NULL);
-#else
 				gdm_usb_send_complete(t->urb);
-#endif
 			}
 		}
 	}
@@ -600,30 +543,18 @@ static void do_pm_control(struct work_struct *work)
 }
 #endif // CONFIG_GDM_USB_PM
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-static void *gdm_usb_probe(struct usb_device *dev, unsigned int ifnum,
-				const struct usb_device_id *id) 
-#else
 static int gdm_usb_probe(struct usb_interface *intf, const struct usb_device_id *id)
-#endif
 {
 	int ret = 0;
 	u8 bConfigurationValue;
 	struct phy_dev *phy_dev = NULL;
 	struct usbwm_dev *udev = NULL;
 	u16 idVendor, idProduct, bcdDevice;
-	
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	struct usb_device *usbdev = dev; 
 
-	usb_inc_dev_use(usbdev); 
-	bConfigurationValue = usbdev->actconfig->bConfigurationValue;
-#else
 	struct usb_device *usbdev = interface_to_usbdev(intf);
 
-	usb_get_dev(usbdev); 
+	usb_get_dev(usbdev);
 	bConfigurationValue = usbdev->actconfig->desc.bConfigurationValue;
-#endif
 
 	/*USB description is set up with Little-Endian*/
 	idVendor = L2H(usbdev->descriptor.idVendor);
@@ -680,19 +611,7 @@ static int gdm_usb_probe(struct usb_interface *intf, const struct usb_device_id 
 	intf->needs_remote_wakeup = 1;
 	device_init_wakeup(&intf->dev, 1);
 
-#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,32)
-	usb_autopm_enable(intf);
-#endif
-#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,34)
-	usbdev->autosuspend_disabled = 0;
-#else
-	usb_enable_autosuspend(usbdev);
-#endif
-#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,37)
-	usbdev->autosuspend_delay = 10 * HZ;
-#else
 	pm_runtime_set_autosuspend_delay(&usbdev->dev, 10 * 1000); // msec
-#endif
 
 	INIT_WORK(&udev->pm_ws, do_pm_control);
 #endif // CONFIG_GDM_USB_PM
@@ -706,33 +625,20 @@ out:
 		if (udev)
 			kfree(udev);
 	}
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	if (ret)	return NULL;
-	return phy_dev;	
-#else
 	usb_set_intfdata(intf, phy_dev);
 	return ret;
-#endif
 }
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-static void gdm_usb_disconnect(struct usb_device *usbdev, void *ptr) 
-#else
 static void gdm_usb_disconnect(struct usb_interface *intf)
-#endif
 {
 	u8 bConfigurationValue;
 	struct phy_dev *phy_dev;
 	struct usbwm_dev *udev;
 	u16 idProduct;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	bConfigurationValue = usbdev->actconfig->bConfigurationValue;
-	phy_dev = ptr;
-#else
 	struct usb_device *usbdev = interface_to_usbdev(intf);
+
 	bConfigurationValue = usbdev->actconfig->desc.bConfigurationValue;
 	phy_dev = usb_get_intfdata(intf);
-#endif
 
 	/*USB description is set up with Little-Endian*/
 	idProduct = L2H(usbdev->descriptor.idProduct);
@@ -749,11 +655,7 @@ static void gdm_usb_disconnect(struct usb_interface *intf)
 		kfree(phy_dev);
 	}
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	usb_dec_dev_use(usbdev);
-#else
 	usb_put_dev(usbdev);
-#endif
 }
 
 #ifdef CONFIG_GDM_USB_PM
@@ -804,11 +706,7 @@ static int k_mode_thread(void *arg)
 	unsigned long flags, flags2, expire;
 	int ret;
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	daemonize();
-#else
 	daemonize("k_mode_wimax");
-#endif
 
 	while (!k_mode_stop) {
 
@@ -827,29 +725,17 @@ static int k_mode_thread(void *arg)
 				schedule_timeout(K_WAIT_TIME);
 
 			list_for_each_entry(r, &rx->used_list, list)
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-				usb_submit_urb(r->urb);        
-#else
-				usb_submit_urb(r->urb, GFP_ATOMIC);   
-#endif
+				usb_submit_urb(r->urb, GFP_ATOMIC);
 
 			spin_lock_irqsave(&tx->lock, flags);
 
 			list_for_each_entry_safe(t, temp, &tx->pending_list, p_list) {
 				list_del(&t->p_list);
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-				ret = usb_submit_urb(t->urb);        
-#else
-				ret = usb_submit_urb(t->urb, GFP_ATOMIC);   
-#endif
+				ret = usb_submit_urb(t->urb, GFP_ATOMIC);
 
 				if (ret) {
 					t->callback = NULL;
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)) && (LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19))
-					gdm_usb_send_complete(t->urb, NULL);
-#else
 					gdm_usb_send_complete(t->urb);
-#endif
 				}
 			}
 
@@ -867,9 +753,6 @@ static int k_mode_thread(void *arg)
 #endif // CONFIG_K_MODE
 
 static struct usb_driver gdm_usb_driver = {
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
-	.owner = THIS_MODULE,
-#endif
 	.name = "gdm_wimax",
 	.probe = gdm_usb_probe,
 	.disconnect = gdm_usb_disconnect,
@@ -902,10 +785,7 @@ static void __exit usb_gdm_wimax_exit(void)
 module_init(usb_gdm_wimax_init);
 module_exit(usb_gdm_wimax_exit);
 
-#if LINUX_VERSION_CODE > KERNEL_VERSION(2,6,0)
 MODULE_VERSION(DRIVER_VERSION);
-#endif
 MODULE_DESCRIPTION("GCT WiMax Device Driver");
 MODULE_AUTHOR("Ethan Park");
 MODULE_LICENSE("GPL");
-

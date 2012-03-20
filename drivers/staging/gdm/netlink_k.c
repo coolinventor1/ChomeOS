@@ -1,9 +1,5 @@
 #include <linux/version.h>
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-#include <linux/netdevice.h>
 #include <linux/module.h>
-#include <asm/uaccess.h>
-#endif
 #include <linux/etherdevice.h>
 #include <linux/netlink.h>
 #include <asm/byteorder.h>
@@ -53,11 +49,7 @@ static void netlink_rcv_cb(struct sk_buff *skb)
 		mlen = ND_NLMSG_R_LEN(nlh);
 
 		if (rcv_cb) {
-			#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,24)
-			dev = dev_get_by_index(ifindex);
-			#else
 			dev = dev_get_by_index(&init_net, ifindex);
-			#endif
 			if (dev) {
 				rcv_cb(dev, nlh->nlmsg_type, msg, mlen);
 				dev_put(dev);
@@ -70,30 +62,11 @@ static void netlink_rcv_cb(struct sk_buff *skb)
 	}
 }
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,24)
-static void netlink_rcv(struct sock *sk, int len)
-{
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,4,24)
-	struct sk_buff_head *list = &sk->receive_queue;
-#else
-	struct sk_buff_head *list = &sk->sk_receive_queue;
-#endif
-	struct sk_buff *skb;
-
-	mutex_lock(&netlink_mutex);
-	while ((skb = skb_dequeue(list)) != NULL) {
-		netlink_rcv_cb(skb);
-		kfree_skb(skb);
-	}
-	mutex_unlock(&netlink_mutex);
-}
-#else
 static void netlink_rcv(struct sk_buff *skb) {
 	mutex_lock(&netlink_mutex);
 	netlink_rcv_cb(skb);
 	mutex_unlock(&netlink_mutex);
 }
-#endif
 
 struct sock * netlink_init(int unit,
 				void (*cb)(struct net_device *dev, u16 type, void *msg, int len))
@@ -104,17 +77,9 @@ struct sock * netlink_init(int unit,
 	init_MUTEX(&netlink_mutex);
 #endif
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,14)
-	sock = netlink_kernel_create(unit, netlink_rcv);
-#elif LINUX_VERSION_CODE < KERNEL_VERSION(2,6,22)
-	sock = netlink_kernel_create(unit, 0, netlink_rcv, THIS_MODULE);
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,24)
 	sock = netlink_kernel_create(&init_net, unit, 0, netlink_rcv, NULL, THIS_MODULE);
-#else
-	sock = netlink_kernel_create(unit, 0, netlink_rcv, NULL, THIS_MODULE);
-#endif
 
-	if (sock) 
+	if (sock)
 		rcv_cb = cb;
 
 	return sock;
@@ -122,11 +87,7 @@ struct sock * netlink_init(int unit,
 
 void netlink_exit(struct sock *sock)
 {
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-	sock_release(sock->socket);
-#else
 	sock_release(sock->sk_socket);
-#endif
 }
 
 int netlink_send(struct sock *sock, int group, u16 type, void *msg, int len)
@@ -152,21 +113,10 @@ int netlink_send(struct sock *sock, int group, u16 type, void *msg, int len)
 	nlh = NLMSG_PUT(skb, 0, seq, type, len);
 	memcpy(NLMSG_DATA(nlh), msg, len);
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
-	NETLINK_CB(skb).groups = 0;
-#endif
 	NETLINK_CB(skb).pid = 0;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
-	NETLINK_CB(skb).dst_groups = 0;
-#else
 	NETLINK_CB(skb).dst_group = 0;
-#endif
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,4,24)
-	netlink_broadcast(sock, skb, 0, group+1, GFP_ATOMIC);
-#else
 	ret = netlink_broadcast(sock, skb, 0, group+1, GFP_ATOMIC);
-#endif
 
 	if (!ret)
 		return len;
@@ -181,4 +131,3 @@ int netlink_send(struct sock *sock, int group, u16 type, void *msg, int len)
 nlmsg_failure:
 	return ret;
 }
-

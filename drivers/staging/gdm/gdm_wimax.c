@@ -1,9 +1,4 @@
 #include <linux/version.h>
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-#include <linux/netdevice.h>
-#include <linux/module.h>
-#include <asm/uaccess.h>
-#endif
 #include <linux/etherdevice.h>
 #include <asm/byteorder.h>
 #include <linux/ip.h>
@@ -23,12 +18,6 @@
 #define gdm_wimax_rcv_with_cb(n, c, b)	\
 	n->phy_dev->rcv_func(n->phy_dev->priv_dev, c, b)
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
-#define USE_EVTQ
-#endif
-
-#ifdef USE_EVTQ
-
 #define EVT_MAX_SIZE	2048
 
 struct evt_entry {
@@ -44,18 +33,14 @@ static inline void free_event_entry(struct evt_entry *e);
 static struct evt_entry *get_event_entry(void);
 static void put_event_entry(struct evt_entry *e);
 
-#endif // USE_EVTQ
-
 static struct {
 	int ref_cnt;
 	struct sock *sock;
-#ifdef USE_EVTQ
 	struct list_head evtq;
 	spinlock_t evt_lock;
 
 	struct list_head freeq;
 	struct work_struct ws;
-#endif // USE_EVTQ
 } wm_event;
 
 static u8 gdm_wimax_macaddr[6] = {0x00, 0x0a, 0x3b, 0xf0, 0x01, 0x30};
@@ -213,35 +198,6 @@ static void dump_eth_packet(const char *title, u8 *data, int len)
 }
 #endif
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,4,23)
-struct net_device *alloc_netdev(int sizeof_priv, const char *mask,
-				       void (*setup)(struct net_device *))
-{
-	struct net_device *dev;
-	int alloc_size;
-
-	/* ensure 32-byte alignment of the private area */
-	alloc_size = sizeof (*dev) + sizeof_priv + 31;
-
-	dev = (struct net_device *) kmalloc (alloc_size, GFP_KERNEL);
-	if (dev == NULL) {
-		printk(KERN_ERR "alloc_dev: Unable to allocate device memory.\n");
-		return NULL;
-	}
-
-	memset(dev, 0, alloc_size);
-
-	if (sizeof_priv)
-		netdev_priv(dev) = (void *) (((long)(dev + 1) + 31) & ~31);
-
-	setup(dev);
-	strcpy(dev->name, mask);
-
-	return dev;
-}
-
-#define free_netdev(dev)		kfree(dev)
-#endif
 
 static inline int gdm_wimax_header(struct sk_buff **pskb)
 {
@@ -288,12 +244,10 @@ static int gdm_wimax_event_init(void)
 {
 	if (wm_event.ref_cnt == 0) {
 		wm_event.sock = netlink_init(NETLINK_WIMAX, gdm_wimax_event_rcv);
-#ifdef USE_EVTQ
 		INIT_LIST_HEAD(&wm_event.evtq);
 		INIT_LIST_HEAD(&wm_event.freeq);
 		INIT_WORK(&wm_event.ws, __gdm_wimax_event_send);
 		spin_lock_init(&wm_event.evt_lock);
-#endif // USE_EVTQ
 	}
 
 	if (wm_event.sock) {
@@ -308,7 +262,6 @@ static int gdm_wimax_event_init(void)
 static void gdm_wimax_event_exit(void)
 {
 	if (wm_event.sock && --wm_event.ref_cnt == 0) {
-#ifdef USE_EVTQ
 		struct evt_entry *e, *temp;
 		unsigned long flags;
 
@@ -324,13 +277,11 @@ static void gdm_wimax_event_exit(void)
 		}
 
 		spin_unlock_irqrestore(&wm_event.evt_lock, flags);
-#endif // USE_EVTQ
 		netlink_exit(wm_event.sock);
 		wm_event.sock = NULL;
 	}
 }
 
-#ifdef USE_EVTQ
 static inline struct evt_entry *alloc_event_entry(void)
 {
 	return kmalloc(sizeof(struct evt_entry), GFP_ATOMIC);
@@ -417,24 +368,6 @@ static int gdm_wimax_event_send(struct net_device *dev, char *buf, int size)
 	return 0;
 }
 
-#else // USE_EVTQ
-
-static int gdm_wimax_event_send(struct net_device *dev, char *buf, int size)
-{
-	int idx;
-
-	#if defined(DEBUG_HCI)
-	u16 hci_cmd =  ((u8)buf[0]<<8) | (u8)buf[1];
-	u16 hci_len = ((u8)buf[2]<<8) | (u8)buf[3];
-	printk("D=>H: 0x%04x(%d)\n", hci_cmd, hci_len);
-	#endif
-
-	sscanf(dev->name, "wm%d", &idx);
-	return netlink_send(wm_event.sock, idx, 0, buf, size);
-}
-
-#endif // !USE_EVTQ
-
 static void tx_complete(void *arg)
 {
 	struct nic *nic = arg;
@@ -458,7 +391,7 @@ int gdm_wimax_send_tx(struct sk_buff *skb, struct net_device *dev)
 		skb_pull(skb, HCI_HEADER_SIZE);
 		return ret;
 	}
-	
+
 	nic->stats.tx_packets++;
 	nic->stats.tx_bytes += skb->len - HCI_HEADER_SIZE;
 	kfree_skb(skb);
@@ -507,13 +440,13 @@ static int gdm_wimax_set_config(struct net_device *dev, struct ifmap *map)
 
 	return 0;
 }
- 
+
 static void __gdm_wimax_set_mac_addr(struct net_device *dev, char *mac_addr)
 {
 	u16 hci_pkt_buf[32 / sizeof(u16)];
 	u8 *pkt = (u8 *) &hci_pkt_buf[0];
 	struct nic *nic = netdev_priv(dev);
-	
+
 	/* Since dev is registered as a ethernet device,
 	 * ether_setup has made dev->addr_len to be ETH_ALEN
 	 */
@@ -564,7 +497,7 @@ static int gdm_wimax_open(struct net_device *dev)
 }
 
 static int gdm_wimax_close(struct net_device *dev)
-{ 
+{
 	struct nic *nic = netdev_priv(dev);
 	fsm_t *fsm = (fsm_t *) nic->sdk_data[SIOC_DATA_FSM].buf;
 
@@ -588,7 +521,7 @@ static int gdm_wimax_ioctl_get_data(data_t *dst, data_t *src)
 	int size;
 
 	size = dst->size < src->size ? dst->size : src->size;
-	
+
 	dst->size = size;
 	if (src->size) {
 		if (!dst->buf)
@@ -708,7 +641,7 @@ static void gdm_wimax_prepare_device(struct net_device *dev)
 	#define BIT_WIMAX		1
 	#define BIT_QOS			2
 	#define BIT_AGGREGATION	3
-	
+
 	/* GetInformation mac address */
 	len = 0;
 	hci->cmd_evt = H2B(WIMAX_GET_INFO);
@@ -821,7 +754,7 @@ static void gdm_wimax_netif_rx(struct net_device *dev, char *buf, int len)
 
 	nic->stats.rx_packets++;
 	nic->stats.rx_bytes += len;
-	
+
 	memcpy(skb_put(skb, len), buf, len);
 
 	skb->dev = dev;
@@ -838,7 +771,7 @@ static void gdm_wimax_transmit_aggr_pkt(struct net_device *dev, char *buf, int l
 	#define HCI_RESERVED_BYTE	4
 	hci_t *hci;
 	int length;
-	
+
 	while (len > 0) {
 		hci = (hci_t *) buf;
 
@@ -850,7 +783,7 @@ static void gdm_wimax_transmit_aggr_pkt(struct net_device *dev, char *buf, int l
 		length = B2H(hci->length);
 		gdm_wimax_netif_rx(dev, hci->data, length);
 
-		if (length & 0x3) 
+		if (length & 0x3)
 			length += HCI_PADDING_BYTE - (length & 0x3);/*Add padding size*/
 
 		length += HCI_HEADER_SIZE + HCI_RESERVED_BYTE;
@@ -969,7 +902,6 @@ static void start_rx_proc(struct nic *nic)
 	gdm_wimax_rcv_with_cb(nic, prepare_rx_complete, nic);
 }
 
-#ifdef HAVE_NET_DEVICE_OPS
 static struct net_device_ops gdm_netdev_ops = {
 	.ndo_open				= gdm_wimax_open,
 	.ndo_stop				= gdm_wimax_close,
@@ -979,7 +911,6 @@ static struct net_device_ops gdm_netdev_ops = {
 	.ndo_set_mac_address	= gdm_wimax_set_mac_addr,
 	.ndo_do_ioctl			= gdm_wimax_ioctl,
 };
-#endif
 
 int register_wimax_device(struct phy_dev *phy_dev)
 {
@@ -987,31 +918,18 @@ int register_wimax_device(struct phy_dev *phy_dev)
 	struct net_device *dev;
 	int ret;
 
-	dev = (struct net_device *)alloc_netdev(sizeof(*nic), "wm%d", ether_setup); 
-	
+	dev = (struct net_device *)alloc_netdev(sizeof(*nic),
+						"wm%d", ether_setup);
+
 	if (dev == NULL) {
 		printk(KERN_ERR "alloc_etherdev failed\n");
 		return -ENOMEM;
 	}
 
 	dev->mtu = 1400;
-#ifdef HAVE_NET_DEVICE_OPS
 	dev->netdev_ops = &gdm_netdev_ops;
-#else
-	dev->open = gdm_wimax_open;
-	dev->stop = gdm_wimax_close;
-	dev->set_config = gdm_wimax_set_config;
-	dev->hard_start_xmit = gdm_wimax_tx;
-	dev->get_stats = gdm_wimax_stats;
-	dev->set_mac_address = gdm_wimax_set_mac_addr;
-	dev->do_ioctl = gdm_wimax_ioctl;
-#endif
 	dev->flags &= ~IFF_MULTICAST;
 	memcpy(dev->dev_addr, gdm_wimax_macaddr, sizeof(gdm_wimax_macaddr));
-
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,24)
-	SET_MODULE_OWNER(dev);
-#endif
 
 	nic = netdev_priv(dev);
 	memset(nic, 0, sizeof(*nic));
@@ -1044,7 +962,7 @@ int register_wimax_device(struct phy_dev *phy_dev)
 	start_rx_proc(nic);
 
 	/* Prepare WiMax device */
-	gdm_wimax_prepare_device(dev); 
+	gdm_wimax_prepare_device(dev);
 
 	return 0;
 
@@ -1073,4 +991,3 @@ void unregister_wimax_device(struct phy_dev *phy_dev)
 
 	free_netdev(nic->netdev);
 }
-

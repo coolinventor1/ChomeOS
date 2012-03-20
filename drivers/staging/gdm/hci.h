@@ -196,10 +196,9 @@
 #define T_DUPLEX_MODE			(0xdb	| ( 4 << 16 ))
 
 typedef struct hci {
-	unsigned short 	cmd_evt;
-	unsigned short 	length;
-	unsigned char 	data[0];	
+	unsigned short cmd_evt;
+	unsigned short length;
+	unsigned char  data[0];
 } __attribute__((packed)) hci_t;
 
 #endif
-

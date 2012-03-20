@@ -32,7 +32,7 @@ enum {
 	M_CONNECTING,
 	M_CONNECTED,
 	M_FSM_END,
-	
+
 	C_INIT = 0,
 	C_CONNSTART,
 	C_ASSOCSTART,
@@ -44,7 +44,7 @@ enum {
 	C_ASSOCCOMPLETE,
 	C_CONNCOMPLETE,
 	C_FSM_END,
-	
+
 	D_INIT = 0,
 	D_READY,
 	D_LISTEN,
@@ -84,4 +84,3 @@ typedef struct wm_req_s {
 #endif
 
 #endif
-

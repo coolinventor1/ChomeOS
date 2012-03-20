@@ -53,7 +53,7 @@ typedef struct gdm_wimax_csr_s {
 	u16		SrcPortLow;
 	u16		SrcPortHigh;
 	u16		DstPortLow;
-	u16		DstPortHigh;	
+	u16		DstPortHigh;
 }gdm_wimax_csr_t;
 
 typedef struct {
@@ -78,4 +78,3 @@ int gdm_qos_send_hci_pkt(struct sk_buff *skb, struct net_device *dev);
 void gdm_recv_qos_hci_packet(void *nic_ptr, u8 *buf, int size);
 
 #endif
-

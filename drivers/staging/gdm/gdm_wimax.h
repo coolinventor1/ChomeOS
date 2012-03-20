@@ -25,16 +25,6 @@
 #define DH2B(x)		__cpu_to_be32(x)
 #define DB2H(x)		__be32_to_cpu(x)
 
-#ifndef HAVE_NETDEV_PRIV
-#define netdev_priv(dev)	(dev)->priv
-#endif
-
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,0)
-#define container_of(ptr, type, member) ({			\
-	const typeof( ((type *)0)->member ) *__mptr = (ptr);	\
-	(type *)( (char *)__mptr - offsetof(type,member) );})
-#endif
-
 struct phy_dev {
 	void	*priv_dev;
 	struct net_device	*netdev;

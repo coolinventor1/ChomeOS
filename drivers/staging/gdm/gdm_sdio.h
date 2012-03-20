@@ -49,7 +49,7 @@ struct rx_cxt {
 
 struct sdiowm_dev {
 	struct sdio_func	*func;
-	
+
 	struct tx_cxt	tx;
 	struct rx_cxt	rx;
 

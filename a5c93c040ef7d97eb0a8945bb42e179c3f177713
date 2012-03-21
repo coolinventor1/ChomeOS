@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//P8c\u003d",
+        "filename": "drivers/staging/gdm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2012-03-21T01:54:06Z",
+      "side": 1,
+      "message": "I realize now this is wrong.  I will correct it.",
+      "revId": "a5c93c040ef7d97eb0a8945bb42e179c3f177713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

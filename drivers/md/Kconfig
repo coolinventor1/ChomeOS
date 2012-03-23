@@ -271,6 +271,16 @@ config DM_VERITY
 
 	  If unsure, say N.
 
+config DM_VERITY_CACHE
+	bool "Support a record and play cache for verity"
+	depends on DM_VERITY
+	---help---
+	  Enables the verity cache, which records reads during boot for
+	  playback during a subsequent boot. Part of a a block device is
+	  allocated to store the cache which is written after boot.
+
+	  If unsure, say N.
+
 config DM_VERITY_CHROMEOS
 	bool "Support Chrome OS specific verity error behavior"
 	depends on DM_VERITY

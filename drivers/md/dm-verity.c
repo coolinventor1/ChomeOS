@@ -28,12 +28,17 @@
 #include <asm/atomic.h>
 #include <asm/page.h>
 
+
+/* TODO(sjg) For now, use a large cache */
+#define RECORD_CACHE_SIZE	(95 << 20)
+
 /* #define CONFIG_DM_DEBUG 1 */
 #define CONFIG_DM_VERITY_TRACE 1
 #include <linux/device-mapper.h>
 #include <linux/dm-bht.h>
 
 #include "dm-verity.h"
+#include "dm-vcache.h"
 #include "md.h"
 
 #define DM_MSG_PREFIX "verity"
@@ -181,6 +186,7 @@ struct verity_config {
 	struct verity_stats stats;
 	const char *name;		/* name for this config */
 	struct dentry *debugfs_dir;	/* debugfs dir for this config */
+	struct verity_cache *record;	/* recorded data */
 };
 
 static struct kmem_cache *_verity_io_pool;
@@ -953,8 +959,6 @@ static int verity_map(struct dm_target *ti, struct bio *bio,
 		(bio_rw(bio) == READ ? "READ" : "READA")),
 		ULL(bio->bi_sector), bio->bi_size);
 
-	verity_stats_total_requests_inc(vc);
-
 	if (bio_data_dir(bio) == WRITE) {
 		/* If we silently drop writes, then the VFS layer will cache
 		 * the write and persist it in memory. While it doesn't change
@@ -1332,6 +1336,14 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 		goto bad_bs;
 	}
 
+	/* Allocate the cache to record some of the data we read */
+	vc->record = dmvcache_init(vc, "record",
+			vc->hash_start + dm_bht_sectors(&vc->bht),
+			VERITY_BLOCK_SHIFT,
+			bytes_to_blocks(RECORD_CACHE_SIZE));
+	if (!vc->record)
+		pr_warning("verity: Cannot allocate verity record cache");
+
 	ti->num_flush_requests = 1;
 	ti->private = vc;
 
@@ -1366,6 +1378,10 @@ bad_debugfs:
 static void verity_dtr(struct dm_target *ti)
 {
 	struct verity_config *vc = (struct verity_config *) ti->private;
+
+	DMDEBUG("Destroying caches");
+	if (vc->record)
+		dmvcache_destroy(vc->record);
 
 	DMDEBUG("Destroying bs");
 	bioset_free(vc->bs);

@@ -1039,7 +1039,7 @@ static int verity_init_debugfs(struct verity_config *vc)
 	struct dentry *dir, *stats;
 
 	dir = debugfs_create_dir(vc->name, debugfs_root);
-	if (!dir)
+	if (!dir || IS_ERR(dir))
 		goto cant_create_dir;
 	stats = debugfs_create_file("stats",
 			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
@@ -1435,7 +1435,7 @@ static int __init dm_verity_init(void)
 	int r = -ENOMEM;
 
 	debugfs_root = debugfs_create_dir("dm-verity", NULL);
-	if (!debugfs_root) {
+	if (!debugfs_root || IS_ERR(debugfs_root)) {
 		DMERR("failed to create debugfs directory");
 		r = -ENODEV;
 		goto bad_debugfs_dir;

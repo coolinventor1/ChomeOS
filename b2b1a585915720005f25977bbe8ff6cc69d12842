@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//NIQ\u003d",
+        "filename": "drivers/input/evdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2012-03-23T04:53:27Z",
+      "side": 1,
+      "message": "Why not setting event.time here (either mono or real) rather than setting it in event_pass_event? This would look more conforming to its original code.",
+      "revId": "b2b1a585915720005f25977bbe8ff6cc69d12842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

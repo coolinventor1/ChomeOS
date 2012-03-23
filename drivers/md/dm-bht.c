@@ -764,6 +764,13 @@ int dm_bht_populate(struct dm_bht *bht, void *ctx,
 
 	DMDEBUG("dm_bht_populate(%u)", block);
 
+	/*
+	 * TODO(sjg): small inefficiency here. For every block in the IO we
+	 * call this function which goes around its for loop. It would be
+	 * better to enhance this function to understand a range of block
+	 * numbers so it can only check the parent entry which it crosses the
+	 * boundary into blocks hashed by a new parent.
+	 */
 	for (depth = bht->depth - 1; depth >= 0; --depth) {
 		struct dm_bht_level *level;
 		struct dm_bht_entry *entry;

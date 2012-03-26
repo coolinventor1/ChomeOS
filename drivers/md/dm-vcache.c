@@ -51,6 +51,7 @@ struct verity_entry {
 	unsigned long cache_pos; /* block position of this data in cache */
 	unsigned io_queue;	/* number of entries in io queue at issue */
 	unsigned start_time_us;	/* start time in us since verity start */
+	struct timespec now;	/* time when entry was recorded */
 };
 
 /*
@@ -103,12 +104,117 @@ struct verity_cache {
 	 * reading everything.
 	 */
 	unsigned long num_entries;
+
+	struct timespec start_time;	/* Time when cache started up */
 };
 
 int dmvcache_claim_next_entry(struct verity_cache *cache)
 {
 	/* Subtract 1 from the count to get the position of the final entry */
 	return atomic_inc_return(&cache->entry_pos) - 1;
+}
+
+/*
+ * Check if we need to exxpand our record area, and do so if needed. This
+ * may sleep.
+ *
+ * @param vc		Verity config information
+ * @param entrynum	Sequence number that we need to make space for
+ *			This must be <= cache->entry_alloced
+ * @return 0 if ok, -ENOMEM if out of memory
+ */
+int dmvcache_check_record_area(struct verity_cache *cache, unsigned entrynum)
+{
+	/* Put a sensible limit on this */
+	if (entrynum < 0x80000000U && cache->recording_active
+			&& cache->entry_alloced <= entrynum) {
+		unsigned alloced = cache->entry_alloced;
+		struct verity_entry *new_blk;
+
+		if (!alloced)
+			alloced = 256;
+		while (alloced <= entrynum)
+			alloced *= 2;
+		new_blk = kzalloc(alloced * sizeof(struct verity_entry),
+				  GFP_KERNEL);
+		if (!new_blk) {
+			pr_err("dm-verity: recording area exhausted at %u\n",
+			       cache->entry_alloced);
+			cache->recording_active = false;
+			return -ENOMEM;
+		}
+		if (cache->entry_alloced)
+			memcpy(new_blk, cache->entries,
+			       cache->entry_alloced *
+					sizeof(struct verity_entry));
+		cache->entry_alloced = alloced;
+		cache->entries = new_blk;
+		pr_debug("dm-verity: recording area size now %u\n", alloced);
+	}
+
+	return 0;
+}
+
+struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
+		unsigned entrynum, struct bio *bio, unsigned long long block,
+		unsigned long count, unsigned flags, unsigned int io_queue,
+		struct timespec *start_time)
+{
+	if (cache->recording_active && entrynum < cache->entry_alloced) {
+		struct verity_entry *entry;
+		struct timespec ts;
+
+		entry = &cache->entries[entrynum];
+		ktime_get_ts(&entry->now);
+		entry->block = block;
+		entry->count = count;
+		entry->flags = flags;
+		entry->cache_pos = -1UL;
+		BUG_ON(entry->block >= cache->start_block);
+
+		/* See if this IO is small enough to cache */
+#ifdef RECORD_CACHE
+		if (bio && count <= VERITY_LARGEST_CACHED_IO)
+			err = cache_data(cache, entry->block,
+				&entry->cache_pos, bio, count);
+		else
+			DMDEBUG("block count %lu too big - not caching",
+				count);
+		if (!err) {
+			compare_against_playcache(cache, &cache->vc->playcache,
+					  entry);
+		}
+#endif
+		entry->io_queue = io_queue;
+		ts = entry->now;
+		timespec_sub(ts, cache->start_time);
+
+		entry->start_time_us = ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
+
+		return entry;
+	}
+
+	return NULL;
+}
+
+void dmvcache_update_entry_times(struct verity_entry *entry,
+				 struct timespec *start_time,
+				 struct timespec *read_time,
+				 struct timespec *verify_q_time,
+				 struct timespec *verify_start_time)
+{
+	unsigned start, read, verify_q, verify_start, now;
+
+	start = timespec_to_ns(start_time);
+	read = timespec_to_ns(read_time);
+	verify_q = timespec_to_ns(verify_q_time);
+	verify_start = timespec_to_ns(verify_start_time);
+	now = timespec_to_ns(&entry->now);
+
+	entry->wait_ns = read - start;
+	entry->read_ns = verify_q - read;
+	entry->wait_verify_ns = verify_start - verify_q;
+	entry->verify_ns = now - verify_start;
 }
 
 void dmvcache_set_active(struct verity_cache *cache, int active)
@@ -148,6 +254,7 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 		num_blocks,
 		(num_blocks * cache->block_size) >> 20);
 
+	ktime_get_ts(&cache->start_time);
 	return cache;
 }
 

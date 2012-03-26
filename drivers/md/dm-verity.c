@@ -34,6 +34,14 @@
 
 /* #define CONFIG_DM_DEBUG 1 */
 #define CONFIG_DM_VERITY_TRACE 1
+
+/* Debugging feature */
+#if 0
+#define DMCACHE(fmt, args...)	DMINFO(fmt, ## args)
+#else
+#define DMCACHE(...)
+#endif
+
 #include <linux/device-mapper.h>
 #include <linux/dm-bht.h>
 
@@ -160,6 +168,12 @@ struct dm_verity_io {
 	sector_t sector;  /* converted to target sector */
 	u64 block;  /* aligned block index */
 	u64 count;  /* aligned count in blocks */
+	int entrynum;		/* entry number of this IO, -1 = none */
+	struct timespec start_time;	/* time we started this request */
+	struct timespec read_time;	/* time we fired off the read */
+	struct timespec verify_q_time;	/* time we queued it for verify */
+	struct timespec verify_start_time; /* time we stated verify */
+	unsigned io_queue;	/* number of entries in io queue at issue */
 };
 
 struct verity_config {
@@ -301,6 +315,13 @@ static struct dm_verity_io *verity_io_alloc(struct dm_target *ti,
 		ULL(io->count), ULL(io->block));
 
 	atomic_set(&io->pending, 0);
+	io->entrynum = -1;
+	if (vc->record)
+		io->entrynum = dmvcache_claim_next_entry(vc->record);
+	io->io_queue = vc->stats.io_queue;
+
+	/* for now, record start time when we actually fire off the request */
+	ktime_get_ts(&io->start_time);
 
 	return io;
 }
@@ -579,12 +600,48 @@ static int verity_get_device(struct dm_target *ti, const char *devname,
 
 static void verity_inc_pending(struct dm_verity_io *io);
 
+static int verity_record_io(struct verity_cache *cache,
+			    struct dm_verity_io *io)
+{
+	struct verity_config *vc = io->target->private;
+	struct verity_entry *entry;
+
+	/* Record information about the IO */
+	entry = dmvcache_record_io(vc->record, io->entrynum, io->bio,
+			io->block, io->count, 0, io->io_queue,
+			&io->start_time);
+	if (!entry)
+		return -ENOSPC;
+
+	dmvcache_update_entry_times(entry, &io->start_time, &io->read_time,
+			&io->verify_q_time, &io->verify_start_time);
+	return 0;
+}
+
+static int verity_record_hash_io(struct verity_cache *cache,
+			    struct dm_verity_io *io, struct bio *bio)
+{
+	struct verity_entry *entry;
+
+	entry = dmvcache_record_io(cache,
+		dmvcache_claim_next_entry(cache), bio,
+		to_blocks(bio->bi_sector), 1, DMVCACHE_ENTRYF_HASH,
+		io->io_queue, &io->start_time);
+	if (!entry)
+		return -ENOSPC;
+
+	return 0;
+}
+
 static void verity_return_bio_to_caller(struct dm_verity_io *io)
 {
 	struct verity_config *vc = io->target->private;
 
 	if (io->error)
 		verity_error(vc, io, io->error);
+
+	if (vc->record)
+		verity_record_io(vc->record, io);
 
 	bio_endio(io->bio, io->error);
 	mempool_free(io, vc->io_pool);
@@ -625,6 +682,7 @@ static void verity_dec_pending(struct dm_verity_io *io)
 			verity_is_bht_populated(io)) {
 		verity_stats_io_queue_dec(vc);
 		verity_stats_verify_queue_inc(vc);
+		ktime_get_ts(&io->verify_q_time);
 		INIT_DELAYED_WORK(&io->work, kverityd_verify);
 		queue_delayed_work(kveritydq, &io->work, 0);
 		REQTRACE("Block %llu+ is being queued for verify (io:%p)",
@@ -709,6 +767,7 @@ static void kverityd_verify(struct work_struct *work)
 					       work);
 	struct verity_config *vc = io->target->private;
 
+	ktime_get_ts(&io->verify_start_time);
 	io->error = verity_verify(vc, io->bio);
 
 	/* Free up the bio and tag with the return value */
@@ -727,9 +786,17 @@ static void kverityd_io_bht_populate_end(struct bio *bio, int error)
 			(struct dm_bht_entry *) bio->bi_private;
 	struct dm_verity_io *io =
 			(struct dm_verity_io *) bht_entry->io_context;
+	struct verity_config *vc =
+			(struct verity_config *) io->target->private;
 
 	DMDEBUG("kverityd_io_bht_populate_end (io:%p, entry:%p)", io,
 		bht_entry);
+
+	/* The sector value is corrupted so replace it here */
+	bio->bi_sector = bht_entry->sector;
+
+	if (vc->record)
+		verity_record_hash_io(vc->record, io, bio);
 
 	/*
 	 * Tell the tree to atomically update now that we've populated
@@ -792,6 +859,11 @@ static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 	bio->bi_idx = 0;
 	bio->bi_size = VERITY_BLOCK_SIZE;
 	bio->bi_sector = vc->hash_start + start;
+
+	/* TODO: Store sector to avoid corruption */
+	bht_entry->sector = bio->bi_sector;
+	DMCACHE("read_bht: sector=%llu, block=%lu", ULL(bio->bi_sector),
+	       to_blocks(bio->bi_sector));
 	bio->bi_bdev = vc->hash_dev->bdev;
 	bio->bi_end_io = kverityd_io_bht_populate_end;
 	bio->bi_rw = REQ_META;
@@ -920,7 +992,19 @@ static void kverityd_io(struct work_struct *work)
 						  work);
 	struct dm_verity_io *io = container_of(dwork, struct dm_verity_io,
 					       work);
+	struct verity_config *vc = io->target->private;
+
 	VERITY_BUG_ON(!io->bio);
+
+	/*
+	 * Make sure we have space to record this IO and plenty of extra
+	 * room for possible hash reads.
+	 */
+	if (vc->record)
+		dmvcache_check_record_area(vc->record, io->entrynum + 128);
+
+	/* record start time */
+	ktime_get_ts(&io->read_time);
 
 	/* Issue requests asynchronously. */
 	verity_inc_pending(io);

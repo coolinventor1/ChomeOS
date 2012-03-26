@@ -45,6 +45,12 @@ struct dm_bht_entry {
 	 */
 	void *io_context;  /* Reserve a pointer for use during io */
 	/* data should only be non-NULL if fully populated. */
+
+	/*
+	 * TODO: keep this here since bio->bi_sector seems to be corruped in
+	 * kverityd_io_bht_populate_end()
+	 */
+	sector_t sector;
 	u8 *nodes;  /* The hash data used to verify the children.
 		     * Guaranteed to be page-aligned.
 		     */

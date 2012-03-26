@@ -55,6 +55,34 @@ int dmvcache_claim_next_entry(struct verity_cache *cache);
 void dmvcache_set_active(struct verity_cache *cache, int active);
 
 /**
+ * Record information about a verity IO issued and completed.
+ *
+ * @param cache		Verity cache pointer
+ * @param entrynum	Cache entry number to update
+ * @param bio		Block IO that we processed
+ * @param block		Start block for read
+ * @param count		Number of blocks read
+ * @param flags		Entry flags - DMVCACHE_ENTRYF_...
+ * @param io_queue	Number of entries on IO queue at IO issue
+ * @param start_time	Time when this IO was issued
+ * @return pointer to new cache entry, or NULL if none
+ */
+struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
+		unsigned entrynum, struct bio *bio, unsigned long long block,
+		unsigned long count, unsigned flags, unsigned int io_queue,
+		struct timespec *start_time);
+
+void dmvcache_update_entry_times(struct verity_entry *entry,
+			struct timespec *start_time,
+			struct timespec *read_time,
+			struct timespec *verify_q_time,
+			struct timespec *verify_start_time);
+
+int dmvcache_check_record_area(struct verity_cache *cache, unsigned entrynum);
+int dmvcache_record_hash_io(struct verity_cache *cache,
+			    struct dm_verity_io *io);
+
+/**
  * Initialize a new verity cache.
  *
  * This function does no I/O, but just gets the cache ready for use.

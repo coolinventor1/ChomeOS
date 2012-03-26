@@ -87,6 +87,10 @@ int dmvcache_init_debugfs(struct verity_cache *cache,
 
 void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
 
+int dmvcache_single_read(struct verity_cache *cache, u8 *dst,
+			 unsigned long long block, unsigned io_queue);
+int dmvcache_handle_bio(struct verity_cache *cache, struct bio *bio);
+
 /**
  * Start reading all blocks to populate the cache.
  *

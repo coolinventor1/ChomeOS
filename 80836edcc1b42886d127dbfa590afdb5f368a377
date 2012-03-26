@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//LVk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-03-26T16:23:31Z",
+      "side": 1,
+      "message": "Please use a regular kernel change subject such as:\n\nCHROMIUM: gpio: nm10: fix driver removal problem",
+      "revId": "80836edcc1b42886d127dbfa590afdb5f368a377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

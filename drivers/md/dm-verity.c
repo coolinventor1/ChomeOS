@@ -1091,6 +1091,8 @@ static int verity_info_seq_show(struct seq_file *seq, void *offset)
 	seq_printf(seq, "%lu\thash_start_block\n", to_blocks(vc->hash_start));
 	seq_printf(seq, "%lu\thash_blocks\n",
 		   to_blocks(dm_bht_sectors(&vc->bht)));
+	if (vc->record)
+		dmvcache_seq_show(vc->record, seq);
 
 	return 0;
 }
@@ -1473,7 +1475,8 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	vc->record = dmvcache_init(vc, "record",
 			vc->hash_start + dm_bht_sectors(&vc->bht),
 			VERITY_BLOCK_SHIFT,
-			bytes_to_blocks(RECORD_CACHE_SIZE));
+			bytes_to_blocks(RECORD_CACHE_SIZE),
+			vc->debugfs_dir);
 	if (!vc->record)
 		pr_warning("verity: Cannot allocate verity record cache");
 

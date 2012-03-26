@@ -15,7 +15,9 @@
  * TODO(sjg) Document theory of operation.
  */
 
+#include <linux/debugfs.h>
 #include <linux/device-mapper.h>
+#include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
 
@@ -68,6 +70,7 @@ struct verity_entry {
 struct verity_cache {
 	const char *name;		/* name of this cache */
 	struct verity_config *vc;	/* pointer up to verity config */
+	struct dentry *debugfs_dir;	/* our debugfs directory */
 	int error;			/* 0 if ok, -ve if an error occurred */
 	struct work_struct work;	/* for reading the cache on startup */
 
@@ -112,6 +115,18 @@ int dmvcache_claim_next_entry(struct verity_cache *cache)
 {
 	/* Subtract 1 from the count to get the position of the final entry */
 	return atomic_inc_return(&cache->entry_pos) - 1;
+}
+
+/**
+ * Returns the number of valid entries in the cache - i.e. those where the
+ * transactions are completed and all data is in the cache.
+ *
+ * @param cache		Verity cache to examine
+ * @return number of valid entries, 0 if none
+ */
+static unsigned cache_get_valid_entry_count(struct verity_cache *cache)
+{
+	return atomic_read(&cache->entry_pos);
 }
 
 /*
@@ -217,6 +232,82 @@ void dmvcache_update_entry_times(struct verity_entry *entry,
 	entry->verify_ns = now - verify_start;
 }
 
+void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq)
+{
+	seq_printf(seq, "%lu\tcache_start_block\n",
+		   cache->start_block);
+	seq_printf(seq, "%lu\tcache_blocks\n",
+		   cache->num_blocks);
+}
+
+static int dmvcache_record_seq_show(struct seq_file *seq, void *offset)
+{
+	struct verity_cache *cache = seq->private;
+	size_t count = cache_get_valid_entry_count(cache);
+	unsigned recnum;
+
+	seq_printf(seq, "# Seq   Time   Block   #  H  Cache  UC  "
+			"Wait(us)   Read   Wait Verify  Pend\n");\
+#if 0
+	sort(cache->entries, count, sizeof(struct verity_entry),
+	     h_cmp_entries, NULL);
+#endif
+	for (recnum = 0; recnum < count; recnum++) {
+		struct verity_entry *blk = &cache->entries[recnum];
+
+		seq_printf(seq, "%4u %7u %7llu %3lu %2c %6ld %2c%c ",
+			   recnum, blk->start_time_us / 1000,
+			   blk->block, blk->count,
+			   blk->flags & DMVCACHE_ENTRYF_HASH ? 'H' : '.',
+			   (long)blk->cache_pos,
+			   blk->flags & DMVCACHE_ENTRYF_USED ? 'u' : ' ',
+			   blk->flags & DMVCACHE_ENTRYF_CACHED ? 'C' : ' ');
+		seq_printf(seq, "%9u %6u %6u %6u %5u",
+			   blk->wait_ns / 1000, blk->read_ns / 1000,
+			   blk->wait_verify_ns / 1000, blk->verify_ns / 1000,
+			   blk->io_queue);
+		seq_printf(seq, "\n");
+	}
+
+	return 0;
+}
+
+static int dmvcache_record_open_fs(struct inode *inode, struct file *file)
+{
+	return single_open(file, dmvcache_record_seq_show, inode->i_private);
+}
+
+static const struct file_operations dmvcache_record_fops = {
+	.open = dmvcache_record_open_fs,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
+int dmvcache_init_debugfs(struct verity_cache *cache,
+			  struct dentry *parent_dir)
+{
+	struct dentry *dir, *dent;
+
+	dir = debugfs_create_dir(cache->name, parent_dir);
+	if (!dir || IS_ERR(dir))
+		goto cant_create_dir;
+
+	dent = debugfs_create_file("record",
+			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
+			dir, cache, &dmvcache_record_fops);
+	if (!dent)
+		goto cant_create_file;
+	cache->debugfs_dir = dir;
+
+	return 0;
+
+cant_create_file:
+	debugfs_remove_recursive(dir);
+cant_create_dir:
+	return -ENODEV;
+}
+
 void dmvcache_set_active(struct verity_cache *cache, int active)
 {
 	cache->recording_active = active;
@@ -224,7 +315,8 @@ void dmvcache_set_active(struct verity_cache *cache, int active)
 
 struct verity_cache *dmvcache_init(struct verity_config *vc,
 		const char *name, sector_t start_sector,
-		unsigned long block_shift, unsigned long num_blocks)
+		unsigned long block_shift, unsigned long num_blocks,
+		struct dentry *debugfs_parent)
 {
 	struct verity_cache *cache;
 
@@ -234,6 +326,9 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	cache = kmalloc(sizeof(*cache), GFP_KERNEL);
 	if (!cache)
 		return NULL;
+
+	if (debugfs_parent && dmvcache_init_debugfs(cache, debugfs_parent))
+		goto debugfs_fail;
 
 	cache->vc = vc;
 	cache->name = name;
@@ -248,6 +343,7 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	/* Start cache on the next block boundary after the hash area */
 	cache->start_block = DIV_ROUND_UP(to_bytes(start_sector),
 					  cache->block_size);
+
 	pr_info("verity: %s cache at %lu MB, size %lu blocks, %lu MB\n",
 		cache->name,
 		cache->start_block * cache->block_size >> 20,
@@ -256,6 +352,10 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 
 	ktime_get_ts(&cache->start_time);
 	return cache;
+
+debugfs_fail:
+	kfree(cache);
+	return NULL;
 }
 
 void dmvcache_destroy(struct verity_cache *cache)

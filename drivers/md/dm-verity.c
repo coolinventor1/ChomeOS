@@ -32,6 +32,8 @@
 /* TODO(sjg) For now, use a large cache */
 #define RECORD_CACHE_SIZE	(95 << 20)
 
+#define PLAY_CACHE_SIZE RECORD_CACHE_SIZE
+
 /* #define CONFIG_DM_DEBUG 1 */
 #define CONFIG_DM_VERITY_TRACE 1
 
@@ -201,6 +203,7 @@ struct verity_config {
 	const char *name;		/* name for this config */
 	struct dentry *debugfs_dir;	/* debugfs dir for this config */
 	struct verity_cache *record;	/* recorded data */
+	struct verity_cache *play;	/* playback data */
 };
 
 static struct kmem_cache *_verity_io_pool;
@@ -1481,6 +1484,18 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	if (!vc->record)
 		pr_warning("verity: Cannot allocate verity record cache");
 
+	/*
+	 * Set up the playcache in case it exists. If it doesn't we don't mind.
+	 * Things will just happen a little more slowly.
+	 */
+	vc->play = dmvcache_init(vc, "play",
+			vc->hash_start + dm_bht_sectors(&vc->bht),
+			VERITY_BLOCK_SHIFT,
+			bytes_to_blocks(PLAY_CACHE_SIZE),
+			vc->debugfs_dir);
+	if (!vc->play)
+		pr_warning("verity: Cannot allocate verity play cache");
+
 	ti->num_flush_requests = 1;
 	ti->private = vc;
 
@@ -1519,6 +1534,8 @@ static void verity_dtr(struct dm_target *ti)
 	DMDEBUG("Destroying caches");
 	if (vc->record)
 		dmvcache_destroy(vc->record);
+	if (vc->play)
+		dmvcache_destroy(vc->play);
 
 	DMDEBUG("Destroying bs");
 	bioset_free(vc->bs);

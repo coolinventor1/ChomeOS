@@ -747,8 +747,9 @@ static int verity_verify(struct verity_config *vc,
 		block++;
 		/* After completing a block, allow a reschedule.
 		 * TODO(wad) determine if this is truly needed.
+		 * For now, disable it.
+		 * cond_resched();
 		 */
-		cond_resched();
 	}
 
 	return 0;

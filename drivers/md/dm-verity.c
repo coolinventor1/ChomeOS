@@ -1056,6 +1056,44 @@ static int verity_stats_open_fs(struct inode *inode, struct file *file)
 	return single_open(file, verity_stats_seq_show, inode->i_private);
 }
 
+static ssize_t command_write(struct file *file, const char __user *buf,
+		size_t count, loff_t *ppos)
+{
+	struct verity_config *vc = file->private_data;
+	char *lbuf;
+	int ret = count;
+
+	lbuf = kmalloc(count + 1, GFP_KERNEL);
+	if (!lbuf)
+		return -ENOMEM;
+	if (copy_from_user(lbuf, buf, count)) {
+		kfree(lbuf);
+		return -EFAULT;
+	}
+
+	/* The input string might end with \n or not end with null. */
+	if (lbuf[count - 1] == '\n')
+		lbuf[count - 1] = '\0';
+	else
+		lbuf[count] = '\0';
+
+	/* Stop recording/caching blocks */
+	if (0 == strcmp(lbuf, "stop")) {
+		if (vc->record)
+			dmvcache_set_active(vc->record, false);
+	} else {
+		ret = -EIO;
+	}
+
+	return ret;
+}
+
+static int verity_open_fs(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
 static const struct file_operations verity_info_fops = {
 	.owner = THIS_MODULE,
 	.open = verity_info_open_fs,
@@ -1070,6 +1108,12 @@ static const struct file_operations verity_stats_fops = {
 	.read = seq_read,
 	.llseek = seq_lseek,
 	.release = single_release,
+};
+
+static const struct file_operations verity_command_fops = {
+	.owner = THIS_MODULE,
+	.open = verity_open_fs,
+	.write = command_write,
 };
 
 static int verity_init_debugfs(struct verity_config *vc)
@@ -1087,6 +1131,11 @@ static int verity_init_debugfs(struct verity_config *vc)
 	dent = debugfs_create_file("stats",
 			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
 			dir, vc, &verity_stats_fops);
+	if (!dent)
+		goto cant_create_file;
+	dent = debugfs_create_file("command",
+			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
+			dir, vc, &verity_command_fops);
 	if (!dent)
 		goto cant_create_file;
 

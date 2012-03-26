@@ -82,6 +82,11 @@ int dmvcache_check_record_area(struct verity_cache *cache, unsigned entrynum);
 int dmvcache_record_hash_io(struct verity_cache *cache,
 			    struct dm_verity_io *io);
 
+int dmvcache_init_debugfs(struct verity_cache *cache,
+			  struct dentry *dir);
+
+void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
+
 /**
  * Initialize a new verity cache.
  *
@@ -97,11 +102,14 @@ int dmvcache_record_hash_io(struct verity_cache *cache,
  *			1 << block_size.
  * @param num_blocks	Number of verity blocks in the cache, each of size
  *			VERITY_BLOCK_SIZE.
+ * @param debugfs_dir	Parent directory for debugfs. We will create a
+ *			subdir within this for our files (NULL if none).
  * @return a pointer to the newly created verity cache.
  */
 struct verity_cache *dmvcache_init(struct verity_config *vc,
 		const char *name, sector_t start_sector,
-		unsigned long block_shfit, unsigned long num_blocks);
+		unsigned long block_shfit, unsigned long num_blocks,
+		struct dentry *debugfs_parent);
 
 /**
  * Destroy a verity cache.

@@ -19,6 +19,7 @@
 #include <linux/device-mapper.h>
 #include <linux/seq_file.h>
 #include <linux/slab.h>
+#include <linux/sort.h>
 #include <linux/workqueue.h>
 #include <linux/atomic.h>
 
@@ -57,6 +58,13 @@ struct verity_entry {
 	unsigned io_queue;	/* number of entries in io queue at issue */
 	unsigned start_time_us;	/* start time in us since verity start */
 	struct timespec now;	/* time when entry was recorded */
+};
+
+/*The cache metadata, for use by the meta file operations */
+struct verity_meta_file {
+	atomic_t available;		/* 1 if available, 0 if in use */
+	char *data;			/* the data, NULL if none */
+	size_t size;			/* size of the data */
 };
 
 /*
@@ -113,9 +121,25 @@ struct verity_cache {
 	unsigned long num_entries;
 
 	struct timespec start_time;	/* Time when cache started up */
+	struct verity_meta_file meta_file;	/* prepared cache metadata */
+};
+
+/* A single cache entry on the device, which can contain multiple blocks */
+struct verity_entry_hdr {
+	u64 block;	/* aligned block index */
+	u32 count;	/* aligned count in blocks */
+	/*
+	 * Block position of this data in cache, with flags
+	 * TODO(sjg): Are we allowed to use bitfields for this?
+	 */
+	u32 cache_pos_flags;
 };
 
 enum {
+	VERITY_CACHE_MAGIC	= 0xfa5173adU,
+	VERITY_CACHE_VERSION	= 1,
+	VERITY_ALLOC_ORDER	= 7,	/* get_free_pages() order */
+
 	/*
 	 * If an IO request is larger than this number of verity blocks, we
 	 * don't cache it.
@@ -123,6 +147,31 @@ enum {
 	VERITY_LARGEST_CACHED_IO	= 256
 };
 
+/* flags for the cache header (validity, compression, etc.) */
+enum {
+	VERITYF_VALID		= 1,	/* cache has valid data */
+};
+
+/* Header for the verity block cache on the device */
+struct verity_cache_hdr {
+	u32 magic;		/* VERITY_CACHE_MAGIC */
+	u32 hdr_size;		/* length of this header in bytes */
+	u32 version[3];		/* the three version values for verity */
+	u32 cache_version;	/* version number for cache */
+	u32 flags;		/* some flags (VERITYF_...) */
+	u32 num_entries;	/* number of cache entries */
+
+	u32 num_blocks;		/* number of blocks in cache */
+	u32 first_data_block;	/* block number of start of first entry */
+	u32 pad[6];		/* pad to 64-byte boundary */
+
+	/*
+	 * An array of struct verity_entry_hdr follows.
+	 *
+	 * After that, we have the data itself, starting 'first_data_block'
+	 * blocks after the block containing this header.
+	 */
+};
 
 int dmvcache_claim_next_entry(struct verity_cache *cache)
 {
@@ -278,6 +327,15 @@ static int cache_data(struct verity_cache *cache, unsigned long long block,
 	return 0;
 }
 
+/* Compare two entries according to their block number */
+static int h_cmp_entries(const void *v1, const void *v2)
+{
+	const struct verity_entry *entry1 = v1;
+	const struct verity_entry *entry2 = v2;
+
+	return (int)(entry1->block - entry2->block);
+}
+
 struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		unsigned entrynum, struct bio *bio, unsigned long long block,
 		unsigned long count, unsigned flags, unsigned int io_queue,
@@ -396,6 +454,117 @@ static const struct file_operations dmvcache_record_fops = {
 	.release = single_release,
 };
 
+static char *build_cache_meta_data(struct verity_cache *cache, size_t *sizep)
+{
+	struct verity_entry *entry;
+	struct verity_entry_hdr *out;
+	struct verity_cache_hdr *hdr;
+	unsigned num_entries;
+	size_t size, i;
+	char *data;
+
+	/* work out the size of this meta data first */
+	num_entries = cache_get_valid_entry_count(cache);
+	size = sizeof(struct verity_cache_hdr);
+	size += sizeof(struct verity_entry_hdr) * num_entries;
+	size = ALIGN(size, cache->block_size);
+
+	data = kzalloc(size, GFP_KERNEL);
+	if (!data)
+		return NULL;
+
+	/* First off, create the header */
+	hdr = (struct verity_cache_hdr *)data;
+	hdr->magic = VERITY_CACHE_MAGIC;
+	/*
+	 * TODO: Get access to verity version
+	 * for (i = 0; i < ARRAY_SIZE(verity_target.version); i++)
+	 *	hdr->version[i] = verity_target.version[i];
+	 */
+	hdr->cache_version = VERITY_CACHE_VERSION;
+	hdr->flags = VERITYF_VALID;
+	hdr->num_entries = num_entries;
+	hdr->num_blocks = atomic_read(&cache->block_pos);
+	hdr->first_data_block = size >> cache->block_shift;
+
+	/* Now we can write the entries, sorted by block number */
+	entry = cache->entries;
+	sort(entry, num_entries, sizeof(*entry), h_cmp_entries, NULL);
+	out = (struct verity_entry_hdr *)(hdr + 1);
+	hdr->hdr_size = (void *)out - (void *)hdr;
+	for (i = 0; i < num_entries; i++, entry++, out++) {
+		out->block = entry->block;
+		out->count = entry->count;
+		out->cache_pos_flags = entry->cache_pos | entry->flags;
+	}
+	BUG_ON((char *)out > data + size);
+
+	*sizep = size;
+	return data;
+}
+
+static ssize_t dmvcache_meta_read(struct file *file, char __user *buf,
+		size_t count, loff_t *ppos)
+{
+	struct verity_cache *cache = file->private_data;
+	char *data;
+	size_t size;
+	int ret;
+
+	data = build_cache_meta_data(cache, &size);
+	if (!data)
+		return -ENOMEM;
+	ret = simple_read_from_buffer(buf, count, ppos, data, size);
+	kfree(data);
+	return ret;
+}
+
+static int dmvcache_meta_open(struct inode *inode, struct file *file)
+{
+	struct verity_cache *cache = inode->i_private;
+	struct verity_meta_file *meta = &cache->meta_file;
+
+	/* We only allow one open at a time */
+	file->private_data = inode->i_private;
+	if (!atomic_dec_and_test(&meta->available) == 1) {
+		/*
+		 * TODO: Feels like a tiny race here, if release() is called
+		 * at this point. That release() will not free the data, then
+		 * we come back here, which won't either. Do we need a
+		 * spinlock?
+		 */
+		atomic_inc(&meta->available);
+		return -EBUSY;
+	}
+
+	/*
+	 * Build the cache metadata which will be provided through
+	 * cache_meta_read(). We destroy this in cache_meta_release().
+	 */
+	meta->data = build_cache_meta_data(cache, &meta->size);
+	if (!meta->data)
+		return -ENOMEM;
+	return 0;
+}
+
+static int dmvcache_meta_release(struct inode *inode, struct file *file)
+{
+	struct verity_cache *cache = file->private_data;
+	struct verity_meta_file *meta = &cache->meta_file;
+
+	BUG_ON(!meta->data);
+	kfree(meta->data);
+	meta->data = NULL;
+	atomic_inc(&meta->available);
+	return 0;
+}
+
+static const struct file_operations dmvcache_meta_fops = {
+	.open = dmvcache_meta_open,
+	.release = dmvcache_meta_release,
+	.read = dmvcache_meta_read,
+};
+
 static ssize_t cache_read_debugfs(struct file *file, char __user *buf,
 		size_t count, loff_t *ppos)
 {
@@ -414,7 +583,7 @@ static ssize_t cache_read_debugfs(struct file *file, char __user *buf,
 	/* start reading from this offset */
 	offset = (size_t)(*ppos & (cache->block_size - 1));
 	for (nread = 0; nread < count;) {
-		unsigned blk = (*ppos + nread) >> cache->block_size;
+		unsigned blk = (*ppos + nread) >> cache->block_shift;
 		struct page *page = cache->page[blk];
 		size_t todo;
 		char *data;
@@ -466,6 +635,11 @@ int dmvcache_init_debugfs(struct verity_cache *cache,
 			dir, cache, &verity_cache_fops);
 	if (!dent)
 		goto cant_create_file;
+	dent = debugfs_create_file("cache-meta",
+			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
+			dir, cache, &dmvcache_meta_fops);
+	if (!dent)
+		goto cant_create_file;
 	cache->debugfs_dir = dir;
 
 	return 0;
@@ -510,6 +684,7 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	atomic_set(&cache->entry_pos, 0);
 	cache->entry_alloced = 0;
 	cache->recording_active = true;
+	atomic_set(&cache->meta_file.available, 1);
 
 	/* Start cache on the next block boundary after the hash area */
 	cache->start_block = DIV_ROUND_UP(to_bytes(start_sector),

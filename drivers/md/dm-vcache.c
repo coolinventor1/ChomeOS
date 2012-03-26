@@ -15,8 +15,11 @@
  * TODO(sjg) Document theory of operation.
  */
 
+#include <linux/dm-bht.h>
+#include <linux/bsearch.h>
 #include <linux/debugfs.h>
 #include <linux/device-mapper.h>
+#include <linux/err.h>
 #include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/sort.h>
@@ -27,6 +30,10 @@
 #include "dm-vcache.h"
 
 #define RECORD_CACHE
+
+#define PLAY_CACHE
+
+#define ALLOC_PAGES
 
 /* Debugging feature */
 #if 0
@@ -351,6 +358,152 @@ static int h_cmp_entries(const void *v1, const void *v2)
 	return (int)(entry1->block - entry2->block);
 }
 
+static struct verity_entry *cache_find(struct verity_cache *cache,
+		unsigned long long block, unsigned long count)
+{
+	struct verity_entry *entry;
+	struct verity_entry key;
+
+	key.block = block;
+	key.count = count;
+	entry = bsearch(&key, cache->entries, cache->num_entries,
+			sizeof(struct verity_entry), h_cmp_entries);
+	DMCACHE("cache_find block=%llu, count=%lu  = %p", block, count,
+	       entry);
+	if (!entry)
+		return NULL;
+
+	/* Check that it holds everything */
+	if (entry->block != block || entry->count != count ||
+			entry->cache_pos == -1) {
+		DMCACHE("   - found but: block=%llu, count=%lu, pos=%lu",
+		       entry->block, entry->count, entry->cache_pos);
+		return NULL;
+	}
+	return entry;
+}
+
+static int cache_entry_is_loaded(const struct verity_cache *cache,
+			     const struct verity_entry *entry)
+{
+	return entry->cache_pos + entry->count <=
+			atomic_read(&cache->block_pos);
+}
+
+int dmvcache_single_read(struct verity_cache *cache, u8 *dst,
+			 unsigned long long block, unsigned io_queue)
+{
+	struct verity_entry *entry;
+	struct page *src_page;
+	struct timespec now;
+	char *src_buff;
+
+#ifdef PLAY_CACHE
+	entry = cache_find(cache, block, 1);
+#else
+	entry = NULL;
+#endif
+	if (!entry)
+		return -ENOENT;
+
+	src_page = cache->page[entry->cache_pos];
+
+	/* If the entry isn't loaded yet, signal a cache wait */
+	if (!cache_entry_is_loaded(cache, entry))
+		return -EAGAIN;
+
+	BUG_ON(!src_page);
+	if (!(entry->flags & DMVCACHE_ENTRYF_HASH))
+		DMWARN("cache block %lld should be marked as a hash",
+			entry->block);
+
+	/* TODO: probably should drop the atomic here */
+	src_buff = kmap_atomic(src_page, KM_USER0);
+	memcpy(dst, src_buff, cache->block_size);
+	kunmap_atomic(src_buff, KM_USER0);
+
+	ktime_get_ts(&now);
+	dmvcache_record_io(cache,
+		dmvcache_claim_next_entry(cache), NULL,
+		block, 1, DMVCACHE_ENTRYF_HASH | DMVCACHE_ENTRYF_CACHED,
+		io_queue, &now);
+
+	/* Mark the entry as used */
+	entry->flags |= DMVCACHE_ENTRYF_USED;
+
+	return 0;
+}
+
+int dmvcache_handle_bio(struct verity_cache *cache, struct bio *bio)
+{
+	unsigned long long block;
+	struct verity_entry *entry;
+	struct bio_vec *bvec;
+	int i;
+
+	block = to_bytes(bio->bi_sector >> cache->block_shift);
+#ifdef PLAY_CACHE
+	entry = cache_find(cache, block, bio->bi_size >> cache->block_shift);
+#else
+	entry = NULL;
+#endif
+	if (!entry)
+		return -ENOENT;
+	/*
+	 * TODO(sjg): If we expected to find it, print a warning
+	 * if (io->count <= VERITY_LARGEST_CACHED_IO)
+	 *	DMCACHE("cache read failed, size %lld blocks",
+	 *		io->count);
+	 */
+	if (entry->flags & DMVCACHE_ENTRYF_HASH)
+		DMWARN("cache block %lld should not be marked as a hash",
+			entry->block);
+
+	/* if not yet loaded, try later */
+	if (!cache_entry_is_loaded(cache, entry)) {
+		DMCACHE("- entry found, but deferring, cache_pos = %lu, "
+			"count = %lu, block_pos = %d",
+			entry->cache_pos, entry->count,
+			atomic_read(&cache->block_pos));
+		return -EAGAIN;
+	}
+
+	if (!entry)
+		return -ENOENT;
+
+	/* Mark the entry as used */
+	entry->flags |= DMVCACHE_ENTRYF_USED;
+
+	/* Copy over the data */
+	bio_for_each_segment(bvec, bio, i) {
+		/* Should we just use kmap() here? */
+		char *dst_buff = __bio_kmap_atomic(bio, i, KM_USER0);
+		struct page *src_page;
+		char *src_buff;
+
+		/* Do a few sanity checks */
+		src_page = cache->page[entry->cache_pos + i];
+		BUG_ON(!src_page);
+		src_buff = kmap_atomic(src_page, KM_USER1);
+		BUG_ON(!src_buff);
+		BUG_ON(!dst_buff);
+
+		DMCACHE("segment %d: cache_pos %lu (%p, %p, %u)",
+		       i, entry->cache_pos + i,
+		       dst_buff,
+		       src_buff + bvec->bv_offset,
+		       bvec->bv_len);
+		memcpy(dst_buff,
+		       src_buff + bvec->bv_offset,
+		       bvec->bv_len);
+
+		__bio_kunmap_atomic(bio, KM_USER0);
+		kunmap_atomic(src_buff, KM_USER1);
+	}
+
+	return 0;
+}
+
 struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		unsigned entrynum, struct bio *bio, unsigned long long block,
 		unsigned long count, unsigned flags, unsigned int io_queue,
@@ -634,8 +787,8 @@ static void verity_cache_bio_destructor(struct bio *bio)
  *
  * @param cache		Pointer to cache
  * @param biop		Returns pointer to bio
- * @param start_block	First block to read (units VERITY_BLOCK_SIZE bytes)
- * @param count		Number of blocks to read (each VERITY_BLOCK_SIZE bytes)
+ * @param start_block	First block to read (units ->cache_size bytes)
+ * @param count		Number of blocks to read (each ->cache_size bytes)
  * @return 0 if ok, -ve on error
  */
 static int verity_build_bio(struct verity_cache *cache, struct bio **biop,

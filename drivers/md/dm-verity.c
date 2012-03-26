@@ -140,11 +140,13 @@ struct verity_stats {
 	 * blocks for it yet */
 	unsigned long long total_requeues;
 	unsigned long long total_requests;	/* number of reads */
+	unsigned long long total_cached_requests;	/* number of reads */
 
 	unsigned long long total_blocks;	/* total blocks read */
 	unsigned long long total_size;	/* total blocks read */
 
 	unsigned long bht_requests;	/* number of hash blocks read */
+	unsigned long bht_cached_requests;	/* cached hash blocks read */
 	unsigned max_io_queue;		/* maximum depth of io queue */
 
 	/* number of reads for each block size (log2) */
@@ -155,7 +157,8 @@ struct verity_stats {
 /* per-requested-bio private data */
 enum verity_io_flags {
 	VERITY_IOFLAGS_CLONED = 0x1,	/* original bio has been cloned */
-	VERITY_IOFLAGS_COMPLETE = 0x1,	/* data block reads are complete*/
+	VERITY_IOFLAGS_COMPLETE = 0x2,	/* data block reads are complete */
+	VERITY_IOFLAGS_CACHED = 0x4,	/* data block were read from cache */
 };
 
 struct dm_verity_io {
@@ -836,12 +839,30 @@ static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 				      struct dm_bht_entry *bht_entry)
 {
 	struct dm_verity_io *io = ctx;  /* I/O for this batch */
-	struct verity_config *vc;
+	struct verity_config *vc = io->target->private;
 	struct bio *bio;
+	unsigned long long block;
+
 	/* Explicitly catches these so we can use a custom bug route */
 	VERITY_BUG_ON(!io || !dst || !io->target || !io->target->private);
 	VERITY_BUG_ON(!bht_entry);
 	VERITY_BUG_ON(count != to_sector(VERITY_BLOCK_SIZE));
+
+	/* Check the cache first */
+	block = to_blocks(vc->hash_start + start);
+	if (vc->play) {
+		int err;
+
+		err = dmvcache_single_read(vc->play, dst, block, io->io_queue);
+		if (err == -EAGAIN) {
+			dm_bht_read_completed(bht_entry, DM_BHT_ENTRY_CACHE);
+			return 0;
+		} else if (!err) {
+			vc->stats.bht_cached_requests++;
+			dm_bht_read_completed(bht_entry, 0);
+			return 0;
+		}
+	}
 
 	vc = io->target->private;
 
@@ -997,6 +1018,7 @@ static void kverityd_io(struct work_struct *work)
 	struct dm_verity_io *io = container_of(dwork, struct dm_verity_io,
 					       work);
 	struct verity_config *vc = io->target->private;
+	int err;
 
 	VERITY_BUG_ON(!io->bio);
 
@@ -1012,7 +1034,26 @@ static void kverityd_io(struct work_struct *work)
 
 	/* Issue requests asynchronously. */
 	verity_inc_pending(io);
-	kverityd_src_io_read(io);
+
+	/*
+	 * Try the cache. If it doesn't have these blocks, then read them.
+	 * If it has the blocks but they haven't yet been loaded, do nothing
+	 * since we will come back in here again later via the logic in
+	 * verity_dec_pending() which puts this io back on the kverityd_ioq
+	 * work queue.
+	 */
+	err = -EIO;
+	if (vc->play)
+		err = dmvcache_handle_bio(vc->play, io->bio);
+	if (!err) {
+		io->flags |= VERITY_IOFLAGS_COMPLETE | VERITY_IOFLAGS_CACHED;
+		vc->stats.total_cached_requests++;
+	} else if (err != -EAGAIN) {
+		verity_stats_total_requests_inc(vc);
+		kverityd_src_io_read(io);
+	}
+
+	/* Get the hash blocks */
 	kverityd_io_bht_populate(io);
 	verity_dec_pending(io);
 }

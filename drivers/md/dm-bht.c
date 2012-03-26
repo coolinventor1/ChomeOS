@@ -412,6 +412,15 @@ static int dm_bht_write_callback_stub(void *ctx, sector_t start,
  */
 void dm_bht_read_completed(struct dm_bht_entry *entry, int status)
 {
+	int state;
+
+	/* If waiting on the cache, try again later */
+	if (status == DM_BHT_ENTRY_CACHE) {
+		atomic_set(&entry->state, DM_BHT_ENTRY_CACHE);
+		/* DMINFO("- deferring due to cache wait"); */
+		return;
+	}
+
 	if (status) {
 		/* TODO(wad) add retry support */
 		DMCRIT("an I/O error occurred while reading entry");
@@ -419,7 +428,8 @@ void dm_bht_read_completed(struct dm_bht_entry *entry, int status)
 		/* entry->nodes will be freed later */
 		return;
 	}
-	BUG_ON(atomic_read(&entry->state) != DM_BHT_ENTRY_PENDING);
+	state = atomic_read(&entry->state);
+	BUG_ON(state != DM_BHT_ENTRY_PENDING && state != DM_BHT_ENTRY_CACHE);
 	atomic_set(&entry->state, DM_BHT_ENTRY_READY);
 }
 EXPORT_SYMBOL(dm_bht_read_completed);
@@ -786,7 +796,8 @@ int dm_bht_populate(struct dm_bht *bht, void *ctx,
 			break;
 		if (state <= DM_BHT_ENTRY_ERROR)
 			goto error_state;
-		if (state != DM_BHT_ENTRY_UNALLOCATED)
+		if (state != DM_BHT_ENTRY_UNALLOCATED &&
+				state != DM_BHT_ENTRY_CACHE)
 			continue;
 
 		/* Current entry is claimed for allocation and loading */

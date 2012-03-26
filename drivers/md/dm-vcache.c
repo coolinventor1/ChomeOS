@@ -20,9 +20,12 @@
 #include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
+#include <linux/atomic.h>
 
 #include "dm-verity.h"
 #include "dm-vcache.h"
+
+#define RECORD_CACHE
 
 /* Debugging feature */
 #if 0
@@ -90,6 +93,7 @@ struct verity_cache {
 	int recording_active;		/* true if recording to cache */
 	unsigned entry_alloced;		/* number of allocated blocks */
 	struct verity_entry *entries;	/* the entries */
+	struct page **page;		/* list of pages for each block */
 	unsigned long start_block;	/* start block of cache on device */
 	unsigned long num_blocks;	/* size of cache in blocks */
 	unsigned long block_size;	/* size of blocks in bytes */
@@ -110,6 +114,15 @@ struct verity_cache {
 
 	struct timespec start_time;	/* Time when cache started up */
 };
+
+enum {
+	/*
+	 * If an IO request is larger than this number of verity blocks, we
+	 * don't cache it.
+	 */
+	VERITY_LARGEST_CACHED_IO	= 256
+};
+
 
 int dmvcache_claim_next_entry(struct verity_cache *cache)
 {
@@ -170,6 +183,101 @@ int dmvcache_check_record_area(struct verity_cache *cache, unsigned entrynum)
 	return 0;
 }
 
+/**
+ * Add elements to an array up to a maximum.
+ *
+ * Increments the atomic array count by 'inc', and returns the position of
+ * the first new element (which will be the old array count). If there is
+ * no space, returns -1.
+ *
+ * @param atom		Atomic element count
+ * @param inc		Number of elements to add
+ * @param max_count	Maximum number of elements allowed
+ * @param first		On success, returns position of first element to add
+ * @return 0 if ok, -1 if no space
+ */
+static int atomic_add_elements(atomic_t *atom, int inc, int max_count,
+			       unsigned int *first)
+{
+	int new_value, value;
+
+	/* Loop until we know whether there is room to add the value */
+	do {
+
+		value = atomic_read(atom);
+		new_value = value + inc;
+		if (new_value > max_count)
+			return -1;
+	} while (atomic_cmpxchg(atom, value, new_value) != value);
+	*first = value;
+	return 0;
+}
+
+/**
+ * Cache data that we read from the block device.
+ *
+ * @param vc		Verity config
+ * @param cache_offset	Returns block number in cache where we stored the data
+ * @param bio		Block I/O structure containing the completed bio
+ * @param count		Number of verity blocks read
+ * @return 0 if cache, -ve on error
+ */
+static int cache_data(struct verity_cache *cache, unsigned long long block,
+		      unsigned long *cache_offset,
+		      struct bio *bio, unsigned long count)
+{
+	unsigned int offset;
+	unsigned int idx;
+
+	DMCACHE("cache_data: block_pos=%d, block=%llu, count=%ld, num=%ld",
+	       atomic_read(&cache->block_pos), block, count,
+	       cache->num_blocks);
+	if (atomic_add_elements(&cache->block_pos, count,
+				     cache->num_blocks, &offset)) {
+		DMCACHE("cache ran out of block space");
+		return -ENOSPC;
+	}
+
+	/* Copy the data blocks into our cache */
+	for (idx = bio->bi_idx; idx < bio->bi_vcnt; idx++) {
+		struct bio_vec *bv = bio_iovec_idx(bio, idx);
+#ifdef ALLOC_PAGES
+		struct page *page;
+#endif
+		BUG_ON(bv->bv_offset % cache->block_size);
+		BUG_ON(bv->bv_len % cache->block_size);
+
+#ifdef ALLOC_PAGES
+		/*
+		 * TODO: make this page 'copy-on-write' otherwise we can't be
+		 * our data will stay intact
+		 * TODO: Need to move this alloc elsewhere
+		 */
+		page = alloc_page(GFP_ATOMIC);
+		if (!page)
+			return -ENOMEM;
+		/* TODO: put memory alloc in init */
+		cache->page[offset + idx] = page;
+		{
+			char *src_buff;
+			char *dst_buff;
+
+			src_buff = kmap_atomic(bv->bv_page, KM_USER0);
+			dst_buff = kmap_atomic(page, KM_USER1);
+			memcpy(dst_buff, src_buff, cache->block_size);
+			kunmap_atomic(src_buff, KM_USER0);
+			kunmap_atomic(dst_buff, KM_USER1);
+		}
+#else
+		get_page(bv->bv_page);
+		cache->page[offset + idx] = bv->bv_page;
+#endif
+	}
+	*cache_offset = offset;
+
+	return 0;
+}
+
 struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		unsigned entrynum, struct bio *bio, unsigned long long block,
 		unsigned long count, unsigned flags, unsigned int io_queue,
@@ -178,6 +286,7 @@ struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 	if (cache->recording_active && entrynum < cache->entry_alloced) {
 		struct verity_entry *entry;
 		struct timespec ts;
+		int err = -1;
 
 		entry = &cache->entries[entrynum];
 		ktime_get_ts(&entry->now);
@@ -196,8 +305,11 @@ struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 			DMDEBUG("block count %lu too big - not caching",
 				count);
 		if (!err) {
-			compare_against_playcache(cache, &cache->vc->playcache,
-					  entry);
+			/*
+			 * Compare if required
+			 * compare_against_playcache(cache,
+			 *	&cache->vc->playcache, entry);
+			 */
 		}
 #endif
 		entry->io_queue = io_queue;
@@ -334,6 +446,9 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	cache->name = name;
 	cache->block_shift = block_shift;
 	cache->block_size = 1 << block_shift;
+	cache->page = kzalloc(num_blocks * sizeof(struct page *), GFP_KERNEL);
+	if (!cache->page)
+		goto page_alloc_fail;
 	cache->num_blocks = num_blocks;
 	atomic_set(&cache->block_pos, 0);
 	atomic_set(&cache->entry_pos, 0);
@@ -353,6 +468,8 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	ktime_get_ts(&cache->start_time);
 	return cache;
 
+page_alloc_fail:
+	debugfs_remove_recursive(cache->debugfs_dir);
 debugfs_fail:
 	kfree(cache);
 	return NULL;
@@ -360,5 +477,7 @@ debugfs_fail:
 
 void dmvcache_destroy(struct verity_cache *cache)
 {
+	/* TODO: free any pages alloced by the cache */
+	kfree(cache->page);
 	kfree(cache);
 }

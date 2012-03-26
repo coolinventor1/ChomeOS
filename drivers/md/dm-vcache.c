@@ -396,6 +396,57 @@ static const struct file_operations dmvcache_record_fops = {
 	.release = single_release,
 };
 
+static ssize_t cache_read_debugfs(struct file *file, char __user *buf,
+		size_t count, loff_t *ppos)
+{
+	struct verity_cache *cache = file->private_data;
+	size_t size, nread;
+	size_t offset;
+
+	/* work out the number of valid blocks */
+	size = atomic_read(&cache->block_pos) * cache->block_size;
+	if (*ppos >= size)
+		return 0;
+
+	if (*ppos + count > size)
+		count = size - *ppos;
+
+	/* start reading from this offset */
+	offset = (size_t)(*ppos & (cache->block_size - 1));
+	for (nread = 0; nread < count;) {
+		unsigned blk = (*ppos + nread) >> cache->block_size;
+		struct page *page = cache->page[blk];
+		size_t todo;
+		char *data;
+		int err;
+
+		/* figure out how many bytes to read */
+		todo = min(count - nread, (ssize_t)cache->block_size - offset);
+		BUG_ON(!page);
+		data = kmap(page);
+		err = copy_to_user(buf + nread, data + offset, todo);
+		kunmap(page);
+		if (err)
+			return -EFAULT;
+		offset = 0;
+		nread += todo;
+	}
+
+	*ppos += nread;
+	return nread;
+}
+
+static int dmvcache_open_fs(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static const struct file_operations verity_cache_fops = {
+	.open = dmvcache_open_fs,
+	.read = cache_read_debugfs,
+};
+
 int dmvcache_init_debugfs(struct verity_cache *cache,
 			  struct dentry *parent_dir)
 {
@@ -408,6 +459,11 @@ int dmvcache_init_debugfs(struct verity_cache *cache,
 	dent = debugfs_create_file("record",
 			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
 			dir, cache, &dmvcache_record_fops);
+	if (!dent)
+		goto cant_create_file;
+	dent = debugfs_create_file("cache-data",
+			S_IFREG | S_IRUSR | S_IRGRP | S_IROTH,
+			dir, cache, &verity_cache_fops);
 	if (!dent)
 		goto cant_create_file;
 	cache->debugfs_dir = dir;

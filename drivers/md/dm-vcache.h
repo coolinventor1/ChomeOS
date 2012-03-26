@@ -88,6 +88,21 @@ int dmvcache_init_debugfs(struct verity_cache *cache,
 void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
 
 /**
+ * Start reading all blocks to populate the cache.
+ *
+ * This is used to set up the cache at start of day. We read the cache
+ * header and all available data. If there is no data then we silently
+ * fail.
+ *
+ * This function will continue asynchronously using callbacks until all
+ * the cache data is read.
+ *
+ * @param cache		Pointer to cache to read
+ * @return 0 if ok, -1 if unable to read the data
+ */
+int dmvcache_read_all_blocks(struct verity_cache *cache);
+
+/**
  * Initialize a new verity cache.
  *
  * This function does no I/O, but just gets the cache ready for use.
@@ -95,6 +110,7 @@ void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
  *
  * @param cache		Pointer to verity config.
  * @param name		Name of this cache (only useful for users).
+ * @param dev		Device which holds the cache
  * @param start_sector	The start sector in the block device where the cache
  *			will reside.
  * @param block_size	Cache block size in log2(bytes). At present this has
@@ -107,7 +123,7 @@ void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
  * @return a pointer to the newly created verity cache.
  */
 struct verity_cache *dmvcache_init(struct verity_config *vc,
-		const char *name, sector_t start_sector,
+		const char *name, struct dm_dev *dev, sector_t start_sector,
 		unsigned long block_shfit, unsigned long num_blocks,
 		struct dentry *debugfs_parent);
 

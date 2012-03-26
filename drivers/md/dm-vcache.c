@@ -35,6 +35,8 @@
 #define DMCACHE(...)
 #endif
 
+#define DM_MSG_PREFIX "vcache"
+
 /*
  * This holds information about a block read from verity. We collect all
  * of these reads to track performance and timing.
@@ -102,6 +104,7 @@ struct verity_cache {
 	unsigned entry_alloced;		/* number of allocated blocks */
 	struct verity_entry *entries;	/* the entries */
 	struct page **page;		/* list of pages for each block */
+	struct dm_dev *dev;		/* Device which holds the cache */
 	unsigned long start_block;	/* start block of cache on device */
 	unsigned long num_blocks;	/* size of cache in blocks */
 	unsigned long block_size;	/* size of blocks in bytes */
@@ -122,6 +125,15 @@ struct verity_cache {
 
 	struct timespec start_time;	/* Time when cache started up */
 	struct verity_meta_file meta_file;	/* prepared cache metadata */
+	struct timespec read_start_time;	/* start time of cache read */
+	struct timespec cache_read_done;	/* finished reading cache */
+
+	/*
+	* This workqueue handles reading data in at start of day.
+	* TODO(sjg): use a request queue instead
+	*/
+	struct workqueue_struct *cache_ioq;
+	struct bio_set *bio_set;
 };
 
 /* A single cache entry on the device, which can contain multiple blocks */
@@ -172,6 +184,9 @@ struct verity_cache_hdr {
 	 * blocks after the block containing this header.
 	 */
 };
+
+static void dmvcache_read_work(struct work_struct *work);
+
 
 int dmvcache_claim_next_entry(struct verity_cache *cache)
 {
@@ -352,6 +367,11 @@ struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		entry->count = count;
 		entry->flags = flags;
 		entry->cache_pos = -1UL;
+
+		/*
+		 * TODO(sjg): Assumption about block device of hashes and data
+		 * being the same.
+		 */
 		BUG_ON(entry->block >= cache->start_block);
 
 		/* See if this IO is small enough to cache */
@@ -400,6 +420,358 @@ void dmvcache_update_entry_times(struct verity_entry *entry,
 	entry->read_ns = verify_q - read;
 	entry->wait_verify_ns = verify_start - verify_q;
 	entry->verify_ns = now - verify_start;
+}
+
+static int verity_cache_read_entries(struct verity_cache *cache, char *ptr,
+				     size_t size)
+{
+	struct verity_entry_hdr *hdr, *end;
+
+	/* we must have a whole number of entries */
+	if (size % sizeof(*hdr)) {
+		DMERR("Cache read alignment error: %d bytes of entries "
+			"is not a whole multiple of sizeof(verity_entry_hdr) "
+			"which is %d\n", size, sizeof(*hdr));
+		return -EINVAL;
+	}
+	hdr = (struct verity_entry_hdr *)ptr;
+	end = hdr + size / sizeof(*hdr);
+	DMCACHE("   - entries %d\n", end - hdr);
+
+	for (; hdr < end; hdr++) {
+		struct verity_entry *entry;
+		unsigned pos;
+
+		/* Add this element if there is space */
+		if (atomic_add_elements(&cache->entry_pos, 1,
+					cache->num_entries, &pos))
+			break;
+
+		entry = &cache->entries[pos];
+		entry->block = hdr->block;
+		entry->count = hdr->count;
+		entry->cache_pos = hdr->cache_pos_flags &
+				DMVCACHE_ENTRYF_POS_MASK;
+		if (entry->cache_pos == (-1U & DMVCACHE_ENTRYF_POS_MASK))
+			entry->cache_pos = -1;
+		entry->flags = hdr->cache_pos_flags &
+				DMVCACHE_ENTRYF_FLAGS_MASK;
+	}
+	DMCACHE("entry_pos = %d", atomic_read(&cache->entry_pos));
+	return 0;
+}
+
+/**
+ * Process a page of information read from the on-disk cache.
+ *
+ * This will be at most a single page of data, since for the moment that's
+ * what we think the biovec does.
+ *
+ * The very first page will contain the cache header, so we read that here.
+ * It will also contain some entry headers so we read those also. Subsequent
+ * pages will contain more entry headers. Eventually we get through all the
+ * headers and subsequent pages contain actual data. In the case of data
+ * pages, we record a pointer to the page for later use to provide cached
+ * data.
+ *
+ * TODO: Can a biovec hold >1 consecutive pages - if so change this function
+ */
+static int verity_cache_process(struct verity_cache *cache, struct page *page,
+				char *buff, size_t size)
+{
+	unsigned upto = 0;
+
+	/* read the header */
+	DMCACHE("read page, read_offset = %lu", cache->read_offset);
+	if (!cache->read_offset) {
+		struct verity_cache_hdr *hdr = (struct verity_cache_hdr *)buff;
+
+		DMCACHE("   - header\n");
+		if (hdr->magic != VERITY_CACHE_MAGIC) {
+			DMERR("Cache read magic failure %#x should be %#x\n",
+				hdr->magic, VERITY_CACHE_MAGIC);
+			return -EIO;
+		}
+		if (hdr->cache_version != VERITY_CACHE_VERSION) {
+			DMERR("Cache read verion %d should be %d\n",
+				hdr->cache_version, VERITY_CACHE_VERSION);
+			return -EIO;
+		}
+		/*
+		 * TODO: compare version
+		for (i = 0; i < ARRAY_SIZE(verity_target.version); i++) {
+			if (hdr->version[i] != verity_target.version[i]) {
+				DMERR("Cache read header version %d: %d "
+					"should be %d\n",
+				      i, hdr->version[i],
+				      verity_target.version[i]);
+				return -EIO;
+			}
+		}
+		 */
+		if (hdr->hdr_size != sizeof(*hdr)) {
+			DMERR("Cache read header len %d should be %d\n",
+				hdr->hdr_size, sizeof(*hdr));
+			return -EIO;
+		}
+
+		if (!hdr->flags & VERITYF_VALID) {
+			DMWARN("Cache marked invalid, so ignoring it\n");
+			return -EIO;
+		}
+
+		cache->num_entries = hdr->num_entries;
+		cache->entry_alloced = hdr->num_entries;
+		cache->num_blocks = hdr->num_blocks;
+		cache->first_data_block = hdr->first_data_block;
+		upto = hdr->hdr_size;
+
+		/* We need a pointer to each page */
+		cache->page = kzalloc(cache->num_blocks *
+					sizeof(struct page *), GFP_KERNEL);
+		if (!cache->page) {
+			DMERR("Cache read page memory exhausted (%lu)\n",
+			      cache->num_blocks * sizeof(struct page *));
+			return -ENOMEM;
+		}
+
+		cache->entries = kzalloc(cache->num_entries *
+						sizeof(struct verity_entry),
+					 GFP_KERNEL);
+		if (!cache->entries) {
+			DMERR("Cache read entry memory exhausted (%lu)\n",
+			      cache->num_entries *
+					sizeof(struct verity_entry));
+			return -ENOMEM;
+		}
+		DMCACHE("cache has %lu entries, %lu blocks",
+		       cache->num_entries, cache->num_blocks);
+	}
+	/* read the entry index */
+	if (atomic_read(&cache->entry_pos) < cache->num_entries) {
+		return verity_cache_read_entries(cache, buff + upto,
+						 size - upto);
+	}
+
+	DMCACHE("   - blocks, read_offset = %lu, "
+		"first_block = %lu",
+		cache->read_offset, cache->first_data_block);
+
+	/* store the page containing the cache data */
+	if (cache->read_offset >= cache->first_data_block &&
+			atomic_read(&cache->block_pos) < cache->num_blocks) {
+		unsigned cache_pos = atomic_inc_return(&cache->block_pos) - 1;
+
+		/* TODO: not needed? so bio_free() doesn't punt our pages */
+		get_page(page);
+
+		/* There is only a single thread running this function */
+		cache->page[cache_pos] = page;
+	}
+
+	return 0;
+}
+
+/* Asynchronously called upon the completion of I/O issued from
+ * verity_cache_read().
+ */
+static void verity_cache_end_io(struct bio *bio, int error)
+{
+	struct verity_cache *cache = bio->bi_private;
+	struct bio_vec *bvec;
+	int i, err;
+
+	if (unlikely(!bio_flagged(bio, BIO_UPTODATE) && !error))
+		error = -EIO;
+
+	if (unlikely(error)) {
+		DMERR("Error occurred in cache read: %d (%llu, %u)",
+		      error, (unsigned long long)bio->bi_sector,
+		      bio->bi_size);
+		bio_put(bio);
+		cache->error = error;
+		return;
+	}
+
+	/* process the data we received */
+	DMCACHE("%s: got %u segments", __func__, bio->bi_vcnt);
+	bio_for_each_segment(bvec, bio, i) {
+		/* Should we just use kmap() here? */
+		char *buff = __bio_kmap_atomic(bio, i, KM_USER0);
+
+		err = verity_cache_process(cache, bvec->bv_page, buff,
+					   cache->block_size);
+		cache->read_offset++;
+
+		__bio_kunmap_atomic(bio, KM_USER0);
+		if (err)
+			break;
+	}
+
+	bio_put(bio);
+	if (err) {
+		cache->error = error;
+		return;
+	}
+
+	DMCACHE("   - blocks, cache_pos = %d", atomic_read(&cache->block_pos));
+
+	/* Remember to read the next block of data */
+	INIT_WORK(&cache->work, dmvcache_read_work);
+	queue_work(cache->cache_ioq, &cache->work);
+}
+
+/* Shared destructor for all cache bios */
+static void verity_cache_bio_destructor(struct bio *bio)
+{
+	struct verity_cache *cache = bio->bi_private;
+
+	bio_free(bio, cache->bio_set);
+}
+
+/**
+ * Build a bio structure for a read operation.
+ *
+ * @param cache		Pointer to cache
+ * @param biop		Returns pointer to bio
+ * @param start_block	First block to read (units VERITY_BLOCK_SIZE bytes)
+ * @param count		Number of blocks to read (each VERITY_BLOCK_SIZE bytes)
+ * @return 0 if ok, -ve on error
+ */
+static int verity_build_bio(struct verity_cache *cache, struct bio **biop,
+		     unsigned long long start_block, unsigned long count)
+{
+	struct page *page = NULL;
+	unsigned pages_left;
+	struct bio *bio;
+	struct bio_vec *bvec;
+	unsigned blk;
+
+	DMCACHE("%s: start=%lld, count=%lx", __func__, start_block, count);
+	bio = bio_alloc_bioset(0, count, cache->bio_set);
+	if (unlikely(!bio)) {
+		DMWARN("Out of memory for verity playcache bio");
+		return -ENOMEM;
+	}
+
+	bio->bi_private = cache;
+	bio->bi_idx = 0;
+	bio->bi_size = count * cache->block_size; /* ?? */
+	bio->bi_sector = to_sector(start_block << cache->block_shift);
+	bio->bi_bdev = cache->dev->bdev;
+	bio->bi_end_io = verity_cache_end_io;
+	bio->bi_rw = REQ_META;
+	/* Only need to free the bio since the page is managed by cache */
+	bio->bi_destructor = verity_cache_bio_destructor;
+	bio->bi_vcnt = count;
+
+	/* Now allocate pages for the io_vec */
+	pages_left = 0;
+	for (blk = 0, bvec = bio->bi_io_vec; blk < count; blk++, bvec++) {
+		/* Allocate more pages if we need them */
+		if (!pages_left) {
+			unsigned order;
+
+			order = min(VERITY_ALLOC_ORDER, ilog2(count - blk));
+			do {
+				page = alloc_pages(GFP_KERNEL, order);
+				if (page)
+					break;
+				if (!order--) {
+					DMWARN("Out of memory for verity "
+						"playcache biovec");
+					return -ENOMEM;
+				}
+			} while (1);
+			pages_left = 1 << order;
+			DMCACHE("Allocated %u pages, order %u", pages_left,
+			       order);
+		}
+
+		/* Set up the next vector */
+		bvec->bv_offset = 0;
+		bvec->bv_len = cache->block_size;
+		bvec->bv_page = page++;
+		pages_left--;
+		/*
+		 * TODO: Surely we can have a vec pointing to more than
+		 * one page even if we need to use bi_phys_segments?
+		 */
+	}
+
+	*biop = bio;
+	return 0;
+}
+
+/* Read the next lot of blocks into the play cache */
+static int dmvcache_read_next(struct verity_cache *cache, size_t count)
+{
+	struct bio *bio;
+	off_t pos;
+	int err;
+
+	if (cache->error)
+		return cache->error;
+
+	pos = cache->start_block + cache->read_offset;
+	err = verity_build_bio(cache, &bio, pos, count);
+	if (err) {
+		DMERR("Cache read error %d at block %d, read_offset "
+		      "%#lx, device offset %#lx\n",
+		      err, atomic_read(&cache->block_pos),
+		      cache->read_offset, pos);
+		return err;
+	}
+
+	/* Fire off the request - it will call verity_cache_end_io later */
+	generic_make_request(bio);
+	return 0;
+}
+
+static void dmvcache_read_work(struct work_struct *work)
+{
+	struct verity_cache *cache = container_of(work, struct verity_cache,
+					       work);
+	int toread;
+
+	/*
+	 * If this is not the first read, make sure it doesn't go beyond the
+	 * end of the cache.
+	 */
+	toread = cache->num_blocks - atomic_read(&cache->block_pos);
+	if (toread > 0) {
+		toread = min(toread, (512 * 1024) >> cache->block_shift);
+		dmvcache_read_next(cache, toread);
+	} else {
+		struct timespec ts;
+
+		/* We are done */
+		ktime_get_ts(&ts);
+		pr_info("  ");
+		pr_info("  ");
+		DMCACHE("Cache read completed, %d entries, %d blocks, %u us",
+		       atomic_read(&cache->entry_pos),
+		       atomic_read(&cache->block_pos),
+		       (unsigned) (timespec_to_ns(&ts) -
+		       timespec_to_ns(&cache->read_start_time)) / 1000);
+		pr_info("  ");
+		pr_info("  ");
+	}
+}
+
+/**
+ * Start reading in the playcache. Since this is the first read, we
+ * don't yet know the size of the cache since we haven't read the
+ * header. Hopefully 128KB will get the whole header including the
+ * entry information, but if not then we will read more.
+ *
+ * @param cache		Cache to read into
+ */
+int dmvcache_read_all_blocks(struct verity_cache *cache)
+{
+	ktime_get_ts(&cache->read_start_time);
+
+	return dmvcache_read_next(cache, (128 << 10) >> cache->block_shift);
 }
 
 void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq)
@@ -656,7 +1028,7 @@ void dmvcache_set_active(struct verity_cache *cache, int active)
 }
 
 struct verity_cache *dmvcache_init(struct verity_config *vc,
-		const char *name, sector_t start_sector,
+		const char *name, struct dm_dev *dev, sector_t start_sector,
 		unsigned long block_shift, unsigned long num_blocks,
 		struct dentry *debugfs_parent)
 {
@@ -674,6 +1046,7 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 
 	cache->vc = vc;
 	cache->name = name;
+	cache->dev = dev;
 	cache->block_shift = block_shift;
 	cache->block_size = 1 << block_shift;
 	cache->page = kzalloc(num_blocks * sizeof(struct page *), GFP_KERNEL);
@@ -686,9 +1059,25 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	cache->recording_active = true;
 	atomic_set(&cache->meta_file.available, 1);
 
+	/* TODO(sjg): No need to do this stuff for a record cache */
+
 	/* Start cache on the next block boundary after the hash area */
 	cache->start_block = DIV_ROUND_UP(to_bytes(start_sector),
 					  cache->block_size);
+
+	cache->cache_ioq = alloc_workqueue("kverityd_cacheio",
+						WQ_HIGHPRI, 1);
+	if (!cache->cache_ioq) {
+		DMERR("failed to create workqueue cache_ioq");
+		goto bad_cache_queue;
+	}
+
+	/* We should only have 1-2 reads outstanding for now, 4 is plenty */
+	cache->bio_set = bioset_create(4, 0);
+	if (!cache->bio_set) {
+		DMERR("failed to create cache bioset");
+		goto bad_bs;
+	}
 
 	pr_info("verity: %s cache at %lu MB, size %lu blocks, %lu MB\n",
 		cache->name,
@@ -699,6 +1088,10 @@ struct verity_cache *dmvcache_init(struct verity_config *vc,
 	ktime_get_ts(&cache->start_time);
 	return cache;
 
+bad_bs:
+	destroy_workqueue(cache->cache_ioq);
+bad_cache_queue:
+	kfree(cache->page);
 page_alloc_fail:
 	debugfs_remove_recursive(cache->debugfs_dir);
 debugfs_fail:
@@ -708,6 +1101,8 @@ debugfs_fail:
 
 void dmvcache_destroy(struct verity_cache *cache)
 {
+	destroy_workqueue(cache->cache_ioq);
+
 	/* TODO: free any pages alloced by the cache */
 	kfree(cache->page);
 	kfree(cache);

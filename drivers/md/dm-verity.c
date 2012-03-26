@@ -1477,6 +1477,7 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 
 	/* Allocate the cache to record some of the data we read */
 	vc->record = dmvcache_init(vc, "record",
+			vc->hash_dev,
 			vc->hash_start + dm_bht_sectors(&vc->bht),
 			VERITY_BLOCK_SHIFT,
 			bytes_to_blocks(RECORD_CACHE_SIZE),
@@ -1489,6 +1490,7 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	 * Things will just happen a little more slowly.
 	 */
 	vc->play = dmvcache_init(vc, "play",
+			vc->hash_dev,
 			vc->hash_start + dm_bht_sectors(&vc->bht),
 			VERITY_BLOCK_SHIFT,
 			bytes_to_blocks(PLAY_CACHE_SIZE),
@@ -1507,6 +1509,16 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 		DMINFO("dev:%s hash:%s [sectors:%llu blocks:%llu]", vdev,
 		       hashdev, ULL(dm_bht_sectors(&vc->bht)), ULL(blocks));
 	}
+
+	/*
+	 * Start reading in the playcache. Since this is the first read, we
+	 * don't yet know the size of the cache since we haven't read the
+	 * header. Hopefully 128KB will get the whole header including the
+	 * entry information, but if not then we will read more.
+	 */
+	if (vc->play)
+		dmvcache_read_all_blocks(vc->play);
+
 	return 0;
 
 bad_bs:

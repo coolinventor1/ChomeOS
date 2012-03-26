@@ -689,7 +689,7 @@ static void verity_dec_pending(struct dm_verity_io *io)
 			 ULL(io->block), io);
 	} else {
 		INIT_DELAYED_WORK(&io->work, kverityd_io);
-		queue_delayed_work(kverityd_ioq, &io->work, HZ/10);
+		queue_delayed_work(kverityd_ioq, &io->work, HZ / 50);
 		verity_stats_total_requeues_inc(vc);
 		REQTRACE("Block %llu+ is being requeued for io (io:%p)",
 			 ULL(io->block), io);

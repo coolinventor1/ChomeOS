@@ -44,6 +44,17 @@ enum {
 int dmvcache_claim_next_entry(struct verity_cache *cache);
 
 /**
+ * Enables or disables the cache
+ *
+ * When recording this enables or disables recording of entry information
+ * and data.
+ *
+ * @param cache		Verity cache pointer.
+ * @param active	0 to set inactive, non-zero to set active
+ */
+void dmvcache_set_active(struct verity_cache *cache, int active);
+
+/**
  * Initialize a new verity cache.
  *
  * This function does no I/O, but just gets the cache ready for use.

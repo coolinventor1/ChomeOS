@@ -111,6 +111,11 @@ int dmvcache_claim_next_entry(struct verity_cache *cache)
 	return atomic_inc_return(&cache->entry_pos) - 1;
 }
 
+void dmvcache_set_active(struct verity_cache *cache, int active)
+{
+	cache->recording_active = active;
+}
+
 struct verity_cache *dmvcache_init(struct verity_config *vc,
 		const char *name, sector_t start_sector,
 		unsigned long block_shift, unsigned long num_blocks)

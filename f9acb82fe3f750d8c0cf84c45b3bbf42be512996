@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//KSE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-03-27T17:51:14Z",
+      "side": 1,
+      "message": "this paragraph doesn\u0027t wrap when viewed in gerrit.",
+      "revId": "f9acb82fe3f750d8c0cf84c45b3bbf42be512996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//KSM\u003d",
+        "filename": "net/mac80211/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-03-27T17:51:14Z",
+      "side": 1,
+      "message": "add period at end.",
+      "revId": "f9acb82fe3f750d8c0cf84c45b3bbf42be512996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

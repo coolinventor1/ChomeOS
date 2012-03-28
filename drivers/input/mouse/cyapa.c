@@ -1294,7 +1294,14 @@ static ssize_t cyapa_update_rt_suspend_scanrate(struct device *dev,
 		return -EINVAL;
 	}
 
+	/*
+	 * When the suspend scanrate is changed, pm_runtime_get to resume
+	 * a potentially suspended device, update to the new pwr_cmd
+	 * and then pm_runtime_put to suspend into the new power mode.
+	 */
+	pm_runtime_get_sync(dev);
 	cyapa->runtime_suspend_power_mode = cyapa_sleep_time_to_pwr_cmd(time);
+	pm_runtime_put_sync_autosuspend(dev);
 	return count;
 }
 

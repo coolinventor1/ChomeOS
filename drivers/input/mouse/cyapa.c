@@ -1270,6 +1270,59 @@ static u16 cyapa_pwr_cmd_to_sleep_time(u8 pwr_mode)
 				   : (encoded_time - 5) * 20;
 }
 
+#ifdef CONFIG_PM_RUNTIME
+static ssize_t cyapa_show_rt_suspend_scanrate(struct device *dev,
+					      struct device_attribute *attr,
+					      char *buf)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	int len = 0;
+	u8 pwr_cmd = cyapa->runtime_suspend_power_mode;
+
+	len = sprintf(buf, "%u\n",
+		      cyapa_pwr_cmd_to_sleep_time(pwr_cmd));
+	return len;
+}
+
+static ssize_t cyapa_update_rt_suspend_scanrate(struct device *dev,
+						struct device_attribute *attr,
+						const char *buf, size_t count)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	u8 pwr_cmd;
+	u16 sleep_time;
+
+	if (buf == NULL || count == 0)
+		goto invalidparam;
+
+	if (!kstrtou16(buf, 10, &sleep_time))
+		pwr_cmd = cyapa_sleep_time_to_pwr_cmd(sleep_time);
+	else
+		goto invalidparam;
+
+	cyapa->runtime_suspend_power_mode = pwr_cmd;
+	return count;
+
+invalidparam:
+	dev_err(dev, "invalid runtime suspend scanrate ms parameters\n");
+	return -EINVAL;
+}
+
+static DEVICE_ATTR(runtime_suspend_scanrate_ms, S_IRUGO|S_IWUSR,
+		   cyapa_show_rt_suspend_scanrate,
+		   cyapa_update_rt_suspend_scanrate);
+
+static struct attribute *cyapa_power_runtime_entries[] = {
+	&dev_attr_runtime_suspend_scanrate_ms.attr,
+	NULL,
+};
+
+static const struct attribute_group cyapa_power_runtime_group = {
+	.name = power_group_name,
+	.attrs = cyapa_power_runtime_entries,
+};
+#endif /* CONFIG_PM_RUNTIME */
+
 static ssize_t cyapa_show_suspend_scanrate(struct device *dev,
 					   struct device_attribute *attr,
 					   char *buf)
@@ -1741,10 +1794,15 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 
 	cyapa_detect(cyapa);
 
+
+#ifdef CONFIG_PM_RUNTIME
+	if (sysfs_merge_group(&client->dev.kobj, &cyapa_power_runtime_group))
+		dev_warn(dev, "error creating wakeup runtime entries.\n");
 	pm_runtime_enable(dev);
 	pm_runtime_set_active(dev);
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_set_autosuspend_delay(&client->dev, AUTOSUSPEND_DELAY);
+#endif /* CONFIG_PM_RUNTIME */
 
 	return 0;
 

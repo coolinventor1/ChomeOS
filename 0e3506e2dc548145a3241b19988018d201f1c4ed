@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAH3///RM\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-04-02T16:27:43Z",
+      "side": 1,
+      "message": "You don\u0027t check BSS_VALID_HT.  You could be using an IE that had a parse error.  Is there value in doing so?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///Rg\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-04-02T16:27:43Z",
+      "side": 1,
+      "message": "remove \"transmit\".  You are disabling HT completely, right?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///Rc\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-04-02T16:27:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be cast to \"struct ieee80211_bss *\" instead of to \"void *\"?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///RY\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-04-02T16:27:43Z",
+      "side": 1,
+      "message": "Why NULL here?  Is the bss struct not available here?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///RU\u003d",
+        "filename": "net/mac80211/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-04-02T16:27:43Z",
+      "side": 1,
+      "message": "Why copy this IE if it has a parse error?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

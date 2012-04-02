@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAH3///Pk\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-04-02T17:49:11Z",
+      "side": 1,
+      "message": "Yes.  The rest of mac80211 uses IEs from beacons/responses that may have had parse errors.  Currently parse error information is used only to prioritize them lower than information from non-parse-errored messages.",
+      "parentUuid": "AAAAH3///RM\u003d",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAH3///Rg\u003d",
         "filename": "net/mac80211/mlme.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAH3///Pg\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-04-02T17:49:11Z",
+      "side": 1,
+      "message": "Good catch.  Thanks.",
+      "parentUuid": "AAAAH3///Rg\u003d",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAH3///Rc\u003d",
         "filename": "net/mac80211/mlme.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2012-04-02T16:27:43Z",
       "side": 1,
       "message": "Shouldn\u0027t this be cast to \"struct ieee80211_bss *\" instead of to \"void *\"?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///Nc\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-04-02T17:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAH3///Rc\u003d",
       "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +135,24 @@
       "writtenOn": "2012-04-02T16:27:43Z",
       "side": 1,
       "message": "Why copy this IE if it has a parse error?",
+      "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAH3///Mw\u003d",
+        "filename": "net/mac80211/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-04-02T17:49:11Z",
+      "side": 1,
+      "message": "Discussed in person: This logic allows us to salvage a hopefully intact part of an overall broken PDU in the situation where this is the only thing we will ever have.",
+      "parentUuid": "AAAAH3///RU\u003d",
       "revId": "0e3506e2dc548145a3241b19988018d201f1c4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

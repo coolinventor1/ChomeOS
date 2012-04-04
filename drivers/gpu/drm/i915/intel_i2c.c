@@ -308,7 +308,7 @@ gmbus_xfer(struct i2c_adapter *adapter,
 				if (wait_for((gmbus2 = I915_READ(GMBUS2 +
 								 reg_offset)) &
 					     (GMBUS_SATOER | GMBUS_HW_RDY),
-					     50))
+					     500))
 					goto timeout;
 				if (gmbus2 & GMBUS_SATOER)
 					goto clear_err;
@@ -348,7 +348,7 @@ gmbus_xfer(struct i2c_adapter *adapter,
 				if (wait_for((gmbus2 = I915_READ(GMBUS2 +
 								 reg_offset)) &
 					     (GMBUS_SATOER | GMBUS_HW_RDY),
-					     50))
+					     500))
 					goto timeout;
 				if (gmbus2 & GMBUS_SATOER)
 					goto clear_err;
@@ -357,7 +357,7 @@ gmbus_xfer(struct i2c_adapter *adapter,
 
 		if (wait_for((gmbus2 = I915_READ(GMBUS2 + reg_offset)) &
 			     (GMBUS_SATOER | GMBUS_HW_WAIT_PHASE),
-			     50))
+			     500))
 			goto timeout;
 		if (gmbus2 & GMBUS_SATOER)
 			goto clear_err;

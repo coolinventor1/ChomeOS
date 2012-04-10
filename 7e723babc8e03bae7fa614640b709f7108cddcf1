@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAIH///Pw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-10T03:22:47Z",
+      "side": 1,
+      "message": "Is this a bugfix, or a new change to support new hardware/firmware?  If this is to support new hardware, please add a device type check to pick correct address so that this patch is upstreamable.  Thanks.",
+      "revId": "7e723babc8e03bae7fa614640b709f7108cddcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

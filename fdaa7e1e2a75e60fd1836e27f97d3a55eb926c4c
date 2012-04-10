@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAIH///OM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2012-04-10T04:03:09Z",
+      "side": 1,
+      "message": "sorry, I meant to try these, but something came up which I had to work on first.\n\nAs a general question - what is the point of submitting this if it can not be tested? Does the other CL depend on this one? If so - I would rather merge them together and demonstrated that this change works through a test.",
+      "revId": "fdaa7e1e2a75e60fd1836e27f97d3a55eb926c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

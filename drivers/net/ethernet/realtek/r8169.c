@@ -3210,6 +3210,8 @@ static void rtl8169_phy_timer(unsigned long __opaque)
 
 	if (tp->link_ok(ioaddr))
 		goto out_unlock;
+        else
+		pm_schedule_suspend(&tp->pci_dev->dev, 0);
 
 	netif_warn(tp, link, dev, "PHY reset until link up\n");
 

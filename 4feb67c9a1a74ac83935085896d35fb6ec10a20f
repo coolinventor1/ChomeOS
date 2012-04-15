@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn///5I\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "Missing prefixes on patch subject",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "A divisor of 0 sounds like a bad idea, default should probably be 1?",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5g\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "What is a polling divisor? (for someone who just looks at the attribute)\n\nA more descriptive name could be useful. But I\u0027m not sure what a better name is.",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5c\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "These numerical states are really hard to read. Is it just a flag? If so, declare it as a bool and give it a name other than \u0027state\u0027. If it\u0027s really a state, then either do an enum with descriptive names, or #define the various values instead of open-coding them.",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5Y\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "Are those ever expected to happen?",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5Q\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "this is in both sides of the branch. Move out of the if?",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5M\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "Instead of if/else, flip the test and return early at the end of the current else statement. Saves a level of indentation in the main if body.",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn///5U\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-15T23:17:47Z",
+      "side": 1,
+      "message": "Passing in a pointer for modification makes for hard to follow code.",
+      "revId": "4feb67c9a1a74ac83935085896d35fb6ec10a20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

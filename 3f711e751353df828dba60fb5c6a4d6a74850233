@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//+/I\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-17T13:25:02Z",
+      "side": 1,
+      "message": "BOOT_LOW || BOOT_HIGH maybe?",
+      "revId": "3f711e751353df828dba60fb5c6a4d6a74850233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//+/M\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-17T13:25:02Z",
+      "side": 1,
+      "message": "bootloader_ready",
+      "revId": "3f711e751353df828dba60fb5c6a4d6a74850233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

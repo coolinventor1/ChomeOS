@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//+9o\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-17T15:22:37Z",
+      "side": 1,
+      "message": "This could be merged with the if above.",
+      "revId": "bfb0931263b2b2986d0a4f8060090b1206bb2195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//+9c\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-17T15:22:37Z",
+      "side": 1,
+      "message": "You\u0027re casting as long, but the function returns unsigned long.",
+      "revId": "bfb0931263b2b2986d0a4f8060090b1206bb2195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//+9Q\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-17T15:22:37Z",
+      "side": 1,
+      "message": "Olof says: Flip this conditional and return early. This will save you a level of indentation. :)",
+      "revId": "bfb0931263b2b2986d0a4f8060090b1206bb2195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//+8s\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-17T15:22:37Z",
+      "side": 1,
+      "message": "Style nit: See Documentation/CodingStyle Chapter 8",
+      "revId": "bfb0931263b2b2986d0a4f8060090b1206bb2195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

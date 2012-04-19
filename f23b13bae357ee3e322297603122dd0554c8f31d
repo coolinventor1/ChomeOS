@@ -16,6 +16,24 @@
       "revId": "f23b13bae357ee3e322297603122dd0554c8f31d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//85k\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-19T04:05:43Z",
+      "side": 1,
+      "message": "I\u0027ll take a harder look at the bootloader and firmware update documentation sent by atmel and try to make it work.",
+      "parentUuid": "AAAAKn//++8\u003d",
+      "revId": "f23b13bae357ee3e322297603122dd0554c8f31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

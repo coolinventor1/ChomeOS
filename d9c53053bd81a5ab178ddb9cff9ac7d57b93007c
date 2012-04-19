@@ -34,6 +34,24 @@
       "revId": "d9c53053bd81a5ab178ddb9cff9ac7d57b93007c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//8Jk\u003d",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2012-04-19T19:45:30Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right: James and I are just still learning esoteric parts of the C standard (after decades of using C and C++!) :-)  Apparently the C/C++ standards say that statics are initialized to zero automatically, but other variables are not.  Who knew?",
+      "parentUuid": "AAAAKn//8KA\u003d",
+      "revId": "d9c53053bd81a5ab178ddb9cff9ac7d57b93007c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

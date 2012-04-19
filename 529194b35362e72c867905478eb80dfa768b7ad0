@@ -16,6 +16,58 @@
       "revId": "529194b35362e72c867905478eb80dfa768b7ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//89g\u003d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T01:34:04Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "AAAAKn//8+g\u003d",
+      "revId": "529194b35362e72c867905478eb80dfa768b7ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//880\u003d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T01:34:04Z",
+      "side": 1,
+      "message": "Not sure why you need this cstring buffer here? Not sure about this sysfs api -- does it handle copy_from_user() for you?  If it does then you should just use buf directly in the strncmp, if it doesn\u0027t then this code is already broken because you\u0027re calling strict_strtoul on something which could fault.",
+      "revId": "529194b35362e72c867905478eb80dfa768b7ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//88c\u003d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T01:34:04Z",
+      "side": 1,
+      "message": "could you print out in kilobytes or Megabytes?",
+      "revId": "529194b35362e72c867905478eb80dfa768b7ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

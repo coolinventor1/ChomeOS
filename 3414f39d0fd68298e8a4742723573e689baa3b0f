@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//88s\u003d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T01:34:04Z",
+      "side": 0,
+      "message": "general comment, we should probably sanity check the value they pass in, make sure it\u0027s not larger than all of memory or maybe even not larger than say 75% of all memory or something like that.",
+      "revId": "3414f39d0fd68298e8a4742723573e689baa3b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//88g\u003d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T01:34:04Z",
+      "side": 0,
+      "message": "like i said above, I\u0027d remove cstring if it\u0027s not required.. otherwise need to call copy_from_user() first.",
+      "revId": "3414f39d0fd68298e8a4742723573e689baa3b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

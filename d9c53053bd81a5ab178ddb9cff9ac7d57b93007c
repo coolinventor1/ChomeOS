@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//8Pg\u003d",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2012-04-19T18:53:25Z",
+      "side": 1,
+      "message": "As James pointed out before, doesn\u0027t this need to be initialized?",
+      "revId": "d9c53053bd81a5ab178ddb9cff9ac7d57b93007c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "d9c53053bd81a5ab178ddb9cff9ac7d57b93007c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//8KA\u003d",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-04-19T19:38:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it does, kernel style is generally if it\u0027s static and supposed to be 0 then don\u0027t explicitly initialize it.",
+      "parentUuid": "AAAAKn//8Pg\u003d",
+      "revId": "d9c53053bd81a5ab178ddb9cff9ac7d57b93007c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

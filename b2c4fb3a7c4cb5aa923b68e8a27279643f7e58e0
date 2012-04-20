@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//7TA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-20T17:42:50Z",
+      "side": 1,
+      "message": "Please prefix subject with CHROMIUM: config:  so we can spot these changes easily in the git logs",
+      "revId": "b2c4fb3a7c4cb5aa923b68e8a27279643f7e58e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7Ss\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-20T17:42:50Z",
+      "side": 1,
+      "message": "Manual testing (and lack of someone being aware of the need for it) is what allowed this regression to happen.\n\nThis means we really need a unit test for this. Please write one or add this to kernel_ConfigVerify.",
+      "revId": "b2c4fb3a7c4cb5aa923b68e8a27279643f7e58e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

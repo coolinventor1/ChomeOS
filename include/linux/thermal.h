@@ -77,6 +77,9 @@ struct thermal_cooling_device {
 	char type[THERMAL_NAME_LENGTH];
 	struct device device;
 	void *devdata;
+	unsigned long delay_until;
+	/* 0: off, 1: on: 2: in delay */
+	int cur_state;
 	const struct thermal_cooling_device_ops *ops;
 	struct list_head node;
 };
@@ -96,6 +99,8 @@ struct thermal_zone_device {
 	int passive_delay;
 	int polling_delay;
 	int last_temperature;
+	int fan_on_delay;
+	int cdevs_in_delay;
 	bool passive;
 	unsigned int forced_passive;
 	const struct thermal_zone_device_ops *ops;

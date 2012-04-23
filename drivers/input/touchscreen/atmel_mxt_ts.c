@@ -1228,7 +1228,9 @@ static int mxt_input_dev_create(struct mxt_data *data)
 	input_abs_set_res(input_dev, ABS_Y, MXT_PIXELS_PER_MM);
 
 	/* For multi touch */
-	input_mt_init_slots(input_dev, MXT_MAX_FINGER);
+	ret = input_mt_init_slots(input_dev, MXT_MAX_FINGER);
+	if (ret)
+		goto err_free_device;
 	input_set_abs_params(input_dev, ABS_MT_TOUCH_MAJOR,
 			     0, MXT_MAX_AREA, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_POSITION_X,

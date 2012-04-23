@@ -1311,7 +1311,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 
 	error = sysfs_create_group(&client->dev.kobj, &mxt_attr_group);
 	if (error)
-		goto err_free_irq;
+		dev_warn(&client->dev, "error creating sysfs entries.\n");
 
 	return 0;
 

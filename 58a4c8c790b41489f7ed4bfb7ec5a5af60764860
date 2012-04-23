@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//6P8\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "Style nit: The rest of the file has \"static ssize_t\" on the line above the function name. This will allow you to move attr up one line as well.",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6P4\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "Same comment as 169",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6Pg\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "Same nit as above, I think your arg alignment is off as well.",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6Pc\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "I don\u0027t think you save anything by introducing this local.",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6O8\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "Might make sense to convert to msecs here instead of the * 1000 below.",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6PY\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "Style: The comment should start on the line below",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6PM\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "I had a little trouble grokking this comment, maybe refactor to be a little more clear. Something like:\n\n/*\n * Set poll_delay to the lowest poll_request value we get across\n * thermal zones and cooling devices.\n */",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//6PI\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-23T13:19:11Z",
+      "side": 1,
+      "message": "If you converted to msecs in update_cdev, you could clean this up as:\n\nif (poll_delay \u0026\u0026 poll_delay \u003c tz-\u003epolling_delay)\n        poll_delay_msecs \u003d poll_delay;\nelse\n        poll_delay_msecs \u003d tz-\u003epolling_delay;",
+      "revId": "58a4c8c790b41489f7ed4bfb7ec5a5af60764860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

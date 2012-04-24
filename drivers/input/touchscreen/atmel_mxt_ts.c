@@ -262,6 +262,7 @@ struct mxt_data {
 	bool is_tp;
 
 	unsigned int irq;
+	unsigned long irqflags;
 	unsigned int max_x;
 	unsigned int max_y;
 
@@ -901,6 +902,20 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		client->addr = MXT_BOOT_HIGH;
 
 bootloader_ready:
+	/*
+	 * We are now committed to a firmware update, so clear the old device
+	 * state.  It will get reinitialized after firmware update is
+	 * successful.
+	 */
+	if (data->input_dev) {
+		disable_irq(client->irq);
+		free_irq(client->irq, data);
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+		kfree(data->object_table);
+		data->object_table = NULL;
+	}
+
 	ret = mxt_check_bootloader(client, MXT_WAITING_BOOTLOAD_CMD);
 	if (ret)
 		goto out;
@@ -1016,6 +1031,9 @@ static ssize_t mxt_object_show(struct device *dev,
 	int error = 0;
 	u8 *obuf = NULL;
 
+	if (!data->object_table)
+		return -ENODEV;
+
 	for (i = 0; i < data->info.object_num && count < PAGE_SIZE - 1; i++) {
 		struct mxt_object *object = &data->object_table[i];
 
@@ -1082,37 +1100,29 @@ static ssize_t mxt_object_store(struct device *dev,
 }
 
 static ssize_t mxt_update_fw_store(struct device *dev,
-					struct device_attribute *attr,
-					const char *buf, size_t count)
+				   struct device_attribute *attr,
+				   const char *buf, size_t count)
 {
 	struct mxt_data *data = dev_get_drvdata(dev);
 	int error;
 
-	disable_irq(data->irq);
-
 	error = mxt_load_fw(dev, MXT_FW_NAME);
 	if (error) {
-		dev_err(dev, "The firmware update failed(%d)\n", error);
-		count = error;
-	} else {
-		dev_dbg(dev, "The firmware update succeeded\n");
-
-		/* Wait for reset */
-		msleep(MXT_FWRESET_TIME);
-
-		kfree(data->object_table);
-		data->object_table = NULL;
-
-		mxt_initialize(data);
+		dev_err(dev, "The firmware update failed (%d)\n", error);
+		return error;
 	}
 
-	enable_irq(data->irq);
+	dev_dbg(dev, "The firmware update succeeded\n");
 
-	error = mxt_handle_messages(data);
+	/* Wait for reset */
+	msleep(MXT_FWRESET_TIME);
+
+	error = mxt_initialize(data);
 	if (error)
-		return error;
+		dev_err(dev, "Device initialization failed after firmware update (%d)\n",
+			error);
 
-	return count;
+	return error ?: count;
 }
 
 static DEVICE_ATTR(backupnv, S_IWUSR, NULL, mxt_backupnv_store);
@@ -1290,8 +1300,32 @@ static int mxt_initialize(struct mxt_data *data)
 	dev_info(dev, "Matrix X Size: %d Matrix Y Size: %d Object Num: %d\n",
 		 info->matrix_xsize, info->matrix_ysize, info->object_num);
 
+	error = mxt_input_dev_create(data);
+	if (error)
+		goto err_free_object_table;
+
+	error = request_threaded_irq(data->irq,
+				     NULL,
+				     mxt_interrupt,
+				     data->irqflags,
+				     client->name,
+				     data);
+	if (error) {
+		dev_err(dev, "Failed to register interrupt\n");
+		goto err_unregister_device;
+	}
+
+	error = mxt_handle_messages(data);
+	if (error)
+		goto err_free_irq;
+
 	return 0;
 
+err_free_irq:
+	free_irq(client->irq, data);
+err_unregister_device:
+	input_unregister_device(data->input_dev);
+	data->input_dev = NULL;
 err_free_object_table:
 	kfree(data->object_table);
 	data->object_table = NULL;
@@ -1321,6 +1355,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 
 	data->pdata = pdata;
 	data->irq = client->irq;
+	data->irqflags = pdata->irqflags;
 
 	mxt_calc_resolution(data);
 
@@ -1332,40 +1367,12 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		dev_info(&client->dev, "device came up in bootloader mode.\n");
 	}
 
-	error = mxt_input_dev_create(data);
-	if (error)
-		goto err_free_object;
-
-	error = request_threaded_irq(client->irq,
-				     NULL,
-				     mxt_interrupt,
-				     pdata->irqflags,
-				     client->name,
-				     data);
-	if (error) {
-		dev_err(&client->dev, "Failed to register interrupt\n");
-		goto err_unregister_device;
-	}
-
-	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
-		error = mxt_handle_messages(data);
-		if (error)
-			goto err_free_irq;
-	}
-
 	error = sysfs_create_group(&client->dev.kobj, &mxt_attr_group);
 	if (error)
 		dev_warn(&client->dev, "error creating sysfs entries.\n");
 
 	return 0;
 
-err_free_irq:
-	free_irq(client->irq, data);
-err_unregister_device:
-	input_unregister_device(data->input_dev);
-	data->input_dev = NULL;
-err_free_object:
-	kfree(data->object_table);
 err_free_mem:
 	kfree(data);
 	return error;
@@ -1377,7 +1384,8 @@ static int __devexit mxt_remove(struct i2c_client *client)
 
 	sysfs_remove_group(&client->dev.kobj, &mxt_attr_group);
 	free_irq(data->irq, data);
-	input_unregister_device(data->input_dev);
+	if (data->input_dev)
+		input_unregister_device(data->input_dev);
 	kfree(data->object_table);
 	kfree(data);
 
@@ -1390,6 +1398,9 @@ static int mxt_suspend(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct mxt_data *data = i2c_get_clientdata(client);
 	struct input_dev *input_dev = data->input_dev;
+
+	if (!data->input_dev)
+		return 0;
 
 	mutex_lock(&input_dev->mutex);
 
@@ -1406,6 +1417,9 @@ static int mxt_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct mxt_data *data = i2c_get_clientdata(client);
 	struct input_dev *input_dev = data->input_dev;
+
+	if (!data->input_dev)
+		return 0;
 
 	/* Soft reset */
 	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_RESET, 1);

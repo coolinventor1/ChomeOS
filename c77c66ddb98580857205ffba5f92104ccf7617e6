@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//5Sg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-24T12:02:48Z",
+      "side": 1,
+      "message": "This is not an actual double free, since data-\u003eobject_table is NULL\u0027ed here.  The later kfree() doesn\u0027t do anything, since it is valid to pass it NULL.",
+      "parentUuid": "AAAAKn//5Ys\u003d",
+      "revId": "c77c66ddb98580857205ffba5f92104ccf7617e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5Yo\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-04-24T09:11:18Z",
       "side": 1,
       "message": "Is it possible that mxt_initialize can return an error, yet the driver continues to function? I think that update_fw_store doesn\u0027t check the error condition, so we could get into a situation where we\u0027ve set object_table to NULL, but we may try to dereference the object table pointer elsewhere, for example in object_show, in mxt_get_object, etc...\n\nWe should check for a null object table pointer in all of those cases.",
+      "revId": "c77c66ddb98580857205ffba5f92104ccf7617e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5Rc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-24T12:02:48Z",
+      "side": 1,
+      "message": "This is already true.  That erroneous behavior is not introduced by this patch.  mxt_update_fw_store() itself frees and NULLs the object_table, and then calls mxt_initialize() without checking for errors.\n\nHowever, this patch does make it somewhat theoretically more likely, since there are now more error conditions that can kfree() and NULL the object_table.",
+      "parentUuid": "AAAAKn//5Yo\u003d",
       "revId": "c77c66ddb98580857205ffba5f92104ccf7617e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

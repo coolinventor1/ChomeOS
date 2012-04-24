@@ -719,38 +719,57 @@ static int mxt_check_reg_init(struct mxt_data *data)
 	return 0;
 }
 
-static void mxt_handle_pdata(struct mxt_data *data)
+static int mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
 	u8 voltage;
+	int ret;
 
 	/* Set touchscreen lines */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_XSIZE, pdata->x_line);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_YSIZE, pdata->y_line);
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_XSIZE, pdata->x_line);
+	if (ret)
+		return ret;
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_YSIZE, pdata->y_line);
+	if (ret)
+		return ret;
 
 	/* Set touchscreen orient */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_ORIENT, pdata->orient);
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_ORIENT, pdata->orient);
+	if (ret)
+		return ret;
 
 	/* Set touchscreen burst length */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_BLEN, pdata->blen);
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_BLEN, pdata->blen);
+	if (ret)
+		return ret;
 
 	/* Set touchscreen threshold */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_TCHTHR, pdata->threshold);
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_TCHTHR, pdata->threshold);
+	if (ret)
+		return ret;
 
 	/* Set touchscreen resolution */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_XRANGE_MSB, (pdata->x_size - 1) >> 8);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_YRANGE_LSB, (pdata->y_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
-			 MXT_TOUCH_YRANGE_MSB, (pdata->y_size - 1) >> 8);
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_XRANGE_LSB, pdata->x_size - 1);
+	if (ret)
+		return ret;
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_XRANGE_MSB, (pdata->x_size - 1) >> 8);
+	if (ret)
+		return ret;
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_YRANGE_LSB, pdata->y_size - 1);
+	if (ret)
+		return ret;
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0,
+			       MXT_TOUCH_YRANGE_MSB, (pdata->y_size - 1) >> 8);
+	if (ret)
+		return ret;
 
 	/* Set touchscreen voltage */
 	if (pdata->voltage) {
@@ -762,9 +781,13 @@ static void mxt_handle_pdata(struct mxt_data *data)
 			voltage = (pdata->voltage - MXT_VOLTAGE_DEFAULT) /
 				MXT_VOLTAGE_STEP;
 
-		mxt_write_object(data, MXT_SPT_CTECONFIG_T28, 0,
-				 MXT_CTE_VOLTAGE, voltage);
+		ret = mxt_write_object(data, MXT_SPT_CTECONFIG_T28, 0,
+				       MXT_CTE_VOLTAGE, voltage);
+		if (ret)
+			return ret;
 	}
+
+	return 0;
 }
 
 static int mxt_get_object_table(struct mxt_data *data)
@@ -784,10 +807,13 @@ static int mxt_get_object_table(struct mxt_data *data)
 	}
 
 	error = mxt_read_reg(client, MXT_OBJECT_START, sizeof(buf), buf);
-	if (error)
+	if (error) {
+		kfree(data->object_table);
+		data->object_table = NULL;
 		return error;
+	}
 
-	/* Vaild Report IDs start counting from 1. */
+	/* Valid Report IDs start counting from 1 */
 	reportid = 1;
 	for (i = 0; i < data->info.object_num; i++) {
 		struct mxt_object *object = &data->object_table[i];
@@ -1235,24 +1261,31 @@ static int mxt_initialize(struct mxt_data *data)
 	/* Check register init values */
 	error = mxt_check_reg_init(data);
 	if (error)
-		return error;
+		goto err_free_object_table;
 
-	mxt_handle_pdata(data);
+	error = mxt_handle_pdata(data);
+	if (error)
+		goto err_free_object_table;
 
 	/* Backup to memory */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-			 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
+	if (error)
+		goto err_free_object_table;
 	msleep(MXT_BACKUP_TIME);
 
 	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_RESET, 1);
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_RESET, 1);
+	if (error)
+		goto err_free_object_table;
 	msleep(MXT_RESET_TIME);
 
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,
 			     &info->matrix_xsize);
 	if (error)
-		return error;
+		goto err_free_object_table;
 
 	dev_info(dev, "Family ID: %d Variant ID: %d Major.Minor.Build: %d.%d.%d\n",
 		 info->family_id, info->variant_id, info->version >> 4,
@@ -1262,6 +1295,11 @@ static int mxt_initialize(struct mxt_data *data)
 		 info->matrix_xsize, info->matrix_ysize, info->object_num);
 
 	return 0;
+
+err_free_object_table:
+	kfree(data->object_table);
+	data->object_table = NULL;
+	return error;
 }
 
 static int __devinit mxt_probe(struct i2c_client *client,
@@ -1293,7 +1331,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
 		error = mxt_initialize(data);
 		if (error)
-			goto err_free_object;
+			goto err_free_mem;
 	} else {
 		dev_info(&client->dev, "device came up in bootloader mode.\n");
 	}
@@ -1332,6 +1370,7 @@ err_unregister_device:
 	data->input_dev = NULL;
 err_free_object:
 	kfree(data->object_table);
+err_free_mem:
 	kfree(data);
 	return error;
 }

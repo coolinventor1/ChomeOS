@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAKn//5NY\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "Need to round if \u003e1000 here.\n\nAlso wake_delay can be 0 or negative here.\n\nWith the code in thermal_zone_device_update, it can set cdev-\u003edelay_until to equal jiffies.  This would make wake_delay equal 0 here.  Or if jiffies had incremented during running, would make wake_delay negative.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5NM\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "This might be negative if cdev_delay_until was set to jiffies just before entering.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5LI\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "If you\u0027re changing behavior with temp \u003e\u003d trip not always calling set_cur_state then tweaking this to match might make sense (only call set_cur_state on transition from 1).  Although that might make startup troublesome since it wouldn\u0027t initially turn off the fan.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5PA\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 1
@@ -13,6 +64,75 @@
       "writtenOn": "2012-04-24T13:12:08Z",
       "side": 1,
       "message": "Will this ever be true? cur_state is assigned 0 on line 1121. Maybe move the assignment below, right before continue?",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5LM\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "Agreed with seanpaul on this.",
+      "parentUuid": "AAAAKn//5PA\u003d",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5LU\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "While probably safe, this breaks the old behavior of always calling set_cur_state(cdev, 1) every poll period.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5LY\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "Would a msecs_to_jiffies macro be more useful?\n\nIt might also be worth it to store fan_on_delay internally as a value in jiffies.  fan_on_delay is used \u003e90% of the time here for this math so doing the conversion in the show \u0026 store functions would be (very slightly) more efficient.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5Mw\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-24T15:07:28Z",
+      "side": 1,
+      "message": "Removing the continue here would preserve the old behavior when fan_on_delay \u003d 0 without needing to requeue the work with a time of 0.",
       "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

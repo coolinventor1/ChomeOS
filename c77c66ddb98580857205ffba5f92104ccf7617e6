@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//5Ys\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-24T09:11:18Z",
+      "side": 1,
+      "message": "I think you have a double free here on the error case. See how mxt_initialize is used in mxt_probe. Line 1326 also frees the object table.",
+      "revId": "c77c66ddb98580857205ffba5f92104ccf7617e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5Yo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-24T09:11:18Z",
+      "side": 1,
+      "message": "Is it possible that mxt_initialize can return an error, yet the driver continues to function? I think that update_fw_store doesn\u0027t check the error condition, so we could get into a situation where we\u0027ve set object_table to NULL, but we may try to dereference the object table pointer elsewhere, for example in object_show, in mxt_get_object, etc...\n\nWe should check for a null object table pointer in all of those cases.",
+      "revId": "c77c66ddb98580857205ffba5f92104ccf7617e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

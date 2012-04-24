@@ -89,6 +89,14 @@
 #define MXT_COMMAND_REPORTALL	3
 #define MXT_COMMAND_DIAGNOSTIC	5
 
+#define MXT_T6_CMD_PAGE_UP		0x01
+#define MXT_T6_CMD_PAGE_DOWN		0x02
+#define MXT_T6_CMD_DELTAS		0x10
+#define MXT_T6_CMD_REFS			0x11
+#define MXT_T6_CMD_DEVICE_ID		0x80
+#define MXT_T6_CMD_TOUCH_THRESH		0xF4
+
+
 /* MXT_GEN_POWER_T7 field */
 #define MXT_POWER_IDLEACQINT	0
 #define MXT_POWER_ACTVACQINT	1
@@ -967,9 +975,103 @@ out:
 	return ret;
 }
 
-/**
+/*
+ * Helper function for performing a T6 diagnostic command
+ */
+static int mxt_T6_diag_cmd(struct mxt_data *data, struct mxt_object *T6,
+			   u8 cmd)
+{
+	int ret;
+	u16 addr = T6->start_address + MXT_COMMAND_DIAGNOSTIC;
+
+	ret = mxt_write_reg(data->client, addr, 1, &cmd);
+	if (ret)
+		return ret;
+
+	/*
+	 * Poll T6.diag until it returns 0x00, which indicates command has
+	 * completed.
+	 */
+	while (cmd != 0) {
+		ret = mxt_read_reg(data->client, addr, 1, &cmd);
+		if (ret)
+			return ret;
+	}
+	return 0;
+}
+
+/*
+ * SysFS Helper function for reading DELTAS and REFERENCE values for T37 object
+ */
+static ssize_t mxt_T37_show(struct mxt_data *data, u8 mode, char *buf)
+{
+	struct mxt_object *T6, *T37;
+	__le16 *obuf;
+	ssize_t ret;
+	size_t i, j, count;
+	size_t num_deltas, num_pages;
+	size_t pos;
+
+	if (!data || !data->object_table)
+		return -ENODEV;
+
+	T6 = mxt_get_object(data, 6);
+	T37 = mxt_get_object(data, 37);
+	if (!T6 || T6->size < 6 || !T37 || T37->size < 3)
+		return -ENODEV;
+
+	num_deltas = data->info.matrix_xsize * data->info.matrix_ysize;
+	num_pages = DIV_ROUND_UP(num_deltas * 2, T37->size - 2);
+
+	obuf = kmalloc(GFP_KERNEL, T37->size);
+	if (!obuf)
+		return -ENOMEM;
+
+	disable_irq(data->irq);
+	pos = count = 0;
+	for (i = 0; i < num_pages; i++) {
+		u8 cmd;
+
+		/* For first page, select DeltasMode otherwise PageUp */
+		cmd = (i == 0) ? mode : MXT_T6_CMD_PAGE_UP;
+		ret = mxt_T6_diag_cmd(data, T6, cmd);
+		if (ret)
+			goto out;
+
+		ret = mxt_read_object(data, T37, 0, obuf);
+		if (ret)
+			return ret;
+
+		/*
+		 * Separate X-lines with '\n', and each val with ' '
+		 * Skip j = 0, since it holds current mode and page #
+		 *
+		 *  DELTAS are signed __le16
+		 *  REFS are __le16 offset binary with offset = 0x4000
+		 */
+		for (j = 1; j < T37->size / 2 && pos < num_deltas; j++) {
+			s16 val = obuf[j];
+			char c = (++pos % data->info.matrix_ysize == 0 ?
+				  '\n' : '\t');
+
+			if (mode == MXT_T6_CMD_REFS)
+				val -= 0x4000;
+
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "%hd%c", val, c);
+		}
+	}
+
+out:
+	kfree(obuf);
+	enable_irq(data->irq);
+	return ret ?: count;
+}
+/*
+ **************************************************************
  * sysfs interface
- **/
+ **************************************************************
+*/
 static ssize_t mxt_backupnv_store(struct device *dev,
 				  struct device_attribute *attr,
 				  const char *buf, size_t count)
@@ -1006,6 +1108,13 @@ static ssize_t mxt_calibrate_store(struct device *dev,
 	enable_irq(data->irq);
 
 	return count;
+}
+
+static ssize_t mxt_deltas_show(struct device *dev,
+			      struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	return mxt_T37_show(data, MXT_T6_CMD_DELTAS, buf);
 }
 
 static ssize_t mxt_fw_version_show(struct device *dev,
@@ -1095,6 +1204,13 @@ static ssize_t mxt_object_store(struct device *dev,
 	return count;
 }
 
+static ssize_t mxt_refs_show(struct device *dev,
+			     struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	return mxt_T37_show(data, MXT_T6_CMD_REFS, buf);
+}
+
 static ssize_t mxt_update_fw_store(struct device *dev,
 					struct device_attribute *attr,
 					const char *buf, size_t count)
@@ -1131,16 +1247,20 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 
 static DEVICE_ATTR(backupnv, S_IWUSR, NULL, mxt_backupnv_store);
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, mxt_calibrate_store);
+static DEVICE_ATTR(deltas, S_IRUGO, mxt_deltas_show, NULL);
 static DEVICE_ATTR(fw_version, S_IRUGO, mxt_fw_version_show, NULL);
 static DEVICE_ATTR(object, S_IRUGO | S_IWUSR, mxt_object_show,
 		   mxt_object_store);
+static DEVICE_ATTR(refs, S_IRUGO, mxt_refs_show, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 
 static struct attribute *mxt_attrs[] = {
 	&dev_attr_backupnv.attr,
 	&dev_attr_calibrate.attr,
+	&dev_attr_deltas.attr,
 	&dev_attr_fw_version.attr,
 	&dev_attr_object.attr,
+	&dev_attr_refs.attr,
 	&dev_attr_update_fw.attr,
 	NULL
 };

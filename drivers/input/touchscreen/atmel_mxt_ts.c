@@ -957,18 +957,53 @@ static int mxt_get_object_table(struct mxt_data *data)
 	return 0;
 }
 
-static void mxt_calc_resolution(struct mxt_data *data)
+static int mxt_calc_resolution(struct mxt_data *data)
 {
-	unsigned int max_x = data->pdata->x_size - 1;
-	unsigned int max_y = data->pdata->y_size - 1;
+	struct i2c_client *client = data->client;
+	u8 orient;
+	u8 x_lsb, x_msb, y_lsb, y_msb;
+	unsigned int max_x, max_y;
+	int ret;
 
-	if (data->pdata->orient & MXT_XY_SWITCH) {
+	struct mxt_object *T9 = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
+	if (T9 == NULL)
+		return -EINVAL;
+
+	/* Set touchscreen resolution */
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_LSB,
+				1, &x_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_MSB,
+				1, &x_msb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_LSB,
+				1, &y_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_MSB,
+				1, &y_msb);
+	if (ret)
+		return ret;
+
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_ORIENT,
+				1, &orient);
+	if (ret)
+		return ret;
+
+	max_x = (x_msb << 8) | x_lsb;
+	max_y = (y_msb << 8) | y_lsb;
+
+	if (orient & MXT_XY_SWITCH) {
 		data->max_x = max_y;
 		data->max_y = max_x;
 	} else {
 		data->max_x = max_x;
 		data->max_y = max_y;
 	}
+
+	return 0;
 }
 
 /*
@@ -1453,44 +1488,15 @@ static ssize_t mxt_update_config_store(struct device *dev,
 	struct mxt_data *data = dev_get_drvdata(dev);
 	ssize_t error;
 
-	disable_irq(data->irq);
-
-	error = mxt_load_config(data, MXT_CONFIG_NAME);
-	if (error)
-		dev_err(dev, "The config update failed (%zd)\n", error);
-	else
-		dev_dbg(dev, "The config update succeeded\n");
-
-	/* Backup nvram */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		goto err;
-	msleep(MXT_BACKUP_TIME);
-
-	/* Reset device */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		goto err;
-	msleep(MXT_RESET_TIME);
-
-	/* Re-calibration */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_CALIBRATE, 1);
-	if (error)
-		goto err;
-	msleep(MXT_CAL_TIME);
-
-	/* Clear message buffer */
-	error = mxt_handle_messages(data);
-	if (error)
-		goto err;
-
-	mxt_initialize(data);
-
-err:
-	enable_irq(data->irq);
+	if (data->input_dev) {
+		disable_irq(data->irq);
+		free_irq(data->irq, data);
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+		kfree(data->object_table);
+		data->object_table = NULL;
+	}
+	error = mxt_initialize(data);
 	return error ?: count;
 }
 
@@ -1665,14 +1671,23 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	/* Check register init values */
-	error = mxt_check_reg_init(data);
-	if (error)
-		goto err_free_object_table;
+	if (data->pdata && data->pdata->config_file) {
+		dev_info(dev, "Loading config from file, skipping pdata config\n");
+		error = mxt_load_config(data, data->pdata->config_file);
+		if (error)
+			goto err_free_object_table;
+	} else {
+		dev_info(dev, "Config device from pdata\n");
 
-	error = mxt_handle_pdata(data);
-	if (error)
-		goto err_free_object_table;
+		/* Check register init values */
+		error = mxt_check_reg_init(data);
+		if (error)
+			goto err_free_object_table;
+
+		error = mxt_handle_pdata(data);
+		if (error)
+			goto err_free_object_table;
+	}
 
 	/* Backup to memory */
 	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
@@ -1688,6 +1703,13 @@ static int mxt_initialize(struct mxt_data *data)
 		goto err_free_object_table;
 	msleep(MXT_RESET_TIME);
 
+	/* Calibration */
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_CALIBRATE, 1);
+	if (error)
+		goto err_free_object_table;
+	msleep(MXT_CAL_TIME);
+
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,
 			     &info->matrix_xsize);
@@ -1700,6 +1722,10 @@ static int mxt_initialize(struct mxt_data *data)
 
 	dev_info(dev, "Matrix X Size: %d Matrix Y Size: %d Object Num: %d\n",
 		 info->matrix_xsize, info->matrix_ysize, info->object_num);
+
+	error = mxt_calc_resolution(data);
+	if (error)
+		goto err_free_object_table;
 
 	error = mxt_input_dev_create(data);
 	if (error)
@@ -1757,8 +1783,6 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	data->pdata = pdata;
 	data->irq = client->irq;
 	data->irqflags = pdata->irqflags;
-
-	mxt_calc_resolution(data);
 
 	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
 		error = mxt_initialize(data);

@@ -29,6 +29,7 @@
 struct mxt_platform_data {
 	const u8 *config;
 	size_t config_length;
+	const char *config_file;
 
 	unsigned int x_line;
 	unsigned int y_line;

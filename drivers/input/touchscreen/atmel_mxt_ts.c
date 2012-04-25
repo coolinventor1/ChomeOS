@@ -1264,6 +1264,10 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		dev_info(&client->dev, "device came up in bootloader mode.\n");
 	}
 
+	error = input_register_device(input_dev);
+	if (error)
+		goto err_free_object;
+
 	error = request_threaded_irq(client->irq,
 				     NULL,
 				     mxt_interrupt,
@@ -1280,10 +1284,6 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		if (error)
 			goto err_free_irq;
 	}
-
-	error = input_register_device(input_dev);
-	if (error)
-		goto err_free_irq;
 
 	error = sysfs_create_group(&client->dev.kobj, &mxt_attr_group);
 	if (error)

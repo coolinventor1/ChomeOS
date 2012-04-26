@@ -11,6 +11,7 @@
  *
  */
 
+#include <linux/completion.h>
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -265,6 +266,10 @@ struct mxt_data {
 	struct mxt_info info;
 	bool is_tp;
 
+	/* for fw update in bootloader */
+	bool in_bootloader;
+	struct completion bl_completion;
+
 	unsigned int irq;
 	unsigned int max_x;
 	unsigned int max_y;
@@ -363,19 +368,42 @@ static void mxt_dump_message(struct device *dev,
 		message->message[5], message->message[6]);
 }
 
-static int mxt_check_bootloader(struct i2c_client *client,
-				     unsigned int state)
+static int mxt_check_bootloader(struct mxt_data *data, unsigned int state)
 {
+	struct i2c_client *client = data->client;
+	struct completion *comp = &data->bl_completion;
+	unsigned long timeout = 300 * HZ / 1000;
+	int count;
 	u8 val;
+	long ret;
 
 recheck:
-	if (i2c_master_recv(client, &val, 1) != 1) {
-		dev_err(&client->dev, "%s: i2c recv failed\n", __func__);
-		return -EIO;
+	/*
+	 * In application update mode, the interrupt
+	 * line signals state transitions. We must wait for the
+	 * CHG assertion before reading the status byte.
+	 * Once the status byte has been read, the line is deasserted.
+	 */
+	ret = wait_for_completion_interruptible_timeout(comp, timeout);
+	if (ret < 0) {
+		dev_err(&client->dev, "Update interrupted.\n");
+		return -EINTR;
+	} else if (ret == 0) {
+		dev_err(&client->dev, "Update timed out.\n");
+		return -ETIMEDOUT;
+	}
+
+	count = i2c_master_recv(client, &val, 1);
+	if (count != 1) {
+		dev_err(&client->dev, "%s: i2c recv failed. error = %d\n",
+			__func__, count);
+		return count < 0  ? count : -EIO;
 	}
 
 	switch (state) {
 	case MXT_WAITING_BOOTLOAD_CMD:
+		dev_info(&client->dev, "bootloader version: %d\n",
+			 val & MXT_BOOT_STATUS_MASK);
 	case MXT_WAITING_FRAME_DATA:
 		val &= ~MXT_BOOT_STATUS_MASK;
 		break;
@@ -680,7 +708,14 @@ static int mxt_handle_messages(struct mxt_data *data)
 
 static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 {
-	mxt_handle_messages(dev_id);
+	struct mxt_data *data = (struct mxt_data *)dev_id;
+
+	if (data->in_bootloader) {
+		/* bootloader state transition completion */
+		complete(&data->bl_completion);
+	} else {
+		mxt_handle_messages(data);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -862,14 +897,17 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		return ret;
 	}
 
+	data->in_bootloader = true;
 	if (client->addr == MXT_BOOT_LOW || client->addr == MXT_BOOT_HIGH) {
 		/* already in bootloader mode. */
 		goto bootloader_ready;
 	}
 
 	/* Change to the bootloader mode */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-			 MXT_COMMAND_RESET, MXT_BOOT_VALUE);
+	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			       MXT_COMMAND_RESET, MXT_BOOT_VALUE);
+	if (ret)
+		goto out;
 	msleep(MXT_RESET_TIME);
 
 	/* Change to slave address of bootloader */
@@ -879,7 +917,9 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		client->addr = MXT_BOOT_HIGH;
 
 bootloader_ready:
-	ret = mxt_check_bootloader(client, MXT_WAITING_BOOTLOAD_CMD);
+	INIT_COMPLETION(data->bl_completion);
+	enable_irq(client->irq);
+	ret = mxt_check_bootloader(data, MXT_WAITING_BOOTLOAD_CMD);
 	if (ret)
 		goto out;
 
@@ -887,8 +927,7 @@ bootloader_ready:
 	mxt_unlock_bootloader(client);
 
 	while (pos < fw->size) {
-		ret = mxt_check_bootloader(client,
-						MXT_WAITING_FRAME_DATA);
+		ret = mxt_check_bootloader(data, MXT_WAITING_FRAME_DATA);
 		if (ret)
 			goto out;
 
@@ -902,19 +941,18 @@ bootloader_ready:
 		/* Write one frame to device */
 		mxt_fw_write(client, fw->data + pos, frame_size);
 
-		ret = mxt_check_bootloader(client,
-						MXT_FRAME_CRC_PASS);
+		ret = mxt_check_bootloader(data, MXT_FRAME_CRC_PASS);
 		if (ret)
 			goto out;
 
 		pos += frame_size;
-
 		dev_dbg(dev, "Updated %d bytes / %zd bytes\n", pos, fw->size);
 	}
 
 out:
+	disable_irq(client->irq);
 	release_firmware(fw);
-
+	data->in_bootloader = false;
 	/* Change to slave address of application */
 	if (client->addr == MXT_BOOT_LOW)
 		client->addr = MXT_APP_LOW;
@@ -1272,12 +1310,15 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	i2c_set_clientdata(client, data);
 
 	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
+		data->in_bootloader = false;
 		error = mxt_initialize(data);
 		if (error)
 			goto err_free_object;
 	} else {
 		dev_info(&client->dev, "device came up in bootloader mode.\n");
+		data->in_bootloader = true;
 	}
+	init_completion(&data->bl_completion);
 
 	error = request_threaded_irq(client->irq,
 				     NULL,

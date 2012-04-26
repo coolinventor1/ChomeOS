@@ -889,23 +889,6 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		return ret;
 	}
 
-	if (client->addr == MXT_BOOT_LOW || client->addr == MXT_BOOT_HIGH) {
-		/* already in bootloader mode. */
-		goto bootloader_ready;
-	}
-
-	/* Change to the bootloader mode */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-			 MXT_COMMAND_RESET, MXT_BOOT_VALUE);
-	msleep(MXT_RESET_TIME);
-
-	/* Change to slave address of bootloader */
-	if (client->addr == MXT_APP_LOW)
-		client->addr = MXT_BOOT_LOW;
-	else
-		client->addr = MXT_BOOT_HIGH;
-
-bootloader_ready:
 	/*
 	 * We are now committed to a firmware update, so clear the old device
 	 * state.  It will get reinitialized after firmware update is
@@ -916,10 +899,29 @@ bootloader_ready:
 		free_irq(client->irq, data);
 		input_unregister_device(data->input_dev);
 		data->input_dev = NULL;
-		kfree(data->object_table);
-		data->object_table = NULL;
 	}
 
+
+	if (client->addr == MXT_BOOT_LOW || client->addr == MXT_BOOT_HIGH) {
+		/* already in bootloader mode. */
+		goto bootloader_ready;
+	}
+
+	/* Change to the bootloader mode */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			 MXT_COMMAND_RESET, MXT_BOOT_VALUE);
+	msleep(MXT_RESET_TIME);
+
+	kfree(data->object_table);
+	data->object_table = NULL;
+
+	/* Change to slave address of bootloader */
+	if (client->addr == MXT_APP_LOW)
+		client->addr = MXT_BOOT_LOW;
+	else
+		client->addr = MXT_BOOT_HIGH;
+
+bootloader_ready:
 	ret = mxt_check_bootloader(client, MXT_WAITING_BOOTLOAD_CMD);
 	if (ret)
 		goto out;

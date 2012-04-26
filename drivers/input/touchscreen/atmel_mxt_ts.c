@@ -40,7 +40,6 @@
 #define MXT_FW_NAME		"maxtouch.fw"
 
 /* Configuration Data */
-#define MXT_CONFIG_NAME		"maxtouch.cfg"
 #define MXT_CONFIG_VERSION	"OBP_RAW V1"
 
 /* Registers */
@@ -236,19 +235,6 @@
 
 /* For CMT (must match XRANGE/YRANGE as defined in board config */
 #define MXT_PIXELS_PER_MM	20
-
-struct mxt_cfg_file_hdr {
-	bool valid;
-	u32 info_crc;
-	u32 cfg_crc;
-};
-
-struct mxt_cfg_file_line {
-	struct list_head list;
-	u16 addr;
-	u8 size;
-	u8 *content;
-};
 
 struct mxt_info {
 	u8 family_id;
@@ -961,203 +947,161 @@ static int mxt_get_object_table(struct mxt_data *data)
 	return 0;
 }
 
-static void mxt_calc_resolution(struct mxt_data *data)
+static int mxt_calc_resolution(struct mxt_data *data)
 {
-	unsigned int max_x = data->pdata->x_size - 1;
-	unsigned int max_y = data->pdata->y_size - 1;
+	struct i2c_client *client = data->client;
+	u8 orient;
+	u8 x_lsb, x_msb, y_lsb, y_msb;
+	unsigned int max_x, max_y;
+	int ret;
 
-	if (data->pdata->orient & MXT_XY_SWITCH) {
+	struct mxt_object *T9 = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
+	if (T9 == NULL)
+		return -EINVAL;
+
+	/* Set touchscreen resolution */
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_LSB,
+				1, &x_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_MSB,
+				1, &x_msb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_LSB,
+				1, &y_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_MSB,
+				1, &y_msb);
+	if (ret)
+		return ret;
+
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_ORIENT,
+				1, &orient);
+	if (ret)
+		return ret;
+
+	max_x = (x_msb << 8) | x_lsb;
+	max_y = (y_msb << 8) | y_lsb;
+
+	if (orient & MXT_XY_SWITCH) {
 		data->max_x = max_y;
 		data->max_y = max_x;
 	} else {
 		data->max_x = max_x;
 		data->max_y = max_y;
 	}
+
+	return 0;
 }
 
 /*
- * Atmel Raw Config File Format
+ * Atmel Binary Config File Format
  *
- * The first four lines of the raw config file contain:
- *  1) Version
- *  2) Chip ID Information (first 7 bytes of device memory)
- *  3) Chip Information Block 24-bit CRC Checksum
- *  4) Chip Configuration 24-bit CRC Checksum
+ * Config Header:
+ *  1) Version: <SIZE> <VERSION>
+ *     <SIZE> - 1 byte
+ *     <VERSION> - array of <SIZE> 1-byte data
+ *  2) Chip ID Information - first 7 bytes of device memory
+ *  3) Chip Information Block 24-bit CRC Checksum - 3 bytes
+ *  4) Chip Configuration 24-bit CRC Checksum - 3 bytes
  *
- * The rest of the file consists of one line per object instance:
- *   <TYPE> <INSTANCE> <SIZE> <CONTENTS>
+ * Config Body
+ *  <TYPE> <INSTANCE> <SIZE> <CONTENTS>
  *
- *  <TYPE> - 2-byte object type as hex
- *  <INSTANCE> - 2-byte object instance number as hex
- *  <SIZE> - 2-byte object size as hex
- *  <CONTENTS> - array of <SIZE> 1-byte hex values
+ *  <TYPE> - 2-byte object type
+ *  <INSTANCE> - 2-byte object instance number
+ *  <SIZE> - 2-byte object size
+ *  <CONTENTS> - array of <SIZE> 1-byte data
  */
-static int mxt_cfg_verify_hdr(struct mxt_data *data, char **config)
+static int mxt_cfg_verify_hdr(struct mxt_data *data, const u8 *config)
 {
 	struct i2c_client *client = data->client;
 	struct device *dev = &client->dev;
-	struct mxt_info info;
-	char *token;
-	int ret = 0;
 	u32 crc;
+	int version_len = *config++;
+	char version[version_len + 1];
 
-	/* Process the first four lines of the file*/
 	/* 1) Version */
-	token = strsep(config, "\n");
-	dev_info(dev, "Config File: Version = %s\n", token ?: "<null>");
-	if (!token ||
-	    strncmp(token, MXT_CONFIG_VERSION, strlen(MXT_CONFIG_VERSION))) {
+	memcpy(version, config, version_len);
+	version[version_len] = '\0';
+	dev_info(dev, "Config File: Version = %s\n", version);
+	if (strncmp(version, MXT_CONFIG_VERSION, version_len)) {
 		dev_err(dev, "Invalid config file: Bad Version\n");
 		return -EINVAL;
 	}
+	config += version_len;
 
 	/* 2) Chip ID */
-	token = strsep(config, "\n");
-	if (!token) {
-		dev_err(dev, "Invalid config file: No Chip ID\n");
-		return -EINVAL;
-	}
-	ret = sscanf(token, "%hhx %hhx %hhx %hhx %hhx %hhx %hhx",
-		     &info.family_id, &info.variant_id,
-		     &info.version, &info.build, &info.matrix_xsize,
-		     &info.matrix_ysize, &info.object_num);
 	dev_info(dev, "Config File: Chip ID = %02x %02x %02x %02x %02x %02x %02x\n",
-		info.family_id, info.variant_id, info.version, info.build,
-		info.matrix_xsize, info.matrix_ysize, info.object_num);
-	if (ret != 7 ||
-	    info.family_id != data->info.family_id ||
-	    info.variant_id != data->info.variant_id ||
-	    info.version != data->info.version ||
-	    info.build != data->info.build ||
-	    info.matrix_xsize != data->info.matrix_xsize ||
-	    info.matrix_ysize != data->info.matrix_ysize ||
-	    info.object_num != data->info.object_num) {
+		config[0], config[1], config[2], config[3], config[4], config[5],
+		config[6]);
+	if (config[0] != data->info.family_id ||
+		config[1] != data->info.variant_id ||
+		config[2] != data->info.version ||
+		config[3] != data->info.build ||
+		config[4] != data->info.matrix_xsize ||
+		config[5] != data->info.matrix_ysize ||
+		config[6] != data->info.object_num) {
 		dev_err(dev, "Invalid config file: Bad Chip ID\n");
 		return -EINVAL;
 	}
+	config += 7;
 
 	/* 3) Info Block CRC */
-	token = strsep(config, "\n");
-	if (!token) {
-		dev_err(dev, "Invalid config file: No Info Block CRC\n");
-		return -EINVAL;
-	}
-	ret = sscanf(token, "%x", &crc);
+	crc = (config[0] << 16) | (config[1] << 8) | config[2];
 	dev_info(dev, "Config File: Info Block CRC = %06x\n", crc);
-	if (ret != 1 || crc != data->info_csum) {
+	if (crc != data->info_csum) {
 		dev_err(dev, "Invalid config file: Bad Info Block CRC\n");
 		return -EINVAL;
 	}
+	config += 3;
 
 	/* 4) Config CRC */
 	/*
 	 * Parse but don't verify against current config;
 	 * TODO: Verify against CRC of rest of file?
 	 */
-	token = strsep(config, "\n");
-	if (!token) {
-		dev_err(dev, "Invalid config file: No Config CRC\n");
-		return -EINVAL;
-	}
-	ret = sscanf(token, "%x", &crc);
+	crc = (config[0] << 16) | (config[1] << 8) | config[2];
 	dev_info(dev, "Config File: Config CRC = %06x\n", crc);
-	if (ret != 1) {
-		dev_err(dev, "Invalid config file: Bad Config CRC\n");
-		return -EINVAL;
-	}
 
 	return 0;
 }
 
-static int mxt_cfg_proc_line(struct mxt_data *data, const char *line,
-			     struct list_head *cfg_list)
-{
-	int ret;
-	u16 type, instance, size;
-	int len;
-	struct mxt_cfg_file_line *cfg_line;
-	struct mxt_object *object;
-	u8 *content;
-	size_t i;
-
-	ret = sscanf(line, "%hx %hx %hx%n", &type, &instance, &size, &len);
-	/* Skip unparseable lines */
-	if (ret < 3)
-		return 0;
-	/* Only support 1-byte types */
-	if (type > 0xff)
-		return -EINVAL;
-
-	/* Supplied object MUST be a valid instance and match object size */
-	object = mxt_get_object(data, type);
-	if (!object || instance > object->instances || size != object->size)
-		return -EINVAL;
-
-	content = kmalloc(size, GFP_KERNEL);
-	if (!content)
-		return -ENOMEM;
-
-	for (i = 0; i < size; i++) {
-		line += len;
-		ret = sscanf(line, "%hhx%n", &content[i], &len);
-		if (ret < 1) {
-			ret = -EINVAL;
-			goto free_content;
-		}
-	}
-
-	cfg_line = kzalloc(sizeof(*cfg_line), GFP_KERNEL);
-	if (!cfg_line) {
-		ret = -ENOMEM;
-		goto free_content;
-	}
-	INIT_LIST_HEAD(&cfg_line->list);
-	cfg_line->addr = object->start_address + instance * object->size;
-	cfg_line->size = object->size;
-	cfg_line->content = content;
-	list_add_tail(&cfg_line->list, cfg_list);
-
-	return 0;
-
-free_content:
-	kfree(content);
-	return ret;
-}
-
-static int mxt_cfg_proc_data(struct mxt_data *data, char **config)
+static int mxt_cfg_proc_data(struct mxt_data *data, const u8 *config, int config_size)
 {
 	struct i2c_client *client = data->client;
 	struct device *dev = &client->dev;
-	char *line;
+	u16 type, instance, size, addr;
 	int ret = 0;
-	struct list_head cfg_lines;
-	struct mxt_cfg_file_line *cfg_line, *cfg_line_tmp;
+	struct mxt_object *object;
+	const u8 *config_end = config + config_size;
 
-	INIT_LIST_HEAD(&cfg_lines);
+	while(config < config_end) {
+		type = (config[0] << 8) | config[1];
+		instance = (config[2] << 8) | config[3];
+		size = (config[4] << 8) | config[5];
 
-	while ((line = strsep(config, "\n"))) {
-		ret = mxt_cfg_proc_line(data, line, &cfg_lines);
-		if (ret < 0)
-			goto free_objects;
-	}
+		/* Only support 1-byte types */
+		if (type > 0xff)
+			return -EINVAL;
 
-	list_for_each_entry(cfg_line, &cfg_lines, list) {
-		dev_info(dev, "Addr = %u Size = %u\n",
-			 cfg_line->addr, cfg_line->size);
+		/* Supplied object MUST be a valid instance and match object size */
+		object = mxt_get_object(data, type);
+		if (!object || instance > object->instances || size != object->size)
+			return -EINVAL;
+
+		config += 6;
+		addr = object->start_address + instance * size;
+		dev_info(dev, "Addr = %u Size = %u\n", addr, size);
 		print_hex_dump(KERN_INFO, "atmel_mxt_ts: ", DUMP_PREFIX_OFFSET,
-			       16, 1, cfg_line->content, cfg_line->size, false);
+					16, 1, config, size, false);
 
-		ret = mxt_write_reg(client, cfg_line->addr, cfg_line->size,
-				    cfg_line->content);
+		ret = mxt_write_reg(client, addr, size, config);
 		if (ret)
-			break;
-	}
-
-free_objects:
-	list_for_each_entry_safe(cfg_line, cfg_line_tmp, &cfg_lines, list) {
-		list_del(&cfg_line->list);
-		kfree(cfg_line->content);
-		kfree(cfg_line);
+			return ret;
+		config += size;
 	}
 	return ret;
 }
@@ -1168,8 +1112,7 @@ static int mxt_load_config(struct mxt_data *data, const char *fn)
 	struct device *dev = &client->dev;
 	const struct firmware *fw = NULL;
 	int ret;
-	char *cfg_copy = NULL;
-	char *running;
+	int hdr_size;
 
 	ret = request_firmware(&fw, fn, dev);
 	if (ret) {
@@ -1179,29 +1122,25 @@ static int mxt_load_config(struct mxt_data *data, const char *fn)
 
 	dev_info(dev, "Using config file %s (size = %zu)\n", fn, fw->size);
 
-	/* Make a mutable, '\0'-terminated copy of the config file */
-	cfg_copy = kmalloc(fw->size + 1, GFP_KERNEL);
-	if (!cfg_copy) {
-		ret = -ENOMEM;
-		goto err_alloc_copy;
+	hdr_size = 1 + fw->data[0] + 6 + 7;
+	if (fw->size < hdr_size) {
+	dev_err(dev, "Config data size is wrong\n");
+		goto err_cfg;
 	}
-	memcpy(cfg_copy, fw->data, fw->size);
-	cfg_copy[fw->size] = '\0';
 
-	/* Verify config file header (after which running points to data) */
-	running = cfg_copy;
-	ret = mxt_cfg_verify_hdr(data, &running);
+	/* Verify config file header */
+	ret = mxt_cfg_verify_hdr(data, fw->data);
 	if (ret)
-		goto free_cfg_copy;
+		goto err_cfg;
+
 	/* Write configuration */
-	ret = mxt_cfg_proc_data(data, &running);
+	ret = mxt_cfg_proc_data(data, fw->data + hdr_size, fw->size - hdr_size);
 	if (ret) {
 		dev_err(dev, "Error parsing config file (%d)\n", ret);
-		goto free_cfg_copy;
+		goto err_cfg;
 	}
-free_cfg_copy:
-	kfree(cfg_copy);
-err_alloc_copy:
+
+err_cfg:
 	release_firmware(fw);
 	return ret;
 }
@@ -1455,44 +1394,15 @@ static ssize_t mxt_update_config_store(struct device *dev,
 	struct mxt_data *data = dev_get_drvdata(dev);
 	ssize_t error;
 
-	disable_irq(data->irq);
-
-	error = mxt_load_config(data, MXT_CONFIG_NAME);
-	if (error)
-		dev_err(dev, "The config update failed (%zd)\n", error);
-	else
-		dev_dbg(dev, "The config update succeeded\n");
-
-	/* Backup nvram */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		goto err;
-	msleep(MXT_BACKUP_TIME);
-
-	/* Reset device */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		goto err;
-	msleep(MXT_RESET_TIME);
-
-	/* Re-calibration */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_CALIBRATE, 1);
-	if (error)
-		goto err;
-	msleep(MXT_CAL_TIME);
-
-	/* Clear message buffer */
-	error = mxt_handle_messages(data);
-	if (error)
-		goto err;
-
-	mxt_initialize(data);
-
-err:
-	enable_irq(data->irq);
+	if (data->input_dev) {
+		disable_irq(data->irq);
+		free_irq(data->irq, data);
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+		kfree(data->object_table);
+		data->object_table = NULL;
+	}
+	error = mxt_initialize(data);
 	return error ?: count;
 }
 
@@ -1667,14 +1577,23 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	/* Check register init values */
-	error = mxt_check_reg_init(data);
-	if (error)
-		goto err_free_object_table;
+	if (data->pdata && data->pdata->config_file) {
+		dev_info(dev, "Loading config from file, skipping pdata config\n");
+		error = mxt_load_config(data, data->pdata->config_file);
+		if (error)
+			goto err_free_object_table;
+	} else {
+		dev_info(dev, "Config device from pdata\n");
 
-	error = mxt_handle_pdata(data);
-	if (error)
-		goto err_free_object_table;
+		/* Check register init values */
+		error = mxt_check_reg_init(data);
+		if (error)
+			goto err_free_object_table;
+
+		error = mxt_handle_pdata(data);
+		if (error)
+			goto err_free_object_table;
+	}
 
 	/* Backup to memory */
 	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
@@ -1690,6 +1609,13 @@ static int mxt_initialize(struct mxt_data *data)
 		goto err_free_object_table;
 	msleep(MXT_RESET_TIME);
 
+	/* Calibration */
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_CALIBRATE, 1);
+	if (error)
+		goto err_free_object_table;
+	msleep(MXT_CAL_TIME);
+
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,
 			     &info->matrix_xsize);
@@ -1702,6 +1628,10 @@ static int mxt_initialize(struct mxt_data *data)
 
 	dev_info(dev, "Matrix X Size: %d Matrix Y Size: %d Object Num: %d\n",
 		 info->matrix_xsize, info->matrix_ysize, info->object_num);
+
+	error = mxt_calc_resolution(data);
+	if (error)
+		goto err_free_object_table;
 
 	error = mxt_input_dev_create(data);
 	if (error)
@@ -1759,8 +1689,6 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	data->pdata = pdata;
 	data->irq = client->irq;
 	data->irqflags = pdata->irqflags;
-
-	mxt_calc_resolution(data);
 
 	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
 		error = mxt_initialize(data);

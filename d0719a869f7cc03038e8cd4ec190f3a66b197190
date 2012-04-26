@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//2W8\u003d",
+        "filename": "sound/pci/hda/patch_sigmatel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4189,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-04-26T20:10:07Z",
+      "side": 1,
+      "message": "I wonder why not\n\n  return type",
+      "revId": "d0719a869f7cc03038e8cd4ec190f3a66b197190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//2Yg\u003d",
+        "filename": "sound/pci/hda/patch_sigmatel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4208,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-04-26T20:10:07Z",
+      "side": 1,
+      "message": "Can\u0027t this line be removed and instead\n\n  snd_hda_jack_detect_enable(codec, nid, type);",
+      "revId": "d0719a869f7cc03038e8cd4ec190f3a66b197190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

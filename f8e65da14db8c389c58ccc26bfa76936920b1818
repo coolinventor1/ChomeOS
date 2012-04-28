@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//5Hc\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "I\u0027ll shuffle things around here.",
+      "parentUuid": "AAAAKn//5NY\u003d",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5NM\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2012-04-24T15:07:28Z",
       "side": 1,
       "message": "If you\u0027re changing behavior with temp \u003e\u003d trip not always calling set_cur_state then tweaking this to match might make sense (only call set_cur_state on transition from 1).  Although that might make startup troublesome since it wouldn\u0027t initially turn off the fan.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5IM\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "Please elaborate. I don\u0027t follow. If the temp is below trip, the fan will be turned off. If it\u0027s above trip, then it will be turned on. The first time through on boot, cur_state will be 0 and thus we\u0027ll take the full path through in either case.\n\nIf fans are already running with temp above trip and we\u0027re coming through the first time, we\u0027ll have a 2-second delay until we request them on, but we\u0027re not clearing them before so they should just keep running during those two seconds.",
+      "parentUuid": "AAAAKn//5LI\u003d",
       "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//5II\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "Good catch, yes. The condition was hard to test. Fixing.",
+      "parentUuid": "AAAAKn//5PA\u003d",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5LU\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 1
@@ -99,6 +153,24 @@
       "writtenOn": "2012-04-24T15:07:28Z",
       "side": 1,
       "message": "While probably safe, this breaks the old behavior of always calling set_cur_state(cdev, 1) every poll period.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5IE\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "I don\u0027t think that behavior was intentional, it was just done due to the lack of state tracking in this driver. I can add it back if we hear of regressions in fan behavior upstream, or get similar comments there.",
+      "parentUuid": "AAAAKn//5LU\u003d",
       "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//5H4\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "msecs_to_jiffies would just obfuscate the code here, IMHO. The indentation level is already well past the red flag stage.\n\nI tried moving it over to jiffies but it didn\u0027t really help code clarity so I left it as it is.",
+      "parentUuid": "AAAAKn//5LY\u003d",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5Mw\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 1
@@ -133,6 +223,24 @@
       "writtenOn": "2012-04-24T15:07:28Z",
       "side": 1,
       "message": "Removing the continue here would preserve the old behavior when fan_on_delay \u003d 0 without needing to requeue the work with a time of 0.",
+      "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5H8\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:42:45Z",
+      "side": 1,
+      "message": "Agreed, but only if the test is changed to be time_after_eq(). Changed.",
+      "parentUuid": "AAAAKn//5Mw\u003d",
       "revId": "f8e65da14db8c389c58ccc26bfa76936920b1818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

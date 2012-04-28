@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//0Jo\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:40:29Z",
+      "side": 1,
+      "message": "This is looking a bit awkward. Jiffies makes the math much clearer. And take a look at time_before / time_after in include/linux/jiffies.h, it is clearly written to handle the wraps in question.\n\nI think that\u0027s the only delta between mine and your version now, and I prefer to go with jiffies unless you can reproduce the bug you had. I suspect it might have had to do with unintentional type promition and/or some signed type differences -- sticking to unsigned long the whole way should take care of all of it.",
+      "revId": "884b0c48f945038dd9648cc1b326eeae2b0e24c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//0Jk\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-28T17:40:29Z",
+      "side": 1,
+      "message": "See how I handled the delay by modifying the variable and having just one call site to queue_delayed_work(). That\u0027s a pretty good cleanup, so I\u0027d prefer to keep it.",
+      "revId": "884b0c48f945038dd9648cc1b326eeae2b0e24c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

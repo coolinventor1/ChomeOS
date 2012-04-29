@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//0Hk\u003d",
+        "filename": "include/linux/kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-29T04:19:06Z",
+      "side": 1,
+      "message": "Tiny nit: return type and function name/parameters are on the same line in linux",
+      "revId": "193d0bd55e8cf8b6f7ec6732945c7e5f31fa26dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//0Ho\u003d",
+        "filename": "kernel/trace/trace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-04-29T04:19:06Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to export these new symbols since they\u0027re not used by any modules.",
+      "revId": "193d0bd55e8cf8b6f7ec6732945c7e5f31fa26dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

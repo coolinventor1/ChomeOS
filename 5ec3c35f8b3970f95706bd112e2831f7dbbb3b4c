@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//zPg\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-04-30T21:49:35Z",
+      "side": 1,
+      "message": "You should use time_after instead of - here (since this will always be \u003e 0).",
+      "revId": "5ec3c35f8b3970f95706bd112e2831f7dbbb3b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//zpY\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 8

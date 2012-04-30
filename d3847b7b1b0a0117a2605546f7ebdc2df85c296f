@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//zD0\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-04-30T23:39:17Z",
+      "side": 1,
+      "message": "Argh. I still don\u0027t like this.  While not fatal, if we do hit a race condition it means we\u0027ll wait a whole poll period before turning the fan on.\n\nAlthough I honestly expect this to be really rare - the temperature check code would have to have entered with a cdev-\u003edelay_until ~1 jiffy after the current time. And then two jiffies would need to pass from that point (\u003e\u003d vs \u003e).  At least this way we don\u0027t accidentally pass 0 or a wrapped number to queue_delayed_work",
+      "revId": "d3847b7b1b0a0117a2605546f7ebdc2df85c296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

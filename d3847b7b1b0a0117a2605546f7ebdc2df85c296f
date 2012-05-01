@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//y4k\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-01T05:39:03Z",
+      "side": 1,
+      "message": "You mean delay \u003d max_t(long, delay, 1) at the end of the function?\n\nFor that to work delay has to be signed as what would be a negative value will be greater than 1.\n\nHowever if we make delay signed I\u0027m worried it won\u0027t work properly with jiffies.",
+      "parentUuid": "AAAAKn//y8Q\u003d",
+      "revId": "d3847b7b1b0a0117a2605546f7ebdc2df85c296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//y8M\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 9
@@ -48,6 +66,24 @@
       "writtenOn": "2012-05-01T03:49:53Z",
       "side": 1,
       "message": "Just check for too large values in the sysfs write function instead, and return -EINVAL when they\u0027re being requested. That removes the need for the whole else clause.",
+      "revId": "d3847b7b1b0a0117a2605546f7ebdc2df85c296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//y4g\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-01T05:39:03Z",
+      "side": 1,
+      "message": "Yah, that simplifies this enough and since this never existed putting a limit on it doesn\u0027t hurt.\n\nsnanda  - if you\u0027re still reading this.  For a cap I\u0027m thinking either 2x poll period or 30 seconds.  Thoughts?",
+      "parentUuid": "AAAAKn//y8M\u003d",
       "revId": "d3847b7b1b0a0117a2605546f7ebdc2df85c296f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

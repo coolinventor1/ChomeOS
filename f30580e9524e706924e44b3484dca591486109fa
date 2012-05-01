@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//yzA\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-01T15:46:11Z",
+      "side": 1,
+      "message": "Divide polling delay, otherwise there\u0027s a window where you will be allowed to set a very large delay [INT_MAX/1000 - INT_MAX].",
+      "revId": "f30580e9524e706924e44b3484dca591486109fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

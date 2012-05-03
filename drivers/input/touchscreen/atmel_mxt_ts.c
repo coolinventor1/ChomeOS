@@ -1037,6 +1037,7 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		goto bootloader_ready;
 	}
 
+	data->in_bootloader = true;
 	/* Change to the bootloader mode */
 	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
 			       MXT_COMMAND_RESET, MXT_BOOT_VALUE);
@@ -1044,8 +1045,13 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		dev_err(dev, "Failed to reset to bootloader.\n");
 		goto out;
 	}
-	data->in_bootloader = true;
-	msleep(MXT_RESET_TIME);
+	INIT_COMPLETION(data->bl_completion);
+
+	ret = mxt_wait_for_chg(data, MXT_RESET_TIME);
+	if (ret) {
+		dev_err(dev, "Failed waiting for reset to bootloader.\n");
+		goto out;
+	}
 
 	/* Change to slave address of bootloader */
 	if (client->addr == MXT_APP_LOW)
@@ -1058,7 +1064,6 @@ bootloader_ready:
 	if (ret)
 		goto out;
 
-	INIT_COMPLETION(data->bl_completion);
 	/* Unlock bootloader */
 	ret = mxt_unlock_bootloader(client);
 	if (ret)
@@ -1094,7 +1099,6 @@ bootloader_ready:
 		client->addr = MXT_APP_LOW;
 	else
 		client->addr = MXT_APP_HIGH;
-	data->in_bootloader = false;
 out:
 	release_firmware(fw);
 	return ret;
@@ -1270,15 +1274,16 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 		dev_err(dev, "The firmware update failed(%d)\n", error);
 		count = error;
 	} else {
-		dev_dbg(dev, "The firmware update succeeded\n");
+		dev_info(dev, "The firmware update succeeded\n");
+
+		/* Wait for reset */
+		mxt_wait_for_chg(data, MXT_FWRESET_TIME);
+		dev_info(dev, "Transition to APP mode successful.\n");
 
 		disable_irq(data->irq);
-		/* Wait for reset */
-		msleep(MXT_FWRESET_TIME);
-
 		kfree(data->object_table);
 		data->object_table = NULL;
-
+		data->in_bootloader = false;
 		mxt_initialize(data);
 		enable_irq(data->irq);
 	}

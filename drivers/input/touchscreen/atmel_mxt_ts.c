@@ -988,6 +988,8 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 	const struct firmware *fw = NULL;
 	unsigned int frame_size;
 	unsigned int pos = 0;
+	struct completion *comp = &data->bl_completion;
+	unsigned long timeout = 300 * HZ / 1000;
 	int ret;
 
 	ret = request_firmware(&fw, fn, dev);
@@ -1001,6 +1003,7 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		goto bootloader_ready;
 	}
 
+	data->in_bootloader = true;
 	/* Change to the bootloader mode */
 	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
 			       MXT_COMMAND_RESET, MXT_BOOT_VALUE);
@@ -1008,8 +1011,18 @@ static int mxt_load_fw(struct device *dev, const char *fn)
 		dev_err(dev, "Failed to reset to bootloader.\n");
 		goto out;
 	}
-	data->in_bootloader = true;
-	msleep(MXT_RESET_TIME);
+	INIT_COMPLETION(data->bl_completion);
+
+	ret = wait_for_completion_interruptible_timeout(comp, timeout);
+	if (ret < 0) {
+		dev_err(&client->dev, "reset to bootloader interrupted.\n");
+		ret = -EINTR;
+		goto out;
+	} else if (ret == 0) {
+		dev_err(&client->dev, "reset to bootloader timed out.\n");
+		ret = -ETIMEDOUT;
+		goto out;
+	}
 
 	/* Change to slave address of bootloader */
 	if (client->addr == MXT_APP_LOW)
@@ -1058,7 +1071,6 @@ bootloader_ready:
 		client->addr = MXT_APP_LOW;
 	else
 		client->addr = MXT_APP_HIGH;
-	data->in_bootloader = false;
 out:
 	release_firmware(fw);
 	return ret;
@@ -1234,15 +1246,18 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 		dev_err(dev, "The firmware update failed(%d)\n", error);
 		count = error;
 	} else {
-		dev_dbg(dev, "The firmware update succeeded\n");
+		struct completion *comp = &data->bl_completion;
+		unsigned long timeout = MXT_FWRESET_TIME * HZ / 1000;
+		dev_info(dev, "The firmware update succeeded\n");
+
+		/* Wait for reset */
+		wait_for_completion_interruptible_timeout(comp, timeout);
+		dev_info(dev, "Transition to APP mode successful.\n");
 
 		disable_irq(data->irq);
-		/* Wait for reset */
-		msleep(MXT_FWRESET_TIME);
-
 		kfree(data->object_table);
 		data->object_table = NULL;
-
+		data->in_bootloader = false;
 		mxt_initialize(data);
 		enable_irq(data->irq);
 	}

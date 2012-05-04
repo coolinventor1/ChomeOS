@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//u1w\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-04T03:58:04Z",
+      "side": 1,
+      "message": "See comment in for request refactor \u0027mxt_in_bootloader()\u0027:\nhttps://gerrit.chromium.org/gerrit/#change,21173,patchset\u003d4\n\nmxt_in_bootloader_show()\n{\n  ...\n  return scnprintf(buf, PAGE_SIZE, \"%d\\n\", mxt_in_bootloader());\n}\n\n\n\nActually, what would be really nice, is if the sysfs entries that are available to userspace would reflect app more or bl mode.\nIn app mode, the normal sysfs entries should be present.  In bl mode, the app mode entries should all be removed.  Instead, there should only be entries for:\n  * reading bl version\n  * performing an update.",
+      "revId": "62151fe851a859a5bb126beab7f35aecb25388e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

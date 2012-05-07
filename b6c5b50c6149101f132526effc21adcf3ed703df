@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//sjw\u003d",
+        "filename": "mm/shmem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-05-07T22:21:30Z",
+      "side": 1,
+      "message": "Style nit: No space between ( \u0026 unlikely. Also spacing is inconsistent in the * operation.",
+      "revId": "b6c5b50c6149101f132526effc21adcf3ed703df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//sjo\u003d",
+        "filename": "mm/shmem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-05-07T22:21:30Z",
+      "side": 1,
+      "message": "Style nit: Might be better to just return the inverse of the if statement. If not, remove the braces above.",
+      "revId": "b6c5b50c6149101f132526effc21adcf3ed703df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

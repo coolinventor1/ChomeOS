@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//scU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-07T23:47:15Z",
+      "side": 1,
+      "message": "if the device may not wake up the system, could you disable T9 0?",
+      "revId": "00e1efea70ca85fd1343699eae1bc7ca29c3a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//scY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-07T23:47:15Z",
+      "side": 1,
+      "message": "Is the soft reset necessary after resume? It seems like this may be a waste of time if the device is still in functional state. As it stands, this adds a 350ms delay to resume time for device resume. :(",
+      "revId": "00e1efea70ca85fd1343699eae1bc7ca29c3a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

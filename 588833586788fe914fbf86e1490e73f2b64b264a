@@ -16,6 +16,24 @@
       "revId": "588833586788fe914fbf86e1490e73f2b64b264a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//rgQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-08T19:10:41Z",
+      "side": 1,
+      "message": "I think you removed if (input_dev-\u003eusers) here. I think you should make that an else if (input_dev-\u003eusers)",
+      "parentUuid": "AAAAKn//rgk\u003d",
+      "revId": "588833586788fe914fbf86e1490e73f2b64b264a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

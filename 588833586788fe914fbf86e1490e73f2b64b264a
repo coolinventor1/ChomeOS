@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//rgk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-08T19:09:08Z",
+      "side": 1,
+      "message": "It\u0027s a corner case, but what if we\u0027re in a situation where the touch device is stopped on suspend?\n\nIf, for example, nothing has opened the mxt device yet the system suspends, on the resume, this would call mxt_start even though on suspend it was in stopped state.",
+      "revId": "588833586788fe914fbf86e1490e73f2b64b264a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

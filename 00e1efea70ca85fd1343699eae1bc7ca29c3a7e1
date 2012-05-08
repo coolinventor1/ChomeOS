@@ -69,6 +69,24 @@
       "revId": "00e1efea70ca85fd1343699eae1bc7ca29c3a7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//rgo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-08T19:09:05Z",
+      "side": 1,
+      "message": "Lets file a bug to investigate fix that. This will be bad for whole system resume time, and lets try to understand why it seems necessary.\n\nIs the chip nonfunctional if you just toggle the T7 power outside of the context of suspend/resume?",
+      "parentUuid": "AAAAKn//rus\u003d",
+      "revId": "00e1efea70ca85fd1343699eae1bc7ca29c3a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

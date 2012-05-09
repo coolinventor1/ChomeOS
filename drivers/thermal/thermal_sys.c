@@ -719,8 +719,8 @@ static void thermal_zone_device_set_polling(struct thermal_zone_device *tz,
 
 	delay = max_t(long, delay, 1);
 
-	if (delay > HZ)
-		delay = round_jiffies(delay);
+	if (delay > HZ && tz->cdevs_in_delay == 0)
+		delay = round_jiffies(jiffies+delay)-jiffies;
 
 	queue_delayed_work(system_freezable_wq, &(tz->poll_queue), delay);
 }

@@ -1948,6 +1948,7 @@ i915_wait_request(struct intel_ring_buffer *ring,
 	drm_i915_private_t *dev_priv = ring->dev->dev_private;
 	u32 ier;
 	int ret = 0;
+	int cpu;
 
 	BUG_ON(seqno == 0);
 
@@ -1993,6 +1994,10 @@ i915_wait_request(struct intel_ring_buffer *ring,
 		}
 
 		trace_i915_gem_request_wait_begin(ring, seqno);
+		if (i915_enable_gpu_wait)
+			cpu = gpu_wait_begin();
+		else
+			cpu = -1;
 
 		ring->waiting_seqno = seqno;
 		if (ring->irq_get(ring)) {
@@ -2012,6 +2017,8 @@ i915_wait_request(struct intel_ring_buffer *ring,
 			ret = -EBUSY;
 		ring->waiting_seqno = 0;
 
+		if (cpu != -1)
+			gpu_wait_end(cpu);
 		trace_i915_gem_request_wait_end(ring, seqno);
 	}
 	if (atomic_read(&dev_priv->mm.wedged))

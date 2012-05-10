@@ -103,6 +103,12 @@ MODULE_PARM_DESC(enable_hangcheck,
 		"WARNING: Disabling this can cause system wide hangs. "
 		"(default: true)");
 
+bool i915_enable_gpu_wait __read_mostly = true;
+module_param_named(enable_gpuwait, i915_enable_gpu_wait, bool, 0644);
+MODULE_PARM_DESC(enable_gpuwait,
+		"Enable inhibit of cpu governor when gpu busy. "
+		"(default: true)");
+
 static struct drm_driver driver;
 extern int intel_agp_enabled;
 

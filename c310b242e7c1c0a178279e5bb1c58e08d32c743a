@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//oLk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1000843
+      },
+      "writtenOn": "2012-05-10T22:59:44Z",
+      "side": 1,
+      "message": "In the long term we should plan to have the IDLEACQINT and ACTVACQINT values set in the factory and not overwrite them when the system can be woken by the touchscreen (we\u0027ll continue to use the factory-programmed IDLEACQINT to determine the idle acquisition interval).  We should still follow your existing process when the system should not wake on touchscreen input.",
+      "revId": "c310b242e7c1c0a178279e5bb1c58e08d32c743a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

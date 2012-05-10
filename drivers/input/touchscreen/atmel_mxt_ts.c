@@ -859,7 +859,7 @@ static int mxt_check_reg_init(struct mxt_data *data)
 	int i, offset;
 	int ret;
 
-	if (!pdata->config) {
+	if (!pdata || !pdata->config) {
 		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
 		return 0;
 	}
@@ -1607,19 +1607,22 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	/* Check register init values */
-	error = mxt_check_reg_init(data);
-	if (error)
-		return error;
+	if (data->pdata) {
+		/* Check register init values */
+		error = mxt_check_reg_init(data);
+		if (error)
+			return error;
 
-	mxt_handle_pdata(data);
+		mxt_handle_pdata(data);
 
-	/* Backup to memory */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		return error;
-	msleep(MXT_BACKUP_TIME);
+		/* Backup to memory */
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_BACKUPNV,
+					 MXT_BACKUP_VALUE);
+		if (error)
+			return error;
+		msleep(MXT_BACKUP_TIME);
+	}
 
 	/* Soft reset */
 	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
@@ -1647,10 +1650,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 {
 	const struct mxt_platform_data *pdata = client->dev.platform_data;
 	struct mxt_data *data;
+	unsigned long irqflags;
 	int error;
-
-	if (!pdata)
-		return -EINVAL;
 
 	data = kzalloc(sizeof(struct mxt_data), GFP_KERNEL);
 	if (!data) {
@@ -1679,10 +1680,12 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	if (error)
 		goto err_free_object;
 
+	/* Default to falling edge if no platform data provided */
+	irqflags = pdata ? pdata->irqflags : IRQF_TRIGGER_FALLING;
 	error = request_threaded_irq(client->irq,
 				     NULL,
 				     mxt_interrupt,
-				     pdata->irqflags,
+				     irqflags,
 				     client->name,
 				     data);
 	if (error) {

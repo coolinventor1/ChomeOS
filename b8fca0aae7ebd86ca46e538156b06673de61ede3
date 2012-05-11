@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//oC0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-11T00:07:43Z",
+      "side": 1,
+      "message": "Is there any reason the irqflags are passed in from platform anyway? The device provides a CHG lines that is a assert low. There\u0027s no ambiguity about that. Why not just set IRQF_TRIGGER_FALLING unconditionally and make anything set in platform a don\u0027t care?\n\nCyapa does it that way, for example.",
+      "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

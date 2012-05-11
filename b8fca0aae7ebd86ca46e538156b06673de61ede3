@@ -16,6 +16,24 @@
       "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//oBc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T00:15:41Z",
+      "side": 1,
+      "message": "the original CL that checks this in says \n\n------------------------------------------------------------------------------\n\ncommit 919ed895f0b4227da26ea1b0a1347db5010f105e\n\nAuthor: Iiro Valkonen \u003ciiro.valkonen@atmel.com\u003e\n\nDate:   Tue Feb 15 13:36:52 2011 -0800\n\n    Input: atmel_mxt_ts - allow board code to specify IRQ flags\n    \n    Different board have different requirements/setups so let\u0027s be more\n    flexible.\n    \n    Signed-off-by: Iiro Valkonen \u003ciiro.valkonen@atmel.com\u003e\n    Signed-off-by: Dmitry Torokhov \u003cdtor@mail.ru\u003e\n---------------------------------------------------------------------------------\n\n\nWe may not want to break this",
+      "parentUuid": "AAAAKn//oC0\u003d",
+      "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

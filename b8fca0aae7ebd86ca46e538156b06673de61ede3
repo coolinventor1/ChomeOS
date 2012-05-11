@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//ne4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T19:08:40Z",
+      "side": 1,
+      "message": "refactored.",
+      "parentUuid": "AAAAKn//oA8\u003d",
+      "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//nl8\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//ne0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T19:08:40Z",
+      "side": 1,
+      "message": "I move all the pdata/pdata-\u003econfig check into  mxt_check_reg_init(), and let mxt_check_reg_init() call mxt_handle_pdata(), also move the backup/reset into mxt_check_reg_init() .",
+      "parentUuid": "AAAAKn//nl8\u003d",
+      "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//nl4\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2012-05-11T16:37:23Z",
       "side": 1,
       "message": "Is there any reason to reset on every probe, or is that just a side-affect of writing config?\n\n(If no reason, fix in a separate CL).",
+      "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nes\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T19:08:40Z",
+      "side": 1,
+      "message": "I will do tests on the effect of this reset, and maybe start a new CL to remove this. For this CL, just keep the functionality along the code path of pdata !\u003d NULL intact.",
+      "parentUuid": "AAAAKn//nl4\u003d",
       "revId": "b8fca0aae7ebd86ca46e538156b06673de61ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

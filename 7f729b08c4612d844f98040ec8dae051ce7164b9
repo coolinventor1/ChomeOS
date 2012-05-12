@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//m14\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-12T09:25:41Z",
+      "side": 1,
+      "message": "Make just this (refactor mxt_reset_device) patch #4.",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//m10\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-12T09:25:41Z",
+      "side": 1,
+      "message": "Make just this (allow calibrate after reset) patch #3.",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//m18\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-12T09:25:41Z",
+      "side": 1,
+      "message": "Make just this (refactoring existing flow into a mxt_check_reg_init()) patch #2.\n\nmxt_handle_pdata is a better name though.  I would prefer that you call handle_pdata here, and have that function call a function called mxt_apply_pdata_config()",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//m2A\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-12T09:25:41Z",
+      "side": 1,
+      "message": "Make just this patch #1.",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

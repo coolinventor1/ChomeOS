@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//l0w\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-14T22:54:48Z",
+      "side": 1,
+      "message": "oh, i meant rename this function \"mxt_apply_pdata_config()\", since it writes the \u0027config\u0027 member of the \u0027pdata\u0027 struct, and call it from mxt_handle_pdata() after checking that pdata exists.",
+      "revId": "32e227ba9b3470631e09455aaf339b0decee4198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

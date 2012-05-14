@@ -1670,6 +1670,81 @@ static int i915_cache_sharing_create(struct dentry *root, struct drm_minor *mino
 	return drm_add_fake_info_node(minor, ent, &i915_cache_sharing_fops);
 }
 
+static int i915_enable_rc6_open(struct inode *inode, struct file *filp)
+{
+	filp->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t i915_enable_rc6_read(struct file *filp, char __user *ubuf,
+				    size_t max, loff_t *ppos)
+{
+	struct drm_device *dev = filp->private_data;
+	drm_i915_private_t *dev_priv = dev->dev_private;
+	char buf[80];
+	int len;
+	u32 en, mask;
+
+	mask = GEN6_RC_CTL_RC6p_ENABLE | GEN6_RC_CTL_RC6_ENABLE;
+	en = I915_READ(GEN6_RC_CONTROL) & mask;
+
+	len = snprintf(buf, sizeof(buf), "RC6 Enabled: %d\n", en == mask);
+	if (len > sizeof(buf))
+		len = sizeof(buf);
+
+	return simple_read_from_buffer(ubuf, max, ppos, buf, len);
+}
+
+static ssize_t i915_enable_rc6_write(struct file *filp, const char __user *ubuf,
+				     size_t cnt, loff_t *ppos)
+{
+	struct drm_device *dev = filp->private_data;
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	char buf[20];
+	int en = 0;
+	u32 mask;
+
+	if (cnt > 0) {
+		if (cnt > sizeof(buf) - 1)
+			return -EINVAL;
+
+		if (copy_from_user(buf, ubuf, cnt))
+			return -EFAULT;
+		buf[cnt] = 0;
+
+		if (strict_strtoul(buf, 10, &en))
+			return -EINVAL;
+	}
+
+	mask = GEN6_RC_CTL_EI_MODE(1) | GEN6_RC_CTL_HW_ENABLE;
+	if (en)
+		mask |= GEN6_RC_CTL_RC6p_ENABLE | GEN6_RC_CTL_RC6_ENABLE;
+
+	I915_WRITE(GEN6_RC_CONTROL, mask);
+	return cnt;
+}
+
+static const struct file_operations i915_enable_rc6_fops = {
+	.owner = THIS_MODULE,
+	.open = i915_enable_rc6_open,
+	.read = i915_enable_rc6_read,
+	.write = i915_enable_rc6_write,
+	.llseek = default_llseek,
+};
+
+static int i915_enable_rc6_create(struct dentry *root, struct drm_minor *minor)
+{
+	struct drm_device *dev = minor->dev;
+	struct dentry *ent;
+
+	ent = debugfs_create_file("i915_enable_rc6", S_IRUGO | S_IWUSR, root,
+				  dev, &i915_enable_rc6_fops);
+	if (IS_ERR(ent))
+		return PTR_ERR(ent);
+
+	return drm_add_fake_info_node(minor, ent, &i915_enable_rc6_fops);
+}
+
 static struct drm_info_list i915_debugfs_list[] = {
 	{"i915_capabilities", i915_capabilities, 0},
 	{"i915_gem_objects", i915_gem_object_info, 0},
@@ -1724,6 +1799,9 @@ int i915_debugfs_init(struct drm_minor *minor)
 	if (ret)
 		return ret;
 	ret = i915_max_freq_create(minor->debugfs_root, minor);
+	if (ret)
+		return ret;
+	ret = i915_enable_rc6_create(minor->debugfs_root, minor);
 	if (ret)
 		return ret;
 	ret = i915_cache_sharing_create(minor->debugfs_root, minor);

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//mSc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-14T17:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//m14\u003d",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//m10\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-05-12T09:25:41Z",
       "side": 1,
       "message": "Make just this (allow calibrate after reset) patch #3.",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//mSQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-14T17:55:14Z",
+      "side": 1,
+      "message": "After a second thought of that the calibration is not in the currently code path, so I probably should not add this.",
+      "parentUuid": "AAAAKn//m10\u003d",
       "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//mSY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-14T17:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//m18\u003d",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//m2A\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-05-12T09:25:41Z",
       "side": 1,
       "message": "Make just this patch #1.",
+      "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//mSU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-14T17:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//m2A\u003d",
       "revId": "7f729b08c4612d844f98040ec8dae051ce7164b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

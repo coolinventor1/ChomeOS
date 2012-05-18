@@ -3098,6 +3098,36 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	return count;
 }
 
+static ssize_t mxt_update_config_store(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf, size_t count)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	const struct firmware *cfg = NULL;
+	int error;
+
+	error = request_firmware(&cfg, data->config_file, dev);
+	if (error) {
+		dev_err(dev, "Unable to open config file %s\n",
+			data->config_file);
+		return count;
+	}
+
+	mxt_free_input_device(data);
+
+	error = mxt_configure_objects(data, cfg);
+	if (error) {
+		dev_err(dev, "The config update failed(%d)\n", error);
+		count = error;
+	} else {
+		dev_info(dev, "The config update succeeded\n");
+	}
+
+	release_firmware(cfg);
+
+	return count;
+}
+
 static DEVICE_ATTR(backupnv, S_IWUSR, NULL, mxt_backupnv_store);
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, mxt_calibrate_store);
 static DEVICE_ATTR(config_csum, S_IRUGO, mxt_config_csum_show, NULL);
@@ -3112,6 +3142,7 @@ static DEVICE_ATTR(object, S_IRUGO | S_IWUSR, mxt_object_show,
 static DEVICE_ATTR(info_csum, S_IRUGO, mxt_info_csum_show, NULL);
 static DEVICE_ATTR(matrix_size, S_IRUGO, mxt_matrix_size_show, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
+static DEVICE_ATTR(update_config, S_IWUSR, NULL, mxt_update_config_store);
 
 static struct attribute *mxt_attrs[] = {
 	&dev_attr_backupnv.attr,
@@ -3125,6 +3156,7 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_matrix_size.attr,
 	&dev_attr_object.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_update_config.attr,
 	NULL
 };
 

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//erI\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T23:16:06Z",
+      "side": 1,
+      "message": "no need for 0-init.",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//eto\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T23:16:06Z",
+      "side": 1,
+      "message": "Use scnprintf()",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//erc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T23:16:06Z",
+      "side": 1,
+      "message": "Save yourself an else!\n\nif (kstrtou())\n  goto invalidparam;\n\npwr_cmd \u003d c_s_t_t_p_c();\nc-\u003er_s_p_m \u003d p_c;",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//erQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T23:16:06Z",
+      "side": 1,
+      "message": "Refactor all of this into a function up in the CONFIG_PM_RUNTIME block.\n\nIn fact, I recommend you do this in the earlier patch that adds the pm_runtime_*().",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

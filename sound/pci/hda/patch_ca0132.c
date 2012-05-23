@@ -4232,9 +4232,8 @@ static void ca0132_unsol_event(struct hda_codec *codec, unsigned int res)
 		ca0132_process_dsp_response(codec);
 		break;
 	case UNSOL_TAG_HP:
-		ca0132_select_out(codec);
-		break;
 	case UNSOL_TAG_AMIC1:
+		ca0132_select_out(codec);
 		ca0132_select_mic(codec);
 		break;
 	default:

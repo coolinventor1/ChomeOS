@@ -545,7 +545,7 @@ enum hda_cmd_vendor_io {
 	VENDOR_CHIPIO_DMIC_PIN_GET           = 0xF89,
 	VENDOR_CHIPIO_DMIC_MCLK_SET          = 0x78A,
 	VENDOR_CHIPIO_DMIC_MCLK_GET          = 0xF8A,
-	
+
 	VENDOR_CHIPIO_EAPD_SEL_SET           = 0x78D
 };
 
@@ -1524,21 +1524,21 @@ static int dsp_set_run_state(struct hda_codec *codec)
 	err = chipio_read(codec, DSP_DBGCNTL_INST_OFFSET, &dbg_ctrl_reg);
 	if (err < 0)
 		return err;
-	
+
 	halt_state = (dbg_ctrl_reg & DSP_DBGCNTL_STATE_MASK) >>
 		      DSP_DBGCNTL_STATE_LOBIT;
 
 	if (halt_state != 0) {
 		dbg_ctrl_reg &= ~((halt_state << DSP_DBGCNTL_SS_LOBIT) &
 				  DSP_DBGCNTL_SS_MASK);
-		err = chipio_write(codec, DSP_DBGCNTL_INST_OFFSET, 
+		err = chipio_write(codec, DSP_DBGCNTL_INST_OFFSET,
 				   dbg_ctrl_reg);
 		if (err < 0)
 			return err;
 
 		dbg_ctrl_reg |= (halt_state << DSP_DBGCNTL_EXEC_LOBIT) &
 				DSP_DBGCNTL_EXEC_MASK;
-		err = chipio_write(codec, DSP_DBGCNTL_INST_OFFSET, 
+		err = chipio_write(codec, DSP_DBGCNTL_INST_OFFSET,
 				   dbg_ctrl_reg);
 		if (err < 0)
 			return err;
@@ -3156,13 +3156,13 @@ static int ca0132_select_out(struct hda_codec *codec)
 					AC_VERB_SET_PIN_WIDGET_CONTROL,
 					pin_ctl & 0xBF);
 		/* disable headphone EAPD */
-		snd_hda_codec_write(codec, spec->out_pins[0], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x00);
 
 		/* apply selected volume and switch */
 		ca0132_apply_vnode_settings(codec, VNID_SPK,
 					spec->shared_out_nid, HDA_OUTPUT);
-					
+
 		/* enable speaker node */
 		pin_ctl = snd_hda_codec_read(codec, spec->out_pins[0], 0,
 					AC_VERB_GET_PIN_WIDGET_CONTROL, 0);
@@ -3170,9 +3170,9 @@ static int ca0132_select_out(struct hda_codec *codec)
 					AC_VERB_SET_PIN_WIDGET_CONTROL,
 					pin_ctl | 0x40);
 		/* enable speaker EAPD */
-		snd_hda_codec_write(codec, spec->out_pins[0], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					VENDOR_CHIPIO_EAPD_SEL_SET, 0x00);
-		snd_hda_codec_write(codec, spec->out_pins[0], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x02);
 	} else {
 		CA0132_LOG("ca0132_select_out hp\n");
@@ -3181,13 +3181,13 @@ static int ca0132_select_out(struct hda_codec *codec)
 		err = dspio_set_param(codec, 0x80, 0x04,
 					&tmp, sizeof(unsigned int));
 		if (err < 0)
-			goto exit;					
+			goto exit;
 		/*disable speaker EQ*/
 		tmp = FLOAT_ZERO;
 		err = dspio_set_param(codec, 0x8f, 0x00,
 					&tmp, sizeof(unsigned int));
 		if (err < 0)
-			goto exit;					
+			goto exit;
 		/*speaker EQ bypass attenuation is -5.0*/
 		tmp = FLOAT_MINUS_5;
 		err = dspio_set_param(codec, 0x8f, 0x01,
@@ -3202,13 +3202,13 @@ static int ca0132_select_out(struct hda_codec *codec)
 					AC_VERB_SET_PIN_WIDGET_CONTROL,
 					pin_ctl & 0xBF);
 		/* disable speaker EAPD */
-		snd_hda_codec_write(codec, spec->out_pins[0], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x00);
 
 		/* apply selected volume and switch */
 		ca0132_apply_vnode_settings(codec, VNID_HP,
 					spec->shared_out_nid, HDA_OUTPUT);
-					
+
 		/* enable headphone*/
 		pin_ctl = snd_hda_codec_read(codec, spec->out_pins[1], 0,
 					AC_VERB_GET_PIN_WIDGET_CONTROL, 0);
@@ -3216,9 +3216,9 @@ static int ca0132_select_out(struct hda_codec *codec)
 					AC_VERB_SET_PIN_WIDGET_CONTROL,
 					pin_ctl | 0x40);
 		/* enable headphone EAPD */
-		snd_hda_codec_write(codec, spec->out_pins[1], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[1], 0,
 					VENDOR_CHIPIO_EAPD_SEL_SET, 0x02);
-		snd_hda_codec_write(codec, spec->out_pins[0], 0,			
+		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x02);
 	}
 

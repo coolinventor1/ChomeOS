@@ -3824,8 +3824,8 @@ static int add_voicefx(struct hda_codec *codec)
 static struct snd_kcontrol_new ca0132_mixer[] = {
 	CA0132_CODEC_VOL("Headphone Playback Volume", VNID_HP, HDA_OUTPUT),
 	CA0132_CODEC_MUTE("Headphone Playback Switch", VNID_HP, HDA_OUTPUT),
-	CA0132_CODEC_VOL("PC Speaker Playback Volume", VNID_SPK, HDA_OUTPUT),
-	CA0132_CODEC_MUTE("PC Speaker Playback Switch", VNID_SPK, HDA_OUTPUT),
+	CA0132_CODEC_VOL("Speaker Playback Volume", VNID_SPK, HDA_OUTPUT),
+	CA0132_CODEC_MUTE("Speaker Playback Switch", VNID_SPK, HDA_OUTPUT),
 	CA0132_CODEC_VOL("Digital-Mic Capture Volume", VNID_DMIC, HDA_INPUT),
 	CA0132_CODEC_MUTE("Digital-Mic Capture Switch", VNID_DMIC, HDA_INPUT),
 	CA0132_CODEC_VOL("Analog-Mic1 Capture Volume", VNID_AMIC1, HDA_INPUT),

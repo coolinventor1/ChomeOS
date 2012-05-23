@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//eh0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-23T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//erI\u003d",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//eto\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2012-05-22T23:16:06Z",
       "side": 1,
       "message": "Use scnprintf()",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//efM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-23T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//eto\u003d",
       "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//egk\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-23T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//erc\u003d",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//erQ\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2012-05-22T23:16:06Z",
       "side": 1,
       "message": "Refactor all of this into a function up in the CONFIG_PM_RUNTIME block.\n\nIn fact, I recommend you do this in the earlier patch that adds the pm_runtime_*().",
+      "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//eh4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-23T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//erQ\u003d",
       "revId": "4d4182e34bc02b0d7acb4ab7f11e76339e13463b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

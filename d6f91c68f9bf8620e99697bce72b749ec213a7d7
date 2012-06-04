@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//3UA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-04T02:51:58Z",
+      "side": 1,
+      "message": "s/radius/diameter",
+      "revId": "d6f91c68f9bf8620e99697bce72b749ec213a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//3S0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-04T02:51:58Z",
+      "side": 1,
+      "message": "Save data-\u003epixel_area and data-\u003esensor_area...\n\n  data-\u003epixel_area \u003d max_x * max_y;\n  data-\u003esensor_area \u003d xylines[0] * xylines[1];\n  \nand use them later when computing touch diameter:\n\n  /* Avoid /0 */\n  sensor_area \u003d data-\u003esensor_area ?: 1;\n  touch_pixels \u003d DIV_ROUND_CLOSEST(area * data-\u003epixel_area * 100, sensor_area * 314);\n  touch_major \u003d int_sqrt(touch_pixels) * 2;\n\nNote: I think the code above is most readable, however, if you are very clever, you can, at initialization, rescale pixel_area \u0026 sensor_area such that multiplying area by \"pixel_area / (sensor_area * pi)\" is a multiply followed by a division by a factor of 2, and thus a simple right shift, like this:\n\n#define PI()  3.14159265\n  pixel_area \u003d max_x * max_y;\n  sensor_area \u003d xylines[0] * xylines[1];\n  data-\u003eTCHAREA_factor \u003d DIV_ROUND_CLOSEST(65536 * pixel_area, sensor_area * PI() * 256);\n\n...\n\n  touch_major \u003d int_sqrt((area * TCHAREA_factor) / 256) * 2;",
+      "revId": "d6f91c68f9bf8620e99697bce72b749ec213a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//3Ss\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-04T02:51:58Z",
+      "side": 1,
+      "message": "Since you do this computation twice, I recommend you refactor it into a static helper function.\n\nAlthough, technically, this much simpler version should work, too:\n  max_touch_major \u003d max(data-\u003emax_x, data-\u003emax_y);",
+      "revId": "d6f91c68f9bf8620e99697bce72b749ec213a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

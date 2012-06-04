@@ -50,6 +50,24 @@
       "revId": "d6f91c68f9bf8620e99697bce72b749ec213a7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//3SI\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-04T03:12:28Z",
+      "side": 1,
+      "message": "Oops, nevermind.  I forgot about diagonals.  Just refactor into a function to keep this computation in sync with the other one.",
+      "parentUuid": "AAAAK3//3Ss\u003d",
+      "revId": "d6f91c68f9bf8620e99697bce72b749ec213a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

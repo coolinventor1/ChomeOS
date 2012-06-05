@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//2Vo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-05T01:34:02Z",
+      "side": 1,
+      "message": "/* \u003c- Note: kernel multi-line comment style\n * Assume a circle ...\n * touch_pixels \u003d touch_channels * (max_area_pixels / max_area_channels);\n * touch_major \u003d sqrt(touch_pixels / pi) * 2;\n */\n\ntypos: touch_channels,  max_area_pixels",
+      "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2Uo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-05T01:34:02Z",
+      "side": 1,
+      "message": "Hopefully, the compiler is smart enough to combine these two divisions.",
+      "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2Uk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-05T01:34:02Z",
+      "side": 1,
+      "message": "No mixing declarations \u0026 code.",
+      "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//2Rw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-06-05T02:34:01Z",
+      "side": 1,
+      "message": "s/path/patch/",
+      "revId": "cc6fc308cbd08bf79f2d2c84466fdd197c16fe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

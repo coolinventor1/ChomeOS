@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//12E\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-06-05T19:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//2Vo\u003d",
+      "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//2Uo\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2012-06-05T01:34:02Z",
       "side": 1,
       "message": "No mixing declarations \u0026 code.",
+      "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//12A\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-06-05T19:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//2Uk\u003d",
       "revId": "8cadb06c86023bda0b523887bb1a01e2e79b0efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

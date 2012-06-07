@@ -34,6 +34,24 @@
       "revId": "9da87defd40fb579bb24c49614c6efcf78df4af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//0S8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-07T01:42:28Z",
+      "side": 1,
+      "message": "Done.  Just put \"compiles\" under TEST",
+      "parentUuid": "AAAAK3//0TQ\u003d",
+      "revId": "9da87defd40fb579bb24c49614c6efcf78df4af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//0Tc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-06-07T01:28:18Z",
+      "side": 1,
+      "message": "Can you add a more substantial commit message as well? BUG and TEST, as well.",
+      "revId": "9da87defd40fb579bb24c49614c6efcf78df4af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "ebde34b989f5002ba792fa92a0dd7c8a7db5f3fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//0To\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-07T01:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//0UQ\u003d",
+      "revId": "ebde34b989f5002ba792fa92a0dd7c8a7db5f3fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

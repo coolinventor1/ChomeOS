@@ -48,7 +48,7 @@
 #define FLOAT_TWO	0x40000000
 #define FLOAT_MINUS_5	0xc0a00000
 
-#define UNSOL_TAG_HP	0x1
+#define UNSOL_TAG_HP	0x2
 #define UNSOL_TAG_DMIC	0x14
 #define UNSOL_TAG_AMIC1	0x15
 #define UNSOL_TAG_DSP	0x16

@@ -34,6 +34,24 @@
       "revId": "bf04959cbfa064d0d18e21bd526834a1a45b3083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//xGM\u003d",
+        "filename": "drivers/staging/gdm72xx/gdm_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-12T16:43:21Z",
+      "side": 1,
+      "message": "Yeah, that should be fine to move under the lock as far as I can tell.",
+      "parentUuid": "AAAAK3//xGU\u003d",
+      "revId": "bf04959cbfa064d0d18e21bd526834a1a45b3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

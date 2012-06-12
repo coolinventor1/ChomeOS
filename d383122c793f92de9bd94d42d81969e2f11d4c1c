@@ -52,6 +52,24 @@
       "revId": "d383122c793f92de9bd94d42d81969e2f11d4c1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//xXo\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-12T01:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//xZ0\u003d",
+      "revId": "d383122c793f92de9bd94d42d81969e2f11d4c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

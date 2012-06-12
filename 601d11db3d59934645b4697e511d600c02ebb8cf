@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//w5c\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-12T20:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//w74\u003d",
+      "revId": "601d11db3d59934645b4697e511d600c02ebb8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//w78\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-06-12T20:07:56Z",
       "side": 1,
       "message": "\\n missing",
+      "revId": "601d11db3d59934645b4697e511d600c02ebb8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//w5Y\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-12T20:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//w78\u003d",
       "revId": "601d11db3d59934645b4697e511d600c02ebb8cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

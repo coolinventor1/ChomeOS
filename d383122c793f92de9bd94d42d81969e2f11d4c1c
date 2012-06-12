@@ -34,6 +34,24 @@
       "revId": "d383122c793f92de9bd94d42d81969e2f11d4c1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//xZ0\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-12T00:06:33Z",
+      "side": 1,
+      "message": "It returns a struct platform_device *, so:\n\n\nstatic int setup_keyboard_backlight(const struct dmi_system_id *id)\n{\n        kb_backlight_device \u003d platform_device_register_simple(\"chromeos-keyboard-backlight\", -1, NULL, 0);\n\n        if (IS_ERR(kb_backlight_device)) {\n                pr_warn(\"....\");\n                kb_backlight_device \u003d NULL;\n        }\n\nreturn 0;\n}",
+      "parentUuid": "AAAAK3//zoM\u003d",
+      "revId": "d383122c793f92de9bd94d42d81969e2f11d4c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

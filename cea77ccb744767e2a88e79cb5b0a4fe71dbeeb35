@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALH///M0\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4337,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-06-15T21:00:56Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "AAAALH///OE\u003d",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALH///N8\u003d",
         "filename": "sound/pci/hda/hda_codec.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-06-15T20:50:18Z",
       "side": 1,
       "message": "Would it make sense to return an error here instead? Would there be a time when a driver would care?",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///Mw\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4375,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-06-15T21:00:56Z",
+      "side": 1,
+      "message": "This isn\u0027t an error case, it\u0027s the normal case.  this function is called from everywhere, including from the lowest level of chip interaction \"codec_exec_verb\".  Most of the time the chip is already on and this return makes this function a nop.",
+      "parentUuid": "AAAALH///N8\u003d",
       "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALH///L4\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-06-15T21:00:56Z",
+      "side": 1,
+      "message": "Agreed on the name, What it actually wants to describe is that audio is about to be played/captured, so make sure to stop powering down.\n\nAlways wait for it?  ick, this is ugly, but this is called from codec_exec_verb which is called from power_down, and power_down causing power_up can\u0027t be a good idea...",
+      "parentUuid": "AAAALH///OI\u003d",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALH///NU\u003d",
         "filename": "sound/pci/hda/hda_codec.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2012-06-15T20:50:18Z",
       "side": 1,
       "message": "There is a lot of shared boiler plate here. I wonder if it would just make sense to have the inner function take an argument instead, so:\n\nstatic void __snd_hda_power_up(struct hda_codec *codec, bool d3_wait)\n{\n... locking and increment\n    if ((d3_wait \u0026\u0026 codev-\u003epower_transition \u003c 0) ||\n        !codec-\u003epower_on || codec-\u003epower_transition \u003e 0)\n       .. unlock + return\n...\n}\n\nI think? I might have gotten the test wrong though.",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///L0\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4408,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-06-15T21:00:56Z",
+      "side": 1,
+      "message": "good idea, I\u0027ll set that up.",
+      "parentUuid": "AAAALH///NU\u003d",
       "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

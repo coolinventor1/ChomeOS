@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH///OE\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4337,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-15T20:50:18Z",
+      "side": 1,
+      "message": "__snd_hda_power_up() is a more common naming for factored-out common bodies like these.",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///N8\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4375,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-15T20:50:18Z",
+      "side": 1,
+      "message": "Would it make sense to return an error here instead? Would there be a time when a driver would care?",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///OI\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-15T20:50:18Z",
+      "side": 1,
+      "message": "While I don\u0027t know sound/ that well, *open doesn\u0027t really seem to relate to what this function is doing. Something like snd_hda_power_up_d3wait or d3ok is a bit more descriptive.\n\nIs there a reason for why you shouldn\u0027t always wait for it?",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///NU\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4408,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-15T20:50:18Z",
+      "side": 1,
+      "message": "There is a lot of shared boiler plate here. I wonder if it would just make sense to have the inner function take an argument instead, so:\n\nstatic void __snd_hda_power_up(struct hda_codec *codec, bool d3_wait)\n{\n... locking and increment\n    if ((d3_wait \u0026\u0026 codev-\u003epower_transition \u003c 0) ||\n        !codec-\u003epower_on || codec-\u003epower_transition \u003e 0)\n       .. unlock + return\n...\n}\n\nI think? I might have gotten the test wrong though.",
+      "revId": "cea77ccb744767e2a88e79cb5b0a4fe71dbeeb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

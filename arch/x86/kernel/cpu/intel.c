@@ -27,6 +27,57 @@
 #include <asm/apic.h>
 #endif
 
+/* Very early control of VMX.
+ * On some platforms (e.g. chromebook or other chromeos devices) it is
+ * desirable to disable VMX as early as possible. Currently, all this
+ * control is centered in kvm and we want it to work
+ * even when kvm modules are not present.
+ * Note that an attempt to disable VMX can fail if the register is locked,
+ * and on some laptops it can remain locked across power cycles -- the
+ * battery must be removed/disabled on those platforms. The code
+ * does as much is it can, and lets the user know if it could not disable VMX.
+ */
+static void __cpuinit x86_disable_vmx(void)
+{
+	u64 msr;
+
+	if (!cpu_has_vme)
+		return;
+	if (read_cr4() & X86_CR4_VMXE)
+		return;
+
+	rdmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+
+	/* if it's locked, there's really nothing we can do. */
+	if (msr & FEATURE_CONTROL_LOCKED) {
+		/* But only warn them if it can not be disabled */
+		if (msr  & (FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+				FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX))
+			printk(KERN_WARNING "Can not disable VMX\n");
+
+		return;
+	}
+
+	printk(KERN_INFO "Disabling VMX\n");
+	msr &= ~(FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+		FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX);
+	wrmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+}
+
+/*
+ * disable_vmx
+ *
+ * Control VMX for cores. The flag has no value; presence of the
+ * flag initiates an attempt to disable VMX.
+ */
+static int __init disable_vmx_setup(char *str)
+{
+	x86_disable_vmx();
+	return 0;
+}
+
+early_param("disable_vmx", disable_vmx_setup);
+
 static void __cpuinit early_init_intel(struct cpuinfo_x86 *c)
 {
 	u64 misc_enable;

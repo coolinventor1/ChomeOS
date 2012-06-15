@@ -27,6 +27,71 @@
 #include <asm/apic.h>
 #endif
 
+#ifdef CONFIG_X86_64
+/* Very early control of vmx.
+ * On some platforms (e.g. chromebook or other chromeos devices) it is
+ * desirable to disable vmx as early as possible. Currently, all this
+ * control is centered in kvm and we want it to work
+ * even when kvm modules are not present.
+ * We are conservative about disabling vmx: only if the disable_vmx option
+ * is present and set to on will we even consider it. This behavior ensures
+ * no surprises for users of existing systems.
+ */
+static int disable_vmx __cpuinitdata;
+
+static void __cpuinit x86_configure_vmx(void)
+{
+	u64 msr;
+
+	if (!disable_vmx)
+		return;
+	if (!cpu_has_vme)
+		return;
+	if (read_cr4() & X86_CR4_VMXE)
+		return;
+
+	rdmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+
+	/* if it's locked, there's really nothing we can do. */
+	if (msr & FEATURE_CONTROL_LOCKED) {
+		/* if it's disabled there is no need to warn
+		 * them they can't disable it!
+		 */
+		if (msr & FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX)
+			printk(KERN_WARNING "Can not disable VMX\n");
+
+		return;
+	}
+
+	msr &= ~(FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+		FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX);
+	wrmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+}
+
+/*
+ * disable_vmx = on|off
+ *
+ * Control VMX for cores. Be conservative: if it's not there, or not set,
+ * then we don't even pretend to do it.
+ *
+ * on      Enable
+ * off     Disable
+ */
+static int __init disable_vmx_setup(char *str)
+{
+	if (!str)
+		return -EINVAL;
+	if (!strncmp(str, "on", 2))
+		disable_vmx = 1;
+	else if (!strncmp(str, "off", 3))
+		disable_vmx = 0;
+	x86_configure_vmx();
+	return 0;
+}
+
+early_param("disable_vmx", disable_vmx_setup);
+
+#endif
 static void __cpuinit early_init_intel(struct cpuinfo_x86 *c)
 {
 	u64 misc_enable;

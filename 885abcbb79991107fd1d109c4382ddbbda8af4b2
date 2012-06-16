@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//+xY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-16T02:17:59Z",
+      "side": 1,
+      "message": "Tiiiny nit: It\u0027s ever so easier to see what\u0027s going on if you inline the \u0027-\u0027 assignments and do them between the memcpys instead.",
+      "revId": "885abcbb79991107fd1d109c4382ddbbda8af4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

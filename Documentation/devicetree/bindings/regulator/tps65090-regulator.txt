@@ -14,6 +14,10 @@ Required properties :
  - tps65090-control-reg-offset : Register offset that controls this
 	regulator.
 
+If the subnode is called "charger" then that regulator will be used to turn
+battery charging on and off.
+
+
 Example:
 
 power-regulator {
@@ -64,6 +68,10 @@ power-regulator {
 			regulator-name = "ts";
 			regulator-min-microvolt = <5000000>;
 			regulator-max-microvolt = <5000000>;
+		};
+		VBAT: charger {
+			tps65090-control-reg-offset = <4>;
+			regulator-name = "vinchg";
 		};
 	};
 };

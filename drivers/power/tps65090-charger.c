@@ -32,7 +32,7 @@
 
 struct charger_data {
 	struct device *dev;
-	struct power_supply charger;
+	struct power_supply *charger;
 };
 
 static enum power_supply_property tps65090_charger_props[] = {
@@ -50,8 +50,8 @@ static int tps65090_charger_get_property(struct power_supply *psy,
 					 enum power_supply_property psp,
 					 union power_supply_propval *val)
 {
-	struct charger_data *charger_data = container_of(psy,
-			struct charger_data, charger);
+	struct platform_device *pdev = to_platform_device(psy->dev->parent);
+	struct charger_data *charger_data = platform_get_drvdata(pdev);
 	struct device *parent = to_tps65090_dev(charger_data);
 	int ret;
 	u8 reg;
@@ -86,6 +86,14 @@ static int tps65090_charger_get_property(struct power_supply *psy,
 	return 0;
 }
 
+static struct power_supply tps65090_charger = {
+	.name = "tps65090-charger",
+	.type = POWER_SUPPLY_TYPE_MAINS,
+	.get_property = tps65090_charger_get_property,
+	.properties = tps65090_charger_props,
+	.num_properties = ARRAY_SIZE(tps65090_charger_props),
+};
+
 static const struct of_device_id charger_data_match[] = {
 	{ .compatible = "ti,tps65090" },
 	{ }
@@ -94,35 +102,45 @@ MODULE_DEVICE_TABLE(of, charger_data_match);
 
 static __devinit int tps65090_charger_probe(struct platform_device *pdev)
 {
+	struct device_node *mfd_node, *charger_node;
 	struct charger_data *charger_data;
 	int ret = 0;
+
+	mfd_node = pdev->dev.parent->of_node;
+	if (!mfd_node) {
+		dev_err(&pdev->dev, "no device tree data available\n");
+		return -EINVAL;
+	}
+
+	charger_node = of_find_node_by_name(mfd_node, "charger");
+	if (!charger_node) {
+		dev_err(&pdev->dev, "no OF charger data found at %s\n",
+			mfd_node->full_name);
+		return -EINVAL;
+	}
 
 	charger_data = kzalloc(sizeof(struct charger_data), GFP_KERNEL);
 	if (!charger_data) {
 		dev_err(&pdev->dev, "Failed to alloc driver structure\n");
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto err_nomem;
 	}
 
-	charger_data->dev = &pdev->dev;
-
-	charger_data->charger.name = "tps65090-charger";
-	charger_data->charger.type = POWER_SUPPLY_TYPE_MAINS;
-	charger_data->charger.get_property = tps65090_charger_get_property;
-	charger_data->charger.properties = tps65090_charger_props;
-	charger_data->charger.num_properties =
-		ARRAY_SIZE(tps65090_charger_props);
-
 	/* Register the driver. */
-	ret = power_supply_register(charger_data->dev, &charger_data->charger);
+	charger_data->dev = &pdev->dev;
+	charger_data->charger = &tps65090_charger;
+	platform_set_drvdata(pdev, charger_data);
+	ret = power_supply_register(&pdev->dev, &tps65090_charger);
 	if (ret) {
 		dev_err(charger_data->dev, "failed: power supply register\n");
 		goto err;
 	}
-
-	platform_set_drvdata(pdev, charger_data);
+	of_node_put(charger_node);
 	return 0;
 err:
 	kfree(charger_data);
+err_nomem:
+	of_node_put(charger_node);
 	return ret;
 }
 
@@ -130,7 +148,7 @@ static int __devexit tps65090_charger_remove(struct platform_device *pdev)
 {
 	struct charger_data *charger_data = platform_get_drvdata(pdev);
 
-	power_supply_unregister(&charger_data->charger);
+	power_supply_unregister(charger_data->charger);
 	platform_set_drvdata(pdev, NULL);
 	kfree(charger_data);
 
@@ -143,7 +161,7 @@ static int tps65090_charger_resume(struct device *dev)
 	struct platform_device *pdev = to_platform_device(dev);
 	struct charger_data *charger_data = platform_get_drvdata(pdev);
 
-	power_supply_changed(&charger_data->charger);
+	power_supply_changed(charger_data->charger);
 
 	return 0;
 }

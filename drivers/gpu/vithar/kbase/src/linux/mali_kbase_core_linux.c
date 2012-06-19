@@ -25,7 +25,7 @@
 #endif
 
 #ifdef CONFIG_KDS
-#include <kds/include/linux/kds.h>
+#include <linux/kds.h>
 #include <linux/anon_inodes.h>
 #include <linux/syscalls.h>
 #endif

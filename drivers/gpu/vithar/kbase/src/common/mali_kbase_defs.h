@@ -25,7 +25,7 @@
 #include <osk/mali_osk.h>
 
 #ifdef CONFIG_KDS
-#include <kds/include/linux/kds.h>
+#include <linux/kds.h>
 #endif
 
 /** Enable SW tracing when set */

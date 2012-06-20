@@ -1158,10 +1158,15 @@ static void ironlake_edp_panel_off(struct intel_dp *intel_dp)
 	ironlake_wait_panel_off(intel_dp);
 }
 
+static bool
+intel_dp_aux_native_read_retry(struct intel_dp *intel_dp, uint16_t address,
+			       uint8_t *recv, int recv_bytes);
+
 static void ironlake_edp_backlight_on(struct intel_dp *intel_dp)
 {
 	struct drm_device *dev = intel_dp->base.base.dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
+	uint8_t val;
 	u32 pp;
 
 	if (!is_edp(intel_dp))
@@ -1179,6 +1184,15 @@ static void ironlake_edp_backlight_on(struct intel_dp *intel_dp)
 	pp |= EDP_BLC_ENABLE;
 	I915_WRITE(PCH_PP_CONTROL, pp);
 	POSTING_READ(PCH_PP_CONTROL);
+
+	udelay(5000);
+	if (intel_dp_aux_native_read_retry(intel_dp,
+					   0x721,
+					   &val,
+					   1))
+		intel_dp_aux_native_write_1(intel_dp,
+					    0x721,
+					    val | 0x10);
 }
 
 static void ironlake_edp_backlight_off(struct intel_dp *intel_dp)
@@ -1787,6 +1801,7 @@ intel_dp_complete_link_train(struct intel_dp *intel_dp)
 	int tries, cr_tries;
 	u32 reg;
 	uint32_t DP = intel_dp->DP;
+	uint32_t val;
 
 	/* channel equalization */
 	tries = 0;

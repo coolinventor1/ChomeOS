@@ -146,9 +146,8 @@ static int exynos_drm_gem_get_pages(struct drm_gem_object *obj)
 {
 	struct exynos_drm_gem_obj *exynos_gem_obj = to_exynos_gem_obj(obj);
 	struct exynos_drm_gem_buf *buf = exynos_gem_obj->buffer;
-	struct scatterlist *sgl;
 	struct page **pages;
-	unsigned int npages, i = 0;
+	unsigned int npages;
 	int ret;
 
 	if (buf->pages) {
@@ -172,21 +171,12 @@ static int exynos_drm_gem_get_pages(struct drm_gem_object *obj)
 		goto err;
 	}
 
-	ret = sg_alloc_table(buf->sgt, npages, GFP_KERNEL);
+	ret = sg_alloc_table_from_pages(buf->sgt, pages,  npages, 0,
+						obj->size, GFP_KERNEL);
 	if (ret < 0) {
 		DRM_ERROR("failed to initialize sg table.\n");
 		ret = -EFAULT;
 		goto err1;
-	}
-
-	sgl = buf->sgt->sgl;
-
-	/* set all pages to sg list. */
-	while (i < npages) {
-		sg_set_page(sgl, pages[i], PAGE_SIZE, 0);
-		sg_dma_address(sgl) = page_to_phys(pages[i]);
-		i++;
-		sgl = sg_next(sgl);
 	}
 
 	/* add some codes for UNCACHED type here. TODO */

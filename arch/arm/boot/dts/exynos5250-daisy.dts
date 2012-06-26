@@ -46,4 +46,11 @@
 				<&gpc4 5 2 3 3>, <&gpc4 6 2 3 3>;
 		};
 	};
+	sata-pll-enable {
+		compatible = "regulator-fixed";
+		regulator-name = "sata-pll";
+		gpio = <&gpy1 1 1 0 2>;
+		enable-active-high;
+		regulator-always-on;
+	};
 };

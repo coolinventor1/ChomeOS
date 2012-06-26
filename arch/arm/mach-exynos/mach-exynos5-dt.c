@@ -844,6 +844,12 @@ static void __init exynos5250_dt_machine_init(void)
 	of_platform_populate(NULL, of_default_bus_match_table,
 				exynos5250_auxdata_lookup, NULL);
 
+	if (of_machine_is_compatible("google,daisy")) {
+            /* Power external SATA PLL with GPY1_1; set to 1. */
+            s3c_gpio_cfgpin(EXYNOS5_GPY1(1), S3C_GPIO_OUTPUT);
+            s3c_gpio_setpull(EXYNOS5_GPY1(1), S3C_GPIO_PULL_NONE);
+            gpio_request_one(EXYNOS5_GPY1(1), GPIOF_OUT_INIT_HIGH, "MSATA");
+        }
 #ifdef CONFIG_DRM_EXYNOS_FIMD
 	if (of_machine_is_compatible("google,snow"))
 		exynos_dp_gpio_setup_24bpp();

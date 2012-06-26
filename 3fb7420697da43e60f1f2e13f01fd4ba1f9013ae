@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//30A\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-26T06:14:30Z",
+      "side": 1,
+      "message": "In general, don\u0027t break a string @ 80-char boundary.\nThis just makes it harder to grep for later.",
+      "revId": "3fb7420697da43e60f1f2e13f01fd4ba1f9013ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

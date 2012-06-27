@@ -705,6 +705,7 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&exynos_device_md2, /* for media device framework */
 	&samsung_asoc_dma,  /* for audio dma interface device */
 	&exynos_drm_device,
+	&exynos5_device_ahci,
 };
 
 static struct regulator_consumer_supply dummy_supplies[] = {

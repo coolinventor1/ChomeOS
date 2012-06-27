@@ -2511,6 +2511,7 @@ err_free_irq:
 	free_irq(client->irq, data);
 err_unregister_device:
 	input_unregister_device(data->input_dev);
+	input_free_device(data->input_dev);
 err_free_object:
 	kfree(data->object_table);
 	kfree(data->fw_file);

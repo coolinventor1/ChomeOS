@@ -908,6 +908,7 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 #ifdef CONFIG_BUSFREQ_OPP
 	&exynos5_busfreq,
 #endif
+	&exynos5_device_ahci,
 };
 
 static struct regulator_consumer_supply dummy_supplies[] = {

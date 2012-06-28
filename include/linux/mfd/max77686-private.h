@@ -221,6 +221,7 @@ struct max77686_dev {
 	struct mutex iolock;
 	int type;
 	int irq;
+	int irq_base;
 	bool wakeup;
 	struct mutex irqlock;
 	int irq_masks_cur[MAX77686_IRQ_GROUP_NR];

@@ -194,6 +194,7 @@ static int max77686_i2c_probe(struct i2c_client *i2c,
 	i2c_set_clientdata(i2c, max77686);
 	max77686->i2c = i2c;
 	max77686->irq = i2c->irq;
+	max77686->irq_base = IRQ_GPIO_END + 1;
 	max77686->type = max77686_i2c_get_driver_data(i2c, id);
 
 	max77686->pdata = pdata;

@@ -38,9 +38,11 @@
 #include <linux/io.h>
 #include <linux/of_i2c.h>
 #include <linux/of_gpio.h>
+#include <linux/of_platform.h>
 
 #include <asm/irq.h>
 
+#include <plat/arbitrator.h>
 #include <plat/regs-iic.h>
 #include <plat/iic.h>
 
@@ -86,6 +88,7 @@ struct s3c24xx_i2c {
 #ifdef CONFIG_CPU_FREQ
 	struct notifier_block	freq_transition;
 #endif
+	struct platform_device *arbitrator;	/* used to claim bus */
 };
 
 static struct platform_device_id s3c24xx_driver_ids[] = {
@@ -534,6 +537,15 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 	if (i2c->suspended)
 		return -EIO;
 
+	/*
+	 * Claim the bus if needed.
+	 *
+	 * Note, this needs a lock. How come s3c24xx_i2c_set_master() below
+	 * is outside the lock?
+	 */
+	if (i2c->arbitrator && exynos_arbitrator_claim(i2c->arbitrator))
+		return -EBUSY;
+
 	ret = s3c24xx_i2c_set_master(i2c);
 	if (ret != 0) {
 		dev_err(i2c->dev, "cannot get bus (error %d)\n", ret);
@@ -585,6 +597,10 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 		dev_warn(i2c->dev, "timeout waiting for bus idle\n");
 
  out:
+	/* Release the bus if needed */
+	if (i2c->arbitrator && exynos_arbitrator_release(i2c->arbitrator))
+		return -EBUSY;
+
 	return ret;
 }
 
@@ -900,6 +916,7 @@ static void
 s3c24xx_i2c_parse_dt(struct device_node *np, struct s3c24xx_i2c *i2c)
 {
 	struct s3c2410_platform_i2c *pdata = i2c->pdata;
+	struct device_node *dn;
 	int id;
 
 	if (!np)
@@ -916,6 +933,13 @@ s3c24xx_i2c_parse_dt(struct device_node *np, struct s3c24xx_i2c *i2c)
 	of_property_read_u32(np, "samsung,i2c-slave-addr", &pdata->slave_addr);
 	of_property_read_u32(np, "samsung,i2c-max-bus-freq",
 				(u32 *)&pdata->frequency);
+
+	dn = of_parse_phandle(np, "google,arbitrator", 0);
+	if (dn) {
+		i2c->arbitrator = of_find_device_by_node(dn);
+		if (!i2c->arbitrator)
+			dev_warn(i2c->dev, "failed to get arbitratordh");
+	}
 }
 #else
 static void

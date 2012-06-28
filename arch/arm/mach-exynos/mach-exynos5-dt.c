@@ -9,7 +9,9 @@
  * published by the Free Software Foundation.
 */
 
+#include <linux/delay.h>
 #include <linux/gpio.h>
+#include <linux/of_gpio.h>
 #include <linux/of_platform.h>
 #include <linux/platform_data/dwc3-exynos.h>
 #include <linux/regulator/fixed.h>
@@ -735,6 +737,161 @@ static void s5p_tv_setup(void)
 	s3c_gpio_setpull(EXYNOS5_GPX3(7), S3C_GPIO_PULL_NONE);
 }
 
+enum {
+	ARB_GPIO_AP,
+	ARB_GPIO_EC,
+
+	ARB_GPIO_COUNT,
+};
+
+struct bus_arbitrator {
+	struct device *dev;
+	int gpios[ARB_GPIO_COUNT];		/* Signalling GPIOs */
+	unsigned int slew_delay_us;
+	unsigned int wait_retry_us;
+	unsigned int wait_free_us;
+};
+
+int exynos_arbitrator_claim(struct platform_device *pdev)
+{
+	struct bus_arbitrator *arb = platform_get_drvdata(pdev);
+	unsigned long stop_time;
+
+	/* Start a round of trying to claim the bus */
+	stop_time = jiffies + msecs_to_jiffies(arb->wait_free_us);
+	do {
+		unsigned long stop_retry;
+		int waiting = 0;
+
+		/* Indicate that we want to claim the bus */
+		gpio_set_value(arb->gpios[ARB_GPIO_AP], 0);
+		udelay(arb->slew_delay_us);
+
+		/* Wait for the EC to release it */
+		stop_retry = jiffies + usecs_to_jiffies(arb->wait_retry_us);
+		while (time_is_before_jiffies(stop_retry)) {
+			if (gpio_get_value(arb->gpios[ARB_GPIO_EC])) {
+				/* We got it, so return */
+				return 0;
+			}
+
+			if (!waiting)
+				waiting = 1;
+			usleep_range(50, 200);
+		}
+
+		/* It didn't release, so give up, wait, and try again */
+		gpio_set_value(arb->gpios[ARB_GPIO_AP], 1);
+
+		usleep_range(arb->wait_retry_us, arb->wait_retry_us * 2);
+	} while (time_is_before_jiffies(stop_time));
+
+	/* Give up, release our claim */
+	dev_err(&pdev->dev, "I2C: Could not claim bus, timeout\n");
+}
+
+int exynos_arbitrator_release(struct platform_device *pdev)
+{
+	struct bus_arbitrator *arb = platform_get_drvdata(pdev);
+
+	/* Release the bus and wait for the EC to notice */
+	gpio_set_value(arb->gpios[ARB_GPIO_AP], 0);
+	udelay(arb->slew_delay_us);
+}
+
+static int bus_arbitrator_parse_dt(struct device_node *np,
+				   struct bus_arbitrator *arb)
+{
+	struct device_node *dn;
+	int gpio, idx, ret;
+
+	for (idx = 0; idx < 2; idx++) {
+		gpio = of_get_gpio(np, idx);
+		if (!gpio_is_valid(gpio)) {
+			dev_err(arb->dev, "invalid gpio[%d]: %d\n", idx, gpio);
+			goto free_gpio;
+		}
+		arb->gpios[idx] = gpio;
+
+		/* Hmmm, this is not really parsing */
+		ret = gpio_request(gpio, "bus-arbitrator");
+		if (ret) {
+			dev_err(arb->dev, "gpio [%d] request failed\n", gpio);
+			goto free_gpio;
+		}
+	}
+
+	if (of_property_read_u32(np, "google,slew-delay-us",
+				 &arb->slew_delay_us))
+		arb->slew_delay_us = 10;
+	if (of_property_read_u32(np, "google,wait-retry-us",
+				 &arb->wait_retry_us))
+		arb->wait_retry_us = 2;
+	if (of_property_read_u32(np, "google,wait-free-us",
+				 &arb->wait_free_us))
+		arb->wait_free_us = 50;
+
+	return 0;
+
+free_gpio:
+	while (--idx >= 0)
+		gpio_free(arb->gpios[idx]);
+	return -EINVAL;
+}
+
+static int bus_arbitrator_probe(struct platform_device *pdev)
+{
+	struct bus_arbitrator *arb;
+
+	if (!pdev->dev.of_node) {
+		dev_err(&pdev->dev, "no device tree node\n");
+		return -EINVAL;
+	}
+
+	arb = devm_kzalloc(&pdev->dev, sizeof(struct bus_arbitrator),
+			   GFP_KERNEL);
+	if (!arb) {
+		dev_err(&pdev->dev, "no memory for state\n");
+		return -ENOMEM;
+	}
+
+	if (bus_arbitrator_parse_dt(pdev->dev.of_node, arb))
+		goto bad_dt;
+
+	/* I wonder if of magicly does this somehow, but can't see how */
+	gpio_direction_input(arb->gpios[ARB_GPIO_EC]);
+	s3c_gpio_setpull(arb->gpios[ARB_GPIO_EC], S3C_GPIO_PULL_UP);
+	gpio_direction_output(arb->gpios[ARB_GPIO_AP], 1);
+
+	arb->dev = &pdev->dev;
+
+	pr_debug("Bus arbitration ready");
+	return 0;
+
+bad_dt:
+	return -EINVAL;
+}
+
+static int bus_arbitrator_remove(struct platform_device *pdev)
+{
+	platform_set_drvdata(pdev, NULL);
+
+	return 0;
+}
+
+static const struct of_device_id bus_arbitrator_match[] = {
+	{ .compatible = "google,bus-arbitrator" },
+};
+
+static struct platform_driver bus_arbitrator_driver = {
+	.probe		= bus_arbitrator_probe,
+	.remove		= bus_arbitrator_remove,
+	.driver		= {
+		.name	= "bus-arbitrator",
+		.of_match_table = of_match_ptr(bus_arbitrator_match),
+	},
+};
+
 static void exynos5_i2c_setup(void)
 {
 	/* Setup the low-speed i2c controller interrupts */
@@ -814,6 +971,8 @@ static void __init exynos5250_dt_machine_init(void)
 		s3c_gpio_setpull(EXYNOS5_GPX2(6), S3C_GPIO_PULL_NONE);
 		gpio_free(EXYNOS5_GPX2(6));
 	}
+
+	platform_driver_register(&bus_arbitrator_driver);
 
 	exynos5_i2c_setup();
 

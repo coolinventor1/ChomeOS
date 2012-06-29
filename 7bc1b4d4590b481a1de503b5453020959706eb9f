@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zXY\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:13:04Z",
+      "side": 1,
+      "message": "This should be done as a regulator instead, and handled from the setup driver in the ahci platform file.\n\nThe regulator would be added as a gpio-regulator in the device tree, and the regulator subsystem will pick it up from there. See other examples already in the dts.",
+      "revId": "7bc1b4d4590b481a1de503b5453020959706eb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

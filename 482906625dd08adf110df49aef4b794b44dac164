@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zX0\u003d",
+        "filename": "arch/arm/mach-exynos/dev-ahci-exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:11:46Z",
+      "side": 1,
+      "message": "The platform data plumbing should be moved to the AUXDATA table in the mach-exynos5-dt.c. The resources should be picked up from the device tree that way so I think you just need the platform data.",
+      "revId": "482906625dd08adf110df49aef4b794b44dac164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zXs\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:11:46Z",
+      "side": 1,
+      "message": "Same comment here, by moving this to the AUXDATA table instead, and adding the device to the device tree, you should get automatic probing that way.",
+      "revId": "482906625dd08adf110df49aef4b794b44dac164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

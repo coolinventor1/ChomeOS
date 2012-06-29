@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zf8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:24:59Z",
+      "side": 1,
+      "message": "Something more descriptive for patch subject, please.\n\nMaybe something like:\n\nCHROMIUM: ALSA: hda: add DSP support for CA0132",
+      "revId": "689991a7e348b27eb2aef1f19d7497cf8e641d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zgE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:24:59Z",
+      "side": 1,
+      "message": "We need a Signed-off-by from the driver authors here.",
+      "revId": "689991a7e348b27eb2aef1f19d7497cf8e641d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

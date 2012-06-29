@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zXQ\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:14:56Z",
+      "side": 1,
+      "message": "Do we need port multipliers enabled? Seems like the chromiumos side config disabled it.",
+      "revId": "e1f2687584756609eadd621e3cb9297f2f8d910d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zXI\u003d",
+        "filename": "chromeos/config/armel/chromiumos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:14:56Z",
+      "side": 1,
+      "message": "I think DEV_SG can be disabled here.",
+      "revId": "e1f2687584756609eadd621e3cb9297f2f8d910d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

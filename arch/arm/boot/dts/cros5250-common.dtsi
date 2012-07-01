@@ -386,6 +386,14 @@
 		regulator-boot-on;
 		regulator-always-on;
 	};
+	pmic-irq {
+		compatible = "regulator-fixed";
+		regulator-name = "pmic-irq-l";
+		gpio = <&gpx3 2 0 0 0>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+	};
 	wwan-en {
 		compatible = "regulator-fixed";
 		regulator-name = "wwan-en";

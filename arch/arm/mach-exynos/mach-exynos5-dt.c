@@ -741,6 +741,15 @@ static void exynos5_i2c_setup(void)
 	writel(0x0, EXYNOS5_SYS_I2C_CFG);
 }
 
+static void exynos5_power_setup(void)
+{
+	int gpio = EXYNOS5_GPX3(2);
+
+	gpio_request(gpio, "PMIC_IRQ");
+	s3c_gpio_cfgpin(gpio, S3C_GPIO_SFN(0xf));
+	s3c_gpio_setpull(gpio, S3C_GPIO_PULL_NONE);
+}
+
 static void __init exynos5250_dt_machine_init(void)
 {
 	struct device_node *srom_np, *np;
@@ -816,6 +825,7 @@ static void __init exynos5250_dt_machine_init(void)
 	}
 
 	exynos5_i2c_setup();
+	exynos5_power_setup();
 
 	/*
 	 * BIG HACK: The wm8994 is not device tree enabled apparently, so

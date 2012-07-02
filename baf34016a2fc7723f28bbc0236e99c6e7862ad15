@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn///ik\u003d",
+        "filename": "drivers/mfd/max77686-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "please don\u0027t specify inline. Let the compiler figure it out. Compiler will \"Do the right thing\".",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///bE\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we need irq_base if we are using a hard coded value. Perhaps just need this instead:\n\n#define MAX77686_IRQ_BASE  (IRQ_GPIO_END + 1)\n\n(perhaps add this to arch/arm/mach-exynos/include/mach/irqs.h)\n\nAnd then in irq_to_max8997_irq() reference MAX77686_IRQ_BASE instead of irq_base.\n\nIf this driver could support multiple MAX77686 devices, then I would agree you need irq_base field added.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///dk\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "Please align values to the same tab stop.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///dg\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "Between lines 24 and 47, nearly all of the _MASK fields are a single bit and generally don\u0027t need to be declared with _SHIFT and _MASK variants. e.g. just do:\n\n#define RTC_ALARM_ENABLE  (1\u003c\u003c7)\n\nThat will make this entire section much more readable as well as the code that references _SHIFT values later. e.g.:\n\n325         data[RTC_SEC] |\u003d RTC_ALARM_ENABLE;\n\n326         data[RTC_MIN] |\u003d RTC_ALARM_ENABLE;\n\n327         data[RTC_HOUR] |\u003d RTC_ALARM_ENABLE;\n\n328         data[RTC_WEEKDAY] \u0026\u003d ~RTC_ALARM_ENABLE;",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///dY\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "please add a comment describing why one might enable or disable this feature: MAX77686_RTC_WTSR_SMPL",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///cc\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "Please remove \"inline\". Compiler will figure this out.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///cY\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-02T20:04:44Z",
+      "side": 1,
+      "message": "two things:\n\n1) comment isn\u0027t clear exaclty what the requirement is since we are doing the delay *after* we\u0027ve update the register.\n\n2) Has anyone considered a different mechanism? I\u0027m thinking one might record jiffies when we\u0027ve updated the register last time and sleep \"enough\" to meet the 16ms requirement between register updates? Jiffies should provide enough granularity for this but maybe this is not necessary or I don\u0027t understand what the delay is protecting against.\n\nPeople will want to remove this delay and the comment has to be clear why they shouldn\u0027t and/or why they shouldn\u0027t try to \"optimize\" this delay. :)",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

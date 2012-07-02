@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn///js\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "This can be done simpler. It needs to just be a couple of properties in the i2c node to describe the gpios. The arbitrator is a software construct, so it shouldn\u0027t be defined as a device in the device tree.\n\nI\u0027d prefer to see two named gpio properties in the i2c node (bus-arbitrator-input  and -output, perhaps?). The delays can be documented without google,-prefix once they are rolled into the i2c node -- if anything they should have samsung prefixes there.\n\nAlso, as mentioned in one of my other comments, the protocol needs to be documented, probably together with the bindings.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///jI\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "I suggest naming them in/out instead of AP/EC in the i2c driver.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///jE\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "This can be a bool instead. And might as well move the variables up to the start of the function.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///i8\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "This protocol needs to be documented together with the binding.\n\nIs the EC expected to own the bus by default unless it sees a request from the AP to use it? Or is the bus ownerless until someone claims it?",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///i4\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "You need to signal the failure back up such that the i2c transaction is aborted too.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///jo\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "All of the above belongs in the i2c driver, not a board file. It should be part of the i2c driver and not a standalone platform driver.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn///io\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/arbitrator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-02T18:03:30Z",
+      "side": 1,
+      "message": "This whole file should go away when the functionality is rolled into the i2c driver.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -765,4 +765,10 @@
 			   2 0 0x06000000 0x20000
 			   3 0 0x07000000 0x20000>;
 	};
+
+	adc {
+		compatible = "samsung,samsung-adc-v4";
+		reg = <0x12D10000 0x100>;
+		interrupts = <0 123 0>, <0 106 0>;
+	};
 };

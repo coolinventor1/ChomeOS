@@ -35,6 +35,7 @@
 #include <plat/audio.h>
 #include <plat/cpu.h>
 #include <plat/dsim.h>
+#include <plat/hwmon.h>
 #include <plat/fb.h>
 #include <plat/mipi_dsi.h>
 #include <plat/gpio-cfg.h>
@@ -698,6 +699,26 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 	{},
 };
 
+static struct s3c_hwmon_pdata exynos5_hwmon_pdata __initdata = {
+	/* Just a sample platform device structure */
+	.in[0] = &(struct s3c_hwmon_chcfg) {
+		.name		= "snow:thermistor 1",
+		.mult		= 3300,
+		.div		= 2048,
+	},
+};
+
+struct platform_device s3c_device_hwmon = {
+	.name		= "s3c-hwmon",
+	.id		= -1,
+};
+
+void __init s3c_hwmon_set_platdata(struct s3c_hwmon_pdata *pd)
+{
+	s3c_set_platdata(pd, sizeof(struct s3c_hwmon_pdata),
+			 &s3c_device_hwmon);
+}
+
 static struct platform_device *smdk5250_devices[] __initdata = {
 	&smdk5250_lcd, /* for platform_lcd device */
 	&exynos_device_md0, /* for media device framework */
@@ -705,6 +726,7 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&exynos_device_md2, /* for media device framework */
 	&samsung_asoc_dma,  /* for audio dma interface device */
 	&exynos_drm_device,
+	&s3c_device_hwmon, /* HW Monitoring abstraction device */
 };
 
 static struct regulator_consumer_supply dummy_supplies[] = {
@@ -840,6 +862,7 @@ static void __init exynos5250_dt_machine_init(void)
 					ARRAY_SIZE(spi1_board_info));
 	}
 
+	s3c_hwmon_set_platdata(&exynos5_hwmon_pdata);
 	of_platform_populate(NULL, of_default_bus_match_table,
 				exynos5250_auxdata_lookup, NULL);
 

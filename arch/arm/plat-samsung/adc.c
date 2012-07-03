@@ -22,6 +22,7 @@
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/regulator/consumer.h>
+#include <linux/of.h>
 
 #include <plat/regs-adc.h>
 #include <plat/adc.h>
@@ -45,6 +46,11 @@ enum s3c_cpu_type {
 	TYPE_ADCV12, /* S3C2416, S3C2450 */
 	TYPE_ADCV2, /* S3C64XX, S5P64X0, S5PC100 */
 	TYPE_ADCV3, /* S5PV210, S5PC110, EXYNOS4210 */
+	TYPE_ADCV4, /* EXYNOS5250 */
+};
+
+struct s3c_adc_drv_data {
+	int cpu_type;
 };
 
 struct s3c_adc_client {
@@ -79,10 +85,26 @@ struct adc_device {
 };
 
 static struct adc_device *adc_dev;
+static enum s3c_cpu_type s3c_adc_cpu_type;
+static const struct of_device_id s3c_adc_dt_match[];
 
 static LIST_HEAD(adc_pending);	/* protected by adc_device.lock */
 
 #define adc_dbg(_adc, msg...) dev_dbg(&(_adc)->pdev->dev, msg)
+
+static inline int s3c_adc_get_driver_data(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	struct s3c_adc_drv_data *data;
+	if (pdev->dev.of_node) {
+		const struct of_device_id *match;
+		match = of_match_node(s3c_adc_dt_match, pdev->dev.of_node);
+		data = (struct s3c_adc_drv_data *) match->data;
+		return data->cpu_type;
+	}
+#endif
+	return platform_get_device_id(pdev)->driver_data;
+}
 
 static inline void s3c_adc_convert(struct adc_device *adc)
 {
@@ -96,7 +118,7 @@ static inline void s3c_adc_select(struct adc_device *adc,
 				  struct s3c_adc_client *client)
 {
 	unsigned con = readl(adc->regs + S3C2410_ADCCON);
-	enum s3c_cpu_type cpu = platform_get_device_id(adc->pdev)->driver_data;
+	enum s3c_cpu_type cpu = s3c_adc_cpu_type;
 
 	client->select_cb(client, 1);
 
@@ -106,7 +128,7 @@ static inline void s3c_adc_select(struct adc_device *adc,
 	con &= ~S3C2410_ADCCON_STARTMASK;
 
 	if (!client->is_ts) {
-		if (cpu == TYPE_ADCV3)
+		if (cpu == TYPE_ADCV3 || cpu == TYPE_ADCV4)
 			writel(client->channel & 0xf, adc->regs + S5P_ADCMUX);
 		else if (cpu == TYPE_ADCV11 || cpu == TYPE_ADCV12)
 			writel(client->channel & 0xf,
@@ -201,6 +223,8 @@ int s3c_adc_read(struct s3c_adc_client *client, unsigned int ch)
 
 	ret = wait_event_timeout(wake, client->result >= 0, HZ / 2);
 	if (client->result < 0) {
+		dev_err(&adc_dev->pdev->dev, "%s: %p is timed out\n",
+						__func__, client);
 		ret = -ETIMEDOUT;
 		goto err;
 	}
@@ -285,7 +309,7 @@ static irqreturn_t s3c_adc_irq(int irq, void *pw)
 {
 	struct adc_device *adc = pw;
 	struct s3c_adc_client *client = adc->cur;
-	enum s3c_cpu_type cpu = platform_get_device_id(adc->pdev)->driver_data;
+	enum s3c_cpu_type cpu = s3c_adc_cpu_type;
 	unsigned data0, data1;
 
 	if (!client) {
@@ -294,7 +318,8 @@ static irqreturn_t s3c_adc_irq(int irq, void *pw)
 	}
 
 	data0 = readl(adc->regs + S3C2410_ADCDAT0);
-	data1 = readl(adc->regs + S3C2410_ADCDAT1);
+	if (cpu != TYPE_ADCV4)
+		data1 = readl(adc->regs + S3C2410_ADCDAT1);
 	adc_dbg(adc, "read %d: 0x%04x, 0x%04x\n", client->nr_samples, data0, data1);
 
 	client->nr_samples--;
@@ -326,7 +351,7 @@ static irqreturn_t s3c_adc_irq(int irq, void *pw)
 	}
 
 exit:
-	if (cpu == TYPE_ADCV2 || cpu == TYPE_ADCV3) {
+	if (cpu != TYPE_ADCV1) {
 		/* Clear ADC interrupt */
 		writel(0, adc->regs + S3C64XX_ADCCLRINT);
 	}
@@ -338,7 +363,7 @@ static int s3c_adc_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct adc_device *adc;
 	struct resource *regs;
-	enum s3c_cpu_type cpu = platform_get_device_id(pdev)->driver_data;
+	enum s3c_cpu_type cpu = s3c_adc_get_driver_data(pdev);
 	int ret;
 	unsigned tmp;
 
@@ -405,7 +430,7 @@ static int s3c_adc_probe(struct platform_device *pdev)
 	/* Enable 12-bit ADC resolution */
 	if (cpu == TYPE_ADCV12)
 		tmp |= S3C2416_ADCCON_RESSEL;
-	if (cpu == TYPE_ADCV2 || cpu == TYPE_ADCV3)
+	if (cpu == TYPE_ADCV2 || cpu == TYPE_ADCV3 || cpu == TYPE_ADCV4)
 		tmp |= S3C64XX_ADCCON_RESSEL;
 
 	writel(tmp, adc->regs + S3C2410_ADCCON);
@@ -474,7 +499,7 @@ static int s3c_adc_resume(struct device *dev)
 	struct platform_device *pdev = container_of(dev,
 			struct platform_device, dev);
 	struct adc_device *adc = platform_get_drvdata(pdev);
-	enum s3c_cpu_type cpu = platform_get_device_id(pdev)->driver_data;
+	enum s3c_cpu_type cpu = s3c_adc_cpu_type;
 	int ret;
 	unsigned long tmp;
 
@@ -489,7 +514,7 @@ static int s3c_adc_resume(struct device *dev)
 	/* Enable 12-bit ADC resolution */
 	if (cpu == TYPE_ADCV12)
 		tmp |= S3C2416_ADCCON_RESSEL;
-	if (cpu == TYPE_ADCV2 || cpu == TYPE_ADCV3)
+	if (cpu == TYPE_ADCV2 || cpu == TYPE_ADCV3 || cpu == TYPE_ADCV4)
 		tmp |= S3C64XX_ADCCON_RESSEL;
 
 	writel(tmp, adc->regs + S3C2410_ADCCON);
@@ -500,6 +525,43 @@ static int s3c_adc_resume(struct device *dev)
 #else
 #define s3c_adc_suspend NULL
 #define s3c_adc_resume NULL
+#endif
+
+static struct s3c_adc_drv_data s3c_adc_drv_data_array[] = {
+	[TYPE_ADCV1]	= { TYPE_ADCV1 },
+	[TYPE_ADCV11]	= { TYPE_ADCV11 },
+	[TYPE_ADCV12]	= { TYPE_ADCV12 },
+	[TYPE_ADCV2]	= { TYPE_ADCV2 },
+	[TYPE_ADCV3]	= { TYPE_ADCV3 },
+	[TYPE_ADCV4]	= { TYPE_ADCV4 },
+};
+
+#ifdef CONFIG_OF
+static const struct of_device_id s3c_adc_dt_match[] = {
+	{
+		.compatible = "samsung,s3c24xx-adc",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV1],
+	}, {
+		.compatible = "samsung,s3c2443-adc",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV11],
+	}, {
+		.compatible = "samsung,s3c2416-adc",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV12],
+	}, {
+		.compatible = "samsung,s3c64xx-adc",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV2],
+	}, {
+		.compatible = "samsung,samsung-adc-v3",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV3],
+	}, {
+		.compatible = "samsung,samsung-adc-v4",
+		.data = &s3c_adc_drv_data_array[TYPE_ADCV4],
+	},
+	{},
+};
+MODULE_DEVICE_TABLE(of, s3c_adc_dt_match);
+#else
+#define s3c_adc_dt_match NULL
 #endif
 
 static struct platform_device_id s3c_adc_driver_ids[] = {
@@ -518,6 +580,9 @@ static struct platform_device_id s3c_adc_driver_ids[] = {
 	}, {
 		.name		= "samsung-adc-v3",
 		.driver_data	= TYPE_ADCV3,
+	}, {
+		.name		= "samsung-adc-v4",
+		.driver_data	= TYPE_ADCV4,
 	},
 	{ }
 };
@@ -534,6 +599,7 @@ static struct platform_driver s3c_adc_driver = {
 		.name	= "s3c-adc",
 		.owner	= THIS_MODULE,
 		.pm	= &adc_pm_ops,
+		.of_match_table	= s3c_adc_dt_match,
 	},
 	.probe		= s3c_adc_probe,
 	.remove		= __devexit_p(s3c_adc_remove),

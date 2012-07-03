@@ -16,6 +16,24 @@
       "revId": "e733f63661a5fc509758dc60637c70ea19c6f9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+O8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-03T19:44:36Z",
+      "side": 1,
+      "message": "I think \"CHROMIUM:\" is OK in this case, though it wouldn\u0027t be terrible without it.  Last I talked to Olof he was thinking that it might not be a huge requirement to put CHROMIUM on everything since it seems a bit redundant (everything is either CHROMIUM or UPSTREAM).\n\nFrom the kernel FAQ, \"CHROMIUM\" means that the change cannot be upstreamed.  In previous projects we used this on pretty much every change because the code we were based on wasn\u0027t upstream.  Here I think the driver is pretty close to being upstream so we could submit patches upstream first.  ...but we\u0027re trying to move very fast right now, so \"upstream concurrently\" might be a better policy.\n\nIn any case, probably not the place for this discussion.  I\u0027d say that leaving CHROMIUM is fine but remove \"drives\" (or at least spell it right).  ;)",
+      "parentUuid": "AAAALn//+Pk\u003d",
+      "revId": "e733f63661a5fc509758dc60637c70ea19c6f9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

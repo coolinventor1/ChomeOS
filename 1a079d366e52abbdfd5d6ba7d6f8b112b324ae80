@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+CQ\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-07-03T22:11:30Z",
+      "side": 1,
+      "message": "The primary reason I did not do that was that we\u0027re not sure this will ever go upstream; I figure maintaining one patch was better than 2. Also, really, if we\u0027re going to go upstream it should be a more general name (disable_virtualization) and we\u0027d need to cover non-Intel as well ... it gets compilcated. Hence my decision to restrict it to just the one file. Maybe it\u0027s best for now to skip the option and just always disable it.",
+      "parentUuid": "AAAALn//+Eo\u003d",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//+D0\u003d",
         "filename": "arch/x86/kernel/cpu/common.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+Cc\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-07-03T22:11:30Z",
+      "side": 1,
+      "message": "sounds good.",
+      "parentUuid": "AAAALn//+D0\u003d",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//+F0\u003d",
         "filename": "arch/x86/kernel/cpu/common.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2012-07-03T21:29:46Z",
       "side": 1,
       "message": "uberNACK.\n\nEither use disablevmx\u003d with a const check of ignored[0] \u003d\u003d \u00271\u0027 (or more like setup_show_msr).",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+Cg\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-07-03T22:11:30Z",
+      "side": 1,
+      "message": "ah well, I just had to try it.",
+      "parentUuid": "AAAALn//+F0\u003d",
       "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

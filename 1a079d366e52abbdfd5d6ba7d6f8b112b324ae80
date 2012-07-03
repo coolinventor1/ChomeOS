@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//+F0\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-07-03T21:29:46Z",
+      "side": 1,
+      "message": "uberNACK.\n\nEither use disablevmx\u003d with a const check of ignored[0] \u003d\u003d \u00271\u0027 (or more like setup_show_msr).",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

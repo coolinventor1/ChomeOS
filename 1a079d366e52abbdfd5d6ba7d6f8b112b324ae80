@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAALn//+Eo\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-07-03T21:49:30Z",
+      "side": 1,
+      "message": "If this will go upstream, I would recommend this:\n\n    static int disablevmx \u003d CONFIG_X86_DISABLEVMX_DEFAULT;\n\nWith a section in arch/x86/Kconfig:\n\n    config X86_DISABLEVMX_DEFAULT\n        int \"CPU VMX capability disabled by default value (0-1)\"\n        range 0 1\n        default \"0\"\n        ---help---\n          Should the CPU\u0027s VMX capabilities be disabled by default.",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+D0\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-07-03T21:49:30Z",
+      "side": 1,
+      "message": "Make this use \"char *str\" and check for empty string (meaning disablevmx\u003d1) or an integer (get_option()) or \"on\"/\"off\". See arch/x86/kernel/cpu/mcheck/mce.c for some examples.",
+      "revId": "1a079d366e52abbdfd5d6ba7d6f8b112b324ae80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//+F0\u003d",
         "filename": "arch/x86/kernel/cpu/common.c",
         "patchSetId": 2

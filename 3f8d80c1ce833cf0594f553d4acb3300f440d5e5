@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+wY\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "OK.\n\nI am not keen on input/output though - this is not really about AP to EC communication, but about which one holds the bus.\n\nMaybe AP/EC is to explicit and not general enough.",
+      "parentUuid": "AAAALn///js\u003d",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///jI\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-02T18:03:30Z",
       "side": 1,
       "message": "I suggest naming them in/out instead of AP/EC in the i2c driver.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+wU\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by in and out. Does \u0027out\u0027 mean that we can use the bus and \u0027in\u0027 means that we cannot?",
+      "parentUuid": "AAAALn///jI\u003d",
       "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+wQ\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///jE\u003d",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///i8\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-02T18:03:30Z",
       "side": 1,
       "message": "This protocol needs to be documented together with the binding.\n\nIs the EC expected to own the bus by default unless it sees a request from the AP to use it? Or is the bus ownerless until someone claims it?",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+wM\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "It is ownerless, except that we enable a pull-up. So if the EC is not doing the protocol, we will always get the bus.",
+      "parentUuid": "AAAALn///i8\u003d",
       "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+wI\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///i4\u003d",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///jo\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+wE\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///jo\u003d",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///io\u003d",
         "filename": "arch/arm/plat-samsung/include/plat/arbitrator.h",
         "patchSetId": 1
@@ -115,6 +223,24 @@
       "writtenOn": "2012-07-02T18:03:30Z",
       "side": 1,
       "message": "This whole file should go away when the functionality is rolled into the i2c driver.",
+      "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+vA\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/arbitrator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-03T05:13:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///io\u003d",
       "revId": "3f8d80c1ce833cf0594f553d4acb3300f440d5e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

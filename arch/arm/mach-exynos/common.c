@@ -977,10 +977,13 @@ static int exynos_irq_eint_set_type(struct irq_data *data, unsigned int type)
 	__raw_writel(ctrl, EINT_CON(exynos_eint_base, data->hwirq));
 	spin_unlock(&eint_lock);
 
-	if (soc_is_exynos5250())
+	if (soc_is_exynos5250()) {
+		gpio_request(exynos5_irq_to_gpio(data->irq), data->chip->name);
 		s3c_gpio_cfgpin(exynos5_irq_to_gpio(data->irq), S3C_GPIO_SFN(0xf));
-	else
+	} else {
+		gpio_request(exynos4_irq_to_gpio(data->irq), data->chip->name);
 		s3c_gpio_cfgpin(exynos4_irq_to_gpio(data->irq), S3C_GPIO_SFN(0xf));
+	}
 
 	return 0;
 }

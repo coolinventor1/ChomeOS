@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn///GI\u003d",
+        "filename": "drivers/staging/zsmalloc/zsmalloc-main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-03T00:57:09Z",
+      "side": 1,
+      "message": "Nit: These are normally added to the very bottom of the file.",
+      "revId": "6612606f34680572e55d500e9153f6a5ddf0d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

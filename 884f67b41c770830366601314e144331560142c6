@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//+Vw\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-07-03T18:20:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer this checked the string for 1 or 0 so we can have a default value.\n\nIn particular, we do _not_ want to have to add \"disablevmx\" to the kernel command line if it is the default.  We should instead set our default to disabled.  If not, we\u0027re going to have to:\n1. update the build scripts\n2. update the signer tests to ensure the disablevmx is set.\n(Well we\u0027ll still need to do #2 regardless, just the converse :)",
+      "revId": "884f67b41c770830366601314e144331560142c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+WQ\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-07-03T18:20:11Z",
+      "side": 1,
+      "message": "Why not \"cpu_disable_vmx(int cpu)\"?  Even if hpa@ doesn\u0027t think anyone will want it upstream, there\u0027s no need to make it specific to us.",
+      "revId": "884f67b41c770830366601314e144331560142c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+Uo\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-07-03T18:20:11Z",
+      "side": 1,
+      "message": "should both of these have the disablevmx test first to avoid doing a full function call early on if it isn\u0027t needed.\n\nif (disablevmx)\n  cpu_disable_vmx(cpu);\n\nthen we only add a conditional to the bootpath if vmx is enabled.",
+      "revId": "884f67b41c770830366601314e144331560142c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+Uk\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-07-03T18:20:11Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "884f67b41c770830366601314e144331560142c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

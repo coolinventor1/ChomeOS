@@ -952,16 +952,44 @@ static int exynos_irq_eint_set_type(struct irq_data *data, unsigned int type)
 	__raw_writel(ctrl, EINT_CON(exynos_eint_base, data->hwirq));
 	spin_unlock(&eint_lock);
 
-	if (soc_is_exynos5250())
-		s3c_gpio_cfgpin(exynos5_irq_to_gpio(data->irq), S3C_GPIO_SFN(0xf));
-	else
-		s3c_gpio_cfgpin(exynos4_irq_to_gpio(data->irq), S3C_GPIO_SFN(0xf));
-
 	return 0;
+}
+
+static void exynos_irq_eint_enable(struct irq_data *data)
+{
+	unsigned int pin;
+	int ret;
+
+	if (soc_is_exynos5250())
+		pin = exynos5_irq_to_gpio(data->irq);
+	else
+		pin = exynos4_irq_to_gpio(data->irq);
+
+	ret = gpio_request(pin, data->chip->name);
+	WARN_ON(ret);
+	ret = s3c_gpio_cfgpin(pin, S3C_GPIO_SFN(0xf));
+	WARN_ON(ret);
+
+	exynos_irq_eint_unmask(data);
+}
+
+static void exynos_irq_eint_disable(struct irq_data *data)
+{
+	unsigned int pin;
+
+	if (soc_is_exynos5250())
+		pin = exynos5_irq_to_gpio(data->irq);
+	else
+		pin = exynos4_irq_to_gpio(data->irq);
+	gpio_free(pin);
+
+	/* We'll still leave it as mux function 0x0f, since that doesn't hurt */
 }
 
 static struct irq_chip exynos_irq_eint = {
 	.name		= "exynos-eint",
+	.irq_enable	= exynos_irq_eint_enable,
+	.irq_disable	= exynos_irq_eint_disable,
 	.irq_mask	= exynos_irq_eint_mask,
 	.irq_unmask	= exynos_irq_eint_unmask,
 	.irq_mask_ack	= exynos_irq_eint_maskack,

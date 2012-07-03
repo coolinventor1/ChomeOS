@@ -31,6 +31,8 @@
 #include "zsmalloc.h"
 #include "zsmalloc_int.h"
 
+MODULE_LICENSE("Dual BSD/GPL");
+
 /*
  * A zspage's class index and fullness group
  * are encoded in its (first)page->mapping

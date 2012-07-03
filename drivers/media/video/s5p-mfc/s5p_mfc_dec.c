@@ -1020,8 +1020,11 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 		s5p_mfc_cleanup_queue(&ctx->dst_queue, &ctx->vq_dst);
 		INIT_LIST_HEAD(&ctx->dst_queue);
 		ctx->dst_queue_cnt = 0;
-		ctx->dpb_flush = 1;
 		ctx->dec_dst_flag = 0;
+		if (ctx->dpb_flush == 0) {
+			s5p_mfc_set_flush(ctx);
+			ctx->dpb_flush = 1;
+		}
 	}
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		s5p_mfc_cleanup_queue(&ctx->src_queue, &ctx->vq_src);

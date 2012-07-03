@@ -882,11 +882,23 @@ static void dw_mci_enable_sdio_irq(struct mmc_host *mmc, int enb)
 	u32 int_mask;
 
 	/* Enable/disable Slot Specific SDIO interrupt */
+	// TODO: Is this read-modify-write really safe?  Could anybody
+	// clobber INTMASK while we work with it?
 	int_mask = mci_readl(host, INTMASK);
 	if (enb) {
+		printk("DOUG: %s enable %08x %08x %08x\n", __func__,
+		       mci_readl(host, RINTSTS), mci_readl(host, MINTSTS),
+		       (int_mask | SDMMC_INT_SDIO(slot->id))
+		       );
+		//dump_stack();
 		mci_writel(host, INTMASK,
 			   (int_mask | SDMMC_INT_SDIO(slot->id)));
 	} else {
+		printk("DOUG: %s disable %08x %08x %08x\n", __func__,
+		       mci_readl(host, RINTSTS), mci_readl(host, MINTSTS),
+		       (int_mask | SDMMC_INT_SDIO(slot->id))
+		       );
+		//dump_stack();
 		mci_writel(host, INTMASK,
 			   (int_mask & ~SDMMC_INT_SDIO(slot->id)));
 	}
@@ -1625,6 +1637,9 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		}
 
 		if (pending & SDMMC_INT_CMD_DONE) {
+			if (strcmp(dev_name(&host->dev), "dw_mmc.3") == 0) {
+				printk("DOUG: %s process CMD_DONE interrupt %08x %08x\n", __func__, status, pending);
+			}
 			mci_writel(host, RINTSTS, SDMMC_INT_CMD_DONE);
 			dw_mci_cmd_interrupt(host, status);
 		}
@@ -1638,6 +1653,7 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		for (i = 0; i < host->num_slots; i++) {
 			struct dw_mci_slot *slot = host->slot[i];
 			if (pending & SDMMC_INT_SDIO(i)) {
+				printk("DOUG: %s process SDIO interrupt %08x %08x\n", __func__, status, pending);
 				mci_writel(host, RINTSTS, SDMMC_INT_SDIO(i));
 				mmc_signal_sdio_irq(slot->mmc);
 			}
@@ -1903,6 +1919,7 @@ static int __init dw_mci_init_slot(struct dw_mci *host, unsigned int id)
 		if (ctrl_id < 0)
 			ctrl_id = 0;
 		mmc->caps |= host->drv_data->caps[ctrl_id];
+		printk("DOUG: %s OR caps %08x\n", mmc_hostname(mmc), host->drv_data->caps[ctrl_id]);
 	}
 
 	if (host->pdata->caps2)

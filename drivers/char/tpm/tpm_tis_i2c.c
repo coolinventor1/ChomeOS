@@ -29,6 +29,7 @@
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/wait.h>
+#include <linux/async.h>
 #include "tpm.h"
 
 /* max. buffer size supported by our tpm */
@@ -548,8 +549,9 @@ static struct tpm_vendor_specific tpm_tis_i2c = {
 		    .fops = &tis_ops,},
 };
 
-static int tpm_tis_i2c_init(struct device *dev)
+static void tpm_tis_i2c_init(void *data, async_cookie_t cookie)
 {
+	struct device *dev = data;
 	u32 vendor;
 	int rc = 0;
 	struct tpm_chip *chip;
@@ -678,7 +680,9 @@ static int __devinit tpm_tis_i2c_probe(struct i2c_client *client,
 {
 	tpm_dev.client = client;
 	dev_dbg(&client->dev, "tpm_tis_i2c probe\n");
-	return tpm_tis_i2c_init(&client->dev);
+	async_schedule(tpm_tis_i2c_init, &client->dev);
+
+	return 0;
 }
 
 static void __exit cleanup_tis_i2c(void)

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+7Y\u003d",
+        "filename": "drivers/mfd/max77686-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "AAAALn///ik\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///bE\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-02T20:04:44Z",
       "side": 1,
       "message": "It\u0027s not clear to me why we need irq_base if we are using a hard coded value. Perhaps just need this instead:\n\n#define MAX77686_IRQ_BASE  (IRQ_GPIO_END + 1)\n\n(perhaps add this to arch/arm/mach-exynos/include/mach/irqs.h)\n\nAnd then in irq_to_max8997_irq() reference MAX77686_IRQ_BASE instead of irq_base.\n\nIf this driver could support multiple MAX77686 devices, then I would agree you need irq_base field added.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+7M\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///bE\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+y8\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///dk\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///dg\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-02T20:04:44Z",
       "side": 1,
       "message": "Between lines 24 and 47, nearly all of the _MASK fields are a single bit and generally don\u0027t need to be declared with _SHIFT and _MASK variants. e.g. just do:\n\n#define RTC_ALARM_ENABLE  (1\u003c\u003c7)\n\nThat will make this entire section much more readable as well as the code that references _SHIFT values later. e.g.:\n\n325         data[RTC_SEC] |\u003d RTC_ALARM_ENABLE;\n\n326         data[RTC_MIN] |\u003d RTC_ALARM_ENABLE;\n\n327         data[RTC_HOUR] |\u003d RTC_ALARM_ENABLE;\n\n328         data[RTC_WEEKDAY] \u0026\u003d ~RTC_ALARM_ENABLE;",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+zE\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///dg\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+y4\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Removed this feature.",
+      "parentUuid": "AAAALn///dY\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///cc\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-02T20:04:44Z",
       "side": 1,
       "message": "Please remove \"inline\". Compiler will figure this out.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+yw\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///cc\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+vI\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Delay is required as per spec. Added  a comment to explain",
+      "parentUuid": "AAAALn///cY\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///aY\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "please code this as:\n\n  alrm-\u003epending \u003d val \u0026 (1 \u003c\u003c 4) ? 1 : 0;",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+yY\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///aY\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+yQ\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///ZA\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///Zk\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "Please use WARN_ON() or BUG_ON() instead conditional statement.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+yM\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///Zk\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+yI\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "code removed",
+      "parentUuid": "AAAALn///Xw\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///W8\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "Please code this similar to line 426-431 suggestion:\n\n    mask \u003d SMPL_ENABLE | SMPLT_ENABLE;\n\n    /* SMPLT will kill a kitten every time the alarm fires */\n\n   val \u003d enable ? SMPL_ENABLE : 0;\n\nNote that I made up the comment and it has no resemblance to RTC operation. :)  Please put in the appropriate short comment. :)",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+yE\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "code removed",
+      "parentUuid": "AAAALn///W8\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+x8\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "code removed",
+      "parentUuid": "AAAALn///W4\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///W0\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -234,6 +468,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "Why are we ignoring the return and not using val? Add a comment to the code please.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+x4\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "code removed",
+      "parentUuid": "AAAALn///W0\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+xs\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///aw\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///TA\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -268,6 +538,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "Coding suggestion: use #define for the driver name\n\n#define DRIVER_NAME \"rtc-max77686\"\n\nUse DRIVER_NAME register() calls and below in the platform_driver data structure as well.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+w8\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///TA\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+xA\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///WU\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///Vo\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -302,6 +608,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "Do we need to release/sync/stop anything related to the virq thread before unregistering the device or irq?\n\nOr should rtc_shutdown()  sync/stop the virq thread?\n\nI don\u0027t know rtc subsystem well enough offhand to know this...will look at some other drivers to see what they do.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+xI\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "checked other drivers like max8998, wm831x and wm831x; all are doing it the same way.",
+      "parentUuid": "AAAALn///Vo\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+xQ\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///T0\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///Uw\u003d",
         "filename": "drivers/rtc/rtc-max77686.c",
         "patchSetId": 1
@@ -336,6 +678,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "normally one would put either the \"real name\" or not use angle brackets around the email address. e.g.:\n\ndrivers/rtc/rtc-sun4v.c:MODULE_AUTHOR(\"David S. Miller \u003cdavem@davemloft.net\u003e\");\n\nis the preferred format.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+xU\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///Uw\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//+xY\u003d",
+        "filename": "drivers/rtc/rtc-max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///Tw\u003d",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn///YU\u003d",
         "filename": "include/linux/mfd/max77686-private.h",
         "patchSetId": 1
@@ -370,6 +748,24 @@
       "writtenOn": "2012-07-02T21:35:07Z",
       "side": 1,
       "message": "As noted before, I don\u0027t think we need irq_base since this field is set exactly once to a hard coded value.",
+      "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+7Q\u003d",
+        "filename": "include/linux/mfd/max77686-private.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-03T05:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn///YU\u003d",
       "revId": "baf34016a2fc7723f28bbc0236e99c6e7862ad15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

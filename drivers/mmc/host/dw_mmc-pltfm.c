@@ -35,9 +35,17 @@ static unsigned long exynos5250_dwmmc_caps[4] = {
 	MMC_CAP_CMD23,
 };
 
+static unsigned long exynos5250_dwmmc_pm_caps[4] = {
+	0,
+	0,
+	0,
+	MMC_PM_KEEP_POWER | MMC_PM_WAKE_SDIO_IRQ,
+};
+
 static struct dw_mci_drv_data exynos5250_drv_data = {
 	.ctrl_type	= DW_MCI_TYPE_EXYNOS5250,
 	.caps		= exynos5250_dwmmc_caps,
+	.pm_caps	= exynos5250_dwmmc_pm_caps,
 };
 
 static const struct of_device_id dw_mci_pltfm_match[] = {

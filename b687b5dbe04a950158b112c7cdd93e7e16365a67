@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//9Pk\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-05T18:09:09Z",
+      "side": 1,
+      "message": "I would rather just move this request call to the machine_init function and not track here whether we have called it or not.\n\nAlso, when you do, the description should be updated to something useful instead of the GPIO name (lcd_bl_en, for example).",
+      "revId": "b687b5dbe04a950158b112c7cdd93e7e16365a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

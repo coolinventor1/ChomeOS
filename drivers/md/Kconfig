@@ -284,6 +284,16 @@ config DM_VERITY_CHROMEOS
 
 	  If unsure, say N.
 
+config DM_BOOTCACHE
+	bool "Boot cache support"
+	---help---
+	  This device-mapper target is used to accelarating booting by
+	  copying the blocks accessed during boot to a separate area
+	  then subsequent boots can sequentially read these blocks.
+	  Reduce number of disk I/Os and seeks.
+
+	  If unsure, say N.
+
 config DM_SNAPSHOT
        tristate "Snapshot target"
        depends on BLK_DEV_DM

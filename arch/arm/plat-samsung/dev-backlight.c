@@ -34,6 +34,19 @@ static int samsung_bl_init(struct device *dev)
 		return ret;
 	}
 
+	/*
+	 * Request lcd_bl_en GPIO for smdk5250_bl_notify().
+	 * TODO: Fix this so we are not hardcoding the value here,
+	 * this should be done with device tree.
+	 */
+	ret = gpio_request_one(EXYNOS5_GPX3(0), GPIOF_OUT_INIT_LOW,
+			       "lcd_bl_en");
+	if (ret) {
+		printk(KERN_ERR "failed to request GPIO for lcd_bl_en\n");
+		gpio_free(bl_gpio_info->no);
+		return ret;
+	}
+
 	/* Configure GPIO pin with specific GPIO function for PWM timer */
 	s3c_gpio_cfgpin(bl_gpio_info->no, bl_gpio_info->func);
 

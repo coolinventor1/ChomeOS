@@ -47,6 +47,7 @@
 #include <plat/ehci.h>
 #include <plat/dp.h>
 #include <plat/s3c64xx-spi.h>
+#include <plat/adc-ntc.h>
 
 #include <video/platform_lcd.h>
 
@@ -696,6 +697,7 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&exynos_device_md2, /* for media device framework */
 	&samsung_asoc_dma,  /* for audio dma interface device */
 	&exynos_drm_device,
+	&s3c_device_adc_ntc_thermistor,
 };
 
 static struct regulator_consumer_supply dummy_supplies[] = {
@@ -849,6 +851,8 @@ static void __init exynos5250_dt_machine_init(void)
 		exynos_fimd_gpio_setup_24bpp();
 #endif
 	s5p_tv_setup();
+
+	s3c_adc_ntc_init(6); /* NTC Thermistor uses ADC port 6 */
 
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//8uw\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-06T23:38:00Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed if the gpio flags are used as appropriate below.",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8u4\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-06T23:38:00Z",
+      "side": 1,
+      "message": "Ick, I prefer the open coded one. The naming here is horrible.\n\ntime_before(jiffies, stop-retry)",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8u0\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-06T23:38:00Z",
+      "side": 1,
+      "message": "Same here, time_before(jiffies, stop_time)",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8vE\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-06T23:38:00Z",
+      "side": 1,
+      "message": "This is a bit awkward. It\u0027s much better to just specify a new property for the arbitration gpios instead of piggy-backing on the existing gpios one.",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8vA\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-06T23:38:00Z",
+      "side": 1,
+      "message": "Yes, see Documentation/devicetree/bindings/gpio/gpio-samsung.c",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//8n4\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-07T23:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//8uw\u003d",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//8u4\u003d",
         "filename": "drivers/i2c/busses/i2c-s3c2410.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-06T23:38:00Z",
       "side": 1,
       "message": "Ick, I prefer the open coded one. The naming here is horrible.\n\ntime_before(jiffies, stop-retry)",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8qU\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-07T23:21:24Z",
+      "side": 1,
+      "message": "Yes it is dreadful, I even had it around the wrong way at first. Will use this instead.",
+      "parentUuid": "AAAALn//8u4\u003d",
       "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//8qQ\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-07T23:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//8u0\u003d",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//8vE\u003d",
         "filename": "drivers/i2c/busses/i2c-s3c2410.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//8qM\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-07T23:21:24Z",
+      "side": 1,
+      "message": "Will do, it save me rewriting the gpios property, which is good. It will complicate the code a bit though.",
+      "parentUuid": "AAAALn//8vE\u003d",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//8vA\u003d",
         "filename": "drivers/i2c/busses/i2c-s3c2410.c",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2012-07-06T23:38:00Z",
       "side": 1,
       "message": "Yes, see Documentation/devicetree/bindings/gpio/gpio-samsung.c",
+      "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8qI\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-07-07T23:21:24Z",
+      "side": 1,
+      "message": "Yes I saw that, just wasn\u0027t sure if it definitely would be done for me. Should have guessed, since I wasn\u0027t able to find any other pinmux stuff for the i2c function pins.\n\nThanks.",
+      "parentUuid": "AAAALn//8vA\u003d",
       "revId": "7674a29c4932da1a1e8f1392ba2c2057b8840aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//9KU\u003d",
+        "filename": "drivers/md/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "typo: accelerate",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//9J8\u003d",
+        "filename": "drivers/md/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Suggested text (after you correct as needed).\n\nThis device-mapper target is used to accelerate booting.  When enabled, an initial boot copies disk blocks to a separate disk area in the order in which they are accessed.  Subsequent boots read these blocks sequentially, thus reducing the number of disk I/O operations and seeks.",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//9J4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "2012",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//9Jg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "So if this depends on dm-verity, do you need to have a dependency in the config?  (Just asking.)",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//9I4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "created by A separate ...\n\ncapitalize boot cache consistently.",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//9J0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "not in alphabetical order",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8y8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "This may be the wrong place to say \"space must be reserved for boot cache\".  Perhaps somewhere in the module initialization?",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8y4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Maybe \"FOR identifying data\" or something else altogether?",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8y0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Sounds very similar to max_blocks.  Also, that comma seems wrong.",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8yw\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8ys\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8yo\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "These atomic_t are ints, right?  Should they be consistent with some of the other struct fields (mostly u64?).  I don\u0027t (yet) know how they are used.",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8yk\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Typo.  Maybe you should proofread in advance.",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8yc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Maybe just do a \"return false\"",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8yg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-07-09T20:00:28Z",
+      "side": 1,
+      "message": "Registered?",
+      "revId": "8ffa7743436e669a93801ffa3cd1c4b19a10eff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

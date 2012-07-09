@@ -16,6 +16,24 @@
       "revId": "9615876c1d73aab8a4f51342b53b0494bf0166d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//8Hc\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-07-09T17:08:29Z",
+      "side": 1,
+      "message": "I think they do the right thing, i.e. split on the \u0027\u003d\u0027, e.g.\n/*\n * noexec32\u003don|off\n * Control non executable heap for 32bit processes.\n * To control the stack too use noexec\u003doff\n *\n * on   PROT_READ does not imply PROT_EXEC for 32-bit processes (default)\n * off  PROT_READ implies PROT_EXEC\n */\nstatic int __init nonx32_setup(char *str)\n{\n        if (!strcmp(str, \"on\"))\n                force_personality32 \u0026\u003d ~READ_IMPLIES_EXEC;\n        else if (!strcmp(str, \"off\"))\n                force_personality32 |\u003d READ_IMPLIES_EXEC;\n        return 1;\n}\n\nThe only question I had was whether the kernel does the right thing if str is NULL and you call strcmp. Still looking.",
+      "parentUuid": "AAAALn//8JE\u003d",
+      "revId": "9615876c1d73aab8a4f51342b53b0494bf0166d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

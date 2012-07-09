@@ -31,6 +31,7 @@
 #include <mach/sysmmu.h>
 #include <mach/ohci.h>
 #include <mach/regs-audss.h>
+#include <mach/regs-pmu.h>
 
 #include <plat/audio.h>
 #include <plat/cpu.h>
@@ -43,6 +44,8 @@
 #include <plat/regs-srom.h>
 #include <plat/backlight.h>
 #include <plat/devs.h>
+#include <plat/hwmon.h>
+#include <plat/adc.h>
 #include <plat/usb-phy.h>
 #include <plat/ehci.h>
 #include <plat/dp.h>
@@ -690,7 +693,30 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 	{},
 };
 
+struct platform_device s3c_device_hwmon = {
+	.name		= "s3c-hwmon",
+	.id		= -1,
+	.dev.parent	= &s3c_device_adc.dev,
+};
+
+static struct s3c_hwmon_pdata smdk5250_hwmon_pdata __initdata = {
+	/* Reference voltage (1.2V) */
+	.in[0] = &(struct s3c_hwmon_chcfg) {
+		.name		= "smdk:reference-voltage",
+		.mult		= 3300,
+		.div		= 4096,
+	},
+};
+
+void __init s3c_hwmon_set_platdata(struct s3c_hwmon_pdata *pd)
+{
+	s3c_set_platdata(pd, sizeof(struct s3c_hwmon_pdata),
+			 &s3c_device_hwmon);
+}
+
 static struct platform_device *smdk5250_devices[] __initdata = {
+	&s3c_device_adc,
+	&s3c_device_hwmon, /* for hwmon for thermistor interface */
 	&smdk5250_lcd, /* for platform_lcd device */
 	&exynos_device_md0, /* for media device framework */
 	&exynos_device_md1, /* for media device framework */
@@ -851,9 +877,11 @@ static void __init exynos5250_dt_machine_init(void)
 		exynos_fimd_gpio_setup_24bpp();
 #endif
 	s5p_tv_setup();
+	__raw_writel(0x1, S5P_ADC_PHY_CONTROL);
 
 	s3c_adc_ntc_init(6); /* NTC Thermistor uses ADC port 6 */
 
+	s3c_hwmon_set_platdata(&smdk5250_hwmon_pdata);
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:
 	of_node_put(srom_np);

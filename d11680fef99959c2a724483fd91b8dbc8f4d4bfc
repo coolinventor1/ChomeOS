@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//6zg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-10T21:16:41Z",
+      "side": 1,
+      "message": "Should this be hard-coded?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//6zc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-10T21:16:41Z",
+      "side": 1,
+      "message": "This is setting it to 16 or 16?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//6xk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-10T21:16:41Z",
+      "side": 1,
+      "message": "Not sure what repeat time is, but 512*6 seem high.  Should this be set differently for DTS?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//6yw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-10T21:16:41Z",
+      "side": 1,
+      "message": "Does this enable all channels?  How can you feed channels other than 0 with the current configuration?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//6xI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-10T21:16:41Z",
+      "side": 1,
+      "message": "is mp3 used? why no DTS?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

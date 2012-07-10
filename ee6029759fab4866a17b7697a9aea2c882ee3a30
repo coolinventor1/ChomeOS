@@ -16,6 +16,24 @@
       "revId": "ee6029759fab4866a17b7697a9aea2c882ee3a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//7l0\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-07-10T00:16:35Z",
+      "side": 1,
+      "message": "No, I was beginning to think I was on crazy pills today but now I\u0027m learning some things. It seems that __setup is deprecated and one is supposed to use early_param now, and the parsing is a bit better, e.g.\narch/x86/mm/setup_nx.c\nstatic int __init noexec_setup(char *str)\n{\n        if (!str)\n                return -EINVAL;\n        if (!strncmp(str, \"on\", 2)) {\n                disable_nx \u003d 0;\n        } else if (!strncmp(str, \"off\", 3)) {\n                disable_nx \u003d 1;\n        }\n        x86_configure_nx();\n        return 0;\n}\nearly_param(\"noexec\", noexec_setup);\n\nI used the wrong example before. \n\nThat explains why my tests all worked even though I managed to forget the \u0027\u003d\u0027 again ... I did not need it.",
+      "parentUuid": "AAAALn//7oQ\u003d",
+      "revId": "ee6029759fab4866a17b7697a9aea2c882ee3a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

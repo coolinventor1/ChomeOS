@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//7go\u003d",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-07-10T02:09:29Z",
+      "side": 1,
+      "message": "depends on KDS ?",
+      "revId": "96388293cda629a92f7c2993104434279de83f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

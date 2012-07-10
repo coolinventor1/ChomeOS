@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//6p4\u003d",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-07-10T21:55:37Z",
+      "side": 1,
+      "message": "You still need to add a depend on KDS here...",
+      "revId": "42991ead6b7e3be20c4d79973645979762788cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

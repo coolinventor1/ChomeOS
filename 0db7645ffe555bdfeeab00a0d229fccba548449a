@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//66k\u003d",
+        "filename": "drivers/mmc/core/sdio_io.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-07-10T18:34:33Z",
+      "side": 1,
+      "message": "Not all host controllers support this feature. So, only host controller driver can set pm_caps. For dw_mmc, you can set these capabilities in dw_mci_init_slot(), I believe. Refer to sdhci-pci.c.",
+      "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//9ew\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1

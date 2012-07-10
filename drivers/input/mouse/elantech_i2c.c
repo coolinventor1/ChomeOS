@@ -61,6 +61,10 @@ enum etd_i2c_command {
 	ETP_ENABLE_IAP_CMD,
 	ETP_CHECK_ENABLE_IAP_CMD,
 	ETP_CHECK_IAP_STATUS_CMD,
+	ETP_SET_NORMAL_2_IDLE_TIME_CMD,
+	ETP_SET_IDLE_SLEEP_TIME_CMD,
+	ETP_GET_NORMAL_2_IDLE_TIME_CMD,
+	ETP_GET_IDLE_SLEEP_TIME_CMD,
 };
 
 static const u8 etp_hid_descriptor_cmd[] = {0x01, 0x00};
@@ -79,10 +83,15 @@ static const u8 etp_enable_abs_cmd[] = {0x00, 0x03, 0x01, 0x00};
 static const u8 etp_enable_iap_cmd[] = {0x05, 0x03, 0x34, 0x12};
 static const u8 etp_check_enable_iap_cmd[] = {0x05, 0x03};
 static const u8 etp_check_iap_status_cmd[] = {0x04, 0x03};
+static const u8 etp_normal_2_idle_time_cmd[] = {0x0e, 0x03};
+static const u8 etp_idle_sleep_time_cmd[] = {0x0f, 0x03};
+
 
 struct  touchpad_info {
 	u8 module_uniqueID[2];
 	u8 fw_versionID[2];
+	u8 normal2idle[2];
+	u8 idlesleep[2];
 	u8 IAP_version[3];
 };
 
@@ -106,6 +115,7 @@ static int elantech_i2c_command(struct i2c_client *client, int  command,
 				unsigned char *buf_recv, int data_len)
 {
 	const u8 *cmd = NULL;
+	u8 *temp_cmd = NULL;
 	unsigned char *rec_buf = buf_recv;
 	int ret;
 	int tries = ETP_I2C_COMMAND_TRIES;
@@ -206,6 +216,34 @@ static int elantech_i2c_command(struct i2c_client *client, int  command,
 		msg[1].len = data_len;
 		msg_num = 2;
 		break;
+	case ETP_SET_NORMAL_2_IDLE_TIME_CMD:
+		temp_cmd = kzalloc(sizeof(u8) * 4, GFP_KERNEL);
+		memcpy(temp_cmd, etp_normal_2_idle_time_cmd, 2);
+		memcpy(&temp_cmd[2], buf_recv, 2);
+		cmd = temp_cmd;
+		length = sizeof(temp_cmd);
+		msg_num = 1;
+		break;
+	case ETP_SET_IDLE_SLEEP_TIME_CMD:
+		temp_cmd = kzalloc(sizeof(u8) * 4, GFP_KERNEL);
+		memcpy(temp_cmd, etp_idle_sleep_time_cmd, 2);
+		memcpy(&temp_cmd[2], buf_recv, 2);
+		cmd = temp_cmd;
+		length = sizeof(temp_cmd);
+		msg_num = 1;
+		break;
+	case ETP_GET_NORMAL_2_IDLE_TIME_CMD:
+		cmd = etp_normal_2_idle_time_cmd;
+		length = sizeof(etp_normal_2_idle_time_cmd);
+		msg[1].len = data_len;
+		msg_num = 2;
+		break;
+	case ETP_GET_IDLE_SLEEP_TIME_CMD:
+		cmd = etp_idle_sleep_time_cmd;
+		length = sizeof(etp_idle_sleep_time_cmd);
+		msg[1].len = data_len;
+		msg_num = 2;
+		break;
 	default:
 		dev_dbg(&client->dev, "%s command=%d unknow.\n",
 			 __func__, command);
@@ -232,6 +270,9 @@ static int elantech_i2c_command(struct i2c_client *client, int  command,
 		dev_dbg(&client->dev, "retrying elantech_i2c_command:%d (%d)\n",
 			command, tries);
 	} while (tries > 0);
+
+	if (temp_cmd != NULL)
+		kfree(temp_cmd);
 
 	return ret;
 }
@@ -544,6 +585,10 @@ static void read_touchpad_info(struct elantech_i2c *elantech_i2c_priv)
 	     elantech_i2c_priv->elanTP_info.module_uniqueID, ETP_INF_LENGTH);
 	elantech_i2c_command(client, ETP_FW_VERSIONID_CMD,
 	     elantech_i2c_priv->elanTP_info.fw_versionID, ETP_INF_LENGTH);
+	elantech_i2c_command(client, ETP_GET_NORMAL_2_IDLE_TIME_CMD,
+	     elantech_i2c_priv->elanTP_info.normal2idle, ETP_INF_LENGTH);
+	elantech_i2c_command(client, ETP_GET_IDLE_SLEEP_TIME_CMD,
+	     elantech_i2c_priv->elanTP_info.idlesleep, ETP_INF_LENGTH);
 	/* Read AIP Version 3 Byte
 	 * Low Byte IC BODY TYPE : 0x00 = ekTF2000 0x01 = ekTH3936
 	 * Middle Byte : [0] = PS/2 [1] = SMBus [2] = I2C [3:7] = resvered
@@ -559,6 +604,8 @@ static void read_touchpad_info(struct elantech_i2c *elantech_i2c_priv)
 		"     IC BODY TYPE : 0x%02x\n" \
 		"     Interface type : 0x%02x\n" \
 		"     IAP Verstion : 0x%02x\n" \
+		"     Normal to idle : 0x%02x%02x\n" \
+		"     Idle sleep : 0x%02x%02x\n" \
 		"     Max ABS X,Y : %d,%d\n",
 		elantech_i2c_priv->elanTP_info.module_uniqueID[1],
 		elantech_i2c_priv->elanTP_info.module_uniqueID[0],
@@ -567,6 +614,10 @@ static void read_touchpad_info(struct elantech_i2c *elantech_i2c_priv)
 		elantech_i2c_priv->elanTP_info.IAP_version[0],
 		elantech_i2c_priv->elanTP_info.IAP_version[1],
 		elantech_i2c_priv->elanTP_info.IAP_version[2],
+		elantech_i2c_priv->elanTP_info.normal2idle[1],
+		elantech_i2c_priv->elanTP_info.normal2idle[0],
+		elantech_i2c_priv->elanTP_info.idlesleep[1],
+		elantech_i2c_priv->elanTP_info.idlesleep[0],
 		elantech_i2c_priv->max_x,
 		elantech_i2c_priv->max_y);
 
@@ -706,6 +757,12 @@ static irqreturn_t elantech_i2c_isr(int irq, void *dev_id)
 			elantech_i2c_hw_init(elantech_i2c_priv->client);
 			elantech_i2c_command(elantech_i2c_priv->client,
 				ETP_ENABLE_ABS_CMD, buf_recv, ETP_INF_LENGTH);
+			elantech_i2c_command(elantech_i2c_priv->client,
+				ETP_SET_NORMAL_2_IDLE_TIME_CMD,
+				elantech_i2c_priv->elanTP_info.normal2idle, 0);
+			elantech_i2c_command(elantech_i2c_priv->client,
+				ETP_SET_IDLE_SLEEP_TIME_CMD,
+				elantech_i2c_priv->elanTP_info.idlesleep, 0);
 			read_touchpad_info(elantech_i2c_priv);
 			enable_irq(elantech_i2c_priv->irq);
 		}
@@ -817,6 +874,17 @@ static struct elantech_i2c *elantech_i2c_priv_create(struct i2c_client *client)
 		goto	err_gpio_request_irq_fail;
 	}
 
+	/*
+	 * When Normal mode enters idle mode and waiting scan take time on Idle
+	 * mode, they need to take unit of time which is millisecond.
+	 */
+	buf_recv[0] = 0xd0;
+	buf_recv[1] = 0x07;
+	elantech_i2c_command(client, ETP_SET_NORMAL_2_IDLE_TIME_CMD, buf_recv, 0);
+
+	buf_recv[0] = 0x0f;
+	buf_recv[1] = 0x03;
+	elantech_i2c_command(client, ETP_SET_IDLE_SLEEP_TIME_CMD, buf_recv, 0);
 	read_touchpad_info(elantech_i2c_priv);
 
 	return elantech_i2c_priv;

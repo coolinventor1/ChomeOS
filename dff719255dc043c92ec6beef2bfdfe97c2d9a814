@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//6yo\u003d",
+        "filename": "arch/arm/plat-samsung/devs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-07-10T21:04:00Z",
+      "side": 1,
+      "message": "Can this code instead use linux/sysfs.h?\n\nIt\u0027s normally not ok to reach into subsystems for their header files (exceptions do exist).  If necessary, a comment explaining why would be helpful (e.g. note which function/API is being used).",
+      "revId": "dff719255dc043c92ec6beef2bfdfe97c2d9a814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

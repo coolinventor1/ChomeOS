@@ -128,10 +128,8 @@ enum {
 
 enum {
 #define VNODE_START_NID    0x80
-	VNID_HP = VNODE_START_NID,	/* Headphone vnid */
-	VNID_SPK,			/* Speaker vnid */
-	VNID_DMIC,
-	VNID_AMIC1,
+	VNID_SPK = VNODE_START_NID,			/* Speaker vnid */
+	VNID_MIC,
 	VNID_HP_SEL,
 	VNID_AMIC1_SEL,
 	VNID_HP_ASEL,
@@ -3086,33 +3084,6 @@ static void ca0132_init_tuning_defaults(struct hda_codec *codec)
 }
 #endif
 
-static void ca0132_apply_vnode_settings(struct hda_codec *codec,
-					hda_nid_t vnid,
-					hda_nid_t shared_nid, int type)
-{
-	struct ca0132_spec *spec = codec->spec;
-	int val;
-
-	/* apply selected volume and switch */
-	val = (int)spec->vnode_lvol[vnid - VNODE_START_NID];
-	snd_hda_codec_amp_update(codec, shared_nid, 0,
-				type, 0, HDA_AMP_VOLMASK, val);
-
-	val = (int)spec->vnode_rvol[vnid - VNODE_START_NID];
-	snd_hda_codec_amp_update(codec, shared_nid, 1,
-				type, 0, HDA_AMP_VOLMASK, val);
-
-	val = (int)spec->vnode_lswitch[vnid - VNODE_START_NID];
-	snd_hda_codec_amp_update(codec, shared_nid, 0,
-				type, 0, HDA_AMP_MUTE,
-				val ? 0 : HDA_AMP_MUTE);
-
-	val = (int)spec->vnode_rswitch[vnid - VNODE_START_NID];
-	snd_hda_codec_amp_update(codec, shared_nid, 1,
-				type, 0, HDA_AMP_MUTE,
-				val ? 0 : HDA_AMP_MUTE);
-}
-
 static int ca0132_select_out(struct hda_codec *codec)
 {
 	struct ca0132_spec *spec = codec->spec;
@@ -3169,11 +3140,6 @@ static int ca0132_select_out(struct hda_codec *codec)
 		/* disable headphone EAPD */
 		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x00);
-
-		/* apply selected volume and switch */
-		ca0132_apply_vnode_settings(codec, VNID_SPK,
-					spec->shared_out_nid, HDA_OUTPUT);
-
 		/* enable speaker node */
 		pin_ctl = snd_hda_codec_read(codec, spec->out_pins[0], 0,
 					AC_VERB_GET_PIN_WIDGET_CONTROL, 0);
@@ -3215,11 +3181,6 @@ static int ca0132_select_out(struct hda_codec *codec)
 		/* disable speaker EAPD */
 		snd_hda_codec_write(codec, spec->out_pins[0], 0,
 					AC_VERB_SET_EAPD_BTLENABLE, 0x00);
-
-		/* apply selected volume and switch */
-		ca0132_apply_vnode_settings(codec, VNID_HP,
-					spec->shared_out_nid, HDA_OUTPUT);
-
 		/* enable headphone*/
 		pin_ctl = snd_hda_codec_read(codec, spec->out_pins[1], 0,
 					AC_VERB_GET_PIN_WIDGET_CONTROL, 0);
@@ -3246,7 +3207,6 @@ static int ca0132_effects_set(struct hda_codec *codec, hda_nid_t nid, long val);
 static int ca0132_select_mic(struct hda_codec *codec)
 {
 	struct ca0132_spec *spec = codec->spec;
-	hda_nid_t vnid;
 	int jack_present;
 	int auto_jack;
 
@@ -3275,7 +3235,6 @@ static int ca0132_select_mic(struct hda_codec *codec)
 		/* set voice focus */
 		ca0132_effects_set(codec, VOICE_FOCUS,
 			spec->effects_switch[VOICE_FOCUS - EFFECT_START_NID]);
-		vnid = VNID_DMIC;
 	} else {
 		/* disable digital Mic */
 		chipio_set_conn_rate(codec, MEM_CONNID_DMIC, SR_96_000);
@@ -3283,12 +3242,7 @@ static int ca0132_select_mic(struct hda_codec *codec)
 		ca0132_mic_boost_set(codec, spec->cur_mic_boost);
 		/* disable voice focus */
 		ca0132_effects_set(codec, VOICE_FOCUS, 0);
-		vnid = VNID_AMIC1;
 	}
-
-	/* apply selected volume and switch */
-	ca0132_apply_vnode_settings(codec, vnid,
-					spec->shared_mic_nid, HDA_INPUT);
 
 	snd_hda_power_down(codec);
 
@@ -3307,29 +3261,13 @@ static bool ca0132_is_vnode_effective(struct hda_codec *codec,
 	bool effective = false;
 
 	switch (vnid) {
-	case VNID_HP:
-		if (spec->cur_out_type == HEADPHONE_OUT) {
-			nid = spec->shared_out_nid;
-			effective = true;
-		}
-		break;
 	case VNID_SPK:
-		if (spec->cur_out_type == SPEAKER_OUT) {
-			nid = spec->shared_out_nid;
-			effective = true;
-		}
+		nid = spec->shared_out_nid;
+		effective = true;
 		break;
-	case VNID_DMIC:
-		if (spec->cur_mic_type == DIGITAL_MIC) {
-			nid = spec->shared_mic_nid;
-			effective = true;
-		}
-		break;
-	case VNID_AMIC1:
-		if (spec->cur_mic_type == LINE_MIC_IN) {
-			nid = spec->shared_mic_nid;
-			effective = true;
-		}
+	case VNID_MIC:
+		nid = spec->shared_mic_nid;
+		effective = true;
 		break;
 	default:
 		break;
@@ -3695,7 +3633,6 @@ static int ca0132_volume_info(struct snd_kcontrol *kcontrol,
 	int err;
 
 	switch (nid) {
-	case VNID_HP:
 	case VNID_SPK:
 		/* follow shared_out info */
 		nid = spec->shared_out_nid;
@@ -3706,8 +3643,7 @@ static int ca0132_volume_info(struct snd_kcontrol *kcontrol,
 		kcontrol->private_value = pval;
 		mutex_unlock(&codec->control_mutex);
 		break;
-	case VNID_DMIC:
-	case VNID_AMIC1:
+	case VNID_MIC:
 		/* follow shared_mic info */
 		nid = spec->shared_mic_nid;
 		mutex_lock(&codec->control_mutex);
@@ -3798,7 +3734,6 @@ static int ca0132_volume_tlv(struct snd_kcontrol *kcontrol, int op_flag,
 	int err;
 
 	switch (nid) {
-	case VNID_HP:
 	case VNID_SPK:
 		/* follow shared_out tlv */
 		nid = spec->shared_out_nid;
@@ -3809,8 +3744,7 @@ static int ca0132_volume_tlv(struct snd_kcontrol *kcontrol, int op_flag,
 		kcontrol->private_value = pval;
 		mutex_unlock(&codec->control_mutex);
 		break;
-	case VNID_DMIC:
-	case VNID_AMIC1:
+	case VNID_MIC:
 		/* follow shared_mic tlv */
 		nid = spec->shared_mic_nid;
 		mutex_lock(&codec->control_mutex);
@@ -3853,14 +3787,10 @@ static int add_voicefx(struct hda_codec *codec)
  * Node IDs in ca0132_config() as well.
  */
 static struct snd_kcontrol_new ca0132_mixer[] = {
-	CA0132_CODEC_VOL("Headphone Playback Volume", VNID_HP, HDA_OUTPUT),
-	CA0132_CODEC_MUTE("Headphone Playback Switch", VNID_HP, HDA_OUTPUT),
-	CA0132_CODEC_VOL("Speaker Playback Volume", VNID_SPK, HDA_OUTPUT),
-	CA0132_CODEC_MUTE("Speaker Playback Switch", VNID_SPK, HDA_OUTPUT),
-	CA0132_CODEC_VOL("Digital-Mic Capture Volume", VNID_DMIC, HDA_INPUT),
-	CA0132_CODEC_MUTE("Digital-Mic Capture Switch", VNID_DMIC, HDA_INPUT),
-	CA0132_CODEC_VOL("Analog-Mic1 Capture Volume", VNID_AMIC1, HDA_INPUT),
-	CA0132_CODEC_MUTE("Analog-Mic1 Capture Switch", VNID_AMIC1, HDA_INPUT),
+	CA0132_CODEC_VOL("Master Playback Volume", VNID_SPK, HDA_OUTPUT),
+	CA0132_CODEC_MUTE("Master Playback Switch", VNID_SPK, HDA_OUTPUT),
+	CA0132_CODEC_VOL("Capture Volume", VNID_MIC, HDA_INPUT),
+	CA0132_CODEC_MUTE("Capture Switch", VNID_MIC, HDA_INPUT),
 	HDA_CODEC_VOLUME("Analog-Mic2 Capture Volume", 0x08, 0, HDA_INPUT),
 	HDA_CODEC_MUTE("Analog-Mic2 Capture Switch", 0x08, 0, HDA_INPUT),
 	HDA_CODEC_VOLUME("What U Hear Capture Volume", 0x0a, 0, HDA_INPUT),

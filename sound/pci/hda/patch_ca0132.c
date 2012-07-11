@@ -34,7 +34,6 @@
 #include "hda_jack.h"
 
 #include "ca0132_regs.h"
-#include "ca0132_dsp_os.h"
 
 /* Enable this to see more debug messages. */
 /*#define ENABLE_CA0132_DEBUG*/
@@ -85,6 +84,7 @@
 
 #define SPEQ_FILE  "ctspeq.bin"
 #define SPEQ_SIZE  0x2040
+#define EFX_FILE   "ctefx.bin"
 
 /* Debug message controls */
 #ifdef ENABLE_CA0132_DEBUG
@@ -4145,10 +4145,16 @@ static bool ca0132_download_dsp_images(struct hda_codec *codec)
 {
 	bool dsp_loaded = false;
 	const struct dsp_image_seg *dsp_os_image;
+	const struct firmware *fw_entry;
 
-	dsp_os_image = (struct dsp_image_seg *)DspImage_dsp_os;
+	if (request_firmware(&fw_entry, EFX_FILE, codec->bus->card->dev) != 0)
+		return false;
+
+	dsp_os_image = (struct dsp_image_seg *)(fw_entry->data);
 	dspload_image(codec, dsp_os_image, 0, 0, true, 0);
 	dsp_loaded = dspload_wait_loaded(codec);
+
+	release_firmware(fw_entry);
 
 	if (dsp_loaded)
 		dspload_speakereq(codec);

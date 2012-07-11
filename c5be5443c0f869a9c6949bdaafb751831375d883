@@ -34,6 +34,24 @@
       "revId": "c5be5443c0f869a9c6949bdaafb751831375d883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//5vQ\u003d",
+        "filename": "drivers/mmc/host/dw_mmc-pltfm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-11T16:48:36Z",
+      "side": 1,
+      "message": "Agreed it belongs in fdt.\n\nWas jumping ahead as the sd card bus has the same problems.  But that CL can be handled separately.",
+      "parentUuid": "AAAALn//5v8\u003d",
+      "revId": "c5be5443c0f869a9c6949bdaafb751831375d883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

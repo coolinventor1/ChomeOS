@@ -22,6 +22,8 @@
 #include <linux/mfd/wm8994/pdata.h>
 #include <linux/regulator/machine.h>
 #include <linux/spi/spi.h>
+#include <linux/err.h>
+#include <linux/platform_data/ntc_thermistor.h>
 
 #include <asm/mach/arch.h>
 #include <asm/hardware/gic.h>
@@ -581,6 +583,118 @@ static struct s3c_audio_pdata i2sv5_pdata = {
 		},
 	},
 };
+
+/* NTC Thermistor. Attached to S3C-ADC in some Samsung SoC Devices */
+struct platform_device s3c_device_adc_ntc_thermistor;
+static struct s3c_adc_client *ntc_adc[4];
+
+int __init s3c_adc_ntc_init(struct platform_device *pdev, int adc_port)
+{
+	int err = 0;
+	struct s3c_adc_client *ntc_adc_tmp;
+
+	ntc_adc_tmp = s3c_adc_register(pdev, NULL, NULL, 0);
+	if (IS_ERR(ntc_adc_tmp)) {
+		err = PTR_ERR(ntc_adc_tmp);
+		ntc_adc_tmp = NULL;
+		return err;
+	}
+
+	switch (adc_port) {
+	case 3:
+		ntc_adc[0] = ntc_adc_tmp;
+		break;
+	case 4:
+		ntc_adc[1] = ntc_adc_tmp;
+		break;
+	case 5:
+		ntc_adc[2] = ntc_adc_tmp;
+		break;
+	case 6:
+		ntc_adc[3] = ntc_adc_tmp;
+		break;
+	default:
+		printk(KERN_ERR "Port number is not supported\n");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+/*
+ * read_thermistor_uV: is a call back from ntc_thermistor driver.
+ * id: NTC device id, to fetch the ADC channel
+ * pullup_uV: The pullup voltage
+ * returns the temperature of the thermistor
+ */
+static int read_thermistor_uV(int id, unsigned int pullup_uV)
+{
+	int val = 0;
+	s64 converted;
+
+	switch (id) {
+	case 0:
+		val = s3c_adc_read(ntc_adc[0], 3);
+		break;
+	case 1:
+		val = s3c_adc_read(ntc_adc[1], 4);
+		break;
+	case 2:
+		val = s3c_adc_read(ntc_adc[2], 5);
+		break;
+	case 3:
+		val = s3c_adc_read(ntc_adc[3], 6);
+		break;
+	default:
+		WARN(1, "S3C NTC-ADC is not initialized for %s.\n", __func__);
+	}
+
+	converted = pullup_uV * (s64) val;
+	converted >>= 12;
+
+	return converted;
+}
+
+static struct ntc_thermistor_platform_data ntc_adc_pdata = {
+	.read_uV	= read_thermistor_uV,
+	.pullup_uV	= 1800000, /* voltage of vdd for ADC */
+	.pullup_ohm	= 47000,
+	.pulldown_ohm	= 0,
+	.connect	= NTC_CONNECTED_GROUND,
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor0 = {
+	.name			= "ncp15wb473",
+	.id			= 0,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor1 = {
+	.name			= "ncp15wb473",
+	.id			= 1,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor2 = {
+	.name			= "ncp15wb473",
+	.id			= 2,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor3 = {
+	.name			= "ncp15wb473",
+	.id			= 3,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
 /*
  * The following lookup table is used to override device names when devices
  * are registered from device tree. This is temporarily added to enable
@@ -696,6 +810,10 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&exynos_device_md2, /* for media device framework */
 	&samsung_asoc_dma,  /* for audio dma interface device */
 	&exynos_drm_device,
+	&s3c_device_adc_ntc_thermistor0,
+	&s3c_device_adc_ntc_thermistor1,
+	&s3c_device_adc_ntc_thermistor2,
+	&s3c_device_adc_ntc_thermistor3,
 };
 
 static struct regulator_consumer_supply dummy_supplies[] = {
@@ -856,6 +974,12 @@ static void __init exynos5250_dt_machine_init(void)
 		exynos_fimd_gpio_setup_24bpp();
 #endif
 	s5p_tv_setup();
+
+	/* NTC Thermistor 0, 1, 2, 3 uses ADC port 3, 4, 5 and 6 respectively */
+	s3c_adc_ntc_init(&s3c_device_adc_ntc_thermistor0, 3);
+	s3c_adc_ntc_init(&s3c_device_adc_ntc_thermistor1, 4);
+	s3c_adc_ntc_init(&s3c_device_adc_ntc_thermistor2, 5);
+	s3c_adc_ntc_init(&s3c_device_adc_ntc_thermistor3, 6);
 
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:

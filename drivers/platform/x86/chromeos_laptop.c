@@ -32,6 +32,7 @@
 #define ATMEL_TP2_I2C_ADDR	0x4a
 #define ATMEL_TP2_I2C_BL_ADDR	0x26
 #define CYAPA_TP_I2C_ADDR	0x67
+#define ELANTECH_TP_I2C_ADDR	0x15
 #define ISL_ALS_I2C_ADDR	0x44
 #define TAOS_ALS_I2C_ADDR	0x29
 
@@ -54,6 +55,11 @@ enum i2c_adapter_type {
 
 static struct i2c_board_info __initdata cyapa_device = {
 	I2C_BOARD_INFO("cyapa", CYAPA_TP_I2C_ADDR),
+	.flags		= I2C_CLIENT_WAKE,
+};
+
+static struct i2c_board_info __initdata elantech_i2c_tp_device = {
+	I2C_BOARD_INFO("elantech_i2c", ELANTECH_TP_I2C_ADDR),
 	.flags		= I2C_CLIENT_WAKE,
 };
 
@@ -384,6 +390,13 @@ static int __init setup_lumpy_tp(const struct dmi_system_id *id)
 	tp = chromeos_laptop_add_i2c_device("trackpad",
 					    I2C_ADAPTER_VGADDC,
 					    &atmel_224e_tp_device);
+	if (tp)
+		return 0;
+
+	/* elantech i2c touchpad */
+	tp = chromeos_laptop_add_i2c_device("trackpad",
+					    I2C_ADAPTER_VGADDC,
+					    &elantech_i2c_tp_device);
 	return 0;
 }
 

@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//6FA\u003d",
+        "filename": "drivers/mmc/core/sdio_io.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-11T13:50:03Z",
+      "side": 1,
+      "message": "moved to driver",
+      "parentUuid": "AAAALn//66k\u003d",
+      "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//9ew\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -106,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//6E8\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-11T13:50:03Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "AAAALn//648\u003d",
+      "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//9es\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -135,6 +171,24 @@
       "side": 1,
       "message": "cd_gpio is optional, don\u0027t you need to use dw_mci_get_cd()?",
       "parentUuid": "AAAALn//9es\u003d",
+      "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//6E4\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-11T13:50:03Z",
+      "side": 1,
+      "message": "we are using the broken card detection quirk and so the dw_mci_get_cd function always returns present.",
+      "parentUuid": "AAAALn//7DM\u003d",
       "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

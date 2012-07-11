@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//5cQ\u003d",
+        "filename": "drivers/input/mouse/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-11T20:29:27Z",
+      "side": 1,
+      "message": "should be\nobj-$(CONFIG_MOUSE_ELANTECH_I2C)»       »       +\u003d elantech_i2c.o",
+      "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

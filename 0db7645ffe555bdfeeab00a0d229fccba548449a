@@ -192,6 +192,24 @@
       "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//50Y\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-11T14:22:01Z",
+      "side": 1,
+      "message": "The sdio slot doesn\u0027t have a gpio connected or defined in devicetree.",
+      "parentUuid": "AAAALn//6E4\u003d",
+      "revId": "0db7645ffe555bdfeeab00a0d229fccba548449a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

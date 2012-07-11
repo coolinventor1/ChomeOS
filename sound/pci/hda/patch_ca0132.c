@@ -134,8 +134,8 @@ enum {
 	VNID_AMIC1,
 	VNID_HP_SEL,
 	VNID_AMIC1_SEL,
-	VNID_AUTO_HP_SEL,
-	VNID_AUTO_AMIC1_SEL,
+	VNID_HP_ASEL,
+	VNID_AMIC1_ASEL,
 	VNODE_END_NID,
 #define VNODES_COUNT  (VNODE_END_NID - VNODE_START_NID)
 
@@ -1581,7 +1581,7 @@ static unsigned int dsp_chip_to_dsp_addx(unsigned int chip_addx,
 		return Y_OFF(chip_addx);
 	}
 
-	return INVALID_CHIP_ADDRESS;
+	return (unsigned int)INVALID_CHIP_ADDRESS;
 }
 
 static bool dsp_is_dma_active(struct hda_codec *codec, unsigned int dma_chan)
@@ -2443,7 +2443,7 @@ static int dspxfr_image(struct hda_codec *codec,
 			status = dspio_alloc_dma_chan(codec, &dma_chan);
 			if (FAILED(status)) {
 				status = FAIL_MSG(status, "alloc dmachan fail");
-				dma_chan = INVALID_DMA_CHANNEL;
+				dma_chan = (unsigned int)INVALID_DMA_CHANNEL;
 				break;
 			}
 		}
@@ -3126,12 +3126,13 @@ static int ca0132_select_out(struct hda_codec *codec)
 
 	snd_hda_power_up(codec);
 
-	auto_jack = spec->vnode_lswitch[VNID_AUTO_HP_SEL - VNODE_START_NID];
+	auto_jack = spec->vnode_lswitch[VNID_HP_ASEL - VNODE_START_NID];
 
 	if (auto_jack)
 		jack_present = snd_hda_jack_detect(codec, spec->out_pins[1]);
 	else
-		jack_present = spec->vnode_lswitch[VNID_HP_SEL - VNODE_START_NID];
+		jack_present =
+			spec->vnode_lswitch[VNID_HP_SEL - VNODE_START_NID];
 
 	if (jack_present)
 		spec->cur_out_type = HEADPHONE_OUT;
@@ -3253,12 +3254,13 @@ static int ca0132_select_mic(struct hda_codec *codec)
 
 	snd_hda_power_up(codec);
 
-	auto_jack = spec->vnode_lswitch[VNID_AUTO_AMIC1_SEL - VNODE_START_NID];
+	auto_jack = spec->vnode_lswitch[VNID_AMIC1_ASEL - VNODE_START_NID];
 
 	if (auto_jack)
 		jack_present = snd_hda_jack_detect(codec, spec->input_pins[0]);
 	else
-		jack_present = spec->vnode_lswitch[VNID_AMIC1_SEL - VNODE_START_NID];
+		jack_present =
+			spec->vnode_lswitch[VNID_AMIC1_SEL - VNODE_START_NID];
 
 	if (jack_present)
 		spec->cur_mic_type = LINE_MIC_IN;
@@ -3468,25 +3470,27 @@ static int ca0132_vnode_switch_set(struct snd_kcontrol *kcontrol,
 	int auto_jack;
 
 	if (nid == VNID_HP_SEL) {
-		auto_jack = spec->vnode_lswitch[VNID_AUTO_HP_SEL - VNODE_START_NID];
+		auto_jack =
+			spec->vnode_lswitch[VNID_HP_ASEL - VNODE_START_NID];
 		if (!auto_jack)
 			ca0132_select_out(codec);
 		return 1;
 	}
 
 	if (nid == VNID_AMIC1_SEL) {
-		auto_jack = spec->vnode_lswitch[VNID_AUTO_AMIC1_SEL - VNODE_START_NID];
+		auto_jack =
+			spec->vnode_lswitch[VNID_AMIC1_ASEL - VNODE_START_NID];
 		if (!auto_jack)
 			ca0132_select_mic(codec);
 		return 1;
 	}
 
-	if (nid == VNID_AUTO_HP_SEL) {
+	if (nid == VNID_HP_ASEL) {
 		ca0132_select_out(codec);
 		return 1;
 	}
 
-	if (nid == VNID_AUTO_AMIC1_SEL) {
+	if (nid == VNID_AMIC1_ASEL) {
 		ca0132_select_mic(codec);
 		return 1;
 	}
@@ -3862,15 +3866,15 @@ static struct snd_kcontrol_new ca0132_mixer[] = {
 	HDA_CODEC_VOLUME("What U Hear Capture Volume", 0x0a, 0, HDA_INPUT),
 	HDA_CODEC_MUTE("What U Hear Capture Switch", 0x0a, 0, HDA_INPUT),
 	CA0132_CODEC_MUTE_MONO("Mic1-Boost (30dB) Capture Switch",
-					0x12, 1, HDA_INPUT),
+			0x12, 1, HDA_INPUT),
 	CA0132_CODEC_MUTE_MONO("HP/Speaker Playback Switch",
-					VNID_HP_SEL, 1, HDA_OUTPUT),
+			VNID_HP_SEL, 1, HDA_OUTPUT),
 	CA0132_CODEC_MUTE_MONO("AMic1/DMic Capture Switch",
-					VNID_AMIC1_SEL, 1, HDA_INPUT),
+			VNID_AMIC1_SEL, 1, HDA_INPUT),
 	CA0132_CODEC_MUTE_MONO("HP/Speaker Auto Detect Playback Switch",
-					VNID_AUTO_HP_SEL, 1, HDA_OUTPUT),
+			VNID_HP_ASEL, 1, HDA_OUTPUT),
 	CA0132_CODEC_MUTE_MONO("AMic1/DMic Auto Detect Capture Switch",
-					VNID_AUTO_AMIC1_SEL, 1, HDA_INPUT),
+			VNID_AMIC1_ASEL, 1, HDA_INPUT),
 	{ } /* end */
 };
 
@@ -4264,7 +4268,7 @@ static void ca0132_unsol_event(struct hda_codec *codec, unsigned int res)
 	CA0132_LOG("ca0132_unsol_event: 0x%x\n", res);
 
 
-	if(((res >> AC_UNSOL_RES_TAG_SHIFT) & 0x3f) == UNSOL_TAG_DSP)
+	if (((res >> AC_UNSOL_RES_TAG_SHIFT) & 0x3f) == UNSOL_TAG_DSP)
 		ca0132_process_dsp_response(codec);
 	else {
 		res = snd_hda_jack_get_action(codec,
@@ -4406,7 +4410,7 @@ static int ca0132_init(struct hda_codec *codec)
 	int i;
 
 	spec->dsp_state = DSP_DOWNLOAD_INIT;
-	spec->curr_chip_addx = ~0UL;
+	spec->curr_chip_addx = (unsigned int)INVALID_CHIP_ADDRESS;
 
 	snd_hda_power_up(codec);
 

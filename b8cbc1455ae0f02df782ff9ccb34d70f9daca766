@@ -16,6 +16,74 @@
       "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//4MY\u003d",
+        "filename": "drivers/input/mouse/elantech_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-12T20:45:19Z",
+      "side": 1,
+      "message": "Don\u0027t think you need workqueues in this file.",
+      "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//4Mg\u003d",
+        "filename": "drivers/input/mouse/elantech_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-12T20:45:19Z",
+      "side": 1,
+      "message": "Is work used anywhere? If not, remove it.",
+      "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//4K0\u003d",
+        "filename": "drivers/input/mouse/elantech_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-12T20:45:19Z",
+      "side": 1,
+      "message": "In addition to configuring the irq wake, we should put the trackpad into low power state.\n\nWhat kind of power modes that can be used for system suspend state does elantech_i2c support?\n\nSpecifically the ones that we have used in other trackpads are :\nIdle - (slower finger scanning. Interrupts triggered by touch or button). Used for when the system is in suspend state, but lid is open.\nButtonOnly - (no finger scanning, button will trigger interrupt)\nOff - (no finger scanning, no button wake, wait until i2c command to restore to transition to On) We use this state when the lid is closed.",
+      "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//4Lo\u003d",
+        "filename": "drivers/input/mouse/elantech_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-12T20:45:19Z",
+      "side": 1,
+      "message": "I think on resume, you\u0027ll want to disable_irq_wake. This way, if device_may_wakeup changes at runtime, on the next suspend, the correct setting is used.\n\nFurthermore, on some systems, the ability to enable/disable the irq may be broken, so it\u0027s usually a good idea to check and save the return value of enable_irq_wake to prevent \"Unbalanced IRQ # wake disable\" warnings at resume.\nSee : https://gerrit.chromium.org/gerrit/16121\n\nSee cyapa driver for an example : \nhttps://gerrit.chromium.org/gitweb/?p\u003dchromiumos/third_party/kernel.git;a\u003dblob;f\u003ddrivers/input/mouse/cyapa.c;h\u003dd9dfd2f9a358e14f8d5992f4ce716dbaed571ada;hb\u003dchromeos-3.4#l1896",
+      "revId": "b8cbc1455ae0f02df782ff9ccb34d70f9daca766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

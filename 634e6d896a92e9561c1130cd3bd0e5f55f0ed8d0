@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//4Es\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-12T21:55:17Z",
+      "side": 1,
+      "message": "This looks like a new property (didn\u0027t find reference to it at least).    If so can you please update the documentation?",
+      "revId": "634e6d896a92e9561c1130cd3bd0e5f55f0ed8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

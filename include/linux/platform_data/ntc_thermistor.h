@@ -40,7 +40,7 @@ struct ntc_thermistor_platform_data {
 	 *
 	 * pullup/down_ohm: 0 for infinite / not-connected
 	 */
-	int (*read_uV)(void);
+	int (*read_uV)(int id, unsigned int pullup_uV);
 	unsigned int pullup_uV;
 
 	unsigned int pullup_ohm;

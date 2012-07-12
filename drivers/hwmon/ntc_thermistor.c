@@ -122,6 +122,7 @@ struct ntc_data {
 	const struct ntc_compensation *comp;
 	struct device *dev;
 	int n_comp;
+	int id;
 	char name[PLATFORM_NAME_SIZE];
 };
 
@@ -257,7 +258,8 @@ static int ntc_thermistor_read(struct ntc_data *data, int *temp)
 	}
 
 	if (data->pdata->read_uV) {
-		read_uV = data->pdata->read_uV();
+		read_uV =
+			data->pdata->read_uV(data->id, data->pdata->pullup_uV);
 		if (read_uV < 0)
 			return read_uV;
 		ohm = get_ohm_of_thermistor(data, (unsigned int)read_uV);
@@ -354,6 +356,7 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	data->dev = &pdev->dev;
+	data->id = pdev->id;
 	data->pdata = pdata;
 	strncpy(data->name, pdev->id_entry->name, PLATFORM_NAME_SIZE);
 

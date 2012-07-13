@@ -1343,6 +1343,7 @@ enum v4l2_colorfx {
 #define V4L2_CID_LASTP1                         (V4L2_CID_BASE+42)
 
 #define V4L2_CID_CODEC_DISPLAY_STATUS           (V4L2_CID_BASE + 54)
+#define V4L2_CID_MPEG_MFC51_VIDEO_CHECK_STATE	(V4L2_CID_BASE + 55)
 
 /*  MPEG-class control IDs defined by V4L2 */
 #define V4L2_CID_MPEG_BASE 			(V4L2_CTRL_CLASS_MPEG | 0x900)

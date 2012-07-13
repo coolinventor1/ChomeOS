@@ -172,6 +172,11 @@ static int exynos_drm_gem_dmabuf_mmap(struct dma_buf *dmabuf,
 	unsigned long uaddr = vma->vm_start;
 	int ret;
 
+	vma->vm_flags |= (VM_IO | VM_RESERVED);
+
+	/* in case of direct mapping, always having non-cachable attribute */
+	vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+
 	if (exynos_gem_obj->flags & EXYNOS_BO_NONCONTIG) {
 		unsigned long usize = buffer->size, i=0;
 

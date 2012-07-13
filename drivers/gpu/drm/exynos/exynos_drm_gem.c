@@ -156,6 +156,11 @@ static int exynos_drm_gem_map_pages(struct drm_gem_object *obj,
 	} else
 		pfn = (buf->dma_addr >> PAGE_SHIFT) + page_offset;
 
+	vma->vm_flags |= (VM_IO | VM_RESERVED);
+
+	/* in case of direct mapping, always having non-cachable attribute */
+	vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+
 	return vm_insert_mixed(vma, f_vaddr, pfn);
 }
 

@@ -157,6 +157,37 @@ static u32 exynos_usb_phy_set_clock(struct platform_device *pdev)
 	return refclk_freq;
 }
 
+static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev)
+{
+	u32 reg, refclk;
+
+	refclk = exynos_usb_phy_set_clock(pdev);
+	reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(3) |
+	      EXYNOS_USB3_PHYCLKRST_FSEL(refclk);
+
+	switch (refclk) {
+	case EXYNOS5_CLKSEL_50M:
+		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
+			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
+		break;
+	case EXYNOS5_CLKSEL_20M:
+		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x7d) |
+			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
+		break;
+	case EXYNOS5_CLKSEL_19200K:
+		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
+			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
+		break;
+	case EXYNOS5_CLKSEL_24M:
+	default:
+		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x68) |
+			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
+		break;
+	}
+
+	return reg;
+}
+
 static int exynos5_usb_phy30_init(struct platform_device *pdev)
 {
 	int ret;
@@ -172,39 +203,31 @@ static int exynos5_usb_phy30_init(struct platform_device *pdev)
 	/* Reset USB 3.0 PHY */
 	writel(0x00000000, EXYNOS_USB3_PHYREG0);
 	writel(0x24d4e6e4, EXYNOS_USB3_PHYPARAM0);
-	writel(0x03fff820, EXYNOS_USB3_PHYPARAM1);
+	writel(0x03fff81c, EXYNOS_USB3_PHYPARAM1);
 	writel(0x00000000, EXYNOS_USB3_PHYRESUME);
 
-		writel(0x08000000, EXYNOS_USB3_LINKSYSTEM);
-		writel(0x00000004, EXYNOS_USB3_PHYBATCHG);
-		/* REVISIT :use externel clock 100MHz */
-		if (use_ext_clk)
-			writel(readl(EXYNOS_USB3_PHYPARAM0) | (0x1<<31),
-				EXYNOS_USB3_PHYPARAM0);
-		else
-			writel(readl(EXYNOS_USB3_PHYPARAM0) & ~(0x1<<31),
-				EXYNOS_USB3_PHYPARAM0);
+	writel(0x08000040, EXYNOS_USB3_LINKSYSTEM);
+	writel(0x00000004, EXYNOS_USB3_PHYBATCHG);
+
+	/* PHYTEST POWERDOWN Control */
+	reg = readl(EXYNOS_USB3_PHYTEST);
+	reg &= ~(EXYNOS_USB3_PHYTEST_POWERDOWN_SSP |
+		 EXYNOS_USB3_PHYTEST_POWERDOWN_HSP);
+	writel(reg, EXYNOS_USB3_PHYTEST);
 
 	/* UTMI Power Control */
 	writel(EXYNOS_USB3_PHYUTMI_OTGDISABLE, EXYNOS_USB3_PHYUTMI);
 
-	/* Set 100MHz external clock */
-	reg = EXYNOS_USB3_PHYCLKRST_PORTRESET |
-		/* HS PLL uses ref_pad_clk{p,m} or ref_alt_clk_{p,m}
-		 * as reference */
-		EXYNOS_USB3_PHYCLKRST_REFCLKSEL(2) |
+	reg = exynos_usb_phy30_set_clock(pdev);
+
+	reg |= (EXYNOS_USB3_PHYCLKRST_PORTRESET |
 		/* Digital power supply in normal operating mode */
 		EXYNOS_USB3_PHYCLKRST_RETENABLEN |
-		/* 0x27-100MHz, 0x2a-24MHz, 0x31-20MHz, 0x38-19.2MHz */
-		EXYNOS_USB3_PHYCLKRST_FSEL(0x27) |
-		/* 0x19-100MHz, 0x68-24MHz, 0x7d-20Mhz */
-		EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x19) |
 		/* Enable ref clock for SS function */
 		EXYNOS_USB3_PHYCLKRST_REF_SSP_EN |
 		/* Enable spread spectrum */
-		EXYNOS_USB3_PHYCLKRST_SSC_EN |
+		EXYNOS_USB3_PHYCLKRST_SSC_EN) |
 		EXYNOS_USB3_PHYCLKRST_COMMONONN;
-
 	writel(reg, EXYNOS_USB3_PHYCLKRST);
 
 	udelay(10);
@@ -224,6 +247,19 @@ static int exynos5_usb_phy30_exit(struct platform_device *pdev)
 		EXYNOS_USB3_PHYUTMI_FORCESLEEP;
 	writel(reg, EXYNOS_USB3_PHYUTMI);
 
+	/* Resetting the PHYCLKRST enable bits to reduce leakage current */
+	reg = readl(EXYNOS_USB3_PHYCLKRST);
+	reg &= ~(EXYNOS_USB3_PHYCLKRST_REF_SSP_EN |
+		EXYNOS_USB3_PHYCLKRST_SSC_EN |
+		EXYNOS_USB3_PHYCLKRST_COMMONONN);
+	writel(reg, EXYNOS_USB3_PHYCLKRST);
+
+	/* Control PHYTEST to remove leakage current */
+	reg = readl(EXYNOS_USB3_PHYTEST);
+	reg |= (EXYNOS_USB3_PHYTEST_POWERDOWN_SSP |
+	EXYNOS_USB3_PHYTEST_POWERDOWN_HSP);
+	writel(reg, EXYNOS_USB3_PHYTEST);
+
 	exynos_usb_phy_control(USB_PHY0, PHY_DISABLE);
 
 	return 0;
@@ -233,7 +269,7 @@ static int exynos5_usb_phy20_init(struct platform_device *pdev)
 {
 	int ret;
 	u32 refclk_freq;
-	u32 hostphy_ctrl0, otgphy_sys, hsic_ctrl, ehcictrl;
+	u32 hostphy_ctrl0, otgphy_sys, hsic_ctrl, ehcictrl, ohcictrl;
 
 	atomic_inc(&host_usage);
 	ret = exynos_usb_phy_clock_enable(pdev);
@@ -261,8 +297,8 @@ static int exynos5_usb_phy20_init(struct platform_device *pdev)
 	otgphy_sys |= (refclk_freq << OTG_SYS_CLKSEL_SHIFT);
 
 	/* COMMON Block configuration during suspend */
-	hostphy_ctrl0 &= ~(HOST_CTRL0_COMMONON_N);
-	otgphy_sys |= (OTG_SYS_COMMON_ON);
+	hostphy_ctrl0 |= (HOST_CTRL0_COMMONON_N);
+	otgphy_sys &= ~(OTG_SYS_COMMON_ON);
 
 	/* otg phy reset */
 	otgphy_sys &= ~(OTG_SYS_FORCE_SUSPEND | OTG_SYS_SIDDQ_UOTG
@@ -302,6 +338,11 @@ static int exynos5_usb_phy20_init(struct platform_device *pdev)
 	ehcictrl |= (EHCICTRL_ENAINCRXALIGN | EHCICTRL_ENAINCR4
 				| EHCICTRL_ENAINCR8 | EHCICTRL_ENAINCR16);
 	writel(ehcictrl, EXYNOS5_PHY_HOST_EHCICTRL);
+
+	/* set ohci_suspend_on_n */
+	ohcictrl = readl(EXYNOS5_PHY_HOST_OHCICTRL);
+	ohcictrl |= OHCICTRL_SUSPLGCY;
+	writel(ohcictrl, EXYNOS5_PHY_HOST_OHCICTRL);
 
 	return 0;
 }

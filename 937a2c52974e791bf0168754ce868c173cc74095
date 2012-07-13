@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//3nk\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-13T15:04:37Z",
+      "side": 1,
+      "message": "Nit: random whitespace add",
+      "revId": "937a2c52974e791bf0168754ce868c173cc74095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

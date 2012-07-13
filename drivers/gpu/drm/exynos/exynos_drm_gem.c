@@ -101,7 +101,7 @@ struct page **exynos_gem_get_pages(struct drm_gem_object *obj,
 	gfpmask |= mapping_gfp_mask(mapping);
 
 	for (i = 0; i < npages; i++) {
-		p = shmem_read_mapping_page_gfp(mapping, i, gfpmask);
+		p = alloc_page(GFP_KERNEL);
 		if (IS_ERR(p))
 			goto fail;
 		pages[i] = p;
@@ -111,7 +111,7 @@ struct page **exynos_gem_get_pages(struct drm_gem_object *obj,
 
 fail:
 	while (i--)
-		page_cache_release(pages[i]);
+		__free_page(pages[i]);
 
 	drm_free_large(pages);
 	return ERR_PTR(PTR_ERR(p));
@@ -133,7 +133,7 @@ static void exynos_gem_put_pages(struct drm_gem_object *obj,
 			mark_page_accessed(pages[i]);
 
 		/* Undo the reference we took when populating the table */
-		page_cache_release(pages[i]);
+		__free_page(pages[i]);
 	}
 
 	drm_free_large(pages);

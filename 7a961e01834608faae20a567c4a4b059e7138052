@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2xg\u003d",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-15T16:26:47Z",
+      "side": 1,
+      "message": "If dmabuf selects this by default and this option doesn\u0027t make sense without dmabuf, why have it? Also, I feel that dmabuf should not automatically select KDS. Not all dmabuf users may be interested in using it.",
+      "revId": "7a961e01834608faae20a567c4a4b059e7138052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2xc\u003d",
+        "filename": "include/linux/dma-buf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-15T16:26:47Z",
+      "side": 1,
+      "message": "Could you please make it more clear what is required here? This last sentence is too brief and not really understandable.",
+      "revId": "7a961e01834608faae20a567c4a4b059e7138052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

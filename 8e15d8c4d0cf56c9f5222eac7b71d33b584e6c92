@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2bw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "This is misformatted. it should be something like:\n\nCHROMIUM: dm: bootcache: \u003c...\u003e",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2b8\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Never do config changes together with code changes.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2bg\u003d",
+        "filename": "drivers/md/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "should this be ..and copy..?",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2bc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Please use standard kernel copyright.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2bY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Please use PR_FMT",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2bQ\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "newline after { here and elsewhere",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2bI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "No caps in structure names, please. Also, name it something less generic. Here and elsewhere below.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2a0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Are these four helpers really making the code more readable? I\u0027d argue that they don\u0027t.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2ao\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Arguments go on the same line as the function name, line wrap if needed.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2aY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "inuse is never checked anywhere, might as well remove it?",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2aU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "I think the copied array of structs might have different padding on 32- vs 64-bit kernel here, so you can\u0027t just copy them over.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2aM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "This code could do with a few lines of comments. What\u0027s the unit that is returned, for example?",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2WY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Why is compilation time in the on-disk header?",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2WA\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Call it uuid instead of data to make it easier for the reader to tell what it is.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2V4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "This should probably be extracted out to common dm code",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vs\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Needs description. Seems like opencoding would be cleaner.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-16T18:26:15Z",
+      "side": 1,
+      "message": "Either leave out MODULE_AUTHOR, or set it to yourself.",
+      "revId": "8e15d8c4d0cf56c9f5222eac7b71d33b584e6c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

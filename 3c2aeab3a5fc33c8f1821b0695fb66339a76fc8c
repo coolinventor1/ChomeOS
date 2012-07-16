@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2oU\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-16T11:52:00Z",
+      "side": 1,
+      "message": "This delay is required for the EXYNOS_USB3_PHYCLKRST register  to settle.",
+      "parentUuid": "AAAALn//3EI\u003d",
+      "revId": "3c2aeab3a5fc33c8f1821b0695fb66339a76fc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//3EE\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2012-07-14T01:44:36Z",
       "side": 1,
       "message": "RST is now off...do we have to wait here until CLK is stable? Or this handled elsewhere in the kernel? (e.g. USB devices aren\u0027t discovered until the clock is stable.)",
+      "revId": "3c2aeab3a5fc33c8f1821b0695fb66339a76fc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2oM\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-16T11:52:00Z",
+      "side": 1,
+      "message": "Here, if we look at the spec we find that --\r\nAsserting the bit\r\nEXYNOS_USB3_PHYCLKRST_PORTRESET \r\nforces a reset; then we are giving delay so as to wait for the CLK to become stable, and then de-asserting the same bit gives the control of Phy reset to G_usb2_config register. So untill now the clock must have become stable.",
+      "parentUuid": "AAAALn//3EE\u003d",
       "revId": "3c2aeab3a5fc33c8f1821b0695fb66339a76fc8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

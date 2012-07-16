@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//17U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-16T23:21:17Z",
+      "side": 1,
+      "message": "This comment is obsolete. And please drop the braces as well :)",
+      "revId": "94f89d277217c03b0fc89d3aa5d1cbbfd5e2c114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2Zg\u003d",
+        "filename": "include/drm/exynos_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:09:00Z",
+      "side": 1,
+      "message": "Agree with disher, would be more clear if this was is_soc_exynos5.",
+      "revId": "92712fba7b1f93beb9403e0abf08a5932b24b643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

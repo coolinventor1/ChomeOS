@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2SA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "mod1 is a bad name, please use something more descriptive, or reuse mode after the probed_add.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2SM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "fix indent",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2R4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "Why indented twice?",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Rw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "No need to add parens on the second conditional",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2R8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "TODO what?",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Ro\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "Why do you need the additional check_timing function? Just implement it here.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2RM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "Is there a bug filed for this? Is someone working on it?\n\nPlease also add a TODO so we can track",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2RE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "Please don\u0027t do this.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2RA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "This is extremely fragile and bug prone. Find some other way.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Qw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "if (ctx-\u003esuspended)",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Q0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:59:05Z",
+      "side": 1,
+      "message": "These debug messages would be more useful with the indices listed.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

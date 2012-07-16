@@ -101,7 +101,7 @@ struct elantech_i2c {
 	struct i2c_client	*client;
 	struct input_dev	*input;
 	struct work_struct	work;
-	unsigned int		gpio;
+	/* HACK unsigned int		gpio; */
 	unsigned int		max_x;
 	unsigned int		max_y;
 	unsigned int		width_x;
@@ -793,7 +793,7 @@ static struct elantech_i2c *elantech_i2c_priv_create(struct i2c_client *client)
 {
 	struct elantech_i2c *elantech_i2c_priv;
 	struct input_dev *dev;
-	unsigned int gpio;
+	/* HACK unsigned int gpio; */
 	const char *label = "elantech_i2c";
 	int rc = 0;
 	unsigned char buf_recv[2];
@@ -853,7 +853,7 @@ static struct elantech_i2c *elantech_i2c_priv_create(struct i2c_client *client)
 
 	/* Enable ABS mode*/
 	elantech_i2c_command(client, ETP_ENABLE_ABS_CMD, buf_recv, ETP_INF_LENGTH);
-	gpio = irq_to_gpio(client->irq);
+	/* HACK gpio = irq_to_gpio(client->irq);
 	rc = gpio_request(gpio, label);
 	if (rc < 0) {
 		dev_dbg(&client->dev, "gpio_request failed for input %d rc = %d\n", gpio, rc);
@@ -864,7 +864,7 @@ static struct elantech_i2c *elantech_i2c_priv_create(struct i2c_client *client)
 		dev_dbg(&client->dev, "gpio_direction_input failed for input %d\n", gpio);
 		goto	err_gpio_request;
 	}
-	elantech_i2c_priv->gpio = gpio;
+	elantech_i2c_priv->gpio = gpio; */
 	rc = request_threaded_irq(client->irq, NULL, elantech_i2c_isr,
 			IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 			client->name, elantech_i2c_priv);
@@ -890,7 +890,7 @@ static struct elantech_i2c *elantech_i2c_priv_create(struct i2c_client *client)
 	return elantech_i2c_priv;
 
 err_gpio_request_irq_fail:
-	gpio_free(gpio);
+	/* HACK gpio_free(gpio); */
 err_gpio_request:
 	input_free_device(elantech_i2c_priv->input);
 err_input_allocate_device:
@@ -904,7 +904,7 @@ static int elantech_i2c_probe(struct i2c_client *client,
 {
 	int ret = 0;
 	struct elantech_i2c *elantech_i2c_priv;
-	unsigned int gpio;
+	/* HACK unsigned int gpio; */
 
 	if (!elantech_i2c_hw_init(client)) {
 		ret = -EINVAL;
@@ -934,8 +934,8 @@ static int elantech_i2c_probe(struct i2c_client *client,
 	return 0;
 
 err_input_register_device:
-	gpio = elantech_i2c_priv->gpio;
-	gpio_free(gpio);
+	/* HACK gpio = elantech_i2c_priv->gpio;
+	gpio_free(gpio); */
 	free_irq(elantech_i2c_priv->irq, elantech_i2c_priv);
 	input_free_device(elantech_i2c_priv->input);
 	kfree(elantech_i2c_priv);
@@ -948,8 +948,8 @@ static int elantech_i2c_remove(struct i2c_client *client)
 	struct elantech_i2c *elantech_i2c_priv = i2c_get_clientdata(client);
 
 	if (elantech_i2c_priv) {
-		if (elantech_i2c_priv->gpio > 0)
-			gpio_free(elantech_i2c_priv->gpio);
+		/* HACK if (elantech_i2c_priv->gpio > 0)
+			gpio_free(elantech_i2c_priv->gpio); */
 		free_irq(elantech_i2c_priv->irq, elantech_i2c_priv);
 		input_unregister_device(elantech_i2c_priv->input);
 		kfree(elantech_i2c_priv);

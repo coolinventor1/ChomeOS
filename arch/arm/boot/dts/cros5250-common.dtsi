@@ -131,6 +131,13 @@
 			interrupts = <10 0>;
 			interrupt-parent = <&wakeup_eint>;
 		};
+
+		trackpad {
+			reg = <0x15>;
+			compatible = "elan,elantech_i2c";
+			interrupts = <10 0>;
+			interrupt-parent = <&wakeup_eint>;
+		};
 	};
 
 	i2c@12C80000 {

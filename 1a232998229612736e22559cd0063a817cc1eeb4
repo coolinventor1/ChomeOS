@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//150\u003d",
+        "filename": "drivers/thermal/exynos_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-16T23:32:22Z",
+      "side": 1,
+      "message": "Changing this line to match the false condition:\n  con \u0026\u003d ~EXYNOS5_TMU_HWTRIG_ENABLE;\ncauses it to work (but which forces HW Thermal trip to always be off)",
+      "revId": "1a232998229612736e22559cd0063a817cc1eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

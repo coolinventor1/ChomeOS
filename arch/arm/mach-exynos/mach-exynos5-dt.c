@@ -427,6 +427,7 @@ static struct samsung_bl_gpio_info smdk5250_bl_gpio_info = {
 static struct platform_pwm_backlight_data smdk5250_bl_data = {
 	.pwm_period_ns	= 1000000,
 	.notify		= smdk5250_bl_notify,
+	.lth_brightness = 16,
 };
 
 struct platform_device exynos_device_md0 = {

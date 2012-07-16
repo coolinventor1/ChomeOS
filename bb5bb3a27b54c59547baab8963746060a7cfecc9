@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2UM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Please remove this and order the functions correctly.",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Uc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Does that mean we only support NTSC modes? In which case, why do we have 1080p50 in the table below?",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Please add TODO so we can track this.",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2U8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Since you only need base from drm_display_mode, you can make the type of tmp drm_mode_object.",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Please fix formatting (ie: indent)",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Vk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "Remove this blank line",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2T4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "please spell this out: mixer_wait_for_vsync",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Ts\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "I don\u0027t think ret \u003c 0 is a valid return value for wait_event_timeout (https://www.kernel.org/doc/htmldocs/device-drivers/API-wait-event-timeout.html).\n\nYou can just remove this clause",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2TU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:37:44Z",
+      "side": 1,
+      "message": "This was previously exynos5 only. Is it safe for exynos4?",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

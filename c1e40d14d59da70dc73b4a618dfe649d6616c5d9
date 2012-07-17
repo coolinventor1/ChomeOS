@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2Ig\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2dQ\u003d",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2eA\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-16T17:42:54Z",
       "side": 1,
       "message": "nit: s/device/context/",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2NI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2eA\u003d",
       "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2Ic\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2d8\u003d",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2d4\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2IY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2d4\u003d",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2dg\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2012-07-16T17:42:54Z",
       "side": 1,
       "message": "This seems like a race. Are we guaranteed that hdmi_drv_attach and mixer_drv_attach are called before we get to this function?",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Ik\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:34Z",
+      "side": 1,
+      "message": "This is made sure in the drivers/gpu/drm/exynos/exynos_drm_core.c file in exynos_drm_subdrv_probe function.",
+      "parentUuid": "AAAALn//2dg\u003d",
       "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

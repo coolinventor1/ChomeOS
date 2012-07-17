@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1Z4\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1dA\u003d",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//1c0\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-17T11:39:45Z",
       "side": 1,
       "message": "Align with (",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1Z0\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1c0\u003d",
       "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1Zg\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1cM\u003d",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//1cs\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-17T11:39:45Z",
       "side": 1,
       "message": "For consistency with the two else clauses, maybe it is better to move synaptics_mt_state_set() back down below the two synaptics_report_slot().",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1Zc\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1cs\u003d",
       "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1ZY\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1c4\u003d",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//1c8\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-17T11:39:45Z",
       "side": 1,
       "message": "/* Cr-48 Chromebook (Codename Mario) */",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1ZU\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-07-17T14:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//1c8\u003d",
       "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

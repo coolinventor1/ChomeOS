@@ -204,9 +204,9 @@
 		interrupts = <0 54 0>;
 	};
 
-	i2c_0: i2c@12C60000 {
-		compatible = "samsung,s3c2440-i2c";
-		reg = <0x12C60000 0x100>;
+	i2c_0: i2c@12C50000 {
+		compatible = "samsung,exynos5-hs-i2c";
+		reg = <0x12C50000 0x100>;
 		interrupts = <0 56 0>;
 		#address-cells = <1>;
 		#size-cells = <0>;

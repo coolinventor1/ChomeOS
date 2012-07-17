@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//1ro\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "for Cr-48 profile sensor, fill slots with firmware reported positions",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1rU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "The profile sensor clickpad in a Cr48 Chromebook does a reasonable job of tracking individual fingers.  This tracking isn\u0027t perfect, but, experiments show that it works better than just passing \"semi-mt\" data to userspace, and making userspace try to deduce where the fingers are given a bounding box.",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1rk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "\"for profile sensor clickpads on Cr48 chromebooks.\"",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1rI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "Note that this device\u0027s firmware always reports the higher (smaller y) finger in the \"sgm\" packet, and the lower (larger y) finger in the \"agm\" packet.  Thus, when a new finger arrives on the pad, the kernel driver uses a simple Euclidean distance measure to deduce which of the two new fingers should keep the  tracking ID of the previous single finger.  Similarly, when one finger is removed, the same measure is used to determine which finger remained on the pad.",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1rg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "It\u0027s better to put SOB above BUG\u003d.  This makes it easier to upstream the patch later, since it becomes easier to remove BUG/TEST/Change-Id.",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1rE\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1qs\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "This is not quite correct in the following case:\n\n  [0] -\u003e [0,1] -\u003e [1] -\u003e [0,1]\n\nIn other words:\n place one finger -\u003e place a second finger -\u003e lift first finger (slot 0) -\u003e place a new finger.\n\nAt this point there is only one finger, but it is in slot 1.  So you need to figure out which of the two new fingers are closer to slot 1, not slot 0.",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1qo\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T02:50:30Z",
+      "side": 1,
+      "message": "If you move this down, just above the report_semi_mt() if statement, you could eliminate the need to introduce synaptics_get_finger_count_and_width().",
+      "revId": "652237644daf17222decd3836fce6a1e557c303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//1fw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T08:41:12Z",
+      "side": 1,
+      "message": "CHROMIUM: Input: synaptics - use firmware data for Cr-48",
+      "revId": "23178e0f7d6d14085a9fdb4d4f7d11bcf15295e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1fo\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T08:41:12Z",
+      "side": 1,
+      "message": "synaptics_is_sgm_slot",
+      "revId": "23178e0f7d6d14085a9fdb4d4f7d11bcf15295e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1fk\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T08:41:12Z",
+      "side": 1,
+      "message": "extra space",
+      "revId": "23178e0f7d6d14085a9fdb4d4f7d11bcf15295e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1fg\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T08:41:12Z",
+      "side": 1,
+      "message": "Actually, we always want to update the finger count, so, move mt_state_set outside of the if ( \u003d\u003d 1):\n\n  synaptics_mt_state_set(\u0026mt_state, num_fingers, sgm_slot, 1 - sgm_slot);\n  synaptics_report_slot(dev, mt_state.sgm, sgm);\n  synaptics_report_slot(dev, mt_state.agm, agm);",
+      "revId": "23178e0f7d6d14085a9fdb4d4f7d11bcf15295e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1fQ\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T08:41:12Z",
+      "side": 1,
+      "message": "\u003e\u003d 2)",
+      "revId": "23178e0f7d6d14085a9fdb4d4f7d11bcf15295e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

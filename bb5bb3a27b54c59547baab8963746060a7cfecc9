@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//12g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2UM\u003d",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2Uc\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-16T18:37:44Z",
       "side": 1,
       "message": "Does that mean we only support NTSC modes? In which case, why do we have 1080p50 in the table below?",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//12U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Removed the 1080p50, currenlty supporting only the standard modes, in the future with extended desktop should be able to use all modes.",
+      "parentUuid": "AAAALn//2Uc\u003d",
       "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//12I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Vw\u003d",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2U8\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-16T18:37:44Z",
       "side": 1,
       "message": "Since you only need base from drm_display_mode, you can make the type of tmp drm_mode_object.",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//114\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2U8\u003d",
       "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//110\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Vo\u003d",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2Vk\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-16T18:37:44Z",
       "side": 1,
       "message": "Remove this blank line",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//11s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Vk\u003d",
       "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//11k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2T4\u003d",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2Ts\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 2
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//11I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Ts\u003d",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2TU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 2
@@ -149,6 +293,24 @@
       "writtenOn": "2012-07-16T18:37:44Z",
       "side": 1,
       "message": "This was previously exynos5 only. Is it safe for exynos4?",
+      "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//11E\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2TU\u003d",
       "revId": "bb5bb3a27b54c59547baab8963746060a7cfecc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

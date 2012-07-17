@@ -605,6 +605,8 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 				"exynos4210-uart.3", NULL),
 	OF_DEV_AUXDATA("samsung,s3c2440-i2c", EXYNOS5_PA_IIC(0),
 				"s3c2440-i2c.0", NULL),
+	OF_DEV_AUXDATA("samsung,exynos5-hs-i2c", EXYNOS5_PA_HS_IIC0,
+				"exynos5-hs-i2c.0", NULL),
 	OF_DEV_AUXDATA("samsung,s3c2440-i2c", EXYNOS5_PA_IIC(1),
 				"s3c2440-i2c.1", NULL),
 	OF_DEV_AUXDATA("samsung,s3c2440-i2c", EXYNOS5_PA_IIC(2),
@@ -728,8 +730,11 @@ static void s5p_tv_setup(void)
 
 static void exynos5_i2c_setup(void)
 {
-	/* Setup the low-speed i2c controller interrupts */
-	writel(0x0, EXYNOS5_SYS_I2C_CFG);
+	/*
+	 * Setup the i2c-0 bus to High-speed controller
+	 * while keeping the rest on low-speed i2c controller interrupts
+	 */
+	writel(0x1, EXYNOS5_SYS_I2C_CFG);
 }
 
 static void __init exynos5250_dt_machine_init(void)

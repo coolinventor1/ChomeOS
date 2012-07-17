@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1z4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Using the same mode variable freezes he system, currently using other name",
+      "parentUuid": "AAAALn//2SA\u003d",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2SM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-16T18:59:05Z",
       "side": 1,
       "message": "fix indent",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1z0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2SM\u003d",
       "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1zI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Ro\u003d",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2RM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 3
@@ -115,6 +169,24 @@
       "writtenOn": "2012-07-16T18:59:05Z",
       "side": 1,
       "message": "Is there a bug filed for this? Is someone working on it?\n\nPlease also add a TODO so we can track",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1zE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Added TODO, S2R is being worked on, am not aware of who and the bug number.",
+      "parentUuid": "AAAALn//2RM\u003d",
       "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1yk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2RE\u003d",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2RA\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 3
@@ -149,6 +239,24 @@
       "writtenOn": "2012-07-16T18:59:05Z",
       "side": 1,
       "message": "This is extremely fragile and bug prone. Find some other way.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1yg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2RA\u003d",
       "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//1yc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Qw\u003d",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2Q0\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 3
@@ -183,6 +309,24 @@
       "writtenOn": "2012-07-16T18:59:05Z",
       "side": 1,
       "message": "These debug messages would be more useful with the indices listed.",
+      "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1yY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2Q0\u003d",
       "revId": "49db9f5efcab54aa5f7d94030633bb4c2f9af4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//1dA\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "static bool cr48_profile_sensor;",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1c0\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1cM\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "Can you refactor these using a function like this?\n\nstatic int synaptics_distsq(const struct input_mt_slot *slot, const struct synaptics_hw_state *hw)\n{\n  int slot_x \u003d input_mt_get_value(slot, ABS_MT_POSITION_X);\n  int slot_y \u003d input_mt_get_value(slot, ABS_MT_POSITION_Y);\n  int dx \u003d hw-\u003ex - slot_x;\n  int dy \u003d synaptics_invert_y(hw-\u003ey) - slot_y;\n  return (dx * dx + dy * dy);\n}",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1cs\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "For consistency with the two else clauses, maybe it is better to move synaptics_mt_state_set() back down below the two synaptics_report_slot().",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1c4\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "cr48_dmi_table",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//1c8\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-17T11:39:45Z",
+      "side": 1,
+      "message": "/* Cr-48 Chromebook (Codename Mario) */",
+      "revId": "5900e08411ff22ce4f6d69b7d7a19dce7c78d4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

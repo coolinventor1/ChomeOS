@@ -340,6 +340,41 @@ static struct platform_device exynos_drm_device = {
 	}
 };
 
+static bool exynos_enable_wifi(void)
+{
+	struct regulator *wifi_en, *wifi_rst;
+	bool ok;
+
+	wifi_en = regulator_get(NULL, "wifi-en");
+	wifi_rst = regulator_get(NULL, "wifi-rst-l");
+	ok = !IS_ERR(wifi_en) && !IS_ERR(wifi_rst);
+	if (ok) {
+		/*
+		 * This assumes SLP_CLK is enabled and stable by the
+		 * time we get here.  Also any delay required between
+		 * RESETn and PDn should be set in startup-delay-us
+		 * in the DT.
+		 */
+		regulator_enable(wifi_rst);
+		regulator_enable(wifi_en);
+	}
+
+	if (!IS_ERR(wifi_rst))
+		regulator_put(wifi_rst);
+	if (!IS_ERR(wifi_en))
+		regulator_put(wifi_en);
+	return ok;
+}
+
+static void exynos_wifi_bt_setup(void)
+{
+	if (!of_machine_is_compatible("google,snow"))
+		return;
+	if (!exynos_enable_wifi())
+		pr_err("%s: problem enabling WiFi+BT\n", __func__);
+	/* NB: bt-reset-l is tied to wifi-rst-l so BT should be ready too */
+}
+
 static void lcd_set_power(struct plat_lcd_data *pd,
 			unsigned int power)
 {
@@ -388,6 +423,7 @@ static void lcd_set_power(struct plat_lcd_data *pd,
 		/* Wait 10 ms between regulator on and PWM start per spec */
 		mdelay(10);
 	}
+	exynos_wifi_bt_setup();/*XXX*/
 }
 
 static int smdk5250_match_fb(struct plat_lcd_data *pd, struct fb_info *info)

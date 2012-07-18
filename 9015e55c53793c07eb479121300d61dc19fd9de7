@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//z6Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-18T14:52:03Z",
+      "side": 1,
+      "message": "This helper function isn\u0027t very helpful, please just move the logic inline.",
+      "revId": "9015e55c53793c07eb479121300d61dc19fd9de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//z6A\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-18T14:52:03Z",
+      "side": 1,
+      "message": "You should check i to make sure you found a panel, and assert an error. ie:\n\nif (i \u003d\u003d MAX_NR_PANELS) {\n   \u003cerror\u003e\n}",
+      "revId": "9015e55c53793c07eb479121300d61dc19fd9de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

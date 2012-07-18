@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zHc\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T21:16:47Z",
+      "side": 1,
+      "message": "Is the full range of 100mV to 2.5V really working here? Isn\u0027t this a 1.8V rail? If so, min/max should be set to that.",
+      "revId": "90b396d55524f36260d2b2598a9bfa2bb9647462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

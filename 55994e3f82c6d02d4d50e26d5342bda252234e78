@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAALn//z78\u003d",
+        "filename": "drivers/thermal/exynos_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-18T14:47:50Z",
+      "side": 1,
+      "message": "rising_threshold should be unsigned\nthreshold_code should be signed.\nFrom reading the code making rising_threshold a u32 to match thd_temp_rise makes sense as well.",
+      "revId": "55994e3f82c6d02d4d50e26d5342bda252234e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//0Xo\u003d",
         "filename": "drivers/thermal/exynos_thermal.c",
         "patchSetId": 2
@@ -13,6 +30,40 @@
       "writtenOn": "2012-07-18T01:40:10Z",
       "side": 1,
       "message": "please remove extra tabs",
+      "revId": "55994e3f82c6d02d4d50e26d5342bda252234e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//z7I\u003d",
+        "filename": "drivers/thermal/exynos_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-18T14:47:50Z",
+      "side": 1,
+      "message": "Nit: personal preference but I always prefer explicitly indicating order of operations with parens around the two shifts.",
+      "revId": "55994e3f82c6d02d4d50e26d5342bda252234e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//z60\u003d",
+        "filename": "drivers/thermal/exynos_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-18T14:47:50Z",
+      "side": 1,
+      "message": "This needs to be in the above else clause.",
       "revId": "55994e3f82c6d02d4d50e26d5342bda252234e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

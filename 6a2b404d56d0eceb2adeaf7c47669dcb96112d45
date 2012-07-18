@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//y88\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T22:33:53Z",
+      "side": 1,
+      "message": "How does it fix the issue? Please elaborate.",
+      "revId": "6a2b404d56d0eceb2adeaf7c47669dcb96112d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//y9w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T22:33:53Z",
+      "side": 1,
+      "message": "unnecessary cast",
+      "revId": "6a2b404d56d0eceb2adeaf7c47669dcb96112d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//y9k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T22:33:53Z",
+      "side": 1,
+      "message": "white-space",
+      "revId": "6a2b404d56d0eceb2adeaf7c47669dcb96112d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//y9U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T22:33:53Z",
+      "side": 1,
+      "message": "You haven\u0027t added it yet.",
+      "revId": "6a2b404d56d0eceb2adeaf7c47669dcb96112d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

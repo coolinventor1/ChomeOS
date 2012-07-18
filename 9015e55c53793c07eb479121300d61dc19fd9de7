@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAALn//zjU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T18:21:21Z",
+      "side": 1,
+      "message": "why are we hard-coding to panel[0] and panel[1]. Can we iterate over the array instead and somehow know when we hit the end (via a sentinel). It  defeats the purpose of platform data to have this hard-coded assumption.",
+      "revId": "9015e55c53793c07eb479121300d61dc19fd9de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zyQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-07-18T18:21:21Z",
+      "side": 1,
+      "message": "missing a tab",
+      "revId": "9015e55c53793c07eb479121300d61dc19fd9de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//z6Y\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 6

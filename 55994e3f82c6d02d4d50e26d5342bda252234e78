@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//0Xo\u003d",
+        "filename": "drivers/thermal/exynos_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2012-07-18T01:40:10Z",
+      "side": 1,
+      "message": "please remove extra tabs",
+      "revId": "55994e3f82c6d02d4d50e26d5342bda252234e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

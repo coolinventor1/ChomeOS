@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zSk\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T20:37:46Z",
+      "side": 1,
+      "message": "Config changes should go in a separate commit, please",
+      "revId": "88a6eb01de48ec2d0377e57d987b8873d32bf775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zSY\u003d",
+        "filename": "drivers/usb/dwc3/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T20:37:46Z",
+      "side": 1,
+      "message": "Wouldn\u0027t some of these debugfs entries make sense to keep around even for non-gadget-mode?",
+      "revId": "88a6eb01de48ec2d0377e57d987b8873d32bf775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zRQ\u003d",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T20:37:46Z",
+      "side": 1,
+      "message": "Don\u0027t add a bunch of ifdefs like this.\n\nInstead, please provide a static inline version of dwc3_gadget_init() that returns failure in core.h when CONFIG_USB_GADGET isn\u0027t enabled. That way the code here doesn\u0027t get riddled with hard-to-read ifdef blocks.\n\nOf course, also add a dwc3_gadget_exit() that does nothing as well.",
+      "revId": "88a6eb01de48ec2d0377e57d987b8873d32bf775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

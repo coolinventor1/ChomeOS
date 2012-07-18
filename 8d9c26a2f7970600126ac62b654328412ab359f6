@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zxA\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T16:32:55Z",
+      "side": 1,
+      "message": "The semantics here are a little mismatched. \"enabled_at_boot\" really means \"firmware turned this on, so expect it to be on\", not \"enable this when the kernel boots\".\n\nIt\u0027s almost like we want a \"default-on\" property instead.\n\nI think this is adequate for now though.",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zw0\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T16:32:55Z",
+      "side": 1,
+      "message": "No need to split this up -- it is a busy-wait though. Did you perhaps mean to do msleep + udelay?",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zxU\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T16:32:55Z",
+      "side": 1,
+      "message": "Spurious whitespace removal.",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zwo\u003d",
+        "filename": "drivers/regulator/gpio-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T16:32:55Z",
+      "side": 1,
+      "message": "Same comments here.",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

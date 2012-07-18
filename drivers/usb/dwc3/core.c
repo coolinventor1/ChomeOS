@@ -488,6 +488,7 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 	mode = DWC3_MODE_HOST; /* Just a hack for time being */
 
 	switch (mode) {
+#ifdef CONFIG_USB_GADGET
 	case DWC3_MODE_DEVICE:
 		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
 		ret = dwc3_gadget_init(dwc);
@@ -496,6 +497,7 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 			goto err1;
 		}
 		break;
+#endif
 	case DWC3_MODE_HOST:
 		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
 		ret = dwc3_host_init(dwc);
@@ -512,11 +514,13 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 			goto err1;
 		}
 
+#ifdef CONFIG_USB_GADGET
 		ret = dwc3_gadget_init(dwc);
 		if (ret) {
 			dev_err(dev, "failed to initialize gadget\n");
 			goto err1;
 		}
+#endif
 		break;
 	default:
 		dev_err(dev, "Unsupported mode of operation %d\n", mode);
@@ -524,11 +528,13 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 	}
 	dwc->mode = mode;
 
+#ifdef CONFIG_USB_GADGET
 	ret = dwc3_debugfs_init(dwc);
 	if (ret) {
 		dev_err(dev, "failed to initialize debugfs\n");
 		goto err2;
 	}
+#endif
 
 	pm_runtime_allow(dev);
 
@@ -536,15 +542,19 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 
 err2:
 	switch (mode) {
+#ifdef CONFIG_USB_GADGET
 	case DWC3_MODE_DEVICE:
 		dwc3_gadget_exit(dwc);
 		break;
+#endif
 	case DWC3_MODE_HOST:
 		dwc3_host_exit(dwc);
 		break;
 	case DWC3_MODE_DRD:
 		dwc3_host_exit(dwc);
+#ifdef CONFIG_USB_GADGET
 		dwc3_gadget_exit(dwc);
+#endif
 		break;
 	default:
 		/* do nothing */
@@ -567,18 +577,24 @@ static int __devexit dwc3_remove(struct platform_device *pdev)
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
 
+#ifdef CONFIG_USB_GADGET
 	dwc3_debugfs_exit(dwc);
+#endif
 
 	switch (dwc->mode) {
+#ifdef CONFIG_USB_GADGET
 	case DWC3_MODE_DEVICE:
 		dwc3_gadget_exit(dwc);
 		break;
+#endif
 	case DWC3_MODE_HOST:
 		dwc3_host_exit(dwc);
 		break;
 	case DWC3_MODE_DRD:
 		dwc3_host_exit(dwc);
+#ifdef CONFIG_USB_GADGET
 		dwc3_gadget_exit(dwc);
+#endif
 		break;
 	default:
 		/* do nothing */

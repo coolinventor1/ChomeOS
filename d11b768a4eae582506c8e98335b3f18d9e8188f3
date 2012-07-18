@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//y4M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-18T23:00:52Z",
+      "side": 1,
+      "message": "This isn\u0027t what Mandeep meant. He wants to get rid of MAX_NR_PANELS entirely and store some type of sentinel (special value) in the last element of the panel array. In this function, and all others that loop through the panels, you end the loop when you hit the sentinel, instead of counting.",
+      "revId": "d11b768a4eae582506c8e98335b3f18d9e8188f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

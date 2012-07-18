@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//zwA\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-18T16:43:16Z",
+      "side": 1,
+      "message": "Yes, we use enabled_at_boot several places to force a setting because it happens as a side-effect of the implementation.  That\u0027s why I thought applying the delay made sense.",
+      "parentUuid": "AAAALn//zxA\u003d",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//zw0\u003d",
         "filename": "drivers/regulator/fixed.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-18T16:32:55Z",
       "side": 1,
       "message": "No need to split this up -- it is a busy-wait though. Did you perhaps mean to do msleep + udelay?",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zvw\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-18T16:43:16Z",
+      "side": 1,
+      "message": "This is c\u0026p from core.c:_regulator_enable (the only other place that uses startup_delay).  Ideally this logic would be consolidated in one place; can do that if you prefer.",
+      "parentUuid": "AAAALn//zw0\u003d",
       "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//zvs\u003d",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-18T16:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//zxU\u003d",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//zwo\u003d",
         "filename": "drivers/regulator/gpio-regulator.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-18T16:32:55Z",
       "side": 1,
       "message": "Same comments here.",
+      "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zvo\u003d",
+        "filename": "drivers/regulator/gpio-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-18T16:43:16Z",
+      "side": 1,
+      "message": "Same answer: c\u0026p from core.c.",
+      "parentUuid": "AAAALn//zwo\u003d",
       "revId": "8d9c26a2f7970600126ac62b654328412ab359f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

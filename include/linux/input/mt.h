@@ -21,6 +21,7 @@
  */
 struct input_mt_slot {
 	int abs[ABS_MT_LAST - ABS_MT_FIRST + 1];
+	unsigned long fuzz_bitmap[BITS_TO_LONGS(ABS_CNT)];
 };
 
 static inline void input_mt_set_value(struct input_mt_slot *slot,

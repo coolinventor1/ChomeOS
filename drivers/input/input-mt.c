@@ -86,8 +86,13 @@ void input_mt_report_slot_state(struct input_dev *dev,
 	struct input_mt_slot *mt;
 	int id;
 
-	if (!dev->mt || !active) {
+	if (!dev->mt)
+		return;
+
+	if (!active) {
 		input_event(dev, EV_ABS, ABS_MT_TRACKING_ID, -1);
+		memset(dev->mt[dev->slot].fuzz_bitmap, 0,
+		       sizeof(dev->mt[dev->slot].fuzz_bitmap));
 		return;
 	}
 

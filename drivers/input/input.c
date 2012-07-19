@@ -167,6 +167,7 @@ static int input_handle_abs_event(struct input_dev *dev,
 				  unsigned int code, int *pval)
 {
 	bool is_mt_event;
+	struct input_mt_slot *mtslot = NULL;
 	int *pold;
 
 	if (code == ABS_MT_SLOT) {
@@ -185,7 +186,7 @@ static int input_handle_abs_event(struct input_dev *dev,
 	if (!is_mt_event) {
 		pold = &dev->absinfo[code].value;
 	} else if (dev->mt) {
-		struct input_mt_slot *mtslot = &dev->mt[dev->slot];
+		mtslot = &dev->mt[dev->slot];
 		pold = &mtslot->abs[code - ABS_MT_FIRST];
 	} else {
 		/*
@@ -196,12 +197,18 @@ static int input_handle_abs_event(struct input_dev *dev,
 	}
 
 	if (pold) {
-		*pval = input_defuzz_abs_event(*pval, *pold,
-						dev->absinfo[code].fuzz);
-		if (*pold == *pval)
-			return INPUT_IGNORE_EVENT;
+		/* Whether we have seen value for this axis */
+		if (!mtslot || (mtslot && test_bit(code, mtslot->fuzz_bitmap))) {
+			*pval = input_defuzz_abs_event(*pval, *pold,
+						       dev->absinfo[code].fuzz);
+			if (*pold == *pval)
+				return INPUT_IGNORE_EVENT;
 
-		*pold = *pval;
+			*pold = *pval;
+		} else if (mtslot) {
+			*pold = *pval;
+			__set_bit(code, mtslot->fuzz_bitmap);
+		}
 	}
 
 	/* Flush pending "slot" event */

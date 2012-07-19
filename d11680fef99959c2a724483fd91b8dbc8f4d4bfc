@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//0Ek\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-19T14:00:34Z",
+      "side": 1,
+      "message": "Dylan, currently we don\u0027t have a way to pass correct sampling frequency, channel count, bits per sample to the drm hdmi driver. We are working on it. I have submitted another patch with a temporary fix. There I am polling on above parameter (global variables), updated by the alsa drvier. Please suggest me a clean way for getting the audio configuration.",
+      "parentUuid": "AAAALn//6zg\u003d",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//6zc\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-10T21:16:41Z",
       "side": 1,
       "message": "This is setting it to 16 or 16?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//0Eg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-19T14:00:34Z",
+      "side": 1,
+      "message": "This comparision will make sense when the above hardcoding (16 bps) will be removed in the subsequent patches. it is hardcoded for time being.",
+      "parentUuid": "AAAALn//6zc\u003d",
       "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///vg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-19T14:00:34Z",
+      "side": 1,
+      "message": "These settings are same as v4l hdmi driver. I also don\u0027t have much idea on this value. Please suggest me if this value is not appropriate. I will discuss with hw engineers. DTS is not supported by spdif tx.",
+      "parentUuid": "AAAALn//6xk\u003d",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//6yw\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 1
@@ -70,6 +124,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///vs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-19T14:00:34Z",
+      "side": 1,
+      "message": "Yea, It enables all 8 channels of i2s, though i2s tx give only 5.1. But since there is a different function for i2s init, I will remove this code.\n\n        hdmi_reg_writeb(hdev, HDMI_SPDIFIN_USER_VALUE_4, 0);\n \n-       val \u003d HDMI_I2S_IN_ENABLE | HDMI_I2S_AUD_SPDIF | HDMI_I2S_MUX_ENABLE;\n+       val \u003d HDMI_I2S_AUD_SPDIF | HDMI_I2S_MUX_ENABLE;\n        hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CON, val);\n \n-       hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CH, HDMI_I2S_CH_ALL_EN);\n-       hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CUV, HDMI_I2S_CUV_RL_EN);\n-\n        hdmi_reg_writemask(hdev, HDMI_SPDIFIN_CLK_CTRL, 0, HDMI_SPDIFIN_CLK_ON);",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//6xI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.h",
         "patchSetId": 1
@@ -81,6 +152,24 @@
       "writtenOn": "2012-07-10T21:16:41Z",
       "side": 1,
       "message": "is mp3 used? why no DTS?",
+      "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///vY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-19T14:00:34Z",
+      "side": 1,
+      "message": "SpdifTx doesn\u0027t support DTS format.",
+      "parentUuid": "AAAALn//6xI\u003d",
       "revId": "d11680fef99959c2a724483fd91b8dbc8f4d4bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

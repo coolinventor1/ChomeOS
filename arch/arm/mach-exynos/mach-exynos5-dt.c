@@ -839,7 +839,7 @@ static void __init exynos5250_dt_machine_init(void)
 #ifdef CONFIG_DRM_EXYNOS_FIMD
 		smdk5250_lcd1_pdata.panel.timing = snow_fb_window;
 		smdk5250_lcd1_pdata.panel_type = DP_LCD;
-		smdk5250_lcd1_pdata.clock_rate = 267 * 1000 * 1000;
+		smdk5250_lcd1_pdata.clock_rate = 65.51 * 1000 * 1000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
 #endif
 		ret = gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH,

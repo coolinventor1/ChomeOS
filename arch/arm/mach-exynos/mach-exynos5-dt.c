@@ -138,8 +138,8 @@ static struct fb_videomode snow_fb_window = {
 	.right_margin   = 0,
 	.upper_margin   = 4,
 	.lower_margin   = 4,
-	.hsync_len      = 5,
-	.vsync_len      = 32,
+	.hsync_len      = 32,
+	.vsync_len      = 5,
 	.xres           = 1366,
 	.yres           = 768,
 };

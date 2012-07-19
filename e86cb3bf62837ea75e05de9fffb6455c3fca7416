@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3///jo\u003d",
+        "filename": "include/drm/exynos_drm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:54:26Z",
+      "side": 1,
+      "message": "Please just get rid of this.",
+      "revId": "e86cb3bf62837ea75e05de9fffb6455c3fca7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///jg\u003d",
+        "filename": "include/drm/exynos_drm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:54:26Z",
+      "side": 1,
+      "message": "panel[] should work for what you want.",
+      "revId": "e86cb3bf62837ea75e05de9fffb6455c3fca7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

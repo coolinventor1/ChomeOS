@@ -72,25 +72,25 @@ static inline void s3c_pm_debug_init(void)
 
 unsigned char pm_uart_udivslot;
 
-#ifdef CONFIG_SAMSUNG_PM_DEBUG
+//#ifdef CONFIG_SAMSUNG_PM_DEBUG
 
 struct pm_uart_save uart_save[CONFIG_SERIAL_SAMSUNG_UARTS];
 
 static void s3c_pm_save_uart(unsigned int uart, struct pm_uart_save *save)
 {
-	void __iomem *regs = S3C_VA_UARTx(uart);
+	void __iomem *regs = 0xf7000000 + (uart * 0x10000);
 
 	save->ulcon = __raw_readl(regs + S3C2410_ULCON);
 	save->ucon = __raw_readl(regs + S3C2410_UCON);
 	save->ufcon = __raw_readl(regs + S3C2410_UFCON);
 	save->umcon = __raw_readl(regs + S3C2410_UMCON);
 	save->ubrdiv = __raw_readl(regs + S3C2410_UBRDIV);
+	save->udivslot = __raw_readl(regs + S3C2443_DIVSLOT);
+	save->uintp = __raw_readl(regs + S3C64XX_UINTP);
+	save->uintm = __raw_readl(regs + S3C64XX_UINTM);
 
-	if (pm_uart_udivslot)
-		save->udivslot = __raw_readl(regs + S3C2443_DIVSLOT);
-
-	S3C_PMDBG("UART[%d]: ULCON=%04x, UCON=%04x, UFCON=%04x, UBRDIV=%04x\n",
-		  uart, save->ulcon, save->ucon, save->ufcon, save->ubrdiv);
+	//S3C_PMDBG("UART[%d]: ULCON=%04x, UCON=%04x, UFCON=%04x, UBRDIV=%04x\n",
+		// uart, save->ulcon, save->ucon, save->ufcon, save->ubrdiv);
 }
 
 static void s3c_pm_save_uarts(void)
@@ -104,7 +104,7 @@ static void s3c_pm_save_uarts(void)
 
 static void s3c_pm_restore_uart(unsigned int uart, struct pm_uart_save *save)
 {
-	void __iomem *regs = S3C_VA_UARTx(uart);
+	void __iomem *regs = 0xf7000000 + (uart * 0x10000);
 
 	s3c_pm_arch_update_uart(regs, save);
 
@@ -113,9 +113,9 @@ static void s3c_pm_restore_uart(unsigned int uart, struct pm_uart_save *save)
 	__raw_writel(save->ufcon, regs + S3C2410_UFCON);
 	__raw_writel(save->umcon, regs + S3C2410_UMCON);
 	__raw_writel(save->ubrdiv, regs + S3C2410_UBRDIV);
-
-	if (pm_uart_udivslot)
-		__raw_writel(save->udivslot, regs + S3C2443_DIVSLOT);
+	__raw_writel(save->udivslot, regs + S3C2443_DIVSLOT);
+	__raw_writel(save->uintp, regs + S3C64XX_UINTP);
+	__raw_writel(save->uintm, regs + S3C64XX_UINTM);
 }
 
 static void s3c_pm_restore_uarts(void)
@@ -126,10 +126,10 @@ static void s3c_pm_restore_uarts(void)
 	for (uart = 0; uart < CONFIG_SERIAL_SAMSUNG_UARTS; uart++, save++)
 		s3c_pm_restore_uart(uart, save);
 }
-#else
-static void s3c_pm_save_uarts(void) { }
-static void s3c_pm_restore_uarts(void) { }
-#endif
+//#else
+//static void s3c_pm_save_uarts(void) { }
+//static void s3c_pm_restore_uarts(void) { }
+//#endif
 
 /* The IRQ ext-int code goes here, it is too small to currently bother
  * with its own file. */

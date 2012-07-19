@@ -988,8 +988,8 @@ static void s3c24xx_serial_resetport(struct uart_port *port,
 	wr_regl(port, S3C2410_UFCON, cfg->ufcon | S3C2410_UFCON_RESETBOTH);
 	wr_regl(port, S3C2410_UFCON, cfg->ufcon);
 
-	wr_regl(port, S3C64XX_UINTM, 0xf);
-	wr_regl(port, S3C64XX_UINTP, 0xf);
+	//wr_regl(port, S3C64XX_UINTM, 0xf);
+	//wr_regl(port, S3C64XX_UINTP, 0xf);
 
 	/* some delay is required after fifo reset */
 	udelay(1);
@@ -1268,6 +1268,7 @@ static int s3c24xx_serial_resume(struct device *dev)
 	struct uart_port *port = s3c24xx_dev_to_port(dev);
 	struct s3c24xx_uart_port *ourport = to_ourport(port);
 
+    //wr_regl(port, S3C64XX_UINTM, 0x0);
 	if (port) {
 		clk_enable(ourport->clk);
 		s3c24xx_serial_resetport(port, s3c24xx_port_to_cfg(port));
@@ -1617,6 +1618,7 @@ static struct s3c24xx_serial_drv_data exynos4210_serial_drv_data = {
 	},
 	.def_cfg = &(struct s3c2410_uartcfg) {
 		.ucon		= S5PV210_UCON_DEFAULT,
+        .ulcon      = 0x3,
 		.ufcon		= S5PV210_UFCON_DEFAULT,
 		.has_fracval	= 1,
 	},

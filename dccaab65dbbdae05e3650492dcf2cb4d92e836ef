@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3///qA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "Please remove \"in chromium\"",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///q8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "Please fix the indentation here",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///r4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "This if/else can go outside of the loop.",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///rw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "This if can be factored out to the top of the loop (above mode \u003d )",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///rQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "You can remove this if once you factor the one above",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///p8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "Remove whitespace",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///p0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "Whitespace",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///pw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "Whitespace",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///j8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T16:52:02Z",
+      "side": 1,
+      "message": "This is wrong. You\u0027re allocating memory which is the size of the pointer. When you fill up the array, you extend past the array bounds.",
+      "revId": "dccaab65dbbdae05e3650492dcf2cb4d92e836ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

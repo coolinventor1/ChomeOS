@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3///OA\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-19T20:17:15Z",
+      "side": 1,
+      "message": "SYN_REPORT should occur on all types of input events, touch, keyboard, external mice, etc. Adding another case for EV_KEY doesn\u0027t really accomplish anything here.\n\nSee the documentation on SYN_REPORT : \n* SYN_REPORT:\n  - Used to synchronize and separate events into packets of input data changes\n    occurring at the same moment in time. For example, motion of a mouse may set\n    the REL_X and REL_Y values for one motion, then emit a SYN_REPORT. The next\n    motion will emit more REL_X and REL_Y values and send another SYN_REPORT.",
+      "revId": "555850263da829778eca2680c4c221a6604982c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///Og\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-19T20:17:15Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to remove match for MT_POSITION here. Touchscreen inputs should still result in an input boost.",
+      "revId": "555850263da829778eca2680c4c221a6604982c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

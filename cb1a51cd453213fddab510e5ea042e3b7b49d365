@@ -34,6 +34,24 @@
       "revId": "cb1a51cd453213fddab510e5ea042e3b7b49d365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///gs\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-19T17:33:02Z",
+      "side": 1,
+      "message": "We rely on the return 0 behavior because some systems have multiple devices that may match. See Link, for example, which has 4 devices.\n\nI think that i had designed it that way initially, but olof mentioned that this would be cleaner... we could revisit it, as this list is getting pretty long, and Link does have 4 entries.",
+      "parentUuid": "AAAAL3///g8\u003d",
+      "revId": "cb1a51cd453213fddab510e5ea042e3b7b49d365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

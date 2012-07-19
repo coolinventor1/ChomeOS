@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3///W8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T18:49:04Z",
+      "side": 1,
+      "message": "This comment belongs on top of mode-\u003etype \u003d count ? ...",
+      "revId": "436cee8042d2774317073a3a4bfaa40d11c6d6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///XE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T18:49:04Z",
+      "side": 1,
+      "message": "Just move this out of the loop",
+      "revId": "436cee8042d2774317073a3a4bfaa40d11c6d6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///XA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T18:49:04Z",
+      "side": 1,
+      "message": "Move this above mode \u003d drm_mode_create so you don\u0027t create an extra unneeded mode.",
+      "revId": "436cee8042d2774317073a3a4bfaa40d11c6d6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///W4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T18:49:04Z",
+      "side": 1,
+      "message": "i \u003c MAX_NR_PANELS",
+      "revId": "436cee8042d2774317073a3a4bfaa40d11c6d6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///W0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-19T18:49:04Z",
+      "side": 1,
+      "message": "s/ctx-\u003edefault_win/ctx-\u003eidx/",
+      "revId": "436cee8042d2774317073a3a4bfaa40d11c6d6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

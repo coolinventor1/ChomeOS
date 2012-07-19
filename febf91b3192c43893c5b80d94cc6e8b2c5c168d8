@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///hc\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///rM\u003d",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///q4\u003d",
         "filename": "drivers/net/usb/gobi/qcusbnet.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-19T15:28:50Z",
       "side": 1,
       "message": "this is good, but for bonus points, sizeof(dev-\u003emeid).",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///hE\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///q4\u003d",
       "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///bk\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///q0\u003d",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///qw\u003d",
         "filename": "drivers/net/usb/gobi/qcusbnet.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-19T15:28:50Z",
       "side": 1,
       "message": "this \u00276\u0027 here is a bit dubious",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///cg\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///qw\u003d",
       "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///gE\u003d",
+        "filename": "drivers/net/usb/gobi/qmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "perhaps addressing this in a different CL as we may need to change other functions as well.",
+      "parentUuid": "AAAAL3///qo\u003d",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///qk\u003d",
         "filename": "drivers/net/usb/gobi/qmi.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3///f8\u003d",
+        "filename": "drivers/net/usb/gobi/qmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "AAAAL3///qk\u003d",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///qg\u003d",
         "filename": "drivers/net/usb/gobi/qmi.h",
         "patchSetId": 1
@@ -115,6 +223,24 @@
       "writtenOn": "2012-07-19T15:28:50Z",
       "side": 1,
       "message": "see buffer.h",
+      "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3///fY\u003d",
+        "filename": "drivers/net/usb/gobi/qmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2012-07-19T18:05:03Z",
+      "side": 1,
+      "message": "Could you elaborate a bit more on this?",
+      "parentUuid": "AAAAL3///qg\u003d",
       "revId": "febf91b3192c43893c5b80d94cc6e8b2c5c168d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

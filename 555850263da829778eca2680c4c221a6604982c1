@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAL3//+ho\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-20T09:57:28Z",
+      "side": 1,
+      "message": "It would be nice to have a bug for this so we can merge it if need be.",
+      "revId": "555850263da829778eca2680c4c221a6604982c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+hk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-20T09:57:28Z",
+      "side": 1,
+      "message": "boosting",
+      "revId": "555850263da829778eca2680c4c221a6604982c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///OA\u003d",
         "filename": "drivers/cpufreq/cpufreq_interactive.c",
         "patchSetId": 1

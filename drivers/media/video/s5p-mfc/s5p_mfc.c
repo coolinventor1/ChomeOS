@@ -172,6 +172,8 @@ static void s5p_mfc_clear_int_flags(struct s5p_mfc_dev *dev)
 static void s5p_mfc_handle_frame_all_extracted(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_buf *dst_buf;
+	unsigned int pic_tag_top;
+	unsigned int pic_tag_bot;
 
 	ctx->state = MFCINST_FINISHED;
 	ctx->sequence++;
@@ -186,11 +188,15 @@ static void s5p_mfc_handle_frame_all_extracted(struct s5p_mfc_ctx *ctx)
 		ctx->dst_queue_cnt--;
 		dst_buf->b->v4l2_buf.sequence = (ctx->sequence++);
 
-		if (s5p_mfc_read_info(ctx, PIC_TIME_TOP) ==
-			s5p_mfc_read_info(ctx, PIC_TIME_BOT))
+		pic_tag_top = s5p_mfc_read_info(ctx, PIC_TIME_TOP);
+		pic_tag_bot = s5p_mfc_read_info(ctx, PIC_TIME_BOT);
+		if (pic_tag_top == pic_tag_bot) {
 			dst_buf->b->v4l2_buf.field = V4L2_FIELD_NONE;
-		else
+			dst_buf->b->v4l2_buf.timestamp.tv_sec = pic_tag_top;
+		} else {
 			dst_buf->b->v4l2_buf.field = V4L2_FIELD_INTERLACED;
+			dst_buf->b->v4l2_buf.timestamp.tv_sec = pic_tag_bot;
+		}
 
 		ctx->dec_dst_flag &= ~(1 << dst_buf->b->v4l2_buf.index);
 		vb2_buffer_done(dst_buf->b, VB2_BUF_STATE_DONE);
@@ -241,6 +247,8 @@ static void s5p_mfc_handle_frame_new(struct s5p_mfc_ctx *ctx, unsigned int err)
 	size_t dspl_y_addr = s5p_mfc_get_dspl_y_adr();
 	unsigned int frame_type = s5p_mfc_get_disp_frame_type();
 	unsigned int index;
+	unsigned int pic_tag_top;
+	unsigned int pic_tag_bot;
 
 	/* If frame is same as previous then skip and do not dequeue */
 	if (frame_type == S5P_FIMV_DECODE_FRAME_SKIPPED) {
@@ -258,12 +266,18 @@ static void s5p_mfc_handle_frame_new(struct s5p_mfc_ctx *ctx, unsigned int err)
 			list_del(&dst_buf->list);
 			ctx->dst_queue_cnt--;
 			dst_buf->b->v4l2_buf.sequence = ctx->sequence;
-			if (s5p_mfc_read_info(ctx, PIC_TIME_TOP) ==
-				s5p_mfc_read_info(ctx, PIC_TIME_BOT))
+			pic_tag_top = s5p_mfc_read_info(ctx, PIC_TIME_TOP);
+			pic_tag_bot = s5p_mfc_read_info(ctx, PIC_TIME_BOT);
+			if (pic_tag_top == pic_tag_bot) {
 				dst_buf->b->v4l2_buf.field = V4L2_FIELD_NONE;
-			else
+				dst_buf->b->v4l2_buf.timestamp.tv_sec =
+							pic_tag_top;
+			} else {
 				dst_buf->b->v4l2_buf.field =
 							V4L2_FIELD_INTERLACED;
+				dst_buf->b->v4l2_buf.timestamp.tv_sec =
+							pic_tag_bot;
+			}
 			vb2_set_plane_payload(dst_buf->b, 0, ctx->luma_size);
 			vb2_set_plane_payload(dst_buf->b, 1, ctx->chroma_size);
 			clear_bit(dst_buf->b->v4l2_buf.index,

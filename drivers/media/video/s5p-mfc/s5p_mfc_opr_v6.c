@@ -1330,6 +1330,7 @@ static inline void s5p_mfc_run_dec_last_frames(struct s5p_mfc_ctx *ctx)
 	/* Get the next source buffer */
 	temp_vb = list_entry(ctx->src_queue.next, struct s5p_mfc_buf, list);
 	temp_vb->used = 1;
+	s5p_mfc_write_info(ctx, temp_vb->b->v4l2_buf.timestamp.tv_sec, SET_FRAME_TAG);
 	s5p_mfc_set_dec_stream_buffer(ctx,
 			vb2_dma_contig_plane_dma_addr(temp_vb->b, 0), 0, 0);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
@@ -1358,6 +1359,7 @@ static inline int s5p_mfc_run_dec_frame(struct s5p_mfc_ctx *ctx)
 	/* Get the next source buffer */
 	temp_vb = list_entry(ctx->src_queue.next, struct s5p_mfc_buf, list);
 	temp_vb->used = 1;
+	s5p_mfc_write_info(ctx, temp_vb->b->v4l2_buf.timestamp.tv_sec, SET_FRAME_TAG);
 	s5p_mfc_set_dec_stream_buffer(ctx,
 		vb2_dma_contig_plane_dma_addr(temp_vb->b, 0), 0,
 			temp_vb->b->v4l2_planes[0].bytesused);
@@ -1443,6 +1445,7 @@ static inline void s5p_mfc_run_init_dec(struct s5p_mfc_ctx *ctx)
 	mfc_debug(2, "Preparing to init decoding.\n");
 	temp_vb = list_entry(ctx->src_queue.next, struct s5p_mfc_buf, list);
 	mfc_debug(2, "Header size: %d\n", temp_vb->b->v4l2_planes[0].bytesused);
+	s5p_mfc_write_info(ctx, temp_vb->b->v4l2_buf.timestamp.tv_sec, SET_FRAME_TAG);
 	s5p_mfc_set_dec_stream_buffer(ctx,
 		vb2_dma_contig_plane_dma_addr(temp_vb->b, 0), 0,
 			temp_vb->b->v4l2_planes[0].bytesused);

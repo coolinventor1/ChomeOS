@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+dM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///Q8\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///Q4\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "This is use-speciifc and should be left out.  verity and boot cache have no relationship at a code level!",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+dE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///Q4\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+dA\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///Qw\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///Qg\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "a block size of 4096 is not guaranteed by dm-verity (upstream) nor does it need to be hardcoded here.   (Relatedly, I wonder if we could get some benefit during boot with verity and the emmc by just upping the logical block size to a larger value to reduce the over all iops. hrm.)",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//++Q\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Our version of dm-verity use 4k and I thought that would be good enough for us for now until we get different requirements.\n\nA larger blocks size is the first thing I tried. I spent a couple of weeks on it and it didn\u0027t help at all. I even tried reordering the files on disk. No joy.",
+      "parentUuid": "AAAAL3///Qg\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+c8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Decoupled and replaced.\nDone.",
+      "parentUuid": "AAAAL3///No\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///Os\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "so many atomics! Are they all needed?",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+c4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "During the design review, the requirement was made to run lock free where possible.\n\nstate - just needs to be read atomically which on intel I believe is just a normal assignment.\n\ninuse - allows us to run the read path with out any additional locks and protects in-flight operations from clean-up.\n\ntrace_next - lets us allocate trace records without a lock",
+      "parentUuid": "AAAAL3///Os\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+c0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///Qs\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///Ok\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "Does this need to be atomic or would it matter if the numbers weren\u0027t 100% reliable?",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+cY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "I don\u0027t think these need to be precise.\nDone",
+      "parentUuid": "AAAAL3///Ok\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+cs\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "If the bootcache is found to be valid, the block trace will not be recorded.",
+      "parentUuid": "AAAAL3///Oo\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///NE\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -166,6 +328,24 @@
       "writtenOn": "2012-07-19T20:31:37Z",
       "side": 1,
       "message": "Why are we creating new tracing infrastructure. Can\u0027t we use blktrace.",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+cc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "I\u0027ve taken a quick look.\n\nit is designed to be accessed from user space which is too late for this so we would have to add some kernel interfaces, if they aren\u0027t already there.\n\nThe trace has to be saved in the kernel until the application can start up and read the trace. The trace record for blktrace is larger than the one I\u0027m using, though the time stamp might be a good idea.\n\nI\u0027m collecting the inode number which has been valuable in analyzing which files are being accessed.\n\nWe can discuss this further if you would like too.",
+      "parentUuid": "AAAAL3///NE\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+cI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "The underlying interfaces use multiples of 512 byte sectors and they handle requests at least as big as block and in most cases many times bigger than a block. I do round down to the nearest block size.",
+      "parentUuid": "AAAAL3///Oc\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///OU\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -200,6 +398,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "I think ellyjones@ ported this to the dm core code already.  It\u0027d be worth checking because then you wouldn\u0027t need to duplicate it here.  Once ported, we should sne dupstream because PARTUUID and PARTNROFF are both in the normal init root device resolution code now and dm-core should mimic that!",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+cA\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "I\u0027ve sent ellyjones an email asking what the state of this code is.",
+      "parentUuid": "AAAAL3///OU\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+aw\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "This is not the normal path and was taken from the verity code so it would have the same issue.",
+      "parentUuid": "AAAAL3///OQ\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///QI\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -234,6 +468,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "ditto for verity",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+bE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///QI\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+bc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "I took this from the current verity code. We can go back to positional parameters where for any parameter, you have to include all the parameters that go before it. Or is there some other recommended format?",
+      "parentUuid": "AAAAL3///PQ\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///QE\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -268,6 +538,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "I can\u0027t recall, is strsep safe if argv[i] becomes NULL then gets passed in for val? (Also seems a bit weird to use strsep to generate val with no sep, but if it works, it is slightly less code.)",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+58\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "if string is NULL, strsep returns NULL.",
+      "parentUuid": "AAAAL3///QE\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+bY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///Po\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///PM\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -302,6 +608,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "This should output what is needed to setup a new table verbatim.",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+bU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///PM\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+bQ\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///PI\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///PE\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -342,6 +684,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAL3//+bM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///PE\u003d",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///OM\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 3
@@ -353,6 +713,24 @@
       "writtenOn": "2012-07-19T20:15:34Z",
       "side": 1,
       "message": "might make sense to just consider this a read cache.  It could be used on any device that has similar contraints to read from!",
+      "revId": "53b67ebb001a6560a6358b9560c1626777360406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+bI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-07-20T14:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAL3///OM\u003d",
       "revId": "53b67ebb001a6560a6358b9560c1626777360406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

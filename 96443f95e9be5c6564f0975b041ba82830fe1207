@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//+gw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-20T11:22:19Z",
+      "side": 1,
+      "message": "different",
+      "revId": "96443f95e9be5c6564f0975b041ba82830fe1207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+eM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-20T11:22:19Z",
+      "side": 1,
+      "message": "Actually, this is not a problem at all, and is working as expected.\n\nEvdev is 100% stateful on an event/mt slot basis.  It does not send new events for abs fields that don\u0027t change.\n\nIf a new finger arrives in the exact same location as the last reported location for the last finger that used the same slot, no ABS_MT_POSITION_X/_Y will be reported with the slot, just a new tracking ID (same applies for all other fields, _PRESSURE, _TOUCH_MAJOR, etc).\n\nIt may be true that fuzz is happening between an old position and a new position, but that has nothing to do with the problem as you describe it here.\n\n\nFrom your description, it sounds like the problem is in xf86-input-evdev, since cmt / libevdev does not get confused by this.",
+      "revId": "96443f95e9be5c6564f0975b041ba82830fe1207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+eE\u003d",
+        "filename": "include/linux/input/mt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-20T11:22:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be:\n\n  [BITS_TO_LONGS(ABS_MT_LAST - ABS_MT_FIRST + 1)];\n\nAnd convert \"code\" to:\n\n  code - ABS_MT_FIRST",
+      "revId": "96443f95e9be5c6564f0975b041ba82830fe1207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

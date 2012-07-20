@@ -45,6 +45,10 @@
 #include <asm/mach/irq.h>
 #include <asm/hardware/gic.h>
 
+#include <plat/cpu.h>
+#include <plat/map-base.h>
+#include <plat/map-s5p.h>
+
 union gic_base {
 	void __iomem *common_base;
 	void __percpu __iomem **percpu_base;
@@ -54,6 +58,7 @@ struct gic_chip_data {
 	union gic_base dist_base;
 	union gic_base cpu_base;
 #ifdef CONFIG_CPU_PM
+	u32 saved_combiner_enable[MAX_COMBINER_NR];
 	u32 saved_spi_enable[DIV_ROUND_UP(1020, 32)];
 	u32 saved_spi_conf[DIV_ROUND_UP(1020, 16)];
 	u32 saved_spi_target[DIV_ROUND_UP(1020, 4)];
@@ -420,16 +425,21 @@ static void gic_dist_save(unsigned int gic_nr)
 	unsigned int gic_irqs;
 	void __iomem *dist_base;
 	int i;
+	int combiner_nr = soc_is_exynos5250() ? EXYNOS5_MAX_COMBINER_NR :
+		EXYNOS4_MAX_COMBINER_NR;
 
 	if (gic_nr >= MAX_GIC_NR)
 		BUG();
 
 	gic_irqs = gic_data[gic_nr].gic_irqs;
 	dist_base = gic_data_dist_base(&gic_data[gic_nr]);
-
 	if (!dist_base)
 		return;
 
+	for (i = 0; i < combiner_nr; i++) {
+		gic_data[gic_nr].saved_combiner_enable[i] =
+			readl_relaxed(S5P_VA_COMBINER_BASE + i * 0x10);
+	}
 	for (i = 0; i < DIV_ROUND_UP(gic_irqs, 16); i++)
 		gic_data[gic_nr].saved_spi_conf[i] =
 			readl_relaxed(dist_base + GIC_DIST_CONFIG + i * 4);
@@ -455,6 +465,8 @@ static void gic_dist_restore(unsigned int gic_nr)
 	unsigned int gic_irqs;
 	unsigned int i;
 	void __iomem *dist_base;
+	int combiner_nr = soc_is_exynos5250() ? EXYNOS5_MAX_COMBINER_NR :
+		EXYNOS4_MAX_COMBINER_NR;
 
 	if (gic_nr >= MAX_GIC_NR)
 		BUG();
@@ -482,6 +494,11 @@ static void gic_dist_restore(unsigned int gic_nr)
 	for (i = 0; i < DIV_ROUND_UP(gic_irqs, 32); i++)
 		writel_relaxed(gic_data[gic_nr].saved_spi_enable[i],
 			dist_base + GIC_DIST_ENABLE_SET + i * 4);
+
+	for (i = 0; i < combiner_nr; i++) {
+		writel_relaxed(gic_data[gic_nr].saved_combiner_enable[i],
+			       S5P_VA_COMBINER_BASE + i * 0x10);
+	}
 
 	writel_relaxed(1, dist_base + GIC_DIST_CTRL);
 }

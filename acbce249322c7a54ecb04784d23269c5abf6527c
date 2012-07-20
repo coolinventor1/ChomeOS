@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//+T4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-20T16:34:30Z",
+      "side": 1,
+      "message": "Please at least boot it to verify it\u0027s not breaking anybody else.",
+      "revId": "acbce249322c7a54ecb04784d23269c5abf6527c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//+T8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-20T16:34:30Z",
+      "side": 1,
+      "message": "Full name please. Why gmail and not samsung.com?",
+      "revId": "acbce249322c7a54ecb04784d23269c5abf6527c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

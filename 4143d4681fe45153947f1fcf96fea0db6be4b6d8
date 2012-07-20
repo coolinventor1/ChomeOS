@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//90w\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-20T22:39:13Z",
+      "side": 1,
+      "message": "reuse \u0027np\u0027 here instead.",
+      "revId": "4143d4681fe45153947f1fcf96fea0db6be4b6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//904\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-20T22:39:13Z",
+      "side": 1,
+      "message": "Skip the #ifdef/else, per definition this will never be built with OF off.",
+      "revId": "4143d4681fe45153947f1fcf96fea0db6be4b6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

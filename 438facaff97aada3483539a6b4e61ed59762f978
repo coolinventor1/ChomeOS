@@ -87,6 +87,24 @@
       "revId": "438facaff97aada3483539a6b4e61ed59762f978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9QQ\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T23:13:58Z",
+      "side": 1,
+      "message": "Ok, that certainly makes a lot of things simpler. New, much smaller, patch coming.",
+      "parentUuid": "AAAAL3//9Qc\u003d",
+      "revId": "438facaff97aada3483539a6b4e61ed59762f978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

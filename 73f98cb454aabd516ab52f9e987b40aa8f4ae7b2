@@ -16,6 +16,24 @@
       "revId": "73f98cb454aabd516ab52f9e987b40aa8f4ae7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9OI\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-21T23:57:11Z",
+      "side": 1,
+      "message": "Rather, lets say that device_may_wakeup was true for one suspend, and then false for the next suspend. On the 2nd resume, you\u0027ll get a mismatched disable_irq_wake warning.",
+      "parentUuid": "AAAAL3//9OY\u003d",
+      "revId": "73f98cb454aabd516ab52f9e987b40aa8f4ae7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

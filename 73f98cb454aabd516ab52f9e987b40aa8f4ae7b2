@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//9OY\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-21T23:55:55Z",
+      "side": 1,
+      "message": "I think you might want to check device_may_wakeup here too. If device may wakeup was true once, then wake_enabled will be set to 1, and it will try to disable_irq_wake without a symmetric enable_irq_wake. This will probably cause a warning in that case.",
+      "revId": "73f98cb454aabd516ab52f9e987b40aa8f4ae7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

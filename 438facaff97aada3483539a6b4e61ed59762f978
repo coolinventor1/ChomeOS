@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//9Q4\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-21T23:06:51Z",
+      "side": 1,
+      "message": "You should move the device may wakeup clause to cros_ec_suspend, and put an equivalent disable_irq_wake on resume. That way, if userspace changes power/wakeup property from enabled to disabled, it\u0027ll correctly skip enabling the irq wake on the next suspend. See the way that we do it in cyapa, for example.\n\nhttp://git.chromium.org/gitweb/?p\u003dchromiumos/third_party/kernel.git;a\u003dblob;f\u003ddrivers/input/mouse/cyapa.c;h\u003dc8dc5c64c435e6edb3aed9e17f4002927c3bf2d9;hb\u003drefs/heads/chromeos-3.4#l1897",
+      "revId": "438facaff97aada3483539a6b4e61ed59762f978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9Qw\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-21T23:06:51Z",
+      "side": 1,
+      "message": "Couldn\u0027t you just disable_irq here? That should wait until any pending interrupt handler completes.",
+      "revId": "438facaff97aada3483539a6b4e61ed59762f978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

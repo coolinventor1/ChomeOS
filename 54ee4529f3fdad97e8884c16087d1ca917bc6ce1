@@ -33,6 +33,40 @@
       "revId": "54ee4529f3fdad97e8884c16087d1ca917bc6ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9TE\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T17:33:38Z",
+      "side": 1,
+      "message": "\"supports-sdio-pm-caps\" isn\u0027t a great name here, since it\u0027s heavily tied to the linux implementaiton.\n\n\"enable-sdio-wakeup\"  for PM_WAKE_SDIO_IRQ and \"keep-power-in-suspend\" for the PM_KEEP_POWER flag (or something like those) might be better choices.",
+      "revId": "54ee4529f3fdad97e8884c16087d1ca917bc6ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9TI\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T17:33:38Z",
+      "side": 1,
+      "message": "Random comment: We don\u0027t expect wifi to wake the system, so PM_WAKE_SDIO_IRQ might not be needed for that, but there might be some expectation to be able to do it with BT and it\u0027s connected over the same interface.\n\nSo we probably need it enabled.",
+      "revId": "54ee4529f3fdad97e8884c16087d1ca917bc6ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

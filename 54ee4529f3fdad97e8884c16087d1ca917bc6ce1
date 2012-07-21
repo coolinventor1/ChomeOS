@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//9Tg\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T16:54:30Z",
+      "side": 1,
+      "message": "Force what? force_clockinit  or something like that would help readability.",
+      "revId": "54ee4529f3fdad97e8884c16087d1ca917bc6ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9Tk\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T16:54:30Z",
+      "side": 1,
+      "message": "No need for adding parens.",
+      "revId": "54ee4529f3fdad97e8884c16087d1ca917bc6ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//9Ts\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-21T16:37:01Z",
+      "side": 1,
+      "message": "I think the bug could have been avoided, and the code would be slightly clearer, if you do a kfree(io) here instead -- especially since what is kzalloc:ed below is a struct of that type.",
+      "revId": "8da1895804fe840c405e1e4f67db16f0e733087c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

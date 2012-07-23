@@ -1845,7 +1845,6 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 
 	cyapa_detect(cyapa);
 
-	cyapa_start_runtime(cyapa);
 	return 0;
 
 err_mem_free:

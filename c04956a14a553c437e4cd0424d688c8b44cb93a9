@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMH///2Y\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-24T00:22:32Z",
+      "side": 0,
+      "message": "Their use of memory barriers is puzzling.  Most of the time when they grab something using \u0026per_cpu() they use a memory barrier between that and when the pointer is dereferenced, but they didn\u0027t do that here.  I\u0027m wondering if that\u0027s because they used to have a mutex lock around this section?  They also didn\u0027t do it below in cpufreq_interactive_boost() where they\u0027re using a spinlock.",
+      "revId": "c04956a14a553c437e4cd0424d688c8b44cb93a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

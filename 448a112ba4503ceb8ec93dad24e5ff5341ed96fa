@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMH//+6s\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-24T22:13:30Z",
+      "side": 1,
+      "message": "If I\u0027m reading this correctly you\u0027re setting the reference clock to EXTREFCLK.  Old code used to set it to ref_alt_clk_{p,m}\n\nThe source clock is the subject of \u003chttp://crosbug.com/p/11066\u003e  Specifically ref_alt_clk is provided by a very power-hungry external PLL that we\u0027d like to get rid of.\n\nIf your CL works and meets USB 3.0 specs, that implies that we can get rid of our power hungry PLL, right?  Did I understand that correctly?  Can you please check with Doyen and Minho?",
+      "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "83efd1073873348720f0a3f0b1a555234e86a647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMH//+z0\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-24T22:57:03Z",
+      "side": 1,
+      "message": "Can you do some research on the callers of this and let us know whether you think it\u0027s OK to returns errors here?\n\nFor instance, doing a grep for dwc3_gadget_set_test_mode() shows that it\u0027s called from debugfs (dwc3_testmode_write) which doesn\u0027t check the error result and from ep0.c which does check the return code.  What will those functions do in that case?  What about callers to dwc3_gadget_set_link_state()?",
+      "parentUuid": "AAAAL3//+ug\u003d",
+      "revId": "83efd1073873348720f0a3f0b1a555234e86a647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

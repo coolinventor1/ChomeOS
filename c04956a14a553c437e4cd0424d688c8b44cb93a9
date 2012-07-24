@@ -16,6 +16,24 @@
       "revId": "c04956a14a553c437e4cd0424d688c8b44cb93a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMH///RY\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-24T17:25:12Z",
+      "side": 0,
+      "message": "This is inherited from android and did not make sense to me either.  I left them in to minimize differences from their code base since it didn\u0027t hurt anything and seemed low-cost.  That said I\u0027m happy to remove them.",
+      "parentUuid": "AAAAMH///2Y\u003d",
+      "revId": "c04956a14a553c437e4cd0424d688c8b44cb93a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

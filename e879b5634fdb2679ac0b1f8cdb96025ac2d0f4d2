@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAMH///RA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-24T17:31:48Z",
+      "side": 1,
+      "message": "s/caluculated/calculated",
+      "revId": "e879b5634fdb2679ac0b1f8cdb96025ac2d0f4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAL3///sY\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 1

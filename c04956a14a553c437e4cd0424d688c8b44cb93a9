@@ -34,6 +34,24 @@
       "revId": "c04956a14a553c437e4cd0424d688c8b44cb93a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMH///D4\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-24T20:04:26Z",
+      "side": 0,
+      "message": "Ok, yeah I think we should take them out, as their use made it harder to figure out what code might be racing.  You can do that as a separate CL if you\u0027d like",
+      "parentUuid": "AAAAMH///RY\u003d",
+      "revId": "c04956a14a553c437e4cd0424d688c8b44cb93a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

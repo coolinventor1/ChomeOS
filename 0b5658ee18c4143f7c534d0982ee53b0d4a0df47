@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAMX///mA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "CHROMIUM: prefix ?",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///mc\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "setting retval here is useless",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///mE\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "can you explain why you are checking this condition ?\nI dont really undestand the logic",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///mU\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "return retval ?",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///mM\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "setting retval here is useless ?",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX///zE\u003d",
         "filename": "drivers/usb/host/xhci-plat.c",
         "patchSetId": 1
@@ -13,6 +98,23 @@
       "writtenOn": "2012-07-25T01:20:14Z",
       "side": 1,
       "message": "You\u0027re not checking the state of the hcd here like you are in the suspend function. That may be correct, but it\u0027s a slight difference between two otherwise very similarly structured functions.",
+      "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///mI\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-07-25T04:53:38Z",
+      "side": 1,
+      "message": "return retval ?\nor directly\nreturn xhci_resume(Xxx",
       "revId": "0b5658ee18c4143f7c534d0982ee53b0d4a0df47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

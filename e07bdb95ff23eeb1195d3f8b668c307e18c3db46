@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX///vE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-07-25T02:58:25Z",
+      "side": 1,
+      "message": "Heh, this part looks like you need to fix anyway, so should be in a separate CL so that we can just revert the one that undef\u0027s CONFIG_PM_RUNTIME...",
+      "revId": "e07bdb95ff23eeb1195d3f8b668c307e18c3db46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

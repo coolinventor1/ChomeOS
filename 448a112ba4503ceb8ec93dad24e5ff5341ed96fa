@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//+04\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-25T20:42:26Z",
+      "side": 1,
+      "message": "Actually, I think Olof has been changing his mind about this.  I think it\u0027s OK to have CHROMIUM, but it\u0027s not a requirement as long as the patch is destined to be upstreamed by Samsung.\n\nSaid another way, CHROMIUM tag:\n- Is _required_ for patches that are never destined upstream for one reason or another.\n- Is _optional_ for patches that will be upstreamed in a relatively short period of time.",
+      "parentUuid": "AAAAMX///nY\u003d",
+      "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMH//+6s\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 2

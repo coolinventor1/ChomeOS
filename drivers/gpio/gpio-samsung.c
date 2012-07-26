@@ -2886,6 +2886,7 @@ static __init int samsung_gpiolib_init(void)
 
 		/* gpio part1 */
 		gpio_base1 = ioremap(EXYNOS5_PA_GPIO1, SZ_4K);
+                pr_err("Exynos gpio_base1=%p\n", gpio_base1);
 		if (gpio_base1 == NULL) {
 			pr_err("unable to ioremap for gpio_base1\n");
 			goto err_ioremap1;

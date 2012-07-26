@@ -478,7 +478,7 @@ static void resume_if_needed(struct tpm_chip *chip)
 			tpm_continue_selftest_nocheck(chip);
 		}
 		chip->needs_resume = 0;
-		dev_info(chip->dev, "TPM delayed resume completed");
+		dev_info(chip->dev, "TPM delayed resume completed\n");
 	}
 	mutex_unlock(&chip->resume_mutex);
 }
@@ -1318,12 +1318,21 @@ void tpm_remove_hardware(struct device *dev)
 EXPORT_SYMBOL_GPL(tpm_remove_hardware);
 
 #define TPM_ORD_SAVESTATE cpu_to_be32(152)
+#define TPM_ORD_STARTUP cpu_to_be32(153)
+#define TPM_ST_STATE cpu_to_be16(0x2)
 #define SAVESTATE_RESULT_SIZE 10
+#define RESUME_RESULT_SIZE 12
 
 static struct tpm_input_header savestate_header = {
 	.tag = TPM_TAG_RQU_COMMAND,
 	.length = cpu_to_be32(10),
 	.ordinal = TPM_ORD_SAVESTATE
+};
+
+static struct tpm_input_header resume_header = {
+	.tag = TPM_TAG_RQU_COMMAND,
+	.length = cpu_to_be32(12),
+	.ordinal = TPM_ORD_STARTUP
 };
 
 /*
@@ -1335,6 +1344,9 @@ int tpm_pm_suspend(struct device *dev, pm_message_t pm_state)
 	struct tpm_chip *chip = dev_get_drvdata(dev);
 	struct tpm_cmd_t cmd;
 	int rc;
+
+	__raw_writel(0xAAAAAAAA, 0xf0806000 + 0x30);
+	__raw_writel(0xFFFFFFFF, 0xf0806000 + 0x34);
 
 	u8 dummy_hash[TPM_DIGEST_SIZE] = { 0 };
 
@@ -1366,11 +1378,23 @@ EXPORT_SYMBOL_GPL(tpm_pm_suspend);
 int tpm_pm_resume(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
+	struct tpm_cmd_t cmd;
+	int rc;
 
 	if (chip == NULL)
 		return -ENODEV;
 
-	set_needs_resume(chip);
+	cmd.header.in = resume_header;
+	cmd.params.tpm_startup_arg_in = TPM_ST_STATE;
+	rc = transmit_cmd(chip, &cmd, RESUME_RESULT_SIZE,
+			  "sending savestate before suspend");
+	if (rc == 0) {
+		tpm_continue_selftest_nocheck(chip);
+		set_needs_resume(chip);
+	} else {
+		dev_err(chip->dev, "Error restoring state: %d\n", rc);
+	}
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(tpm_pm_resume);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//+co\u003d",
+        "filename": "include/trace/events/exynos.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-07-26T00:02:21Z",
+      "side": 1,
+      "message": "Should this be %d, or should the __field type above be unsigned int?",
+      "revId": "72a45a810c949be985c65a484968f4da43ec85c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

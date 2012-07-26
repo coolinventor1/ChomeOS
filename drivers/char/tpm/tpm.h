@@ -281,6 +281,7 @@ typedef union {
 	struct	tpm_pcrread_in	pcrread_in;
 	struct	tpm_pcrread_out	pcrread_out;
 	struct	tpm_pcrextend_in pcrextend_in;
+	u16	tpm_startup_arg_in;
 } tpm_cmd_params;
 
 struct tpm_cmd_t {

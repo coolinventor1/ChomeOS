@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//98k\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001491
+      },
+      "writtenOn": "2012-07-26T11:43:44Z",
+      "side": 1,
+      "message": "Is there any specific reason to use 70.6Mhz only?\r\nI am thinking of using 70Mhz since EMI value is best when pixel clock rate is either 70 or 76.3Mhz.\r\nI will refer to the datasheet and caluculate\r\nLCD timings so that refresh rate should be 60.",
+      "parentUuid": "AAAAMX///Hc\u003d",
+      "revId": "710a4290e47b10aaf2a0b0bd173e89d6bbe84ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//+pY\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2012-07-25T22:28:37Z",
       "side": 1,
       "message": "I missed this the first time, but this mode\u0027s refresh rate is now listed as 34.5Hz in xrandr.",
+      "revId": "710a4290e47b10aaf2a0b0bd173e89d6bbe84ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//98c\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001491
+      },
+      "writtenOn": "2012-07-26T11:43:44Z",
+      "side": 1,
+      "message": "I din\u0027t get this comment, actually.\r\nAlso I am not sure whether this mode will\r\nwork fine with changed pixel clock rate!\r\nNeed to check that!",
+      "parentUuid": "AAAAMX//+pY\u003d",
       "revId": "710a4290e47b10aaf2a0b0bd173e89d6bbe84ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

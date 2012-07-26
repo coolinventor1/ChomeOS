@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//9js\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2012-07-26T18:59:21Z",
+      "side": 1,
+      "message": "Looks like this header file doesn\u0027t exist on Daisy :( Here\u0027s the error from the commit queue:\n  fatal error: trace/events/exynos.h: No such file or directory\nchromeos-kernel-3.4-r1185: compilation terminated.",
+      "revId": "e07ed1aec0dcb2982177aa973d4f46bee91a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

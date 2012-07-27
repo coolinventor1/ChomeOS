@@ -59,6 +59,7 @@ struct hdmi_context {
 	struct drm_device		*drm_dev;
 	struct fb_videomode		*default_timing;
 	unsigned int			is_v13:1;
+	unsigned int			is_soc_exynos5;
 	unsigned int			default_win;
 	unsigned int			default_bpp;
 	bool				hpd_handle;
@@ -1896,11 +1897,13 @@ static void hdmi_conf_apply(struct hdmi_context *hdata)
 
 	hdmi_conf_reset(hdata);
 	hdmi_conf_init(hdata);
-	hdmi_audio_init(hdata);
+	if (!hdata->is_soc_exynos5)
+		hdmi_audio_init(hdata);
 
 	/* setting core registers */
 	hdmi_timing_apply(hdata);
-	hdmi_audio_control(hdata, true);
+	if (!hdata->is_soc_exynos5)
+		hdmi_audio_control(hdata, true);
 
 	hdmi_regs_dump(hdata, "start");
 }
@@ -2004,7 +2007,8 @@ static void hdmi_disable(void *ctx)
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 
 	if (hdata->enabled) {
-		hdmi_audio_control(hdata, false);
+		if (!hdata->is_soc_exynos5)
+			hdmi_audio_control(hdata, false);
 		hdmiphy_conf_reset(hdata);
 		hdmi_conf_reset(hdata);
 	}
@@ -2174,7 +2178,8 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 	hdmiphy_conf_reset(hdata);
 	hdmi_conf_reset(hdata);
 	hdmi_conf_init(hdata);
-	hdmi_audio_init(hdata);
+	if (!hdata->is_soc_exynos5)
+		hdmi_audio_init(hdata);
 }
 
 static void hdmi_resource_poweroff(struct hdmi_context *hdata)
@@ -2269,6 +2274,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, drm_hdmi_ctx);
 
 	hdata->is_v13 = pdata->is_v13;
+	hdata->is_soc_exynos5 = pdata->is_soc_exynos5;
 	hdata->default_win = pdata->default_win;
 	hdata->default_timing = &pdata->timing;
 	hdata->default_bpp = pdata->bpp;

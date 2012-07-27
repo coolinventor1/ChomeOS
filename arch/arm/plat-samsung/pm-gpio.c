@@ -19,6 +19,7 @@
 #include <linux/io.h>
 #include <linux/gpio.h>
 
+#include <plat/cpu.h>
 #include <plat/gpio-core.h>
 #include <plat/pm.h>
 
@@ -27,6 +28,9 @@
 #define OFFS_CON	(0x00)
 #define OFFS_DAT	(0x04)
 #define OFFS_UP		(0x08)
+#define OFFS_DRV	(0x0C)
+#define OFFS_CONPDN	(0x10)
+#define OFFS_PUDPDN	(0x14)
 
 static void samsung_gpio_pm_1bit_save(struct samsung_gpio_chip *chip)
 {
@@ -193,11 +197,50 @@ struct samsung_gpio_pm samsung_gpio_pm_2bit = {
 };
 
 #if defined(CONFIG_ARCH_S3C64XX) || defined(CONFIG_PLAT_S5P)
+
+static void samsung_gpio_pm_4bit_pdn(struct samsung_gpio_chip *chip)
+{
+	int nr;
+	u32 conpdn = 0;
+	u32 pudpdn = 0;
+
+	/* Need to skip gpx* for now */
+	if (strncmp("GPX", chip->chip.label, 3) == 0)
+		return;
+
+	for (nr = 0; nr < chip->chip.ngpio; nr++) {
+		u32 con = (chip->pm_save[1] & (0xf << (nr * 4))) >> (nr * 4);
+		u32 cur_value = (chip->pm_save[2] & (1 << nr)) >> nr;
+
+		switch (con) {
+		case 0x1: /* Output */
+			conpdn |= cur_value << (nr * 2); /* output 0 or 1 */
+			break;
+		case 0x0: /* Input */
+		case 0xf: /* EINT or reserved */
+		default: /* Chip specific function */
+			conpdn |= 0x2 << (nr * 2); /* input */
+			pudpdn |= (cur_value ? 0x3 : 0x1)
+				<< (nr * 2); /* set to current value */
+			break;
+		}
+	}
+
+	S3C_PMDBG("%s: CONPDN = %08x   PUDPDN = %08x\n",
+	       chip->chip.label, conpdn, pudpdn);
+	__raw_writel(conpdn, chip->base + OFFS_CONPDN);
+	__raw_writel(pudpdn, chip->base + OFFS_PUDPDN);
+}
+
 static void samsung_gpio_pm_4bit_save(struct samsung_gpio_chip *chip)
 {
 	chip->pm_save[1] = __raw_readl(chip->base + OFFS_CON);
 	chip->pm_save[2] = __raw_readl(chip->base + OFFS_DAT);
 	chip->pm_save[3] = __raw_readl(chip->base + OFFS_UP);
+
+	/* Add additional dt check here */
+	if (soc_is_exynos5250())
+		samsung_gpio_pm_4bit_pdn(chip);
 
 	if (chip->chip.ngpio > 8)
 		chip->pm_save[0] = __raw_readl(chip->base - 4);

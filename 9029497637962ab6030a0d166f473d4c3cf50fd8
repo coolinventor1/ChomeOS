@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//99g\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-27T06:21:42Z",
+      "side": 1,
+      "message": "Is this what i am doing here aligned with the requirement? Putting these function definition here help in making things a bit generic and conflict free for the host and gadget.",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

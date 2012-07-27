@@ -16,10 +16,22 @@ Required properties:
 
   Values for gpio specifier:
   - Pin number: is a value between 0 to 7.
-  - Flags and Pull Up/Down: 0 - Pull Up/Down Disabled.
+  - Flags and Pull Up/Down:
+          Big 1:0 (Pull Up/Down)
+                            0 - Pull Up/Down Disabled.
                             1 - Pull Down Enabled.
                             3 - Pull Up Enabled.
+          Bit 5:4 (Suspended Pull Up/Down)
+                            0 - Pull Up/Down Disabled on suspend
+                            1 - Pull Down Enabled on suspend
+                            3 - Pull Up Enabled on suspend
+          Bid 7:6 (Suspended Direction)
+                            0 = Output Low
+                            1 = Output High
+                            2 = Input
+          Bit 8             Set suspend configuration
           Bit 16 (0x00010000) - Input is active low
+          Bit 17 (0x00020000) - Set powerdown values
   - Drive Strength: 0 - 1x,
                     1 - 3x,
                     2 - 2x,

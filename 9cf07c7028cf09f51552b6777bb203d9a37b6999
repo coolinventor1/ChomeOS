@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8PQ\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-27T21:15:54Z",
+      "side": 1,
+      "message": "This should eventually come from the device tree. Until then, you can put a placeholder in the device tree that parses and handles this.\n\nSee how it\u0027s handled in daisy_max98095 for reference.",
+      "revId": "9cf07c7028cf09f51552b6777bb203d9a37b6999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

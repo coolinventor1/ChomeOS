@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//85w\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-27T05:42:09Z",
+      "side": 1,
+      "message": "The same set of changes we have pushed to the mainling list which is undergoing review. So better can we avoid putting CHROMIUM here?",
+      "parentUuid": "AAAAMX//+04\u003d",
+      "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMH//+6s\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2012-07-24T22:13:30Z",
       "side": 1,
       "message": "If I\u0027m reading this correctly you\u0027re setting the reference clock to EXTREFCLK.  Old code used to set it to ref_alt_clk_{p,m}\n\nThe source clock is the subject of \u003chttp://crosbug.com/p/11066\u003e  Specifically ref_alt_clk is provided by a very power-hungry external PLL that we\u0027d like to get rid of.\n\nIf your CL works and meets USB 3.0 specs, that implies that we can get rid of our power hungry PLL, right?  Did I understand that correctly?  Can you please check with Doyen and Minho?",
+      "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//98o\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-27T05:42:09Z",
+      "side": 1,
+      "message": "Yes this changes the PHY clk from ref_pad_clk(PLL) to XTREFCLK (which we get from internal clk 24Mhz from XXTI). \r\nChecked with Minho, and as per him this change doesn\u0027t meet up 100% USB 3.0 compliance. The Rx jitter tolerance test fails with this clk. However it does not with the PLL clk (ref_pad_clk). So either we use this clock and do something  about 100% USB 3.0 compliance, or we use that power hungry PLL for meeting the USB 3.0 compliance and then may be we can turn off the PLL in USB idle mode. if any other viable idea please suggest.",
+      "parentUuid": "AAAAMH//+6s\u003d",
       "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

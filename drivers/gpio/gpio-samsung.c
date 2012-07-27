@@ -48,6 +48,8 @@
 #define gpio_dbg(x...) printk(KERN_DEBUG x)
 #endif
 
+static int s3c_gpio_setsuspend(unsigned int pin, u32 values);
+
 int samsung_gpio_setpull_updown(struct samsung_gpio_chip *chip,
 				unsigned int off, samsung_gpio_pull_t pull)
 {
@@ -2681,8 +2683,11 @@ static int exynos_gpio_xlate(struct gpio_chip *gc,
 
 	if (s3c_gpio_cfgpin(pin, S3C_GPIO_SFN(gpiospec->args[1])))
 		pr_warn("gpio_xlate: failed to set pin function\n");
-	if (s3c_gpio_setpull(pin, gpiospec->args[2] & 0xffff))
+	if (s3c_gpio_setpull(pin, gpiospec->args[2] & 0x3))
 		pr_warn("gpio_xlate: failed to set pin pull up/down\n");
+	if (gpiospec->args[2] & 0x100)
+		if (s3c_gpio_setsuspend(pin, (gpiospec->args[2] & 0xF0) >> 4))
+			pr_warn("gpio_xlate: failed to set pin suspend mode\n");
 	if (s5p_gpio_set_drvstr(pin, gpiospec->args[3]))
 		pr_warn("gpio_xlate: failed to set pin drive strength\n");
 
@@ -3092,6 +3097,28 @@ int s3c_gpio_setpull(unsigned int pin, samsung_gpio_pull_t pull)
 	return ret;
 }
 EXPORT_SYMBOL(s3c_gpio_setpull);
+
+static int s3c_gpio_setsuspend(unsigned int pin, u32 values)
+{
+	struct samsung_gpio_chip *chip = samsung_gpiolib_getchip(pin);
+	int offset;
+	u32 con, pud;
+	u32 mask, orig;
+
+	if (!chip)
+		return -EINVAL;
+
+	offset = pin - chip->chip.base;
+	mask = 0x3 << (offset * 2);
+	con = values & 0x30 >> 4; /* direction control */
+	pud = values & 0xC0 >> 6; /* Pull up / down */
+	orig = __raw_readl(chip->base + 0x10) & ~mask;
+	__raw_writel(orig | (con << (offset * 2)), chip->base + 0x10);
+	orig = __raw_readl(chip->base + 0x14) & ~mask;
+	__raw_writel(orig | (pud << (offset * 2)), chip->base + 0x14);
+
+	return 0;
+}
 
 samsung_gpio_pull_t s3c_gpio_getpull(unsigned int pin)
 {

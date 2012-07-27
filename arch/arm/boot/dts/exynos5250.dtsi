@@ -747,6 +747,11 @@
 		interrupts = <0 95 0>;
 	};
 
+	hdmi-audio {
+		compatible = "samsung,exynos5-hdmi-audio";
+		reg = <0x14530000 0x100000>;
+		interrupts = <0 95 0>;
+	};
 	mixer {
 		compatible = "samsung,s5p-mixer";
 		reg = <0x14450000 0x10000>;

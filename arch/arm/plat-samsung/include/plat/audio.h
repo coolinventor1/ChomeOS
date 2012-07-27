@@ -57,3 +57,11 @@ struct s3c_audio_pdata {
 		struct samsung_i2s i2s;
 	} type;
 };
+
+/**
+ * struct hdmi_audio_pdata - platform data for hdmi audio device drivers
+ * @host_dai_name: Dai where hdmi audio will be plugged.
+ */
+struct exynos_hdmi_audio_pdata {
+	char *host_dai_name;
+};

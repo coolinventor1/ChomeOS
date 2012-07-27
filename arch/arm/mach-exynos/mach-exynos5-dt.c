@@ -648,6 +648,10 @@ static struct s3c_audio_pdata i2sv5_pdata = {
 	},
 };
 
+static struct exynos_hdmi_audio_pdata hdmi_audio_pdata = {
+	.host_dai_name = "i2s",
+};
+
 static struct resource exynos5_adc_resource[] = {
 	[0] = DEFINE_RES_MEM(EXYNOS5_PA_ADC, SZ_256),
 	[1] = DEFINE_RES_IRQ(EXYNOS5_IRQ_ADC0),
@@ -767,6 +771,8 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 				"exynos5-hdmi", &drm_hdmi_pdata),
 	OF_DEV_AUXDATA("samsung,s5p-mixer", 0x14450000,
 				"s5p-mixer", &drm_mixer_pdata),
+	OF_DEV_AUXDATA("samsung,exynos5-hdmi-audio", 0x14530000,
+				"exynos-hdmi-audio", &hdmi_audio_pdata),
 #else
 	OF_DEV_AUXDATA("samsung,exynos5-hdmi", 0x14530000,
 				"exynos5-hdmi", NULL),

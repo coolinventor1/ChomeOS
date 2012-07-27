@@ -206,7 +206,7 @@ static struct mfc_control controls[] = {
 		.is_volatile = 1,
 	},
 	{
-		.id = V4L2_CID_MPEG_MFC51_VIDEO_CHECK_STATE,
+		.id = V4L2_CID_CODEC_CHECK_STATE,
 		.type = V4L2_CTRL_TYPE_INTEGER,
 		.name = "Check State",
 		.minimum = 0,
@@ -791,7 +791,7 @@ static int s5p_mfc_dec_g_v_ctrl(struct v4l2_ctrl *ctrl)
 		ctrl->val = s5p_mfc_get_dspl_status()
 				& S5P_FIMV_DEC_STATUS_DECODING_STATUS_MASK;
 		break;
-	case V4L2_CID_MPEG_MFC51_VIDEO_CHECK_STATE:
+	case V4L2_CID_CODEC_CHECK_STATE:
 		if (ctx->state == MFCINST_RES_CHANGE_FLUSH
 				|| ctx->state == MFCINST_RES_CHANGE_END
 				|| ctx->state == MFCINST_HEAD_PARSED)

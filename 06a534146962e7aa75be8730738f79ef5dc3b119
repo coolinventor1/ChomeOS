@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//798\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 1,
+      "message": "Rename to aclk_400_g3d?\n\n...add a comment saying that a legacy name for \"aclk_400_g3d\" is simply \"aclk_400\"",
+      "revId": "06a534146962e7aa75be8730738f79ef5dc3b119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//794\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 1,
+      "message": "Rename to aclk_400_g3d",
+      "revId": "06a534146962e7aa75be8730738f79ef5dc3b119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//790\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 1,
+      "message": "Set sources to exynos5_clkset_aclk_g3d",
+      "revId": "06a534146962e7aa75be8730738f79ef5dc3b119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//7+k\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 1,
+      "message": "Remove this and just set it properly in the structure please.  ...or can you tell me why you need this here?",
+      "revId": "06a534146962e7aa75be8730738f79ef5dc3b119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

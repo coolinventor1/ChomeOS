@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//7+4\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 0,
+      "message": "This was certainly wrong.  That\u0027s BPLL_USER",
+      "revId": "622b68598331d185f0c4e2cea1926f97e30a1676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//79M\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-28T00:09:25Z",
+      "side": 0,
+      "message": "Again was definitely wrong.  Good fix.",
+      "revId": "622b68598331d185f0c4e2cea1926f97e30a1676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAOn///5s\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T04:03:23Z",
+      "side": 1,
+      "message": "We need 100% USB 3.0 compliance.  See \u003chttp://crosbug.com/p/11066\u003e.  ...but we can use this CL for now IMHO.",
+      "parentUuid": "AAAAMX//98o\u003d",
+      "revId": "448a112ba4503ceb8ec93dad24e5ff5341ed96fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX///nQ\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 2

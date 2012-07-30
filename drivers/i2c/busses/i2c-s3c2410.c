@@ -683,6 +683,15 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 		iicstat = readl(i2c->regs + S3C2410_IICSTAT);
 	}
 
+	/*
+	 * Exynos5 User Manual says, I2C_HDMI and SATA_HDMI
+	 * needs START/STOP bit in IICSTAT to be made 0 for stop
+	 */
+	if (i2c->quirks & QUIRK_HDMIPHY) {
+		iicstat &= ~S3C2410_IICSTAT_START;
+		writel(iicstat, i2c->regs + S3C2410_IICSTAT);
+	}
+
 	if (iicstat & S3C2410_IICSTAT_START)
 		dev_warn(i2c->dev, "timeout waiting for bus idle\n");
 

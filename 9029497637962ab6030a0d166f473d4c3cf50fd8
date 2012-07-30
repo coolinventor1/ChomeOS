@@ -34,6 +34,24 @@
       "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///so\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-07-30T15:17:32Z",
+      "side": 1,
+      "message": "Ok. Thanks for correcting me.\r\nBut i thought since these functions called by the debugfs, so it could be of no harm of them being called. These seems to be setting up the requested USB link which can be possible even in case of host also i guess. Please correct me here if i am wrong.\r\nI can always put the code for checking the error codes.\r\nAbout the comment, i shall remove this and note for the future also.",
+      "parentUuid": "AAAAOn///tQ\u003d",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

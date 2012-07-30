@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAOn///dA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T18:56:42Z",
+      "side": 1,
+      "message": "Holy crud, we weren\u0027t saving the drive registers?  Yikes!",
+      "revId": "82559967cecfbe159ab0b6bb35564a9ca5661d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///c4\u003d",
+        "filename": "arch/arm/plat-samsung/pm-gpio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T18:56:42Z",
+      "side": 1,
+      "message": "Note that it\u0027s not just for exynos5250.  I have a user manual for S5PV310 (exynos4?) that also has these registers defined.",
+      "revId": "82559967cecfbe159ab0b6bb35564a9ca5661d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

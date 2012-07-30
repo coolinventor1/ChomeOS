@@ -70,6 +70,41 @@
       "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///sA\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T15:40:42Z",
+      "side": 1,
+      "message": "...so the DCTL register is part of the \"Device Register\" bank.  That implies that it is gadget specific to me and is not appropriate for mucking with in a host-only setup.",
+      "parentUuid": "AAAAOn///sQ\u003d",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///r8\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T15:40:42Z",
+      "side": 1,
+      "message": "The DSTS register is in the same bank labelled \"Device Register\", so it also seems unlikely to be useful in non-gadget mode.",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

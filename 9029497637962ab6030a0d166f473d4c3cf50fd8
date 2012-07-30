@@ -52,6 +52,24 @@
       "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///sQ\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T15:32:06Z",
+      "side": 1,
+      "message": "Regardless of whether there\u0027s harm of them being them called, this header file doesn\u0027t seem like the right place for them to be.\n\nIf they are debugfs calls that made sense regardless of whether you\u0027d configured gadget mode then they should be in a debugfs file or elsewhere.  ...but in that case they probably shouldn\u0027t be called \"gadget_set_test_mode\" and \"gadget_set_link_state\"",
+      "parentUuid": "AAAAOn///so\u003d",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

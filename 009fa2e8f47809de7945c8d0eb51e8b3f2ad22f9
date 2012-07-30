@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAOn///pk\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T16:32:52Z",
+      "side": 1,
+      "message": "Can we call this vdd_1v8?",
+      "revId": "009fa2e8f47809de7945c8d0eb51e8b3f2ad22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

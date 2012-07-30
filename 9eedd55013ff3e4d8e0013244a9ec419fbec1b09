@@ -16,6 +16,24 @@
       "revId": "9eedd55013ff3e4d8e0013244a9ec419fbec1b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///nQ\u003d",
+        "filename": "arch/arm/plat-samsung/pm-gpio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-30T17:00:52Z",
+      "side": 1,
+      "message": "Yes, it should be.  I\u0027d added the constant to save it and forgot while focusing on suspend/powerdown state.\n\nLet me fix that and update the commit log.",
+      "parentUuid": "AAAAOn///oE\u003d",
+      "revId": "9eedd55013ff3e4d8e0013244a9ec419fbec1b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///tQ\u003d",
+        "filename": "drivers/usb/dwc3/gadget.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T15:10:54Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like this--your old way was better.  Now you\u0027ve still got gadget code running even without the gadget config option?\n\nReally you just need to look at all the places these functions are called and make sure that they deal with error codes correctly.\n\nAlso: generally you don\u0027t want to add permanent comments about a temporary change.  Comments about why you moved functions belong in commit messages, not in code.",
+      "parentUuid": "AAAAMX//99g\u003d",
+      "revId": "9029497637962ab6030a0d166f473d4c3cf50fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

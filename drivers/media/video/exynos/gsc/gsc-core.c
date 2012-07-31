@@ -25,6 +25,8 @@
 #include <linux/io.h>
 #include <linux/slab.h>
 #include <linux/clk.h>
+#include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 #include <media/v4l2-ioctl.h>
 #include <linux/of.h>
 #include "gsc-core.h"
@@ -1143,6 +1145,26 @@ static void iommu_deinit(struct platform_device *pdev)
 	return;
 }
 #endif
+
+static void gsc_add_to_genpd(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	const __be32 *parp;
+	struct device_node *p;
+	parp = of_get_property(pdev->dev.of_node, "pd", NULL);
+	if (parp == NULL) {
+		dev_err(&pdev->dev, "failed to find pd property\n");
+		return;
+	}
+	p = of_find_node_by_phandle(be32_to_cpup(parp));
+	if (pm_genpd_of_add_device(p, &pdev->dev)) {
+		dev_err(&pdev->dev, "failed to add gsc to genpd\n");
+		return;
+	}
+	dev_dbg(&pdev->dev, "gsc added to genpd\n");
+#endif
+}
+
 static int gsc_probe(struct platform_device *pdev)
 {
 	struct gsc_dev *gsc;
@@ -1278,6 +1300,7 @@ static int gsc_probe(struct platform_device *pdev)
 		goto err_irq;
 	}
 
+	gsc_add_to_genpd(pdev);
 	gsc_runtime_resume(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
 

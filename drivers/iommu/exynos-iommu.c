@@ -19,6 +19,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 #include <linux/clk.h>
 #include <linux/err.h>
 #include <linux/mm.h>
@@ -533,6 +534,24 @@ void exynos_sysmmu_tlb_invalidate(struct device *dev)
 	read_unlock_irqrestore(&data->lock, flags);
 }
 
+static void sysmmu_add_to_genpd(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	const __be32 *parp;
+	struct device_node *p;
+	parp = of_get_property(pdev->dev.of_node, "pd", NULL);
+	if (parp == NULL) {
+		dev_err(&pdev->dev, "failed to find pd property\n");
+		return;
+	}
+	p = of_find_node_by_phandle(be32_to_cpup(parp));
+	if (pm_genpd_of_add_device(p, &pdev->dev)) {
+		dev_err(&pdev->dev, "failed to add sysmmu to genpd\n");
+		return;
+	}
+	dev_dbg(&pdev->dev, "sysmmu added to genpd\n");
+#endif
+}
 static int exynos_sysmmu_probe(struct platform_device *pdev)
 {
 	int i, ret;
@@ -632,6 +651,7 @@ static int exynos_sysmmu_probe(struct platform_device *pdev)
 
 	__set_fault_handler(data, &default_fault_handler);
 
+	sysmmu_add_to_genpd(pdev);
 	pm_runtime_enable(dev);
 
 	dev_dbg(dev, "(%s) Initialized\n", data->dbgname);
@@ -654,6 +674,30 @@ err_alloc:
 	return ret;
 }
 
+static int exynos_runtime_suspend(struct device *dev)
+{
+	struct sysmmu_drvdata *data;
+	data = dev_get_drvdata(dev);
+
+	if (is_sysmmu_active(data)) {
+		if (data->clk[1])
+			clk_disable(data->clk[1]);
+		if (data->clk[0])
+			clk_disable(data->clk[0]);
+	}
+	return 0;
+}
+
+static int exynos_runtime_resume(struct device *dev)
+{
+	struct sysmmu_drvdata *data;
+	data = dev_get_drvdata(dev);
+
+	if (is_sysmmu_active(data))
+		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+	return 0;
+}
+
 static int exynos_pm_resume(struct device *dev)
 {
 	struct sysmmu_drvdata *data;
@@ -667,6 +711,8 @@ static int exynos_pm_resume(struct device *dev)
 }
 
 const struct dev_pm_ops exynos_pm_ops = {
+	.runtime_suspend = &exynos_runtime_suspend,
+	.runtime_resume = &exynos_runtime_resume,
 	.resume = &exynos_pm_resume,
 };
 

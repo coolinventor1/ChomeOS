@@ -20,6 +20,8 @@
 #include <linux/slab.h>
 #include <linux/videodev2.h>
 #include <linux/workqueue.h>
+#include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 #include <media/videobuf2-core.h>
 #include "s5p_mfc_common.h"
 #include "s5p_mfc_ctrl.h"
@@ -1004,6 +1006,24 @@ static void iommu_deinit(struct device *mfc_l, struct device *mfc_r)
 }
 #endif
 
+static void mfc_add_to_genpd(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	const __be32 *parp;
+	struct device_node *p;
+	parp = of_get_property(pdev->dev.of_node, "pd", NULL);
+	if (parp == NULL) {
+		dev_err(&pdev->dev, "failed to find pd property\n");
+		return;
+	}
+	p = of_find_node_by_phandle(be32_to_cpup(parp));
+	if (pm_genpd_of_add_device(p, &pdev->dev)) {
+		dev_err(&pdev->dev, "failed to add mfc to genpd\n");
+		return;
+	}
+	dev_dbg(&pdev->dev, "mfc added to genpd\n");
+#endif
+}
 /* MFC probe function */
 static int s5p_mfc_probe(struct platform_device *pdev)
 {
@@ -1031,6 +1051,7 @@ static int s5p_mfc_probe(struct platform_device *pdev)
 	dev->variant = (struct s5p_mfc_variant *)
 		platform_get_device_id(pdev)->driver_data;
 
+	mfc_add_to_genpd(pdev);
 	ret = s5p_mfc_init_pm(dev);
 	if (ret < 0) {
 		dev_err(&pdev->dev, "failed to get mfc clock source\n");

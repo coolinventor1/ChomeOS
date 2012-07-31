@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAO3///bs\u003d",
+        "filename": "Documentation/devicetree/bindings/gpio/gpio-samsung.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-31T17:16:34Z",
+      "side": 1,
+      "message": "Not blocking submission, but this struck me as a little confusing.  Given that the exynos has a setting called \"previous state\" I sorta assumed this would map to that.  ...but it doesn\u0027t.  Effecively it means leave things in the state that the firmware left them...",
+      "revId": "281d429dfd3cbcc60e635572421310f30eb38cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

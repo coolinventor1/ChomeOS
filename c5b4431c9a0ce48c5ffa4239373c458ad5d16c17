@@ -16,6 +16,24 @@
       "revId": "c5b4431c9a0ce48c5ffa4239373c458ad5d16c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAO3///q0\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-07-31T10:18:37Z",
+      "side": 1,
+      "message": "I will correct it in next patch version.",
+      "parentUuid": "AAAAMX//8Jk\u003d",
+      "revId": "c5b4431c9a0ce48c5ffa4239373c458ad5d16c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

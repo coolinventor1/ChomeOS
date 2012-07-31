@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAOn///IU\u003d",
+        "filename": "drivers/gpio/gpio-samsung.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-31T00:07:34Z",
+      "side": 1,
+      "message": "This should be set per bank depending on if it supports it or not (depending on the chip), not whether it has a property or not.",
+      "revId": "47d31596ba1e6d18e34c62b8e8cddbfcf92298fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAO3///dE\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-31T17:06:48Z",
+      "side": 1,
+      "message": "I would have expected powerdown-support to be here but \u0027powerdown-settings\u0027 these to be in cros5250.dtsi, since not all exynos5250 boards use these pins for i2c...",
+      "revId": "a4e491afc1fe5bcea1f565696775c48ea30ad4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

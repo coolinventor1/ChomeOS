@@ -121,7 +121,29 @@ void s5p_mfc_clock_off(void)
 int s5p_mfc_power_on(void)
 {
 #ifdef CONFIG_PM_RUNTIME
-	return pm_runtime_get_sync(pm->device);
+	int ret;
+	ret = pm_runtime_get_sync(pm->device);
+#ifdef CONFIG_EXYNOS_IOMMU
+	if (ret < 0)
+		goto out;
+
+	ret = pm_runtime_get_sync(p_dev->mem_dev_l->archdata.iommu);
+	if (ret < 0)
+		goto out_err;
+
+	ret = pm_runtime_get_sync(p_dev->mem_dev_r->archdata.iommu);
+	if (ret < 0)
+		goto out_err2;
+
+	return ret;
+
+out_err2:
+	pm_runtime_put_sync(p_dev->mem_dev_l->archdata.iommu);
+out_err:
+	pm_runtime_put_sync(pm->device);
+out:
+#endif
+	return ret;
 #else
 	atomic_set(&pm->power, 1);
 	return 0;
@@ -131,7 +153,12 @@ int s5p_mfc_power_on(void)
 int s5p_mfc_power_off(void)
 {
 #ifdef CONFIG_PM_RUNTIME
-	return pm_runtime_put_sync(pm->device);
+	pm_runtime_put_sync(pm->device);
+#ifdef CONFIG_EXYNOS_IOMMU
+	pm_runtime_put_sync(p_dev->mem_dev_l->archdata.iommu);
+	pm_runtime_put_sync(p_dev->mem_dev_r->archdata.iommu);
+#endif
+	return 0;
 #else
 	atomic_set(&pm->power, 0);
 	return 0;

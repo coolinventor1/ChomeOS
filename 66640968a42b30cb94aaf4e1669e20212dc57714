@@ -16,6 +16,24 @@
       "revId": "66640968a42b30cb94aaf4e1669e20212dc57714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///8U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-07-31T21:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH///98\u003d",
+      "revId": "66640968a42b30cb94aaf4e1669e20212dc57714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

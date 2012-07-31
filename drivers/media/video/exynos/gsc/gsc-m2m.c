@@ -52,9 +52,17 @@ static int gsc_ctx_stop_req(struct gsc_ctx *ctx)
 static int gsc_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct gsc_ctx *ctx = q->drv_priv;
+	struct device *dev = &ctx->gsc_dev->pdev->dev;
 	int ret;
 
-	ret = pm_runtime_get_sync(&ctx->gsc_dev->pdev->dev);
+	ret = pm_runtime_get_sync(dev);
+#ifdef CONFIG_EXYNOS_IOMMU
+	if (ret < 0)
+		return ret;
+	ret = pm_runtime_get_sync(dev->archdata.iommu);
+	if (ret < 0)
+		pm_runtime_put_sync(dev);
+#endif
 	return ret > 0 ? 0 : ret;
 }
 
@@ -62,6 +70,7 @@ static int gsc_m2m_stop_streaming(struct vb2_queue *q)
 {
 	struct gsc_ctx *ctx = q->drv_priv;
 	struct gsc_dev *gsc = ctx->gsc_dev;
+	struct device *dev = &ctx->gsc_dev->pdev->dev;
 	int ret;
 
 	ret = gsc_ctx_stop_req(ctx);
@@ -69,7 +78,10 @@ static int gsc_m2m_stop_streaming(struct vb2_queue *q)
 	if (ret < 0)
 		dev_err(&gsc->pdev->dev, "wait timeout : %s\n", __func__);
 
-	pm_runtime_put(&ctx->gsc_dev->pdev->dev);
+	pm_runtime_put_sync(dev);
+#ifdef CONFIG_EXYNOS_IOMMU
+	pm_runtime_put_sync(dev->archdata.iommu);
+#endif
 
 	return 0;
 }

@@ -10,6 +10,7 @@
  * option) any later version.
  */
 
+#include <linux/debugfs.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
@@ -19,6 +20,7 @@
 #include <linux/interrupt.h>
 #include <linux/delay.h>
 #include <linux/of.h>
+#include <linux/uaccess.h>
 
 #include <video/exynos_dp.h>
 
@@ -913,6 +915,90 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 	return IRQ_HANDLED;
 }
 
+static u32 dbg_start_reg = 0x210;
+static int dbg_num_bytes = 4;
+
+static ssize_t dbg_write(struct file *filp, const char __user *ubuf, size_t cnt,
+		  loff_t *ppos)
+{
+	char buf[64];
+	char *val2;
+	int i;
+
+	if (cnt <= 0 || cnt > sizeof(buf) - 1)
+		return -EINVAL;
+
+	if (copy_from_user(buf, ubuf, cnt))
+		return -EFAULT;
+
+	buf[cnt] = '\0';
+
+	/* find the second value */
+	for (i = 0; i < cnt; i++) {
+		if (buf[i] == ' ') {
+			buf[i] = '\0';
+			val2 = buf + i + 1;
+			break;
+		}
+	}
+	if (i == cnt)
+		return -EINVAL;
+
+	if (strict_strtoul(buf, 16, &dbg_start_reg))
+		return -EINVAL;
+
+	if (strict_strtoul(val2, 10, &dbg_num_bytes))
+		return -EINVAL;
+
+	return cnt;
+}
+
+static ssize_t dbg_read(struct file *filp, char __user *ubuf, size_t max,
+		   loff_t *ppos)
+{
+	struct exynos_dp_device *dp = filp->private_data;
+	char buf[256];
+	int ret;
+	u8 val[256];
+
+	if (dbg_num_bytes > sizeof(val))
+		dbg_num_bytes = sizeof(val);
+
+	ret = exynos_dp_read_bytes_from_dpcd(dp, dbg_start_reg, dbg_num_bytes,
+			val);
+	if (ret) {
+		ret = snprintf(buf, sizeof(buf), "ERROR: ret=%d\n", ret);
+	} else {
+		int i;
+		char *p = buf;
+
+		ret = snprintf(p, sizeof(buf), "%08lx=", dbg_start_reg);
+		p += ret;
+		for (i = 0; i < dbg_num_bytes; i++) {
+			ret += snprintf(p, p - buf, "%02x ", val[i]);
+			p = buf + ret;
+		}
+		ret += snprintf(p, p - buf, "\n");
+		p = buf + ret;
+	}
+	if (ret > sizeof(buf))
+		ret = sizeof(buf);
+
+	return simple_read_from_buffer(ubuf, max, ppos, buf, ret);
+}
+
+static const struct file_operations dbg_fops = {
+	.owner = THIS_MODULE,
+	.open = simple_open,
+	.read = dbg_read,
+	.write = dbg_write,
+};
+
+static int init_debugfs(struct exynos_dp_device *dp)
+{
+	debugfs_create_file("exynos_dp", 644, NULL, dp, &dbg_fops);
+}
+
 static int __devinit exynos_dp_probe(struct platform_device *pdev)
 {
 	struct resource *res;
@@ -1022,6 +1108,7 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, dp);
+	init_debugfs(dp);
 
 	return 0;
 

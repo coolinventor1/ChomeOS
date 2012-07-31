@@ -32,6 +32,7 @@
 #include <asm/pgtable.h>
 
 #include <mach/sysmmu.h>
+#include <mach/pm_domain.h>
 
 /* We does not consider super section mapping (16MB) */
 #define SECT_ORDER 20
@@ -632,6 +633,7 @@ static int exynos_sysmmu_probe(struct platform_device *pdev)
 
 	__set_fault_handler(data, &default_fault_handler);
 
+	exynos_device_add_to_genpd(&pdev->dev);
 	pm_runtime_enable(dev);
 
 	dev_dbg(dev, "(%s) Initialized\n", data->dbgname);

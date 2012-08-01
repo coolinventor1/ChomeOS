@@ -40,6 +40,7 @@
 #include <linux/vermagic.h>
 #include <linux/notifier.h>
 #include <linux/sched.h>
+#include <linux/security.h>
 #include <linux/stop_machine.h>
 #include <linux/device.h>
 #include <linux/string.h>
@@ -3015,6 +3016,11 @@ SYSCALL_DEFINE3(init_module, void __user *, umod,
 	/* Must have permission */
 	if (!capable(CAP_SYS_MODULE) || modules_disabled)
 		return -EPERM;
+	ret = security_kernel_module_init(umod, len, uargs);
+
+	/* Short-circut init_module if the LSM succeeded EHANDLED */
+	if (ret == EHANDLED)
+		return 0;
 
 	/* Do all the hard work */
 	mod = load_module(umod, len, uargs);

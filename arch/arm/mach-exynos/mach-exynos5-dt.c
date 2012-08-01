@@ -9,6 +9,7 @@
  * published by the Free Software Foundation.
 */
 
+#include <linux/async.h>
 #include <linux/gpio.h>
 #include <linux/of_gpio.h>
 #include <linux/of_platform.h>
@@ -593,7 +594,7 @@ static void get_dp_bridge_gpios(int *pd_n_gpio, int *rst_n_gpio)
 	*rst_n_gpio = np ? of_get_named_gpio(np, "rst_n_gpio", 0) : -1;
 }
 
-static void dp_phy_init(void)
+static void __dp_phy_init(void *data, async_cookie_t cookie)
 {
 	int pd_n_gpio, rst_n_gpio;
 
@@ -612,6 +613,11 @@ static void dp_phy_init(void)
 		msleep(90);
 
 	s5p_dp_phy_init();
+}
+
+static void dp_phy_init(void)
+{
+	async_schedule(__dp_phy_init, NULL);
 }
 
 static struct exynos_dp_platdata smdk5250_dp_data = {

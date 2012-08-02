@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPH//+PQ\u003d",
+        "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T01:10:23Z",
+      "side": 1,
+      "message": "Double samsung all the way! Only need for one vendor prefix.",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//+PE\u003d",
+        "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T01:10:23Z",
+      "side": 1,
+      "message": "Common format is something like:\n samsung,exynos5-adc \n samsung,exynos4-adc\netc",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//+fE\u003d",
         "filename": "arch/arm/plat-samsung/adc.c",
         "patchSetId": 1

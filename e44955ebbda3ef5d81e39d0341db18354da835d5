@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//96k\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T16:15:52Z",
+      "side": 1,
+      "message": "Is there a reason you ordered them in reverse order w.r.t. version numbers?",
+      "revId": "e44955ebbda3ef5d81e39d0341db18354da835d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

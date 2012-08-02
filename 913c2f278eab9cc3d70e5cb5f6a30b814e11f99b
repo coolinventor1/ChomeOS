@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//9kA\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T20:57:55Z",
+      "side": 1,
+      "message": "...right.  And what value are _you_ putting in?\n\nI put some printouts in here and found:\n* refclk \u003d 5\n* EXYNOS_USB3_PHYCLKRST_FSEL(refclk) \u003d 000000a0\n* At this point reg \u003d 000000ac\n\nI also put printouts all the way down where you do\n\n writel(reg, EXYNOS_USB3_PHYCLKRST);\n\nI saw: 441b40bf\n\nMaking the lower word (0x40bf):\n\n 0100 0000 1011 1111\n\nMeaning that fsel is:\n\n 000 101\n\nWhich makes sense.  That\u0027s 0x05.  AKA: nobody mucked with the value.\n\n*BUT* my original point (sorry--I should have been clearer) was that 0x05 is not one of the supported values for the fsel field.  I would have expected 0x2a for 24MHz.",
+      "parentUuid": "AAAAPH///Qk\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2012-07-30T04:46:35Z",
       "side": 1,
       "message": "Can\u0027t quite imagine that this is right, but not sure we care.  I think our reference is 24M, right?",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//9jw\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T20:57:55Z",
+      "side": 1,
+      "message": "Can you respond please?  Ideally at least add a TODO that this looks wrong if you agree that it\u0027s probably wrong?\n\nMy reasoning for thinking that it\u0027s wrong is that it doesn\u0027t match the produced value for 24M and 20M.\n\n 20000000 * 0x7d \u003d 2500000000 /* good? */\n 24000000 * 0x68 \u003d 2496000000 /* good? */\n 50000000 * 0x02 \u003d 100000000  /* bad? */\n 19200000 * 0x02 \u003d 38400000   /* bad? */",
+      "parentUuid": "AAAAOn///4o\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +135,24 @@
       "writtenOn": "2012-07-30T04:46:35Z",
       "side": 1,
       "message": "Don\u0027t understand why these parenthesis are where they are.  Please remove parenthesis like the old code did.",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//9jk\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T20:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAOn///5o\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

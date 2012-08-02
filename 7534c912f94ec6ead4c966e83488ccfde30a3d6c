@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//9iY\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T20:56:53Z",
+      "side": 1,
+      "message": "Please change this to something time-based instead. As you already mentioned in the commit message, number of spins is completely dependent on the hardware, and this i2c IP is used on a whole range of devices.",
+      "revId": "7534c912f94ec6ead4c966e83488ccfde30a3d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//9iU\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T20:56:53Z",
+      "side": 1,
+      "message": "This reduction in sleep time doesn\u0027t seem like the right thing, assuming that the 1ms delay is actually needed in some kind of setups.",
+      "revId": "7534c912f94ec6ead4c966e83488ccfde30a3d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

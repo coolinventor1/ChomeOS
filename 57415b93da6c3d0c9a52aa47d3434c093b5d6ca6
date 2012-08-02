@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//99A\u003d",
+        "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T16:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//+PQ\u003d",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//+PE\u003d",
         "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-02T01:10:23Z",
       "side": 1,
       "message": "Common format is something like:\n samsung,exynos5-adc \n samsung,exynos4-adc\netc",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//98E\u003d",
+        "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T16:02:22Z",
+      "side": 1,
+      "message": "Done.\n\nWas trying to match where it seemed like the upstream driver itself seemed to be moving (using a version number instead of a CPU name).  \u003chttp://permalink.gmane.org/gmane.linux.kernel.commits.head/310870\u003e\n\n...but I\u0027m happy to change it back.  :)",
+      "parentUuid": "AAAAPH//+PE\u003d",
       "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//978\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T16:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//99Y\u003d",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//99U\u003d",
         "filename": "arch/arm/plat-samsung/adc.c",
         "patchSetId": 1
@@ -115,6 +169,24 @@
       "writtenOn": "2012-08-02T15:16:33Z",
       "side": 1,
       "message": "Would it also help to move this driver to say drivers/misc?",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//974\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T16:02:22Z",
+      "side": 1,
+      "message": "That may be a good idea to do, but probably not in this CL.  Perhaps you can float that upstream after this CL has been sent?",
+      "parentUuid": "AAAAPH//99U\u003d",
       "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

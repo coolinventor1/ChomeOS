@@ -190,6 +190,24 @@
       "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//96s\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T16:12:47Z",
+      "side": 1,
+      "message": "drivers/misc is almost always the wrong place to locate a driver, but moving it out of arch/arm is a good idea. It can surely be done when upstreaming instead of as part of this though.",
+      "parentUuid": "AAAAPH//974\u003d",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

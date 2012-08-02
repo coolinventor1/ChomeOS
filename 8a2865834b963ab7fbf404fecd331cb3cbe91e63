@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//94Y\u003d",
+        "filename": "Documentation/devicetree/bindings/staging/iio/adc/s3c-adc.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-02T16:28:41Z",
+      "side": 1,
+      "message": "You missed to update this entry here. Just fix when upstreaming.",
+      "revId": "8a2865834b963ab7fbf404fecd331cb3cbe91e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

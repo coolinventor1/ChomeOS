@@ -84,6 +84,40 @@
       "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//99Y\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1001520
+      },
+      "writtenOn": "2012-08-02T15:16:33Z",
+      "side": 1,
+      "message": "The return value of s3c_adc_get_cpu() can be assigned to adc-\u003ecpu and avoid adding a new variable.",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//99U\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1001520
+      },
+      "writtenOn": "2012-08-02T15:16:33Z",
+      "side": 1,
+      "message": "Would it also help to move this driver to say drivers/misc?",
+      "revId": "57415b93da6c3d0c9a52aa47d3434c093b5d6ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

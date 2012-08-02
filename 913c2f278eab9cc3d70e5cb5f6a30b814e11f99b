@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH///Qk\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-02T02:21:00Z",
+      "side": 1,
+      "message": "When i look at the manual i see that these values\r\n(0x2a - 24MHz ......)\r\nseem to be valid in case of Shared Reference Clock (REFCLSEL \u003d 0x10) i.e. for ref_pad_clk.",
+      "parentUuid": "AAAAOn///4s\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//+MU\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-02T02:21:00Z",
+      "side": 1,
+      "message": "Correct. Will move it into a seperate CL",
+      "parentUuid": "AAAAOn///5g\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///5k\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -132,6 +168,24 @@
       "writtenOn": "2012-07-30T04:46:35Z",
       "side": 1,
       "message": "Changes to this function seem like yet another unrelated change.  Is this for suspend?  Can you break it up or explain why it\u0027s related to this change?\n\nThis looks like it\u0027s causing PLLs to be turned off during suspend in two different parts of the IP block.",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//+ME\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-02T02:21:00Z",
+      "side": 1,
+      "message": "Yes. These changes turn off the PLL and HS_bias during suspend. Although a small change, better we make this a seperate CL.",
+      "parentUuid": "AAAAOn///4I\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

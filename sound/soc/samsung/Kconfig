@@ -220,3 +220,11 @@ config SND_SOC_EXYNOS_MAX98095
        select SND_SAMSUNG_I2S
        help
                Say Y if you want to add support for SoC audio for max98095 on exynos5.
+
+config SND_SOC_EXYNOX_HDMI_AUDIO
+	tristate "SoC I2S Audio support for HDMI on EXYNOS5"
+	depends on SND_SOC_SAMSUNG && SOC_EXYNOS5250
+	select SND_SOC_HDMI_AUDIO
+	select SND_SAMSUNG_I2S
+	help
+		Say Y if you want to add support for SoC audio for hdmi on exynos5.

@@ -16,6 +16,24 @@
       "revId": "e44955ebbda3ef5d81e39d0341db18354da835d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//96Q\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-02T16:17:07Z",
+      "side": 1,
+      "message": "I was hoping that newer code (more likely to have device tree) would be a teensy bit faster.  ...but if that\u0027s not kosher I\u0027ll just reorder.",
+      "parentUuid": "AAAAPH//96k\u003d",
+      "revId": "e44955ebbda3ef5d81e39d0341db18354da835d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

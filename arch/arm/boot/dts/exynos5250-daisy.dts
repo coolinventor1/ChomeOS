@@ -46,4 +46,8 @@
 				<&gpc4 5 2 3 3>, <&gpc4 6 2 3 3>;
 		};
 	};
+
+	sound {
+		compatible = "google,daisy-audio-max98095";
+	};
 };

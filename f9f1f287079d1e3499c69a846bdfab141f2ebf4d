@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//9OQ\u003d",
+        "filename": "include/linux/errno.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-08-03T00:26:34Z",
+      "side": 1,
+      "message": "Let\u0027s make this more descriptive. Maybe \"EHANDLED\" for \"function should stop early\" or something mildly upstreamable.",
+      "revId": "f9f1f287079d1e3499c69a846bdfab141f2ebf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//9OM\u003d",
+        "filename": "kernel/module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-08-03T00:26:34Z",
+      "side": 1,
+      "message": "no need for ifdefs here. only the chromeos LSM will return the errno, and that errno is available in all builds.",
+      "revId": "f9f1f287079d1e3499c69a846bdfab141f2ebf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//9OI\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-08-03T00:26:34Z",
+      "side": 1,
+      "message": "nit: update this to 2012",
+      "revId": "f9f1f287079d1e3499c69a846bdfab141f2ebf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

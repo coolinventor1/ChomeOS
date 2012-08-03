@@ -906,7 +906,11 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 {
 	struct exynos_dp_device *dp = arg;
 
-	dev_err(dp->dev, "exynos_dp_irq_handler\n");
+	if (!exynos_dp_get_plug_in_status(dp)) {
+		dev_info(dp->dev, "%s: Received DP hotplug event\n", __func__);
+		schedule_work(&dp->hotplug_work);
+		exynos_dp_hpd_handled(dp);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -1020,6 +1024,8 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	exynos_dp_init_dp(dp);
 
+	INIT_WORK(&dp->hotplug_work, exynos_dp_hotplug);
+
 	ret = request_irq(dp->irq, exynos_dp_irq_handler, 0,
 			"exynos-dp", dp);
 	if (ret) {
@@ -1027,10 +1033,7 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 		goto err_ioremap;
 	}
 
-	INIT_WORK(&dp->hotplug_work, exynos_dp_hotplug);
-
 	platform_set_drvdata(pdev, dp);
-	schedule_work(&dp->hotplug_work);
 
 	return 0;
 
@@ -1100,7 +1103,6 @@ static int exynos_dp_resume(struct device *dev)
 	clk_enable(dp->clock);
 
 	exynos_dp_init_dp(dp);
-	schedule_work(&dp->hotplug_work);
 
 	return 0;
 }

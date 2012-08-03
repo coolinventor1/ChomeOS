@@ -1,0 +1,19 @@
+Google Daisy audio complex
+
+Required properties:
+- compatible : "google,daisy-audio-max988095"
+
+Optional properties:
+- samsung,hp-det-gpios : The GPIO that detect headphones are plugged in
+- samsung,mic-det-gpios : The GPIO that detect mic is plugged in
+- samsung,mic-det-invert : If set, mic-detect-gpio is active low.
+
+Example:
+
+sound {
+	compatible = "google,daisy-audio-max98095";
+
+	samsung,mic-det-gpios = <&gpx2 0 2 0 0>;
+	samsung,mic-det-invert;
+	samsung,hp-det-gpios = <&gpx2 2 2 0 0>;
+};

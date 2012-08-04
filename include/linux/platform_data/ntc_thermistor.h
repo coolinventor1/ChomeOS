@@ -26,6 +26,15 @@ enum ntc_thermistor_type {
 	TYPE_NCPXXWL333,
 };
 
+struct ntc_data {
+	struct device *hwmon_dev;
+	struct ntc_thermistor_platform_data *pdata;
+	const struct ntc_compensation *comp;
+	struct device *dev;
+	int n_comp;
+	char name[PLATFORM_NAME_SIZE];
+};
+
 struct ntc_thermistor_platform_data {
 	/*
 	 * One (not both) of read_uV and read_ohm should be provided and only
@@ -40,14 +49,17 @@ struct ntc_thermistor_platform_data {
 	 *
 	 * pullup/down_ohm: 0 for infinite / not-connected
 	 */
-	int (*read_uV)(void);
+	int (*read_uV)(struct ntc_thermistor_platform_data *pdata);
 	unsigned int pullup_uV;
 
 	unsigned int pullup_ohm;
 	unsigned int pulldown_ohm;
 	enum { NTC_CONNECTED_POSITIVE, NTC_CONNECTED_GROUND } connect;
 
-	int (*read_ohm)(void);
+	/* This is to support multiple mode for ntc-thermistor */
+	unsigned int id;
+
+	int (*read_ohm)(struct ntc_thermistor_platform_data *pdata);
 };
 
 #endif /* _LINUX_NTC_H */

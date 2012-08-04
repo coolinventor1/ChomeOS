@@ -38,6 +38,10 @@
 		gsc2 = &gsc_2;
 		gsc3 = &gsc_3;
 		i2s0 = &i2s_0;
+		ncp0 = &ncp_0;
+		ncp1 = &ncp_1;
+		ncp2 = &ncp_2;
+		ncp3 = &ncp_3;
 	};
 
 	i2c@12C60000 {
@@ -316,6 +320,41 @@
 
 	adc@12D10000 {
 		vdd-supply = <&buck5_reg>;
+	};
+
+	ncp_0: ntc-thermistor0 {
+		compatible = "ntc,ncp15wb473";
+		pullup_uV = <1800000>;
+		pullup_ohm = <47000>;
+		pulldown_ohm = <0>;
+		connect	= <1>;
+		is_adc = <1>;
+	};
+	ncp_1: ntc-thermistor1 {
+		compatible = "ntc,ncp15wb473";
+		pullup_uV = <1800000>;
+		pullup_ohm = <47000>;
+		pulldown_ohm = <0>;
+		connect	= <1>;
+		is_adc = <1>;
+	};
+
+	ncp_2: ntc-thermistor2 {
+		compatible = "ntc,ncp15wb473";
+		pullup_uV = <1800000>;
+		pullup_ohm = <47000>;
+		pulldown_ohm = <0>;
+		connect	= <1>;
+		is_adc = <1>;
+	};
+
+	ncp_3: ntc-thermistor3 {
+		compatible = "ntc,ncp15wb473";
+		pullup_uV = <1800000>;
+		pullup_ohm = <47000>;
+		pulldown_ohm = <0>;
+		connect	= <1>;
+		is_adc = <1>;
 	};
 
 	dwmmc0@12200000 {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//8HM\u003d",
+        "filename": "sound/soc/samsung/exynos_hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-04T00:09:58Z",
+      "side": 1,
+      "message": "Is this free meant to be in the success path?  Won\u0027t this be accessed after it is freed?",
+      "revId": "1644bdf97818c9c9fd4cd459568d33538b7c3f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

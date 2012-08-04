@@ -116,15 +116,6 @@ const struct ntc_compensation ncpXXwl333[] = {
 	{ .temp_C	= 125, .ohm	= 707 },
 };
 
-struct ntc_data {
-	struct device *hwmon_dev;
-	struct ntc_thermistor_platform_data *pdata;
-	const struct ntc_compensation *comp;
-	struct device *dev;
-	int n_comp;
-	char name[PLATFORM_NAME_SIZE];
-};
-
 static inline u64 div64_u64_safe(u64 dividend, u64 divisor)
 {
 	if (divisor == 0 && dividend == 0)
@@ -250,14 +241,14 @@ static int ntc_thermistor_read(struct ntc_data *data, int *temp)
 	unsigned int ohm = 0;
 
 	if (data->pdata->read_ohm) {
-		read_ohm = data->pdata->read_ohm();
+		read_ohm = data->pdata->read_ohm(data);
 		if (read_ohm < 0)
 			return read_ohm;
 		ohm = (unsigned int)read_ohm;
 	}
 
 	if (data->pdata->read_uV) {
-		read_uV = data->pdata->read_uV();
+		read_uV = data->pdata->read_uV(data);
 		if (read_uV < 0)
 			return read_uV;
 		ohm = get_ohm_of_thermistor(data, (unsigned int)read_uV);

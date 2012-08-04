@@ -26,16 +26,34 @@
 #include <linux/math64.h>
 #include <linux/platform_device.h>
 #include <linux/err.h>
+#include <linux/of.h>
 
 #include <linux/platform_data/ntc_thermistor.h>
 
 #include <linux/hwmon.h>
 #include <linux/hwmon-sysfs.h>
 
+#include <plat/adc.h>	/* for s3c_adc_register and friends */
+
 struct ntc_compensation {
 	int		temp_C;
 	unsigned int	ohm;
 };
+
+/* NTC Thermistor. Attached to S3C-ADC in some Samsung SoC Devices */
+struct s3c_adc_client *ntc_adc_clients[4];
+
+#ifdef CONFIG_OF
+static const struct of_device_id ntc_thermistor_match[] = {
+	{ .compatible = "ntc,ncp15wb473", .data = (void *)TYPE_NCPXXWB473 },
+	{ .compatible = "ntc,ncp18wb473", .data = (void *)TYPE_NCPXXWB473 },
+	{ .compatible = "ntc,ncp21wb473", .data = (void *)TYPE_NCPXXWB473 },
+	{ .compatible = "ntc,ncp03wb473", .data = (void *)TYPE_NCPXXWB473 },
+	{ .compatible = "ntc,ncp15wl333", .data = (void *)TYPE_NCPXXWL333 },
+	{ },
+};
+MODULE_DEVICE_TABLE(of, ntc_thermistor_match);
+#endif
 
 /*
  * A compensation table should be sorted by the values of .ohm
@@ -124,6 +142,70 @@ static inline u64 div64_u64_safe(u64 dividend, u64 divisor)
 		return UINT_MAX;
 	return div64_u64(dividend, divisor);
 }
+
+/* Get type either from device tree or pdev entry. */
+static enum ntc_thermistor_type ntc_get_type(struct platform_device *pdev)
+{
+	if (pdev->dev.of_node) {
+		const struct of_device_id *match;
+		match = of_match_node(of_match_ptr(ntc_thermistor_match),
+				      pdev->dev.of_node);
+		return (unsigned int)match->data;
+	}
+
+	return pdev->id_entry->driver_data;
+}
+
+/*
+ * returns the temperature of the thermistor in celsius
+ */
+static int read_thermistor_uV(struct ntc_data *data)
+{
+	static unsigned int ntc_adc_ports[] = {3, 4, 5, 6};
+	unsigned int port = ntc_adc_ports[data->pdata->id];
+	struct s3c_adc_client *client = ntc_adc_clients[data->pdata->id];
+	s64 converted;
+
+	converted = data->pdata->pullup_uV * (s64) s3c_adc_read(client, port);
+	converted >>= 12;
+
+	return (int) converted;
+}
+
+#ifdef CONFIG_OF
+static struct ntc_thermistor_platform_data *ntc_parse_dt
+		(struct device_node *np, struct ntc_data *ntc)
+{
+	struct ntc_thermistor_platform_data *pdata = ntc->pdata;
+
+	/* ntc bus number is statically assigned from alias*/
+	pdata->id = of_alias_get_id(np, "ncp");
+	if (pdata->id < 0) {
+		printk(KERN_WARNING, "failed to get alias id:%d\n", pdata->id);
+		pdata->id = -1;
+	}
+	if (of_property_read_u32(np, "pullup_uV", &pdata->pullup_uV))
+		pdata->pullup_uV = 1800000;
+	if (of_property_read_u32(np, "pullup_ohm", &pdata->pullup_ohm))
+		pdata->pullup_ohm = 47000;
+	if (of_property_read_u32(np, "pulldown_ohm", &pdata->pulldown_ohm))
+		pdata->pulldown_ohm = 0;
+	if (of_property_read_u32(np, "connect", &pdata->connect))
+		pdata->connect = NTC_CONNECTED_GROUND;
+	if (of_property_read_u32(np, "is_adc", &pdata->is_adc))
+		pdata->is_adc = 0;
+
+	/* Currently, a static function. Should be defined outside */
+	pdata->read_uV = read_thermistor_uV;
+	return pdata;
+}
+#else
+static struct ntc_thermistor_platform_data *ntc_parse_dt
+			(struct device_node *np, struct ntc_data *ntc)
+{
+	return NULL;
+}
+#endif	/* CONFIG_OF */
 
 static unsigned int get_ohm_of_thermistor(struct ntc_data *data,
 		unsigned int uV)
@@ -304,15 +386,57 @@ static const struct attribute_group ntc_attr_group = {
 	.attrs = ntc_attributes,
 };
 
+static int __init s3c_adc_ntc_init(struct platform_device *pdev)
+{
+	struct s3c_adc_client *ntc_adc_client;
+
+	ntc_adc_client = s3c_adc_register(pdev, NULL, NULL, 0);
+	if (IS_ERR(ntc_adc_client))
+		return PTR_ERR(ntc_adc_client);
+
+	ntc_adc_clients[pdev->id] = ntc_adc_client;
+
+	return 0;
+}
+
 static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 {
 	struct ntc_data *data;
-	struct ntc_thermistor_platform_data *pdata = pdev->dev.platform_data;
+	struct ntc_thermistor_platform_data *pdata = NULL;
 	int ret = 0;
 
-	if (!pdata) {
-		dev_err(&pdev->dev, "No platform init data supplied.\n");
-		return -ENODEV;
+	if (!pdev->dev.of_node) {
+		pdata = pdev->dev.platform_data;
+		if (!pdata) {
+			dev_err(&pdev->dev, "no platform data\n");
+			return -EINVAL;
+		}
+	}
+
+	data = devm_kzalloc(&pdev->dev, sizeof(struct ntc_data), GFP_KERNEL);
+	if (!data) {
+		dev_err(&pdev->dev, "no memory for state\n");
+		return -ENOMEM;
+	}
+
+	data->pdata = devm_kzalloc(&pdev->dev, sizeof(*pdata), GFP_KERNEL);
+	if (!data->pdata) {
+		dev_err(&pdev->dev, "no memory for pdata\n");
+		return -ENOMEM;
+	}
+
+	if (pdata)
+		memcpy(data->pdata, pdata, sizeof(*pdata));
+	else
+		pdata = ntc_parse_dt(pdev->dev.of_node, data);
+
+	pdev->id = pdata->id;
+
+	if (pdata->is_adc) {
+		if (s3c_adc_ntc_init(pdev)) {
+			dev_err(&pdev->dev, " failed to register with ADC.\n");
+			return -EINVAL;
+		}
 	}
 
 	/* Either one of the two is required. */
@@ -340,15 +464,11 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	data = kzalloc(sizeof(struct ntc_data), GFP_KERNEL);
-	if (!data)
-		return -ENOMEM;
-
 	data->dev = &pdev->dev;
 	data->pdata = pdata;
-	strncpy(data->name, pdev->id_entry->name, PLATFORM_NAME_SIZE);
+	strncpy(data->name, "ntc-thermistor", PLATFORM_NAME_SIZE);
 
-	switch (pdev->id_entry->driver_data) {
+	switch (ntc_get_type(pdev)) {
 	case TYPE_NCPXXWB473:
 		data->comp = ncpXXwb473;
 		data->n_comp = ARRAY_SIZE(ncpXXwb473);
@@ -358,8 +478,8 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 		data->n_comp = ARRAY_SIZE(ncpXXwl333);
 		break;
 	default:
-		dev_err(&pdev->dev, "Unknown device type: %lu(%s)\n",
-				pdev->id_entry->driver_data,
+		dev_err(&pdev->dev, "Unknown device type: %d(%s)\n",
+				ntc_get_type(pdev),
 				pdev->id_entry->name);
 		ret = -EINVAL;
 		goto err;
@@ -380,9 +500,9 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 		goto err_after_sysfs;
 	}
 
-	dev_info(&pdev->dev, "Thermistor %s:%d (type: %s/%lu) successfully probed.\n",
+	dev_info(&pdev->dev, "Thermistor %s:%d (type: %s/%d) successfully probed.\n",
 			pdev->name, pdev->id, pdev->id_entry->name,
-			pdev->id_entry->driver_data);
+			ntc_get_type(pdev));
 	return 0;
 err_after_sysfs:
 	sysfs_remove_group(&data->dev->kobj, &ntc_attr_group);
@@ -417,6 +537,7 @@ static struct platform_driver ntc_thermistor_driver = {
 	.driver = {
 		.name = "ntc-thermistor",
 		.owner = THIS_MODULE,
+		.of_match_table = of_match_ptr(ntc_thermistor_match),
 	},
 	.probe = ntc_thermistor_probe,
 	.remove = __devexit_p(ntc_thermistor_remove),

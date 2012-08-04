@@ -59,6 +59,8 @@ struct ntc_thermistor_platform_data {
 	int (*read_ohm)(struct ntc_data *);
 	/* Channel/Thermistor number */
 	int id;
+	/* Is using A/D Converter for Temp or Ohm conversion */
+	int is_adc;
 };
 
 #endif /* _LINUX_NTC_H */

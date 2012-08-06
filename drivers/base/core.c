@@ -171,6 +171,40 @@ ssize_t device_show_int(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(device_show_int);
 
+static int __device_schedule_work(struct work_struct *work)
+{
+	struct device_work_struct *dev_work =
+		container_of(work, struct device_work_struct, work);
+	int ret = dev_work->cb(dev_work->dev);
+	put_device(dev_work->dev);
+	kfree(dev_work);
+
+	return ret;
+}
+
+int device_schedule_work(struct device *dev, int (*cb)(struct device *))
+{
+	struct device_work_struct *dev_work =
+		kmalloc(sizeof(struct device_work_struct), GFP_KERNEL);
+	int ret;
+
+	if (!dev_work)
+		return -ENOMEM;
+
+	INIT_WORK(&dev_work->work, __device_schedule_work);
+	dev_work->dev = dev;
+	dev_work->cb = cb;
+	get_device(dev);
+	ret = !schedule_work(&dev_work->work);
+
+	if (ret) {
+		kfree(dev_work);
+		put_device(dev);
+	}
+	return ret;
+}
+EXPORT_SYMBOL_GPL(device_schedule_work);
+
 /**
  *	device_release - free device structure.
  *	@kobj:	device's kobject.

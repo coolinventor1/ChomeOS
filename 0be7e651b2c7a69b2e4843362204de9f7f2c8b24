@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//7f4\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:50:26Z",
+      "side": 1,
+      "message": "Not sure -EINVAL is right here, it\u0027s not being passed bad parameters.",
+      "revId": "0be7e651b2c7a69b2e4843362204de9f7f2c8b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7fs\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:50:26Z",
+      "side": 1,
+      "message": "The above error will never happen, it\u0027s math done on the work struct such that if you pass in NULL, you\u0027ll get a large negative value. Just take out the test.",
+      "revId": "0be7e651b2c7a69b2e4843362204de9f7f2c8b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//7HU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "We normally put Google copyright on kernel code, since the concept of Chromium OS Authors doesn\u0027t exist outside of the Chrome projects.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7G8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Untyped enums are normally done as #defines in the kernel instead here and below.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7G0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Give this one a type instead?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Gs\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Move the comments above the member instead so you don\u0027t have to line wrap them every 4 words. Easier to read that way.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Go\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Packed structs are normally a red flag, especially easy ones like these can just be filled by hand instead.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Gg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "_inst? _stats?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Gc\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Again, packed struct...",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7GY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Is this a page per sector, or is this the first of several sectors cached here?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7GU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "You can drop the completely obvious comments and focus on the ones where someone reading the code would need guidance (or where you want to explain \"why\" instead of \"what\").",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7GM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Again, comments before members to keep the wrapping down",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7GI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Device for what? Backing device? Device holding the cache?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7GE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Technically it\u0027s not the root of debugfs, it\u0027s the base dir of the bootcache data.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Fw\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "SECTOR_MASK is only used once, might as well open-code it instead here.\n\nAlso, bytes_to_sectors() is a more common kernel name these days.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7E8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "The above looks pretty scary. How are each structure on the chase down protected by locks? Do any of them need to be referenced here on the way down to avoid races?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7D0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "One-line comment why you do this here, please.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Ds\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "This looks like debug code?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Do\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "size_t next, size;",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7DU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "The above can race with the addition to the trace, since you update trace_next before you write in the contents.\n\nMaybe a rwlock instead? The atomic inc/dec looks like home made locking already.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7DI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "maximum",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7C4\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "max_sectors \u003d min(cache-\u003ehdr.max_sectors, cache-\u003ehdr.max_hw_sectors);\n\nreturn min(max_sectors, proposed_max_io);",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7C0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "kzalloc so you don\u0027t have to 0-init.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Co\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "This looks misplaced here. Surely this should go in dm core somewhere?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Ck\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "I think this is nearly identical to the same code in dm-verity, right? If so, it probably makes sense to move to dm core.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7Cg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "DMWARN? Should be debug code, no?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7CI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "The above is similar to the dm-verity code too. See if you can abstract out a helper that takes a table of keys and fills in with that instead?",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7CE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:10:42Z",
+      "side": 1,
+      "message": "Ick, but the above is part of verity too so not your fault. Actually, if you do the above key table approach, you can have a flag per key to mark if it\u0027s required.",
+      "revId": "82052d92d6b3b2b69863567af9490369d235c9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

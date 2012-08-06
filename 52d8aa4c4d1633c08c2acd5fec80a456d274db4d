@@ -33,6 +33,23 @@
       "revId": "52d8aa4c4d1633c08c2acd5fec80a456d274db4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//77I\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T04:08:33Z",
+      "side": 1,
+      "message": "Where are the bindings for the power domain properties? I see the upstream documentation for the power domain node itself, but nothing about the mfc \n\nAlso, the properties should definitely be prefixed with \"samsung,\", so they should be \"samsung,pd\". (See comment from Grant Likely on devicetree-disuss:\n\nhttp://marc.info/?l\u003dlinux-arm-kernel\u0026m\u003d132566059629524\u0026w\u003d2",
+      "revId": "52d8aa4c4d1633c08c2acd5fec80a456d274db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

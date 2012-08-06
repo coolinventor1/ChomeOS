@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//7Vk\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-06T21:13:45Z",
+      "side": 1,
+      "message": "Hmm, good point. I just restored this from the original CL (before this was workqueueified). \n\nEAGAIN seems most appropriate since we should be able to retry to clear this error.",
+      "parentUuid": "AAAAPH//7f4\u003d",
+      "revId": "0be7e651b2c7a69b2e4843362204de9f7f2c8b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//7fs\u003d",
         "filename": "drivers/video/exynos/exynos_dp_core.c",
         "patchSetId": 3

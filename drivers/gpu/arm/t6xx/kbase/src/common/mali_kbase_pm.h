@@ -807,6 +807,9 @@ kbase_pm_dvfs_action kbase_pm_get_dvfs_action(struct kbase_device *kbdev);
 
 void kbase_pm_request_gpu_cycle_counter(struct kbase_device *kbdev);
 
+extern void kbase_platform_dvfs_clock_up();
+extern void kbase_platform_dvfs_clock_down();
+
 /** Mark that the GPU cycle counter is no longer in use, if the caller is the last
  *  caller then the GPU cycle counters will be disabled. A request must have been made
  *  before a call to this.

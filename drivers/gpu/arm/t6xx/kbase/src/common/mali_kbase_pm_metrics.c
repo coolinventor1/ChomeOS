@@ -44,9 +44,11 @@ static void dvfs_callback(void *data)
 			break;
 		case KBASE_PM_DVFS_CLOCK_UP:
 			/* Do whatever is required to increase the clock frequency */
+			kbase_platform_dvfs_clock_up();
 			break;
 		case KBASE_PM_DVFS_CLOCK_DOWN:
 			/* Do whatever is required to decrease the clock frequency */
+			kbase_platform_dvfs_clock_down();
 			break;
 	}
 

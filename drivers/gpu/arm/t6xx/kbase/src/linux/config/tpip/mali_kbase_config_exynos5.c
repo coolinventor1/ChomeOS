@@ -1451,33 +1451,71 @@ static void mali_dvfs_freq_under_unlock(void)
 }
 #endif /* CONFIG_T6XX_DVFS_FREQ_LOCK */
 
-void kbase_platform_dvfs_set_level(int level)
+static void __dvfs_set_level_up()
 {
-	static int level_prev=-1;
+	int level;
 
-	if (level == level_prev)
-		return;
-
-	if (WARN_ON(level >= MALI_DVFS_STEP))
-		panic("invalid level");
-
-	if (level > level_prev) {
+	osk_spinlock_lock(&mali_dvfs_spinlock);
+	level = mali_dvfs_status_current.step+1;
+#ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
+	if (mali_dvfs_status_current.upper_lock > 0 &&
+	    level > mali_dvfs_status_current.upper_lock)
+		;
+	else
+#endif /* CONFIG_T6XX_DVFS_FREQ_LOCK */
+	if (level < MALI_DVFS_STEP) {
 		kbase_platform_dvfs_set_vol(mali_dvfs_infotbl[level].voltage);
-		kbase_platform_dvfs_set_clock(mali_dvfs_status_current.kbdev, mali_dvfs_infotbl[level].clock);
-	}else{
-		kbase_platform_dvfs_set_clock(mali_dvfs_status_current.kbdev, mali_dvfs_infotbl[level].clock);
-		kbase_platform_dvfs_set_vol(mali_dvfs_infotbl[level].voltage);
+		kbase_platform_dvfs_set_clock(mali_dvfs_status_current.kbdev,
+		    mali_dvfs_infotbl[level].clock);
+		mali_dvfs_status_current.step = level;
 	}
-	level_prev = level;
+	osk_spinlock_unlock(&mali_dvfs_spinlock);
+}
+static DECLARE_WORK(mali_dvfs_set_level_up, __dvfs_set_level_up);
+
+void kbase_platform_dvfs_clock_up()
+{
+	queue_work_on(0, mali_dvfs_wq, &mali_dvfs_set_level_up);
 }
 
+static void __dvfs_set_level_down()
+{
+	int level;
+
+	osk_spinlock_lock(&mali_dvfs_spinlock);
+	level = mali_dvfs_status_current.step-1;
+#ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
+	if (mali_dvfs_status_current.under_lock > 0 &&
+	    level < mali_dvfs_status_current.under_lock)
+		;
+	else
+#endif /* CONFIG_T6XX_DVFS_FREQ_LOCK */
+	if (level >= 0) {
+		kbase_platform_dvfs_set_clock(mali_dvfs_status_current.kbdev,
+		    mali_dvfs_infotbl[level].clock);
+		kbase_platform_dvfs_set_vol(mali_dvfs_infotbl[level].voltage);
+		mali_dvfs_status_current.step = level;
+	}
+	osk_spinlock_unlock(&mali_dvfs_spinlock);
+}
+static DECLARE_WORK(mali_dvfs_set_level_down, __dvfs_set_level_down);
+
+void kbase_platform_dvfs_clock_down()
+{
+	queue_work_on(0, mali_dvfs_wq, &mali_dvfs_set_level_down);
+}
+
+#if 0
 static void mali_dvfs_event_proc(struct work_struct *w)
 {
 	mali_dvfs_status dvfs_status;
+	int ostep;
 
 	osk_spinlock_lock(&mali_dvfs_spinlock);
 	dvfs_status = mali_dvfs_status_current;
 	osk_spinlock_unlock(&mali_dvfs_spinlock);
+
+	ostep = dvfs_status.step;
 
 #if MALI_DVFS_START_MAX_STEP
 	/*If no input is for longtime, first step will be max step. */
@@ -1505,20 +1543,10 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 		dvfs_status.keepcnt=0;
 	}
 
-#ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
-	if ((dvfs_status.upper_lock > 0)&&(dvfs_status.step > dvfs_status.upper_lock)) {
-		dvfs_status.step = dvfs_status.upper_lock;
-		if ((dvfs_status.under_lock > 0)&&(dvfs_status.under_lock > dvfs_status.upper_lock)) {
-			dvfs_status.under_lock = dvfs_status.upper_lock;
-		}
-	}
-	if (dvfs_status.under_lock > 0) {
-		if (dvfs_status.step < dvfs_status.under_lock)
-			dvfs_status.step = dvfs_status.under_lock;
-	}
-#endif /* CONFIG_T6XX_DVFS_FREQ_LOCK */
-
-	kbase_platform_dvfs_set_level(dvfs_status.step);
+	if (dvfs_status.step > ostep)
+		__dvfs_set_level_up(dvfs_status.step);
+	else if (dvfs_status.step < ostep)
+		__dvfs_set_level_down(dvfs_status.step);
 
 #if MALI_DVFS_START_MAX_STEP
 	if (dvfs_status.utilisation == 0) {
@@ -1540,7 +1568,6 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 	osk_spinlock_unlock(&mali_dvfs_spinlock);
 
 }
-
 static DECLARE_WORK(mali_dvfs_work, mali_dvfs_event_proc);
 
 int kbase_platform_dvfs_event(struct kbase_device *kbdev, u32 utilisation)
@@ -1555,6 +1582,7 @@ int kbase_platform_dvfs_event(struct kbase_device *kbdev, u32 utilisation)
 	/*add error handle here*/
 	return MALI_TRUE;
 }
+#endif
 
 int kbase_platform_dvfs_get_control_status(void)
 {

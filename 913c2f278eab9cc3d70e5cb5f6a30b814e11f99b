@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//71c\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "Yes that we are using 24 Mhz refclk, but the value (0x2a -- 24Mhz) is valid only in case of the ref_pad_clk (PLL clock) and documentation seems to have missed out the FSEL values when using EXTREFCLK (XXTI clk). The value used here (0x05 -- 24Mhz) is correct and taken as per the conscent of our H/W engg. \r\nWill provide further details after getting response form AP team.",
+      "parentUuid": "AAAAPH//9kA\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//71Y\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "These values for Multiplier [17:11] and SSC_REF_CLK_SEL[30:23] are also valid and taken as per the infomation from H/W engineer. Unfortunately they are missing in the user manual. Will give further details after response from our AP team.",
+      "parentUuid": "AAAAPH//9jw\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4k\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//71U\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "AAAAOn///4k\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4Y\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -118,6 +172,24 @@
       "writtenOn": "2012-07-30T04:46:35Z",
       "side": 1,
       "message": "Do we have any docs for this?",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//+CY\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "This is possibly missed out in the rev1.0 manual.\r\n* pcs_tx_deemph_3p5db [5:0] --\u003e\r\n  This static value sets the Tx driver de-emphasis value.",
+      "parentUuid": "AAAAOn///4Y\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -211,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//+Ew\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAOn///5k\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4I\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -257,6 +347,24 @@
       "writtenOn": "2012-07-30T04:46:35Z",
       "side": 1,
       "message": "Really?  These are the same?  That seems like it must be wrong.\n\nI don\u0027t think we have any docs here (do we?), so can\u0027t help you past that.",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//70s\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/regs-usb3-exynos-drd-phy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-06T07:58:56Z",
+      "side": 1,
+      "message": "Corrected and moved in the next patch:\r\nhttps://gerrit.chromium.org/gerrit/#/c/29018/",
+      "parentUuid": "AAAAOn///5I\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

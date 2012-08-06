@@ -23,6 +23,7 @@
 #include <linux/mutex.h>
 #include <linux/pm.h>
 #include <linux/atomic.h>
+#include <linux/workqueue.h>
 #include <asm/device.h>
 
 struct device;
@@ -495,6 +496,17 @@ ssize_t device_show_int(struct device *dev, struct device_attribute *attr,
 			char *buf);
 ssize_t device_store_int(struct device *dev, struct device_attribute *attr,
 			 const char *buf, size_t count);
+
+/* interface for scheduling work for a function which takes a struct device *
+ * type as an argument
+ */
+struct device_work_struct {
+	struct work_struct work;
+	struct device *dev;
+	int (*cb)(struct device *);
+};
+
+int device_schedule_work(struct device *dev, int (*cb)(struct device *));
 
 #define DEVICE_ATTR(_name, _mode, _show, _store) \
 	struct device_attribute dev_attr_##_name = __ATTR(_name, _mode, _show, _store)

@@ -10,6 +10,7 @@
 #define _LINUX_PM_DOMAIN_H
 
 #include <linux/device.h>
+#include <linux/platform_device.h>
 #include <linux/mutex.h>
 #include <linux/pm.h>
 #include <linux/err.h>
@@ -232,5 +233,7 @@ extern void pm_genpd_poweroff_unused(void);
 static inline void genpd_queue_power_off_work(struct generic_pm_domain *gpd) {}
 static inline void pm_genpd_poweroff_unused(void) {}
 #endif
+
+extern void device_add_to_genpd(struct platform_device *);
 
 #endif /* _LINUX_PM_DOMAIN_H */

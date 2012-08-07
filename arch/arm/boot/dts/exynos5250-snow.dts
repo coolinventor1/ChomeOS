@@ -47,4 +47,10 @@
 			rst_n_gpio = <&gpx1 5 1 0 0>;
 		};
 	};
+
+	gpio-controllers {
+		gpy2: gpio-controller@114001E0 {
+			powerdown-settings = <0 0 0 0 0 2>;
+		};
+	};
 };

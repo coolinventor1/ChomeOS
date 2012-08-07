@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//54A\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-07T22:23:02Z",
+      "side": 1,
+      "message": "Why are there two separate GPIOs (wifi-rst \u0026 bt-rst) for RESET signal? How are these GPIOs wired to 8797 RESETn?",
+      "revId": "3ed314c04a0fdbcd80d9d56b117be95c13a8dae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//53o\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-07T22:23:02Z",
+      "side": 1,
+      "message": "/* assume that the sleep clock has been enabled and stable */",
+      "revId": "3ed314c04a0fdbcd80d9d56b117be95c13a8dae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//53E\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-07T22:23:02Z",
+      "side": 1,
+      "message": "Since 8797 is a combo chip, bt_rst will also reset wifi_rst again. How about removing the exynos_enable_bt()?",
+      "revId": "3ed314c04a0fdbcd80d9d56b117be95c13a8dae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

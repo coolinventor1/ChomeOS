@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//6HQ\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-07T19:53:57Z",
+      "side": 1,
+      "message": "Please excuse my ignorance, I\u0027m not familiar with this stuff, do we need to add stubs (or 0\u0027d out implementations) for the other dts files?",
+      "revId": "e30358a718f24be412344a90c8861928399e0cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

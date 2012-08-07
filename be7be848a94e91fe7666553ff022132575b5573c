@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//6Wc\u003d",
+        "filename": "arch/arm/mach-exynos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-07T17:14:13Z",
+      "side": 1,
+      "message": "This option resides in kernel/power/Kconfig, you can\u0027t add a duplicate of it here.",
+      "revId": "be7be848a94e91fe7666553ff022132575b5573c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//6WY\u003d",
+        "filename": "arch/arm/mach-exynos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-07T17:14:13Z",
+      "side": 1,
+      "message": "select PM_GENERIC_DOMAINS if PM\n\nOr just have the person configuring the kernel enable it themselves. I don\u0027t think the select is required, is it?",
+      "revId": "be7be848a94e91fe7666553ff022132575b5573c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

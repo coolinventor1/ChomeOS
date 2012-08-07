@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//6Hw\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-07T19:43:58Z",
+      "side": 1,
+      "message": "I think we only want this on snow.",
+      "revId": "fc0dcac380bd4fc0087dff8fa7fbd755f4e8bdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

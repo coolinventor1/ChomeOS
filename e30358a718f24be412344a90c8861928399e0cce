@@ -16,6 +16,24 @@
       "revId": "e30358a718f24be412344a90c8861928399e0cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//6Gs\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-07T20:02:28Z",
+      "side": 1,
+      "message": "The exynos5250.dtsi file has the main entry for gpy2 so it is defined for all exynos5250 platforms.\n\nIf powerdown-settings isn\u0027t present, then no values get written to the powerdown configuration registers during initialization.\n\nThis change will cause all platforms to now save and restore the powerdown configuration registers for GPY2 (adding powerdown-supported in exynos5250.dtsi does this).  For any platform that doesn\u0027t have powerdown-settings set, the values saved and restored will likely be the defaults (unless the bios sets them on boot).",
+      "parentUuid": "AAAAPH//6HQ\u003d",
+      "revId": "e30358a718f24be412344a90c8861928399e0cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

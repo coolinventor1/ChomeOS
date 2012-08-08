@@ -368,6 +368,8 @@ static struct dentry *mxt_debugfs_root;
 
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
+static int mxt_save_regs(struct mxt_data *data, u8 type, u8 instance,
+			 u8 offset, u8 *val, u16 size);
 
 static bool mxt_object_readable(unsigned int type)
 {
@@ -1864,6 +1866,12 @@ static ssize_t mxt_update_config_store(struct device *dev,
 		goto err;
 	msleep(MXT_RESET_TIME);
 
+	error = mxt_save_regs(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
+			      &data->T9_ctrl, 1);
+	data->T9_ctrl_valid = (error == 0);
+	if (error)
+		goto err;
+
 	error = mxt_input_dev_create(data);
 	if (error)
 		goto err;
@@ -2449,6 +2457,12 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 	msleep(MXT_RESET_TIME);
+
+	error = mxt_save_regs(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
+			      &data->T9_ctrl, 1);
+	data->T9_ctrl_valid = (error == 0);
+	if (error)
+		return error;
 
 	dev_info(dev, "Family ID: %d Variant ID: %d Major.Minor.Build: %d.%d.%d\n",
 		 info->family_id, info->variant_id, info->version >> 4,

@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5gQ\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-08T02:50:47Z",
+      "side": 1,
+      "message": "Changes moved to seperate CL https://gerrit.chromium.org/gerrit/#/c/29018",
+      "parentUuid": "AAAAPH//5gk\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///5o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -313,6 +331,24 @@
       "side": 1,
       "message": "http://crosbug.com/p/12386",
       "parentUuid": "AAAAPH//+MU\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5gI\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-08T02:50:47Z",
+      "side": 1,
+      "message": "Changes moved to seperate CL\r\nhttps://gerrit.chromium.org/gerrit/#/c/29018",
+      "parentUuid": "AAAAPH//5gw\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -407,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5gE\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-08T02:50:47Z",
+      "side": 1,
+      "message": "Changes moved to seperate CL\r\nhttps://gerrit.chromium.org/gerrit/#/c/29019",
+      "parentUuid": "AAAAPH//5gs\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//5go\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -418,6 +472,24 @@
       "writtenOn": "2012-08-08T01:50:26Z",
       "side": 1,
       "message": "http://crosbug.com/p/12385 too, I assume",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5dw\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-08T02:50:47Z",
+      "side": 1,
+      "message": "Unrelated changes (bits missing in 5250 manual). Not carrying forward to next patchset.",
+      "parentUuid": "AAAAPH//5go\u003d",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

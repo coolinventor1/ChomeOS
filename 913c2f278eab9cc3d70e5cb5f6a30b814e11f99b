@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5gg\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-08T01:50:26Z",
+      "side": 1,
+      "message": "OK, fine.",
+      "parentUuid": "AAAAPH//71c\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///4o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -196,6 +214,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5gk\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-08T01:50:26Z",
+      "side": 1,
+      "message": "http://crosbug.com/p/12386 I assume",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///5o\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -266,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5gw\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-08T01:50:26Z",
+      "side": 1,
+      "message": "http://crosbug.com/p/12386",
+      "parentUuid": "AAAAPH//+MU\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///5k\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 3
@@ -330,6 +383,41 @@
       "side": 1,
       "message": "Yes. These changes turn off the PLL and HS_bias during suspend. Although a small change, better we make this a seperate CL.",
       "parentUuid": "AAAAOn///4I\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5gs\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-08T01:50:26Z",
+      "side": 1,
+      "message": "http://crosbug.com/p/12385",
+      "parentUuid": "AAAAPH//+ME\u003d",
+      "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5go\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-08T01:50:26Z",
+      "side": 1,
+      "message": "http://crosbug.com/p/12385 too, I assume",
       "revId": "913c2f278eab9cc3d70e5cb5f6a30b814e11f99b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

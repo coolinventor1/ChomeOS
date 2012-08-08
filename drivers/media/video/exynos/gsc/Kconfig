@@ -1,9 +1,8 @@
 config VIDEO_EXYNOS_GSCALER
-	bool "Exynos G-Scaler driver"
+	tristate "Exynos G-Scaler driver"
 	depends on VIDEO_EXYNOS
 	select MEDIA_EXYNOS
 	select V4L2_MEM2MEM_DEV
-	default n
 	help
 	  This is a v4l2 driver for exynos G-Scaler device.
 

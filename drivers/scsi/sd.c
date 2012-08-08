@@ -51,6 +51,7 @@
 #include <linux/async.h>
 #include <linux/slab.h>
 #include <linux/pm_runtime.h>
+#include <linux/workqueue.h>
 #include <asm/uaccess.h>
 #include <asm/unaligned.h>
 
@@ -2878,7 +2879,7 @@ done:
 	return ret;
 }
 
-static int sd_resume(struct device *dev)
+static int __sd_resume(struct device *dev)
 {
 	struct scsi_disk *sdkp = scsi_disk_get_from_dev(dev);
 	int ret = 0;
@@ -2891,6 +2892,15 @@ static int sd_resume(struct device *dev)
 
 done:
 	scsi_disk_put(sdkp);
+	return ret;
+}
+
+static int sd_resume(struct device *dev)
+{
+	int ret = device_schedule_work(dev, __sd_resume);
+	if (ret)
+		return __sd_resume(dev);
+
 	return ret;
 }
 

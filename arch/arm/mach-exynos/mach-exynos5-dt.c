@@ -332,11 +332,18 @@ static struct s5p_platform_mipi_dsim dsim_platform_data = {
 	.delay_for_stabilization = 600,
 };
 
+static struct s5p_iommu_platdata exynos5_iommu_pdata = {
+	.create_iommu_mapping = s5p_create_iommu_mapping,
+	.destroy_iommu_mapping = s5p_destroy_iommu_mapping,
+	.find_sysmmu_dt = find_sysmmu_dt,
+};
+
 static struct platform_device exynos_drm_device = {
 	.name           = "exynos-drm",
 	.dev = {
 		.dma_mask = &exynos_drm_device.dev.coherent_dma_mask,
 		.coherent_dma_mask = 0xffffffffUL,
+		.platform_data = &exynos5_iommu_pdata,
 	}
 };
 
@@ -728,15 +735,16 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 				"s5p-mipi-dsim", &dsim_platform_data),
 	OF_DEV_AUXDATA("samsung,exynos5-dp", 0x145B0000,
 				"s5p-dp", &smdk5250_dp_data),
-	OF_DEV_AUXDATA("samsung,s5p-mfc-v6", 0x11000000, "s5p-mfc-v6", NULL),
+	OF_DEV_AUXDATA("samsung,s5p-mfc-v6", 0x11000000, "s5p-mfc-v6",
+				&exynos5_iommu_pdata),
 	OF_DEV_AUXDATA("samsung,exynos-gsc", 0x13E00000,
-				"exynos-gsc.0", NULL),
+				"exynos-gsc.0", &exynos5_iommu_pdata),
 	OF_DEV_AUXDATA("samsung,exynos-gsc", 0x13E10000,
-				"exynos-gsc.1", NULL),
+				"exynos-gsc.1", &exynos5_iommu_pdata),
 	OF_DEV_AUXDATA("samsung,exynos-gsc", 0x13E20000,
-				"exynos-gsc.2", NULL),
+				"exynos-gsc.2", &exynos5_iommu_pdata),
 	OF_DEV_AUXDATA("samsung,exynos-gsc", 0x13E30000,
-				"exynos-gsc.3", NULL),
+				"exynos-gsc.3", &exynos5_iommu_pdata),
 #ifdef CONFIG_VIDEO_FIMG2D4X
 	OF_DEV_AUXDATA("samsung,s5p-g2d", 0x10850000,
 				"s5p-g2d", &fimg2d_data),

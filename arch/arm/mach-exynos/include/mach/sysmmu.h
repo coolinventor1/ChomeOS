@@ -36,4 +36,14 @@ void s5p_destroy_iommu_mapping(struct device *client);
 struct platform_device *find_sysmmu_dt(struct platform_device *pdev,
 					char *name);
 
+struct s5p_iommu_platdata {
+	struct dma_iommu_mapping *(*create_iommu_mapping)
+				(struct device *client, dma_addr_t base,
+				unsigned int size, int order,
+				struct dma_iommu_mapping *mapping);
+	void (*destroy_iommu_mapping) (struct device *client);
+	struct platform_device *(*find_sysmmu_dt)
+				(struct platform_device *pdev, char *name);
+};
+
 #endif /* __ASM_ARM_ARCH_SYSMMU_H */

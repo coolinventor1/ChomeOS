@@ -34,6 +34,41 @@
       "revId": "c55afb822dcb5b796bd58e4225484dfd357f519e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5So\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-08T16:01:34Z",
+      "side": 1,
+      "message": "True.  Good point.",
+      "parentUuid": "AAAAPH//5S8\u003d",
+      "revId": "c55afb822dcb5b796bd58e4225484dfd357f519e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5SI\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-08T16:01:34Z",
+      "side": 1,
+      "message": "Looking at this part more closely, you can probably call tpm_tis_i2c_selftest directly.  tpm_continue_selftest_nocheck and tpm_pm_resume are tpm_tis_i2c_selftest split into two parts.  The intention of the resume code was that the firmware would call tpm_continue_selftest and tpm_pm_resume would prompt the kernel driver to check for its completion (we added the tpm_continue_selftest_nocheck call recently to workaround firmware not doing so).\n\nThe need for tpm_pm_resume to indicate a test is running and will be finished soon isn\u0027t needed as the work queue will block any other attempts to access the tpm until it finishes, the same way it does on init.",
+      "revId": "c55afb822dcb5b796bd58e4225484dfd357f519e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

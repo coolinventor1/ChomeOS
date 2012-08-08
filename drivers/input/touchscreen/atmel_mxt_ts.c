@@ -2279,16 +2279,32 @@ static int mxt_set_regs(struct mxt_data *data, u8 type, u8 instance,
 
 static void mxt_start(struct mxt_data *data)
 {
+	int error;
+	u8 T9_ctrl = MXT_TOUCH_CTRL_ENABLE | MXT_TOUCH_CTRL_RPTEN |
+		     MXT_TOUCH_CTRL_SCANEN;
 	/* Touch enable */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
-			 MXT_TOUCH_CTRL_ENABLE | MXT_TOUCH_CTRL_RPTEN |
-				MXT_TOUCH_CTRL_SCANEN);
+	error = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
+				 T9_ctrl);
+	if (error)
+		dev_err(&data->client->dev, "Failed to mxt_start. error=%d\n",
+			error);
+	else
+		data->T9_ctrl = T9_ctrl;
+	data->T9_ctrl_valid = (error == 0);
 }
 
 static void mxt_stop(struct mxt_data *data)
 {
+	int error;
 	/* Touch disable */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0);
+	error = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
+				 0);
+	if (error)
+		dev_err(&data->client->dev, "Failed to mxt_stop. error=%d\n",
+			error);
+	else
+		data->T9_ctrl = 0;
+	data->T9_ctrl_valid = (error == 0);
 }
 
 static int mxt_input_open(struct input_dev *dev)

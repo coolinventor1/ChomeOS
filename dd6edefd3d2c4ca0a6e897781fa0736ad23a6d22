@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5m4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-08-08T00:37:25Z",
+      "side": 1,
+      "message": "I guess this is just an artifact of the way the DVFS_FREQ_LOCK config works together with this if statement and the next if statement?  It\u0027s a bit hard to parse...",
+      "revId": "dd6edefd3d2c4ca0a6e897781fa0736ad23a6d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

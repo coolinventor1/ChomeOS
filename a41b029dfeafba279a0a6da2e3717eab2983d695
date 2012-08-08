@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5Sw\u003d",
+        "filename": "drivers/media/video/exynos/gsc/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T15:57:29Z",
+      "side": 0,
+      "message": "Why are you removing this here but not from anywhere else? Just leave it in for now, even though it\u0027s not supposed to be there.",
+      "revId": "a41b029dfeafba279a0a6da2e3717eab2983d695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

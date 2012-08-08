@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5Ss\u003d",
+        "filename": "drivers/media/video/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T15:57:29Z",
+      "side": 1,
+      "message": "Should this depend on VIDEO_SAMSUNG_S5P_MFC?",
+      "revId": "0d3f4965c1b7fe4a9364247a4efc213f83e4eedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5Sk\u003d",
+        "filename": "drivers/media/video/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T15:57:29Z",
+      "side": 1,
+      "message": "This too?",
+      "revId": "0d3f4965c1b7fe4a9364247a4efc213f83e4eedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

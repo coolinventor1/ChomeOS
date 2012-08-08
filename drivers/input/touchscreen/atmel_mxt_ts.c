@@ -368,6 +368,8 @@ static struct dentry *mxt_debugfs_root;
 
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
+static int mxt_save_regs(struct mxt_data *data, u8 type, u8 instance,
+			 u8 offset, u8 *val, u16 size);
 
 static bool mxt_object_readable(unsigned int type)
 {
@@ -1888,6 +1890,37 @@ static ssize_t mxt_reporting_store(struct device *dev,
 	return count;
 }
 
+static ssize_t mxt_sensitivity_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	int ret;
+	struct mxt_data *data = dev_get_drvdata(dev);
+	u8 tchthr;
+
+	ret = mxt_save_regs(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_TCHTHR,
+			    &tchthr, 1);
+	if (ret < 0)
+		return ret;
+	return scnprintf(buf, PAGE_SIZE, "%d\n", tchthr);
+}
+
+static ssize_t mxt_sensitivity_store(struct device *dev,
+				   struct device_attribute *attr,
+				   const char *buf, size_t count)
+{
+	int ret;
+	struct mxt_data *data = dev_get_drvdata(dev);
+	u8 tchthr;
+
+	ret = kstrtou8(buf, 10, &tchthr);
+	if (ret < 0)
+		return ret;
+
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_TCHTHR,
+			       tchthr);
+	return count;
+}
+
 static ssize_t mxt_update_config_store(struct device *dev,
 				       struct device_attribute *attr,
 				       const char *buf, size_t count)
@@ -1955,6 +1988,8 @@ static DEVICE_ATTR(matrix_size, S_IRUGO, mxt_matrix_size_show, NULL);
 static DEVICE_ATTR(object, S_IWUSR, NULL, mxt_object_store);
 static DEVICE_ATTR(reporting, S_IRUGO | S_IWUSR, mxt_reporting_show,
 		   mxt_reporting_store);
+static DEVICE_ATTR(sensitivity, S_IRUGO | S_IWUSR, mxt_sensitivity_show,
+		   mxt_sensitivity_store);
 static DEVICE_ATTR(update_config, S_IWUSR, NULL, mxt_update_config_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 
@@ -1970,6 +2005,7 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_matrix_size.attr,
 	&dev_attr_object.attr,
 	&dev_attr_reporting.attr,
+	&dev_attr_sensitivity.attr,
 	&dev_attr_update_config.attr,
 	&dev_attr_update_fw.attr,
 	NULL

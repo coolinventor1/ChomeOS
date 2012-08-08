@@ -5332,9 +5332,9 @@ static int ata_port_resume_common(struct device *dev)
 	return rc;
 }
 
-static int ata_port_resume(struct device *dev)
+static int __ata_port_resume(struct device *dev)
 {
-	int rc;
+	int rc = 0;
 
 	rc = ata_port_resume_common(dev);
 	if (!rc) {
@@ -5342,6 +5342,15 @@ static int ata_port_resume(struct device *dev)
 		pm_runtime_set_active(dev);
 		pm_runtime_enable(dev);
 	}
+
+	return rc;
+}
+
+static int ata_port_resume(struct device *dev)
+{
+	int rc = device_schedule_work(dev, __ata_port_resume);
+	if (rc)
+		return __ata_port_resume(dev);
 
 	return rc;
 }

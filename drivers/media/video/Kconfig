@@ -1211,20 +1211,21 @@ config VIDEO_SAMSUNG_S5P_JPEG
 	  This is a v4l2 driver for Samsung S5P and EXYNOS4 JPEG codec
 
 config VIDEO_SAMSUNG_S5P_MFC
-	bool
+	tristate "Samsung's MFC driver"
+	help
+	  Say yes if you want to include the MFC driver for S5P series
+	  from Samsung.
 
 config VIDEO_SAMSUNG_S5P_MFC_V5
 	tristate "Samsung S5P MFC 5.1 Video Codec"
-	depends on VIDEO_DEV && VIDEO_V4L2 && ARCH_EXYNOS4
-	select VIDEO_SAMSUNG_S5P_MFC
+	depends on ARCH_EXYNOS4 && VIDEO_DEV && VIDEO_V4L2
 	default n
 	help
 	    MFC 5.1 driver for V4L2.
 
 config VIDEO_SAMSUNG_S5P_MFC_V6
 	tristate "Samsung S5P MFC 6.x Video Codec"
-	depends on VIDEO_DEV && VIDEO_V4L2 && ARCH_EXYNOS5
-	select VIDEO_SAMSUNG_S5P_MFC
+	depends on ARCH_EXYNOS5 && VIDEO_DEV && VIDEO_V4L2
 	select VIDEOBUF2_DMA_CONTIG
 	select DMA_SHARED_BUFFER
 	default n

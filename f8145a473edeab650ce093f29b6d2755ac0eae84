@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5cA\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T03:07:59Z",
+      "side": 1,
+      "message": "See Documentation/devicetree/bindings/gpio/gpio-samsung.txt",
+      "parentUuid": "AAAAPH//5cU\u003d",
+      "revId": "f8145a473edeab650ce093f29b6d2755ac0eae84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//5es\u003d",
         "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
         "patchSetId": 1

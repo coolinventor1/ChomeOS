@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//4lw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-08T23:39:26Z",
+      "side": 1,
+      "message": "I am wondering where should we draw the line of creating a specific sysfs  v.s  just using the generic \"object\" sysfs. For me it seems reading/writing T9 through \"object\" sysfs in this case requires less effort (you only need to write a script to that and don\u0027t have to upstream this)",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//4lk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-08T23:39:26Z",
+      "side": 1,
+      "message": "Using just 1/0 can save you the string manipulation code.",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

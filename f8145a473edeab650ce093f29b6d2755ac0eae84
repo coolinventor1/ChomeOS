@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5eo\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T03:03:45Z",
+      "side": 1,
+      "message": "That\u0027s not a valid gpio specifier, they have 5 cells on exynos.",
+      "revId": "f8145a473edeab650ce093f29b6d2755ac0eae84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5es\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T03:03:45Z",
+      "side": 1,
+      "message": "This is not the right location for it. You put it under a i2c controller.\n\nTop-level is probably the way to go, and naming it somehting like charger-detect.\n\nYou also need to document the binding you came up with under Documentation/devicetree/bindings/",
+      "revId": "f8145a473edeab650ce093f29b6d2755ac0eae84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

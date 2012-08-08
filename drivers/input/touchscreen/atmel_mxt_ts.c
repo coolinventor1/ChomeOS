@@ -1842,6 +1842,52 @@ static ssize_t mxt_object_store(struct device *dev,
 	return count;
 }
 
+static const char enabled[] = "enabled";
+static const char disabled[] = "disabled";
+
+static ssize_t mxt_reporting_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	return scnprintf(buf, PAGE_SIZE, "%s\n",
+			 data->T9_ctrl & MXT_TOUCH_CTRL_RPTEN ? enabled
+							      : disabled);
+}
+
+static ssize_t mxt_reporting_store(struct device *dev,
+				   struct device_attribute *attr,
+				   const char *buf, size_t count)
+{
+	char *cp;
+	int len = count;
+	int ret;
+	struct mxt_data *data = dev_get_drvdata(dev);
+	u8 T9_ctrl = data->T9_ctrl;
+
+	cp = memchr(buf, '\n', count);
+	if (cp)
+		len = cp - buf;
+	if (len == sizeof enabled - 1 && strncmp(buf, enabled, len) == 0)
+		T9_ctrl |= MXT_TOUCH_CTRL_RPTEN;
+	else if (len == sizeof disabled - 1 && strncmp(buf, disabled, len) == 0)
+		T9_ctrl &= ~MXT_TOUCH_CTRL_RPTEN;
+	else
+		return -EINVAL;
+
+	if (T9_ctrl == data->T9_ctrl)
+		return count;
+
+	ret = mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL,
+			       T9_ctrl);
+	data->T9_ctrl_valid = (ret == 0);
+	if (ret) {
+		dev_err(dev, "Set of T9 ctrl config failed, %d\n", ret);
+		return ret;
+	}
+	data->T9_ctrl = T9_ctrl;
+	return count;
+}
+
 static ssize_t mxt_update_config_store(struct device *dev,
 				       struct device_attribute *attr,
 				       const char *buf, size_t count)
@@ -1907,6 +1953,8 @@ static DEVICE_ATTR(hw_version, S_IRUGO, mxt_hw_version_show, NULL);
 static DEVICE_ATTR(info_csum, S_IRUGO, mxt_info_csum_show, NULL);
 static DEVICE_ATTR(matrix_size, S_IRUGO, mxt_matrix_size_show, NULL);
 static DEVICE_ATTR(object, S_IWUSR, NULL, mxt_object_store);
+static DEVICE_ATTR(reporting, S_IRUGO | S_IWUSR, mxt_reporting_show,
+		   mxt_reporting_store);
 static DEVICE_ATTR(update_config, S_IWUSR, NULL, mxt_update_config_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 
@@ -1921,6 +1969,7 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_info_csum.attr,
 	&dev_attr_matrix_size.attr,
 	&dev_attr_object.attr,
+	&dev_attr_reporting.attr,
 	&dev_attr_update_config.attr,
 	&dev_attr_update_fw.attr,
 	NULL

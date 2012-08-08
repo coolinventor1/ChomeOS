@@ -1344,6 +1344,7 @@ static struct s5p_mfc_variant mfc_drvdata_v5 = {
 	.port_num	= 2,
 	.buf_size	= &buf_size_v5,
 	.buf_align	= &mfc_buf_align_v5,
+	.mclk_name	= "sclk_mfc"
 };
 
 static struct s5p_mfc_variant mfc_drvdata_v6 = {
@@ -1351,6 +1352,7 @@ static struct s5p_mfc_variant mfc_drvdata_v6 = {
 	.port_num	= 1,
 	.buf_size	= &buf_size_v6,
 	.buf_align	= &mfc_buf_align_v6,
+	.mclk_name	= "aclk_333"
 };
 
 static struct platform_device_id mfc_driver_ids[] = {

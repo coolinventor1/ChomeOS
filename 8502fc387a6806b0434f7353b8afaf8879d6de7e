@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5io\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-08T01:21:51Z",
+      "side": 1,
+      "message": "\u0027else\u0027: a typo from copy-n-paste?",
+      "revId": "8502fc387a6806b0434f7353b8afaf8879d6de7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

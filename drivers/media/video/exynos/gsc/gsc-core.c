@@ -1118,15 +1118,16 @@ static inline void *gsc_get_drv_data(struct platform_device *pdev);
 static int iommu_init(struct platform_device *pdev)
 {
 	struct platform_device *pds;
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
 
-	pds = find_sysmmu_dt(pdev, "sysmmu");
+	pds = pdata->find_sysmmu_dt(pdev, "sysmmu");
 	if (pds==NULL) {
 		printk(KERN_ERR "No sysmmu found\n");
 		return -1;
 	}
 
 	platform_set_sysmmu(&pds->dev, &pdev->dev);
-	if (!s5p_create_iommu_mapping(&pdev->dev, 0x20000000,
+	if (!pdata->create_iommu_mapping(&pdev->dev, 0x20000000,
 						SZ_256M, 4, NULL)) {
 		printk(KERN_ERR "IOMMU mapping failed\n");
 		return -1;
@@ -1137,7 +1138,9 @@ static int iommu_init(struct platform_device *pdev)
 
 static void iommu_deinit(struct platform_device *pdev)
 {
-	s5p_destroy_iommu_mapping(&pdev->dev);
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
+
+	pdata->destroy_iommu_mapping(&pdev->dev);
 	printk(KERN_INFO"released the IOMMU mapping\n");
 
 	return;

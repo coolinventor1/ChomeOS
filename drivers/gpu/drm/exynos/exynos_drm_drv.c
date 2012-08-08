@@ -264,6 +264,8 @@ static struct drm_driver exynos_drm_driver = {
 #ifdef CONFIG_EXYNOS_IOMMU
 static int iommu_init(struct platform_device *pdev)
 {
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
+
 	/* DRM device expects a IOMMU mapping to be already
 	 * created in FIMD. Else this function should
 	 * throw an error.
@@ -273,7 +275,7 @@ static int iommu_init(struct platform_device *pdev)
 		return -1;
 	}
 
-	if (!s5p_create_iommu_mapping(&pdev->dev, 0,
+	if (!pdata->create_iommu_mapping(&pdev->dev, 0,
 				0, 0, exynos_drm_common_mapping)) {
 		printk(KERN_ERR "failed to create IOMMU mapping\n");
 		return -1;
@@ -284,8 +286,10 @@ static int iommu_init(struct platform_device *pdev)
 
 static void iommu_deinit(struct platform_device *pdev)
 {
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
+
 	/* detach the device and mapping */
-	s5p_destroy_iommu_mapping(&pdev->dev);
+	pdata->destroy_iommu_mapping(&pdev->dev);
 	DRM_DEBUG("released the IOMMU mapping\n");
 
 	return;

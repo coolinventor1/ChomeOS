@@ -965,27 +965,28 @@ static int iommu_init(struct platform_device *pdev,
 {
 	struct platform_device *pds;
 	struct dma_iommu_mapping *mapping;
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
 
-	pds = find_sysmmu_dt(pdev, "sysmmu_l");
+	pds = pdata->find_sysmmu_dt(pdev, "sysmmu_l");
 	if (pds==NULL) {
 		printk(KERN_ERR "no sysmmu_l found\n");
 		return -1;
 	}
 	platform_set_sysmmu(&pds->dev, mfc_l);
-	mapping = s5p_create_iommu_mapping(mfc_l, 0x20000000,
+	mapping = pdata->create_iommu_mapping(mfc_l, 0x20000000,
 						SZ_256M, 4, NULL);
 	if (mapping == NULL) {
 		printk(KERN_ERR "IOMMU mapping failed\n");
 		return -1;
 	}
 
-	pds = find_sysmmu_dt(pdev, "sysmmu_r");
+	pds = pdata->find_sysmmu_dt(pdev, "sysmmu_r");
 	if (pds==NULL) {
 		printk(KERN_ERR "no sysmmu_r found\n");
 		return -1;
 	}
 	platform_set_sysmmu(&pds->dev, mfc_r);
-	if (!s5p_create_iommu_mapping(mfc_r, 0x20000000,
+	if (!pdata->create_iommu_mapping(mfc_r, 0x20000000,
 					SZ_256M, 4, mapping)) {
 		printk(KERN_ERR "IOMMU mapping failed\n");
 		return -1;
@@ -994,12 +995,16 @@ static int iommu_init(struct platform_device *pdev,
 	return 0;
 }
 
-static void iommu_deinit(struct device *mfc_l, struct device *mfc_r)
+static void iommu_deinit(struct platform_device *pdev,
+				struct device *mfc_l,
+				struct device *mfc_r)
 {
-	s5p_destroy_iommu_mapping(mfc_l);
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
+
+	pdata->destroy_iommu_mapping(mfc_l);
 	printk(KERN_INFO"released the IOMMU mapping for MFC_L\n");
 
-	s5p_destroy_iommu_mapping(mfc_r);
+	pdata->destroy_iommu_mapping(mfc_r);
 	printk(KERN_INFO"released the IOMMU mapping for MFC_R\n");
 
 	return;
@@ -1012,9 +1017,16 @@ static int s5p_mfc_probe(struct platform_device *pdev)
 	struct s5p_mfc_dev *dev;
 	struct video_device *vfd;
 	struct resource *res;
+	struct s5p_iommu_platdata *pdata = pdev->dev.platform_data;
 	int ret;
 
 	pr_debug("%s++\n", __func__);
+	pdata = pdev->dev.platform_data;
+	if (!pdata) {
+		dev_err(&pdev->dev, "No platform data defined\n");
+		return -EINVAL;
+	}
+
 	dev = kzalloc(sizeof *dev, GFP_KERNEL);
 	if (!dev) {
 		dev_err(&pdev->dev, "Not enough memory for MFC device\n");
@@ -1177,7 +1189,7 @@ err_mem_init_ctx_1:
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx[0]);
 err_mem_init_ctx_0:
 #ifdef CONFIG_EXYNOS_IOMMU
-	iommu_deinit(dev->mem_dev_r, dev->mem_dev_l);
+	iommu_deinit(pdev, dev->mem_dev_r, dev->mem_dev_l);
 #endif
 err_iommu_init:
 	free_irq(dev->irq, dev);
@@ -1216,7 +1228,7 @@ static int __devexit s5p_mfc_remove(struct platform_device *pdev)
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx[0]);
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx[1]);
 #ifdef CONFIG_EXYNOS_IOMMU
-	iommu_deinit(dev->mem_dev_r, dev->mem_dev_l);
+	iommu_deinit(pdev, dev->mem_dev_r, dev->mem_dev_l);
 #endif
 	free_irq(dev->irq, dev);
 	iounmap(dev->regs_base);

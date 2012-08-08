@@ -16,6 +16,24 @@
       "revId": "8502fc387a6806b0434f7353b8afaf8879d6de7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//4/8\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-08T19:48:52Z",
+      "side": 1,
+      "message": "oops, actually not so trivial as it disabled the regulator_put that follows; good catch!",
+      "parentUuid": "AAAAPH//5io\u003d",
+      "revId": "8502fc387a6806b0434f7353b8afaf8879d6de7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

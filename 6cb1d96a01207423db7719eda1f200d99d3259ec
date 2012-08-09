@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3XU\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/gpio-charger.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T21:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3a0\u003d",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3bA\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/gpio-charger.txt",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3XQ\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/gpio-charger.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T21:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3bA\u003d",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3a4\u003d",
         "filename": "drivers/power/gpio-charger.c",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2012-08-09T20:31:58Z",
       "side": 1,
       "message": "See comment on binding doc -- you should have either a switch statement here, or a small array you index into (check bounds!) to do the translation, to avoid future surprises.",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3XY\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T21:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3a4\u003d",
       "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

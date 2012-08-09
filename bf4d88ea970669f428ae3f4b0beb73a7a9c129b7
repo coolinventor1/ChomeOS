@@ -33,6 +33,23 @@
       "revId": "bf4d88ea970669f428ae3f4b0beb73a7a9c129b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3+E\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-09T15:18:22Z",
+      "side": 1,
+      "message": "I don\u0027t think you want is_adc here.  I think you want to just put all of the thermistors in the adc section.  I believe that will give you a connection to the adc block and even let you lookup the adc driver.\n\nI\u0027ll try to find some time today to do some research how that works.  If I don\u0027t get to it, you should be able to see other instances of how this works.  For instance: every i2c device is place under the i2c bus that it\u0027s in.  That allows it to find the i2c bus to use.",
+      "revId": "bf4d88ea970669f428ae3f4b0beb73a7a9c129b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

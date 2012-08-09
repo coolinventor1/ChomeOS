@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3oE\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3pw\u003d",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3qE\u003d",
         "filename": "drivers/power/gpio-charger.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-09T18:20:34Z",
       "side": 1,
       "message": "This isn\u0027t correct use of a prefix (in this case at least).\n\nNaming is always tricky with device tree. It\u0027s probably best to just use the device name, and not having a property that encodes it.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3k0\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Are you referring to the top-level name in the device tree?",
+      "parentUuid": "AAAAPH//3qE\u003d",
       "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3lk\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3p8\u003d",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3p0\u003d",
         "filename": "drivers/power/gpio-charger.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-08-09T18:20:34Z",
       "side": 1,
       "message": "No need for this if you use an of_match_ptr() wrapper in the assignment below instead.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3lU\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3p0\u003d",
       "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3n0\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3po\u003d",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3o4\u003d",
         "filename": "drivers/power/gpio-charger.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2012-08-09T18:20:34Z",
       "side": 1,
       "message": "So, I would change this to:\n\nif (!pdev-\u003edev.platform_data)\n    gpio_of_read_pdata(pdev);\n\npdata \u003d pdev-\u003edev.platform_data;\n\n...",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3lI\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-09T19:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//3o4\u003d",
       "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//39Q\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-09T17:18:39Z",
+      "side": 1,
+      "message": "You should have a \u0027reg\u0027 to use for the ID.  That will effectively be the \"address\" of the thermistor in the adc \"bus\".",
+      "revId": "bf4d88ea970669f428ae3f4b0beb73a7a9c129b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//3+o\u003d",
         "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
         "patchSetId": 1

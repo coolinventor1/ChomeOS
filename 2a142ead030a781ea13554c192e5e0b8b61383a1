@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//4bE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-08-09T01:55:05Z",
+      "side": 1,
+      "message": "http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq\n\nChange the commit message to conform to the code changes.",
+      "revId": "2a142ead030a781ea13554c192e5e0b8b61383a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

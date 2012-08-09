@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//3nw\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-09T18:28:09Z",
+      "side": 1,
+      "message": "No.  These gpio\u0027s have no effect on power draw and the part is powered down separately.  Our use of \"regulator\" is really a misnomer; it\u0027s really just a convenient way for us to specify the gpio pins and delay value in the dt.",
+      "parentUuid": "AAAAPH//36M\u003d",
+      "revId": "c14b0e9e1b4cd418d5f239dd99b65d20fd638819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//36c\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-09T16:20:44Z",
       "side": 1,
       "message": "pr_debug? Also, indentation is off.",
+      "revId": "c14b0e9e1b4cd418d5f239dd99b65d20fd638819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3ns\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-09T18:28:09Z",
+      "side": 1,
+      "message": "gone",
+      "parentUuid": "AAAAPH//36c\u003d",
       "revId": "c14b0e9e1b4cd418d5f239dd99b65d20fd638819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

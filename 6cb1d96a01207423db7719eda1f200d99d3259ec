@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//3a0\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/gpio-charger.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T20:31:58Z",
+      "side": 1,
+      "message": "Prefix format like this is not common, I would instead call the property \"charger-type\".",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3bA\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/gpio-charger.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T20:31:58Z",
+      "side": 1,
+      "message": "No, can\u0027t assume a 1:1 correspondance here -- the kernel API is not stable on this but the device tree should be. So just take out that sentence for now.",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3a4\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T20:31:58Z",
+      "side": 1,
+      "message": "See comment on binding doc -- you should have either a switch statement here, or a small array you index into (check bounds!) to do the translation, to avoid future surprises.",
+      "revId": "6cb1d96a01207423db7719eda1f200d99d3259ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

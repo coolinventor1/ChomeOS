@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//3+s\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-09T15:11:56Z",
+      "side": 1,
+      "message": "chrome-os-partner:11688",
+      "revId": "bf4d88ea970669f428ae3f4b0beb73a7a9c129b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3+o\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-09T15:11:56Z",
+      "side": 1,
+      "message": "nit: why do you have a tab in here?",
+      "revId": "bf4d88ea970669f428ae3f4b0beb73a7a9c129b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

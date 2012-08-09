@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//3pw\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "Just have this function set the dev-\u003epdata member instead of returning it, that way the stub version becomes easier.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3qE\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "This isn\u0027t correct use of a prefix (in this case at least).\n\nNaming is always tricky with device tree. It\u0027s probably best to just use the device name, and not having a property that encodes it.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3p8\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "You can encode this as an integer instead, as long as you document it in the bindings document that you need to provide with this change.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3p0\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "No need for this if you use an of_match_ptr() wrapper in the assignment below instead.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3po\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "With the above suggestion to update the pdev-\u003epdata instead, you can make the function void and just convert it to an empty static inline.",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//3o4\u003d",
+        "filename": "drivers/power/gpio-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-09T18:20:34Z",
+      "side": 1,
+      "message": "So, I would change this to:\n\nif (!pdev-\u003edev.platform_data)\n    gpio_of_read_pdata(pdev);\n\npdata \u003d pdev-\u003edev.platform_data;\n\n...",
+      "revId": "1cacc02361c4755e1768ece6403943dd0b0365eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

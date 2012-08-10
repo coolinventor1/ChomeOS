@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//2qU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-10T16:35:03Z",
+      "side": 1,
+      "message": "Should be:\n\n CHROMIUM: config",
+      "revId": "27e1b6be74405de7949fef1f8541fa2ea53fa5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2qM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-10T16:35:03Z",
+      "side": 1,
+      "message": "Should also have:\n\n TEST\u003dMFC, Gscaler, and DRM HDMI still work.",
+      "revId": "27e1b6be74405de7949fef1f8541fa2ea53fa5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

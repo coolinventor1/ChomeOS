@@ -334,8 +334,11 @@ static inline void s3c24xx_i2c_stop(struct s3c24xx_i2c *i2c, int ret)
 
 	i2c->state = STATE_STOP;
 
-	s3c24xx_i2c_master_complete(i2c, ret);
-	s3c24xx_i2c_disable_irq(i2c);
+	/* For QUIRK_HDMIPHY, leave interrupts enabled to detect end of STOP */
+	if (!(i2c->quirks & QUIRK_HDMIPHY)) {
+		s3c24xx_i2c_master_complete(i2c, ret);
+		s3c24xx_i2c_disable_irq(i2c);
+	}
 }
 
 /* helper functions to determine the current state in the set of
@@ -389,7 +392,17 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 		break;
 
 	case STATE_STOP:
-		dev_err(i2c->dev, "%s: called in STATE_STOP\n", __func__);
+		/*
+		 * When a QUIRK_HDMIPHY i2c is done generating a STOP, it emits
+		 * another irq to be used for disabling the bus.
+		 */
+		if (i2c->quirks & QUIRK_HDMIPHY) {
+			s3c24xx_i2c_disable_bus(i2c);
+			s3c24xx_i2c_master_complete(i2c, ret);
+		} else {
+			dev_err(i2c->dev, "%s: called in STATE_STOP\n",
+				__func__);
+		}
 		s3c24xx_i2c_disable_irq(i2c);
 		break;
 

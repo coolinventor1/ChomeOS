@@ -346,20 +346,37 @@ struct kds_resource_set *kds_waitall(
 
 	if (!triggered)
 	{
-		long wait_res;
 		if (KDS_WAIT_BLOCKING == jiffies_timeout)
 		{
+			long wait_res;
 			wait_res = wait_event_interruptible(wake, rset->pending == 0);
+			/* wait_event_interruptible returns 0 on success and -ERESTARTSYS if interrupted. */
+			if (wait_res != 0)
+			{
+				/* use \a kds_resource_set_release to roll back */
+				kds_resource_set_release(&rset);
+				return ERR_PTR(wait_res);
+			}
 		}
-		else
-		{
-			wait_res = wait_event_interruptible_timeout(wake, rset->pending == 0, jiffies_timeout);
-		}
-		if ((wait_res == -ERESTARTSYS) || (wait_res == 0))
+		else if (0 == jiffies_timeout)
 		{
 			/* use \a kds_resource_set_release to roll back */
 			kds_resource_set_release(&rset);
-			return ERR_PTR(wait_res);
+			return ERR_PTR(0);
+		}
+		else
+		{
+			long wait_res;
+			wait_res = wait_event_interruptible_timeout(wake, rset->pending == 0, jiffies_timeout);
+			/* wait_event_interruptible_timeout returns 0 on timeout, -ERESTARTSYS if interrupted,
+			 * and remaining jiffies if the condition evaluated to true before the timeout elapsed.
+			 */
+			if ((wait_res == -ERESTARTSYS) || (wait_res == 0))
+			{
+				/* use \a kds_resource_set_release to roll back */
+				kds_resource_set_release(&rset);
+				return ERR_PTR(wait_res);
+			}
 		}
 	}
 	return rset;

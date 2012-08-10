@@ -148,17 +148,7 @@ static struct fb_videomode snow_fb_window[] = {
 		.xres           = 1366,
 		.yres           = 768,
 	},
-	[1] = { /* TV & LCD Connected */
-		.left_margin    = 83,
-		.right_margin   = 83,
-		.upper_margin   = 34,
-		.lower_margin   = 34,
-		.hsync_len      = 32,
-		.vsync_len      = 5,
-		.xres           = 1280,
-		.yres           = 720,
-	},
-	[2] = {
+	[1] = {
 		.xres		= -1,
 		.yres		= -1,
 	},

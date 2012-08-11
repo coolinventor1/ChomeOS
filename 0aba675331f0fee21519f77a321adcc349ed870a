@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//2GY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-11T02:51:26Z",
+      "side": 1,
+      "message": "IMHO, userspace should never have to use the undocumented, untracked, obscure object sysfs interface for any normal operation.  It is strictly for debugging - and should probably be moved to debugfs, like its \"RO\" sibling.\n\nHowever, upstream would probably say that sysfs entries should be generic and apply across a large range of related devices.",
+      "parentUuid": "AAAAPH//4lw\u003d",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2GE\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-11T02:51:26Z",
+      "side": 1,
+      "message": "I would prepend this patch with a new patch that traps writes to T9.0 here and updates data-\u003eT9_ctrl, and gets rid of the ctrl_valid stuff.",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//4lk\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 4
@@ -30,6 +65,58 @@
       "writtenOn": "2012-08-08T23:39:26Z",
       "side": 1,
       "message": "Using just 1/0 can save you the string manipulation code.",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2GU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-11T02:51:26Z",
+      "side": 1,
+      "message": "I agree with miletus, use something like reporting_on \u003d 1/0.\n\necho 1 \u003e reporting_on\ncat reporting_on\n\nI would check other drivers, something like this might already exist for other touchscreens that need to get notified to recalibrate themselves when their screen gets power cycled.",
+      "parentUuid": "AAAAPH//4lk\u003d",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2GA\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-11T02:51:26Z",
+      "side": 1,
+      "message": "A write to the \"object\" sysfs entry could have changed the actual T9 value out from under T9_ctrl.  See above.",
+      "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2F8\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-11T02:51:26Z",
+      "side": 1,
+      "message": "T9.0 is now manipulated in many different places in the driver.\nI recommend abstracting this into a a helper function, that handles the cached value (and optimized non-write).",
       "revId": "0aba675331f0fee21519f77a321adcc349ed870a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -386,8 +386,8 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 	switch (i2c->state) {
 
 	case STATE_IDLE:
-		dev_err(i2c->dev, "%s: called in STATE_IDLE\n", __func__);
-		goto out;
+		dev_dbg(i2c->dev, "IRQ: error i2c->state == IDLE\n");
+		break;
 
 	case STATE_STOP:
 		dev_err(i2c->dev, "%s: called in STATE_STOP\n", __func__);
@@ -531,7 +531,7 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 	tmp = readl(i2c->regs + S3C2410_IICCON);
 	tmp &= ~S3C2410_IICCON_IRQPEND;
 	writel(tmp, i2c->regs + S3C2410_IICCON);
- out:
+
 	return ret;
 }
 
@@ -544,7 +544,6 @@ static irqreturn_t s3c24xx_i2c_irq(int irqno, void *dev_id)
 {
 	struct s3c24xx_i2c *i2c = dev_id;
 	unsigned long status;
-	unsigned long tmp;
 
 	status = readl(i2c->regs + S3C2410_IICSTAT);
 
@@ -553,21 +552,10 @@ static irqreturn_t s3c24xx_i2c_irq(int irqno, void *dev_id)
 		dev_err(i2c->dev, "deal with arbitration loss\n");
 	}
 
-	if (i2c->state == STATE_IDLE) {
-		dev_dbg(i2c->dev, "IRQ: error i2c->state == IDLE\n");
-
-		tmp = readl(i2c->regs + S3C2410_IICCON);
-		tmp &= ~S3C2410_IICCON_IRQPEND;
-		writel(tmp, i2c->regs +  S3C2410_IICCON);
-		goto out;
-	}
-
 	/* pretty much this leaves us with the fact that we've
 	 * transmitted or received whatever byte we last sent */
-
 	i2c_s3c_irq_nextbyte(i2c, status);
 
- out:
 	return IRQ_HANDLED;
 }
 

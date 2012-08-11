@@ -128,7 +128,7 @@ MODULE_DEVICE_TABLE(of, s3c24xx_i2c_match);
 
 /*
  * If we have enabled arbitration on this bus, claim the i2c bus, using
- * the GPIO-based signalling protocol.
+ * the GPIO-based signaling protocol.
  */
 int s3c24xx_i2c_claim(struct s3c24xx_i2c *i2c)
 {
@@ -170,7 +170,7 @@ int s3c24xx_i2c_claim(struct s3c24xx_i2c *i2c)
 
 /*
  * If we have enabled arbitration on this bus, release the i2c bus, using
- * the GPIO-based signalling protocol.
+ * the GPIO-based signaling protocol.
  */
 void s3c24xx_i2c_release(struct s3c24xx_i2c *i2c)
 {
@@ -302,7 +302,7 @@ static void s3c24xx_i2c_message_start(struct s3c24xx_i2c *i2c,
 	if (msg->flags & I2C_M_REV_DIR_ADDR)
 		addr ^= 1;
 
-	/* todo - check for wether ack wanted or not */
+	/* todo - check for whether ack wanted or not */
 	s3c24xx_i2c_enable_ack(i2c);
 
 	iiccon = readl(i2c->regs + S3C2410_IICCON);
@@ -491,7 +491,7 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 
 	case STATE_READ:
 		/* we have a byte of data in the data register, do
-		 * something with it, and then work out wether we are
+		 * something with it, and then work out whether we are
 		 * going to do any more read/write
 		 */
 
@@ -527,7 +527,7 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 		break;
 	}
 
-	/* acknowlegde the IRQ and get back on with the work */
+	/* acknowledge the IRQ and get back on with the work */
 
  out_ack:
 	tmp = readl(i2c->regs + S3C2410_IICCON);
@@ -1011,11 +1011,11 @@ static int s3c24xx_i2c_init(struct s3c24xx_i2c *i2c)
 	struct s3c2410_platform_i2c *pdata;
 	unsigned int freq;
 
-	/* get the plafrom data */
+	/* get the platform data */
 
 	pdata = i2c->pdata;
 
-	/* inititalise the gpio */
+	/* initialise the gpio */
 
 	if (pdata->cfg_gpio)
 		pdata->cfg_gpio(to_platform_device(i2c->dev));
@@ -1051,7 +1051,7 @@ static int s3c24xx_i2c_init(struct s3c24xx_i2c *i2c)
 #ifdef CONFIG_OF
 /* s3c24xx_i2c_parse_dt
  *
- * Parse the device tree node and retreive the platform data.
+ * Parse the device tree node and retrieve the platform data.
 */
 
 static void

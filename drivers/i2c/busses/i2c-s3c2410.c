@@ -49,6 +49,9 @@
 #define QUIRK_STOP_IRQ		(1 << 1)
 #define QUIRK_NO_GPIO		(1 << 2)
 
+/* Max time to wait for STOP condition to complete (in ns) */
+#define S3C2410_STOP_TIMEOUT	1000000
+
 /* i2c controller state */
 enum s3c24xx_i2c_state {
 	STATE_IDLE,
@@ -603,9 +606,9 @@ static int s3c24xx_i2c_set_master(struct s3c24xx_i2c *i2c)
 static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 			      struct i2c_msg *msgs, int num)
 {
-	unsigned long iicstat, timeout;
-	int spins = 20;
+	unsigned long iicstat, xfer_timeout;
 	int ret;
+	ktime_t now, stop_timeout;
 
 	if (i2c->suspended)
 		return -EIO;
@@ -629,15 +632,15 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 	s3c24xx_i2c_enable_irq(i2c);
 	s3c24xx_i2c_message_start(i2c, msgs);
 
-	timeout = wait_event_timeout(i2c->wait, i2c->msg_num == 0, HZ * 5);
+	xfer_timeout = wait_event_timeout(i2c->wait, i2c->msg_num == 0, HZ * 5);
 
 	ret = i2c->msg_idx;
 
 	/* having these next two as dev_err() makes life very
 	* noisy when doing an i2cdetect */
 
-	if (timeout == 0)
-		dev_dbg(i2c->dev, "timeout\n");
+	if (xfer_timeout == 0)
+		dev_dbg(i2c->dev, "xfer timeout\n");
 	else if (ret != num)
 		dev_dbg(i2c->dev, "incomplete xfer (%d)\n", ret);
 
@@ -645,16 +648,15 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 
 	dev_dbg(i2c->dev, "waiting for bus idle\n");
 
-	/* first, try busy waiting briefly */
-	do {
-		cpu_relax();
-		iicstat = readl(i2c->regs + S3C2410_IICSTAT);
-	} while ((iicstat & S3C2410_IICSTAT_START) && --spins);
+	now = ktime_get();
+	stop_timeout = ktime_add_ns(now, S3C2410_STOP_TIMEOUT);
 
-	/* if that timed out sleep */
-	if (!spins) {
-		msleep(1);
+	iicstat = readl(i2c->regs + S3C2410_IICSTAT);
+	while ((iicstat & S3C2410_IICSTAT_START) &&
+	       now.tv64 < stop_timeout.tv64) {
+		usleep_range(5, 10);
 		iicstat = readl(i2c->regs + S3C2410_IICSTAT);
+		now = ktime_get();
 	}
 
 	if (iicstat & S3C2410_IICSTAT_START)

@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//2BQ\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-12T06:13:33Z",
+      "side": 1,
+      "message": "Trying to make sure I understand correctly...\n\nOn most busses it appears that \"wait until the stop condition takes effect\" means to poll means to poll the \"busy/start/stop\" bit in IICSTAT.  ...that\u0027s because this bit means \"are you busy\" on read, writing 0 means generate stop, and writing 1 means generate start.\n\n...so I\u0027d imagine that if you read the \"busy/start/stop\" bit just before sending the stop it would be 0 (not busy).  Then you write it to zero (send stop) in which case it would become 1 (busy).  ...then it would become 0 again (not busy).\n\nThat\u0027s right, I hope?\n\nYou\u0027re saying that on HDMI bus that you write it to zero (send stop) that it becomes busy and then never goes un-busy.  ...so the only way to \"wait until the stop condition takes effect\" is to use the undocumented interrupt that comes up when the stop condition takes effect.  At that point you know that the stop condition has been sent, so you turn off the bus (disable TX/RX, disable interrupts, turn off acks, and clear pending), then disable irqs again and clear pending again.\n\nNow you\u0027ll end up back in s3c24xx_i2c_doxfer() where you\u0027re going to wait for the bus to be not busy (which the code thinks means that the stop has gone through).  In our case we\u0027ve turned off the bus it\u0027s not busy.  Then we go through and disable the bus again (disable TX/RX, disable interrupts, turn off acks, and clear pending).\n\nWhew!  I hope I got all that right.\n\nWow, so we disable TX/RX/acks twice, disable interrupts three times, and clear pending three times.\n\n---\n\nAssuming I got the above all right, then your code sure seems like it should work.  ...but I\u0027d be a little tempted to see if we could make it more clear from this CL exactly that the only real problem is that the \"busy\" bit doesn\u0027t get unset after the stop goes through.  \n\nMaybe this would be clearer:\n* Keep your patch to s3c24xx_i2c_stop() exactly how it is.\n* In this code just remove the call to s3c24xx_i2c_disable_bus(i2c);  Everything else would be great.\n* In s3c24xx_i2c_doxfer() just skip the whole \"waiting for bus idle\" section for HDMI quirk.  From above (assuming that\u0027s right) the bus just doesn\u0027t go idle after stop on the HDMI phy and so we\u0027ve detected the stop another way.\n* In s3c24xx_i2c_doxfer() we\u0027ll disable the bus.  This will end up \"disabling\" interrupts/pending a 2nd time, but it doesn\u0027t hurt.\n\n---\n\nWhat do you think?",
+      "parentUuid": "AAAAPH//2EI\u003d",
+      "revId": "6ea5417d5ebd149dba038775817df057cb4afbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//2mg\u003d",
         "filename": "drivers/i2c/busses/i2c-s3c2410.c",
         "patchSetId": 2

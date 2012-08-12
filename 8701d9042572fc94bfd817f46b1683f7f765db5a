@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//2A8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-12T06:30:56Z",
+      "side": 1,
+      "message": "I wonder whether they all do, but we don\u0027t normally see it because we disable interrupts.",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2A4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-12T06:30:56Z",
+      "side": 1,
+      "message": "Makes it sound like the data sheet said to use the IRQ.  It doesn\u0027t (that I know of).  It just says to disable serial output.",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

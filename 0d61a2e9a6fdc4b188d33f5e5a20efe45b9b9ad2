@@ -16,6 +16,24 @@
       "revId": "0d61a2e9a6fdc4b188d33f5e5a20efe45b9b9ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//1mY\u003d",
+        "filename": "drivers/media/video/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T19:10:23Z",
+      "side": 1,
+      "message": "...or not.  It\u0027s just yelling at you because your help text is \u003c 4 lines long.  I think that\u0027s OK here.",
+      "parentUuid": "AAAAPH//1nU\u003d",
+      "revId": "0d61a2e9a6fdc4b188d33f5e5a20efe45b9b9ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

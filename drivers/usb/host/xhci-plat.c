@@ -139,6 +139,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
 		goto dealloc_usb2_hcd;
 	}
 
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
+
 	/*
 	 * Set the xHCI pointer before xhci_plat_setup() (aka hcd_driver.reset)
 	 * is called by usb_add_hcd().
@@ -153,6 +156,7 @@ static int xhci_plat_probe(struct platform_device *pdev)
 
 put_usb3_hcd:
 	usb_put_hcd(xhci->shared_hcd);
+	pm_runtime_disable(&pdev->dev);
 
 dealloc_usb2_hcd:
 	usb_remove_hcd(hcd);
@@ -171,6 +175,8 @@ static int xhci_plat_remove(struct platform_device *dev)
 	struct usb_hcd	*hcd = platform_get_drvdata(dev);
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 
+	pm_runtime_disable(&dev->dev);
+
 	usb_remove_hcd(xhci->shared_hcd);
 	usb_put_hcd(xhci->shared_hcd);
 
@@ -182,11 +188,37 @@ static int xhci_plat_remove(struct platform_device *dev)
 	return 0;
 }
 
+#ifdef CONFIG_USB_SUSPEND
+static int xhci_runtime_suspend(struct device *dev)
+{
+	dev_dbg(dev, "XHCI-plat: entering runtime suspend\n");
+
+	return 0;
+}
+
+static int xhci_runtime_resume(struct device *dev)
+{
+	dev_dbg(dev, "XHCI-plat: entering runtime resume\n");
+
+	pm_runtime_set_active(dev);
+
+	return 0;
+}
+
+static const struct dev_pm_ops xhci_pm_ops = {
+	.runtime_suspend	= xhci_runtime_suspend,
+	.runtime_resume		= xhci_runtime_resume,
+};
+#endif
+
 static struct platform_driver usb_xhci_driver = {
 	.probe	= xhci_plat_probe,
 	.remove	= xhci_plat_remove,
 	.driver	= {
 		.name = "xhci-hcd",
+#ifdef CONFIG_USB_SUSPEND
+		.pm = &xhci_pm_ops,
+#endif
 	},
 };
 MODULE_ALIAS("platform:xhci-hcd");

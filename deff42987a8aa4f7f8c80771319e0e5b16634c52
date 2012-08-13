@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//1XA\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-13T22:27:59Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, since the worst case is if the work function is running at this point. In this case, it will do one of two things:\n\n1) Fail the DPCD read and return\n2) Parse the error values and print a few values\n\nHowever, your point is valid, the work function could change to do something more intense. I will remove the _sync condition here since it\u0027s fine to do it asynchronously in the irq (just not duing suspend or module removal).",
+      "parentUuid": "AAAAPH//1XU\u003d",
+      "revId": "deff42987a8aa4f7f8c80771319e0e5b16634c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//1YQ\u003d",
         "filename": "drivers/video/exynos/exynos_dp_core.c",
         "patchSetId": 2

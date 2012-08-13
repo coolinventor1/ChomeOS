@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//1YQ\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-13T22:08:59Z",
+      "side": 1,
+      "message": "Sorry for the additional change here. I noticed a build warning, and when I dug in, realized that the work function takes work and converts to delayed_work.",
+      "revId": "deff42987a8aa4f7f8c80771319e0e5b16634c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

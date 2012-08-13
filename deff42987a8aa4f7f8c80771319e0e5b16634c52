@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPH//1XU\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T22:24:18Z",
+      "side": 1,
+      "message": "Are you sure you can do this from an interrupt handler?\n\nI\u0027m not 100% positive, but it seems sketchy to call something that seems like it could block.  Can you do some research and check?",
+      "revId": "deff42987a8aa4f7f8c80771319e0e5b16634c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//1YQ\u003d",
         "filename": "drivers/video/exynos/exynos_dp_core.c",
         "patchSetId": 2

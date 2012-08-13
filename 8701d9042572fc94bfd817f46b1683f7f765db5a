@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//1tI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T17:45:13Z",
+      "side": 1,
+      "message": "Ah, OK.\n\nBizarre that the HDMI port has this interrupt.  Maybe it\u0027s a happy side effect of whatever bugs makes this port so quirky.  Thanks for confirming.",
+      "parentUuid": "AAAAPH//1/Y\u003d",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//2A4\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "How about:\n\nAccording to the datasheet, QUIRK_HDMIPHY requires that Serial Output be explicitly disabled after waiting for the stop generation to complete.  This is slightly different than normal cases, where Serial Output disabling is not required.\n\nThrough experimentation, it was discovered that QUIRK_HDMIPHY hardware provides an (undocumented) extra irq at the end of the STOP generation, which we use to trigger the Serial Output disable.  Note that, the output must be disabled before clearing the IRQPEND flag to ensure that the \"START/STOP condition\" bit (I2CSTAT.5) is automatically cleared by hardware.",
       "parentUuid": "AAAAPH//2A4\u003d",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//1ss\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T17:45:13Z",
+      "side": 1,
+      "message": "...yup, sounds better.\n\nAs per discussion today, it appears that output doesn\u0027t need to be disabled prior to clearing the IRQPEND.  The \"stop bit\" IRQ will keep firing over and over again but we could potentially solve that by masking them and disabling interrupts (AKA run the code that we didn\u0027t run for HDMI in s3c24xx_i2c_stop()).",
+      "parentUuid": "AAAAPH//1/U\u003d",
       "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

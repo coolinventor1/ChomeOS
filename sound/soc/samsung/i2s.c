@@ -631,33 +631,82 @@ static int i2s_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
-/* We set constraints on the substream acc to the version of I2S */
-static int i2s_startup(struct snd_pcm_substream *substream,
-	  struct snd_soc_dai *dai)
+static void i2s_reg_save(struct snd_soc_dai *dai)
 {
+	struct i2s_dai *i2s = to_info(dai);
+
+	i2s->suspend_i2smod = readl(i2s->addr + I2SMOD);
+	i2s->suspend_i2scon = readl(i2s->addr + I2SCON);
+	i2s->suspend_i2spsr = readl(i2s->addr + I2SPSR);
+
+	dev_dbg(&i2s->pdev->dev, "Registers of I2S are saved\n");
+
+	return;
+}
+
+static void i2s_reg_restore(struct snd_soc_dai *dai)
+{
+	struct i2s_dai *i2s = to_info(dai);
+
+	writel(i2s->suspend_i2smod, i2s->addr + I2SMOD);
+	writel(i2s->suspend_i2scon, i2s->addr + I2SCON);
+	writel(i2s->suspend_i2spsr, i2s->addr + I2SPSR);
+
+	dev_dbg(&i2s->pdev->dev, "Registers of I2S are restored\n");
+
+	return;
+}
+
+static void pm_runtime_ctl(struct i2s_dai *i2s, bool enabled)
+{
+	struct platform_device *pdev = NULL;
+
+	pdev = is_secondary(i2s) ? i2s->pri_dai->pdev : i2s->pdev;
+	enabled ? pm_runtime_get_sync(&pdev->dev)
+		: pm_runtime_put_sync(&pdev->dev);
+}
+
+void i2s_enable(struct snd_soc_dai *dai)
+{
+	struct platform_device *pdev = NULL;
+	struct s3c_audio_pdata *i2s_pdata;
 	struct i2s_dai *i2s = to_info(dai);
 	struct i2s_dai *other = i2s->pri_dai ? : i2s->sec_dai;
 	unsigned long flags;
 
 	spin_lock_irqsave(&lock, flags);
 
-	i2s->mode |= DAI_OPENED;
+	/* Enforce set_sysclk in Master mode */
+	i2s->rclk_srcrate = 0;
 
+	pdev = is_secondary(i2s) ? i2s->pri_dai->pdev : i2s->pdev;
+	i2s_pdata = pdev->dev.platform_data;
+
+	if (!is_opened(other)) {
+		pm_runtime_ctl(i2s, true);
+
+		clk_enable(i2s->clk);
+		i2s_reg_restore(dai);
+
+		if (i2s_pdata->cfg_gpio && i2s_pdata->cfg_gpio(pdev))
+			dev_err(&pdev->dev, "Unable to configure gpio\n");
+
+		if (i2s->quirks & QUIRK_NEED_RSTCLR)
+			writel(CON_RSTCLR, i2s->addr + I2SCON);
+	}
+
+	i2s->mode |= DAI_OPENED;
 	if (is_manager(other))
 		i2s->mode &= ~DAI_MANAGER;
 	else
 		i2s->mode |= DAI_MANAGER;
 
-	/* Enforce set_sysclk in Master mode */
-	i2s->rclk_srcrate = 0;
-
 	spin_unlock_irqrestore(&lock, flags);
 
-	return 0;
+	return;
 }
 
-static void i2s_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+void i2s_disable(struct snd_soc_dai *dai)
 {
 	struct i2s_dai *i2s = to_info(dai);
 	struct i2s_dai *other = i2s->pri_dai ? : i2s->sec_dai;
@@ -675,12 +724,35 @@ static void i2s_shutdown(struct snd_pcm_substream *substream,
 	i2s->rfs = 0;
 	i2s->bfs = 0;
 
-	spin_unlock_irqrestore(&lock, flags);
-
-	/* Gate CDCLK by default */
-	if (!is_opened(other))
+	if (!is_opened(other)) {
+		/* Gate CDCLK by default */
 		i2s_set_sysclk(dai, SAMSUNG_I2S_CDCLK,
 				0, SND_SOC_CLOCK_IN);
+
+		i2s_reg_save(dai);
+		clk_disable(i2s->clk);
+
+		pm_runtime_ctl(i2s, false);
+	}
+
+	spin_unlock_irqrestore(&lock, flags);
+
+	return;
+}
+
+/* We set constraints on the substream acc to the version of I2S */
+static int i2s_startup(struct snd_pcm_substream *substream,
+	  struct snd_soc_dai *dai)
+{
+	i2s_enable(dai);
+
+	return 0;
+}
+
+static void i2s_shutdown(struct snd_pcm_substream *substream,
+	struct snd_soc_dai *dai)
+{
+	i2s_disable(dai);
 }
 
 static int config_setup(struct i2s_dai *i2s)
@@ -834,26 +906,16 @@ i2s_delay(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
 #ifdef CONFIG_PM
 static int i2s_suspend(struct snd_soc_dai *dai)
 {
-	struct i2s_dai *i2s = to_info(dai);
-
-	if (dai->active) {
-		i2s->suspend_i2smod = readl(i2s->addr + I2SMOD);
-		i2s->suspend_i2scon = readl(i2s->addr + I2SCON);
-		i2s->suspend_i2spsr = readl(i2s->addr + I2SPSR);
-	}
+	if (dai->active)
+		i2s_disable(dai);
 
 	return 0;
 }
 
 static int i2s_resume(struct snd_soc_dai *dai)
 {
-	struct i2s_dai *i2s = to_info(dai);
-
-	if (dai->active) {
-		writel(i2s->suspend_i2scon, i2s->addr + I2SCON);
-		writel(i2s->suspend_i2smod, i2s->addr + I2SMOD);
-		writel(i2s->suspend_i2spsr, i2s->addr + I2SPSR);
-	}
+	if (dai->active)
+		i2s_enable(dai);
 
 	return 0;
 }
@@ -862,35 +924,57 @@ static int i2s_resume(struct snd_soc_dai *dai)
 #define i2s_resume  NULL
 #endif
 
+#ifdef CONFIG_PM_RUNTIME
+static int i2s_runtime_suspend(struct device *dev)
+{
+	struct i2s_dai *i2s;
+	i2s = dev_get_drvdata(dev);
+
+	clk_disable(i2s->clk);
+
+	return 0;
+}
+
+static int i2s_runtime_resume(struct device *dev)
+{
+	struct i2s_dai *i2s;
+	i2s = dev_get_drvdata(dev);
+
+	clk_enable(i2s->clk);
+
+	return 0;
+}
+#endif /* CONFIG_PM_RUNTIME */
+
 static int samsung_i2s_dai_probe(struct snd_soc_dai *dai)
 {
 	struct i2s_dai *i2s = to_info(dai);
 	struct i2s_dai *other = i2s->pri_dai ? : i2s->sec_dai;
+	int ret;
 
 	if (other && other->clk) /* If this is probe on secondary */
 		goto probe_exit;
 
-	i2s->addr = ioremap(i2s->base, 0x100);
+	i2s->addr = ioremap(i2s->base, SZ_256);
 	if (i2s->addr == NULL) {
 		dev_err(&i2s->pdev->dev, "cannot ioremap registers\n");
-		return -ENXIO;
+		ret = -ENOMEM;
+		goto err1;
 	}
 
 	i2s->clk = clk_get(&i2s->pdev->dev, "iis");
 	if (IS_ERR(i2s->clk)) {
-		dev_err(&i2s->pdev->dev, "failed to get i2s_clock\n");
-		iounmap(i2s->addr);
-		return -ENOENT;
+		dev_err(&i2s->pdev->dev, "failed to get i2s clock\n");
+		ret = PTR_ERR(i2s->clk);
+		goto err2;
 	}
+
 	clk_enable(i2s->clk);
 
 	if (other) {
 		other->addr = i2s->addr;
 		other->clk = i2s->clk;
 	}
-
-	if (i2s->quirks & QUIRK_NEED_RSTCLR)
-		writel(CON_RSTCLR, i2s->addr + I2SCON);
 
 	if (i2s->quirks & QUIRK_SEC_DAI)
 		idma_reg_addr_init(i2s->addr,
@@ -912,6 +996,11 @@ probe_exit:
 				0, SND_SOC_CLOCK_IN);
 
 	return 0;
+err2:
+	iounmap(i2s->addr);
+err1:
+	return ret;
+
 }
 
 static int samsung_i2s_dai_remove(struct snd_soc_dai *dai)
@@ -1139,12 +1228,6 @@ static __devinit int samsung_i2s_probe(struct platform_device *pdev)
 		pri_dai->sec_dai = sec_dai;
 	}
 
-	if (i2s_pdata->cfg_gpio && i2s_pdata->cfg_gpio(pdev)) {
-		dev_err(&pdev->dev, "Unable to configure gpio\n");
-		ret = -EINVAL;
-		goto err;
-	}
-
 	snd_soc_register_dai(&pri_dai->pdev->dev, &pri_dai->i2s_dai_drv);
 
 	pm_runtime_enable(&pdev->dev);
@@ -1190,12 +1273,18 @@ static const struct of_device_id exynos_i2s_match[] = {
 MODULE_DEVICE_TABLE(of, exynos_i2s_match);
 #endif
 
+static const struct dev_pm_ops samsung_i2s_pm = {
+	SET_RUNTIME_PM_OPS(i2s_runtime_suspend,
+				i2s_runtime_resume, NULL)
+};
+
 static struct platform_driver samsung_i2s_driver = {
 	.probe  = samsung_i2s_probe,
 	.remove = __devexit_p(samsung_i2s_remove),
 	.driver = {
 		.name = "samsung-i2s",
 		.owner = THIS_MODULE,
+		.pm = &samsung_i2s_pm,
 		.of_match_table = of_match_ptr(exynos_i2s_match),
 	},
 };

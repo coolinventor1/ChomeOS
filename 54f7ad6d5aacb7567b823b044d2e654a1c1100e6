@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//14Q\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-13T15:25:11Z",
+      "side": 1,
+      "message": "Is this function needed with http://gerrit.chromium.org/gerrit/29990?  Both seem to be saving the EXYNOS_CLKSRC_AUDSS registers.",
+      "revId": "54f7ad6d5aacb7567b823b044d2e654a1c1100e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

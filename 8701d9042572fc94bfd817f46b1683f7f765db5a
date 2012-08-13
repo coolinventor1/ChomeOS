@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//1/Y\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-13T02:23:30Z",
+      "side": 1,
+      "message": "No, they do not.  I have tried running with irqs permanently enabled (which works just fine, btw), and the other i2c channels do NOT generate an IRQ upon STOP complete...\nIn fact, I wish they did - that would have been the best solution to the original \"polling loop too short while waiting for STOP\" bug.",
+      "parentUuid": "AAAAPH//2A8\u003d",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//2A4\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-12T06:30:56Z",
       "side": 1,
       "message": "Makes it sound like the data sheet said to use the IRQ.  It doesn\u0027t (that I know of).  It just says to disable serial output.",
+      "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//1/U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-13T02:23:30Z",
+      "side": 1,
+      "message": "How about:\n\nAccording to the datasheet, QUIRK_HDMIPHY requires that Serial Output be explicitly disabled after waiting for the stop generation to complete.  This is slightly different than normal cases, where Serial Output disabling is not required.\n\nThrough experimentation, it was discovered that QUIRK_HDMIPHY hardware provides an (undocumented) extra irq at the end of the STOP generation, which we use to trigger the Serial Output disable.  Note that, the output must be disabled before clearing the IRQPEND flag to ensure that the \"START/STOP condition\" bit (I2CSTAT.5) is automatically cleared by hardware.",
+      "parentUuid": "AAAAPH//2A4\u003d",
       "revId": "8701d9042572fc94bfd817f46b1683f7f765db5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

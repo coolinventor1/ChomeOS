@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//1ek\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T21:22:44Z",
+      "side": 1,
+      "message": "I would have expected a thread, not a \"delayed work\".  A good example might be sdio_irq_thread() (though you can use schedule_timeout_interruptible() and skip the \"set_current_state(TASK_RUNNING)\" I think).",
+      "revId": "701bdd0555149fd405010e03d8938e030be14a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//1dI\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-13T21:22:44Z",
+      "side": 1,
+      "message": "I\u0027d imagine that you\u0027d need to stop your thread / cancel your delayed work here (or wherever hotplug removal is handled)?\n\n...and probably need to handle the case that you\u0027re halfway through that?",
+      "revId": "701bdd0555149fd405010e03d8938e030be14a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

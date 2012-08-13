@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//1+I\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-13T16:45:02Z",
+      "side": 1,
+      "message": "\"if you read the \"busy/start/stop\" bit just before sending the stop it would be 0\" -- This is False.\nAFAICT, The bit stays 1 from beginning of START until end of STOP.\nIn addition, when the STOP completes, the mode bits, I2CSTAT.7:6 always get set to 0:0 (Slave/Receive) automatically.\n\n * On all busses, I2CSTAT.5\u003d0 starts the STOP generation.\n * On all busses, reading I2CSTAT.5 after clearing it will check if the bus is still \"busy\" (between START and STOP conditions).\n * On non-HDMI busses, the hardware will clear I2CSTAT.5 automatically, presumably when it has completed generating the STOP condition.\n * On HDMI-like busses, the hardware will NOT clear I2CSTAT.5 until driver software does: I2CSTAT.4 \u003d 0 /* disable Serial Output */\n\nI think I see where some of the confusion is coming from.\ns3c24xx_i2c_disable_bus() is doing more than we need in the ISR - we only need the fist half (I2CSTAT.4 \u003d 0 to disable serial output). I can break that out into its own function.\n\nIn addition, there is already a bit of redundant processing even without this patch, since both \"i2c_stop()\" and \"i2c_bus_disable()\" disable the IRQ, in the normal exit path.",
+      "parentUuid": "AAAAPH//2BQ\u003d",
+      "revId": "6ea5417d5ebd149dba038775817df057cb4afbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//2mg\u003d",
         "filename": "drivers/i2c/busses/i2c-s3c2410.c",
         "patchSetId": 2

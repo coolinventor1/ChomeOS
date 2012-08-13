@@ -56,6 +56,29 @@ static int dwc3_setup_vbus_gpio(struct platform_device *pdev)
 	return err;
 }
 
+static int switch_XusbXTI(struct device *dev, int on)
+{
+	int err = 0;
+	int gpio;
+
+	if (dev->of_node)
+		return 0;
+
+	gpio = of_get_named_gpio(dev->of_node,
+				"samsung,dwc3-phyclk-gpio", 0);
+	if (!gpio_is_valid(gpio))
+		return 0;
+
+	err = gpio_request(gpio, "dwc3_XusbXTI_clk_gpio");
+	if (err) {
+		dev_err(dev, "can't request dwc3 phyclk gpio %d\n", gpio);
+		return err;
+	}
+	gpio_set_value(gpio, on);
+
+	return err;
+}
+
 static u64 dwc3_exynos_dma_mask = DMA_BIT_MASK(32);
 
 static int __devinit dwc3_exynos_probe(struct platform_device *pdev)
@@ -180,14 +203,26 @@ static int __devexit dwc3_exynos_remove(struct platform_device *pdev)
 #ifdef CONFIG_USB_SUSPEND
 static int dwc3_exynos_runtime_suspend(struct device *dev)
 {
+	int err;
+
 	dev_dbg(dev, "DWC3-exynos: entering runtime suspend\n");
+
+	err = switch_XusbXTI(dev, 0);
+	if (err)
+		dev_err(dev, "Unable to switch off USB 3.0 PLL\n");
 
 	return 0;
 }
 
 static int dwc3_exynos_runtime_resume(struct device *dev)
 {
+	int err;
+
 	dev_dbg(dev, "DWC3-exynos: entering runtime resume\n");
+
+	err = switch_XusbXTI(dev, 1);
+	if (err)
+		dev_err(dev, "Unable to switch on USB 3.0 PLL\n");
 
 	pm_runtime_set_active(dev);
 

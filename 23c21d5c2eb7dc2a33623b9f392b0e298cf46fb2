@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//zxo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T23:40:49Z",
+      "side": 1,
+      "message": "Would be good to measure to see if the values I\u0027m getting make sense.",
+      "revId": "23c21d5c2eb7dc2a33623b9f392b0e298cf46fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zxw\u003d",
+        "filename": "drivers/staging/iio/adc/s3c_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T23:40:49Z",
+      "side": 1,
+      "message": "This is sorta a hack.  I didn\u0027t want to break all of the existing code using s3c_adc so I kept the whole concept of a \"client\" and just created a client for the iio code.\n\nThe whole client thing is a bit ugly, though.  Its main purpose appears to be to prioritize touchscreen stuff above other ADC events.  I think we could do that in a cleaner way.\n\nSpecifically if we get a timeout in s3c_adc_read() I think we\u0027d get into a weird state where the old client is still on the list of pending but we\u0027ve now exited this code.\n\nAlso note that this code doesn\u0027t handle the error result that the s3c_adc_read() can return.",
+      "revId": "23c21d5c2eb7dc2a33623b9f392b0e298cf46fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//0TU\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-14T18:01:29Z",
+      "side": 1,
+      "message": "On startup, this is called without i2s_reg_suspend ever being called.  This will clobber the values in the three registers.  Move this to the actual suspend/resume functions?",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//0Ws\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-14T18:01:29Z",
+      "side": 1,
+      "message": "Should this stay in probe?  I don\u0027t see a corresponding entry in i2s_disable and the registers configured would be restored in pm-gpio.c",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//0SM\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-14T18:01:29Z",
+      "side": 1,
+      "message": "I can\u0027t find documentation for what this quirk does and my copy of the Exynos docs has bit 31 (CON_RSTCLR \u003d 1\u003c\u003c31) marked as undefined so I don\u0027t know what this does.  plat-samsung/include/plat/audio.h doesn\u0027t define the quirks usage either.\n\nDoes it need to be run every resume?  Or only on initial setup?",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

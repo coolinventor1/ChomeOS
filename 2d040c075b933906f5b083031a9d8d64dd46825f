@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//z/E\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T22:02:33Z",
+      "side": 1,
+      "message": "This is in exynos5250.dtsi.  Is that not enough?",
+      "parentUuid": "AAAAPH//z/0\u003d",
+      "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z/g\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-14T21:56:10Z",
       "side": 1,
       "message": "thermistor@\u003cx\u003e\n\nvendor is irrelevant",
+      "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//z+w\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T22:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/g\u003d",
       "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//z+0\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T22:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/o\u003d",
+      "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z/s\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-08-14T21:56:10Z",
       "side": 1,
       "message": "This should probably be \"connected-positive\" or something like it, as a boolean property instead of an integer.",
+      "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//z+4\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T22:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/s\u003d",
       "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

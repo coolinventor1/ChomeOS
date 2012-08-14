@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//0OA\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T18:29:22Z",
+      "side": 1,
+      "message": "Just put the thermistors here directly?",
+      "revId": "b9b1fb648474fb59516664bed8287b2e2863d39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

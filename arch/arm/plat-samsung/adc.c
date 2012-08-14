@@ -27,6 +27,9 @@
 #include <plat/regs-adc.h>
 #include <plat/adc.h>
 
+/* S3C-ADC client handle to be exported for clients */
+struct s3c_adc_client *adc_client[MAX_ADC_CHANNELS];
+
 /* This driver is designed to control the usage of the ADC block between
  * the touchscreen and any other drivers that may need to use it, such as
  * the hwmon driver.
@@ -389,6 +392,50 @@ static enum s3c_cpu_type s3c_adc_get_cpu(struct platform_device *pdev)
 	return platform_get_device_id(pdev)->driver_data;
 }
 
+/* In case of FDT as we do not have an of_adc glue to register the clients
+ * Takes ADC channel number as parameter and returns the s3c_adc_client
+ * handle or NULL in case of failure.
+ */
+struct s3c_adc_client *get_s3c_adc_client(unsigned int channel)
+{
+	if (!adc_client[channel]) {
+		printk(KERN_DEBUG "no client at channel %d\n", channel);
+		return NULL;
+	}
+
+	return adc_client[channel];
+}
+
+/* ADC clients should define the clientX property in FDT
+ * where X go from 0, 1 till 7.
+ */
+static void add_client_to_adc(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	const __be32 *parp;
+	struct device_node *p;
+	unsigned int id;
+	char client_name[15];
+
+	for (id = 0; id < MAX_ADC_CHANNELS; id++) {
+		sprintf(client_name, "client%d", id);
+		parp = of_get_property(pdev->dev.of_node, client_name, NULL);
+		if (parp == NULL) {
+			dev_err(&pdev->dev, "No property for client%d\n", id);
+			continue;
+		}
+		p = of_find_node_by_phandle(be32_to_cpup(parp));
+		adc_client[id] = s3c_adc_register(pdev, NULL, NULL, 0);
+		if (IS_ERR(adc_client[id])) {
+			dev_err(&pdev->dev, "failed to add client%d to	\
+							s3c-adc\n", id);
+			continue;
+		}
+		dev_dbg(&pdev->dev, "client%d added to s3c-adc\n", id);
+	}
+#endif
+}
+
 static int s3c_adc_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -473,6 +520,7 @@ static int s3c_adc_probe(struct platform_device *pdev)
 
 	writel(tmp, adc->regs + S3C2410_ADCCON);
 
+	add_client_to_adc(pdev);
 	dev_info(dev, "attached adc driver\n");
 
 	platform_set_drvdata(pdev, adc);

@@ -15,6 +15,7 @@
 #define __ASM_PLAT_ADC_H __FILE__
 
 struct s3c_adc_client;
+#define MAX_ADC_CHANNELS	8
 
 extern int s3c_adc_start(struct s3c_adc_client *client,
 			 unsigned int channel, unsigned int nr_samples);
@@ -31,5 +32,7 @@ extern struct s3c_adc_client *
 			 unsigned int is_ts);
 
 extern void s3c_adc_release(struct s3c_adc_client *client);
+
+extern struct s3c_adc_client *get_s3c_adc_client(unsigned int channel);
 
 #endif /* __ASM_PLAT_ADC_H */

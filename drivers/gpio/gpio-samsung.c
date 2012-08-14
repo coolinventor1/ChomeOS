@@ -2637,10 +2637,13 @@ static struct samsung_gpio_chip exynos5_gpios_2[] = {
 			.label	= "GPE1",
 		},
 	}, {
+		.config	= &samsung_gpio_cfgs[3],
+		.irq_base = IRQ_EINT(16),
 		.chip	= {
 			.base	= EXYNOS5_GPF0(0),
 			.ngpio	= EXYNOS5_GPIO_F0_NR,
 			.label	= "GPF0",
+			.to_irq = samsung_gpiolib_to_irq,
 		},
 	}, {
 		.chip	= {

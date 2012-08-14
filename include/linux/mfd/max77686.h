@@ -81,6 +81,12 @@ enum max77686_ramp_rate {
 	MAX77686_RAMP_RATE_100MV,
 };
 
+enum max77686_opmode {
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_STANDBY,
+};
+
 struct max77686_regulator_data {
 	int id;
 	struct regulator_init_data *initdata;

@@ -34,6 +34,10 @@
 #include <linux/mfd/max77686.h>
 #include <linux/mfd/max77686-private.h>
 
+#define MAX77686_OPMODE_SHIFT 6
+#define MAX77686_OPMODE_BUCK234_SHIFT 4
+#define MAX77686_OPMODE_MASK 0x3
+
 struct max77686_data {
 	struct device *dev;
 	struct max77686_dev *iodev;
@@ -147,41 +151,130 @@ static int max77686_list_voltage(struct regulator_dev *rdev,
 	return val * max77686_get_voltage_unit(rid);
 }
 
+unsigned int max77686_opmode_reg[][3] = {
+	/* LDO1 ... LDO26 */
+	/* {NORMAL, LP, STANDBY} */
+	{0x3, 0x2, 0x0}, /* LDO1 */
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1}, /* LDO11 */
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0}, /* LDO21 */
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	{0x3, 0x2, 0x0},
+	/* BUCK1 ... BUCK9 */
+	{0x3, 0x0, 0x1}, /* BUCK1 */
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x2, 0x1},
+	{0x3, 0x0, 0x0},
+	{0x3, 0x0, 0x0},
+	{0x3, 0x0, 0x0},
+	{0x3, 0x0, 0x0},
+	{0x3, 0x0, 0x0},
+	/* 32KHZ */
+	{0x1, 0x0, 0x0},
+	{0x1, 0x0, 0x0},
+	{0x1, 0x0, 0x0},
+};
+
+unsigned int max77686_opmode[] = {
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_LP,
+	MAX77686_OPMODE_STANDBY,
+	MAX77686_OPMODE_STANDBY,
+	MAX77686_OPMODE_STANDBY,
+	MAX77686_OPMODE_STANDBY,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+	MAX77686_OPMODE_NORMAL,
+};
+
 static int max77686_get_enable_register(struct regulator_dev *rdev,
 					int *reg, int *mask, int *pattern)
 {
 	int rid = rdev_get_id(rdev);
+	int op_mode = max77686_opmode[rid];
+
+	if (rid >= ARRAY_SIZE(max77686_opmode_reg))
+		return -EINVAL;
+
+	printk("%s: rid=%d, mode=%d, size=%d val=%d\n",
+		__func__, rid, op_mode, ARRAY_SIZE(max77686_opmode_reg),
+		max77686_opmode_reg[rid][op_mode]);
+
+	if (max77686_opmode_reg[rid][op_mode] == 0x0)
+		WARN(1, "Not supported opmode\n");
 
 	switch (rid) {
 	case MAX77686_LDO1...MAX77686_LDO26:
 		*reg = MAX77686_REG_LDO1CTRL1 + (rid - MAX77686_LDO1);
-		*mask = 0xC0;
-		*pattern = 0xC0;
+		*mask = MAX77686_OPMODE_MASK << MAX77686_OPMODE_SHIFT;
+		*pattern = max77686_opmode_reg[rid][op_mode] << MAX77686_OPMODE_SHIFT;
 		break;
 	case MAX77686_BUCK1:
 		*reg = MAX77686_REG_BUCK1CTRL;
-		*mask = 0x03;
-		*pattern = 0x03;
+		*mask = MAX77686_OPMODE_MASK;
+		*pattern = max77686_opmode_reg[rid][op_mode];
 		break;
 	case MAX77686_BUCK2:
-		*reg = MAX77686_REG_BUCK2CTRL1;
-		*mask = 0x30;
-		*pattern = 0x10;
-		break;
 	case MAX77686_BUCK3:
-		*reg = MAX77686_REG_BUCK3CTRL1;
-		*mask = 0x30;
-		*pattern = 0x10;
-		break;
 	case MAX77686_BUCK4:
-		*reg = MAX77686_REG_BUCK4CTRL1;
-		*mask = 0x30;
-		*pattern = 0x10;
+		*reg = MAX77686_REG_BUCK2CTRL1 + (rid - MAX77686_BUCK2) * 10;
+		*mask = MAX77686_OPMODE_MASK << MAX77686_OPMODE_BUCK234_SHIFT;
+		*pattern = max77686_opmode_reg[rid][op_mode] << MAX77686_OPMODE_BUCK234_SHIFT;
 		break;
 	case MAX77686_BUCK5...MAX77686_BUCK9:
 		*reg = MAX77686_REG_BUCK5CTRL + (rid - MAX77686_BUCK5) * 2;
-		*mask = 0x03;
-		*pattern = 0x03;
+		*mask = MAX77686_OPMODE_MASK;
+		*pattern = max77686_opmode_reg[rid][op_mode];
 		break;
 	case MAX77686_EN32KHZ_AP...MAX77686_P32KH:
 		*reg = MAX77686_REG_32KHZ_;
@@ -204,12 +297,18 @@ static int max77686_reg_is_enabled(struct regulator_dev *rdev)
 	u8 val;
 
 	ret = max77686_get_enable_register(rdev, &reg, &mask, &pattern);
-	if (ret)
+	if (ret == -EINVAL)
+		return 1; /* "not controllable" */
+	else if (ret)
 		return ret;
 
 	ret = max77686_read_reg(i2c, reg, &val);
 	if (ret)
 		return ret;
+
+	printk("%s: id=%d, ret=%d, val=%x, mask=%x, pattern=%x\n",
+		__func__, rdev_get_id(rdev), (val & mask) == pattern,
+		val, mask, pattern);
 
 	return (val & mask) == pattern;
 }

@@ -64,4 +64,11 @@
 		samsung,mic-det-gpios = <&gpx2 0 2 0x10000 0>;
 		samsung,hp-det-gpios = <&gpx2 2 2 0 0>;
 	};
+
+	adc@12D10000 {
+		client3 = <&ncp_0>;
+		client4 = <&ncp_1>;
+		client5 = <&ncp_2>;
+		client6 = <&ncp_3>;
+	};
 };

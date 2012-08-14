@@ -64,4 +64,42 @@
 		samsung,mic-det-gpios = <&gpx2 0 2 0x10000 0>;
 		samsung,hp-det-gpios = <&gpx2 2 2 0 0>;
 	};
+
+	adc@12D10000 {
+		ntc-thermistor@3 {
+			compatible = "ntc,ncp15wb473";
+			reg = <3>;
+			pullup_uV = <1800000>;
+			pullup_ohm = <47000>;
+			pulldown_ohm = <0>;
+			connect	= <1>;
+		};
+
+		ntc-thermistor@4 {
+			compatible = "ntc,ncp15wb473";
+			reg = <4>;
+			pullup_uV = <1800000>;
+			pullup_ohm = <47000>;
+			pulldown_ohm = <0>;
+			connect	= <1>;
+		};
+
+		ntc-thermistor@5 {
+			compatible = "ntc,ncp15wb473";
+			reg = <5>;
+			pullup_uV = <1800000>;
+			pullup_ohm = <47000>;
+			pulldown_ohm = <0>;
+			connect	= <1>;
+		};
+
+		ntc-thermistor@6 {
+			compatible = "ntc,ncp15wb473";
+			reg = <6>;
+			pullup_uV = <1800000>;
+			pullup_ohm = <47000>;
+			pulldown_ohm = <0>;
+			connect	= <1>;
+		};
+	};
 };

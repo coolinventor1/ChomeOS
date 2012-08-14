@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//z+I\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-14T22:03:45Z",
+      "side": 1,
+      "message": "Ah, yes.",
+      "parentUuid": "AAAAPH//z/E\u003d",
+      "revId": "2d040c075b933906f5b083031a9d8d64dd46825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z/g\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
         "patchSetId": 1

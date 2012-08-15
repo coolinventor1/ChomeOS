@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//zuA\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-15T00:10:06Z",
+      "side": 1,
+      "message": "Why do we have pullups enabled on something that we\u0027re driving as an output?",
+      "revId": "b1a1a1f1fb30bf31cef6985887870f29eea72317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zts\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-15T00:10:06Z",
+      "side": 1,
+      "message": "nit: no upper case in this function name",
+      "revId": "b1a1a1f1fb30bf31cef6985887870f29eea72317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//ztY\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-15T00:10:06Z",
+      "side": 1,
+      "message": "Should of_get_named_gpio and do a request once at probe time and store in a structure.  Requesting over and over again is bad.\n\nI would have expected that you saw that dev_err() down there a lot (like every time this function is called) since the request should fail every time after the first.  If not then your code is likely not running (or I messed up in my analysis).\n\nDid you test this?",
+      "revId": "b1a1a1f1fb30bf31cef6985887870f29eea72317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

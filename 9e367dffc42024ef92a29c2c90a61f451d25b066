@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//zMo\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-15T16:34:20Z",
+      "side": 1,
+      "message": "This was described in the original CL as:\n* pcs_tx_deemph_3p5db [5:0] --\u003e This static value sets the Tx driver de-emphasis value.\n\nNot that I know what that means, but some google searches indicate that it\u0027s related to reducing jitter (right?).  Is that still needed now that we\u0027ve back on the external PLL?",
+      "parentUuid": "AAAAPH//zn8\u003d",
+      "revId": "9e367dffc42024ef92a29c2c90a61f451d25b066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//zn4\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-15T01:41:14Z",
       "side": 1,
       "message": "Net net of this CL and past one \u003chttps://gerrit.chromium.org/gerrit/#/c/27363/\u003e is:\n\n 0x08000000 \u003d\u003e 0x08000040",
+      "revId": "9e367dffc42024ef92a29c2c90a61f451d25b066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zMs\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-15T16:34:20Z",
+      "side": 1,
+      "message": "Based on experimental evidence, this was the one that fixed chrome-os-partner:8634",
+      "parentUuid": "AAAAPH//zn4\u003d",
       "revId": "9e367dffc42024ef92a29c2c90a61f451d25b066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,23 @@
       "revId": "848b771b478214c97a3f88ab5ad76ebb09635f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yOI\u003d",
+        "filename": "drivers/cpufreq/exynos5250-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:55:06Z",
+      "side": 1,
+      "message": "What is the lot id? And what is \"special\" about the special table. The name is poorly chosen, it\u0027s not self-describing.",
+      "revId": "848b771b478214c97a3f88ab5ad76ebb09635f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

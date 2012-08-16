@@ -157,52 +157,60 @@ static u32 exynos_usb_phy_set_clock(struct platform_device *pdev)
 	return refclk_freq;
 }
 
-static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev)
+static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev, bool use_ext_clk)
 {
 	u32 reg, refclk;
 
-	refclk = exynos_usb_phy_set_clock(pdev);
-	reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(3) |
-	      EXYNOS_USB3_PHYCLKRST_FSEL(refclk);
+	if (!use_ext_clk) {
+		refclk = exynos_usb_phy_set_clock(pdev);
+		reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(3) |
+		      EXYNOS_USB3_PHYCLKRST_FSEL(refclk);
 
-	switch (refclk) {
-	case EXYNOS5_CLKSEL_50M:
-		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
-			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
-		break;
-	case EXYNOS5_CLKSEL_20M:
-		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x7d) |
-			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
-		break;
-	case EXYNOS5_CLKSEL_19200K:
-		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
-			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
-		break;
-	case EXYNOS5_CLKSEL_24M:
-	default:
-		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x68) |
-			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
-		break;
+		switch (refclk) {
+		case EXYNOS5_CLKSEL_50M:
+			reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
+				EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
+			break;
+		case EXYNOS5_CLKSEL_20M:
+			reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x7d) |
+				EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
+			break;
+		case EXYNOS5_CLKSEL_19200K:
+			reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
+				EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
+			break;
+		case EXYNOS5_CLKSEL_24M:
+		default:
+			reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x68) |
+				EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x88));
+			break;
+		}
+	} else {
+			/* HS PLL uses ref_pad_clk{p,m} or ref_alt_clk_{p,m}
+			 * as reference */
+		reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(2) |
+			/* 0x27-100MHz, 0x2a-24MHz, 0x31-20MHz, 0x38-19.2MHz */
+			EXYNOS_USB3_PHYCLKRST_FSEL(0x27) |
+			/* 0x19-100MHz, 0x68-24MHz, 0x7d-20Mhz */
+			EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x19);
 	}
 
 	return reg;
 }
 
-static int exynos5_usb_phy30_init(struct platform_device *pdev)
+int exynos5_dwc_switch_phyclk(struct platform_device *pdev, bool use_ext_clk)
 {
-	int ret;
 	u32 reg;
-	bool use_ext_clk = true;
-
-	ret = exynos_usb_phy_clock_enable(pdev);
-	if (ret)
-		return ret;
+	int ret;
 
 	exynos_usb_phy_control(USB_PHY0, PHY_ENABLE);
 
 	/* Reset USB 3.0 PHY */
 	writel(0x00000000, EXYNOS_USB3_PHYREG0);
-	writel(0x24d4e6e4, EXYNOS_USB3_PHYPARAM0);
+	reg = 0x24d4e6e4;
+	if (use_ext_clk)
+		reg |= (0x1 << 31);
+	writel(reg, EXYNOS_USB3_PHYPARAM0);
 	writel(0x03fff81c, EXYNOS_USB3_PHYPARAM1);
 	writel(0x00000000, EXYNOS_USB3_PHYRESUME);
 
@@ -219,7 +227,63 @@ static int exynos5_usb_phy30_init(struct platform_device *pdev)
 	/* UTMI Power Control */
 	writel(EXYNOS_USB3_PHYUTMI_OTGDISABLE, EXYNOS_USB3_PHYUTMI);
 
-	reg = exynos_usb_phy30_set_clock(pdev);
+	reg = exynos_usb_phy30_set_clock(pdev, use_ext_clk);
+
+	reg |= EXYNOS_USB3_PHYCLKRST_PORTRESET |
+		/* Digital power supply in normal operating mode */
+		EXYNOS_USB3_PHYCLKRST_RETENABLEN |
+		/* Enable ref clock for SS function */
+		EXYNOS_USB3_PHYCLKRST_REF_SSP_EN |
+		/* Enable spread spectrum */
+		EXYNOS_USB3_PHYCLKRST_SSC_EN |
+		/* Power down HS Bias and PLL blocks in suspend mode */
+		EXYNOS_USB3_PHYCLKRST_COMMONONN;
+
+	writel(reg, EXYNOS_USB3_PHYCLKRST);
+
+	udelay(10);
+
+	reg &= ~(EXYNOS_USB3_PHYCLKRST_PORTRESET);
+	writel(reg, EXYNOS_USB3_PHYCLKRST);
+
+	return 0;
+}
+
+static int exynos5_usb_phy30_init(struct platform_device *pdev)
+{
+	int ret;
+	u32 reg;
+	bool use_ext_clk = false;
+
+	ret = exynos_usb_phy_clock_enable(pdev);
+	if (ret)
+		return ret;
+
+	exynos_usb_phy_control(USB_PHY0, PHY_ENABLE);
+
+	/* Reset USB 3.0 PHY */
+	writel(0x00000000, EXYNOS_USB3_PHYREG0);
+	reg = 0x24d4e6e4;
+	if (use_ext_clk)
+		reg |= (0x1 << 31);
+	writel(reg, EXYNOS_USB3_PHYPARAM0);
+	writel(0x03fff81c, EXYNOS_USB3_PHYPARAM1);
+	writel(0x00000000, EXYNOS_USB3_PHYRESUME);
+
+	/* Setting the Frame length Adj value[6:1] to default 0x20 */
+	writel(0x08000040, EXYNOS_USB3_LINKSYSTEM);
+	writel(0x00000004, EXYNOS_USB3_PHYBATCHG);
+
+	/* PHYTEST POWERDOWN Control */
+	reg = readl(EXYNOS_USB3_PHYTEST);
+	reg &= ~(EXYNOS_USB3_PHYTEST_POWERDOWN_SSP |
+		EXYNOS_USB3_PHYTEST_POWERDOWN_HSP);
+	writel(reg, EXYNOS_USB3_PHYTEST);
+
+	/* UTMI Power Control */
+	writel(EXYNOS_USB3_PHYUTMI_OTGDISABLE, EXYNOS_USB3_PHYUTMI);
+
+	reg = exynos_usb_phy30_set_clock(pdev, use_ext_clk);
 
 	reg |= EXYNOS_USB3_PHYCLKRST_PORTRESET |
 		/* Digital power supply in normal operating mode */
@@ -486,6 +550,7 @@ static int exynos4_usb_phy1_exit(struct platform_device *pdev)
 
 int s5p_usb_phy_init(struct platform_device *pdev, int type)
 {
+	dev_info(&pdev->dev, "%s\n", __func__);
 	if (type == S5P_USB_PHY_HOST) {
 		if (soc_is_exynos5250())
 			return exynos5_usb_phy20_init(pdev);
@@ -502,6 +567,7 @@ int s5p_usb_phy_init(struct platform_device *pdev, int type)
 
 int s5p_usb_phy_exit(struct platform_device *pdev, int type)
 {
+	dev_info(&pdev->dev, "%s\n", __func__);
 	if (type == S5P_USB_PHY_HOST) {
 		if (soc_is_exynos5250())
 			return exynos5_usb_phy20_exit(pdev);

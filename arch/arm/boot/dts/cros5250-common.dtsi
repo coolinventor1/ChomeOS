@@ -400,6 +400,7 @@
 
 	xhci {
 		samsung,vbus-gpio = <&gpx2 7 1 3 3>;
+		samsung,phyclk-gpio = <&gpy1 1 1 3 3>;
 	};
 
 	fixed-regulator {

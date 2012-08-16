@@ -479,9 +479,11 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 	if (of_get_property(node, "tx-fifo-resize", NULL))
 		dwc->needs_fifo_resize = true;
 
+	ret = pm_runtime_set_active(dev);//
+	WARN_ON(ret);//
 	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
-	pm_runtime_forbid(dev);
+//	pm_runtime_get_sync(dev);
+//	pm_runtime_forbid(dev);
 
 	ret = dwc3_core_init(dwc);
 	if (ret) {
@@ -535,7 +537,7 @@ static int __devinit dwc3_probe(struct platform_device *pdev)
 		goto err2;
 	}
 
-	pm_runtime_allow(dev);
+	pm_runtime_allow(dev); //
 
 	return 0;
 
@@ -558,6 +560,7 @@ err2:
 
 err1:
 	dwc3_core_exit(dwc);
+	pm_runtime_disable(&pdev->dev);
 
 	return ret;
 }
@@ -569,7 +572,7 @@ static int __devexit dwc3_remove(struct platform_device *pdev)
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 
-	pm_runtime_put(&pdev->dev);
+//	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
 
 	dwc3_debugfs_exit(dwc);
@@ -595,11 +598,42 @@ static int __devexit dwc3_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_USB_SUSPEND
+static int dwc3_core_runtime_suspend(struct device *dev)
+{
+	dev_info(dev, "entering runtime suspend\n");
+
+//	pm_runtime_set_suspended(dev);
+
+	return 0;
+}
+
+static int dwc3_core_runtime_resume(struct device *dev)
+{
+	int ret;
+
+	dev_info(dev, "entering runtime resume\n");
+
+	ret = pm_runtime_set_active(dev);
+	WARN_ON(ret);
+
+	return 0;
+}
+
+static const struct dev_pm_ops dwc3_core_pm_ops = {
+	.runtime_suspend	= dwc3_core_runtime_suspend,
+	.runtime_resume		= dwc3_core_runtime_resume,
+};
+#endif
+
 static struct platform_driver dwc3_driver = {
 	.probe		= dwc3_probe,
 	.remove		= __devexit_p(dwc3_remove),
 	.driver		= {
 		.name	= "dwc3",
+#ifdef CONFIG_USB_SUSPEND
+		.pm = &dwc3_core_pm_ops,
+#endif
 	},
 };
 

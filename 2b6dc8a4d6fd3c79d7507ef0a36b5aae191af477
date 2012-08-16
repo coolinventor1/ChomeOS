@@ -86,6 +86,24 @@
       "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//xmM\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-16T19:07:34Z",
+      "side": 1,
+      "message": "I\u0027m looking at Revision 1.00 dated July 2012.\n\nOn page 36-18, section 36.7.1.1 the I2SCON register is described.  It lists bits 20:31 as reserved.\n\nIt also looks like in your new CL the value is no longer written to the I2SCON on resume?  WIth the changes you probably want to update your commit message (gpio configuration is unchanged now)",
+      "parentUuid": "AAAAPH//yRo\u003d",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

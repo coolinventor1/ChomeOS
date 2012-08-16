@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//yQ0\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1001379
+      },
+      "writtenOn": "2012-08-16T04:44:18Z",
+      "side": 1,
+      "message": "Actuvally to support suspend to resume only saving the Audio sub system clocks and setting the software reset control bit are enough. This we can keep in probe itself.",
+      "parentUuid": "AAAAPH//0Ws\u003d",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//0SM\u003d",
         "filename": "sound/soc/samsung/i2s.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2012-08-14T18:01:29Z",
       "side": 1,
       "message": "I can\u0027t find documentation for what this quirk does and my copy of the Exynos docs has bit 31 (CON_RSTCLR \u003d 1\u003c\u003c31) marked as undefined so I don\u0027t know what this does.  plat-samsung/include/plat/audio.h doesn\u0027t define the quirks usage either.\n\nDoes it need to be run every resume?  Or only on initial setup?",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yRo\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1001379
+      },
+      "writtenOn": "2012-08-16T04:44:18Z",
+      "side": 1,
+      "message": "All revisions of 5250 User Manuals I had showing this bit as software reset control bit.\r\n\r\nSet this to 1 after I2S clock is stable.\r\n0 \u003d Resets I2S module (default)\r\n1 \u003d Reverses I2S module reset\r\nBefore reading SFR of I2S, set this bit.\r\n\r\nI think this bit is undefined in older platforms. So this quirk is introduced to support older platforms. This bit also required to set after every resume.",
+      "parentUuid": "AAAAPH//0SM\u003d",
       "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -40,6 +40,7 @@ struct max77686_data {
 	int num_regulators;
 	struct regulator_dev **rdev;
 	int ramp_delay;		/* index of ramp_delay */
+	int *current_val;	/* current regulator setting, -1 if unknown */
 
 	/*GPIO-DVS feature is not enabled with the
 	 *current version of MAX77686 driver.*/
@@ -352,10 +353,16 @@ static int max77686_set_voltage(struct regulator_dev *rdev,
 	if (ret)
 		return ret;
 
-	max77686_read_reg(i2c, reg, &org);
-	org = (org & mask) >> shift;
+	org = max77686->current_val[rid];
+	if (org == -1) {
+		ret = max77686_read_reg(i2c, reg, &org);
+		if (ret)
+			return ret;
+		org = (org & mask) >> shift;
+	}
 
 	ret = max77686_update_reg(i2c, reg, i << shift, mask << shift);
+	max77686->current_val[rid] = (ret) ? -1 : i;
 	*selector = i;
 
 	if (rid == MAX77686_BUCK2 || rid == MAX77686_BUCK3 ||
@@ -566,6 +573,14 @@ static __devinit int max77686_pmic_probe(struct platform_device *pdev)
 	max77686->dev = &pdev->dev;
 	max77686->iodev = iodev;
 	max77686->num_regulators = pdata->num_regulators;
+	max77686->current_val = kcalloc(pdata->num_regulators,
+					sizeof(*max77686->current_val),
+					GFP_KERNEL);
+	if (!max77686->current_val) {
+		kfree(max77686->rdev);
+		kfree(max77686);
+		return -ENOMEM;
+	}
 
 	if (pdata->ramp_delay) {
 		max77686->ramp_delay = pdata->ramp_delay;
@@ -602,6 +617,8 @@ static __devinit int max77686_pmic_probe(struct platform_device *pdev)
 			rdev[i] = NULL;
 			goto err;
 		}
+
+		max77686->current_val[i] = -1;
 	}
 
 	return 0;
@@ -610,6 +627,7 @@ static __devinit int max77686_pmic_probe(struct platform_device *pdev)
 		if (rdev[i])
 			regulator_unregister(rdev[i]);
 
+	kfree(max77686->current_val);
 	kfree(max77686->rdev);
 	kfree(max77686);
 
@@ -626,6 +644,7 @@ static int __devexit max77686_pmic_remove(struct platform_device *pdev)
 		if (rdev[i])
 			regulator_unregister(rdev[i]);
 
+	kfree(max77686->current_val);
 	kfree(max77686->rdev);
 	kfree(max77686);
 

@@ -13,6 +13,8 @@
 #include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/io.h>
+#include <linux/of.h>
+#include <linux/of_gpio.h>
 #include <linux/platform_device.h>
 #include <mach/regs-pmu.h>
 #include <mach/regs-usb-phy.h>
@@ -55,6 +57,7 @@ static int exynos5_usb_host_phy20_is_on(void)
 	return (readl(EXYNOS5_PHY_HOST_CTRL0) & HOST_CTRL0_PHYSWRSTALL) ? 0 : 1;
 }
 
+/* TODO: Shouldn't there be a disable? */
 static int exynos_usb_phy_clock_enable(struct platform_device *pdev)
 {
 	int err;
@@ -157,11 +160,17 @@ static u32 exynos_usb_phy_set_clock(struct platform_device *pdev)
 	return refclk_freq;
 }
 
-static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev)
+/*
+ * Sets the phy clk as EXTREFCLK (XXTI)
+ * which is internal clock form clock core.
+ */
+static u32 exynos_usb_phy30_set_clock_int(struct platform_device *pdev)
 {
-	u32 reg, refclk;
+	u32 reg;
+	u32 refclk;
 
 	refclk = exynos_usb_phy_set_clock(pdev);
+
 	reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(3) |
 	      EXYNOS_USB3_PHYCLKRST_FSEL(refclk);
 
@@ -172,7 +181,7 @@ static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev)
 		break;
 	case EXYNOS5_CLKSEL_20M:
 		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x7d) |
-			EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
+		EXYNOS_USB3_PHYCLKRST_SSC_REF_CLK_SEL(0x00));
 		break;
 	case EXYNOS5_CLKSEL_19200K:
 		reg |= (EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x02) |
@@ -188,22 +197,46 @@ static u32 exynos_usb_phy30_set_clock(struct platform_device *pdev)
 	return reg;
 }
 
-static int exynos5_usb_phy30_init(struct platform_device *pdev)
+/*
+ * Sets the phy clk as ref_pad_clk (XusbXTI)
+ * which is clock from external PLL.
+ */
+static u32 exynos_usb_phy30_set_clock_ext(struct platform_device *pdev)
+{
+	u32 reg;
+
+	      /* HS PLL uses ref_pad_clk{p,m} or ref_alt_clk_{p,m}
+	       * as reference */
+	reg = EXYNOS_USB3_PHYCLKRST_REFCLKSEL(2) |
+		/* 0x27-100MHz, 0x2a-24MHz, 0x31-20MHz, 0x38-19.2MHz */
+		EXYNOS_USB3_PHYCLKRST_FSEL(0x27) |
+		/* 0x19-100MHz, 0x68-24MHz, 0x7d-20Mhz */
+		EXYNOS_USB3_PHYCLKRST_MPLL_MULTIPLIER(0x19);
+
+	return reg;
+}
+
+static int _exynos5_usb_phy30_init(struct platform_device *pdev,
+						bool use_ext_clk)
 {
 	int ret;
 	u32 reg;
-	bool use_ext_clk = true;
-
-	ret = exynos_usb_phy_clock_enable(pdev);
-	if (ret)
-		return ret;
 
 	exynos_usb_phy_control(USB_PHY0, PHY_ENABLE);
 
 	/* Reset USB 3.0 PHY */
 	writel(0x00000000, EXYNOS_USB3_PHYREG0);
-	writel(0x24d4e6e4, EXYNOS_USB3_PHYPARAM0);
+
+	reg = 0x24d4e6e4;
+	if (use_ext_clk)
+		reg |= (0x1 << 31);
+	writel(reg, EXYNOS_USB3_PHYPARAM0);
+
+	/*
+	 * Adjust the Tx driver de-emphasis value [5:0] based on the clock.
+	 */
 	writel(0x03fff81c, EXYNOS_USB3_PHYPARAM1);
+
 	writel(0x00000000, EXYNOS_USB3_PHYRESUME);
 
 	/* Setting the Frame length Adj value[6:1] to default 0x20 */
@@ -219,7 +252,13 @@ static int exynos5_usb_phy30_init(struct platform_device *pdev)
 	/* UTMI Power Control */
 	writel(EXYNOS_USB3_PHYUTMI_OTGDISABLE, EXYNOS_USB3_PHYUTMI);
 
-	reg = exynos_usb_phy30_set_clock(pdev);
+	if (use_ext_clk) {
+		/* Use XusbXTI PLL clock as refclk for phy */
+		reg = exynos_usb_phy30_set_clock_ext(pdev);
+	} else {
+		/* Use XXTI core clock as refclk for phy */
+		reg = exynos_usb_phy30_set_clock_int(pdev);
+	}
 
 	reg |= EXYNOS_USB3_PHYCLKRST_PORTRESET |
 		/* Digital power supply in normal operating mode */
@@ -239,6 +278,52 @@ static int exynos5_usb_phy30_init(struct platform_device *pdev)
 	writel(reg, EXYNOS_USB3_PHYCLKRST);
 
 	return 0;
+}
+
+int exynos5_dwc_phyclk_switch(struct platform_device *pdev, bool use_ext_clk)
+{
+	return _exynos5_usb_phy30_init(pdev, use_ext_clk);
+}
+
+/*
+ * This function gets the GPIO for phyclk.
+ * Making use of the child node for usbphy here.
+ */
+int exynos5_dwc_phyclk_get_gpio(struct platform_device *pdev)
+{
+	struct device_node *usbphy;
+	int gpio;
+	int ret;
+
+	usbphy = of_find_compatible_node(NULL, NULL, "samsung,exynos_usbphy");
+	if (usbphy == NULL) {
+		dev_err(&pdev->dev, "cannot find node\n");
+		ret = -ENODEV;
+	}
+
+	gpio = of_get_named_gpio(usbphy, "clock-en-gpio", 0);
+	if (!gpio_is_valid(gpio))
+		return -ENODEV;
+	dev_dbg(&pdev->dev, "phyclk_gpio = %d\n", gpio);
+
+	ret = gpio_request_one(gpio, GPIOF_INIT_HIGH, "dwc3_phy_clock_en");
+	if (ret) {
+		dev_err(&pdev->dev, "can't request phyclk gpio %d\n", gpio);
+		return ret;
+	}
+	return gpio;
+}
+
+static int exynos5_usb_phy30_init(struct platform_device *pdev)
+{
+	int ret;
+
+	ret = exynos_usb_phy_clock_enable(pdev);
+	if (ret)
+		return ret;
+
+	/* We'll start out with the phy clock turned on. */
+	return _exynos5_usb_phy30_init(pdev, true);
 }
 
 static int exynos5_usb_phy30_exit(struct platform_device *pdev)

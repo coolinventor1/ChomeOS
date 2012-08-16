@@ -22,6 +22,9 @@
 #include <linux/clk.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
+#include <linux/pm_runtime.h>
+
+#include <plat/usb-phy.h>
 
 #include "core.h"
 
@@ -30,6 +33,7 @@ struct dwc3_exynos {
 	struct device		*dev;
 
 	struct clk		*clk;
+	int			phyclk_gpio;
 };
 
 static int dwc3_setup_vbus_gpio(struct platform_device *pdev)
@@ -117,7 +121,12 @@ static int __devinit dwc3_exynos_probe(struct platform_device *pdev)
 	} else {
 		if (pdata->phy_init)
 			pdata->phy_init(pdev, pdata->phy_type);
+		if (pdata->phyclk_get_gpio)
+			exynos->phyclk_gpio = pdata->phyclk_get_gpio(pdev);
 	}
+
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
 
 	ret = platform_device_add_resources(dwc3, pdev->resource,
 			pdev->num_resources);
@@ -140,6 +149,7 @@ err4:
 
 	clk_disable(clk);
 	clk_put(clk);
+	pm_runtime_disable(&pdev->dev);
 err3:
 	platform_device_put(dwc3);
 err2:
@@ -154,6 +164,8 @@ static int __devexit dwc3_exynos_remove(struct platform_device *pdev)
 {
 	struct dwc3_exynos	*exynos = platform_get_drvdata(pdev);
 	struct dwc3_exynos_data *pdata = pdev->dev.platform_data;
+
+	pm_runtime_disable(&pdev->dev);
 
 	platform_device_unregister(exynos->dwc3);
 
@@ -170,6 +182,59 @@ static int __devexit dwc3_exynos_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_USB_SUSPEND
+static int dwc3_exynos_runtime_suspend(struct device *dev)
+{
+	struct dwc3_exynos	*exynos = dev_get_drvdata(dev);
+	struct platform_device	*pdev = container_of(dev,
+						struct platform_device, dev);
+	struct dwc3_exynos_data	*pdata = pdev->dev.platform_data;
+	int ret;
+
+	dev_dbg(dev, "entering runtime suspend\n");
+
+	if (!pdata) {
+		dev_dbg(&pdev->dev, "missing platform data\n");
+	} else {
+		if (pdata->phyclk_switch)
+			pdata->phyclk_switch(pdev, false);
+	}
+
+	if (gpio_is_valid(exynos->phyclk_gpio))
+		gpio_set_value(exynos->phyclk_gpio, 0);
+
+	return 0;
+}
+
+static int dwc3_exynos_runtime_resume(struct device *dev)
+{
+	struct dwc3_exynos	*exynos = dev_get_drvdata(dev);
+	struct platform_device	*pdev = container_of(dev,
+						struct platform_device, dev);
+	struct dwc3_exynos_data	*pdata = pdev->dev.platform_data;
+	int ret;
+
+	dev_dbg(dev, "entering runtime resume\n");
+
+	if (gpio_is_valid(exynos->phyclk_gpio))
+		gpio_set_value(exynos->phyclk_gpio, 1);
+
+	if (!pdata) {
+		dev_dbg(&pdev->dev, "missing platform data\n");
+	} else {
+		if (pdata->phyclk_switch)
+			pdata->phyclk_switch(pdev, true);
+	}
+
+	return 0;
+}
+
+static const struct dev_pm_ops dwc3_exynos_pm_ops = {
+	.runtime_suspend	= dwc3_exynos_runtime_suspend,
+	.runtime_resume		= dwc3_exynos_runtime_resume,
+};
+#endif
+
 #ifdef CONFIG_OF
 static const struct of_device_id exynos_xhci_match[] = {
 	{ .compatible = "samsung,exynos-xhci" },
@@ -184,6 +249,9 @@ static struct platform_driver dwc3_exynos_driver = {
 	.driver		= {
 		.name	= "exynos-dwc3",
 		.of_match_table = of_match_ptr(exynos_xhci_match),
+#ifdef CONFIG_USB_SUSPEND
+		.pm = &dwc3_exynos_pm_ops,
+#endif
 	},
 };
 

@@ -406,6 +406,10 @@
 
 	xhci {
 		samsung,vbus-gpio = <&gpx2 7 1 3 3>;
+		exynos_usbphy {
+			compatible = "samsung,exynos_usbphy";
+			clock-en-gpio = <&gpy1 1 1 0 3>;
+		};
 	};
 
 	fixed-regulator {

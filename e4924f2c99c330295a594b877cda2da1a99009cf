@@ -69,6 +69,24 @@
       "revId": "e4924f2c99c330295a594b877cda2da1a99009cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yGI\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T07:44:42Z",
+      "side": 1,
+      "message": "No, what I meant is that the last iteration is likely to be delayed by about half of your max.\n\nYou might want to cap the delay at max/10 or something like it, so you keep checking back a few times instead of wait a relatively long time and then just check once at the end.",
+      "parentUuid": "AAAAPH//yG4\u003d",
+      "revId": "e4924f2c99c330295a594b877cda2da1a99009cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

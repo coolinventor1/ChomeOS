@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//yIk\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T07:00:58Z",
+      "side": 1,
+      "message": "I would have expected jiffies here, but I guess the resolution isn\u0027t high enough?",
+      "revId": "e4924f2c99c330295a594b877cda2da1a99009cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yIs\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T07:00:58Z",
+      "side": 1,
+      "message": "Compiler will convert this to a shift anyway, but might as well use one. Also, do you want to keep on doubling forever? You might want to stop doubling at some point.",
+      "revId": "e4924f2c99c330295a594b877cda2da1a99009cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

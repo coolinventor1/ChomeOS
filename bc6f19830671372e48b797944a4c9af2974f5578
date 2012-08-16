@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//yP8\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t fix all suggestions from other patch, but does remove dwc3 prefix.",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPo\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "Need to pass this in?  ...or separate out things somehow so we can change this at runtime (would need another exported function?)",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPg\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "This is approximately right, I think.  Maybe should move to the USB phy code, though?",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPU\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "If I uncomment this line things definitely fail (don\u0027t even get the interrupt telling me a device was plugged in)",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPI\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "Wasn\u0027t convinced that this was needed, but was playing with things both way.",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPE\u003d",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "Pretty sure this is wrong, but something similar in the PCI code.",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPA\u003d",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-16T04:47:59Z",
+      "side": 1,
+      "message": "This is roughly where we\u0027ll need to call back to switch PLL clocks on the phy, I think.  Hopefully we can do that without fully resetting the phy?\n\nSLSI: any thoughts on whether that\u0027s possible?",
+      "revId": "bc6f19830671372e48b797944a4c9af2974f5578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -36,6 +36,10 @@
 #include "exynos_drm_gem.h"
 #include "exynos_trace.h"
 
+#ifndef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+#error Not using KDS is currently broken.
+#endif
+
 static void exynos_drm_crtc_apply(struct drm_crtc *crtc)
 {
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);

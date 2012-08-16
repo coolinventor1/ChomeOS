@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//x1o\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T16:37:39Z",
+      "side": 1,
+      "message": "This can just be called write-protect-gpio, no need to make a subnode.",
+      "revId": "e42ebdc89d050f68b88ad5dd6c6427a4b83ca890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//x1s\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T16:37:39Z",
+      "side": 1,
+      "message": "active-low can already be encoded in the flags, so no need for separate property.",
+      "revId": "e42ebdc89d050f68b88ad5dd6c6427a4b83ca890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

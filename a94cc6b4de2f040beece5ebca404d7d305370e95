@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//xq4\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T18:26:26Z",
+      "side": 1,
+      "message": "struct i2s_dai *i2s \u003d dev_get_drvdata(dev); here and below.",
+      "revId": "a94cc6b4de2f040beece5ebca404d7d305370e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -92,6 +92,25 @@ static int exynos_pd_power_off(struct generic_pm_domain *domain)
 	return exynos_pd_power(domain, false);
 }
 
+#ifdef CONFIG_OF
+void exynos_device_add_to_genpd(struct device *dev)
+{
+	const __be32 *parp;
+	struct device_node *p;
+	parp = of_get_property(dev->of_node, "samsung,pd", NULL);
+	if (parp == NULL) {
+		dev_err(dev, "samsung,pd property not found.\n");
+		return;
+	}
+	p = of_find_node_by_phandle(be32_to_cpup(parp));
+	if (pm_genpd_of_add_device(p, dev)) {
+		dev_err(dev, "failed to add to genpd\n");
+		return;
+	}
+	dev_dbg(dev, "added to genpd\n");
+}
+#endif
+
 #define EXYNOS_GPD(PD, BASE, NAME)			\
 static struct exynos_pm_domain PD = {			\
 	.base = (void __iomem *)BASE,			\

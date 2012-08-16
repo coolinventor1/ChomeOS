@@ -1,0 +1,157 @@
+drm_crtc.c:328:		if (crtc->fb == fb) {
+drm_crtc.c:333:			ret = crtc->funcs->set_config(&set);
+drm_crtc.c:376:	crtc->dev = dev;
+drm_crtc.c:377:	crtc->funcs = funcs;
+drm_crtc.c:381:	ret = drm_mode_object_get(dev, &crtc->base, DRM_MODE_OBJECT_CRTC);
+drm_crtc.c:385:	list_add_tail(&crtc->head, &dev->mode_config.crtc_list);
+drm_crtc.c:407:	struct drm_device *dev = crtc->dev;
+drm_crtc.c:409:	if (crtc->gamma_store) {
+drm_crtc.c:410:		kfree(crtc->gamma_store);
+drm_crtc.c:411:		crtc->gamma_store = NULL;
+drm_crtc.c:414:	drm_mode_object_put(dev, &crtc->base);
+drm_crtc.c:415:	list_del(&crtc->head);
+drm_crtc.c:416:	dev->mode_config.num_crtc--;
+drm_crtc.c:977:		group->id_list[group->num_crtcs++] = crtc->base.id;
+drm_crtc.c:1032:		crtc->funcs->destroy(crtc);
+drm_crtc.c:1220:				DRM_DEBUG_KMS("[CRTC:%d]\n", crtc->base.id);
+drm_crtc.c:1221:				if (put_user(crtc->base.id, crtc_id + copied)) {
+drm_crtc.c:1350:	crtc_resp->x = crtc->x;
+drm_crtc.c:1351:	crtc_resp->y = crtc->y;
+drm_crtc.c:1352:	crtc_resp->gamma_size = crtc->gamma_size;
+drm_crtc.c:1353:	if (crtc->fb)
+drm_crtc.c:1354:		crtc_resp->fb_id = crtc->fb->base.id;
+drm_crtc.c:1358:	if (crtc->enabled) {
+drm_crtc.c:1360:		drm_crtc_convert_to_umode(&crtc_resp->mode, &crtc->mode);
+drm_crtc.c:1543:		enc_resp->crtc_id = encoder->crtc->base.id;
+drm_crtc.c:1639:		plane_resp->crtc_id = plane->crtc->base.id;
+drm_crtc.c:1852:	DRM_DEBUG_KMS("[CRTC:%d]\n", crtc->base.id);
+drm_crtc.c:1858:			if (!crtc->fb) {
+drm_crtc.c:1863:			fb = crtc->fb;
+drm_crtc.c:1964:	ret = crtc->funcs->set_config(&set);
+drm_crtc.c:1997:		if (!crtc->funcs->cursor_set) {
+drm_crtc.c:2002:		ret = crtc->funcs->cursor_set(crtc, file_priv, req->handle,
+drm_crtc.c:2007:		if (crtc->funcs->cursor_move) {
+drm_crtc.c:2008:			ret = crtc->funcs->cursor_move(crtc, req->x, req->y);
+drm_crtc.c:3143:	crtc->gamma_size = gamma_size;
+drm_crtc.c:3145:	crtc->gamma_store = kzalloc(gamma_size * sizeof(uint16_t) * 3, GFP_KERNEL);
+drm_crtc.c:3146:	if (!crtc->gamma_store) {
+drm_crtc.c:3147:		crtc->gamma_size = 0;
+drm_crtc.c:3177:	if (crtc_lut->gamma_size != crtc->gamma_size) {
+drm_crtc.c:3183:	r_base = crtc->gamma_store;
+drm_crtc.c:3201:	crtc->funcs->gamma_set(crtc, r_base, g_base, b_base, 0, crtc->gamma_size);
+drm_crtc.c:3231:	if (crtc_lut->gamma_size != crtc->gamma_size) {
+drm_crtc.c:3237:	r_base = crtc->gamma_store;
+drm_crtc.c:3280:	if (crtc->fb == NULL) {
+drm_crtc.c:3289:	if (crtc->funcs->page_flip == NULL)
+drm_crtc.c:3297:	if (crtc->mode.hdisplay > fb->width ||
+drm_crtc.c:3298:	    crtc->mode.vdisplay > fb->height ||
+drm_crtc.c:3299:	    crtc->x > fb->width - crtc->mode.hdisplay ||
+drm_crtc.c:3300:	    crtc->y > fb->height - crtc->mode.vdisplay) {
+drm_crtc.c:3303:			      crtc->mode.hdisplay, crtc->mode.vdisplay,
+drm_crtc.c:3304:			      crtc->x, crtc->y);
+drm_crtc.c:3336:	ret = crtc->funcs->page_flip(crtc, fb, e);
+drm_crtc.c:3358:		if (crtc->funcs->reset)
+drm_crtc.c:3359:			crtc->funcs->reset(crtc);
+drm_crtc_helper.c:210:	struct drm_device *dev = crtc->dev;
+drm_crtc_helper.c:262:		struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+drm_crtc_helper.c:263:		crtc->enabled = drm_helper_crtc_in_use(crtc);
+drm_crtc_helper.c:264:		if (!crtc->enabled) {
+drm_crtc_helper.c:269:			crtc->fb = NULL;
+drm_crtc_helper.c:291:	dev = crtc->dev;
+drm_crtc_helper.c:348:	struct drm_device *dev = crtc->dev;
+drm_crtc_helper.c:350:	struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+drm_crtc_helper.c:356:	crtc->enabled = drm_helper_crtc_in_use(crtc);
+drm_crtc_helper.c:357:	if (!crtc->enabled)
+drm_crtc_helper.c:364:	saved_hwmode = crtc->hwmode;
+drm_crtc_helper.c:365:	saved_mode = crtc->mode;
+drm_crtc_helper.c:366:	saved_x = crtc->x;
+drm_crtc_helper.c:367:	saved_y = crtc->y;
+drm_crtc_helper.c:372:	crtc->mode = *mode;
+drm_crtc_helper.c:373:	crtc->x = x;
+drm_crtc_helper.c:374:	crtc->y = y;
+drm_crtc_helper.c:396:	DRM_DEBUG_KMS("[CRTC:%d]\n", crtc->base.id);
+drm_crtc_helper.c:445:	crtc->hwmode = *adjusted_mode;
+drm_crtc_helper.c:457:		crtc->hwmode = saved_hwmode;
+drm_crtc_helper.c:458:		crtc->mode = saved_mode;
+drm_crtc_helper.c:459:		crtc->x = saved_x;
+drm_crtc_helper.c:460:		crtc->y = saved_y;
+drm_crtc_helper.c:471:	struct drm_device *dev = crtc->dev;
+drm_crtc_helper.c:532:	if (!set->crtc->helper_private)
+drm_crtc_helper.c:535:	crtc_funcs = set->crtc->helper_private;
+drm_crtc_helper.c:542:				set->crtc->base.id, set->fb->base.id,
+drm_crtc_helper.c:545:		DRM_DEBUG_KMS("[CRTC:%d] [NOFB]\n", set->crtc->base.id);
+drm_crtc_helper.c:549:	dev = set->crtc->dev;
+drm_crtc_helper.c:593:	save_set.mode = &set->crtc->mode;
+drm_crtc_helper.c:594:	save_set.x = set->crtc->x;
+drm_crtc_helper.c:595:	save_set.y = set->crtc->y;
+drm_crtc_helper.c:596:	save_set.fb = set->crtc->fb;
+drm_crtc_helper.c:600:	if (set->crtc->fb != set->fb) {
+drm_crtc_helper.c:602:		if (set->crtc->fb == NULL) {
+drm_crtc_helper.c:607:		} else if (set->fb->depth != set->crtc->fb->depth) {
+drm_crtc_helper.c:610:			   set->crtc->fb->bits_per_pixel) {
+drm_crtc_helper.c:616:	if (set->x != set->crtc->x || set->y != set->crtc->y)
+drm_crtc_helper.c:619:	if (set->mode && !drm_mode_equal(set->mode, &set->crtc->mode)) {
+drm_crtc_helper.c:621:		drm_mode_debug_printmodeline(&set->crtc->mode);
+drm_crtc_helper.c:690:				new_crtc->base.id);
+drm_crtc_helper.c:702:		set->crtc->enabled = drm_helper_crtc_in_use(set->crtc);
+drm_crtc_helper.c:703:		if (set->crtc->enabled) {
+drm_crtc_helper.c:707:			old_fb = set->crtc->fb;
+drm_crtc_helper.c:708:			set->crtc->fb = set->fb;
+drm_crtc_helper.c:713:					  set->crtc->base.id);
+drm_crtc_helper.c:714:				set->crtc->fb = old_fb;
+drm_crtc_helper.c:727:		set->crtc->x = set->x;
+drm_crtc_helper.c:728:		set->crtc->y = set->y;
+drm_crtc_helper.c:730:		old_fb = set->crtc->fb;
+drm_crtc_helper.c:731:		if (set->crtc->fb != set->fb)
+drm_crtc_helper.c:732:			set->crtc->fb = set->fb;
+drm_crtc_helper.c:736:			set->crtc->fb = old_fb;
+drm_crtc_helper.c:793:	struct drm_device *dev = crtc->dev;
+drm_crtc_helper.c:825:			struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+drm_crtc_helper.c:847:			struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+drm_crtc_helper.c:887:		if (!crtc->enabled)
+drm_crtc_helper.c:890:		ret = drm_crtc_helper_set_mode(crtc, &crtc->mode,
+drm_crtc_helper.c:891:					       crtc->x, crtc->y, crtc->fb);
+drm_crtc_helper.c:909:			crtc_funcs = crtc->helper_private;
+drm_fb_helper.c:127:	r_base = crtc->gamma_store;
+drm_fb_helper.c:128:	g_base = r_base + crtc->gamma_size;
+drm_fb_helper.c:129:	b_base = g_base + crtc->gamma_size;
+drm_fb_helper.c:131:	for (i = 0; i < crtc->gamma_size; i++)
+drm_fb_helper.c:139:	r_base = crtc->gamma_store;
+drm_fb_helper.c:140:	g_base = r_base + crtc->gamma_size;
+drm_fb_helper.c:141:	b_base = g_base + crtc->gamma_size;
+drm_fb_helper.c:143:	crtc->funcs->gamma_set(crtc, r_base, g_base, b_base, 0, crtc->gamma_size);
+drm_fb_helper.c:160:			if (!mode_set->crtc->enabled)
+drm_fb_helper.c:163:			funcs =	mode_set->crtc->helper_private;
+drm_fb_helper.c:180:	struct drm_device *dev = crtc->dev;
+drm_fb_helper.c:184:		if (crtc->base.id == c->base.id)
+drm_fb_helper.c:202:		funcs = crtc->helper_private;
+drm_fb_helper.c:205:		if (!crtc->enabled)
+drm_fb_helper.c:214:		funcs->mode_set_base_atomic(mode_set->crtc, fb, crtc->x,
+drm_fb_helper.c:215:					    crtc->y, LEAVE_ATOMIC_MODE_SET);
+drm_fb_helper.c:230:		if (!crtc->enabled)
+drm_fb_helper.c:329:		if (!crtc->enabled)
+drm_fb_helper.c:528:		crtc_funcs = crtc->helper_private;
+drm_fb_helper.c:666:		ret = crtc->funcs->set_config(&fb_helper->crtc_info[i].mode_set);
+drm_fb_helper.c:702:			ret = crtc->funcs->set_config(modeset);
+drm_fb_helper.c:773:				gamma_size = fb_helper->crtc_info[i].mode_set.crtc->gamma_size;
+drm_fb_helper.c:1284:		modeset = &fb_crtc->mode_set;
+drm_fb_helper.c:1288:				      mode->name, fb_crtc->mode_set.crtc->base.id);
+drm_fb_helper.c:1289:			fb_crtc->desired_mode = mode;
+drm_fb_helper.c:1293:							   fb_crtc->desired_mode);
+drm_fb_helper.c:1369:		if (crtc->fb)
+drm_fb_helper.c:1371:		if (crtc->fb == fb_helper->fb)
+drm_irq.c:494:	dotclock = (u64) crtc->hwmode.clock * 1000;
+drm_irq.c:499:	if (crtc->hwmode.flags & DRM_MODE_FLAG_INTERLACE)
+drm_irq.c:509:		linedur_ns  = (s64) div64_u64(((u64) crtc->hwmode.crtc_htotal *
+drm_irq.c:511:		framedur_ns = (s64) crtc->hwmode.crtc_vtotal * linedur_ns;
+drm_irq.c:514:			  crtc->base.id);
+drm_irq.c:516:	crtc->pixeldur_ns = pixeldur_ns;
+drm_irq.c:517:	crtc->linedur_ns  = linedur_ns;
+drm_irq.c:518:	crtc->framedur_ns = framedur_ns;
+drm_irq.c:521:		  crtc->base.id, crtc->hwmode.crtc_htotal,
+drm_irq.c:522:		  crtc->hwmode.crtc_vtotal, crtc->hwmode.crtc_vdisplay);
+drm_irq.c:524:		  crtc->base.id, (int) dotclock/1000, (int) framedur_ns,
+drm_irq.c:597:	mode = &refcrtc->hwmode;
+drm_irq.c:602:	framedur_ns = refcrtc->framedur_ns;
+drm_irq.c:603:	linedur_ns  = refcrtc->linedur_ns;
+drm_irq.c:604:	pixeldur_ns = refcrtc->pixeldur_ns;

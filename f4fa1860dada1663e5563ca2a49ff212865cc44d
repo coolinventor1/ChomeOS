@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///hY\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-17T03:52:15Z",
+      "side": 1,
+      "message": "if (!is_sysmmu_active(data))\n    return 0;\n\nthen the rest",
+      "revId": "f4fa1860dada1663e5563ca2a49ff212865cc44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

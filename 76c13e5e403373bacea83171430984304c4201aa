@@ -16,6 +16,24 @@
       "revId": "76c13e5e403373bacea83171430984304c4201aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///dc\u003d",
+        "filename": "drivers/regulator/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-08-17T04:55:05Z",
+      "side": 1,
+      "message": "Yeah that is actually how I implemented this feature when I wrote it.. just use a statically sized array because it\u0027s simpler.",
+      "parentUuid": "AAAAPX///dw\u003d",
+      "revId": "76c13e5e403373bacea83171430984304c4201aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

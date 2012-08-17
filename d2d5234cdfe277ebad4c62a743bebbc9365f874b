@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///wE\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T01:14:58Z",
+      "side": 1,
+      "message": "Good point.  Will fix.",
+      "parentUuid": "AAAAPX///+k\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///6s\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 4
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///wI\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T01:14:58Z",
+      "side": 1,
+      "message": "Agreed.  I\u0027ll clean up before submitting.",
+      "parentUuid": "AAAAPX///+s\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///60\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 4
@@ -115,6 +151,24 @@
       "writtenOn": "2012-08-17T00:32:28Z",
       "side": 1,
       "message": "This is a little odd, you\u0027re exporting the _-prefix symbol but not the non-prefixed version?",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///wA\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T01:14:58Z",
+      "side": 1,
+      "message": "Oops.  This should be a static here, too.\n\nThe non-prefixed version is exported as s5p_usb_phy_init()",
+      "parentUuid": "AAAAPX///+g\u003d",
       "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

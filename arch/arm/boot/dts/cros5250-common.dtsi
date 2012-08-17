@@ -357,7 +357,6 @@
 
 	dwmmc2@12220000 {
 		supports-highspeed;
-		card-detection-broken;
 		no-write-protect;
 		fifo-depth = <0x80>;
 		card-detect-delay = <200>;

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///6g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "Note: I think if we add this to the whitelist of devices then laptop mode tools will do this for us (once we get charge detect sorted out, too).",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///6s\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "Ideally we should have #defines and the comments should be there.  Haven\u0027t done that cleanup yet.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///60\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "Maybe this phy should be bumped up to a full platform driver???\n\n...but maybe that should happen as part of the upstream process.  Olof: would love your $0.02 here.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///64\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "SLSI: please confirm this \"if\" statement is correct.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///6o\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "Starting to think we should actually have a \"phy\" subnode and put this there.  Then we could just name it \"clock-en-gpio\".\n\nI\u0027ll give that a quick whack tomorrow.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///6Y\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:16:25Z",
+      "side": 1,
+      "message": "To match the model this really belongs in the same structure that we have phy_init() in.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

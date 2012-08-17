@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//+/U\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:42:50Z",
+      "side": 1,
+      "message": "Doug: tried the way suggested by you",
+      "revId": "b25739d529d39b1d194732a3cba98a90d4cbc2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

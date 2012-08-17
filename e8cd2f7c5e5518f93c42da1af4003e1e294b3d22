@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///S4\u003d",
+        "filename": "drivers/cpufreq/exynos5250-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T08:33:31Z",
+      "side": 0,
+      "message": "Yeah, I like Olof\u0027s idea on moving these tables into asv-5250.c so it can decide which table to export us.  We can keep this function intact if asv-5250.c exports through a pointer asv_voltage_5250.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

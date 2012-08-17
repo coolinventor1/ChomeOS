@@ -19,6 +19,8 @@ struct dwc3_exynos_data {
 	int phy_type;
 	int (*phy_init)(struct platform_device *pdev, int type);
 	int (*phy_exit)(struct platform_device *pdev, int type);
+	int (*phyclk_switch)(struct platform_device *pdev, bool use_ext_clk);
+	int (*phyclk_get_gpio)(struct platform_device *pdev);
 };
 
 #endif /* _DWC3_EXYNOS_H_ */

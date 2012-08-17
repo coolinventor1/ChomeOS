@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//++M\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:54:32Z",
+      "side": 1,
+      "message": "This needs to be done ?",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+9w\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:54:32Z",
+      "side": 1,
+      "message": "Doug: Implementing this as you suggested. Moved this piece of code from dwc3-exynos driver, probably this belongs here.",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+9I\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:54:32Z",
+      "side": 1,
+      "message": "This is how we are assigning gpio at the probe time. Could we have merged this in phy_init only? But then \"struct dwc3_exynos\" would have needed to be experted there.\r\nSuggestion please.",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+9E\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:54:32Z",
+      "side": 1,
+      "message": "made this as plat_data",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///6E\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T00:19:10Z",
+      "side": 1,
+      "message": "May want to move this under phy.  Something like:\n\n xhci {\n   samsung,vbus-gpio \u003d \u003c\u0026gpx2 7 1 3 3\u003e;\n   exynos_usbphy {\n     compatible \u003d \"samsung,s5p_usbphy\";\n     clock-en-gpio \u003d \u003c\u0026gpy1 1 1 0 3\u003e;\n   };\n };\n\n...need to think about it more.  Any other thoughts are appreciated.",
+      "revId": "c6e339c46df9c01f48697e4e6cd553d3b5aa43e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

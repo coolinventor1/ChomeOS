@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///FU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-17T14:24:13Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t change anything with normal suspend/resume.  It only adds runtime suspend and resume.",
+      "revId": "12fa5201656448383e957147d0991d79bb6d78cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///FQ\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-17T14:24:13Z",
+      "side": 1,
+      "message": "This is only being written on initial bringup now.  Following resume this register isn\u0027t being written.  Your earlier comment had said this needs to happen out of every resume?  And the docs say it should occur after the clock is stable.  I\u0027m assuming the clock isn\u0027t active during suspend so wouldn\u0027t this then need to be written after resume?",
+      "revId": "12fa5201656448383e957147d0991d79bb6d78cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

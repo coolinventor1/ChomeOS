@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+kQ\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:06:05Z",
+      "side": 1,
+      "message": "no; for later.",
+      "parentUuid": "AAAAPX//++M\u003d",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+kM\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:06:05Z",
+      "side": 1,
+      "message": "Indentation was wrong.\n\nDone.",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//+9w\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 5
@@ -30,6 +65,41 @@
       "writtenOn": "2012-08-17T15:54:32Z",
       "side": 1,
       "message": "Doug: Implementing this as you suggested. Moved this piece of code from dwc3-exynos driver, probably this belongs here.",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+rQ\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:06:05Z",
+      "side": 1,
+      "message": "Just moving this function here is a halfway solution and I don\u0027t think quite makes sense.  I agree that the GPIO belongs as part of the phy but really that means that the whole GPIO maintenance of deciding where to turn the GPIO on/off and actually doing it belongs here.\n\n...in order to do all of that we need a bunch of extra infrastructure: a private data structure that\u0027s part of the usb phy code and to export runtime_suspend / runtime_resume calls from here.  We could add all of that but then it seems like we\u0027re re-inventing a platform device.\n\nFor now I\u0027m just going to move this piece of code back.  We can cleanup the phy stuff more later.\n\nDone.",
+      "parentUuid": "AAAAPX//+9w\u003d",
+      "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+qM\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:06:05Z",
+      "side": 1,
+      "message": "Really should start at \u0027pdev-\u003edev.of_node\u0027, not NULL.\n\nDone.",
       "revId": "a8c613f16ec03ad9aa1e83f24d6b4aee017ad7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

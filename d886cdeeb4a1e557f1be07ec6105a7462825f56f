@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//+fM\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-17T19:59:54Z",
+      "side": 1,
+      "message": "just \u0027phy\u0027 for name",
+      "revId": "d886cdeeb4a1e557f1be07ec6105a7462825f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+fI\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-17T19:59:54Z",
+      "side": 1,
+      "message": "clock-enable-gpio",
+      "revId": "d886cdeeb4a1e557f1be07ec6105a7462825f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

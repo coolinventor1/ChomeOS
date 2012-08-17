@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+5M\u003d",
+        "filename": "drivers/regulator/max77686.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T16:25:52Z",
+      "side": 1,
+      "message": "Yes, sorry for not being clear.  Was just comparing the two things stored in the cache.  This one disagreed with the other but seems right based on usage.",
+      "parentUuid": "AAAAPX//+8A\u003d",
+      "revId": "565b002bbf9a9db9e86d1ddb02245d3c4666334d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///AE\u003d",
         "filename": "drivers/regulator/max77686.c",
         "patchSetId": 3

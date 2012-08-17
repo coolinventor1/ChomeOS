@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///D4\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Have made two different functions as suggested by Olof for internal and external clock.",
+      "parentUuid": "AAAAPX///wE\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///6s\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2012-08-17T00:16:25Z",
       "side": 1,
       "message": "Ideally we should have #defines and the comments should be there.  Haven\u0027t done that cleanup yet.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///EA\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Haven\u0027t done this cleanup yet",
+      "parentUuid": "AAAAPX///6s\u003d",
       "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -123,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///EE\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Haven\u0027t done this cleanup yet",
+      "parentUuid": "AAAAPX///wI\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///60\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 4
@@ -175,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///EI\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Have made the function as static in the next patch",
+      "parentUuid": "AAAAPX///wA\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///64\u003d",
         "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
         "patchSetId": 4
@@ -186,6 +258,24 @@
       "writtenOn": "2012-08-17T00:16:25Z",
       "side": 1,
       "message": "SLSI: please confirm this \"if\" statement is correct.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///EM\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "This one is not clock dependent. EXYNOS_USB3_PHYPARAM1 should be 0x03fff81c.",
+      "parentUuid": "AAAAPX///64\u003d",
       "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -209,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+/A\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Have put this gpio related code in setup_usb_phy.c and calling that while plat_device probe.",
+      "parentUuid": "AAAAPX///6o\u003d",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///6Y\u003d",
         "filename": "drivers/usb/dwc3/dwc3-exynos.c",
         "patchSetId": 4
@@ -220,6 +328,24 @@
       "writtenOn": "2012-08-17T00:16:25Z",
       "side": 1,
       "message": "To match the model this really belongs in the same structure that we have phy_init() in.",
+      "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//++w\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-08-17T15:46:42Z",
+      "side": 1,
+      "message": "Have put this function as plat data similar to phy_init in \r\nhttps://gerrit.chromium.org/gerrit/#/c/30700",
+      "parentUuid": "AAAAPX///6Y\u003d",
       "revId": "d2d5234cdfe277ebad4c62a743bebbc9365f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

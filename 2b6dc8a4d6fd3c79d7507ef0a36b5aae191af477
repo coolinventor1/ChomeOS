@@ -104,6 +104,24 @@
       "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///fs\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1001379
+      },
+      "writtenOn": "2012-08-17T04:03:54Z",
+      "side": 1,
+      "message": "The chapter you were looking is for I2S contoller 1 and 2 but we are using I2S controller 0. Please verify page 35-21, section 35.9.1.1. I put the s/w reset part in i2s_startup function and I changed the commit message accordingly.",
+      "parentUuid": "AAAAPH//xmM\u003d",
+      "revId": "2b6dc8a4d6fd3c79d7507ef0a36b5aae191af477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

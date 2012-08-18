@@ -33,6 +33,24 @@
       "revId": "12fa5201656448383e957147d0991d79bb6d78cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+B4\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001379
+      },
+      "writtenOn": "2012-08-18T02:07:16Z",
+      "side": 1,
+      "message": "I tried putting this in the resume but audio didn\u0027t play after resume. So when I moved to startup function it worked fine. startup and shutdown functions gets called for every new audio stream playback.",
+      "parentUuid": "AAAAPX///FQ\u003d",
+      "revId": "12fa5201656448383e957147d0991d79bb6d78cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//9BI\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "Duplicate config?\n\nAlso, is it not the case that config changes should be done in a separate CL?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//86U\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "Is it the case that all these null pointer can happen at any time?  Or are you hiding some possible errors here?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//85Q\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "I would say \"cannot\" but feel free to ignore.",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//834\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "Where else do you use __DATE__ and __TIME__?  Is this only for manual checking?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//814\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "This can only happen if argv[i] is NULL, check man strsep.  But that cannot happen since i \u003c argc.  So I would just remove this check.  The next check is good though.",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//81g\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "Typo.\n\nAlso, should you print max value and abort instead?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//81U\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-08-20T21:48:51Z",
+      "side": 1,
+      "message": "Typo?  Also, \"start the tracing state\"?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

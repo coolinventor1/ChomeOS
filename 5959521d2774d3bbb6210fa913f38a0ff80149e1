@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn///+4\u003d",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2012-08-21T23:28:06Z",
+      "side": 1,
+      "message": "Same as 29672. Instead of adding a work queue, use the one that already exist in block, by ending up calling blk_execute_rq_nowait directly, not through blk_execute_rq.",
+      "revId": "5959521d2774d3bbb6210fa913f38a0ff80149e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

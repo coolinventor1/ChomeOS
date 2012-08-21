@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8u0\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "I had DM_BOOTCACHE there for testing.D Don\u0027t know how the double entry got there. Fixed.",
+      "parentUuid": "AAAAPX//9BI\u003d",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//86U\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-20T21:48:51Z",
       "side": 1,
       "message": "Is it the case that all these null pointer can happen at any time?  Or are you hiding some possible errors here?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8to\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "The NULL can\u0027t happen at any time but a bio may not set some of these fields so the page may not be associated an inode number, in that case we return 0, an illegal inode number.\n\nOthers have questioned this, so I have added a comment explaining it better.",
+      "parentUuid": "AAAAPX//86U\u003d",
       "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8tM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "Used \"failed\" instead of \"cant\" because it is more descriptive.\nDone/",
+      "parentUuid": "AAAAPX//85Q\u003d",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//834\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2012-08-20T21:48:51Z",
       "side": 1,
       "message": "Where else do you use __DATE__ and __TIME__?  Is this only for manual checking?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8tA\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "In the next phase of the code, these are just one of several checks to verify the header.",
+      "parentUuid": "AAAAPX//834\u003d",
       "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8rk\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//814\u003d",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//81g\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 7
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8qE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "Since this is during kernel initialization, you really don\u0027t want to abort. Rather, you log an error and go on. That way you can inspect the logs after the system is up and see what really happen. Otherwise, it can be tough to figure it out.",
+      "parentUuid": "AAAAPX//81g\u003d",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//81U\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 7
@@ -115,6 +223,24 @@
       "writtenOn": "2012-08-20T21:48:51Z",
       "side": 1,
       "message": "Typo?  Also, \"start the tracing state\"?",
+      "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8p8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-21T00:17:30Z",
+      "side": 1,
+      "message": "I think of system being \"in a state\" rather than at a state.",
+      "parentUuid": "AAAAPX//81U\u003d",
       "revId": "0cbb663d52714b600f6d367d2687028db0ac741c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

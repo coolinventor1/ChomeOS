@@ -21,6 +21,7 @@
 #include <mach/cpufreq.h>
 
 #include <plat/cpu.h>
+#include <linux/delay.h>
 
 static struct exynos_dvfs_info *exynos_info;
 
@@ -113,6 +114,9 @@ static int exynos_target(struct cpufreq_policy *policy,
 				      safe_arm_volt);
 	if (freqs.new != freqs.old)
 		exynos_info->set_freq(old_index, index);
+
+	/* Update loops_per_jiffy for proper calibration of the delays */
+	loops_per_jiffy = cpufreq_scale(loops_per_jiffy, freqs.old, freqs.new);
 
 	cpufreq_notify_transition(&freqs, CPUFREQ_POSTCHANGE);
 

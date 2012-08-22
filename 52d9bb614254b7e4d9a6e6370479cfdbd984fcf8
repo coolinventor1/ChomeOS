@@ -16,6 +16,24 @@
       "revId": "52d9bb614254b7e4d9a6e6370479cfdbd984fcf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn///yA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-08-22T02:18:25Z",
+      "side": 1,
+      "message": "Yes, XIHU is keeping on researching and testing on this issue. He will update the result to  Issue 11813 when have it ready.\nThanks.",
+      "parentUuid": "AAAAPX//76I\u003d",
+      "revId": "52d9bb614254b7e4d9a6e6370479cfdbd984fcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

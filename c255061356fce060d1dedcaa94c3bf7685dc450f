@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn///as\u003d",
+        "filename": "drivers/ata/libata-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5342,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2012-08-22T16:47:01Z",
+      "side": 1,
+      "message": "Are you really sure you want to do that: pm_runtime_set_active assumes the controller is up, it sets RPM_ACTIVE.",
+      "revId": "c255061356fce060d1dedcaa94c3bf7685dc450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

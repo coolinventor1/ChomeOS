@@ -21,6 +21,7 @@
 #include <mach/cpufreq.h>
 
 #include <plat/cpu.h>
+#include <linux/delay.h>
 
 static struct exynos_dvfs_info *exynos_info;
 
@@ -30,6 +31,9 @@ static struct cpufreq_freqs freqs;
 static unsigned int locking_frequency;
 static bool frequency_locked;
 static DEFINE_MUTEX(cpufreq_lock);
+
+static unsigned long l_p_j_ref;
+static unsigned int  l_p_j_ref_freq;
 
 int exynos_verify_speed(struct cpufreq_policy *policy)
 {
@@ -56,6 +60,11 @@ static int exynos_target(struct cpufreq_policy *policy,
 	mutex_lock(&cpufreq_lock);
 
 	freqs.old = policy->cur;
+
+	if (!l_p_j_ref_freq) {
+		l_p_j_ref = loops_per_jiffy;
+		l_p_j_ref_freq = freqs.old;
+	}
 
 	if (frequency_locked && target_freq != locking_frequency) {
 		ret = -EAGAIN;
@@ -113,6 +122,9 @@ static int exynos_target(struct cpufreq_policy *policy,
 				      safe_arm_volt);
 	if (freqs.new != freqs.old)
 		exynos_info->set_freq(old_index, index);
+
+	/* Update loops_per_jiffy for proper calibration of the delays */
+	loops_per_jiffy = cpufreq_scale(l_p_j_ref, l_p_j_ref_freq, freqs.new);
 
 	cpufreq_notify_transition(&freqs, CPUFREQ_POSTCHANGE);
 

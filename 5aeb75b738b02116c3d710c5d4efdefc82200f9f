@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn///Xg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-08-22T18:10:28Z",
+      "side": 1,
+      "message": "This is still not it. Still race here. You should say:\n\nif (atomic_dec_and_test(\u0026exynos_crtc-\u003eflip_pending)) {\n     // and no atomic_dec here",
+      "revId": "5aeb75b738b02116c3d710c5d4efdefc82200f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

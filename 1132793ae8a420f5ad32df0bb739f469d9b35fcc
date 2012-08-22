@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn///hc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-08-22T16:38:13Z",
+      "side": 1,
+      "message": "I\u0027d recommend atomic_dec_and_test() here. Wouldn\u0027t it be possible for the callback to set this back to one between those two lines and thus you\u0027d miss a flip? Seems like a different lock is protecting that (mutex) and this (spinlock event_lock).\n\nHere and in two other files.",
+      "revId": "1132793ae8a420f5ad32df0bb739f469d9b35fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

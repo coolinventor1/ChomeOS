@@ -472,7 +472,8 @@ int exynos_sysmmu_enable(struct sysmmu_drvdata *data, unsigned long pgtable,
 		return 1;
 	}
 
-	__exynos_sysmmu_enable(data, pgtable, domain);
+	data->pgtable = pgtable;
+	data->domain = domain;
 
 	return 0;
 }

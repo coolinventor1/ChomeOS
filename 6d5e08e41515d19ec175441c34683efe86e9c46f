@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//9lI\u003d",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-23T22:23:14Z",
+      "side": 1,
+      "message": "Stephen,\nYou need to \"repo sync .\" and \"git rebase chromeos-3.4\" (or something like that), and upload again.  The change that set rescan_disable to 1 was reverted two days ago. This change will not apply to \"Top of Tree\".",
+      "parentUuid": "AAAAPn//95o\u003d",
+      "revId": "6d5e08e41515d19ec175441c34683efe86e9c46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//95c\u003d",
         "filename": "drivers/mmc/host/sdhci.c",
         "patchSetId": 1

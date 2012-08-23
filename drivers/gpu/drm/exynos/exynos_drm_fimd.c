@@ -81,6 +81,7 @@ struct fimd_context {
 	struct clk			*lcd_clk;
 	struct resource			*regs_res;
 	void __iomem			*regs;
+	void __iomem			*regs_mie;
 	struct fimd_win_data		win_data[WINDOWS_NR];
 	unsigned int			clkdiv[MAX_NR_PANELS];
 	unsigned int			default_win;
@@ -478,7 +479,8 @@ static void fimd_win_commit(struct device *dev, int zpos)
 {
 	struct fimd_context *ctx = get_fimd_context(dev);
 	struct fimd_win_data *win_data;
-	int win = zpos;
+	struct fb_videomode *timing;
+	int i, win = zpos;
 	unsigned long val, alpha, size;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -575,6 +577,47 @@ static void fimd_win_commit(struct device *dev, int zpos)
 	val = readl(ctx->regs + WINCON(win));
 	val |= WINCONx_ENWIN;
 	writel(val, ctx->regs + WINCON(win));
+
+	timing = &ctx->panel->timing;
+
+	writel(MIE_HRESOL(timing->xres) | MIE_VRESOL(timing->yres) |
+				MIE_MODE_UI, ctx->regs_mie + MIE_CTRL1);
+
+	writel(MIE_WINHADDR0(0) | MIE_WINHADDR1(timing->xres),
+						ctx->regs_mie + MIE_WINHADDR);
+	writel(MIE_WINVADDR0(0) | MIE_WINVADDR1(timing->yres),
+						ctx->regs_mie + MIE_WINVADDR);
+
+	val = (timing->xres + timing->left_margin +
+			timing->right_margin + timing->hsync_len) *
+	      (timing->yres + timing->upper_margin +
+			timing->lower_margin + timing->vsync_len);
+	writel(PWMCLKCNT(val), ctx->regs_mie + MIE_PWMCLKCNT);
+
+	val = readl(ctx->regs_mie + MIE_PWMCTRL1);
+	val &= MIE_BCFREQSEL_MASK;
+	val |= (MIE_BCFREQSEL_VAL | MIE_BCTRL_EN);
+	writel(val, ctx->regs_mie + MIE_PWMCTRL1);
+
+	writel(MIE_PWMCTRL2_MANBR(255), ctx->regs_mie + MIE_PWMCTRL2);
+
+	writel((MIE_VBPD(timing->upper_margin)) |
+		MIE_VFPD(timing->lower_margin) |
+		MIE_VSPW(timing->vsync_len), ctx->regs_mie + MIE_PWMVIDTCON1);
+
+	writel(MIE_HBPD(timing->left_margin) |
+		MIE_HFPD(timing->right_margin) |
+		MIE_HSPW(timing->hsync_len), ctx->regs_mie + MIE_PWMVIDTCON2);
+
+	writel(MIE_DITHCON_EN | MIE_RGB6MODE, ctx->regs_mie + MIE_AUXCON);
+
+	/* Set Hidden tuning registers: 0x14430100 - 0x14430130 to 0 */
+	for (i = 0; i <= 0x30; i += 4)
+		writel(0, ctx->regs_mie + 0x100 + i);
+
+	/* Set Hidden tuning registers: 0x14430200 - 0x14430230 to 0 */
+	for (i = 0; i <= 0x30; i += 4)
+		writel(0, ctx->regs_mie + 0x200 + i);
 
 	/* Enable DMA channel and unprotect windows */
 	val = readl(ctx->regs + SHADOWCON);
@@ -833,7 +876,7 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		fimd_apply(dev);
 
 		if (pdata->panel_type == DP_LCD)
-			writel(DPCLKCON_ENABLE, ctx->regs + DPCLKCON);
+			writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
 	} else {
 		clk_disable(ctx->lcd_clk);
 		clk_disable(ctx->bus_clk);
@@ -968,6 +1011,13 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		goto err_req_region_io;
 	}
 
+	ctx->regs_mie = ioremap(MIE_BASE_ADDRESS, 0x400);
+	if (!ctx->regs_mie) {
+		dev_err(dev, "failed to map registers\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 1);
 	if (!res) {
 		dev_err(dev, "irq request failed.\n");
@@ -1015,7 +1065,7 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		fimd_clear_win(ctx, win);
 
 	if (pdata->panel_type == DP_LCD)
-		writel(DPCLKCON_ENABLE, ctx->regs + DPCLKCON);
+		writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
 
 	exynos_drm_subdrv_register(subdrv);
 
@@ -1023,6 +1073,9 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 
 err_req_irq:
 err_req_region_irq:
+	iounmap(ctx->regs_mie);
+
+err_req_region_io_mie:
 	iounmap(ctx->regs);
 
 err_req_region_io:

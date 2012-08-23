@@ -940,6 +940,7 @@ static int mixer_runtime_resume(struct device *dev)
 	DRM_DEBUG_KMS("resume - start\n");
 
 	mixer_resource_poweron(ctx->ctx);
+	platform_sysmmu_on(dev);
 
 	return 0;
 }
@@ -951,6 +952,7 @@ static int mixer_runtime_suspend(struct device *dev)
 	DRM_DEBUG_KMS("suspend - start\n");
 
 	mixer_resource_poweroff(ctx->ctx);
+	platform_sysmmu_off(dev);
 
 	return 0;
 }
@@ -1177,6 +1179,7 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 	exynos_mixer_ops_register(&mixer_ops);
 
 	mixer_resource_poweron(ctx);
+	platform_sysmmu_on(&pdev->dev);
 
 	return 0;
 

@@ -270,9 +270,6 @@ static int __devinit tps65090_irq_init(struct tps65090 *tps65090, int irq)
 		return ret;
 	}
 
-	device_init_wakeup(tps65090->dev, 1);
-	enable_irq_wake(irq);
-
 	return 0;
 }
 

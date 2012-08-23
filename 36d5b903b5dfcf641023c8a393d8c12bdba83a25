@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//+PA\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-23T16:45:42Z",
+      "side": 1,
+      "message": "is this related to the other changes?  do they need to go in together or could they be separate commits?",
+      "revId": "36d5b903b5dfcf641023c8a393d8c12bdba83a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//+O8\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-23T16:45:42Z",
+      "side": 1,
+      "message": "unrelated change.",
+      "revId": "36d5b903b5dfcf641023c8a393d8c12bdba83a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

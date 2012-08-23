@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//92U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Working on.",
+      "parentUuid": "AAAAPn///LU\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+Nk\u003d",
         "filename": "drivers/md/Kconfig",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-23T17:09:02Z",
       "side": 1,
       "message": "depends on BLK_DEV_DM",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//92E\u003d",
+        "filename": "drivers/md/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+Nk\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//9yU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "I tested this on Kaen and found that having an upper limit of 16 blocks helped. I have not made a similar experiment for rotational media.",
+      "parentUuid": "AAAAPn//+NE\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+u0\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2012-08-23T02:14:45Z",
       "side": 1,
       "message": "This struct is unused.",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//+Rg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+u0\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//+RY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+wE\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+wA\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2012-08-23T02:14:45Z",
       "side": 1,
       "message": "io_lock is likewise unused, please introduce it when you need it.",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//+RU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+wA\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//+QY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "That should have counted all requests. So moved it outside of if.",
+      "parentUuid": "AAAAPn//+vk\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+vo\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 8
@@ -132,6 +258,24 @@
       "writtenOn": "2012-08-23T02:14:45Z",
       "side": 1,
       "message": "This tail is common, so move it outside of the if (and remove the else).",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//+QU\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+vo\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//92c\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "The structure has 3 u64 fields so there should be no alignment problems.",
+      "parentUuid": "AAAAPn//+xk\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+M8\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 8
@@ -166,6 +328,24 @@
       "writtenOn": "2012-08-23T17:09:02Z",
       "side": 1,
       "message": "Upstream is against key\u003dvalue. They will only accept positional parameters.",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//9w0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Yea. For now, I\u0027m keeping with what verity is doing and when we move to the upstream version of verity, do all the work that needs to be done to do positional parameters. There are several tools that are keying off the name value pairs and I like to make that a separate work item to fix.",
+      "parentUuid": "AAAAPn//+M8\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//9wQ\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Is it better to log a message and keep going and coming up or is it better to panic the machine. One option, is just put the bootcahe in PASS_THROUGH mode and just come up. I\u0027m open to either direction but would like to talk to you about it.",
+      "parentUuid": "AAAAPn//+Mc\u003d",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//+u4\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 8
@@ -200,6 +398,24 @@
       "writtenOn": "2012-08-23T02:14:45Z",
       "side": 1,
       "message": "There\u0027s a chance this will fail due to lack of contiguous pages, especially if you load the module on an already booted system and have a max size trace. Definitely need to check for failure.",
+      "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//+Es\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-08-23T21:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//+u4\u003d",
       "revId": "a8d9292c62d040e54bdf66f64d8f88c40d46d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

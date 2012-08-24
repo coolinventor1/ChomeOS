@@ -34,6 +34,24 @@
       "revId": "35b5492539dca6a4d388e7e2054745349ea193db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//9FQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-24T05:52:24Z",
+      "side": 1,
+      "message": "FYI:\nGerrit will always render an extra \"tab\" if the » (tab character) is in the column just before a tab break (ie column % 8 \u003d 7).\nThis is what you see on line 163 \u0026 168...",
+      "parentUuid": "AAAAPn//9Ls\u003d",
+      "revId": "35b5492539dca6a4d388e7e2054745349ea193db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

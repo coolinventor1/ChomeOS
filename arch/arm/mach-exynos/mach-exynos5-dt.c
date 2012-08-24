@@ -184,6 +184,26 @@ static void exynos_dp_gpio_setup_24bpp(void)
 }
 
 #ifdef CONFIG_DRM_EXYNOS_HDMI
+
+/* TODO : Need to get this information from the device tree..
+ */
+static void hdmi_cfg_hpd(bool external)
+{
+	if (external) {
+		s3c_gpio_cfgpin(EXYNOS5_GPX3(7), S3C_GPIO_SFN(0xf));
+		s3c_gpio_setpull(EXYNOS5_GPX3(7), S3C_GPIO_PULL_DOWN);
+	} else {
+		s3c_gpio_cfgpin(EXYNOS5_GPX3(7), S3C_GPIO_SFN(3));
+		s3c_gpio_setpull(EXYNOS5_GPX3(7), S3C_GPIO_PULL_NONE);
+	}
+}
+
+static int hdmi_get_hpd(void)
+{
+	int gpio_stat = gpio_get_value(EXYNOS5_GPX3(7));
+	return gpio_stat;
+}
+
 static struct platform_device exynos_drm_hdmi_device = {
 	.name           = "exynos-drm-hdmi",
 };
@@ -210,6 +230,8 @@ static struct exynos_drm_hdmi_pdata drm_hdmi_pdata = {
 	.bpp            = 32,
 	.is_v13		= 0,
 	.is_soc_exynos5 = 1,
+	.cfg_hpd = hdmi_cfg_hpd,
+	.get_hpd = hdmi_get_hpd,
 };
 #endif
 

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//8jM\u003d",
+        "filename": "sound/soc/samsung/codec_plugin.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:01Z",
+      "side": 1,
+      "message": "2012?",
+      "revId": "1570c34fb1847db8231140672fdf9543aad1259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8jE\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:01Z",
+      "side": 1,
+      "message": "/*\n * \u003ccorrect file name\u003e.c\n\nseems to be more common.",
+      "revId": "1570c34fb1847db8231140672fdf9543aad1259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8jI\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:01Z",
+      "side": 1,
+      "message": "2012",
+      "revId": "1570c34fb1847db8231140672fdf9543aad1259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8i8\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:01Z",
+      "side": 1,
+      "message": "2012",
+      "revId": "1570c34fb1847db8231140672fdf9543aad1259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

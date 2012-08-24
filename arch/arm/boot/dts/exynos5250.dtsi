@@ -873,7 +873,19 @@
 	hdmi {
 		compatible = "samsung,exynos5-hdmi";
 		reg = <0x14530000 0x70000>;
-		interrupts = <0 95 0>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+		interrupt-parent = <&hdmi_map>;
+		interrupts = <0x0 0>, <0x1 0>;
+
+                hdmi_map: interrupt-map {
+                       compatible = "samsung,exynos5210-hdmi-map";
+                        #interrupt-cells = <2>;
+                        #address-cells = <0>;
+                        #size-cells = <0>;
+                        interrupt-map = <0x0 0 &gic 0 95 0>,
+                                        <0x1 0 &wakeup_eint 31 0>;
+                 };
 	};
 
 	mixer {

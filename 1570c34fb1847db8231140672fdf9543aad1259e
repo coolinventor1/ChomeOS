@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//8Uw\u003d",
+        "filename": "sound/soc/samsung/codec_plugin.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T23:52:30Z",
+      "side": 1,
+      "message": "Where will this be used?  The mute control is important to our desired system behavior.",
+      "revId": "1570c34fb1847db8231140672fdf9543aad1259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//8jE\u003d",
         "filename": "sound/soc/samsung/hdmi_audio.c",
         "patchSetId": 1

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//824\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-24T17:23:30Z",
+      "side": 1,
+      "message": "/shame.\n\ndone.",
+      "parentUuid": "AAAAPn//86c\u003d",
+      "revId": "438431f495f3fcb9bb19f9c4a50fc6bf278b0741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//86Y\u003d",
         "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-24T16:58:47Z",
       "side": 1,
       "message": "Can you still move setting the mask to before setting S5P_WAKEUP_MASK?  That would give me a warm fuzzy.",
+      "revId": "438431f495f3fcb9bb19f9c4a50fc6bf278b0741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//820\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-24T17:23:30Z",
+      "side": 1,
+      "message": "Sure.  I\u0027ll move and then rerun tests.",
+      "parentUuid": "AAAAPn//86Y\u003d",
       "revId": "438431f495f3fcb9bb19f9c4a50fc6bf278b0741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

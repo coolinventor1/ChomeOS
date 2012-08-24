@@ -1281,6 +1281,7 @@ int __pm_genpd_of_add_device(struct device_node *genpd_node, struct device *dev,
 
 	return __pm_genpd_add_device(genpd, dev, td);
 }
+EXPORT_SYMBOL_GPL(__pm_genpd_of_add_device);
 
 /**
  * pm_genpd_remove_device - Remove a device from an I/O PM domain.

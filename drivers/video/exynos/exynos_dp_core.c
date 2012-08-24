@@ -935,7 +935,7 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 	return IRQ_HANDLED;
 }
 
-static void exynos_dp_error_reporter(struct work *work)
+static void exynos_dp_error_reporter(struct work_struct *work)
 {
 	struct delayed_work *delayed_work;
 	struct exynos_dp_device *dp;

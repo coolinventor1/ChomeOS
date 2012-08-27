@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//79U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T09:54:20Z",
+      "side": 1,
+      "message": "The drm_edid_modes table is organized so the entry number in the table is the mode number (actually mode number - 1 since arrays are 0 based). So in your match loop when you find a match you can add one to the index (i+1) to get the vic. Note that this results in the edid_cea_modes having some duplicated entries e.g. modes 2 and 3 (index [1], [2]).",
+      "parentUuid": "AAAAPn//7+8\u003d",
+      "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//8AE\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I tried both the values for under scan ( 10) and overscan (01),there was no differnce in the display on TV.\nHence i think we can keep the value of S1S0 as No Data,as we have no way of getting the scan information",
       "parentUuid": "AAAAPn//7/8\u003d",
+      "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//79I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T09:54:20Z",
+      "side": 1,
+      "message": "There will be differences on other TVs. Some TVs use this data and some do not (either they always overscan or they use a setting buried on some menu to decide what to do). If we provide the flag for underscan then we will get an improvement on some percentage of TVs and have no effect on some percentage of TVs. If we provide No Data then we will get the wrong display on more TVs than we need to.\n\nAs a source we *know* that we are producing a picture that wants underscan (i.e. all the active pixels are useful) so we should indicate this.",
+      "parentUuid": "AAAAPn//79w\u003d",
       "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

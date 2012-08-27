@@ -1,5 +1,5 @@
 config VIDEO_EXYNOS
-	bool "Exynos Multimedia Devices"
+	tristate "Exynos Multimedia Devices"
 	depends on ARCH_EXYNOS5
 	default n
 	select VIDEO_FIXED_MINOR_RANGES
@@ -14,6 +14,6 @@ if VIDEO_EXYNOS
 endif
 
 config MEDIA_EXYNOS
-	bool
+	tristate
 	help
 	  Compile mdev to use exynos5 media device driver.

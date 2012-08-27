@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//7go\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-08-27T20:23:46Z",
+      "side": 1,
+      "message": "This should be in sysfs. debugfs is for debugging only.",
+      "revId": "56eedabf6e31af328bcb728d700a441fc27ba3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7g0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-08-27T20:23:46Z",
+      "side": 1,
+      "message": "Parameters MUST be positional.",
+      "revId": "56eedabf6e31af328bcb728d700a441fc27ba3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPn//73E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T16:15:35Z",
+      "side": 1,
+      "message": "Needs BUG and TEST",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//72g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T16:15:35Z",
+      "side": 1,
+      "message": "I\u0027m quite certain we can get this info from the EDID instead of including a file we\u0027re not meant to include :)\n\nIn the interest of time, can we please add a TODO to remove this.",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//75w\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2
@@ -30,6 +64,40 @@
       "writtenOn": "2012-08-27T13:59:26Z",
       "side": 1,
       "message": "Shouldn\u0027t this be \n\nif (i \u003e\u003d drm_num_cea_modes) {\n    DRM_DEBUG_KMS(...)\n    return -1;\n}\nto give the error return code expected below?",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//72c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T16:15:35Z",
+      "side": 1,
+      "message": "I think this would be better if it were factored out into separate functions, but again, we\u0027re pressed for time, so it\u0027s fine for now.",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//72Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T16:15:35Z",
+      "side": 1,
+      "message": "I don\u0027t think we use any of these in files other than exynos_hdmi.c, so let\u0027s move them into the c file to reduce exposure.",
       "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

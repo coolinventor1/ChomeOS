@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//75w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T13:59:26Z",
+      "side": 1,
+      "message": "Nit: Seems correct, maybe the comment should note the higher number is for the 16:9 aspect ratio version.",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//75s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T13:59:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \n\nif (i \u003e\u003d drm_num_cea_modes) {\n    DRM_DEBUG_KMS(...)\n    return -1;\n}\nto give the error return code expected below?",
+      "revId": "38e7bd8ab37cf2f5cb7d7d289c0b45053da5d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

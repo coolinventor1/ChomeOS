@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//8AI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T06:59:21Z",
+      "side": 1,
+      "message": "Would it be better to do this using the edid_cea_modes table provided in the kernel drivers/gpu/drm/drm_edid_modes.h file. Avoids duplicating information and allows more modes to be supported in the future.",
+      "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8AE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T06:59:21Z",
+      "side": 1,
+      "message": "If you do this using the edid_cea_modes then the return value should be the mode number.",
+      "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7/8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-27T06:59:21Z",
+      "side": 1,
+      "message": "In addition to setting Y1Y0 to RGB (i.e. 0 \u003c\u003c 5) should this also set S1S0 (low 2 bits) to 01 to indicate this is composed for underscan where all active pixels should be displayed? Avoids cropping off tab bar, launcher, and sides of window on TVs that honor these bits.",
+      "revId": "655ecde81bbd72187221ca10006f2e4cdde11194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

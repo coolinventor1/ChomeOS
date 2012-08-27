@@ -1002,6 +1002,8 @@ static void iommu_deinit(struct device *mfc_l, struct device *mfc_r)
 }
 #endif
 
+static inline void *mfc_get_drv_data(struct platform_device *pdev);
+
 /* MFC probe function */
 static int s5p_mfc_probe(struct platform_device *pdev)
 {
@@ -1026,8 +1028,7 @@ static int s5p_mfc_probe(struct platform_device *pdev)
 		goto err_dev;
 	}
 
-	dev->variant = (struct s5p_mfc_variant *)
-		platform_get_device_id(pdev)->driver_data;
+	dev->variant = mfc_get_drv_data(pdev);
 
 	if (pm_genpd_of_add_device_by_name(pdev->dev.of_node, &pdev->dev,
 								"samsung,pd"))
@@ -1368,6 +1369,39 @@ static struct platform_device_id mfc_driver_ids[] = {
 	{},
 };
 MODULE_DEVICE_TABLE(platform, mfc_driver_ids);
+
+#ifdef CONFIG_OF
+static const struct of_device_id s5p_mfc_match[] = {
+	{
+		.compatible = "samsung,s5p-mfc",
+		.data = &mfc_drvdata_v6,
+	}, {
+		.compatible = "samsung,s5p-mfc-v5",
+		.data = &mfc_drvdata_v5,
+	}, {
+		.compatible = "samsung,s5p-mfc-v6",
+		.data = &mfc_drvdata_v6,
+	},
+	{},
+};
+MODULE_DEVICE_TABLE(of, s5p_mfc_match);
+#else
+#define s5p_mfc_match NULL
+#endif
+
+static inline void *mfc_get_drv_data(struct platform_device *pdev)
+{
+#ifdef CONFIG_OF
+	if (pdev->dev.of_node) {
+		const struct of_device_id *match;
+		match = of_match_node(s5p_mfc_match, pdev->dev.of_node);
+		return (struct s5p_mfc_variant *) match->data;
+	}
+#endif
+	return (struct s5p_mfc_variant *)
+		platform_get_device_id(pdev)->driver_data;
+}
+
 static struct platform_driver s5p_mfc_driver = {
 	.probe		= s5p_mfc_probe,
 	.remove		= __devexit_p(s5p_mfc_remove),
@@ -1375,7 +1409,8 @@ static struct platform_driver s5p_mfc_driver = {
 	.driver	= {
 		.name	= S5P_MFC_NAME,
 		.owner	= THIS_MODULE,
-		.pm	= &s5p_mfc_pm_ops
+		.pm	= &s5p_mfc_pm_ops,
+		.of_match_table = s5p_mfc_match,
 	},
 };
 

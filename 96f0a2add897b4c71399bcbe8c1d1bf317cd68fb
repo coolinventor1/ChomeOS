@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//7D4\u003d",
+        "filename": "drivers/gpu/drm/exynos/regs-hdmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T02:40:00Z",
+      "side": 1,
+      "message": "Please fix the indentation here, the rest is mostly indented.",
+      "revId": "96f0a2add897b4c71399bcbe8c1d1bf317cd68fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

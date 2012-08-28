@@ -524,7 +524,8 @@ recheck:
 	}
 
 	if (val != state) {
-		dev_err(&client->dev, "Invalid bootloader mode state\n");
+		dev_err(&client->dev, "Invalid bootloader mode state %d, %d\n",
+			val, state);
 		return -EINVAL;
 	}
 
@@ -860,6 +861,11 @@ static int mxt_enter_bl(struct mxt_data *data)
 		return 0;
 
 	disable_irq(data->irq);
+
+	if (data->input_dev) {
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+	}
 
 	/* Change to the bootloader mode */
 	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
@@ -1448,6 +1454,12 @@ static int mxt_load_config(struct mxt_data *data, const char *fn)
 
 	dev_info(dev, "Using config file %s (size = %zu)\n", fn, fw->size);
 
+	disable_irq(data->irq);
+	if (data->input_dev) {
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+	}
+
 	/* Make a mutable, '\0'-terminated copy of the config file */
 	cfg_copy = kmalloc(fw->size + 1, GFP_KERNEL);
 	if (!cfg_copy) {
@@ -1476,9 +1488,21 @@ static int mxt_load_config(struct mxt_data *data, const char *fn)
 		goto free_cfg_copy;
 	msleep(MXT_BACKUP_TIME);
 
+	/* Reset device */
+	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			       MXT_COMMAND_RESET, 1);
+	if (ret)
+		goto free_cfg_copy;
+	msleep(MXT_RESET_TIME);
+
+	ret = mxt_input_dev_create(data);
+	if (ret)
+		goto free_cfg_copy;
+
 free_cfg_copy:
 	kfree(cfg_copy);
 err_alloc_copy:
+	enable_irq(data->irq);
 	release_firmware(fw);
 	return ret;
 }
@@ -1863,24 +1887,12 @@ static ssize_t mxt_update_config_store(struct device *dev,
 	struct mxt_data *data = dev_get_drvdata(dev);
 	ssize_t error;
 
-	disable_irq(data->irq);
-
 	error = mxt_load_config(data, data->config_file);
-	if (error)
+	if (error) {
 		dev_err(dev, "The config update failed (%zd)\n", error);
-	else
+		goto err;
+	} else
 		dev_dbg(dev, "The config update succeeded\n");
-
-	/* Reset device */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		goto err;
-	msleep(MXT_RESET_TIME);
-
-	error = mxt_input_dev_create(data);
-	if (error)
-		goto err;
 
 	/* Clear message buffer */
 	error = mxt_handle_messages(data, true);
@@ -1888,7 +1900,6 @@ static ssize_t mxt_update_config_store(struct device *dev,
 		goto err;
 
 err:
-	enable_irq(data->irq);
 	return error ?: count;
 }
 

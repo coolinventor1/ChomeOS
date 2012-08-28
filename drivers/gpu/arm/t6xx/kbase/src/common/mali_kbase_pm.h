@@ -863,12 +863,4 @@ void kbase_pm_release_l2_caches(struct kbase_device *kbdev);
  */
 int kbase_platform_dvfs_event(struct kbase_device *kbdev);
 
-/**  Get the GPU utilisation. Used to determine if the frequency/voltage needs to be scaled.
- *
- * @param kbdev    The kbase device structure for the device (must be a valid pointer)
- *
- * @return The current GPU utilisation
- */
-int kbase_pm_get_dvfs_utilisation(struct kbase_device *kbdev);
-
 #endif /* _KBASE_PM_H_ */

@@ -17,6 +17,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/cpufreq.h>
 #include <linux/suspend.h>
+#include <linux/time.h>
 #include <asm/cpu.h>
 #include <mach/cpufreq.h>
 
@@ -61,6 +62,7 @@ static int exynos_target(struct cpufreq_policy *policy,
 	struct cpufreq_frequency_table *freq_table = exynos_info->freq_table;
 	unsigned int *volt_table = exynos_info->volt_table;
 	unsigned int mpll_freq_khz = exynos_info->mpll_freq_khz;
+	ktime_t start, end;
 
 	mutex_lock(&cpufreq_lock);
 
@@ -156,6 +158,11 @@ static int exynos_target(struct cpufreq_policy *policy,
 out:
 	mutex_unlock(&cpufreq_lock);
 
+	start = ktime_get();
+	udelay(100);
+	end = ktime_get();
+	printk(KERN_DEBUG "udelay(100) gives %lluusec delta using ktime\n",
+		ktime_us_delta(end, start));
 	return ret;
 }
 

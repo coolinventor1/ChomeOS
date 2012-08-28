@@ -524,7 +524,8 @@ recheck:
 	}
 
 	if (val != state) {
-		dev_err(&client->dev, "Invalid bootloader mode state\n");
+		dev_err(&client->dev, "Invalid bootloader mode state %d, %d\n",
+			val, state);
 		return -EINVAL;
 	}
 
@@ -1864,6 +1865,10 @@ static ssize_t mxt_update_config_store(struct device *dev,
 	ssize_t error;
 
 	disable_irq(data->irq);
+	if (data->input_dev) {
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+	}
 
 	error = mxt_load_config(data, data->config_file);
 	if (error)
@@ -1899,6 +1904,11 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	struct mxt_data *data = dev_get_drvdata(dev);
 	int error;
 
+	if (data->input_dev) {
+		input_unregister_device(data->input_dev);
+		data->input_dev = NULL;
+	}
+
 	error = mxt_load_fw(dev, data->fw_file);
 	if (error) {
 		dev_err(dev, "The firmware update failed(%d)\n", error);
@@ -1906,6 +1916,13 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	} else {
 		dev_dbg(dev, "The firmware update succeeded\n");
 	}
+
+	error = mxt_input_dev_create(data);
+	if (error) {
+		dev_err(dev, "Create input dev failed(%d)\n", error);
+		count = error;
+	}
+
 	return count;
 }
 

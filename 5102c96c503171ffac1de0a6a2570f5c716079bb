@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//5uc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T04:24:24Z",
+      "side": 1,
+      "message": "unregister input_dev here, w/ irq disabled.",
+      "revId": "5102c96c503171ffac1de0a6a2570f5c716079bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5u4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T04:24:24Z",
+      "side": 1,
+      "message": "Look!  we were already doing it at the correct place!",
+      "revId": "5102c96c503171ffac1de0a6a2570f5c716079bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5us\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T04:24:24Z",
+      "side": 1,
+      "message": "If the following are always required as part of the \"load_config\" process, then move them into mxt_load_config():\n\n  (1) disable irq\n  (2) unregistering device\n  (3) reset\n  (4) device registration\n  (5) re-enabling irq\n\nThe current structure implies to me that these things are only needed when userspace is using the sysfs entry to update the config.",
+      "revId": "5102c96c503171ffac1de0a6a2570f5c716079bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5to\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T04:24:24Z",
+      "side": 1,
+      "message": "Do this in mxt_enter_bl()",
+      "revId": "5102c96c503171ffac1de0a6a2570f5c716079bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5u0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T04:24:24Z",
+      "side": 1,
+      "message": "Should not be necessary, since already done in mxt_exit_bl()",
+      "revId": "5102c96c503171ffac1de0a6a2570f5c716079bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

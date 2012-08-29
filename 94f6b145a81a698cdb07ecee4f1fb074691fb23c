@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//5d4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "dev_err(...)",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5dw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "This should actual say something like error writing config file to device",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5eQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "dev_err(...)",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5eE\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "dev_err(...)",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5eA\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "dev_err(...)",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5dg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "int error",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5dM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T15:31:00Z",
+      "side": 1,
+      "message": "Oops.  Move this one into load_config, too, after reset and before input_dev_create.",
+      "revId": "94f6b145a81a698cdb07ecee4f1fb074691fb23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

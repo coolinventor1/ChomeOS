@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//5YA\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-29T16:40:06Z",
+      "side": 1,
+      "message": "I feel we are already doing quite the similar.\n \nWhat you suggested is to parse the header and the content first\nthen do verification and writing to device. What we are currently doing is parsing header and verify header (free on error) and then\ndisable_irq/unregister input_dev, and parse content and write.\n\nCan we do the re-structure when we see it is really necessary ?",
+      "parentUuid": "AAAAPn//5Z4\u003d",
+      "revId": "20b2060d5369a7ca9faf5c4c47d58b7ee1d4e6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//5Zw\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-29T16:08:05Z",
       "side": 1,
       "message": "don\u0027t need this anymore.",
+      "revId": "20b2060d5369a7ca9faf5c4c47d58b7ee1d4e6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5ZE\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-29T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//5Zw\u003d",
       "revId": "20b2060d5369a7ca9faf5c4c47d58b7ee1d4e6b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

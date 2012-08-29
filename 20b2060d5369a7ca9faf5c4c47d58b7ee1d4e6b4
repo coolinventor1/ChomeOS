@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//5Z4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T16:08:05Z",
+      "side": 1,
+      "message": "Actually, the clean way would be to split this function into 3 parts:\n (1) parse \u0026 verify file into cfg_lines \u0026 free cfg_lines on error\n (2) write cfg_lines -\u003e device \u0026 free cfg_lines when done\n\nThen, load_config() would do:\n\n (1) request_ config file\n (2) make copy\n (3) verifying config file and parse into cfg_lines (free on error)\n (4) disable_irq / unregister input_dev\n (5) write cfg_lines -\u003e device (free when done)\n (6) update_nv / reset / register input_dev / handle_messages / re-enable_irq\n (7) free cfg_copy",
+      "revId": "20b2060d5369a7ca9faf5c4c47d58b7ee1d4e6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5Zw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-08-29T16:08:05Z",
+      "side": 1,
+      "message": "don\u0027t need this anymore.",
+      "revId": "20b2060d5369a7ca9faf5c4c47d58b7ee1d4e6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -339,6 +339,7 @@ struct audio_params {
 struct hdmi_audio_context {
 	struct platform_device *pdev;
 	void __iomem			*regs;
+	bool					state;
 	struct audio_params		params;
 	struct audio_codec_plugin	plugin;
 };

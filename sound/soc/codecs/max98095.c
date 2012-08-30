@@ -2187,8 +2187,37 @@ static int max98095_suspend(struct snd_soc_codec *codec)
 	return 0;
 }
 
+static int max98095_restore_registers_from_cache(struct snd_soc_codec *codec)
+{
+	unsigned int reg;
+
+	/* When the codec has been shutdown by disabling the EN pin,
+	 * all register values are reset to the factory default.  Upon
+	 * resume, they need to be restored to their current state;
+	 * this is accomplished by reading their value from the cache,
+	 * and writing it directly into the hardware.
+	 *
+	 */
+	for (reg = 0; reg < M98095_REG_MAX_CACHED; ++reg) {
+		const u8 v = snd_soc_read(codec, reg);
+		const int ret = max98095_hw_write(codec, reg, v);
+		if (ret != 0) {
+			dev_err(codec->dev,
+				"Failed to restore register %d to %#x\n",
+				reg, v);
+			return ret;
+		}
+	}
+	return 0;
+}
+
+
 static int max98095_resume(struct snd_soc_codec *codec)
 {
+	if (max98095_restore_registers_from_cache(codec) != 0)
+		dev_err(codec->dev,
+			"Failed to restore all registers on resume\n");
+
 	max98095_set_bias_level(codec, SND_SOC_BIAS_STANDBY);
 
 	return 0;

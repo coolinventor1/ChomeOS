@@ -20,6 +20,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/regulator/machine.h>
 #include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/of_gpio.h>
@@ -43,6 +44,8 @@
 struct daisy_max98095 {
 	struct platform_device *pcm_dev;
 };
+
+static struct regulator *max98095_enable;
 
 /* Audio clock settings are belonged to board specific part. Every
  * board can set audio source clock setting which is matched with H/W
@@ -386,6 +389,18 @@ static struct snd_soc_dai_link daisy_dai[] = {
 	},
 };
 
+static int daisy_max98095_driver_suspend(struct snd_soc_card *card)
+{
+	regulator_disable(max98095_enable);
+	return 0;
+}
+
+static int daisy_max98095_driver_resume(struct snd_soc_card *card)
+{
+	regulator_enable(max98095_enable);
+	return 0;
+}
+
 static struct snd_soc_card daisy_snd = {
 	.name = "DAISY-I2S",
 	.dai_link = daisy_dai,
@@ -394,6 +409,8 @@ static struct snd_soc_card daisy_snd = {
 	.num_dapm_widgets = ARRAY_SIZE(daisy_dapm_widgets),
 	.dapm_routes = daisy_audio_map,
 	.num_dapm_routes = ARRAY_SIZE(daisy_audio_map),
+	.suspend_post = daisy_max98095_driver_suspend,
+	.resume_pre = daisy_max98095_driver_resume,
 };
 
 static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
@@ -420,6 +437,12 @@ static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
 	dn = of_find_compatible_node(NULL, NULL, "maxim,max98095");
 	if (!dn)
 		return -ENODEV;
+
+	max98095_enable = regulator_get(NULL, "codec-en");
+	if (IS_ERR(max98095_enable)) {
+		return -ENODEV;
+
+	regulator_enable(max98095_enable);
 
 	for (i = 0; i < ARRAY_SIZE(daisy_dai); i++)
 		daisy_dai[i].codec_of_node = of_node_get(dn);

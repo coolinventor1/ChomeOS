@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//4JQ\u003d",
+        "filename": "drivers/mfd/tps65090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-30T18:38:56Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "4f1f3d5aa6e67f035b59177c0388a0e83a56c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

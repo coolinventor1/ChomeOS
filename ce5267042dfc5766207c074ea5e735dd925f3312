@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//28c\u003d",
+        "filename": "arch/arm/mach-exynos/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-08-31T18:35:58Z",
+      "side": 1,
+      "message": "should probably mask \u003c1:0\u003e \u003c5:4\u003e \u003c9:8\u003e as well",
+      "revId": "ce5267042dfc5766207c074ea5e735dd925f3312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//2+Q\u003d",
+        "filename": "arch/arm/mach-exynos/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-08-31T18:35:58Z",
+      "side": 1,
+      "message": "nit, inconsistent between shifting here vs shifting in header file.",
+      "revId": "ce5267042dfc5766207c074ea5e735dd925f3312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//28E\u003d",
+        "filename": "arch/arm/mach-exynos/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-08-31T18:35:58Z",
+      "side": 1,
+      "message": "should probably mask \u003c25\u003e \u0026 \u003c24\u003e as well",
+      "revId": "ce5267042dfc5766207c074ea5e735dd925f3312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//2+M\u003d",
+        "filename": "arch/arm/mach-exynos/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-08-31T18:35:58Z",
+      "side": 1,
+      "message": "nit, shifting",
+      "revId": "ce5267042dfc5766207c074ea5e735dd925f3312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//28U\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/regs-clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-08-31T18:35:58Z",
+      "side": 1,
+      "message": "nit, chg RATIO -\u003e SHIFT like above",
+      "revId": "ce5267042dfc5766207c074ea5e735dd925f3312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

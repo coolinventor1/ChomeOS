@@ -18,6 +18,7 @@
 #include <linux/platform_device.h>
 #include <linux/clk.h>
 #include <linux/pm_runtime.h>
+#include <mach/regs-clock.h>
 
 #include <drm/exynos_drm.h>
 #include <plat/regs-fb-v4.h>
@@ -119,6 +120,9 @@ static int fimd_check_timing(struct device *dev, void *timing)
 	struct fb_videomode *check_timing = timing;
 	int i;
 
+	if (ctx->suspended)
+		return 0;
+
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	for (i = 0;i< MAX_NR_PANELS;i++) {
@@ -141,25 +145,30 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable);
 static int fimd_display_power_on(struct device *dev, int mode)
 {
 	struct fimd_context *ctx = get_fimd_context(dev);
-	bool enable;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
 	case DRM_MODE_DPMS_STANDBY:
-		enable = true;
+		/*
+		 * enable fimd hardware only if suspended status.
+		 *
+		 * P.S. fimd_power_on function would be called at booting time so
+		 * clk_enable could be called double time.
+		 */
+		if (ctx->suspended)
+			fimd_power_on(ctx, true);
 		break;
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
-		enable = false;
+		if (!ctx->suspended)
+			fimd_power_on(ctx, false);
 		break;
 	default:
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
 		break;
 	}
-
-	fimd_power_on(ctx, enable);
 
 	return 0;
 }
@@ -850,13 +859,14 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		if (pdata->panel_type == DP_LCD)
 			writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
 	} else {
+		if (pdata->panel_type == DP_LCD)
+			writel(0, ctx->regs + DPCLKCON);
+
 		clk_disable(ctx->lcd_clk);
 		clk_disable(ctx->bus_clk);
 
 		ctx->suspended = true;
 
-		if (pdata->panel_type == DP_LCD)
-			writel(0, ctx->regs + DPCLKCON);
 	}
 
 	return 0;

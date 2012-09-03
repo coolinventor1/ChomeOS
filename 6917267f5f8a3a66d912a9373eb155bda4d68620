@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//2Xs\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-03T11:12:36Z",
+      "side": 0,
+      "message": "Where these dspio_send command not needed?  If not can you mention removing them in the commit message?",
+      "revId": "6917267f5f8a3a66d912a9373eb155bda4d68620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

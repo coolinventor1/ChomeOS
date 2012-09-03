@@ -16,6 +16,24 @@
       "revId": "6917267f5f8a3a66d912a9373eb155bda4d68620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//2Xc\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1001818
+      },
+      "writtenOn": "2012-09-03T11:28:13Z",
+      "side": 0,
+      "message": "Yes, this is sent and reviewed by Chee. Added in commit message.",
+      "parentUuid": "AAAAPn//2Xs\u003d",
+      "revId": "6917267f5f8a3a66d912a9373eb155bda4d68620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

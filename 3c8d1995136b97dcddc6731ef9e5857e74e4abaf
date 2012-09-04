@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//2Cs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-09-04T20:02:04Z",
+      "side": 1,
+      "message": "Add 146.25 for completeness?",
+      "revId": "3c8d1995136b97dcddc6731ef9e5857e74e4abaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1+w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-09-04T20:02:04Z",
+      "side": 1,
+      "message": "Is this for 40MHz or 800x600? Table on page 2 of slides suggests you need it for 36MHz 800x600 too?",
+      "revId": "3c8d1995136b97dcddc6731ef9e5857e74e4abaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

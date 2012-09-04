@@ -791,7 +791,7 @@ static int chipio_send(struct hda_codec *codec,
 		       u32 data)
 {
 	unsigned int res;
-	int retry = 50;
+	unsigned long timeout = jiffies + msecs_to_jiffies(1000);
 
 	/* send bits of data specified by reg */
 	do {
@@ -799,7 +799,8 @@ static int chipio_send(struct hda_codec *codec,
 					 reg, data);
 		if (res == VENDOR_STATUS_CHIPIO_OK)
 			return 0;
-	} while (--retry);
+		msleep(1);
+	} while (time_before(jiffies, timeout));
 
 	CTASSERT(0);
 	return -1;
@@ -1013,16 +1014,17 @@ static int dspio_send(struct hda_codec *codec, unsigned int reg,
 		      unsigned int data)
 {
 	unsigned int res;
-	int retry = 50;
+	unsigned long timeout = jiffies + msecs_to_jiffies(1000);
 
 	/* send bits of data specified by reg to dsp */
 	do {
 		res = snd_hda_codec_read(codec, WIDGET_DSP_CTRL, 0, reg, data);
 		if ((res >= 0) && (res != VENDOR_STATUS_DSPIO_BUSY))
 			return res;
-	} while (--retry);
+		msleep(1);
+	} while (time_before(jiffies, timeout));
 
-	CTASSERT(retry);
+	CTASSERT(0);
 	return -1;
 }
 

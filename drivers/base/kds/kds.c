@@ -4,10 +4,10 @@
  *
  * This program is free software and is provided to you under the terms of the GNU General Public License version 2
  * as published by the Free Software Foundation, and any use by you of this program is subject to the terms of such GNU licence.
- *
+ * 
  * A copy of the licence is included with the program, and can also be obtained from Free Software
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
- *
+ * 
  */
 
 
@@ -21,7 +21,7 @@
 #include <linux/module.h>
 #include <linux/workqueue.h>
 #include <linux/kds.h>
-#include <linux/kallsyms.h>
+
 
 #define KDS_LINK_TRIGGERED (1u << 0)
 #define KDS_LINK_EXCLUSIVE (1u << 1)
@@ -347,14 +347,10 @@ struct kds_resource_set *kds_waitall(
 	if (!triggered)
 	{
 		long wait_res = 0;
-		long timeout = (jiffies_timeout == KDS_WAIT_BLOCKING) ?
-				MAX_SCHEDULE_TIMEOUT : jiffies_timeout;
+		long timeout = jiffies_timeout == KDS_WAIT_BLOCKING ? MAX_SCHEDULE_TIMEOUT : jiffies_timeout;
 
 		if (timeout)
-		{
-			wait_res = wait_event_interruptible_timeout(wake,
-					rset->pending == 0, timeout);
-		}
+				wait_res = wait_event_interruptible_timeout(wake, rset->pending == 0, timeout);
 
 		if ((wait_res == -ERESTARTSYS) || (wait_res == 0))
 		{

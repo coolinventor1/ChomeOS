@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//1VM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-05T17:19:38Z",
+      "side": 1,
+      "message": "Ha good catch.  This code is c\u0026p from ath9k (who took it from much older code where I first encountered it). The value used to be 127 but looks like someone did a global replace.  Since we\u0027ll never have 295 for a value it\u0027s not an issue (just need a unique token) but will fix.",
+      "parentUuid": "AAAAPn//1ww\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//1wQ\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-05T00:23:28Z",
       "side": 1,
       "message": "Why do we normalize by 2^7?",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1VI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-05T17:19:38Z",
+      "side": 1,
+      "message": "This stuff supports fractional data w/ 7 bits to the right of the decimal point.  I originally planned to track multiple pieces of data, at least one of which had a fraction so left this stuff in place.  The overhead for the fraction is minimal because everything compiles down to shifts so would prefer to leave it.  Will add a comment unless you want it removed.",
+      "parentUuid": "AAAAPn//1wQ\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -64,6 +100,24 @@
       "writtenOn": "2012-09-05T00:23:28Z",
       "side": 1,
       "message": "dvfs_status.avg_utilisation is really a normalized value.  Without knowing it is multiplied by 128, we would not know why we need to divide by 128 here.\nI recommend changing changing DVFS_EP_RND(x, mul) to DVFS_TO_AVG(x) to abstract away the normalization.  Drop the MULTIPLIER parameter.",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1U4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-05T17:19:38Z",
+      "side": 1,
+      "message": "Can do that only if I ditch the fractional support (see above).",
+      "parentUuid": "AAAAPn//1vM\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

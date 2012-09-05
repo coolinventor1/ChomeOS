@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//0yk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-09-05T22:13:54Z",
+      "side": 1,
+      "message": "My read of Workaround 3 says this also needs to set the HD_1920, even for 800x600\ncfg_val \u003d MXR_CFG_SCAN_HD | MXR_CFG_SCAN_HD_1080;\ncfg_mask \u003d MXR_CFG_SCAN_QUIRK_HD_MASK;\n\n(then move cfg_mask \u003d 0 above this.",
+      "revId": "084139e6bcd68e81571dd96a84a0f7aaed849327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//008\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-09-05T22:13:54Z",
+      "side": 1,
+      "message": "should that be width \u003e\u003d 1664 \u0026\u0026 width \u003c\u003d1920 \u0026\u0026 height \u003c\u003d1920?\nwhich will also cover the 1680x1050 case below?",
+      "revId": "084139e6bcd68e81571dd96a84a0f7aaed849327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//01A\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-09-05T22:13:54Z",
+      "side": 1,
+      "message": "else Should we log a debug message if we fall of the end?",
+      "revId": "084139e6bcd68e81571dd96a84a0f7aaed849327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

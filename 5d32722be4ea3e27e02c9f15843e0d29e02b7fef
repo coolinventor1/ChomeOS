@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//1ww\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T00:23:28Z",
+      "side": 1,
+      "message": "With the \"1\u003c\u003c7\" MULTIPLIER below, is the dummy supposed to be decimal 127?  Because 0x127 is 295 which is potentially a valid DVFS_AVG_LPF() result.",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1wQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T00:23:28Z",
+      "side": 1,
+      "message": "Why do we normalize by 2^7?",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1vA\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T00:23:28Z",
+      "side": 1,
+      "message": "Use DIV_ROUND_CLOSEST(x, DVFS_AVG_EP_MULTIPLIER) instead of recoding it.  Change the name to DVFS_TO_AVG(x).",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1vM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T00:23:28Z",
+      "side": 1,
+      "message": "dvfs_status.avg_utilisation is really a normalized value.  Without knowing it is multiplied by 128, we would not know why we need to divide by 128 here.\nI recommend changing changing DVFS_EP_RND(x, mul) to DVFS_TO_AVG(x) to abstract away the normalization.  Drop the MULTIPLIER parameter.",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

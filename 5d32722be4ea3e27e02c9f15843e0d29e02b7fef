@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//1QE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T17:52:06Z",
+      "side": 1,
+      "message": "Not knowing exactly what valid inputs are, it seems to me that both 127 and 295 are valid (fractional) averages.  Can we choose another dummy like -1?",
+      "parentUuid": "AAAAPn//1VM\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//1wQ\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "Can do that only if I ditch the fractional support (see above).",
       "parentUuid": "AAAAPn//1vM\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//1RQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-05T17:52:06Z",
+      "side": 1,
+      "message": "Not sure what you mean.  I am not looking to drop fractional support (what I called normalization above).  I am trying to limit the use of DVFS_AVG_EP_MULTIPLIER to just the macros at the top.  I think this can be done by changing this line to \"avg_utilisation \u003d DVFS_TO_AVG(x)\" here, and changing DVFS_EP_RND(x, mul) at the top to DVFS_TO_AVG(x) which calls DIV_ROUND_CLOSEST(x, DVFS_AVG_EP_MULTIPLIER).  So the DVFS_AVG_EP_MULTIPLIER symbol is confined to the macros.",
+      "parentUuid": "AAAAPn//1U4\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

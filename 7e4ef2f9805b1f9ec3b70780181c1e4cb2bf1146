@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//1h0\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-05T07:43:38Z",
+      "side": 1,
+      "message": "This will segfault if the allocation at 2311 fails.",
+      "revId": "7e4ef2f9805b1f9ec3b70780181c1e4cb2bf1146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

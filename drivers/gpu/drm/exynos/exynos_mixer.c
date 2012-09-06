@@ -558,6 +558,12 @@ static void mixer_graph_buffer(struct mixer_context *ctx, int win)
 	dst_x_offset = win_data->crtc_x;
 	dst_y_offset = win_data->crtc_y;
 
+	/* Not required if mixer_win_disable call comes from upper layer */
+	if (win == 1 && dst_x_offset <= 5) {
+		mixer_cfg_layer(ctx, win, false);
+		return;
+	}
+
 	/* converting dma address base and source offset */
 	dma_addr = dma_addr
 		+ (src_x_offset * win_data->bpp >> 3)

@@ -149,6 +149,7 @@ enum {
 	ECHO_CANCELLATION = IN_EFFECT_START_NID,
 	VOICE_FOCUS,
 	MIC_SVM,
+	NOISE_REDUCTION,
 	IN_EFFECT_END_NID,
 #define IN_EFFECTS_COUNT  (IN_EFFECT_END_NID - IN_EFFECT_START_NID)
 
@@ -248,6 +249,14 @@ static struct ct_effect ca0132_effects[EFFECTS_COUNT] = {
 		1,
 		1,
 		{0x00000000, 0x3F3D70A4}
+	},
+	{ "Noise Reduction",
+		NOISE_REDUCTION,
+		0x95,
+		{4, 5},
+		1,
+		1,
+		{0x3F800000, 0x3F000000}
 	},
 	{ "VoiceFX",
 		VOICEFX,
@@ -2746,18 +2755,19 @@ static void ca0132_cleanup_stream(struct hda_codec *codec, hda_nid_t nid)
 static unsigned int ca0132_get_playback_latency(struct hda_codec *codec)
 {
 	struct ca0132_spec *spec = codec->spec;
-	unsigned int latency = 11;
+	unsigned int latency = 13;
 
 	if (!dspload_is_loaded(codec))
 		return 0;
 
 	if (spec->effects_switch[PLAY_ENHANCEMENT - EFFECT_START_NID]) {
 		if ((spec->effects_switch[SURROUND - EFFECT_START_NID]) ||
-		    (spec->effects_switch[DIALOG_PLUS - EFFECT_START_NID]))
-			latency += 32;
+		    (spec->effects_switch[DIALOG_PLUS - EFFECT_START_NID])) {
+			latency += 30;
+		}
 
 		if (spec->cur_out_type == SPEAKER_OUT)
-			latency += 10;
+			latency += 7;
 	}
 	return latency;
 }

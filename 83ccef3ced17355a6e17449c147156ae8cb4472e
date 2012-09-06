@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//z9g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-06T15:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//0AA\u003d",
+      "revId": "83ccef3ced17355a6e17449c147156ae8cb4472e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//z/8\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//z9c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-06T15:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//z/8\u003d",
+      "revId": "83ccef3ced17355a6e17449c147156ae8cb4472e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//z/4\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2012-09-06T13:36:49Z",
       "side": 1,
       "message": "nit: add extra line",
+      "revId": "83ccef3ced17355a6e17449c147156ae8cb4472e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//z9Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-06T15:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//z/4\u003d",
       "revId": "83ccef3ced17355a6e17449c147156ae8cb4472e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

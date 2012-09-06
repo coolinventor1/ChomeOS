@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//ziw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-06T22:43:30Z",
+      "side": 1,
+      "message": "-1 doesn\u0027t play well with the unsigned type used; 127 is 0+max fraction and should be as good as using -1.",
+      "parentUuid": "AAAAPn//1QE\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//1wQ\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
@@ -101,6 +119,24 @@
       "writtenOn": "2012-09-05T00:23:28Z",
       "side": 1,
       "message": "Use DIV_ROUND_CLOSEST(x, DVFS_AVG_EP_MULTIPLIER) instead of recoding it.  Change the name to DVFS_TO_AVG(x).",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zeo\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-06T22:43:30Z",
+      "side": 1,
+      "message": "did something similar to what you describe",
+      "parentUuid": "AAAAPn//1vA\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Not sure what you mean.  I am not looking to drop fractional support (what I called normalization above).  I am trying to limit the use of DVFS_AVG_EP_MULTIPLIER to just the macros at the top.  I think this can be done by changing this line to \"avg_utilisation \u003d DVFS_TO_AVG(x)\" here, and changing DVFS_EP_RND(x, mul) at the top to DVFS_TO_AVG(x) which calls DIV_ROUND_CLOSEST(x, DVFS_AVG_EP_MULTIPLIER).  So the DVFS_AVG_EP_MULTIPLIER symbol is confined to the macros.",
       "parentUuid": "AAAAPn//1U4\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zeg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-09-06T22:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//1RQ\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

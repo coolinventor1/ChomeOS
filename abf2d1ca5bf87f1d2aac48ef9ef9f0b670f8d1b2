@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//zuk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:25:28Z",
+      "side": 1,
+      "message": "You don\u0027t actually use powered or hdmi_mutex in this patch, please introduce them in the same patch that you use them (ie: the S2R patch)",
+      "revId": "abf2d1ca5bf87f1d2aac48ef9ef9f0b670f8d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zuY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:25:28Z",
+      "side": 1,
+      "message": "Please move this back and don\u0027t rename it. That should also be done in the other patch.\n\nActually, I don\u0027t see any functional changes to this file in this patch, please move all changes to the other patch and leave this file alone.",
+      "revId": "abf2d1ca5bf87f1d2aac48ef9ef9f0b670f8d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

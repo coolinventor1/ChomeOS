@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPn//zvo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-06T18:33:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t that return generate a warning when you compile?",
+      "revId": "abf2d1ca5bf87f1d2aac48ef9ef9f0b670f8d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//zuk\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 8

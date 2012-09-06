@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//zvc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-06T18:33:22Z",
+      "side": 0,
+      "message": "Why is that return gone? We now leave the function without returning any value",
+      "revId": "d9a8cb40949d2d2d2b090ea33464a7c9003b7a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

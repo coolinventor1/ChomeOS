@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//zWI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-07T00:17:30Z",
+      "side": 1,
+      "message": "I do not see this.  If dvfs_status.avg_utilisation starts at DUMMY, then we see 2 dvfs_status.utilisation inputs as 1 then 0, don\u0027t we set dvfs_status.avg_utilisation to first 128 then 96?  So fractions less than (1\u003c\u003c7) are valid.  The comparison below is (x !\u003d DUMMY), not (x \u003e DUMMY).  So the right sequence of input values can get us to 127.",
+      "parentUuid": "AAAAPn//ziw\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//1wQ\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "did something similar to what you describe",
       "parentUuid": "AAAAPn//1vA\u003d",
+      "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zV0\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-07T00:17:30Z",
+      "side": 1,
+      "message": "No, it looks the same as before.  You unnecessarily reimplement DIV_ROUND_CLOSEST().",
+      "parentUuid": "AAAAPn//zeo\u003d",
       "revId": "5d32722be4ea3e27e02c9f15843e0d29e02b7fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

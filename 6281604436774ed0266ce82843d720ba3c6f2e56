@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//y2k\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-07T14:55:20Z",
+      "side": 1,
+      "message": "Do you think retention mode for L2 is causing the problem?  Have you tested for any impact on resume speed?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//y1w\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-07T14:55:20Z",
+      "side": 1,
+      "message": "8.8.1.6 marks all bits as reserved. What is changing here?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//y2I\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-07T14:55:20Z",
+      "side": 1,
+      "message": "8.8.1.207 has bits 31:0 marked as reserved. What does this change do?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//y2A\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-07T14:55:20Z",
+      "side": 1,
+      "message": "Section 8.8.1.171 has bits 0:31 of ARM_CORE0_OPTION marked as reserved.  What does this do?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

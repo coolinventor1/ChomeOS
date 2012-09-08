@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//yNk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-08T00:24:42Z",
+      "side": 1,
+      "message": "We should change that to hdisplay\u003d\u003d800 \u0026\u0026 vdisplay\u003d\u003d600",
+      "revId": "5c2d78f8c9105df9047b8c5fad39d7447f30db13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

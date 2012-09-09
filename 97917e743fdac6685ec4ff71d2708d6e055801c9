@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//x7Y\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-09T18:26:02Z",
+      "side": 1,
+      "message": "You should probably add a comment and TODO here!\n\nBut if you really don\u0027t want to register cpu freq transitions, why not just remove the code from this file that does it?",
+      "revId": "97917e743fdac6685ec4ff71d2708d6e055801c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

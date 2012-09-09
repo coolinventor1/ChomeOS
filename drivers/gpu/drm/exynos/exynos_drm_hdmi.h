@@ -35,10 +35,13 @@
  * @drm_dev: pointer to drm_device.
  * @ctx: pointer to the context of specific device driver.
  *	this context should be hdmi_context or mixer_context.
++ * @bus_dev: pointer to bus device for using bus frequency
++ *	with opp.
  */
 struct exynos_drm_hdmi_context {
 	struct drm_device	*drm_dev;
 	void			*ctx;
+	struct device		*bus_dev;
 };
 
 struct exynos_hdmi_ops {

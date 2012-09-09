@@ -43,7 +43,10 @@
 #include <mach/sysmmu.h>
 #include <linux/of_platform.h>
 #endif
+#include <mach/dev.h>
 
+/* Lock INT to 200MHz, MIF(300) doesnot impact DDR3 boards */
+#define BUSFREQ_HDMI_LOCK	300200
 
 #define get_mixer_context(dev)	platform_get_drvdata(to_platform_device(dev))
 
@@ -976,6 +979,7 @@ static int mixer_runtime_resume(struct device *dev)
 
 	DRM_DEBUG_KMS("[mixer] runtime resume - start\n");
 
+	dev_lock(ctx->bus_dev, dev, BUSFREQ_HDMI_LOCK);
 	mixer_resource_poweron(mix_ctx);
 	mix_ctx->is_mixer_powered_on = true;
 	DRM_DEBUG_KMS("[mixer] runtime resume - end\n");
@@ -991,6 +995,7 @@ static int mixer_runtime_suspend(struct device *dev)
 	DRM_DEBUG_KMS("[mixer] runtime suspend - start\n");
 
 	mixer_resource_poweroff(mix_ctx);
+	dev_unlock(ctx->bus_dev, dev);
 	mix_ctx->is_mixer_powered_on = false;
 	DRM_DEBUG_KMS("[mixer] runtime suspend - end\n");
 	return 0;
@@ -1270,6 +1275,7 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 
 	ctx->dev = &pdev->dev;
 	drm_hdmi_ctx->ctx = (void *)ctx;
+	drm_hdmi_ctx->bus_dev = dev_get("exynos-busfreq");
 
 	platform_set_drvdata(pdev, drm_hdmi_ctx);
 

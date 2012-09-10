@@ -221,15 +221,11 @@ int kds_async_waitall(
 		}
 		rset->resources[i].state = link_state;
 
-		/* avoid double wait (hang) */
-		if (!list_empty(&resource_list[i]->waiters.link))
-		{
-			/* adding same rset again? */
-			if (list_entry(resource_list[i]->waiters.link.prev, struct kds_link, link)->parent == rset)
-			{
-				goto roll_back;
-			}
-		}
+		/* check for double wait (hang) */
+		BUG_ON(!list_empty(&resource_list[i]->waiters.link) &&
+		       list_entry(resource_list[i]->waiters.link.prev,
+				  struct kds_link, link)->parent == rset);
+
 		list_add_tail(&rset->resources[i].link, &resource_list[i]->waiters.link);
 	}
 
@@ -248,13 +244,6 @@ int kds_async_waitall(
 
 	return 0;
 
-roll_back:
-	/* roll back */
-	while (i-- > 0)
-	{
-		list_del(&rset->resources[i].link);
-	}
-	err = -EINVAL;
 errout:
 	spin_unlock_irqrestore(&kds_lock, lflags);
 	kfree(rset);
@@ -303,10 +292,7 @@ struct kds_resource_set *kds_waitall(
 	{
 		unsigned long link_state = 0;
 
-		if (likely(resource_list[i]->lock_count < ULONG_MAX))
-			resource_list[i]->lock_count++;
-		else
-			goto roll_back;
+		BUG_ON(resource_list[i]->lock_count == ULONG_MAX);
 
 		if (test_bit(i, exclusive_access_bitmap))
 		{
@@ -331,14 +317,9 @@ struct kds_resource_set *kds_waitall(
 		rset->resources[i].state = link_state;
 
 		/* avoid double wait (hang) */
-		if (!list_empty(&resource_list[i]->waiters.link))
-		{
-			/* adding same rset again? */
-			if (list_entry(resource_list[i]->waiters.link.prev, struct kds_link, link)->parent == rset)
-			{
-				goto roll_back;
-			}
-		}
+		BUG_ON(!list_empty(&resource_list[i]->waiters.link) &&
+		       list_entry(resource_list[i]->waiters.link.prev,
+				  struct kds_link, link)->parent == rset);
 
 		list_add_tail(&rset->resources[i].link, &resource_list[i]->waiters.link);
 	}
@@ -374,18 +355,6 @@ struct kds_resource_set *kds_waitall(
 		}
 	}
 	return rset;
-
-roll_back:
-	/* roll back */
-	while (i-- > 0)
-	{
-		list_del(&rset->resources[i].link);
-		resource_list[i]->lock_count--;
-	}
-
-	spin_unlock_irqrestore(&kds_lock, flags);
-	kfree(rset);
-	return ERR_PTR(-EINVAL);
 }
 EXPORT_SYMBOL(kds_waitall);
 

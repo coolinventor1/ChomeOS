@@ -20,6 +20,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/regulator/machine.h>
 #include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/of_gpio.h>
@@ -43,6 +44,8 @@
 struct daisy_max98095 {
 	struct platform_device *pcm_dev;
 };
+
+static struct regulator *max98095_enable;
 
 /* Audio clock settings are belonged to board specific part. Every
  * board can set audio source clock setting which is matched with H/W
@@ -386,6 +389,32 @@ static struct snd_soc_dai_link daisy_dai[] = {
 	},
 };
 
+static int daisy_max98095_driver_suspend(struct snd_soc_card *card)
+{
+	if (!IS_ERR(max98095_enable) && regulator_disable(max98095_enable))
+		dev_err(&card->dev,
+			"Failed to disable 'codec-en' regulator on suspend\n");
+
+	/* Return zero even when 'codec-en' cannot be enabled because
+	 * the overall suspend should not fail because sound could not
+	 * be suspended as desired.
+	 */
+	return 0;
+}
+
+static int daisy_max98095_driver_resume(struct snd_soc_card *card)
+{
+	if (!IS_ERR(max98095_enable) && regulator_enable(max98095_enable))
+		dev_err(&card->dev,
+			"Failed to enable 'codec-en' regulator on resume\n");
+
+	/* Return zero even when 'codec-en' cannot be enabled because
+	 * the overall resume should not fail because sound could not
+	 * be resumed as desired.
+	 */
+	return 0;
+}
+
 static struct snd_soc_card daisy_snd = {
 	.name = "DAISY-I2S",
 	.dai_link = daisy_dai,
@@ -394,6 +423,8 @@ static struct snd_soc_card daisy_snd = {
 	.num_dapm_widgets = ARRAY_SIZE(daisy_dapm_widgets),
 	.dapm_routes = daisy_audio_map,
 	.num_dapm_routes = ARRAY_SIZE(daisy_audio_map),
+	.suspend_post = daisy_max98095_driver_suspend,
+	.resume_pre = daisy_max98095_driver_resume,
 };
 
 static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
@@ -421,6 +452,18 @@ static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
 	if (!dn)
 		return -ENODEV;
 
+	max98095_enable = regulator_get(NULL, "codec-en");
+	if (IS_ERR(max98095_enable)) {
+		dev_err(&pdev->dev, "Failed to find 'codec-en' regulator\n");
+		return -ENODEV;
+	}
+
+	if (regulator_enable(max98095_enable)) {
+		regulator_put(max98095_enable);
+		dev_err(&pdev->dev, "Failed to enable 'codec-en' regulator\n");
+		return -ENODEV;
+	}
+
 	for (i = 0; i < ARRAY_SIZE(daisy_dai); i++)
 		daisy_dai[i].codec_of_node = of_node_get(dn);
 
@@ -430,6 +473,7 @@ static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
 			       GFP_KERNEL);
 	if (!machine) {
 		dev_err(&pdev->dev, "Can't allocate daisy_max98095 struct\n");
+		regulator_put(max98095_enable);
 		return -ENOMEM;
 	}
 
@@ -440,6 +484,7 @@ static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
 	machine->pcm_dev = platform_device_register_simple(
 				"daisy-pcm-audio", -1, NULL, 0);
 	if (IS_ERR(machine->pcm_dev)) {
+		regulator_put(max98095_enable);
 		dev_err(&pdev->dev, "Can't instantiate daisy-pcm-audio\n");
 		ret = PTR_ERR(machine->pcm_dev);
 		return ret;
@@ -447,6 +492,7 @@ static __devinit int daisy_max98095_driver_probe(struct platform_device *pdev)
 
 	ret = snd_soc_register_card(card);
 	if (ret) {
+		regulator_put(max98095_enable);
 		dev_err(&pdev->dev, "snd_soc_register_card failed (%d)\n", ret);
 		goto err_unregister;
 	}
@@ -465,6 +511,11 @@ static int __devexit daisy_max98095_driver_remove(struct platform_device *pdev)
 	struct daisy_max98095 *machine = snd_soc_card_get_drvdata(card);
 
 	snd_soc_unregister_card(card);
+
+	if (!IS_ERR(max98095_enable)) {
+		regulator_disable(max98095_enable);
+		regulator_put(max98095_enable);
+	}
 
 	if (!IS_ERR(machine->pcm_dev))
 		platform_device_unregister(machine->pcm_dev);

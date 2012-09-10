@@ -462,8 +462,6 @@
 		regulator-name = "codec-en";
 		gpio = <&gpx1 7 0 0 0>;
 		enable-active-high;
-		regulator-boot-on;
-		regulator-always-on;
 	};
 
 	// NB: these are manually enabled in platform code

@@ -16,6 +16,24 @@
       "revId": "a887c3551e3e8162154ad6f387ee49a635c3f45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//x1I\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T03:44:07Z",
+      "side": 0,
+      "message": "This was a mask register for for GPS low-power interface handshaking in EVT0. It is redundant in EVT1.",
+      "parentUuid": "AAAAPn//y20\u003d",
+      "revId": "a887c3551e3e8162154ad6f387ee49a635c3f45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

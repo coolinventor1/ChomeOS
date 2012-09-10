@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x1Q\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T03:44:07Z",
+      "side": 1,
+      "message": "ARM_L2_OPTION (0x10042608) says \"Don\u0027t set this field as \u00271\u0027 when L2 retention is not used\" and so I am clearing it.",
+      "parentUuid": "AAAAPn//y2k\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y1w\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-07T14:55:20Z",
       "side": 1,
       "message": "8.8.1.6 marks all bits as reserved. What is changing here?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//x1E\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T03:44:07Z",
+      "side": 1,
+      "message": "STANDBYWFE/STANDBYWFI is used for judging whether ARM COREx is ready for entering low-power mode. When you set USE_STANDBYWFI and USE_STANDBYWFE to HIGH, either STANDBYWFI or STANDBYWFE can indicate idle ARM state. When you set USE_STANDBYWFI and USE_STANDBYWFE to LOW, PMU assumes that ARM is ready without regarding to STANDBYWFI and STANDBYWFE value. This is from updated documentation.",
+      "parentUuid": "AAAAPn//y1w\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x0o\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T03:44:07Z",
+      "side": 1,
+      "message": "The bit is not present in EVT1 and was only present in EVT0. It is just listed as being removed.",
+      "parentUuid": "AAAAPn//y2I\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y2A\u003d",
         "filename": "arch/arm/mach-exynos/pmu.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-09-07T14:55:20Z",
       "side": 1,
       "message": "Section 8.8.1.171 has bits 0:31 of ARM_CORE0_OPTION marked as reserved.  What does this do?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//x00\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T03:44:07Z",
+      "side": 1,
+      "message": "This bit decide whether the PMU delays assertion of reset of ARM_CORE until power is re-supplied or not. \"0x1 \u003d Delayed reset assertion 0x0 \u003d Normal reset assertion\".",
+      "parentUuid": "AAAAPn//y2A\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

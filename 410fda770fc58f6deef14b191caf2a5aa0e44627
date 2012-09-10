@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xfo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "Why are we ignoring the error here?",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xec\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like we use this in this patch.",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xeE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_hdmi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "This isn\u0027t used either.",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xYg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "You add this here, and then delete it in the next patch. Please please please don\u0027t add code in one patch just to delete it in the next, it\u0027s a massive waste of time.\n\nPlease remove.",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xdY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "This function is almost identical to mixer_resource_poweron. Please factor them into the same function.",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xdQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:22Z",
+      "side": 1,
+      "message": "Same comment as above, this function should be merged into mixer_resource_poweroff",
+      "revId": "410fda770fc58f6deef14b191caf2a5aa0e44627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

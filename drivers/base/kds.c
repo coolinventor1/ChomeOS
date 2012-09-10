@@ -193,6 +193,9 @@ int kds_async_waitall(
 		/* no-one else waiting? */
 		if (list_empty(&resource_list[i]->waiters.link))
 		{
+			printk("drm: kds: (%s/%d): no-one else waiting %p, list %p\n",
+			       current->comm, task_pid_nr(current), cb,
+				&resource_list[i]->waiters.link);
 			link_state |= KDS_LINK_TRIGGERED;
 			rset->pending--;
 		}
@@ -200,15 +203,22 @@ int kds_async_waitall(
 		else if (((link_state & KDS_LINK_EXCLUSIVE) == 0) &&
 				(((list_entry(resource_list[i]->waiters.link.prev, struct kds_link, link)->state & (KDS_LINK_EXCLUSIVE | KDS_LINK_TRIGGERED)) == KDS_LINK_TRIGGERED)))
 		{
+			printk("drm: kds: (%s:%d): Adding a non-exclusive and the current tail is a triggered non-exclusive?\n",
+			       current->comm, task_pid_nr(current));
 			link_state |= KDS_LINK_TRIGGERED;
 			rset->pending--;
 		}
 		/* locked & ignore locked? */
 		else if ((resource_list[i]->lock_count) && ((flags & KDS_FLAG_LOCKED_ACTION) == KDS_FLAG_LOCKED_IGNORE))
 		{
+			printk("drm: locked & ignore locked?\n");
 			link_state |= KDS_LINK_TRIGGERED;
 			rset->pending--;
 			rset->resources[i].parent = KDS_IGNORED; /* to disable decrementing the pending count when we get the ignored resource */
+		} else {
+			printk("drm: kds: (%s/%d): adding and not triggering %p, list %p\n",
+			       current->comm, task_pid_nr(current), cb,
+				&resource_list[i]->waiters.link);
 		}
 		rset->resources[i].state = link_state;
 
@@ -218,6 +228,7 @@ int kds_async_waitall(
 			/* adding same rset again? */
 			if (list_entry(resource_list[i]->waiters.link.prev, struct kds_link, link)->parent == rset)
 			{
+				printk("drm: kds: d'oh shouldn't be here\n");
 				goto roll_back;
 			}
 		}
@@ -312,8 +323,13 @@ struct kds_resource_set *kds_waitall(
 		else if (((link_state & KDS_LINK_EXCLUSIVE) == 0) &&
 				(((list_entry(resource_list[i]->waiters.link.prev, struct kds_link, link)->state & (KDS_LINK_EXCLUSIVE | KDS_LINK_TRIGGERED)) == KDS_LINK_TRIGGERED)))
 		{
+			printk("drm(%s:%d): sync: Adding a non-exclusive and the current tail is a triggered non-exclusive?\n",
+			       current->comm, task_pid_nr(current));
 			link_state |= KDS_LINK_TRIGGERED;
 			rset->pending--;
+		} else {
+			printk("drm(%s:%d): sync: adding and not triggering\n",
+			       current->comm, task_pid_nr(current));
 		}
 
 		INIT_LIST_HEAD(&rset->resources[i].link);
@@ -358,6 +374,7 @@ struct kds_resource_set *kds_waitall(
 
 		if ((wait_res == -ERESTARTSYS) || (wait_res == 0))
 		{
+			printk("drm: kds: timed out\n");
 			/* use \a kds_resource_set_release to roll back */
 			kds_resource_set_release(&rset);
 			return ERR_PTR(wait_res);

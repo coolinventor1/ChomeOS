@@ -120,15 +120,43 @@ void exynos_drm_wait_for_vsync(struct drm_device *drm_dev)
 static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 {
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct exynos_drm_private *private = fb->dev->dev_private;
+	struct exynos_drm_release_work	*work = NULL;
+	unsigned long flags;
+	int crtc;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-	kds_callback_term(&exynos_fb->kds_cb);
-#endif
+	DRM_ERROR("destroying fb %p\n", fb);
+	while (1)
+		exynos_drm_wait_for_vsync(fb->dev);
+
+	spin_lock_irqsave(&fb->dev->event_lock, flags);
+	for (crtc = 0; crtc < MAX_CRTC; crtc++) {
+	               struct exynos_drm_crtc *exynos_crtc;
+
+		       exynos_crtc = to_exynos_crtc(private->crtc[crtc]);
+
+		       if (exynos_crtc->work->fb == fb) {
+			       work = exynos_crtc->work;
+			       exynos_crtc->work = NULL;
+			       break;
+		       }
+		       if (exynos_crtc->future_work->fb == fb) {
+			       work = exynos_crtc->future_work;
+			       exynos_crtc->future_work = NULL;
+			       break;
+		       }
+	}
+	spin_unlock_irqrestore(&fb->dev->event_lock, flags);
+
+	if (work)
+		work->work.func(&work->work);
+
 	drm_framebuffer_cleanup(fb);
 
 	/* wait for vsync from CRTC to safely remove a FB*/
+	exynos_drm_wait_for_vsync(fb->dev);
 	exynos_drm_wait_for_vsync(fb->dev);
 
 	if (exynos_drm_fb_unmap(fb))
@@ -233,13 +261,6 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 
 		exynos_fb->exynos_gem_obj[i] = to_exynos_gem_obj(obj);
 	}
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-	if (kds_callback_init(&exynos_fb->kds_cb, 1,
-			      exynos_drm_kds_callback) < 0) {
-		DRM_ERROR("kds alloc queue failed.\n");
-		return ERR_PTR(-ENOMEM);
-	}
-#endif
 
 	if (exynos_drm_fb_map(fb)) {
 		DRM_ERROR("Failed to map gem object\n");

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//xwY\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-10T07:05:26Z",
+      "side": 1,
+      "message": "missed out the \"such as SLEEP System-Level Power-Down\nConfiguration\"",
+      "parentUuid": "AAAAPn//x1Q\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y1w\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1

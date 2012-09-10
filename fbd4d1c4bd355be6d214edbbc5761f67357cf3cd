@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xsc\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-10T11:25:34Z",
+      "side": 1,
+      "message": "as guided by h/w engg. \nAs per the user manual updates following is a snippet for the missing bit descriptions for HOSTOHCICTRL register in USB2.0 host PHY (Address \u003d Base Address + 0x0034)\n* OHCI_SUSP_LGCY [3] RW: This is a static strap signal.\n* APP_START_CLK [2] RW: This is an asynchronous primary input to the host core.\n* OHCI_CNTSELN [1] RW: Selects the counter value for simulation or real time for 1 ms. 1\u0027b0: Count full 1 ms; 1\u0027b1: Simulation time\n* OHCI_CLKCKTRSTN [0] RW: Initial reset signal for Digital Phase-Locked Loop (DPLL) block. This is needed only for simulation and an be tied to inactive in the real netlist. The duration of the reset in simulation must be the same as hreset_i_n.",
+      "revId": "fbd4d1c4bd355be6d214edbbc5761f67357cf3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

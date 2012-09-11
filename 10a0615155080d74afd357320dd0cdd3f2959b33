@@ -16,6 +16,24 @@
       "revId": "10a0615155080d74afd357320dd0cdd3f2959b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//w6o\u003d",
+        "filename": "drivers/gpu/drm/drm_info.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-11T00:01:39Z",
+      "side": 1,
+      "message": "Kees added %pK to hide the pointer when requested. Casting to unsigned long is a good idea though, revising.",
+      "parentUuid": "AAAAPn//w7Y\u003d",
+      "revId": "10a0615155080d74afd357320dd0cdd3f2959b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

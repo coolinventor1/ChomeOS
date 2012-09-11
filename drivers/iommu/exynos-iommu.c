@@ -421,9 +421,6 @@ static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
 				   struct iommu_domain *domain)
 {
 	int i;
-	unsigned long flags;
-
-	write_lock_irqsave(&data->lock, flags);
 
 	if (data->clk[0])
 		clk_enable(data->clk[0]);
@@ -449,8 +446,6 @@ static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
 	data->domain = domain;
 
 	dev_dbg(data->sysmmu, "(%s) Enabled\n", data->dbgname);
-
-	write_unlock_irqrestore(&data->lock, flags);
 }
 
 /*
@@ -659,48 +654,46 @@ err_alloc:
 	return ret;
 }
 
-static int exynos_runtime_suspend(struct device *dev)
+int exynos_pm_suspend(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
+	unsigned long flags;
 
-	if (!is_sysmmu_active(data))
+	/* Check if sysmmu has a parent device*/
+	if (!data->dev)
 		return 0;
 
-	if (data->clk[1])
-		clk_disable(data->clk[1]);
-	if (data->clk[0])
-		clk_disable(data->clk[0]);
+	write_lock_irqsave(&data->lock, flags);
+	if (is_sysmmu_active(data)) {
+		set_sysmmu_inactive(data);
+		if (data->clk[1])
+			clk_disable(data->clk[1]);
+		if (data->clk[0])
+			clk_disable(data->clk[0]);
+	}
+	write_unlock_irqrestore(&data->lock, flags);
 	return 0;
 }
+EXPORT_SYMBOL_GPL(exynos_pm_suspend);
 
-static int exynos_runtime_resume(struct device *dev)
+int exynos_pm_resume(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
+	unsigned long flags;
 
-	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+	/* Check if sysmmu has a parent device*/
+	if (!data->dev)
+		return 0;
+
+	write_lock_irqsave(&data->lock, flags);
+	if (!is_sysmmu_active(data)) {
+		set_sysmmu_active(data);
+		__exynos_sysmmu_enable(data, data->pgtable, data->domain);
+	}
+	write_unlock_irqrestore(&data->lock, flags);
 	return 0;
 }
-
-static int exynos_pm_resume(struct device *dev)
-{
-	struct sysmmu_drvdata *data;
-
-	data = dev_get_drvdata(dev);
-
-	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
-
-	return 0;
-}
-
-const struct dev_pm_ops exynos_pm_ops = {
-	.runtime_suspend = &exynos_runtime_suspend,
-	.runtime_resume = &exynos_runtime_resume,
-	.resume = &exynos_pm_resume,
-};
+EXPORT_SYMBOL_GPL(exynos_pm_resume);
 
 #ifdef CONFIG_OF
 static const struct of_device_id sysmmu_of_match[] = {
@@ -717,7 +710,6 @@ static struct platform_driver exynos_sysmmu_driver = {
 	.driver		= {
 		.owner		= THIS_MODULE,
 		.name		= "s5p-sysmmu",
-		.pm		= &exynos_pm_ops,
 		.of_match_table = sysmmu_of_match,
 	}
 };
@@ -813,14 +805,13 @@ static int exynos_iommu_attach_device(struct iommu_domain *domain,
 
 	spin_lock_irqsave(&priv->lock, flags);
 
-	ret = exynos_sysmmu_enable(data, __pa(priv->pgtable), domain);
+	data->domain = domain;
+	data->pgtable = __pa(priv->pgtable);
 
-	if (ret == 0) {
-		/* 'data->node' must not appear in priv->clients */
-		BUG_ON(!list_empty(&data->node));
-		data->dev = dev;
-		list_add_tail(&data->node, &priv->clients);
-	}
+	/* 'data->node' must not appear in priv->clients */
+	BUG_ON(!list_empty(&data->node));
+	data->dev = dev;
+	list_add_tail(&data->node, &priv->clients);
 
 	spin_unlock_irqrestore(&priv->lock, flags);
 
@@ -860,17 +851,10 @@ static void exynos_iommu_detach_device(struct iommu_domain *domain,
 	if (!found)
 		goto finish;
 
-	if (__exynos_sysmmu_disable(data)) {
-		dev_dbg(dev, "%s: Detached IOMMU with pgtable %#lx\n",
-					__func__, __pa(priv->pgtable));
-		list_del(&data->node);
-		INIT_LIST_HEAD(&data->node);
-
-	} else {
-		dev_dbg(dev, "%s: Detaching IOMMU with pgtable %#lx delayed",
-					__func__, __pa(priv->pgtable));
-	}
-
+	dev_dbg(dev, "%s: Detached IOMMU with pgtable %#lx\n",
+				__func__, __pa(priv->pgtable));
+	list_del(&data->node);
+	INIT_LIST_HEAD(&data->node);
 finish:
 	spin_unlock_irqrestore(&priv->lock, flags);
 }

@@ -32,13 +32,15 @@ static inline void platform_set_sysmmu(
 }
 
 #ifdef CONFIG_EXYNOS_IOMMU
+int exynos_pm_suspend(struct device *dev);
+int exynos_pm_resume(struct device *dev);
 static inline int platform_sysmmu_on(struct device *dev)
 {
-	return pm_runtime_get_sync(dev->archdata.iommu);
+	return exynos_pm_resume(dev->archdata.iommu);
 }
 static inline int platform_sysmmu_off(struct device *dev)
 {
-	return pm_runtime_put_sync(dev->archdata.iommu);
+	return exynos_pm_suspend(dev->archdata.iommu);
 }
 #else
 static inline int platform_sysmmu_on(struct device *dev)

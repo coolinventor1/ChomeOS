@@ -143,8 +143,6 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable);
 
 static int fimd_display_power_on(struct device *dev, int mode)
 {
-	struct fimd_context *ctx = get_fimd_context(dev);
-
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	switch (mode) {

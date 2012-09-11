@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//was\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "It seems very strange to me to store driver private data in the device flash memory.\n\nWhy not let userspace handle this?\n\nIn fact, let userspace deal with this entire process.\nNone of this looks upstreamable, so it probably doesn\u0027t belong in the kernel.",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//wak\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "CONFIG_FILE_SELECTION doesn\u0027t appear to be used?",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//wag\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "update and current_id[] checks are not necessary.\nJust clear \u0027em all and always input_sync at the end.",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//wac\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "\\n",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//waY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "This is on the input event latency hot-path.  ktime_get() is not free.  It is probably much better to count jiffies, since we care about 10s - 100s of ms type times, not nsec or even usec.",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//waU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-11T12:36:25Z",
+      "side": 1,
+      "message": "Device reset",
+      "revId": "56b8ffadc5176136a2b588dbdeb4a5ed6e203a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//ul8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T20:34:12Z",
+      "side": 1,
+      "message": "Can\u0027t return here. Need to clean up with \"goto err_iounmap\" at a minimum I think.",
+      "revId": "6428596f97eb9250979c4a9070685e52e1647995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//ul4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T20:34:12Z",
+      "side": 1,
+      "message": "Can\u0027t return here. Cleanup.",
+      "revId": "6428596f97eb9250979c4a9070685e52e1647995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -44,8 +44,6 @@
 #include <linux/of_platform.h>
 #endif
 
-#define MIXER_WIN_NR		3
-#define MIXER_DEFAULT_WIN	0
 
 #define get_mixer_context(dev)	platform_get_drvdata(to_platform_device(dev))
 
@@ -85,13 +83,16 @@ struct mixer_resources {
 };
 
 struct mixer_context {
+	struct device		*dev;
 	unsigned int		irq;
 	int			pipe;
 	bool			interlace;
+	bool			is_mixer_powered_on;
+	u32			int_en;
 
 	struct mixer_resources	mixer_res;
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
-	unsigned long event_flags;
+	unsigned long		event_flags;
 };
 
 /* event flags used  */
@@ -712,12 +713,16 @@ static void mixer_win_commit(void *ctx, int zpos)
 	int win = zpos;
 
 	DRM_DEBUG_KMS("[%d] %s, win: %d\n", __LINE__, __func__, win);
-
 	if (win == DEFAULT_ZPOS)
 		win = MIXER_DEFAULT_WIN;
 
 	if (win < 0 || win > MIXER_WIN_NR) {
 		DRM_ERROR("overlay plane[%d] is wrong\n", win);
+		return;
+	}
+
+	if (!mixer_ctx->is_mixer_powered_on) {
+		DRM_DEBUG_KMS("[%d] %s not powered on\n", __LINE__, __func__);
 		return;
 	}
 
@@ -764,17 +769,6 @@ static void mixer_win_disable(void *ctx, int zpos)
 		mixer_enable_vblank(ctx, mixer_ctx->pipe);
 	}
 }
-
-static struct exynos_mixer_ops mixer_ops = {
-	/* manager */
-	.enable_vblank		= mixer_enable_vblank,
-	.disable_vblank		= mixer_disable_vblank,
-
-	/* overlay */
-	.win_mode_set		= mixer_win_mode_set,
-	.win_commit		= mixer_win_commit,
-	.win_disable		= mixer_win_disable,
-};
 
 /* for pageflip event */
 static irqreturn_t mixer_irq_handler(int irq, void *arg)
@@ -912,7 +906,8 @@ static void mixer_resource_poweron(struct mixer_context *ctx)
 {
 	struct mixer_resources *res = &ctx->mixer_res;
 
-	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+	if (ctx->is_mixer_powered_on)
+		return;
 
 	clk_enable(res->mixer);
 	if (!(res->is_soc_exynos5)) {
@@ -928,6 +923,8 @@ static void mixer_resource_poweroff(struct mixer_context *ctx)
 	struct mixer_resources *res = &ctx->mixer_res;
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+	if (!ctx->is_mixer_powered_on)
+		return;
 
 	clk_disable(res->mixer);
 	if (!(res->is_soc_exynos5)) {
@@ -936,13 +933,52 @@ static void mixer_resource_poweroff(struct mixer_context *ctx)
 	}
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int mixer_resume(struct device *dev)
+{
+	struct exynos_drm_hdmi_context *ctx = get_mixer_context(dev);
+	struct mixer_context *mix_ctx = ctx->ctx;
+
+	DRM_DEBUG_KMS("[mixer] sleep resume - start\n");
+
+	if (!pm_runtime_suspended(dev)) {
+		DRM_DEBUG_KMS("[mixer] sleep resume - end\n");
+		mixer_resource_poweron(mix_ctx);
+		mix_ctx->is_mixer_powered_on = true;
+		mixer_win_commit(mix_ctx, 0);
+	}
+	DRM_DEBUG_KMS("[mixer] sleep resume - not done\n");
+
+	return 0;
+}
+static int mixer_suspend(struct device *dev)
+{
+	struct exynos_drm_hdmi_context *ctx = get_mixer_context(dev);
+	struct mixer_context *mix_ctx = ctx->ctx;
+
+	DRM_DEBUG_KMS("[mixer] suspend - start\n");
+	if (pm_runtime_suspended(dev)) {
+		DRM_DEBUG_KMS("[mixer] suspend - already suspended\n");
+		return 0;
+	}
+
+	mixer_resource_poweroff(mix_ctx);
+	mix_ctx->is_mixer_powered_on = false;
+	DRM_DEBUG_KMS("[mixer] suspend - end\n");
+	return 0;
+}
+#endif
+#ifdef CONFIG_PM_RUNTIME
 static int mixer_runtime_resume(struct device *dev)
 {
 	struct exynos_drm_hdmi_context *ctx = get_mixer_context(dev);
+	struct mixer_context *mix_ctx = ctx->ctx;
 
-	DRM_DEBUG_KMS("resume - start\n");
+	DRM_DEBUG_KMS("[mixer] runtime resume - start\n");
 
-	mixer_resource_poweron(ctx->ctx);
+	mixer_resource_poweron(mix_ctx);
+	mix_ctx->is_mixer_powered_on = true;
+	DRM_DEBUG_KMS("[mixer] runtime resume - end\n");
 
 	return 0;
 }
@@ -950,17 +986,69 @@ static int mixer_runtime_resume(struct device *dev)
 static int mixer_runtime_suspend(struct device *dev)
 {
 	struct exynos_drm_hdmi_context *ctx = get_mixer_context(dev);
+	struct mixer_context *mix_ctx = ctx->ctx;
 
-	DRM_DEBUG_KMS("suspend - start\n");
+	DRM_DEBUG_KMS("[mixer] runtime suspend - start\n");
 
-	mixer_resource_poweroff(ctx->ctx);
+	mixer_resource_poweroff(mix_ctx);
+	mix_ctx->is_mixer_powered_on = false;
+	DRM_DEBUG_KMS("[mixer] runtime suspend - end\n");
+	return 0;
+}
+
+#endif
+
+static int mixer_power_on(void *ctx, int mode)
+{
+	struct mixer_context *mixer_ctx = ctx;
+	struct mixer_resources *res = &mixer_ctx->mixer_res;
+
+	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+
+	switch (mode) {
+	case DRM_MODE_DPMS_ON:
+		if (mixer_ctx->is_mixer_powered_on) {
+			DRM_DEBUG_KMS("[%d] %s returning\n", __LINE__, __func__);
+			break;
+		}
+		pm_runtime_get_sync(mixer_ctx->dev);
+		mixer_reg_write(res, MXR_INT_EN, mixer_ctx->int_en);
+		mixer_win_reset(mixer_ctx);
+		mixer_win_commit(mixer_ctx, 0);
+		break;
+	case DRM_MODE_DPMS_STANDBY:
+	case DRM_MODE_DPMS_SUSPEND:
+	case DRM_MODE_DPMS_OFF:
+		if (!mixer_ctx->is_mixer_powered_on) {
+			DRM_DEBUG_KMS("[%d] %s returning\n", __LINE__, __func__);
+			break;
+		}
+		mixer_ctx->int_en = mixer_reg_read(res, MXR_INT_EN);
+		pm_runtime_put_sync(mixer_ctx->dev);
+		break;
+	default:
+		DRM_DEBUG_KMS("unknown dpms mode: %d\n", mode);
+		break;
+	}
 
 	return 0;
 }
 
+static struct exynos_mixer_ops mixer_ops = {
+	/* manager */
+	.enable_vblank		= mixer_enable_vblank,
+	.disable_vblank		= mixer_disable_vblank,
+	.power_on		= mixer_power_on,
+
+	/* overlay */
+	.win_mode_set		= mixer_win_mode_set,
+	.win_commit		= mixer_win_commit,
+	.win_disable		= mixer_win_disable,
+};
+
 static const struct dev_pm_ops mixer_pm_ops = {
-	.runtime_suspend = mixer_runtime_suspend,
-	.runtime_resume	 = mixer_runtime_resume,
+	SET_SYSTEM_SLEEP_PM_OPS(mixer_suspend, mixer_resume)
+	SET_RUNTIME_PM_OPS(mixer_runtime_suspend, mixer_runtime_resume, NULL)
 };
 
 #ifdef CONFIG_EXYNOS_IOMMU
@@ -1161,6 +1249,8 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
+
+	ctx->dev = &pdev->dev;
 	drm_hdmi_ctx->ctx = (void *)ctx;
 
 	platform_set_drvdata(pdev, drm_hdmi_ctx);
@@ -1178,8 +1268,8 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 
 	/* register specific callback point to common hdmi. */
 	exynos_mixer_ops_register(&mixer_ops);
-
-	mixer_resource_poweron(ctx);
+	ctx->is_mixer_powered_on = false;
+	pm_runtime_enable(dev);
 
 	return 0;
 

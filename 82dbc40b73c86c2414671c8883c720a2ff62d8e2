@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//uos\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T20:25:23Z",
+      "side": 1,
+      "message": "please make this a bool and move this line so all bool are declared in one block. is_v13 should be a bool too.",
+      "revId": "82dbc40b73c86c2414671c8883c720a2ff62d8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

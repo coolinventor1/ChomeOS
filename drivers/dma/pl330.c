@@ -2408,14 +2408,13 @@ static int pl330_control(struct dma_chan *chan, enum dma_ctrl_cmd cmd, unsigned 
 {
 	struct dma_pl330_chan *pch = to_pchan(chan);
 	struct dma_pl330_desc *desc, *_dt;
-	unsigned long flags;
 	struct dma_pl330_dmac *pdmac = pch->dmac;
 	struct dma_slave_config *slave_config;
 	LIST_HEAD(list);
 
 	switch (cmd) {
 	case DMA_TERMINATE_ALL:
-		spin_lock_irqsave(&pch->lock, flags);
+		spin_lock_bh(&pch->lock);
 
 		/* FLUSH the PL330 Channel thread */
 		pl330_chan_ctrl(pch->pl330_chid, PL330_OP_FLUSH);
@@ -2427,7 +2426,7 @@ static int pl330_control(struct dma_chan *chan, enum dma_ctrl_cmd cmd, unsigned 
 		}
 
 		list_splice_tail_init(&list, &pdmac->desc_pool);
-		spin_unlock_irqrestore(&pch->lock, flags);
+		spin_unlock_bh(&pch->lock);
 		break;
 	case DMA_SLAVE_CONFIG:
 		slave_config = (struct dma_slave_config *)arg;
@@ -2529,9 +2528,8 @@ static dma_cookie_t pl330_tx_submit(struct dma_async_tx_descriptor *tx)
 	struct dma_pl330_desc *desc, *last = to_desc(tx);
 	struct dma_pl330_chan *pch = to_pchan(tx->chan);
 	dma_cookie_t cookie;
-	unsigned long flags;
 
-	spin_lock_irqsave(&pch->lock, flags);
+	spin_lock_bh(&pch->lock);
 
 	/* Assign cookies to all nodes */
 	while (!list_empty(&last->node)) {
@@ -2544,7 +2542,7 @@ static dma_cookie_t pl330_tx_submit(struct dma_async_tx_descriptor *tx)
 
 	cookie = dma_cookie_assign(&last->txd);
 	list_add_tail(&last->node, &pch->work_list);
-	spin_unlock_irqrestore(&pch->lock, flags);
+	spin_unlock_bh(&pch->lock);
 
 	return cookie;
 }

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//u/4\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-09-12T15:25:47Z",
+      "side": 1,
+      "message": "0 might be a valid gpio number ?\nwe should return -ENODEV",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//u/0\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-09-12T15:25:47Z",
+      "side": 1,
+      "message": "0 might be a valid gpio number ?\nwe should return -ENODEV",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//u/w\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-09-12T15:25:47Z",
+      "side": 1,
+      "message": "if gpio_request inside s5p_ehci_setup_gpio fails with -EBUSY or -EINVAL,\nthe following \"gpio_set_value\" calls will probably badly crash when given a negative int as an unsigned gpio number.\nwe should abort here (or maybe record we have no vbus gpio)",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//vAo\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-09-12T15:25:47Z",
+      "side": 1,
+      "message": "the gpio setup time is covered by the \" msleep(100)\" on line 293 ?",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

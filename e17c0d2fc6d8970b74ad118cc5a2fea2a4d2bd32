@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//u34\u003d",
+        "filename": "sound/soc/samsung/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "This help text could be better. I\u0027ll propose the following text:\n  Say Y if you have an Samsung Exynos5250 (ARM) chipset with an HDMI port and want to connect HDMI devices (e.g. TVs which have audio output).  This option enables support for routing audio through the HDMI port.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//u0w\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Can\u0027t this be moved into the hdmi_set_acr() ?\nOr maybe move all data into a table that depends on lookup of \"sample_rate\" in the table?\n\nGoal is to look up anything related to sample rate once and remember it.\n\ne.g.: struct hdmi_audio_params {\n    int sample_rate;\n    u32 cts;\n    u32 n;\n    u32 sample_frq;\n};\n\nstatic struct  hdmi_audio_params exynos5_hdmi_audio \u003d {\n    {32000, ...},\n    {44100, 30000, 6272, 0}, \n...\n};\n\nThen walk through the table to look up the sample rate and return the appropriate entry.Goal is to look up anything related to sample rate once and remember it.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uzU\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Two things worry me about this checksum routine:\n\n1) It\u0027s going to be slow as hell since it\u0027s doing MMIO reads. MMIO is typically 10 times slower than from RAM and 100 times slower than from CPU cache. For hdmi_reg_info() call, we should be check summing the in-memory copy.\n\n2) The loop is iterating 4 bytes at a time. Because we are casting the result to u8, my impression is upper three bytes are ignored and only check summing the LSB of each u32. \nIs this intentional?\n\nNormally one would \"collapse\" the u32 check sum after exiting the loop. That\u0027s why I\u0027m a bit worried about this code.\n\nFor the HEADER0/1/2, this loop makes sense since each u32 only contains a u8 value. It\u0027s not clear HDMI_AUI_BYTE(1) follows the same rule for \"len\" bytes.\n\nA comment in the header block to describe the AUI_BYTE register layout would make this obvious.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uzI\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "white space nit: please put one blank line before the comment and indent the same same as the code below it.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uys\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Instead of a case statement, we could do a look up on sample rate as described above. If the look up fails, return -EINVAL.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uyM\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Just return -EINVAL. Don\u0027t use \"ret\".\n\nOh...this check isn\u0027t needed. Probe routine sets this call back in the device private data which is how we get called later.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uxw\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Please add MODULE_VERSION(). This is helpful to track bug fixes present in backports of this driver to various linux distributions.",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uxQ\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "should explicitly cast this to a size before applying the ~. I believe \"int\" is assumed - at least I hope so since ~((u8) 0xFF) is just zero. :)",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//uw8\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T18:26:28Z",
+      "side": 1,
+      "message": "Maybe define this expression in one place since it appears to be used several times?",
+      "revId": "e17c0d2fc6d8970b74ad118cc5a2fea2a4d2bd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

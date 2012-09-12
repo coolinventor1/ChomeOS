@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//vBI\u003d",
+        "filename": "drivers/spi/spi-s3c64xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-12T15:13:16Z",
+      "side": 1,
+      "message": "Ummmmm, why don\u0027t you do this correctly instead of hacking it?\n\n if (dma-\u003edirection \u003d\u003d DMA_FROM_DEVICE)\n\n...or did I miss something?",
+      "revId": "123b2292d581a35af8bd3e2f0655acf968b6716d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

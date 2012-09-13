@@ -1253,10 +1253,24 @@ static void drm_setup_crtcs(struct drm_fb_helper *fb_helper)
 
 	crtcs = kcalloc(dev->mode_config.num_connector,
 			sizeof(struct drm_fb_helper_crtc *), GFP_KERNEL);
+	if (!crtcs) {
+		DRM_ERROR("Unable to allocate memory to crtcs\n");
+		return;
+	}
+
 	modes = kcalloc(dev->mode_config.num_connector,
 			sizeof(struct drm_display_mode *), GFP_KERNEL);
+	if (!modes) {
+		DRM_ERROR("Unable to allocate memory to modes\n");
+		return;
+	}
+
 	enabled = kcalloc(dev->mode_config.num_connector,
 			  sizeof(bool), GFP_KERNEL);
+	if (!enabled) {
+		DRM_ERROR("Unable to allocate memory to enabled\n");
+		return;
+	}
 
 	drm_enable_connectors(fb_helper, enabled);
 

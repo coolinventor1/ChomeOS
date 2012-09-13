@@ -456,12 +456,12 @@ long drm_ioctl(struct file *filp,
 		}
 
 		if (cmd & IOC_IN) {
-			if (copy_from_user(kdata, (void __user *)arg,
+			if (kdata && copy_from_user(kdata, (void __user *)arg,
 					   usize) != 0) {
 				retcode = -EFAULT;
 				goto err_i1;
 			}
-		} else
+		} else if (kdata)
 			memset(kdata, 0, usize);
 
 		if (ioctl->flags & DRM_UNLOCKED)

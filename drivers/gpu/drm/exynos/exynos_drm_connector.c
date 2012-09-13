@@ -162,6 +162,8 @@ static int exynos_drm_connector_get_modes(struct drm_connector *connector)
 				break;
 			}
 			mode = drm_mode_create(connector->dev);
+			if (!mode)
+				continue;
 			/* Only the first panel is preferred mode */
 			mode->type = count ? DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_USERDEF:
 				DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;

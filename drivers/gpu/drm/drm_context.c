@@ -192,7 +192,7 @@ int drm_setsareactx(struct drm_device *dev, void *data,
 
 	mutex_lock(&dev->struct_mutex);
 	list_for_each_entry(r_list, &dev->maplist, head) {
-		if (r_list->map
+		if (r_list && r_list->map
 		    && r_list->user_token == (unsigned long) request->handle)
 			goto found;
 	}

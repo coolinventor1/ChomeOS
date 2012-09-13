@@ -432,7 +432,7 @@ int drm_rmmap_locked(struct drm_device *dev, struct drm_local_map *map)
 
 	/* Find the list entry for the map and remove it */
 	list_for_each_entry_safe(r_list, list_t, &dev->maplist, head) {
-		if (r_list->map == map) {
+		if (r_list && r_list->map == map) {
 			master = r_list->master;
 			list_del(&r_list->head);
 			drm_ht_remove_key(&dev->map_hash,

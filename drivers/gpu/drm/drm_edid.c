@@ -169,6 +169,9 @@ bool drm_edid_block_valid(u8 *raw_edid)
 	u8 csum = 0;
 	struct edid *edid = (struct edid *)raw_edid;
 
+	if (!raw_edid)
+		return 0;
+
 	if (raw_edid[0] == 0x00) {
 		int score = drm_edid_header_is_valid(raw_edid);
 		if (score == 8) ;
@@ -545,6 +548,9 @@ static int edid_add_downclock(struct drm_connector *connector,
 			continue;
 
 		downclock_mode = drm_mode_duplicate(connector->dev, cur_mode);
+		if (!downclock_mode)
+			continue;
+
 		downclock_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
 		downclock_mode->clock = rate->clock;
 		drm_mode_probed_add(connector, downclock_mode);
@@ -792,6 +798,9 @@ drm_mode_std(struct drm_connector *connector, struct edid *edid,
 	if (hsize == 1366 && vsize == 768 && vrefresh_rate == 60) {
 		mode = drm_cvt_mode(dev, 1366, 768, vrefresh_rate, 0, 0,
 				    false);
+		if (!mode)
+			return NULL;
+
 		mode->hdisplay = 1366;
 		mode->hsync_start = mode->hsync_start - 1;
 		mode->hsync_end = mode->hsync_end - 1;

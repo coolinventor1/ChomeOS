@@ -807,6 +807,9 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		if (test_and_clear_bit(0, &ctx->irq_flags))
 			fimd_enable_vblank(dev);
 
+		writel(REG_CLKGATE_MODE_NON_CLOCK_GATE,
+					ctx->regs + REG_CLKGATE_MODE);
+
 		fimd_apply(dev);
 
 		if (pdata->panel_type == DP_LCD)

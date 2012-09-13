@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//tXI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001476
+      },
+      "writtenOn": "2012-09-13T21:01:30Z",
+      "side": 1,
+      "message": "Bug! You mark your kds callback as supporting direct calling. But your callback takes a mutex. As direct mode marks your callback to be called directly when the resource you wait for is released, you might sleep in atomic context if the releaser does the release in atomic context.",
+      "revId": "42c6f3b33802f153aebb2772fe4562afa114aa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

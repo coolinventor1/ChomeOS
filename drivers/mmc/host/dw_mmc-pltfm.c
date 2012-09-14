@@ -87,7 +87,8 @@ static int dw_mci_pltfm_probe(struct platform_device *pdev)
 	if (pdev->dev.of_node) {
 		const struct of_device_id *match;
 		match = of_match_node(dw_mci_pltfm_match, pdev->dev.of_node);
-		host->drv_data = match->data;
+		if (match)
+			host->drv_data = match->data;
 	}
 
 	ret = dw_mci_probe(host);

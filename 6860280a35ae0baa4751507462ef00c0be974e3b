@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t4A\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-14T10:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//u/4\u003d",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//u/0\u003d",
         "filename": "drivers/usb/host/ehci-s5p.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-12T15:25:47Z",
       "side": 1,
       "message": "0 might be a valid gpio number ?\nwe should return -ENODEV",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t38\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-14T10:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//u/0\u003d",
       "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//s2U\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-14T10:43:28Z",
+      "side": 1,
+      "message": "Aborting the probe here if we get a negative error.",
+      "parentUuid": "AAAAPn//u/w\u003d",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//vAo\u003d",
         "filename": "drivers/usb/host/ehci-s5p.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-09-12T15:25:47Z",
       "side": 1,
       "message": "the gpio setup time is covered by the \" msleep(100)\" on line 293 ?",
+      "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t3g\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-14T10:43:28Z",
+      "side": 1,
+      "message": "No, that msleep takes care of change of state of the controller.",
+      "parentUuid": "AAAAPn//vAo\u003d",
       "revId": "6860280a35ae0baa4751507462ef00c0be974e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

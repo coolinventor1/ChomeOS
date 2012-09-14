@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//sMI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-09-14T21:32:43Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:14028",
+      "revId": "089460faa13c301b8ca463ad0140c7a2a4c864dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

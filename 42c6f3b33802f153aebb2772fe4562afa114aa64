@@ -16,6 +16,24 @@
       "revId": "42c6f3b33802f153aebb2772fe4562afa114aa64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//sDY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-09-14T23:10:24Z",
+      "side": 1,
+      "message": "Thanks Johh,\n\nGood catch!\n\nI had suspected that those were the semantics of direct but then the mutex lock in kds_set_release confused me.\n\nI will investigate changing the mutex in kds to a spinlock and send you a patch.\n\nIf we can get atomic semantics then I can avoid the workqueue and just call kds_resource_set_release directly from the interrupt handler.\n\nI think I should be able to remove this mutex.\n\nRegards,\nMandeep",
+      "parentUuid": "AAAAPn//tXI\u003d",
+      "revId": "42c6f3b33802f153aebb2772fe4562afa114aa64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

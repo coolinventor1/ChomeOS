@@ -12,6 +12,7 @@
 
 #ifndef _EXYNOS_DP_CORE_H
 #define _EXYNOS_DP_CORE_H
+#include <linux/notifier.h>
 
 enum dp_irq_type {
 	DP_IRQ_TYPE_HP_CABLE_IN,
@@ -37,6 +38,7 @@ struct exynos_dp_device {
 	struct clk		*clock;
 	unsigned int		irq;
 	void __iomem		*reg_base;
+	struct notifier_block	fb_notif;
 
 	struct video_info	*video_info;
 	enum link_training_type	training_type;

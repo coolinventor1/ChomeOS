@@ -19,7 +19,9 @@
 #include <linux/interrupt.h>
 #include <linux/delay.h>
 #include <linux/of.h>
+#include <linux/fb.h>
 #include <linux/workqueue.h>
+#include <linux/notifier.h>
 
 #include <video/exynos_dp.h>
 
@@ -973,6 +975,27 @@ static void exynos_dp_hotplug(struct work_struct *work)
 	exynos_dp_config_video(dp);
 }
 
+static int exynos_dp_fb_notifier_callback(struct notifier_block *self,
+	unsigned long event, void *data)
+{
+	struct exynos_dp_device *dp;
+
+	dp = container_of(self, struct exynos_dp_device, fb_notif);
+
+	if (event == FB_EVENT_RESUME)
+		exynos_dp_start_video(dp);
+
+	return 0;
+}
+
+static int exynos_dp_register_fb(struct exynos_dp_device *dp)
+{
+	memset(&dp->fb_notif, 0, sizeof(dp->fb_notif));
+	dp->fb_notif.notifier_call = exynos_dp_fb_notifier_callback;
+
+	return fb_register_client(&dp->fb_notif);
+}
+
 static int __devinit exynos_dp_probe(struct platform_device *pdev)
 {
 	struct resource *res;
@@ -994,6 +1017,12 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 	}
 
 	dp->dev = &pdev->dev;
+
+	ret = exynos_dp_register_fb(dp);
+	if (ret) {
+		dev_err(&pdev->dev, "failed to register fb notifier chain\n");
+		return -EFAULT;
+	}
 
 	dp->clock = clk_get(&pdev->dev, "dp");
 	if (IS_ERR(dp->clock)) {

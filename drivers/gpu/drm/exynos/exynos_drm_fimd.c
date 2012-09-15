@@ -779,6 +779,7 @@ static void fimd_clear_win(struct fimd_context *ctx, int win)
 static int fimd_power_on(struct fimd_context *ctx, bool enable)
 {
 	struct exynos_drm_subdrv *subdrv = &ctx->subdrv;
+	struct drm_device *drm_dev = subdrv->drm_dev;
 	struct device *dev = subdrv->dev;
 	struct exynos_drm_fimd_pdata *pdata = dev->platform_data;
 	int i;
@@ -811,7 +812,11 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 
 		if (pdata->panel_type == DP_LCD)
 			writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
+
+		exynos_drm_fb_set_suspend(drm_dev, 0);
 	} else {
+		exynos_drm_fb_set_suspend(drm_dev, 1);
+
 		/*
 		 * We need to make sure that all windows are disabled before we
 		 * suspend that connector. Otherwise we might try to scan from

@@ -2849,7 +2849,8 @@ static void fbcon_suspended(struct fb_info *info)
 	vc = vc_cons[ops->currcon].d;
 
 	/* Clear cursor, restore saved data */
-	fbcon_cursor(vc, CM_ERASE);
+	if (!fbcon_is_inactive(vc, info))
+		fbcon_cursor(vc, CM_ERASE);
 }
 
 static void fbcon_resumed(struct fb_info *info)
@@ -2861,7 +2862,8 @@ static void fbcon_resumed(struct fb_info *info)
 		return;
 	vc = vc_cons[ops->currcon].d;
 
-	update_screen(vc);
+	if (!fbcon_is_inactive(vc, info))
+		update_screen(vc);
 }
 
 static void fbcon_modechanged(struct fb_info *info)

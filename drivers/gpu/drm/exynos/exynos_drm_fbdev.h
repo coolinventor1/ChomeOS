@@ -33,5 +33,6 @@ int exynos_drm_fbdev_init(struct drm_device *dev);
 int exynos_drm_fbdev_reinit(struct drm_device *dev);
 void exynos_drm_fbdev_fini(struct drm_device *dev);
 void exynos_drm_fbdev_restore_mode(struct drm_device *dev);
+void exynos_drm_fb_set_suspend(struct drm_device *dev, int state);
 
 #endif

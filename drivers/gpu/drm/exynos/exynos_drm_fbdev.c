@@ -331,3 +331,18 @@ void exynos_drm_fbdev_restore_mode(struct drm_device *dev)
 
 	drm_fb_helper_restore_fbdev_mode(private->fb_helper);
 }
+
+void exynos_drm_fb_set_suspend(struct drm_device *dev, int state)
+{
+	struct exynos_drm_private *private;
+
+	if (!dev)
+		return;
+
+	private	= dev->dev_private;
+
+	if (!private || !private->fb_helper)
+		return;
+
+	fb_set_suspend(private->fb_helper->fbdev, state);
+}

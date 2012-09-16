@@ -54,6 +54,8 @@
 		spi0 = &spi_0;
 		spi1 = &spi_1;
 		spi2 = &spi_2;
+		spi3 = &spi_3;
+		spi4 = &spi_4;
 	};
 
 	cpus {
@@ -402,6 +404,24 @@
 		interrupts = <0 68 0>;
 		tx-dma-channel = <&pdma0 7>;
 		rx-dma-channel = <&pdma0 6>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	spi_3: spi@131a0000 {
+		compatible = "samsung,exynos4210-spi";
+		reg = <0x131a0000 0x100>;
+		interrupts = <0 68 0>;
+		samsung,pd = <&isp_pd>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	spi_4: spi@131b0000 {
+		compatible = "samsung,exynos4210-spi";
+		reg = <0x131b0000 0x100>;
+		interrupts = <0 68 0>;
+		samsung,pd = <&isp_pd>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 	};

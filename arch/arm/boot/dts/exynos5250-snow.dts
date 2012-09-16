@@ -53,6 +53,23 @@
 		};
 	};
 
+	spi_4: spi@131b0000 {
+		ec@0 {
+			compatible = "google,chromeos-ec-spi";
+			reg = <0x0>;
+			interrupts = <14 0>;
+			interrupt-parent = <&wakeup_eint>;
+			wakeup-source;
+			spi-max-frequency = <5000000>;
+			status = "disabled";
+			controller-data {
+				cs-gpio = <&gpf0 3 4 3 0>;
+				samsung,spi-cs;
+				samsung,spi-feedback-delay = <2>;
+			};
+		};
+	};
+
 	dwmmc2@12220000 {
 		disable-mmc;
 	};

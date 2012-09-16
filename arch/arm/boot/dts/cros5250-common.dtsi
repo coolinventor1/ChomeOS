@@ -353,6 +353,19 @@
 		status = "disabled";
 	};
 
+	spi_3: spi@131a0000 {
+		status = "disabled";
+	};
+
+	spi_4: spi@131b0000 {
+		status = "disabled";
+		gpios = <&gpf0 2 4 3 0>,
+			<&gpe0 2 4 3 0>,
+			<&gpe0 3 4 3 0>;
+		samsung,spi-src-clk = <0>;
+		num-cs = <1>;
+	};
+
 	adc@12D10000 {
 		vdd-supply = <&buck5_reg>;
 	};

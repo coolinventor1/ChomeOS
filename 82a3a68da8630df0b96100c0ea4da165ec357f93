@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//rPg\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-17T23:07:26Z",
+      "side": 1,
+      "message": "local debug macros are generally discouraged here, snd_printdd if you need to.",
+      "revId": "82a3a68da8630df0b96100c0ea4da165ec357f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rO4\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-17T23:07:26Z",
+      "side": 1,
+      "message": "looks like an unnecessary if to me:\n\t»       »       ret \u003d hdmi_audio_control(ctx, enable);\n\t»       »       if (!ret)\n\t»       »       »       ctx-\u003eenabled \u003d enable;",
+      "revId": "82a3a68da8630df0b96100c0ea4da165ec357f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rOo\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-17T23:07:26Z",
+      "side": 1,
+      "message": "Does \"ctx-\u003eplugged \u003d !!val\" work here?",
+      "revId": "82a3a68da8630df0b96100c0ea4da165ec357f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rPM\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-17T23:07:26Z",
+      "side": 1,
+      "message": "what is ip?  why is 5ms enough?",
+      "revId": "82a3a68da8630df0b96100c0ea4da165ec357f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rOg\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-17T23:07:26Z",
+      "side": 1,
+      "message": "Does this need to be polled initially, or are you guaranteed an interrupt.",
+      "revId": "82a3a68da8630df0b96100c0ea4da165ec357f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

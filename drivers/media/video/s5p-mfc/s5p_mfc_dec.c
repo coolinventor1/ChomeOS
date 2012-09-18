@@ -1061,6 +1061,9 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 		s5p_mfc_cleanup_queue(&ctx->src_queue, &ctx->vq_src);
 		INIT_LIST_HEAD(&ctx->src_queue);
 		ctx->src_queue_cnt = 0;
+	} else {
+		/* If we get here we will unlock below without having locked */
+		BUG();
 	}
 	if (aborted)
 		ctx->state = MFCINST_RUNNING;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//q/o\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-18T04:23:56Z",
+      "side": 1,
+      "message": "Might be worth adding a comment here explaining that there\u0027s no way the irq can fire in between the request and disable because it\u0027s masked until we enable dp. This is solely to balance out the enables and disables.",
+      "revId": "30ea9ff3a6819921df02f7e2d0c3ea8bf932ac11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

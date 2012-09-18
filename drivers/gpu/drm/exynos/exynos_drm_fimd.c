@@ -96,14 +96,6 @@ struct fimd_context {
 	struct exynos_drm_panel_info *panel;
 };
 
-static struct device *dp_dev;
-
-void exynos_fimd_dp_attach(struct device *dev)
-{
-	DRM_DEBUG_KMS("%s. %s.\n", __FILE__, __func__);
-	dp_dev = dev;
-}
-
 static bool fimd_display_is_connected(struct device *dev)
 {
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -818,12 +810,7 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		if (pdata->panel_type == DP_LCD)
 			writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
 
-		if (dp_dev)
-			exynos_dp_resume(dp_dev);
 	} else {
-		if (dp_dev)
-			exynos_dp_suspend(dp_dev);
-
 		/*
 		 * We need to make sure that all windows are disabled before we
 		 * suspend that connector. Otherwise we might try to scan from
@@ -881,6 +868,58 @@ static void iommu_deinit(struct platform_device *pdev)
 	DRM_DEBUG("released the IOMMU mapping\n");
 
 	return;
+}
+#endif
+
+#ifdef CONFIG_PM_SLEEP
+static int exynos_fimd_suspend(struct device *dev)
+{
+	struct fimd_context *ctx = get_fimd_context(dev);
+
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	/*
+	 * do not use pm_runtime_suspend(). if pm_runtime_suspend() is
+	 * called here, an error would be returned by that interface
+	 * because the usage_count of pm runtime is more than 1.
+	 */
+	return fimd_power_on(ctx, false);
+}
+
+static int exynos_fimd_resume(struct device *dev)
+{
+	struct fimd_context *ctx = get_fimd_context(dev);
+
+	/*
+	 * if entered to sleep when lcd panel was on, the usage_count
+	 * of pm runtime would still be 1 so in this case, fimd driver
+	 * should be on directly not drawing on pm runtime interface.
+	 */
+	if (!pm_runtime_suspended(dev))
+		return fimd_power_on(ctx, true);
+
+	return 0;
+}
+#endif
+
+#ifdef CONFIG_PM_RUNTIME
+static int fimd_runtime_suspend(struct device *dev)
+{
+	struct fimd_context *ctx = get_fimd_context(dev);
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	return fimd_power_on(ctx, false);
+}
+
+static int fimd_runtime_resume(struct device *dev)
+{
+	struct fimd_context *ctx = get_fimd_context(dev);
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	return fimd_power_on(ctx, true);
 }
 #endif
 
@@ -1007,13 +1046,21 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	subdrv->manager = &fimd_manager;
 	subdrv->probe = fimd_subdrv_probe;
 	subdrv->remove = fimd_subdrv_remove;
+#ifdef CONFIG_PM_SLEEP
+	subdrv->suspend = exynos_fimd_suspend;
+	subdrv->resume = exynos_fimd_resume;
+#endif
+#ifdef CONFIG_PM_RUNTIME
+	subdrv->runtime_suspend = fimd_runtime_suspend;
+	subdrv->runtime_resume = fimd_runtime_resume;
+#endif
 
 	mutex_init(&ctx->lock);
 
 	platform_set_drvdata(pdev, ctx);
 
-	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
+	if (fimd_power_on(ctx, true))
+		goto err_req_irq;
 
 	for (i = 0;i < MAX_NR_PANELS;i++) {
 		if(panel[i].timing.xres == -1 && panel[i].timing.yres == -1)
@@ -1077,12 +1124,7 @@ static int __devexit fimd_remove(struct platform_device *pdev)
 	clk_disable(ctx->lcd_clk);
 	clk_disable(ctx->bus_clk);
 
-	pm_runtime_set_suspended(dev);
-	pm_runtime_put_sync(dev);
-
 out:
-	pm_runtime_disable(dev);
-
 	clk_put(ctx->lcd_clk);
 	clk_put(ctx->bus_clk);
 
@@ -1099,58 +1141,6 @@ out:
 	return 0;
 }
 
-#ifdef CONFIG_PM_SLEEP
-static int fimd_suspend(struct device *dev)
-{
-	struct fimd_context *ctx = get_fimd_context(dev);
-
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	/*
-	 * do not use pm_runtime_suspend(). if pm_runtime_suspend() is
-	 * called here, an error would be returned by that interface
-	 * because the usage_count of pm runtime is more than 1.
-	 */
-	return fimd_power_on(ctx, false);
-}
-
-static int fimd_resume(struct device *dev)
-{
-	struct fimd_context *ctx = get_fimd_context(dev);
-
-	/*
-	 * if entered to sleep when lcd panel was on, the usage_count
-	 * of pm runtime would still be 1 so in this case, fimd driver
-	 * should be on directly not drawing on pm runtime interface.
-	 */
-	if (!pm_runtime_suspended(dev))
-		return fimd_power_on(ctx, true);
-
-	return 0;
-}
-#endif
-
-#ifdef CONFIG_PM_RUNTIME
-static int fimd_runtime_suspend(struct device *dev)
-{
-	struct fimd_context *ctx = get_fimd_context(dev);
-
-	DRM_DEBUG_KMS("%s\n", __FILE__);
-
-	return fimd_power_on(ctx, false);
-}
-
-static int fimd_runtime_resume(struct device *dev)
-{
-	struct fimd_context *ctx = get_fimd_context(dev);
-
-	DRM_DEBUG_KMS("%s\n", __FILE__);
-
-	return fimd_power_on(ctx, true);
-}
-#endif
-
 static struct platform_device_id exynos_drm_driver_ids[] = {
 	{
 		.name		= "exynos4-fb",
@@ -1161,11 +1151,6 @@ static struct platform_device_id exynos_drm_driver_ids[] = {
 };
 MODULE_DEVICE_TABLE(platform, exynos_drm_driver_ids);
 
-static const struct dev_pm_ops fimd_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(fimd_suspend, fimd_resume)
-	SET_RUNTIME_PM_OPS(fimd_runtime_suspend, fimd_runtime_resume, NULL)
-};
-
 struct platform_driver fimd_driver = {
 	.probe		= fimd_probe,
 	.remove		= __devexit_p(fimd_remove),
@@ -1173,6 +1158,5 @@ struct platform_driver fimd_driver = {
 	.driver		= {
 		.name	= "exynos-drm-fimd",
 		.owner	= THIS_MODULE,
-		.pm	= &fimd_pm_ops,
 	},
 };

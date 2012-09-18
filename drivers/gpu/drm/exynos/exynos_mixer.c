@@ -1243,6 +1243,9 @@ static int mixer_remove(struct platform_device *pdev)
 	mixer_resource_poweroff(ctx);
 	mixer_resources_cleanup(ctx);
 
+	kfree(drm_hdmi_ctx);
+	kfree(ctx);
+
 	return 0;
 }
 

@@ -255,6 +255,10 @@ struct exynos_drm_private {
  *	by probe callback.
  * @open: this would be called with drm device file open.
  * @close: this would be called with drm device file close.
+ * @suspend: this is called on suspend
+ * @resume: this is called on resume
+ * @runtime_suspend: this is called on runtime_suspend
+ * @runtime_resume: this is called on runtime_resume
  * @encoder: encoder object owned by this sub driver.
  * @connector: connector object owned by this sub driver.
  */
@@ -270,6 +274,10 @@ struct exynos_drm_subdrv {
 			struct drm_file *file);
 	void (*close)(struct drm_device *drm_dev, struct device *dev,
 			struct drm_file *file);
+	int (*suspend)(struct device *dev);
+	int (*resume)(struct device *dev);
+	int (*runtime_suspend)(struct device *dev);
+	int (*runtime_resume)(struct device *dev);
 
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
@@ -302,6 +310,11 @@ void exynos_fimd_dp_attach(struct device *dev);
 
 int exynos_drm_subdrv_open(struct drm_device *dev, struct drm_file *file);
 void exynos_drm_subdrv_close(struct drm_device *dev, struct drm_file *file);
+
+int exynos_drm_subdrv_suspend(void);
+int exynos_drm_subdrv_resume(void);
+int exynos_drm_subdrv_runtime_suspend(void);
+int exynos_drm_subdrv_runtime_resume(void);
 
 /*
  * exynos specific framebuffer structure.

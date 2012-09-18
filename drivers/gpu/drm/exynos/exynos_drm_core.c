@@ -212,3 +212,74 @@ void exynos_drm_subdrv_close(struct drm_device *dev, struct drm_file *file)
 			subdrv->close(dev, subdrv->dev, file);
 	}
 }
+
+int exynos_drm_subdrv_suspend()
+{
+	struct exynos_drm_subdrv *subdrv;
+	int ret = 0;
+
+	list_for_each_entry_reverse(subdrv, &exynos_drm_subdrv_list, list) {
+		if (subdrv->suspend) {
+			ret = subdrv->suspend(subdrv->dev);
+			if (ret)
+				goto err;
+		}
+	}
+
+err:
+	return ret;
+}
+
+int exynos_drm_subdrv_resume()
+{
+	struct exynos_drm_subdrv *subdrv;
+	int ret = 0;
+
+	list_for_each_entry(subdrv, &exynos_drm_subdrv_list, list) {
+		if (subdrv->resume) {
+			ret = subdrv->resume(subdrv->dev);
+			if (ret)
+				goto err;
+		}
+	}
+
+err:
+	return ret;
+}
+
+int exynos_drm_subdrv_runtime_suspend()
+{
+	struct exynos_drm_subdrv *subdrv;
+	int ret = 0;
+
+	list_for_each_entry_reverse(subdrv, &exynos_drm_subdrv_list, list) {
+		if (subdrv->runtime_suspend) {
+			ret = subdrv->runtime_suspend(subdrv->dev);
+			if (ret)
+				goto err;
+		}
+	}
+
+err:
+	return ret;
+}
+
+int exynos_drm_subdrv_runtime_resume()
+{
+	struct exynos_drm_subdrv *subdrv;
+	int ret = 0;
+
+	list_for_each_entry(subdrv, &exynos_drm_subdrv_list, list) {
+		if (subdrv->runtime_resume) {
+			ret = subdrv->runtime_resume(subdrv->dev);
+			if (ret)
+				goto err;
+		}
+	}
+
+err:
+	return ret;
+}
+
+
+

@@ -281,6 +281,9 @@ static void iommu_deinit(struct platform_device *pdev)
 
 static int exynos_drm_platform_probe(struct platform_device *pdev)
 {
+	int ret;
+	struct device *dev = &pdev->dev;
+
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
 
 #ifdef CONFIG_EXYNOS_IOMMU
@@ -292,14 +295,24 @@ static int exynos_drm_platform_probe(struct platform_device *pdev)
 
 	exynos_drm_driver.num_ioctls = DRM_ARRAY_SIZE(exynos_ioctls);
 
-	return drm_platform_init(&exynos_drm_driver, pdev);
+	ret = drm_platform_init(&exynos_drm_driver, pdev);
+
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+
+	return ret;
 }
 
 static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
 
 	drm_platform_exit(&exynos_drm_driver, pdev);
+
+	pm_runtime_set_suspended(dev);
+	pm_runtime_put_sync(dev);
+	pm_runtime_disable(dev);
 
 #ifdef CONFIG_EXYNOS_IOMMU
 	iommu_deinit(pdev);
@@ -310,24 +323,24 @@ static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 #ifdef CONFIG_PM_SLEEP
 static int exynos_drm_suspend(struct device *dev)
 {
-	return 0;
+	return exynos_drm_subdrv_suspend();
 }
 
 static int exynos_drm_resume(struct device *dev)
 {
-	return 0;
+	return exynos_drm_subdrv_resume();
 }
 #endif
 
 #ifdef CONFIG_PM_RUNTIME
 static int exynos_drm_runtime_suspend(struct device *dev)
 {
-	return 0;
+	return exynos_drm_subdrv_runtime_suspend();
 }
 
 static int exynos_drm_runtime_resume(struct device *dev)
 {
-	return 0;
+	return exynos_drm_subdrv_runtime_resume();
 }
 #endif
 

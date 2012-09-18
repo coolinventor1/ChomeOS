@@ -93,6 +93,8 @@ struct mixer_context {
 	struct mixer_resources	mixer_res;
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
 	unsigned long event_flags;
+
+	struct exynos_drm_subdrv *subdrv;
 };
 
 /* event flags used  */
@@ -972,6 +974,7 @@ static void mixer_resource_poweroff(struct mixer_context *ctx)
 	}
 }
 
+#ifdef CONFIG_PM_SLEEP
 static int mixer_runtime_resume(struct device *dev)
 {
 	struct exynos_drm_hdmi_context *ctx = get_mixer_context(dev);
@@ -993,11 +996,7 @@ static int mixer_runtime_suspend(struct device *dev)
 
 	return 0;
 }
-
-static const struct dev_pm_ops mixer_pm_ops = {
-	.runtime_suspend = mixer_runtime_suspend,
-	.runtime_resume	 = mixer_runtime_resume,
-};
+#endif
 
 #ifdef CONFIG_EXYNOS_IOMMU
 static int iommu_init(struct platform_device *pdev)
@@ -1186,6 +1185,7 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 	struct exynos_drm_hdmi_context *drm_hdmi_ctx;
 	struct exynos_drm_hdmi_pdata *pdata;
 	struct mixer_context *ctx;
+	struct exynos_drm_subdrv *subdrv;
 	int ret;
 
 	dev_info(dev, "probe start\n");
@@ -1204,6 +1204,21 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 	}
 
 	drm_hdmi_ctx->ctx = (void *)ctx;
+
+	subdrv = kzalloc(sizeof(*subdrv), GFP_KERNEL);
+	if (!subdrv) {
+		kfree(drm_hdmi_ctx);
+		kfree(ctx);
+		return -ENOMEM;
+	}
+
+#ifdef CONFIG_PM_RUNTIME
+	subdrv->runtime_suspend = mixer_runtime_suspend;
+	subdrv->runtime_resume = mixer_runtime_resume;
+#endif
+	subdrv->dev = dev;
+
+	ctx->subdrv = subdrv;
 
 	platform_set_drvdata(pdev, drm_hdmi_ctx);
 
@@ -1244,6 +1259,7 @@ static int mixer_remove(struct platform_device *pdev)
 	mixer_resources_cleanup(ctx);
 
 	kfree(drm_hdmi_ctx);
+	kfree(ctx->subdrv);
 	kfree(ctx);
 
 	return 0;
@@ -1253,7 +1269,6 @@ struct platform_driver mixer_driver = {
 	.driver = {
 		.name = "s5p-mixer",
 		.owner = THIS_MODULE,
-		.pm = &mixer_pm_ops,
 	},
 	.probe = mixer_probe,
 	.remove = __devexit_p(mixer_remove),

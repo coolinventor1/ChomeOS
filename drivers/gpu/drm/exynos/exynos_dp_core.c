@@ -974,11 +974,52 @@ static void exynos_dp_hotplug(struct work_struct *work)
 	exynos_dp_config_video(dp);
 }
 
+#ifdef CONFIG_PM_SLEEP
+int exynos_dp_suspend(struct device *dev)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
+	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
+
+	disable_irq(dp->irq);
+
+	if (work_pending(&dp->hotplug_work))
+		flush_work_sync(&dp->hotplug_work);
+
+	if (pdata && pdata->phy_exit)
+		pdata->phy_exit();
+
+	clk_disable(dp->clock);
+
+	return 0;
+}
+
+int exynos_dp_resume(struct device *dev)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
+	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
+
+	if (pdata && pdata->phy_init)
+		pdata->phy_init();
+
+	clk_enable(dp->clock);
+
+	exynos_dp_init_dp(dp);
+
+	enable_irq(dp->irq);
+
+	return 0;
+}
+#endif
+
 static int __devinit exynos_dp_probe(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
 	struct resource *res;
 	struct exynos_dp_device *dp;
 	struct exynos_dp_platdata *pdata;
+	struct exynos_drm_subdrv *subdrv;
 
 	int ret = 0;
 
@@ -995,6 +1036,14 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 	}
 
 	dp->dev = &pdev->dev;
+
+	subdrv = kzalloc(sizeof(*subdrv), GFP_KERNEL);
+	if (!subdrv) {
+		kfree(dp);
+		return -ENOMEM;
+	}
+
+	dp->subdrv = subdrv;
 
 	dp->clock = clk_get(&pdev->dev, "dp");
 	if (IS_ERR(dp->clock)) {
@@ -1054,8 +1103,16 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dp);
 
-	exynos_fimd_dp_attach(dp->dev);
-
+#ifdef CONFIG_PM_SLEEP
+	subdrv->suspend = exynos_dp_suspend;
+	subdrv->resume = exynos_dp_resume;
+#endif
+#ifdef CONFIG_PM_RUNTIME
+	subdrv->runtime_suspend = exynos_dp_suspend;
+	subdrv->runtime_resume = exynos_dp_resume;
+#endif
+	subdrv->dev = dev;
+	exynos_drm_subdrv_register(subdrv);
 	return 0;
 
 err_ioremap:
@@ -1089,59 +1146,11 @@ static int __devexit exynos_dp_remove(struct platform_device *pdev)
 
 	release_mem_region(dp->res->start, resource_size(dp->res));
 
+	kfree(dp->subdrv);
 	kfree(dp);
 
 	return 0;
 }
-
-#ifdef CONFIG_PM_SLEEP
-int exynos_dp_suspend(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
-	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
-
-	disable_irq(dp->irq);
-
-	if (work_pending(&dp->hotplug_work))
-		flush_work_sync(&dp->hotplug_work);
-
-	if (pdata && pdata->phy_exit)
-		pdata->phy_exit();
-
-	clk_disable(dp->clock);
-
-	return 0;
-}
-
-int exynos_dp_resume(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
-	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
-
-	if (pdata && pdata->phy_init)
-		pdata->phy_init();
-
-	clk_enable(dp->clock);
-
-	exynos_dp_init_dp(dp);
-
-	enable_irq(dp->irq);
-
-	return 0;
-}
-#else
-int exynos_dp_suspend(struct device *dev)
-{
-	return 0;
-}
-
-int exynos_dp_resume(struct device *dev)
-{
-	return 0;
-}
-#endif
 
 struct platform_driver dp_driver = {
 	.probe		= exynos_dp_probe,

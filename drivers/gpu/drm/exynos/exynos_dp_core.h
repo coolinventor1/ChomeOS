@@ -44,6 +44,7 @@ struct exynos_dp_device {
 	enum link_training_type	training_type;
 	struct link_train	link_train;
 	struct work_struct	hotplug_work;
+	struct exynos_drm_subdrv *subdrv;
 };
 
 /* exynos_dp_core.c */

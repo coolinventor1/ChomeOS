@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//qD8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:56:17Z",
+      "side": 1,
+      "message": "chrome-os-partner:14297",
+      "revId": "9907c55f9fc5edcc579180f4b0a86fa3e15159ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qD4\u003d",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:56:17Z",
+      "side": 1,
+      "message": "Like previous CL, this should talk about what revisions it affects.",
+      "revId": "9907c55f9fc5edcc579180f4b0a86fa3e15159ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qD0\u003d",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:56:17Z",
+      "side": 1,
+      "message": "Again, no trustzone.",
+      "revId": "9907c55f9fc5edcc579180f4b0a86fa3e15159ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

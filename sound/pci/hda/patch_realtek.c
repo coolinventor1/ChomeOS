@@ -6042,6 +6042,7 @@ enum {
 	ALC269_FIXUP_MIC2_MUTE_LED,
 	ALC271_FIXUP_ACER_ZGB,
 	ALC269_FIXUP_PARROT,
+	ALC269_FIXUP_STOUT,
 };
 
 static const struct alc_fixup alc269_fixups[] = {
@@ -6183,6 +6184,17 @@ static const struct alc_fixup alc269_fixups[] = {
 		.type = ALC_FIXUP_FUNC,
 		.v.func = alc269_ignore_mic_without_hp,
 	},
+	[ALC269_FIXUP_STOUT] = {
+		.type = ALC_FIXUP_VERBS,
+		.v.verbs = (const struct hda_verb[]) {
+			/* enables combo-jack mic sense */
+			{0x20, AC_VERB_SET_COEF_INDEX, 0x18},
+			{0x20, AC_VERB_SET_PROC_COEF, 0x5184},
+			{0x20, AC_VERB_SET_COEF_INDEX, 0x08},
+			{0x20, AC_VERB_SET_PROC_COEF, 0x300},
+			{}
+		}
+	},
 };
 
 static const struct snd_pci_quirk alc269_fixup_tbl[] = {
@@ -6210,6 +6222,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
 	SND_PCI_QUIRK(0x17aa, 0x3bf8, "Quanta FL1", ALC269_FIXUP_QUANTA_MUTE),
 	SND_PCI_QUIRK(0x17aa, 0x3bf8, "Lenovo Ideapd", ALC269_FIXUP_PCM_44K),
 	SND_PCI_QUIRK(0x17aa, 0x9e54, "LENOVO NB", ALC269_FIXUP_LENOVO_EAPD),
+	SND_PCI_QUIRK(0x17aa, 0x21fe, "STOUT", ALC269_FIXUP_STOUT),
 
 #if 0
 	/* Below is a quirk table taken from the old code.

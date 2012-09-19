@@ -16,6 +16,24 @@
       "revId": "78d3ff3bd4af7f3731990c91b69c085f19c16374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//p/E\u003d",
+        "filename": "arch/arm/mach-exynos/platsmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-19T19:28:20Z",
+      "side": 1,
+      "message": "It\u0027s also used in arch/arm/mach-exynos/hotplug.c in platform_cpu_die() \n\nThe original warning this fixes:\n\nWARNING: arch/arm/mach-exynos/built-in.o(.text+0x46c0): Section mismatch in reference from the function platform_cpu_die() to the variable .cpuinit.data:pen_release\nThe function platform_cpu_die() references\nthe variable __cpuinitdata pen_release.\nThis is often because platform_cpu_die lacks a __cpuinitdata \nannotation or the annotation of pen_release is wrong.",
+      "parentUuid": "AAAAPn//qAg\u003d",
+      "revId": "78d3ff3bd4af7f3731990c91b69c085f19c16374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

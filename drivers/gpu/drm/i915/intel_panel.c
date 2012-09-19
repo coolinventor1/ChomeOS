@@ -280,8 +280,7 @@ void intel_panel_set_backlight(struct drm_device *dev, u32 level)
 	struct drm_i915_private *dev_priv = dev->dev_private;
 
 	dev_priv->backlight_level = level;
-	if (dev_priv->backlight_enabled)
-		intel_panel_actually_set_backlight(dev, level);
+	intel_panel_actually_set_backlight(dev, level);
 }
 
 void intel_panel_disable_backlight(struct drm_device *dev)

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//qEU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:53:03Z",
+      "side": 1,
+      "message": "Filed a bug.  chrome-os-partner:14297\n\nAlso nit: no space after \"\u003d\" in \"TEST\u003d\"",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qEQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:53:03Z",
+      "side": 1,
+      "message": "Did this fix already exist?  Did it come from some other tree somewhere?  Where?",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qEE\u003d",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:53:03Z",
+      "side": 1,
+      "message": "Following the lead of other erratas, this should really talk about what revisions of the core it affects.",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qEI\u003d",
+        "filename": "arch/arm/mm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:53:03Z",
+      "side": 1,
+      "message": "Really needed???",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qEM\u003d",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-19T15:53:03Z",
+      "side": 1,
+      "message": "I\u0027m nearly certain that we don\u0027t have an TRUSTZONE code in our kernel.  These bits should be removed.",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

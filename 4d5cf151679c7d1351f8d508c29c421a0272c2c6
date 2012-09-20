@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//o+0\u003d",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-20T18:23:34Z",
+      "side": 1,
+      "message": "You\u0027re assuming u-boot didn\u0027t muck with this at all.  The errata actually says we want bits 26:25 to be b01 and bits 28:27 to be b00.  I\u0027d feel safer with clearing bits 28-26.",
+      "revId": "4d5cf151679c7d1351f8d508c29c421a0272c2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

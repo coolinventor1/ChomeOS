@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//pYU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001859
+      },
+      "writtenOn": "2012-09-20T06:06:17Z",
+      "side": 1,
+      "message": "Not exist in upstream...one of our engineer (SLSI: Boojin Kim)implemented this.",
+      "parentUuid": "AAAAPn//qEQ\u003d",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//qEE\u003d",
         "filename": "arch/arm/Kconfig",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2012-09-19T15:53:03Z",
       "side": 1,
       "message": "Following the lead of other erratas, this should really talk about what revisions of the core it affects.",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//pYY\u003d",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1001859
+      },
+      "writtenOn": "2012-09-20T06:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//qEE\u003d",
       "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//pXE\u003d",
+        "filename": "arch/arm/mm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001859
+      },
+      "writtenOn": "2012-09-20T06:06:17Z",
+      "side": 1,
+      "message": "Not really...will remove",
+      "parentUuid": "AAAAPn//qEI\u003d",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//qEM\u003d",
         "filename": "arch/arm/mm/proc-v7.S",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2012-09-19T15:53:03Z",
       "side": 1,
       "message": "I\u0027m nearly certain that we don\u0027t have an TRUSTZONE code in our kernel.  These bits should be removed.",
+      "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//pYc\u003d",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1001859
+      },
+      "writtenOn": "2012-09-20T06:06:17Z",
+      "side": 1,
+      "message": "yes, we dont need them....Done",
+      "parentUuid": "AAAAPn//qEM\u003d",
       "revId": "8a91ab2bb01e2fd298b00aed0c884992eb5a693c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

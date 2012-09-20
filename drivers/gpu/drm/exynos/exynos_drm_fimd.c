@@ -258,6 +258,11 @@ static int fimd_enable_vblank(struct device *dev)
 		val |= VIDINTCON0_INT_ENABLE;
 		val |= VIDINTCON0_INT_FRAME;
 
+#ifdef CONFIG_FIFO_UNDERRUN
+		val |= (0x73 << 5);
+		val |= (3 << 2);
+		val |= (1 << 1);
+#endif
 		val &= ~VIDINTCON0_FRAMESEL0_MASK;
 		val |= VIDINTCON0_FRAMESEL0_VSYNC;
 		val &= ~VIDINTCON0_FRAMESEL1_MASK;
@@ -671,6 +676,15 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
 	if (val & VIDINTCON1_INT_FRAME)
 		/* VSYNC interrupt */
 		writel(VIDINTCON1_INT_FRAME, ctx->regs + VIDINTCON1);
+
+#ifdef CONFIG_FIFO_UNDERRUN
+	if (val & VIDINTCON1_INT_FIFO) {
+
+		/* VSYNC interrupt, accept it */
+		writel(VIDINTCON1_INT_FIFO, ctx->regs + VIDINTCON1);
+		printk("fifo underrun\n");
+	}
+#endif
 
 	/* check the crtc is detached already from encoder */
 	if (manager->pipe < 0)

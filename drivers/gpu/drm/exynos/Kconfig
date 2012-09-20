@@ -22,6 +22,11 @@ config DRM_EXYNOS_FIMD
 	help
 	  Choose this option if you want to use Exynos FIMD for DRM.
 
+config FIFO_UNDERRUN
+	bool "FIFO underrun"
+	depends on DRM_EXYNOS && !FB_S3C
+	default n
+
 config DRM_EXYNOS_HDMI
 	bool "Exynos DRM HDMI"
 	depends on DRM_EXYNOS && !VIDEO_SAMSUNG_S5P_TV

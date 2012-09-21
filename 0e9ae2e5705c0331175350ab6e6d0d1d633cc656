@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//oX8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:13:19Z",
+      "side": 1,
+      "message": "Bizarre that the user manual I have suggests 1 and 3 for these values but yet it violates specs.",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oYQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:13:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t HPM be gated then?\n\n r(0x10010800)\n\n...shows 0xffffffff\n\nI\u0027d expect bit 0 (I think) to be gated.\n\n\n...could be a followon CL.",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oX4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:13:19Z",
+      "side": 1,
+      "message": "Where?  Please include git hash.",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oY4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:13:19Z",
+      "side": 1,
+      "message": "The referenced bug is about power.  Are you fixing power draw or are you expecting this to be a correctness issue?\n\n...first change is about power but it seems like the 2nd is about correctness?\n\nHow much power savings do you expect?",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oWw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:13:19Z",
+      "side": 1,
+      "message": "Also:\n* Suspend / resume?\n* Actually validate power savings?",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

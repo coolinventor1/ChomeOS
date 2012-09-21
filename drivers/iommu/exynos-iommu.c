@@ -513,28 +513,6 @@ static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
 	read_unlock_irqrestore(&data->lock, flags);
 }
 
-void exynos_sysmmu_tlb_invalidate(struct device *dev)
-{
-	unsigned long flags;
-	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
-
-	read_lock_irqsave(&data->lock, flags);
-
-	if (is_sysmmu_active(data)) {
-		int i;
-		for (i = 0; i < data->nsfrs; i++) {
-			sysmmu_block(data->sfrbases[i]);
-			__sysmmu_tlb_invalidate(data->sfrbases[i]);
-			sysmmu_unblock(data->sfrbases[i]);
-		}
-	} else {
-		dev_dbg(data->sysmmu,
-			"(%s) Disabled. Skipping invalidating TLB.\n",
-			data->dbgname);
-	}
-
-	read_unlock_irqrestore(&data->lock, flags);
-}
 
 static int exynos_sysmmu_probe(struct platform_device *pdev)
 {

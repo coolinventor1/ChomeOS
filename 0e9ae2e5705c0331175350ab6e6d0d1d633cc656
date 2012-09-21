@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//n8c\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T18:16:36Z",
+      "side": 1,
+      "message": "Sounds good.  Filed chrome-os-partner:14466 for this.  Let\u0027s worry in a followon CL.",
+      "parentUuid": "AAAAPn//oSg\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//oX4\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//n8E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T18:16:36Z",
+      "side": 1,
+      "message": "Yes please.",
+      "parentUuid": "AAAAPn//oSw\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//oY4\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Indeed, the 2nd is a fix, 1st for power savings. I\u0027ll measure and post the results.",
       "parentUuid": "AAAAPn//oY4\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//n70\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T18:16:36Z",
+      "side": 1,
+      "message": "OK, filed chrome-os-partner:14467 for this.  Since there is a power savings feel free to list both bugs like:\n\n BUG\u003dchromeos-partner:11255, chromeos-partner:14467",
+      "parentUuid": "AAAAPn//oSs\u003d",
       "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

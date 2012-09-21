@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//oS0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-21T07:00:59Z",
+      "side": 1,
+      "message": "I\u0027ll change the message, it really is more that as there is no user of SCLK_HPM let us reduce the clock.",
+      "parentUuid": "AAAAPn//oX8\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//oYQ\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-21T06:13:19Z",
       "side": 1,
       "message": "Shouldn\u0027t HPM be gated then?\n\n r(0x10010800)\n\n...shows 0xffffffff\n\nI\u0027d expect bit 0 (I think) to be gated.\n\n\n...could be a followon CL.",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oSg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-21T07:00:59Z",
+      "side": 1,
+      "message": "Let me test this out and get back.",
+      "parentUuid": "AAAAPn//oYQ\u003d",
       "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//oSw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-21T07:00:59Z",
+      "side": 1,
+      "message": "from the open android exynos git, do you want the git hash for that ?",
+      "parentUuid": "AAAAPn//oX4\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//oY4\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//oSs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-21T07:00:59Z",
+      "side": 1,
+      "message": "Indeed, the 2nd is a fix, 1st for power savings. I\u0027ll measure and post the results.",
+      "parentUuid": "AAAAPn//oY4\u003d",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//oWw\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2012-09-21T06:13:19Z",
       "side": 1,
       "message": "Also:\n* Suspend / resume?\n* Actually validate power savings?",
+      "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oSo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-21T07:00:59Z",
+      "side": 1,
+      "message": "Yep..will add these.",
+      "parentUuid": "AAAAPn//oWw\u003d",
       "revId": "0e9ae2e5705c0331175350ab6e6d0d1d633cc656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

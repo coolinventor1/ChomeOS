@@ -16,6 +16,24 @@
       "revId": "c78d6291d474a0268cc13d52ea2c3c9a02498eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oTQ\u003d",
+        "filename": "drivers/media/video/exynos/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-09-21T06:39:42Z",
+      "side": 1,
+      "message": "Not really, shall i remove this and submit",
+      "parentUuid": "AAAAPn//rlk\u003d",
+      "revId": "c78d6291d474a0268cc13d52ea2c3c9a02498eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

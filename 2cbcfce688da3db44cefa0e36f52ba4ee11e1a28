@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//nPg\u003d",
+        "filename": "sound/soc/codecs/max98095.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-22T05:20:30Z",
+      "side": 1,
+      "message": "optional: Is it worth it to check if we\u0027re not actually changing the settings?  I don\u0027t know if that ever comes up in practice, but if there\u0027s any chance it would probably be worth it to save the 20ms delay.\n\nI suppose you could just check best against the last value of best, assuming the eq_cfg can never change.",
+      "revId": "2cbcfce688da3db44cefa0e36f52ba4ee11e1a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//nPk\u003d",
+        "filename": "sound/soc/codecs/max98095.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-22T05:20:30Z",
+      "side": 1,
+      "message": "Bizarre that there\u0027s a shutdown time but no startup time (?)",
+      "revId": "2cbcfce688da3db44cefa0e36f52ba4ee11e1a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -33,7 +33,6 @@ static struct clk *mout_apll;
 struct cpufreq_clkdiv {
 	unsigned int	index;
 	unsigned int	clkdiv;
-	unsigned int	clkdiv1;
 };
 
 static unsigned int exynos5250_volt_table[CPUFREQ_LEVEL_END];
@@ -83,28 +82,6 @@ static unsigned int clkdiv_cpu0_5250[CPUFREQ_LEVEL_END][8] = {
 	{ 0, 1, 7, 7, 1, 1, 1, 0 },	/* 200 MHz */
 };
 
-static unsigned int clkdiv_cpu1_5250[CPUFREQ_LEVEL_END][2] = {
-	/* Clock divider value for following
-	 * { COPY, HPM }
-	 */
-	{ 0, 2 },	/* 1700 MHz */
-	{ 0, 2 },	/* 1600 MHz */
-	{ 0, 2 },	/* 1500 MHz */
-	{ 0, 2 },	/* 1400 MHz */
-	{ 0, 2 },	/* 1300 MHz */
-	{ 0, 2 },	/* 1200 MHz */
-	{ 0, 2 },	/* 1100 MHz */
-	{ 0, 2 },	/* 1000 MHz */
-	{ 0, 2 },	/* 900 MHz */
-	{ 0, 2 },	/* 800 MHz */
-	{ 0, 2 },	/* 700 MHz */
-	{ 0, 2 },	/* 600 MHz */
-	{ 0, 2 },	/* 500 MHz */
-	{ 0, 2 },	/* 400 MHz */
-	{ 0, 2 },	/* 300 MHz */
-	{ 0, 2 },	/* 200 MHz */
-};
-
 static unsigned int exynos5_apll_pms_table[CPUFREQ_LEVEL_END] = {
 	((425 << 16) | (6 << 8) | 0),	/* 1700 MHz */
 	((200 << 16) | (3 << 8) | 0),	/* 1600 MHz */
@@ -135,14 +112,6 @@ static void set_clkdiv(unsigned int div_index)
 	__raw_writel(tmp, EXYNOS5_CLKDIV_CPU0);
 
 	while (__raw_readl(EXYNOS5_CLKDIV_STATCPU0) & 0x11111111)
-		cpu_relax();
-
-	/* Change Divider - CPU1 */
-	tmp = exynos5250_clkdiv_table[div_index].clkdiv1;
-
-	__raw_writel(tmp, EXYNOS5_CLKDIV_CPU1);
-
-	while (__raw_readl(EXYNOS5_CLKDIV_STATCPU1) & 0x11)
 		cpu_relax();
 }
 
@@ -294,15 +263,6 @@ int exynos5250_cpufreq_init(struct exynos_dvfs_info *info)
 			(clkdiv_cpu0_5250[i][7] << 28));
 
 		exynos5250_clkdiv_table[i].clkdiv = tmp;
-
-		tmp = __raw_readl(EXYNOS5_CLKDIV_CPU1);
-
-		tmp &= ~((0x7 << 0) | (0x7 << 4));
-
-		tmp |= ((clkdiv_cpu1_5250[i][0] << 0) |
-			(clkdiv_cpu1_5250[i][1] << 4));
-
-		exynos5250_clkdiv_table[i].clkdiv1 = tmp;
 	}
 
 	info->mpll_freq_khz = rate;

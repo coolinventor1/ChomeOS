@@ -273,6 +273,8 @@ static void mixer_vsync_set_update(struct mixer_context *ctx, bool enable)
 				VP_SHADOW_UPDATE_ENABLE : 0);
 }
 
+static int isFirstFramePassed, previousDXY;
+
 static void mixer_cfg_scan(struct mixer_context *ctx, u32 width, u32 height)
 {
 	struct mixer_resources *res = &ctx->mixer_res;
@@ -304,6 +306,36 @@ static void mixer_cfg_scan(struct mixer_context *ctx, u32 width, u32 height)
 	}
 
 	mixer_reg_writemask(res, MXR_CFG, val, MXR_CFG_SCAN_MASK);
+
+	if (width == 800 && height == 600) {
+		int currentDXY = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+		if (previousDXY != currentDXY) {
+			currentDXY += (0x20 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, currentDXY);
+			previousDXY = currentDXY;
+		}
+		mixer_reg_write(res, MXR_GRAPHIC0_DXY, (0x20 << 16));
+
+		if (!isFirstFramePassed) {
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x17);
+			isFirstFramePassed = 1;
+		}
+		else {
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x13);
+		}
+	} else {
+		isFirstFramePassed = 0;
+	}
+
+	if (width == 1440 && height == 900) {
+		int currentDXY = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+		if (previousDXY != currentDXY) {
+			currentDXY += (0xe0 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, currentDXY);
+			previousDXY = currentDXY;
+		}
+		mixer_reg_write(res, MXR_GRAPHIC0_DXY, (0xe0 << 16));
+	}
 }
 
 static void mixer_cfg_rgb_fmt(struct mixer_context *ctx, unsigned int height)

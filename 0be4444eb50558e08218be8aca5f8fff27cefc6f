@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//mgg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-24T17:07:34Z",
+      "side": 1,
+      "message": "MXR_GRP_DXY_DX(0x20) seems more appropriate than \u003c\u003c 16.\n\nYou\u0027re also assuming that the offset of layer 0 is 0,0 here. That\u0027s bad news if it ever changes.",
+      "revId": "0be4444eb50558e08218be8aca5f8fff27cefc6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//miI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 1
@@ -48,6 +65,24 @@
       "writtenOn": "2012-09-24T16:41:33Z",
       "side": 1,
       "message": "There are 2 problems with this code:\n\n1) It relies on us either page flipping or moving the cursor to run this code. If we\u0027re just blitting to the front buffer, this won\u0027t run.\n\n2) If you move the cursor at the same time as we page flip, or move it really fast, we\u0027ll end up calling this multiple times between vsyncs.",
+      "revId": "0be4444eb50558e08218be8aca5f8fff27cefc6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//mgA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-24T17:07:34Z",
+      "side": 1,
+      "message": "So I think the previousDXY global variable prevents bad things if we call this more than once between vsyncs, but that\u0027s pretty messy.",
+      "parentUuid": "AAAAPn//miI\u003d",
       "revId": "0be4444eb50558e08218be8aca5f8fff27cefc6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

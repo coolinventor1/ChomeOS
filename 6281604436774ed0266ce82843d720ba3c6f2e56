@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//lgE\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-25T20:50:38Z",
+      "side": 1,
+      "message": "I also noticed in pmu.c that we are keeping power to the L2 cache in suspend.  I assume we should change that as well to not power it.",
+      "parentUuid": "AAAAPn//xwY\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y1w\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1

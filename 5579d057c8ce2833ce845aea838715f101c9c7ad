@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//lTQ\u003d",
+        "filename": "sound/soc/codecs/max98095.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-25T22:57:38Z",
+      "side": 1,
+      "message": "Would be slightly happier if \u0027coef_set\u0027 was const, but that seems like a more major change here.",
+      "revId": "5579d057c8ce2833ce845aea838715f101c9c7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

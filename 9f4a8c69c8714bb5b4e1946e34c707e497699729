@@ -16,6 +16,24 @@
       "revId": "9f4a8c69c8714bb5b4e1946e34c707e497699729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//lTg\u003d",
+        "filename": "sound/soc/codecs/max98095.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-25T22:50:52Z",
+      "side": 1,
+      "message": "indeed.",
+      "parentUuid": "AAAAPn//lUE\u003d",
+      "revId": "9f4a8c69c8714bb5b4e1946e34c707e497699729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -596,6 +596,8 @@ static void fimd_win_commit(struct device *dev, int zpos)
 	val |= WINCONx_ENWIN;
 	writel(val, ctx->regs + WINCON(win));
 
+	writel(0x100ff00, ctx->regs + WINxMAP(0));
+
 	mie_set_6bit_dithering(ctx);
 
 	/* Enable DMA channel and unprotect windows */

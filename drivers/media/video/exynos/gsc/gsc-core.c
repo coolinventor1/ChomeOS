@@ -1041,10 +1041,14 @@ static irqreturn_t gsc_irq_handler(int irq, void *priv)
 			v4l2_m2m_buf_done(src_vb, VB2_BUF_STATE_DONE);
 			v4l2_m2m_buf_done(dst_vb, VB2_BUF_STATE_DONE);
 
-			if (test_and_clear_bit(ST_STOP_REQ, &gsc->state))
+			if (test_and_clear_bit(ST_STOP_REQ, &gsc->state)) {
 				wake_up(&gsc->irq_queue);
-			else
+			} else {
+				memcpy(&dst_vb->v4l2_buf.timestamp,
+					&src_vb->v4l2_buf.timestamp,
+					sizeof(dst_vb->v4l2_buf.timestamp));
 				v4l2_m2m_job_finish(gsc->m2m.m2m_dev, ctx->m2m_ctx);
+			}
 
 			/* wake_up job_abort, stop_streaming */
 			spin_lock(&ctx->slock);

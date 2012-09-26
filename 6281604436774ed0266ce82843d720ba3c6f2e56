@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPn//kqM\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/regs-pmu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T19:20:51Z",
+      "side": 1,
+      "message": "You mentioned this bit no longer exists - remove it from the .h?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kls\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T19:20:51Z",
+      "side": 1,
+      "message": "I noticed that this bit is set on boot and I can\u0027t figure out from where.  The documentation lists the default value as 0x10101010 but both are CORE0 and CORE1 are listed as 0x10111010 post-boot.\n\nI don\u0027t think this is a problem with the CL, I\u0027m just trying to understand what\u0027s happening and match things up with the documentation and getting a bit confused here.",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y2k\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -108,6 +142,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//kp8\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T19:20:51Z",
+      "side": 1,
+      "message": "Have we been provided with this updated documentation?",
+      "parentUuid": "AAAAPn//x1E\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kl8\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T19:20:51Z",
+      "side": 1,
+      "message": "Should this be setting to true or restoring the previous value?\n\nAnd does this setting have any meaning outside of suspend/resume?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y2I\u003d",
         "filename": "arch/arm/mach-exynos/pmu.c",
         "patchSetId": 1
@@ -172,6 +241,24 @@
       "side": 1,
       "message": "This bit decide whether the PMU delays assertion of reset of ARM_CORE until power is re-supplied or not. \"0x1 \u003d Delayed reset assertion 0x0 \u003d Normal reset assertion\".",
       "parentUuid": "AAAAPn//y2A\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kqE\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T19:20:51Z",
+      "side": 1,
+      "message": "Which specific signal is being asserted here and what impact does it have?  I want to make sure this doesn\u0027t affect the timing of any external signals (specifically tpm reset) that we\u0027re depending on.",
+      "parentUuid": "AAAAPn//x00\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

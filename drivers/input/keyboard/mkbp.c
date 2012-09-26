@@ -236,9 +236,23 @@ static int mkbp_work(struct notifier_block *nb,
 		     unsigned long state, void *_notify)
 {
 	int ret;
+	unsigned int latency;
+	unsigned int irq_jiffies;
 	struct mkbp_device *mkbp_dev = container_of(nb, struct mkbp_device,
 						    notifier);
 	uint8_t kb_state[MKBP_NUM_COLS];
+
+	irq_jiffies = mkbp_dev->ec->latest_irq_jiffies;
+
+	/* Skip if jiffies wrapped around */
+	if (jiffies > irq_jiffies) {
+		latency = jiffies - irq_jiffies;
+		if (latency > mkbp_dev->ec->worst_latency_jiffies) {
+			dev_info(mkbp_dev->dev,
+				 "kbd worst latency: %d jiffies\n", latency);
+		}
+		mkbp_dev->ec->worst_latency_jiffies = latency;
+	}
 
 	ret = mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE,
 					 kb_state, MKBP_NUM_COLS);

@@ -296,6 +296,8 @@ static int cros_ec_suspend(struct device *dev)
 {
 	struct chromeos_ec_device *ec = to_ec_dev(dev);
 
+	ec->latest_irq_jiffies = jiffies;
+
 	if (device_may_wakeup(dev))
 		ec->wake_enabled = !enable_irq_wake(ec->irq);
 

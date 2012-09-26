@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//kwU\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-26T18:13:03Z",
+      "side": 1,
+      "message": "nit: how is this change related to the rest in this patch?",
+      "revId": "a13246fd04ba5dd67b33b22770df5d506367fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kvQ\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-26T18:13:03Z",
+      "side": 1,
+      "message": "Why was this segment moved?",
+      "revId": "a13246fd04ba5dd67b33b22770df5d506367fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

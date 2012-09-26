@@ -205,6 +205,14 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
+static irqreturn_t ec_isr(int irq, void *dev_id)
+{
+	struct chromeos_ec_device *ec = dev_id;
+	/* Record current jiffies for debugging */
+	ec->latest_irq_jiffies = jiffies;
+	return IRQ_WAKE_THREAD;
+}
+
 static int __devinit check_protocol_version(struct chromeos_ec_device *ec)
 {
 	int ret;
@@ -263,7 +271,7 @@ static int __devinit cros_ec_probe(struct i2c_client *client,
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
 
-	err = request_threaded_irq(ec_dev->irq, NULL, ec_irq_thread,
+	err = request_threaded_irq(ec_dev->irq, ec_isr, ec_irq_thread,
 				   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
 				   "chromeos-ec", ec_dev);
 	if (err) {

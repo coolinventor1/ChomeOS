@@ -36,11 +36,18 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 
+#ifdef DEBUG
+#define mkbp_debug 1
+#else
+#define mkbp_debug 0
+#endif
+
 struct mkbp_device {
 	struct device *dev;
 	struct input_dev *idev;
 	struct chromeos_ec_device *ec;
 	struct notifier_block notifier;
+	unsigned int worst_latency_jiffies;
 };
 
 
@@ -197,10 +204,11 @@ static void mkbp_process(struct mkbp_device *mkbp_dev,
 	for (col = 0; col < MKBP_NUM_COLS; col++) {
 		for (row = 0; row < MKBP_NUM_ROWS; row++) {
 			new_state = kb_state[col] & (1 << row);
-			if (!!new_state != mkbp_old_state[row][col]) {
-			  dev_dbg(mkbp_dev->dev,
-				  "changed: [r%d c%d]: byte %02x\n",
-				  row, col, new_state);
+			if ((new_state && !mkbp_old_state[row][col]) ||
+			    (!new_state && mkbp_old_state[row][col])) {
+				dev_dbg(mkbp_dev->dev,
+					"changed: [r%d c%d]: byte %02x\n",
+					row, col, new_state);
 			}
 			if (new_state && !mkbp_old_state[row][col]) {
 				/* key press */
@@ -232,13 +240,69 @@ static void mkbp_close(struct input_dev *dev)
 					   &mkbp_dev->notifier);
 }
 
+static inline void mkbp_log_event(struct mkbp_device *mkbp_dev, int latency)
+{
+	static int count;
+	static uint32_t histogram[16];
+	uint8_t histogram_index;
+	unsigned int clipped_latency;
+	int msb1;		/* ms bit + 1, or zero */
+
+	if (unlikely(latency > mkbp_dev->worst_latency_jiffies))
+		mkbp_dev->worst_latency_jiffies = latency;
+
+	/* Update histogram */
+	clipped_latency = latency > 255 ? 255 : latency;
+	/* Compute histogram slot.  Use two linear slots for each power of 2 */
+	msb1 = 32 - __builtin_clz(clipped_latency);
+	if (msb1 < 3)
+		histogram_index = clipped_latency;
+	else {
+		/* Add the second most significant bit */
+		histogram_index = msb1 * 2 +
+			((clipped_latency & (1 << (msb1 - 2))) > 0);
+	}
+	histogram[histogram_index]++;
+	/* Print histogram every so many events.  To use this in production,
+	 * use 8000 events (10 minutes of active typing, assuming 40 words per
+	 * minute, 5 characters per word, and 2 key events (down/up) per
+	 * character.)
+	 */
+	if (unlikely(++count > 100)) {
+		uint32_t *h = histogram;
+		count = 0;
+		dev_info(mkbp_dev->dev,
+			 "worst latency: %u jiffies\n",
+			 mkbp_dev->worst_latency_jiffies);
+		dev_info(mkbp_dev->dev,
+			 "histogram: %d %d %d %d %d %d %d %d\n",
+			 h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+		h += 8;
+		dev_info(mkbp_dev->dev,
+			 "histogram: %d %d %d %d %d %d %d %d\n",
+			 h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+	}
+}
+
 static int mkbp_work(struct notifier_block *nb,
 		     unsigned long state, void *_notify)
 {
 	int ret;
+	unsigned long irq_jiffies;
 	struct mkbp_device *mkbp_dev = container_of(nb, struct mkbp_device,
 						    notifier);
 	uint8_t kb_state[MKBP_NUM_COLS];
+
+	irq_jiffies = mkbp_dev->ec->latest_irq_jiffies;
+
+	/* Skip sampling if jiffies wrapped around. */
+	if (mkbp_debug && likely(jiffies > irq_jiffies)) {
+		/* We expect the compiler to remove dead code (when mkbp_debug
+		 * --> 0) but we prefer this to #ifdef DEBUG so it gets
+		 * syntax-checked and doesn't bitrot as quickly.
+		 */
+		mkbp_log_event(mkbp_dev, jiffies - irq_jiffies);
+	}
 
 	ret = mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE,
 					 kb_state, MKBP_NUM_COLS);

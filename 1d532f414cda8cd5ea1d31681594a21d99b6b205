@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAP3///4Y\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "please alphabetize",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///34\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "The enum is completely internal to this module.  There doesn\u0027t seem to be much point to this indirection. Just define 8 wrapper functions, like this:\n\nelan_hid_descr()\nelan_hid_wakeup()\nelan_hid_reset()\n...\n\neach should call either an elan_i2c_read_cmd() or elan_i2c_write_cmd() helper function.  It is unfortunate that the read commands require a two byte \"command index\", otherwise you could just use the normal i2c_smbus_read_i2c_block_data()",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///38\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "It is quite non-obvious that you are always setting up msg[1], but not using it for half of the commands.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///30\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "just return 0 on success, otherwise you require the caller to know whether the \u0027success\u0027 value should be 1 or 2... which just isn\u0027t pretty.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3c\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "return a real ERRNO here and elsewhere... probably you want to just return whatever error elan_i2c_command returned.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3w\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "NO! You can\u0027t just sleep for 500 msec in a driver probe().  This must be moved to some async handler.\n\nSetup an async handler here, and exit the probe.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3o\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "what?  Why is there a naked i2c read here?\n\nAt least add a comment.\n\nBesides, this looks like you just reset the device, and are going to look to see if it has resumed and is capable of processing commands.\n\nEither 500ms is much longer than is actually needed, and you just chose it to be super safe, and therefore you always expect the device to be ready.  Or, you run the risk here of being a little too fast, and checking too soon.\n\nIn either case, this should not be a blind open loop delay.  I recommend a much faster poll with a timeout so you can minimize the delay, while not overloading the system.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3U\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure, but usually I see \"u8\" not uint8_t in kernel drivers.",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3k\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "no space before \u0027;\u0027",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3Q\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "major / minor don\u0027t mean x / y.\n\nmajor should be the larger one, and whether it is x or y should be sent as the orientation.  Can these fields be negative?\n\nDo you have a documentation for the protocol?  Is this part of I2C-HID?",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3Y\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "Move these outside the if (), and invert the case to remove a level of indenting:\n\n  input_mt_slot(input, i):\n  input_mt_report_slot_state(input, MT_TOOL_FINGER, finger_on);\n  if (!finger_on)\n    continue;\n\n  pos_x \u003d\n  ...",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3E\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "Please try to use lib/crc8.c",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///3A\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "check for errors...",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///24\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "I sure hope buf_recv[0] / [1] are never 1...",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///28\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "check for -ENOMEM...",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///20\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-27T13:53:56Z",
+      "side": 1,
+      "message": "disable_irq_wake()",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

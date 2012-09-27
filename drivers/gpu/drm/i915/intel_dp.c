@@ -482,6 +482,7 @@ intel_dp_aux_native_write(struct intel_dp *intel_dp,
 	uint8_t	msg[20];
 	int msg_bytes;
 	uint8_t	ack;
+	int try;
 
 	intel_dp_check_edp(intel_dp);
 	if (send_bytes > 16)
@@ -492,7 +493,7 @@ intel_dp_aux_native_write(struct intel_dp *intel_dp,
 	msg[3] = send_bytes - 1;
 	memcpy(&msg[4], send, send_bytes);
 	msg_bytes = send_bytes + 4;
-	for (;;) {
+	for (try = 0; try < 10; try++) {
 		ret = intel_dp_aux_ch(intel_dp, msg, msg_bytes, &ack, 1);
 		if (ret < 0)
 			return ret;
@@ -502,6 +503,10 @@ intel_dp_aux_native_write(struct intel_dp *intel_dp,
 			udelay(100);
 		else
 			return -EIO;
+	}
+	if (try == 10) {
+		DRM_ERROR("too many retries, giving up\n");
+		return -EREMOTEIO;
 	}
 	return send_bytes;
 }
@@ -524,6 +529,7 @@ intel_dp_aux_native_read(struct intel_dp *intel_dp,
 	uint8_t reply[20];
 	int reply_bytes;
 	uint8_t ack;
+	int try;
 	int ret;
 
 	intel_dp_check_edp(intel_dp);
@@ -535,7 +541,7 @@ intel_dp_aux_native_read(struct intel_dp *intel_dp,
 	msg_bytes = 4;
 	reply_bytes = recv_bytes + 1;
 
-	for (;;) {
+	for (try = 0; try < 10; try++) {
 		ret = intel_dp_aux_ch(intel_dp, msg, msg_bytes,
 				      reply, reply_bytes);
 		if (ret == 0)
@@ -552,6 +558,9 @@ intel_dp_aux_native_read(struct intel_dp *intel_dp,
 		else
 			return -EIO;
 	}
+
+	DRM_ERROR("too many retries, giving up\n");
+	return -EREMOTEIO;
 }
 
 static int

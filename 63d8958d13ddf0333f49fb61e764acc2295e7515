@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAP3///is\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-27T22:42:00Z",
+      "side": 1,
+      "message": "Pad configuration looks incorrect.\nShould be:\n\u003c\u0026gpf0 2 4 3 0\u003e,\n\u003c\u0026gpe0 4 4 3 0\u003e,\n\u003c\u0026gpe0 5 4 3 0\u003e;",
+      "revId": "63d8958d13ddf0333f49fb61e764acc2295e7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///iQ\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-27T22:42:00Z",
+      "side": 1,
+      "message": "This is a magic number to me.\nCan you explain it?",
+      "revId": "63d8958d13ddf0333f49fb61e764acc2295e7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

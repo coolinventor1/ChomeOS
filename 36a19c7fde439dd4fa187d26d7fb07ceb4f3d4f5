@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAP3///lE\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-27T21:43:18Z",
+      "side": 1,
+      "message": "Perhaps sometime in the near future we may use the continuous modes as well as the one shot mode. It may make sense to explicitly power down the device with a write of b000 to the operational mode bits.",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///lA\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-27T21:43:18Z",
+      "side": 1,
+      "message": "This will reinit the chip and clear the chip regcache. Would it make more sense to restore the values from the regcache?\n\nIn practice, there doesn\u0027t seem to be any immediate harm to starting fresh on resume, so i would be OK with doing it this way.",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///k0\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-27T21:43:18Z",
+      "side": 1,
+      "message": "You can move this out of the #ifdef block. It\u0027s safe to use SIMPLE_DEV_PM_OPS with function identifiers inside the #ifdef block.",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///k4\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-27T21:43:18Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need these  special defines here. SIMPLE_DEV_PM_OPS should already handle the case where CONFIG_PM_SLEEP is not set.",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///kw\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-27T21:43:18Z",
+      "side": 1,
+      "message": "\u0026isl29018_pm_ops",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

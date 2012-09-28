@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH///iI\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-28T15:42:30Z",
+      "side": 1,
+      "message": "I\u0027m confused then - we\u0027re marking not to use L2 cache yet we\u0027re leaving it powered on?  Am I misunderstanding something here - it seems we should either use it and keep powered on, or not use it and power it off.",
+      "parentUuid": "AAAAP3///44\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y1w\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -367,6 +385,24 @@
       "side": 1,
       "message": "The signal in question is the wake-up reset and we are waiting for power stabilization.",
       "parentUuid": "AAAAPn//kqE\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///iE\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-28T15:42:30Z",
+      "side": 1,
+      "message": "Does this affect the XnRSTOUT external signal at all?",
+      "parentUuid": "AAAAQH///xg\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -110,6 +110,18 @@ static struct attribute_group psmouse_attribute_group = {
  */
 static DEFINE_MUTEX(psmouse_mutex);
 
+/* Allow a psmouse device driver to lock the device */
+int psmouse_lock_interruptible(struct psmouse *psmouse)
+{
+	return mutex_lock_interruptible(&psmouse_mutex);
+}
+
+/* Allow a psmouse device driver to lock the device */
+void psmouse_unlock(struct psmouse *psmouse)
+{
+	mutex_unlock(&psmouse_mutex);
+}
+
 static struct workqueue_struct *kpsmoused_wq;
 
 struct psmouse_protocol {

@@ -101,6 +101,10 @@ static void exynos_pm_prepare(void)
 {
 	unsigned int tmp;
 
+	tmp = __raw_readl(S5P_ARM_L2_0_OPTION);
+	tmp &= ~EXYNOS5_OPTION_USE_RETENTION;
+	__raw_writel(tmp, S5P_ARM_L2_0_OPTION);
+
 	s3c_pm_do_save(exynos_core_save, ARRAY_SIZE(exynos_core_save));
 
 	if (!soc_is_exynos5250()) {

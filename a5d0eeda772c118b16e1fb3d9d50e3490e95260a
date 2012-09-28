@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH///gw\u003d",
+        "filename": "sound/soc/samsung/daisy_max98095.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-28T16:05:07Z",
+      "side": 1,
+      "message": "Would it make sense to have the ASoC core do the repoll of any jacks on resume instead of doing it in the driver?",
+      "revId": "a5d0eeda772c118b16e1fb3d9d50e3490e95260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

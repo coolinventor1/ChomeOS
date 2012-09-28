@@ -790,6 +790,14 @@ struct platform_device s3c_device_adc_ntc_thermistor3 = {
 	},
 };
 
+struct platform_device s3c_device_adc_daisy_id = {
+	.name			= "daisy-id",
+	.id			= 4,
+	.dev			= {
+		.platform_data = NULL,
+	},
+};
+
 /*
  * The following lookup table is used to override device names when devices
  * are registered from device tree. This is temporarily added to enable
@@ -930,6 +938,8 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&s3c_device_adc_ntc_thermistor1,
 	&s3c_device_adc_ntc_thermistor2,
 	&s3c_device_adc_ntc_thermistor3,
+	&s3c_device_adc_daisy_id,
+
 #ifdef CONFIG_BUSFREQ_OPP
 	&exynos5_busfreq,
 #endif

@@ -16,6 +16,24 @@
       "revId": "013aa0a21f868bde324363da8c920e3b8cef061f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///Mk\u003d",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2012-09-28T19:33:56Z",
+      "side": 1,
+      "message": "I wanted to take this out of the IRQ path, but I\u0027d also like to avoid touching the destination buffer at all if the op fails for whatever reason, and as far as I can tell, we don\u0027t have a job-finished callback out of this path.  Do you think it\u0027s worth trying to not-touch the destination buffer like this?",
+      "parentUuid": "AAAAQH///M4\u003d",
+      "revId": "013aa0a21f868bde324363da8c920e3b8cef061f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

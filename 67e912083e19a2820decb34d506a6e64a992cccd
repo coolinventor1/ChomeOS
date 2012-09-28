@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH///W8\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-28T17:51:36Z",
+      "side": 1,
+      "message": "That won\u0027t interact properly with the adaptive backlight stuff, which will still generate values outside of the discrete range we need.\n\nA simpler and more robust solution is instead to clamp the current level in this function to the closest working level.",
+      "revId": "67e912083e19a2820decb34d506a6e64a992cccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

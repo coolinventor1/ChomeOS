@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH///jc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-28T14:41:26Z",
+      "side": 1,
+      "message": "CHROMIUM: config: is the prefix we _always_ use on config changes.",
+      "revId": "bc0b49e08b2a59248784d87b57ab063449a1b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///jg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-28T14:41:26Z",
+      "side": 1,
+      "message": "Inadequate testing statement. Which automated testcase should the test team run to determine if this patch is good or bad?",
+      "revId": "bc0b49e08b2a59248784d87b57ab063449a1b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

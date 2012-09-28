@@ -16,6 +16,24 @@
       "revId": "a5d0eeda772c118b16e1fb3d9d50e3490e95260a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///ds\u003d",
+        "filename": "sound/soc/samsung/daisy_max98095.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-28T16:43:43Z",
+      "side": 1,
+      "message": "yes, but the core doesn\u0027t keep a list, jacks are owned by the driver.  It is annoying since every driver will have to do this.",
+      "parentUuid": "AAAAQH///gw\u003d",
+      "revId": "a5d0eeda772c118b16e1fb3d9d50e3490e95260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "67e912083e19a2820decb34d506a6e64a992cccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///C8\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-09-28T23:11:33Z",
+      "side": 1,
+      "message": "Agreed, but it would still expose the full PCH PWM scale through sysfs.  One problem with that is: backlight controller in power manager could take a step that does not translate to an actual change in brightness on the 8-bit converter scale.\n\nThat said, it might be possible to implement something in backlight controller to make sure it does change the brightness.",
+      "parentUuid": "AAAAQH///W8\u003d",
+      "revId": "67e912083e19a2820decb34d506a6e64a992cccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

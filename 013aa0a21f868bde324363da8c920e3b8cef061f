@@ -34,6 +34,24 @@
       "revId": "013aa0a21f868bde324363da8c920e3b8cef061f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///Lo\u003d",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-09-28T19:49:47Z",
+      "side": 1,
+      "message": "If the op fails, the irq will not come at all afair. And that only happens on catastrophic hardware failure. In any case though, we are not worried about touching the destination buffer at all.",
+      "parentUuid": "AAAAQH///Mk\u003d",
+      "revId": "013aa0a21f868bde324363da8c920e3b8cef061f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

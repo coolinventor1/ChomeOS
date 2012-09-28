@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAP3///48\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/regs-pmu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//kqM\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//kls\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-26T19:20:51Z",
       "side": 1,
       "message": "I noticed that this bit is set on boot and I can\u0027t figure out from where.  The documentation lists the default value as 0x10101010 but both are CORE0 and CORE1 are listed as 0x10111010 post-boot.\n\nI don\u0027t think this is a problem with the CL, I\u0027m just trying to understand what\u0027s happening and match things up with the documentation and getting a bit confused here.",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///4s\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "I\u0027ll check a little, either the u-boot or the pmu.c/common.c in kernel.",
+      "parentUuid": "AAAAPn//kls\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAP3///44\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "I did this based on the comment in the UM which said not to set it in sleep mode. H/w team has recommended L2 cache to be powered.",
+      "parentUuid": "AAAAPn//lgE\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//y1w\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -160,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAP3///40\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "No, not yet. We don\u0027t have these bits explained in the latest manual. Would the UM of the other SoC with same PMU that I mentioned earlier be acceptable?",
+      "parentUuid": "AAAAPn//kp8\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//kl8\u003d",
         "filename": "arch/arm/mach-exynos/pm.c",
         "patchSetId": 1
@@ -171,6 +243,24 @@
       "writtenOn": "2012-09-26T19:20:51Z",
       "side": 1,
       "message": "Should this be setting to true or restoring the previous value?\n\nAnd does this setting have any meaning outside of suspend/resume?",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///4w\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "We enable the USE_DELAYED_RESET_ASSERTION feature at init and after resume.",
+      "parentUuid": "AAAAPn//kl8\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -259,6 +349,24 @@
       "side": 1,
       "message": "Which specific signal is being asserted here and what impact does it have?  I want to make sure this doesn\u0027t affect the timing of any external signals (specifically tpm reset) that we\u0027re depending on.",
       "parentUuid": "AAAAPn//x00\u003d",
+      "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///xg\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-09-28T10:39:56Z",
+      "side": 1,
+      "message": "The signal in question is the wake-up reset and we are waiting for power stabilization.",
+      "parentUuid": "AAAAPn//kqE\u003d",
       "revId": "6281604436774ed0266ce82843d720ba3c6f2e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

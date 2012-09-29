@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//+2A\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-29T04:37:36Z",
+      "side": 1,
+      "message": "We could put the last 3 in the function clamp_to_virtual scale, they don\u0027t need to be global now.",
+      "revId": "e12f6a02bd66ea05c1ed6b814e16fe8ab2440b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//+18\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-29T04:37:36Z",
+      "side": 1,
+      "message": "So it seems like 1024 will come out at 1026 with that, is that what we want?",
+      "revId": "e12f6a02bd66ea05c1ed6b814e16fe8ab2440b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

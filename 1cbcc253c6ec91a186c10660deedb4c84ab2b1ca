@@ -16,6 +16,24 @@
       "revId": "1cbcc253c6ec91a186c10660deedb4c84ab2b1ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//+4M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-09-29T02:40:22Z",
+      "side": 1,
+      "message": "Since flip_in_flight \u003d\u003d 0, I know that exynos_crtc-\u003eevent was NULL so no leak of an earlier exynos_crtc-\u003eevent is possible. I could add a BUG_ON as a double-check.\n\nI set event \u003d NULL, only after setting exynos_crtc-\u003eevent. In the code below I send a flip complete if exynos_crtc-\u003eevent is set. So the passed in event cannot be lost since we send a flip complete (with the event) any time we assign event to NULL.",
+      "parentUuid": "AAAAQH//+7w\u003d",
+      "revId": "1cbcc253c6ec91a186c10660deedb4c84ab2b1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

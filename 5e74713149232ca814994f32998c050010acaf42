@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//+8Q\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-29T00:49:33Z",
+      "side": 1,
+      "message": "Actually, neither pm_runtime_enable() or pm_runtime_disable() need to be bracketed by #ifdef CONFIG_PM_RUNTIME. If the config isn\u0027t turned on, both enable and disable are empty functions.\n\nhttp://lxr.linux.no/#linux+v3.5.4/include/linux/pm_runtime.h#L125\n\nIt just happened that in the course of refactoring some of the code in probe, all of the runtime lines got moved to cyapa_start_runtime, which i stubbed out because i don\u0027t want the sysfs group merged in that case.",
+      "parentUuid": "AAAAQH///HM\u003d",
+      "revId": "5e74713149232ca814994f32998c050010acaf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH///Gc\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-28T22:05:08Z",
       "side": 1,
       "message": "Maybe it is better to set cyapa-\u003einput to NULL after this. Otherwise before you remove the debugfs, the debugfs fops\nmay still access the cyapa-\u003einput, which might be benign for now, but it is just better to be safe. \nOr move the unregister after the removal of debugfs.",
+      "revId": "5e74713149232ca814994f32998c050010acaf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//+8M\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-09-29T00:49:33Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in a subsequent CL.",
+      "parentUuid": "AAAAQH///Gc\u003d",
       "revId": "5e74713149232ca814994f32998c050010acaf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

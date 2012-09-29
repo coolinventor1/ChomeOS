@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//+7w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-29T01:13:12Z",
+      "side": 1,
+      "message": "So if here you set event to NULL, and then return from the function fine, I think you leak the event right?",
+      "revId": "1cbcc253c6ec91a186c10660deedb4c84ab2b1ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -331,9 +331,20 @@ EXPORT_SYMBOL_GPL(s3c_adc_release);
 static irqreturn_t s3c_adc_irq(int irq, void *pw)
 {
 	struct adc_device *adc = pw;
-	struct s3c_adc_client *client = adc->cur;
+	struct s3c_adc_client *client;
 	enum s3c_cpu_type cpu = adc->cpu;
 	unsigned data0, data1 = 0;
+	struct s3c_adc_client *client_copy;
+	wait_queue_head_t     *wait_copy;
+
+	client_copy = adc->cur;
+	wait_copy = client_copy->wait;
+
+	smp_rmb();
+
+	client = adc->cur;
+
+	BUG_ON ((client != client_copy) || (client->wait != wait_copy));
 
 	if (!client) {
 		dev_warn(&adc->pdev->dev, "%s: no adc pending\n", __func__);

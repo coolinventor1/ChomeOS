@@ -974,7 +974,7 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		ret = PTR_ERR(ctx->lcd_clk);
 		goto err_clk;
 	}
-
+	printk("sclk_fimd=%u\n", clk_get_rate(ctx->lcd_clk));
 	clk_put(clk_parent);
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);

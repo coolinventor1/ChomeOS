@@ -93,6 +93,9 @@ struct mixer_context {
 	struct mixer_resources	mixer_res;
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
 	unsigned long event_flags;
+
+	bool			is_first_frame_passed;
+	int			previous_dxy;
 };
 
 /* event flags used  */
@@ -304,6 +307,42 @@ static void mixer_cfg_scan(struct mixer_context *ctx, u32 width, u32 height)
 	}
 
 	mixer_reg_writemask(res, MXR_CFG, val, MXR_CFG_SCAN_MASK);
+
+	/*
+	 * Below implementation is for workaround 3 and 4 which are needed
+	 * for 1440x900 and 800x600 resolution modes support.
+	 */
+	if (width == 800 && height == 600) {
+		int current_dxy = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+
+		if (ctx->previous_dxy != current_dxy) {
+			current_dxy += (0x20 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, current_dxy);
+			ctx->previous_dxy = current_dxy;
+		}
+		mixer_reg_write(res, MXR_GRAPHIC0_DXY, MXR_GRP_DXY_DX(0x20));
+
+		if (!ctx->is_first_frame_passed) {
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x17);
+			ctx->is_first_frame_passed = 1;
+		}
+		else {
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x13);
+		}
+	} else {
+		ctx->is_first_frame_passed = 0;
+	}
+
+	if (width == 1440 && height == 900) {
+		int current_dxy = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+
+		if (ctx->previous_dxy != current_dxy) {
+			current_dxy += (0xe0 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, current_dxy);
+			ctx->previous_dxy = current_dxy;
+		}
+	mixer_reg_write(res, MXR_GRAPHIC0_DXY, MXR_GRP_DXY_DX(0xe0));
+	}
 }
 
 static void mixer_cfg_rgb_fmt(struct mixer_context *ctx, unsigned int height)

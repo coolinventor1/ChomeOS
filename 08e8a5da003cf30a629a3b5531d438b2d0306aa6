@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//+Qc\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1001925
+      },
+      "writtenOn": "2012-10-02T07:45:39Z",
+      "side": 1,
+      "message": "I think we cannot do this because hda_codec only has a pointer to spec, not embed spec directly.",
+      "parentUuid": "AAAAQH///bI\u003d",
+      "revId": "08e8a5da003cf30a629a3b5531d438b2d0306aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH///ZY\u003d",
         "filename": "sound/pci/hda/patch_ca0132.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-02T03:46:57Z",
       "side": 1,
       "message": "Can you put this in a separate change?  it\u0027s more likely to be able to go upstream than the fix for the quirk with the TI chip (specific to our board).  Also a one-line comment about it would help here.",
+      "revId": "08e8a5da003cf30a629a3b5531d438b2d0306aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//+QY\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4347,
+      "author": {
+        "id": 1001925
+      },
+      "writtenOn": "2012-10-02T07:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQH///ZY\u003d",
       "revId": "08e8a5da003cf30a629a3b5531d438b2d0306aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

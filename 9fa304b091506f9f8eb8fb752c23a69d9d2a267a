@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//9tQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-02T23:05:26Z",
+      "side": 1,
+      "message": "Note: there should be a dash in here:\n\nchrome-os-partner:14467",
+      "revId": "9fa304b091506f9f8eb8fb752c23a69d9d2a267a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

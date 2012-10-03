@@ -121,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//9ho\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-03T02:03:56Z",
+      "side": 1,
+      "message": "What is the point of this read if you don\u0027t ever use the received buf?",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAP3///3U\u003d",
         "filename": "drivers/input/mouse/elan_i2c.c",
         "patchSetId": 1
@@ -251,6 +268,23 @@
       "writtenOn": "2012-09-27T13:53:56Z",
       "side": 1,
       "message": "check for -ENOMEM...",
+      "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//9h4\u003d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-03T02:03:56Z",
+      "side": 1,
+      "message": "You need to actually register the input device using:\n\n  input_register_device()",
       "revId": "1d532f414cda8cd5ea1d31681594a21d99b6b205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

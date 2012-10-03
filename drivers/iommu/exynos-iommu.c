@@ -27,6 +27,7 @@
 #include <linux/list.h>
 #include <linux/memblock.h>
 #include <linux/export.h>
+#include <linux/atomic.h>
 
 #include <asm/cacheflush.h>
 #include <asm/pgtable.h>
@@ -171,30 +172,31 @@ struct sysmmu_drvdata {
 	int nsfrs;
 	void __iomem **sfrbases;
 	struct clk *clk[2];
-	int activations;
+	atomic_t activations;
 	rwlock_t lock;
 	struct iommu_domain *domain;
 	sysmmu_fault_handler_t fault_handler;
 	unsigned long pgtable;
 };
 
-static bool set_sysmmu_active(struct sysmmu_drvdata *data)
+static void get_sysmmu(struct sysmmu_drvdata *data)
 {
-	/* return true if the System MMU was not active previously
-	   and it needs to be initialized */
-	return ++data->activations == 1;
+	atomic_inc(&data->activations);
 }
 
-static bool set_sysmmu_inactive(struct sysmmu_drvdata *data)
+static void put_sysmmu(struct sysmmu_drvdata *data)
 {
-	/* return true if the System MMU is needed to be disabled */
-	BUG_ON(data->activations < 1);
-	return --data->activations == 0;
+	atomic_dec(&data->activations);
 }
 
 static bool is_sysmmu_active(struct sysmmu_drvdata *data)
 {
-	return data->activations > 0;
+	return atomic_read(&data->activations) > 0;
+}
+
+static bool is_sysmmu_initialized(struct sysmmu_drvdata *data)
+{
+	return atomic_read(&data->activations) > 1;
 }
 
 static void sysmmu_block(void __iomem *sfrbase)
@@ -246,7 +248,9 @@ void exynos_sysmmu_set_prefbuf(struct device *dev,
 	BUG_ON((size1 > 0) && ((base1 + size1) <= base1));
 
 	read_lock_irqsave(&data->lock, flags);
-	if (!is_sysmmu_active(data))
+
+	get_sysmmu(data);
+	if (is_sysmmu_initialized(data))
 		goto finish;
 
 	for (i = 0; i < data->nsfrs; i++) {
@@ -273,6 +277,7 @@ void exynos_sysmmu_set_prefbuf(struct device *dev,
 			sysmmu_unblock(data->sfrbases[i]);
 		}
 	}
+
 finish:
 	read_unlock_irqrestore(&data->lock, flags);
 }
@@ -389,9 +394,6 @@ static bool __exynos_sysmmu_disable(struct sysmmu_drvdata *data)
 
 	write_lock_irqsave(&data->lock, flags);
 
-	if (!set_sysmmu_inactive(data))
-		goto finish;
-
 	for (i = 0; i < data->nsfrs; i++)
 		__raw_writel(CTRL_DISABLE, data->sfrbases[i] + REG_MMU_CTRL);
 
@@ -403,14 +405,15 @@ static bool __exynos_sysmmu_disable(struct sysmmu_drvdata *data)
 	disabled = true;
 	data->pgtable = 0;
 	data->domain = NULL;
-finish:
+
 	write_unlock_irqrestore(&data->lock, flags);
 
 	if (disabled)
 		dev_dbg(data->sysmmu, "(%s) Disabled\n", data->dbgname);
 	else
 		dev_dbg(data->sysmmu, "(%s) %d times left to be disabled\n",
-					data->dbgname, data->activations);
+					data->dbgname,
+					atomic_read(&data->activations));
 
 	return disabled;
 }
@@ -465,10 +468,11 @@ int exynos_sysmmu_enable(struct sysmmu_drvdata *data, unsigned long pgtable,
 {
 	BUG_ON(!memblock_is_memory(pgtable));
 
-	if (!set_sysmmu_active(data)) {
+	get_sysmmu(data);
+	if (is_sysmmu_initialized(data)) {
 		dev_dbg(data->sysmmu, "(%s) Already enabled\n", data->dbgname);
 		if (WARN_ON(pgtable != data->pgtable)) {
-			set_sysmmu_inactive(data);
+			put_sysmmu(data);
 			return -EBUSY;
 		}
 		return 1;
@@ -484,7 +488,11 @@ bool exynos_sysmmu_disable(struct device *dev)
 	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
 	bool disabled;
 
-	disabled = __exynos_sysmmu_disable(data);
+
+	if (is_sysmmu_active(data)) {
+		put_sysmmu(data);
+		disabled = __exynos_sysmmu_disable(data);
+	}
 	pm_runtime_put(data->sysmmu);
 
 	return disabled;
@@ -557,6 +565,7 @@ static int exynos_sysmmu_probe(struct platform_device *pdev)
 		goto err_init;
 	}
 
+	atomic_set(&data->activations, 0);
 	data->nsfrs = pdev->num_resources / 2;
 	data->sfrbases = kmalloc(sizeof(*data->sfrbases) * data->nsfrs,
 								GFP_KERNEL);
@@ -860,7 +869,7 @@ static void exynos_iommu_detach_device(struct iommu_domain *domain,
 	if (!found)
 		goto finish;
 
-	if (__exynos_sysmmu_disable(data)) {
+	if (exynos_sysmmu_disable(data)) {
 		dev_dbg(dev, "%s: Detached IOMMU with pgtable %#lx\n",
 					__func__, __pa(priv->pgtable));
 		list_del(&data->node);

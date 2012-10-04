@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//7+Q\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-04T18:36:39Z",
+      "side": 1,
+      "message": "This sounds like a change more appropriate for when the driver really does support continuous modes.  I think we should leave this as is for now.",
+      "parentUuid": "AAAAP3///lE\u003d",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAP3///lA\u003d",
         "filename": "drivers/staging/iio/light/isl29018.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-27T21:43:18Z",
       "side": 1,
       "message": "This will reinit the chip and clear the chip regcache. Would it make more sense to restore the values from the regcache?\n\nIn practice, there doesn\u0027t seem to be any immediate harm to starting fresh on resume, so i would be OK with doing it this way.",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//76Y\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-04T18:36:39Z",
+      "side": 1,
+      "message": "I think it is safer to go through chip_init.  On resume, we are presumably dealing with a freshly turned on chip.  That is exactly what chip_init is dealing with at probe-time, too.  The reg cache gets reassembled in chip_init, and the post-probe customizations to range and resolution are included.",
+      "parentUuid": "AAAAP3///lA\u003d",
       "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//77s\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-04T18:36:39Z",
+      "side": 1,
+      "message": "Leaving as is.\nMoving it out of the ifdef creates bloat in the no-PM_SLEEP case.",
+      "parentUuid": "AAAAP3///k0\u003d",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAP3///k4\u003d",
         "filename": "drivers/staging/iio/light/isl29018.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//77g\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-04T18:36:39Z",
+      "side": 1,
+      "message": "Really, I am just copying what I see in the tsl2563.c and tsl2583.c drivers.  And from what I see in pm.h, SIMPLE_DEV_PM_OPS will still allocate an empty struct dev_pm_ops in the no-PM_SLEEP case.",
+      "parentUuid": "AAAAP3///k4\u003d",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAP3///kw\u003d",
         "filename": "drivers/staging/iio/light/isl29018.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2012-09-27T21:43:18Z",
       "side": 1,
       "message": "\u0026isl29018_pm_ops",
+      "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//750\u003d",
+        "filename": "drivers/staging/iio/light/isl29018.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-04T18:36:39Z",
+      "side": 1,
+      "message": "Leaving as is.  In the no-PM_SLEEP case, no isl29018_pm_ops needs to be allocated.",
+      "parentUuid": "AAAAP3///kw\u003d",
       "revId": "36a19c7fde439dd4fa187d26d7fb07ceb4f3d4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

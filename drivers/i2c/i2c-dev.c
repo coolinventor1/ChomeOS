@@ -410,6 +410,11 @@ static noinline int i2cdev_ioctl_smbus(struct i2c_client *client,
 	return res;
 }
 
+#include <linux/clk.h>
+#include <linux/gpio.h>
+#include <linux/regulator/consumer.h>
+struct regulator *csi_reg;
+
 static long i2cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	struct i2c_client *client = file->private_data;
@@ -420,7 +425,188 @@ static long i2cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 
 	switch (cmd) {
 	case I2C_SLAVE:
+		/* HACK: FOR ENGINEERING ONLY!
+		use slave address >= 0x1000 to access regulators.
+		*/
+		if (arg > 0x1000) {
+			struct regulator *reg_dev;
+			char reg_id[32], *str_id;
+			int ret;
+
+			if (copy_from_user(reg_id,
+				(const char __user *)arg, sizeof(reg_id))) {
+				pr_err("%s: %d ERROR.\n", __func__, __LINE__);
+				return -EFAULT;
+			}
+			str_id = reg_id + sizeof(char) * 2;
+			switch (reg_id[0]) {
+			case 'g':	/* regulator_get */
+				reg_dev = regulator_get(NULL, str_id);
+				if (IS_ERR_OR_NULL(reg_dev)) {
+					pr_err("%s: error get regulator %s.\n",
+						__func__, str_id);
+					return PTR_ERR(reg_dev);
+				}
+				pr_info("reg_get: %s - %p\n", str_id, reg_dev);
+				memset(reg_id, 0, sizeof(reg_id));
+				memcpy(reg_id, &reg_dev,
+					sizeof(struct regulator *));
+				return copy_to_user((void __user *)arg,
+					reg_id, sizeof(reg_id));
+			default:
+				break;
+			}
+			memcpy((void *)&reg_dev, str_id,
+				sizeof(struct regulator *));
+			switch (reg_id[0]) {
+			case 'p':	/* regulator_put */
+				pr_info("reg_put: %lx\n",
+					(unsigned long)reg_dev);
+				regulator_put(reg_dev);
+				return 0;
+			case 'i':	/* regulator_is_enabled */
+				pr_info("reg_i: %lx\n", (unsigned long)reg_dev);
+				return regulator_is_enabled(reg_dev);
+			case 'e':	/* regulator_enable */
+				pr_info("reg_en: %lx\n",
+					(unsigned long)reg_dev);
+				ret = regulator_enable(reg_dev);
+				if (ret)
+					pr_err("%s: failed to enable %s",
+						__func__, str_id);
+				return ret;
+			case 'd':	/* regulator_disable */
+				pr_info("reg_dis: %lx\n",
+					(unsigned long)reg_dev);
+				ret = regulator_disable(reg_dev);
+				if (ret)
+					pr_err("%s: failed to disable %s",
+						__func__, str_id);
+				return ret;
+			case 'r':	/* regulator_get_drvdata */
+				pr_info("reg_data: %lx\n",
+					(unsigned long)reg_dev);
+				return copy_to_user(*(void __user **)str_id,
+					regulator_get_drvdata(reg_dev), 200);
+			default:
+				break;
+			}
+		}
+
 	case I2C_SLAVE_FORCE:
+		/* HACK: FOR ENGINEERING ONLY!
+		use slave address >= 0x80000000 to access gpios.
+		*/
+		if (arg & 0x80000000) {
+			int gpio_cmd = (arg & 0x00ff0000) >> 16;
+			int val = arg & 0xffff;
+			int gpio_val = (arg & 0x20000000) >> 29;
+			int ret = 0;
+			switch (gpio_cmd) {
+			case 0:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: request %d\n", val);
+				return gpio_request(val, "gpio_debug");
+			case 1:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: free %d\n", val);
+				gpio_free(val);
+				return 0;
+			case 2:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: input %d\n", val);
+				return gpio_direction_input(val);
+			case 3:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: output %d = %d\n",
+					val, gpio_val);
+				return gpio_direction_output(val, gpio_val);
+			case 4:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: set %d\n", val);
+				gpio_set_value(val, gpio_val);
+				return 0;
+			case 5:
+				dev_dbg(&client->adapter->dev,
+					"GPIO: get %d\n", val);
+				return gpio_get_value(val);
+			case 10:	/* tegra camera power */
+				dev_info(&client->adapter->dev,
+					"tegra camera power : %d\n", val);
+				if (!csi_reg) {
+					csi_reg = regulator_get(
+						NULL, "pwrdet_mipi");
+					if (IS_ERR_OR_NULL(csi_reg)) {
+						dev_err(&client->adapter->dev,
+						"%s: failed to get regulator.\n",
+						__func__);
+						return PTR_ERR(csi_reg);
+					}
+				}
+				if (val) {
+					ret = regulator_enable(csi_reg);
+					if (ret) {
+						dev_err(&client->adapter->dev,
+						"%s: enable csi reg failed.\n",
+						__func__);
+						return ret;
+					}
+					return ret;
+				} else {
+					ret = regulator_disable(csi_reg);
+					if (ret) {
+						dev_err(&client->adapter->dev,
+						"%s: disable csi reg failed.\n",
+						__func__);
+						return ret;
+					}
+				}
+				return 0;
+			case 11:
+			case 12:
+			{
+				struct clk *clk;
+				if (!csi_reg) {
+					csi_reg = regulator_get(
+						NULL, "pwrdet_mipi");
+					if (IS_ERR_OR_NULL(csi_reg)) {
+						dev_err(&client->adapter->dev,
+						"%s: failed to get regulator.\n",
+						__func__);
+						return PTR_ERR(csi_reg);
+					}
+				}
+				if (!regulator_is_enabled(csi_reg)) {
+					dev_err(&client->adapter->dev,
+						"%s: csi power is DISABLED.\n",
+						__func__);
+					return -ENOTTY;
+				}
+				clk = clk_get_sys("tegra_camera", "vi_sensor");
+				if (IS_ERR_OR_NULL(clk)) {
+					dev_err(&client->adapter->dev,
+						"%s: error set vi_sensor clk\n",
+						__func__);
+					return PTR_ERR(clk);
+				}
+				if (gpio_cmd == 11) {
+					dev_info(&client->adapter->dev,
+						"mclk: set %d\n", val);
+					return clk_set_rate(clk, val * 1000);
+				} else {
+					ret = clk_get_rate(clk);
+					dev_info(&client->adapter->dev,
+						"get mclk = %d\n", ret);
+					return ret;
+				}
+			}
+			default:
+				dev_info(&client->adapter->dev,
+					"GPIO: unknown cmd %d\n", gpio_cmd);
+				return -ENOTTY;
+			}
+		}
+
 		/* NOTE:  devices set up to work with "new style" drivers
 		 * can't use I2C_SLAVE, even when the device node is not
 		 * bound to a driver.  Only I2C_SLAVE_FORCE will work.
@@ -434,8 +620,9 @@ static long i2cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		if ((arg > 0x3ff) ||
 		    (((client->flags & I2C_M_TEN) == 0) && arg > 0x7f))
 			return -EINVAL;
-		if (cmd == I2C_SLAVE && i2cdev_check_addr(client->adapter, arg))
-			return -EBUSY;
+		if (cmd == I2C_SLAVE &&
+			i2cdev_check_addr(client->adapter, arg))
+			client->addr = arg;
 		/* REVISIT: address could become busy later */
 		client->addr = arg;
 		return 0;
@@ -661,8 +848,7 @@ static void __exit i2c_dev_exit(void)
 	unregister_chrdev(I2C_MAJOR, "i2c");
 }
 
-MODULE_AUTHOR("Frodo Looijaard <frodol@dds.nl> and "
-		"Simon G. Vogl <simon@tk.uni-linz.ac.at>");
+MODULE_AUTHOR("Frodo Looijaard <frodol@dds.nl> and Simon G. Vogl <simon@tk.uni-linz.ac.at>");
 MODULE_DESCRIPTION("I2C /dev entries driver");
 MODULE_LICENSE("GPL");
 

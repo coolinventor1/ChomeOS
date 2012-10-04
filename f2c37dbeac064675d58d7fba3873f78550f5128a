@@ -16,6 +16,24 @@
       "revId": "f2c37dbeac064675d58d7fba3873f78550f5128a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//8MI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001572
+      },
+      "writtenOn": "2012-10-04T13:17:14Z",
+      "side": 1,
+      "message": "Stephane, I tried with various combinations today but it\u0027s not working with any except when I put line # 326 in mixer_vsync_set_update function and leaving line # 330 here only. But in the working scenario we need to provide printk or delay which would not be a good solution because after providing delay cursor becomes slow. As per workaround also we cannot make it work without tracking frame count. Please suggest some place where I shall put this.",
+      "parentUuid": "AAAAQH//8Xk\u003d",
+      "revId": "f2c37dbeac064675d58d7fba3873f78550f5128a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

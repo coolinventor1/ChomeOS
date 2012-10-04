@@ -159,7 +159,7 @@ struct exynos_iommu_domain {
 	struct list_head clients; /* list of sysmmu_drvdata.node */
 	unsigned long *pgtable; /* lv1 page table, 16KB */
 	short *lv2entcnt; /* free lv2 entry counter for each section */
-	spinlock_t lock; /* lock for this structure */
+	spinlock_t domain_lock;	/* lock for HW access and this structure */
 	spinlock_t pgtablelock; /* lock for modifying page table @ pgtable */
 };
 
@@ -168,32 +168,21 @@ struct sysmmu_drvdata {
 	struct device *sysmmu;	/* System MMU's device descriptor */
 	struct device *dev;	/* Owner of system MMU */
 	char *dbgname;
+	spinlock_t sysmmu_lock;	/* protect drvdata and initialization stuff */
 	int nsfrs;
+	int activations;
 	void __iomem **sfrbases;
 	struct clk *clk[2];
-	int activations;
-	rwlock_t lock;
 	struct iommu_domain *domain;
 	sysmmu_fault_handler_t fault_handler;
-	unsigned long pgtable;
+	unsigned long pa_pgtable;	/* phys address of pgtable */
 };
 
-static bool set_sysmmu_active(struct sysmmu_drvdata *data)
-{
-	/* return true if the System MMU was not active previously
-	   and it needs to be initialized */
-	return ++data->activations == 1;
-}
-
-static bool set_sysmmu_inactive(struct sysmmu_drvdata *data)
-{
-	/* return true if the System MMU is needed to be disabled */
-	BUG_ON(data->activations < 1);
-	return --data->activations == 0;
-}
 
 static bool is_sysmmu_active(struct sysmmu_drvdata *data)
 {
+	WARN_ON(!spin_is_locked(&data->sysmmu_lock));
+
 	return data->activations > 0;
 }
 
@@ -234,67 +223,6 @@ static void __sysmmu_set_prefbuf(void __iomem *sfrbase, unsigned long base,
 	__raw_writel(size - 1 + base,  sfrbase + REG_PB0_EADDR + idx * 8);
 }
 
-void exynos_sysmmu_set_prefbuf(struct device *dev,
-				unsigned long base0, unsigned long size0,
-				unsigned long base1, unsigned long size1)
-{
-	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
-	unsigned long flags;
-	int i;
-
-	BUG_ON((base0 + size0) <= base0);
-	BUG_ON((size1 > 0) && ((base1 + size1) <= base1));
-
-	read_lock_irqsave(&data->lock, flags);
-	if (!is_sysmmu_active(data))
-		goto finish;
-
-	for (i = 0; i < data->nsfrs; i++) {
-		if ((readl(data->sfrbases[i] + REG_MMU_VERSION) >> 28) == 3) {
-			sysmmu_block(data->sfrbases[i]);
-
-			if (size1 == 0) {
-				if (size0 <= SZ_128K) {
-					base1 = base0;
-					size1 = size0;
-				} else {
-					size1 = size0 -
-						ALIGN(size0 / 2, SZ_64K);
-					size0 = size0 - size1;
-					base1 = base0 + size0;
-				}
-			}
-
-			__sysmmu_set_prefbuf(
-					data->sfrbases[i], base0, size0, 0);
-			__sysmmu_set_prefbuf(
-					data->sfrbases[i], base1, size1, 1);
-
-			sysmmu_unblock(data->sfrbases[i]);
-		}
-	}
-finish:
-	read_unlock_irqrestore(&data->lock, flags);
-}
-
-static void __set_fault_handler(struct sysmmu_drvdata *data,
-					sysmmu_fault_handler_t handler)
-{
-	unsigned long flags;
-
-	write_lock_irqsave(&data->lock, flags);
-	data->fault_handler = handler;
-	write_unlock_irqrestore(&data->lock, flags);
-}
-
-void exynos_sysmmu_set_fault_handler(struct device *dev,
-					sysmmu_fault_handler_t handler)
-{
-	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
-
-	__set_fault_handler(data, handler);
-}
-
 static int default_fault_handler(enum exynos_sysmmu_inttype itype,
 		     unsigned long pgtable_base, unsigned long fault_addr)
 {
@@ -332,7 +260,7 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
 
 	int i, ret = -ENOSYS;
 
-	read_lock(&data->lock);
+	spin_lock(&data->sysmmu_lock);
 
 	WARN_ON(!is_sysmmu_active(data));
 
@@ -360,7 +288,7 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
 				addr, itype);
 
 	if ((ret == -ENOSYS) && data->fault_handler) {
-		unsigned long base = data->pgtable;
+		unsigned long base = data->pa_pgtable;
 		if (itype != SYSMMU_FAULT_UNKNOWN)
 			base = __raw_readl(
 					data->sfrbases[i] + REG_PT_BASE_ADDR);
@@ -376,21 +304,16 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
 	if (itype != SYSMMU_FAULT_UNKNOWN)
 		sysmmu_unblock(data->sfrbases[i]);
 
-	read_unlock(&data->lock);
+	spin_unlock(&data->sysmmu_lock);
 
 	return IRQ_HANDLED;
 }
 
-static bool __exynos_sysmmu_disable(struct sysmmu_drvdata *data)
+static void __exynos_sysmmu_disable(struct sysmmu_drvdata *data)
 {
-	unsigned long flags;
-	bool disabled = false;
 	int i;
 
-	write_lock_irqsave(&data->lock, flags);
-
-	if (!set_sysmmu_inactive(data))
-		goto finish;
+	WARN_ON(!spin_is_locked(&data->sysmmu_lock));
 
 	for (i = 0; i < data->nsfrs; i++)
 		__raw_writel(CTRL_DISABLE, data->sfrbases[i] + REG_MMU_CTRL);
@@ -400,40 +323,27 @@ static bool __exynos_sysmmu_disable(struct sysmmu_drvdata *data)
 	if (data->clk[0])
 		clk_disable(data->clk[0]);
 
-	disabled = true;
-	data->pgtable = 0;
+	data->pa_pgtable = 0;
 	data->domain = NULL;
-finish:
-	write_unlock_irqrestore(&data->lock, flags);
-
-	if (disabled)
-		dev_dbg(data->sysmmu, "(%s) Disabled\n", data->dbgname);
-	else
-		dev_dbg(data->sysmmu, "(%s) %d times left to be disabled\n",
-					data->dbgname, data->activations);
-
-	return disabled;
 }
 
-/* __exynos_sysmmu_enable: Enables System MMU*/
 static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
-				   unsigned long pgtable,
-				   struct iommu_domain *domain)
+				   unsigned long pa_pgtable)
 {
 	int i;
-	unsigned long flags;
 
-	write_lock_irqsave(&data->lock, flags);
+	WARN_ON(!spin_is_locked(&data->sysmmu_lock));
 
 	if (data->clk[0])
 		clk_enable(data->clk[0]);
 	if (data->clk[1])
 		clk_enable(data->clk[1]);
 
-	data->pgtable = pgtable;
+	WARN_ON(data->pa_pgtable && data->pa_pgtable != pa_pgtable);
+	data->pa_pgtable = pa_pgtable;
 
 	for (i = 0; i < data->nsfrs; i++) {
-		__sysmmu_set_ptbase(data->sfrbases[i], pgtable);
+		__sysmmu_set_ptbase(data->sfrbases[i], pa_pgtable);
 
 		if ((readl(data->sfrbases[i] + REG_MMU_VERSION) >> 28) == 3) {
 			/* System MMU version is 3.x */
@@ -446,11 +356,7 @@ static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
 		__raw_writel(CTRL_ENABLE, data->sfrbases[i] + REG_MMU_CTRL);
 	}
 
-	data->domain = domain;
-
 	dev_dbg(data->sysmmu, "(%s) Enabled\n", data->dbgname);
-
-	write_unlock_irqrestore(&data->lock, flags);
 }
 
 /*
@@ -460,34 +366,39 @@ static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
  * 0 if the System MMU has been just enabled and 1 if System MMU was already
  * enabled before.
  */
-int exynos_sysmmu_enable(struct sysmmu_drvdata *data, unsigned long pgtable,
+int exynos_sysmmu_enable(struct sysmmu_drvdata *data, unsigned long pa_pgtable,
 						struct iommu_domain *domain)
 {
-	BUG_ON(!memblock_is_memory(pgtable));
+	unsigned long flags;
+	BUG_ON(!memblock_is_memory(pa_pgtable));
 
-	if (!set_sysmmu_active(data)) {
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
+	if (is_sysmmu_active(data)) {
 		dev_dbg(data->sysmmu, "(%s) Already enabled\n", data->dbgname);
-		if (WARN_ON(pgtable != data->pgtable)) {
-			set_sysmmu_inactive(data);
+		if (WARN_ON(pa_pgtable != data->pa_pgtable))
 			return -EBUSY;
-		}
 		return 1;
 	}
-
-	__exynos_sysmmu_enable(data, pgtable, domain);
+	data->activations++;
+	data->domain = domain;
+	__exynos_sysmmu_enable(data, pa_pgtable);
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 
 	return 0;
 }
 
-bool exynos_sysmmu_disable(struct device *dev)
+static void exynos_sysmmu_disable(struct device *dev)
 {
 	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
-	bool disabled;
+	unsigned long flags;
 
-	disabled = __exynos_sysmmu_disable(data);
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
+	data->activations--;
+	if (is_sysmmu_active(data))
+		__exynos_sysmmu_disable(data);
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
+
 	pm_runtime_put(data->sysmmu);
-
-	return disabled;
 }
 
 static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
@@ -495,7 +406,7 @@ static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
 	unsigned long flags;
 	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
 
-	read_lock_irqsave(&data->lock, flags);
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
 
 	if (is_sysmmu_active(data)) {
 		int i;
@@ -510,31 +421,9 @@ static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
 			data->dbgname);
 	}
 
-	read_unlock_irqrestore(&data->lock, flags);
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 }
 
-void exynos_sysmmu_tlb_invalidate(struct device *dev)
-{
-	unsigned long flags;
-	struct sysmmu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
-
-	read_lock_irqsave(&data->lock, flags);
-
-	if (is_sysmmu_active(data)) {
-		int i;
-		for (i = 0; i < data->nsfrs; i++) {
-			sysmmu_block(data->sfrbases[i]);
-			__sysmmu_tlb_invalidate(data->sfrbases[i]);
-			sysmmu_unblock(data->sfrbases[i]);
-		}
-	} else {
-		dev_dbg(data->sysmmu,
-			"(%s) Disabled. Skipping invalidating TLB.\n",
-			data->dbgname);
-	}
-
-	read_unlock_irqrestore(&data->lock, flags);
-}
 
 static int exynos_sysmmu_probe(struct platform_device *pdev)
 {
@@ -630,10 +519,10 @@ static int exynos_sysmmu_probe(struct platform_device *pdev)
 	}
 
 	data->sysmmu = dev;
-	rwlock_init(&data->lock);
+	spin_lock_init(&data->sysmmu_lock);
 	INIT_LIST_HEAD(&data->node);
 
-	__set_fault_handler(data, &default_fault_handler);
+	data->fault_handler = &default_fault_handler;
 
 	if (pm_genpd_of_add_device_by_name(dev->of_node, dev, "samsung,pd"))
 		dev_dbg(dev, "failed to add to genpd\n");
@@ -661,38 +550,43 @@ err_alloc:
 
 static int exynos_runtime_suspend(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
+	unsigned long flags;
 
-	if (!is_sysmmu_active(data))
-		return 0;
-
-	if (data->clk[1])
-		clk_disable(data->clk[1]);
-	if (data->clk[0])
-		clk_disable(data->clk[0]);
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
+	if (is_sysmmu_active(data)) {
+		if (data->clk[1])
+			clk_disable(data->clk[1]);
+		if (data->clk[0])
+			clk_disable(data->clk[0]);
+	}
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 	return 0;
 }
 
 static int exynos_runtime_resume(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
+	unsigned long flags;
 
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
 	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+		__exynos_sysmmu_enable(data, data->pa_pgtable);
+
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 	return 0;
 }
 
 static int exynos_pm_resume(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
+	unsigned long flags;
 
-	data = dev_get_drvdata(dev);
-
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
 	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+		__exynos_sysmmu_enable(data, data->pa_pgtable);
 
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 	return 0;
 }
 
@@ -722,6 +616,7 @@ static struct platform_driver exynos_sysmmu_driver = {
 	}
 };
 
+/* flush CPU cache of pgtable updates */
 static inline void pgtable_flush(void *vastart, void *vaend)
 {
 	dmac_flush_range(vastart, vaend);
@@ -749,7 +644,7 @@ static int exynos_iommu_domain_init(struct iommu_domain *domain)
 
 	pgtable_flush(priv->pgtable, priv->pgtable + NUM_LV1ENTRIES);
 
-	spin_lock_init(&priv->lock);
+	spin_lock_init(&priv->domain_lock);
 	spin_lock_init(&priv->pgtablelock);
 	INIT_LIST_HEAD(&priv->clients);
 
@@ -767,19 +662,20 @@ static void exynos_iommu_domain_destroy(struct iommu_domain *domain)
 {
 	struct exynos_iommu_domain *priv = domain->priv;
 	struct sysmmu_drvdata *data;
-	unsigned long flags;
 	int i;
 
 	WARN_ON(!list_empty(&priv->clients));
 
-	spin_lock_irqsave(&priv->lock, flags);
+	/* Don't hold domain_lock when calling exynos_sysmmu_disable.
+	 * We don't hold the lock when creating the domain (attach).
+	 * If anyone is trying to acquire the domain_lock while we
+	 * are destroying the domain, they are fux0red anyway.
+	 */
 
 	list_for_each_entry(data, &priv->clients, node) {
-		while (!exynos_sysmmu_disable(data->dev))
-			; /* until System MMU is actually disabled */
+		while (is_sysmmu_active(data))
+			exynos_sysmmu_disable(data->dev);
 	}
-
-	spin_unlock_irqrestore(&priv->lock, flags);
 
 	for (i = 0; i < NUM_LV1ENTRIES; i++)
 		if (lv1ent_page(priv->pgtable + i))
@@ -811,7 +707,7 @@ static int exynos_iommu_attach_device(struct iommu_domain *domain,
 
 	ret = 0;
 
-	spin_lock_irqsave(&priv->lock, flags);
+	spin_lock_irqsave(&priv->domain_lock, flags);
 
 	ret = exynos_sysmmu_enable(data, __pa(priv->pgtable), domain);
 
@@ -822,7 +718,7 @@ static int exynos_iommu_attach_device(struct iommu_domain *domain,
 		list_add_tail(&data->node, &priv->clients);
 	}
 
-	spin_unlock_irqrestore(&priv->lock, flags);
+	spin_unlock_irqrestore(&priv->domain_lock, flags);
 
 	if (ret < 0) {
 		dev_err(dev, "%s: Failed to attach IOMMU with pgtable %#lx\n",
@@ -848,7 +744,7 @@ static void exynos_iommu_detach_device(struct iommu_domain *domain,
 	unsigned long flags;
 	bool found = false;
 
-	spin_lock_irqsave(&priv->lock, flags);
+	spin_lock_irqsave(&priv->domain_lock, flags);
 
 	list_for_each(pos, &priv->clients) {
 		if (list_entry(pos, struct sysmmu_drvdata, node) == data) {
@@ -857,22 +753,27 @@ static void exynos_iommu_detach_device(struct iommu_domain *domain,
 		}
 	}
 
-	if (!found)
-		goto finish;
+	spin_unlock_irqrestore(&priv->domain_lock, flags);
 
-	if (__exynos_sysmmu_disable(data)) {
+	if (!found)
+		return;
+
+	spin_lock_irqsave(&data->sysmmu_lock, flags);
+	if (is_sysmmu_active(data))
+		data->activations--;
+
+	if (!is_sysmmu_active(data)) {
+		__exynos_sysmmu_disable(data);
+
 		dev_dbg(dev, "%s: Detached IOMMU with pgtable %#lx\n",
 					__func__, __pa(priv->pgtable));
 		list_del(&data->node);
 		INIT_LIST_HEAD(&data->node);
-
-	} else {
+	} else
 		dev_dbg(dev, "%s: Detaching IOMMU with pgtable %#lx delayed",
 					__func__, __pa(priv->pgtable));
-	}
 
-finish:
-	spin_unlock_irqrestore(&priv->lock, flags);
+	spin_unlock_irqrestore(&data->sysmmu_lock, flags);
 }
 
 static unsigned long *alloc_lv2entry(unsigned long *sent, unsigned long iova,
@@ -1037,10 +938,10 @@ static size_t exynos_iommu_unmap(struct iommu_domain *domain,
 done:
 	spin_unlock_irqrestore(&priv->pgtablelock, flags);
 
-	spin_lock_irqsave(&priv->lock, flags);
+	spin_lock_irqsave(&priv->domain_lock, flags);
 	list_for_each_entry(data, &priv->clients, node)
 		sysmmu_tlb_invalidate_entry(data->dev, iova);
-	spin_unlock_irqrestore(&priv->lock, flags);
+	spin_unlock_irqrestore(&priv->domain_lock, flags);
 
 
 	return size;

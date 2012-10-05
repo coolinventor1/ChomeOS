@@ -93,6 +93,7 @@ struct mixer_context {
 	struct mixer_resources	mixer_res;
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
 	unsigned long		event_flags;
+	int			previous_dxy;
 };
 
 /* event flags used  */
@@ -304,6 +305,24 @@ static void mixer_cfg_scan(struct mixer_context *mctx, u32 width, u32 height)
 	}
 
 	mixer_reg_writemask(res, MXR_CFG, val, MXR_CFG_SCAN_MASK);
+}
+
+static void mixer_set_layer_offset(struct mixer_context *mctx, u32 width, u32 height)
+{
+	struct mixer_resources *res = &mctx->mixer_res;
+
+	/* Workaround 4 implementation for 1440x900 resolution support */
+	if (width == 1440 && height == 900) {
+		int current_dxy = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+
+		if (mctx->previous_dxy != current_dxy) {
+			current_dxy += (0xe0 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, current_dxy);
+			mctx->previous_dxy = current_dxy;
+		}
+
+		mixer_reg_write(res, MXR_GRAPHIC0_DXY, MXR_GRP_DXY_DX(0xe0));
+	}
 }
 
 static void mixer_cfg_rgb_fmt(struct mixer_context *mctx, unsigned int height)
@@ -535,6 +554,7 @@ static void vp_video_buffer(struct mixer_context *mctx, int win)
 	vp_reg_write(res, VP_BOT_C_PTR, chroma_addr[1]);
 
 	mixer_cfg_scan(mctx, mode_width, mode_height);
+	mixer_set_layer_offset(mctx, mode_width, mode_height);
 	mixer_cfg_rgb_fmt(mctx, mode_height);
 	mixer_cfg_layer(mctx, win, true);
 	mixer_run(mctx);
@@ -634,6 +654,7 @@ static void mixer_graph_buffer(struct mixer_context *mctx, int win)
 	mixer_reg_write(res, MXR_GRAPHIC_BASE(win), dma_addr);
 
 	mixer_cfg_scan(mctx, mode_width, mode_height);
+	mixer_set_layer_offset(mctx, mode_width, mode_height);
 	mixer_cfg_rgb_fmt(mctx, mode_height);
 	mixer_cfg_layer(mctx, win, true);
 	mixer_cfg_layer(mctx, MIXER_DEFAULT_WIN, true);

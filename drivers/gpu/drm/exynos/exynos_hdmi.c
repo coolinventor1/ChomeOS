@@ -49,7 +49,6 @@
 struct hdmi_resources {
 	struct clk			*hdmi;
 	struct clk			*sclk_hdmi;
-	struct clk			*sclk_pixel;
 	struct clk			*sclk_hdmiphy;
 	struct clk			*hdmiphy;
 	struct regulator_bulk_data	*regul_bulk;
@@ -1577,7 +1576,7 @@ static void hdmiphy_conf_reset(struct hdmi_context *hdata)
 	u32 reg;
 
 	clk_disable(hdata->res.sclk_hdmi);
-	clk_set_parent(hdata->res.sclk_hdmi, hdata->res.sclk_pixel);
+	clk_set_parent(hdata->res.sclk_hdmi, hdata->res.sclk_hdmiphy);
 	clk_enable(hdata->res.sclk_hdmi);
 
 	/* operation mode */
@@ -1952,11 +1951,6 @@ static int __devinit hdmi_resources_init(struct hdmi_context *hdata)
 		DRM_ERROR("failed to get clock 'sclk_hdmi'\n");
 		goto fail;
 	}
-	res->sclk_pixel = clk_get(dev, "sclk_pixel");
-	if (IS_ERR_OR_NULL(res->sclk_pixel)) {
-		DRM_ERROR("failed to get clock 'sclk_pixel'\n");
-		goto fail;
-	}
 	res->sclk_hdmiphy = clk_get(dev, "sclk_hdmiphy");
 	if (IS_ERR_OR_NULL(res->sclk_hdmiphy)) {
 		DRM_ERROR("failed to get clock 'sclk_hdmiphy'\n");
@@ -1968,7 +1962,7 @@ static int __devinit hdmi_resources_init(struct hdmi_context *hdata)
 		goto fail;
 	}
 
-	clk_set_parent(res->sclk_hdmi, res->sclk_pixel);
+	clk_set_parent(res->sclk_hdmi, res->sclk_hdmi);
 
 #ifndef CONFIG_ARCH_EXYNOS5
 	res->regul_bulk = kzalloc(ARRAY_SIZE(supply) *
@@ -2012,8 +2006,6 @@ static int hdmi_resources_cleanup(struct hdmi_context *hdata)
 		clk_put(res->hdmiphy);
 	if (!IS_ERR_OR_NULL(res->sclk_hdmiphy))
 		clk_put(res->sclk_hdmiphy);
-	if (!IS_ERR_OR_NULL(res->sclk_pixel))
-		clk_put(res->sclk_pixel);
 	if (!IS_ERR_OR_NULL(res->sclk_hdmi))
 		clk_put(res->sclk_hdmi);
 	if (!IS_ERR_OR_NULL(res->hdmi))

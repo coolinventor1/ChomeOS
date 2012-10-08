@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//5wE\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-08T17:03:49Z",
+      "side": 1,
+      "message": "No need for braces on any of these now (i.e. else if / else below too)",
+      "revId": "23b8e9d849b0513081d34d03f5a99c88e2729377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//5wI\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-08T17:03:49Z",
+      "side": 1,
+      "message": "No need for braces now.",
+      "revId": "23b8e9d849b0513081d34d03f5a99c88e2729377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

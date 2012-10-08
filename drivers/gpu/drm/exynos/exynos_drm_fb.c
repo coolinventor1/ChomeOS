@@ -139,6 +139,18 @@ void exynos_drm_kds_callback_rm_fb(void *callback_parameter,
 }
 #endif
 
+static void exynos_drm_unmap_work_fn(struct work_struct *__work)
+{
+	struct exynos_drm_fb *exynos_fb =
+		container_of(to_delayed_work(__work),
+			     struct exynos_drm_fb, work);
+
+	if (exynos_drm_fb_unmap(&exynos_fb->fb))
+		DRM_ERROR("Couldn't unmap buffer\n");
+
+	kfree(exynos_fb);
+}
+
 static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 {
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
@@ -166,16 +178,10 @@ static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 	/*
 	 * We need to wait for non-kds buffers (i.e. some mode-set cases).
 	 * Otherwise, we risk umapping a buffer that is being scanned-out.
-	 * The wait below is actually incorrect in that it only waits for
-	 * a fimd vblank (so is wrong for hdmi).
-	 * TODO(msb) fix this.
+	 * TODO(msb) use kds for all buffers.
 	 */
-	exynos_drm_wait_for_vsync(fb->dev);
-
-	if (exynos_drm_fb_unmap(fb))
-		DRM_ERROR("Couldn't unmap buffer\n");
-
-	kfree(exynos_fb);
+	INIT_DELAYED_WORK(&exynos_fb->work, exynos_drm_unmap_work_fn);
+	schedule_delayed_work(&exynos_fb->work, HZ/20);
 }
 
 static int exynos_drm_fb_create_handle(struct drm_framebuffer *fb,

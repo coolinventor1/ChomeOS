@@ -317,6 +317,7 @@ void exynos_drm_subdrv_close(struct drm_device *dev, struct drm_file *file);
  * @exynos_gem_obj: array of exynos specific gem object containing a gem object.
  */
 struct exynos_drm_fb {
+	struct delayed_work		work;
 	struct drm_framebuffer		fb;
 	struct exynos_drm_gem_obj	*exynos_gem_obj[MAX_FB_BUFFER];
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS

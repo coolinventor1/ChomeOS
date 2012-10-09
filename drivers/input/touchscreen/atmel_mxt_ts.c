@@ -458,6 +458,30 @@ static void mxt_dump_message(struct device *dev,
 		message->message[5], message->message[6]);
 }
 
+static void mxt_release_all_fingers(struct mxt_data *data)
+{
+	struct device *dev = &data->client->dev;
+	struct input_dev *input_dev = data->input_dev;
+	int id;
+	dev_info(dev, "Move ALL touch contacts to (0,0)");
+	for (id = 0; id < MXT_MAX_FINGER; id++) {
+		input_mt_slot(input_dev, id);
+		input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, true);
+		input_report_abs(input_dev, ABS_MT_POSITION_X, 0);
+		input_report_abs(input_dev, ABS_MT_POSITION_Y, 0);
+		input_report_abs(input_dev, ABS_MT_PRESSURE, 255);
+		input_report_abs(input_dev, ABS_MT_TOUCH_MAJOR, 255);
+	}
+	input_sync(data->input_dev);
+
+	dev_info(dev, "Release ALL touch contacts\n");
+	for (id = 0; id < MXT_MAX_FINGER; id++) {
+		input_mt_slot(input_dev, id);
+		input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, false);
+	}
+	input_sync(data->input_dev);
+}
+
 static int mxt_wait_for_chg(struct mxt_data *data, unsigned int timeout_ms)
 {
 	struct device *dev = &data->client->dev;
@@ -2687,6 +2711,8 @@ static int mxt_resume(struct device *dev)
 	ret = mxt_handle_messages(data, false);
 	if (ret)
 		dev_err(dev, "Handling message fails upon resume, %d\n", ret);
+
+	mxt_release_all_fingers(data);
 
 	mutex_lock(&input_dev->mutex);
 

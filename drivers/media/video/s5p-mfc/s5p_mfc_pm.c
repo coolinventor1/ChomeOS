@@ -101,6 +101,8 @@ int s5p_mfc_clock_on(void)
 	atomic_inc(&clk_ref);
 	mfc_debug(3, "+ %d", atomic_read(&clk_ref));
 #endif
+	platform_sysmmu_on(p_dev->mem_dev_l);
+	platform_sysmmu_on(p_dev->mem_dev_r);
 	ret = clk_enable(pm->clock_gate);
 	return ret;
 }
@@ -112,32 +114,14 @@ void s5p_mfc_clock_off(void)
 	mfc_debug(3, "- %d", atomic_read(&clk_ref));
 #endif
 	clk_disable(pm->clock_gate);
+	platform_sysmmu_off(p_dev->mem_dev_l);
+	platform_sysmmu_off(p_dev->mem_dev_r);
 }
 
 int s5p_mfc_power_on(void)
 {
 #ifdef CONFIG_PM_RUNTIME
-	int ret;
-	ret = pm_runtime_get_sync(pm->device);
-	if (ret < 0)
-		goto out;
-
-	ret = platform_sysmmu_on(p_dev->mem_dev_l);
-	if (ret < 0)
-		goto out_err;
-
-	ret = platform_sysmmu_on(p_dev->mem_dev_r);
-	if (ret < 0)
-		goto out_err2;
-
-	return ret;
-
-out_err2:
-	platform_sysmmu_off(p_dev->mem_dev_l);
-out_err:
-	pm_runtime_put_sync(pm->device);
-out:
-	return ret;
+	return pm_runtime_get_sync(pm->device);
 #else
 	atomic_set(&pm->power, 1);
 	return 0;
@@ -148,8 +132,6 @@ int s5p_mfc_power_off(void)
 {
 #ifdef CONFIG_PM_RUNTIME
 	pm_runtime_put_sync(pm->device);
-	platform_sysmmu_off(p_dev->mem_dev_l);
-	platform_sysmmu_off(p_dev->mem_dev_r);
 	return 0;
 #else
 	atomic_set(&pm->power, 0);

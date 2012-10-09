@@ -1014,6 +1014,7 @@ static void mixer_resource_poweron(struct mixer_context *mctx)
 	if (mctx->is_mixer_powered_on)
 		return;
 
+	platform_sysmmu_on(mctx->dev);
 	clk_enable(res->mixer);
 	if (!(res->is_soc_exynos5)) {
 		clk_enable(res->vp);
@@ -1039,6 +1040,7 @@ static void mixer_resource_poweroff(struct mixer_context *mctx)
 		clk_disable(res->vp);
 		clk_disable(res->sclk_mixer);
 	}
+	platform_sysmmu_off(mctx->dev);
 	mctx->is_mixer_powered_on = false;
 }
 

@@ -857,6 +857,8 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 	if (enable) {
 		int ret;
 
+		platform_sysmmu_on(subdrv->dev);
+
 		ret = clk_enable(ctx->bus_clk);
 		if (ret < 0)
 			return ret;
@@ -898,6 +900,8 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 
 		clk_disable(ctx->lcd_clk);
 		clk_disable(ctx->bus_clk);
+
+		platform_sysmmu_off(subdrv->dev);
 
 		ctx->suspended = true;
 	}

@@ -16,6 +16,24 @@
       "revId": "976f319d7639bacd79cb8320379584e0acbae145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//44A\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-10-09T05:15:45Z",
+      "side": 1,
+      "message": "Yes, that\u0027s intended. But once we set exynos_encoder lower without making sure that exynos_drm_display_power, then we can end up updating exynos_encoder-\u003edpms without doing an actual change which is really bad.",
+      "parentUuid": "AAAAQH//45s\u003d",
+      "revId": "976f319d7639bacd79cb8320379584e0acbae145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

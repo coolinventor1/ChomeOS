@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//47s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001633
+      },
+      "writtenOn": "2012-10-09T04:19:14Z",
+      "side": 1,
+      "message": "Feels like we should defer this until the callback too if using KDS?",
+      "revId": "e1d2d9e5c65ceed37fe0a16460a37a4f47b0a279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -100,27 +100,6 @@ static int exynos_drm_fb_unmap(struct drm_framebuffer *fb)
 	return 0;
 }
 
-void exynos_drm_wait_for_vsync(struct drm_device *drm_dev)
-{
-	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
-
-	atomic_set(&dev_priv->wait_vsync_event, 1);
-
-	/*
-	 * wait for FIMD to signal VSYNC interrupt or return after
-	 * timeout which is set to 50ms (refresh rate of 20)
-	 * Cannot use DRM_WAIT_ON or wait_event_interruptible_timeout
-	 * here since they exit if there is a signal pending. This
-	 * happens when X is killed and DRM release is called which
-	 * makes these functions return without waiting.
-	 */
-	wait_event_timeout(dev_priv->wait_vsync_queue,
-				!atomic_read(&dev_priv->wait_vsync_event),
-				DRM_HZ/20);
-
-	/* TODO: Add wait for vsync for HDMI*/
-}
-
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 void exynos_drm_kds_callback_rm_fb(void *callback_parameter,
 				   void *callback_extra_parameter)

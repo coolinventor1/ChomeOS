@@ -985,6 +985,8 @@ static void mixer_resource_poweroff(struct mixer_context *mctx)
 	if (!mctx->is_mixer_powered_on)
 		return;
 
+	mixer_wait_for_vsync(mctx);
+
 	clk_disable(res->mixer);
 	if (!(res->is_soc_exynos5)) {
 		clk_disable(res->vp);

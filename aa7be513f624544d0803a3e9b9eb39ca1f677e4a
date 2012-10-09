@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//4wc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-10-09T15:21:09Z",
+      "side": 1,
+      "message": "Could you briefly quantify this result?",
+      "revId": "aa7be513f624544d0803a3e9b9eb39ca1f677e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

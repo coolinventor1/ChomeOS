@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//4jg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-10-09T18:51:26Z",
+      "side": 1,
+      "message": "Can you add the fileds here? It\u0027s not obvious what crtc is (the crtc which we flip to)...",
+      "revId": "d0af1fcc69b56f306488e5d759f833b1bbfb912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

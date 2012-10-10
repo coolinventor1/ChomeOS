@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//4MQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-10T02:02:02Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//4M4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-10T02:02:02Z",
+      "side": 1,
+      "message": "Why are you creating/moving touches for slots that aren\u0027t currently in use?\n\nDon\u0027t you only want to release + move the ones that accidentally got started just before resume?",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//4MM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-10T02:02:02Z",
+      "side": 1,
+      "message": "dev_dbg.\n\nOr, dev_warn maybe, if you want to print the list of touches that you are actually moving \u0026 releasing.",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//4Mw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-10T02:02:02Z",
+      "side": 1,
+      "message": "Do the messages that you are ignoring in mxt_handle_messages correspond to the missing release events that are causing the ghost fingers?",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

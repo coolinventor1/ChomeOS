@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQX///7k\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-10-10T16:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQH//4MQ\u003d",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH//4M4\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-10T02:02:02Z",
       "side": 1,
       "message": "Why are you creating/moving touches for slots that aren\u0027t currently in use?\n\nDon\u0027t you only want to release + move the ones that accidentally got started just before resume?",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///7I\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-10-10T16:31:46Z",
+      "side": 1,
+      "message": "Done. Add data-\u003ecurrent_id[] to keep track of existing fingers and only move/release the existing fingers.",
+      "parentUuid": "AAAAQH//4M4\u003d",
       "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQX///7A\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-10-10T16:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQH//4MM\u003d",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH//4Mw\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-10-10T02:02:02Z",
       "side": 1,
       "message": "Do the messages that you are ignoring in mxt_handle_messages correspond to the missing release events that are causing the ghost fingers?",
+      "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///64\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-10-10T16:31:46Z",
+      "side": 1,
+      "message": "Very likely. (It may also include the complete pair of touchdown and liftoff that happen after resume).",
+      "parentUuid": "AAAAQH//4Mw\u003d",
       "revId": "0ea89e637bab65a777822c3f0f8afc2045b9f7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -233,6 +233,20 @@ static void mkbp_close(struct input_dev *dev)
 					   &mkbp_dev->notifier);
 }
 
+static int mkbp_get_state(struct mkbp_device *mkbp_dev, uint8_t *kb_state)
+{
+	int ret;
+
+	ret = mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE,
+					 kb_state, MKBP_NUM_COLS);
+	if (ret) {
+		dev_warn(mkbp_dev->dev, "Keyboard read failed, ret=%d\n", ret);
+		return -1;
+	}
+
+	return 0;
+}
+
 static int mkbp_work(struct notifier_block *nb,
 		     unsigned long state, void *_notify)
 {
@@ -241,8 +255,7 @@ static int mkbp_work(struct notifier_block *nb,
 						    notifier);
 	uint8_t kb_state[MKBP_NUM_COLS];
 
-	ret = mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE,
-					 kb_state, MKBP_NUM_COLS);
+	ret = mkbp_get_state(mkbp_dev, kb_state);
 	if (ret >= 0)
 		mkbp_process(mkbp_dev, kb_state, ret);
 
@@ -271,6 +284,7 @@ static int __devinit mkbp_probe(struct platform_device *pdev)
 	mkbp_dev->ec = ec;
 	mkbp_dev->notifier.notifier_call = mkbp_work;
 	mkbp_dev->dev = dev;
+	dev_set_drvdata(&pdev->dev, mkbp_dev);
 
 	idev->name = ec->get_name(ec);
 	idev->phys = ec->get_phys_name(ec);
@@ -323,10 +337,50 @@ fail:
 	return err;
 }
 
+
+#ifdef CONFIG_PM_SLEEP
+static int mkbp_suspend(struct device *dev)
+{
+	/* We don't need to do anything here */
+	return 0;
+}
+
+/* On resume, clear any keys in the buffer, crosbug.com/p/14523 */
+static int mkbp_resume(struct device *dev)
+{
+	struct mkbp_device *mkbp_dev = dev_get_drvdata(dev);
+	uint8_t old_state[MKBP_NUM_COLS];
+	uint8_t new_state[MKBP_NUM_COLS];
+	int i, ret;
+
+	/*
+	 * Keep reading until we see that the scan state does not change.
+	 * That indicates that we are done.
+	 *
+	 * Assume that the EC keyscan buffer is at most 32 deep.
+	 *
+	 * TODO(sjg@chromium.org): Add EC command to clear keyscan FIFO.
+	 */
+	ret = mkbp_get_state(mkbp_dev, new_state);
+	for (i = 1; !ret && i < 32; i++) {
+		memcpy(old_state, new_state, sizeof(old_state));
+		ret = mkbp_get_state(mkbp_dev, new_state);
+		if (0 == memcmp(old_state, new_state, sizeof(old_state)))
+			break;
+	}
+
+	dev_info(mkbp_dev->dev, "Discarded %d keyscan(s)\n", i);
+	return 0;
+}
+#endif
+
+static SIMPLE_DEV_PM_OPS(mkbp_pm_ops, mkbp_suspend, mkbp_resume);
+
 static struct platform_driver mkbp_driver = {
 	.probe = mkbp_probe,
 	.driver = {
 		.name = "mkbp",
+		.pm	= &mkbp_pm_ops,
 	},
 };
 

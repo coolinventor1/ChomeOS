@@ -16,6 +16,24 @@
       "revId": "9c2227379e80a2e8b47725742119a2f1d838e92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///2s\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-10T17:07:29Z",
+      "side": 1,
+      "message": "Paul should reply whether this is correct behaviour for the device (since this is really his change) but with the always on pm policy the gpu reset happens only on resume.  I verified this w/ a printk and am running suspend_stress_test now.  If there are other tests you can think of please suggest.",
+      "parentUuid": "AAAAQX///3A\u003d",
+      "revId": "9c2227379e80a2e8b47725742119a2f1d838e92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

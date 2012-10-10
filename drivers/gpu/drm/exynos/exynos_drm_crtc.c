@@ -362,6 +362,9 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
+	struct dma_buf *buf = gem_ob->base.export_dma_buf;
+	unsigned long shared = 0UL;
+	struct kds_resource *res_list = get_dma_buf_kds_resource(buf);
 	struct kds_resource_set **pkds;
 #endif
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -418,30 +421,11 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	exynos_fb->crtc = crtc;
-	if (gem_ob->base.export_dma_buf) {
-		struct dma_buf *buf = gem_ob->base.export_dma_buf;
-		unsigned long shared = 0UL;
-		struct kds_resource *res_list = get_dma_buf_kds_resource(buf);
 
-		/*
-		 * If we don't already have a reference to the dma_buf,
-		 * grab one now. We'll release it in exynos_drm_fb_destory().
-		 */
-		if (!exynos_fb->dma_buf) {
-			get_dma_buf(buf);
-			exynos_fb->dma_buf = buf;
-		}
-		BUG_ON(exynos_fb->dma_buf !=  buf);
-
-		/* Waiting for the KDS resource*/
-		kds_async_waitall(pkds, KDS_FLAG_LOCKED_WAIT,
-				  &dev_priv->kds_cb, fb, pkds, 1,
-				  &shared, &res_list);
-	} else {
-		*pkds = NULL;
-		DRM_ERROR("flipping a non-kds buffer\n");
-		exynos_drm_kds_callback(fb, pkds);
-	}
+	/* Waiting for the KDS resource*/
+	kds_async_waitall(pkds, KDS_FLAG_LOCKED_WAIT,
+			  &dev_priv->kds_cb, fb, pkds, 1,
+			  &shared, &res_list);
 #endif
 	trace_exynos_flip_request(exynos_crtc->pipe);
 	return ret;

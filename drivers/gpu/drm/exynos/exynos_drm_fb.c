@@ -241,6 +241,7 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 	struct drm_gem_object *obj;
 	struct drm_framebuffer *fb;
 	struct exynos_drm_fb *exynos_fb;
+	struct dma_buf *buf;
 	int nr;
 	int i;
 
@@ -252,7 +253,26 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 		return ERR_PTR(-ENOENT);
 	}
 
-	drm_gem_object_unreference_unlocked(obj);
+	mutex_lock(&file_priv->prime.lock);
+	if (obj->export_dma_buf) {
+		get_dma_buf(obj->export_dma_buf);
+		drm_gem_object_unreference_unlocked(obj);
+	} else {
+		buf = dev->driver->gem_prime_export(dev, obj, flags);
+		if (IS_ERR(buf)) {
+			drm_gem_object_unreference_unlocked(obj);
+			mutex_unlock(&file_priv->prime.lock);
+			return ERR_PTR(-ENOMEM);
+		}
+		obj->export_dma_buf = buf;
+	}
+	mutex_unlock(&file_priv->prime.lock);
+
+	if (exynos_drm_fb_map(fb)) {
+		DRM_ERROR("Failed to map gem object\n");
+		exynos_drm_fb_destroy(fb);
+		return ERR_PTR(-ENOMEM);
+	}
 
 	fb = exynos_drm_framebuffer_init(dev, mode_cmd, obj);
 	if (IS_ERR(fb))
@@ -273,12 +293,6 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 		drm_gem_object_unreference_unlocked(obj);
 
 		exynos_fb->exynos_gem_obj[i] = to_exynos_gem_obj(obj);
-	}
-
-	if (exynos_drm_fb_map(fb)) {
-		DRM_ERROR("Failed to map gem object\n");
-		exynos_drm_fb_destroy(fb);
-		return ERR_PTR(-ENOMEM);
 	}
 
 	return fb;

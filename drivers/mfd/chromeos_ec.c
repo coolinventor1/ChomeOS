@@ -143,6 +143,7 @@ int __devinit cros_ec_register(struct chromeos_ec_device *ec_dev)
 	int err = 0;
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
+	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->wake_notifier);
 
 	ec_dev->command_send = cros_ec_command_send;
 	ec_dev->command_recv = cros_ec_command_recv;
@@ -234,6 +235,8 @@ int cros_ec_resume(struct chromeos_ec_device *ec_dev)
 	if (ec_dev->wake_enabled) {
 		disable_irq_wake(ec_dev->irq);
 		ec_dev->wake_enabled = 0;
+	} else {
+		blocking_notifier_call_chain(&ec_dev->wake_notifier, 1, ec_dev);
 	}
 
 	return 0;

@@ -1775,14 +1775,13 @@ static int pl330_update(const struct pl330_info *pi)
 	}
 
 updt_exit:
-	spin_unlock_irqrestore(&pl330->lock, flags);
-
 	if (pl330->dmac_tbd.reset_dmac
 			|| pl330->dmac_tbd.reset_mngr
 			|| pl330->dmac_tbd.reset_chan) {
 		ret = 1;
 		tasklet_schedule(&pl330->tasks);
 	}
+	spin_unlock_irqrestore(&pl330->lock, flags);
 
 	return ret;
 }
@@ -2349,9 +2348,10 @@ static void dma_pl330_rqcb(void *token, enum pl330_op_err err)
 
 	desc->status = DONE;
 
+	tasklet_schedule(&pch->task);
+
 	spin_unlock_irqrestore(&pch->lock, flags);
 
-	tasklet_schedule(&pch->task);
 }
 
 bool pl330_filter(struct dma_chan *chan, void *param)

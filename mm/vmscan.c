@@ -1892,6 +1892,7 @@ static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 				 struct scan_control *sc, int priority)
 {
 	int file = is_file_lru(lru);
+	unsigned long x;
 
 	if (file && file_is_low(mz))
 		return 0;
@@ -1902,7 +1903,12 @@ static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 		return 0;
 	}
 
-	return shrink_inactive_list(nr_to_scan, mz, sc, priority, file);
+	x = shrink_inactive_list(nr_to_scan, mz, sc, priority, file);
+
+	if (total_swap_pages && nr_swap_pages < 100 << 20 >> PAGE_SHIFT)
+		return 0;
+	else
+		return x;
 }
 
 static int vmscan_swappiness(struct mem_cgroup_zone *mz,
@@ -3189,13 +3195,18 @@ void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 unsigned long global_reclaimable_pages(void)
 {
 	int nr;
+	long anon_pages;
 
 	nr = global_page_state(NR_ACTIVE_FILE) +
 	     global_page_state(NR_INACTIVE_FILE);
 
-	if (nr_swap_pages > 0)
-		nr += global_page_state(NR_ACTIVE_ANON) +
-		      global_page_state(NR_INACTIVE_ANON);
+	anon_pages = global_page_state(NR_ACTIVE_ANON) +
+		     global_page_state(NR_INACTIVE_ANON);
+
+	if (total_swap_pages && nr_swap_pages < 100 << 20 >> PAGE_SHIFT)
+		return 0;
+
+	nr += min(anon_pages, nr_swap_pages);
 
 	return nr;
 }
@@ -3203,7 +3214,9 @@ unsigned long global_reclaimable_pages(void)
 unsigned long zone_reclaimable_pages(struct zone *zone)
 {
 	unsigned long pages_min;
+	long anon_pages;
 	int nr;
+	static unsigned long j;
 
 	nr = zone_page_state(zone, NR_ACTIVE_FILE) +
 	     zone_page_state(zone, NR_INACTIVE_FILE);
@@ -3212,9 +3225,16 @@ unsigned long zone_reclaimable_pages(struct zone *zone)
 	if (nr < pages_min)
 		nr = 0;
 
-	if (nr_swap_pages > 0)
-		nr += zone_page_state(zone, NR_ACTIVE_ANON) +
-		      zone_page_state(zone, NR_INACTIVE_ANON);
+	anon_pages = zone_page_state(zone, NR_ACTIVE_ANON) +
+		     zone_page_state(zone, NR_INACTIVE_ANON);
+
+	if (total_swap_pages) {
+		nr += min(anon_pages, nr_swap_pages);
+		if (nr < 100 << 20 >> PAGE_SHIFT)
+			nr = 0;
+	} else {
+		nr += anon_pages;
+	}
 
 	return nr;
 }

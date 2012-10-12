@@ -18,6 +18,7 @@
  */
 
 #include <osk/mali_osk.h>
+#define CREATE_TRACE_POINTS
 #include <kbase/src/common/mali_kbase.h>
 #include <kbase/src/common/mali_kbase_uku.h>
 #include <kbase/src/common/mali_midg_regmap.h>
@@ -2724,7 +2725,6 @@ MODULE_LICENSE("GPL");
 
 #ifdef CONFIG_MALI_GATOR_SUPPORT
 /* Create the trace points (otherwise we just get code to call a tracepoint) */
-#define CREATE_TRACE_POINTS
 #include "mali_linux_trace.h"
 
 void kbase_trace_mali_pm_status(u32 event, u64 value)
@@ -2765,5 +2765,3 @@ void kbase_trace_mali_total_alloc_pages_change(long long int event)
 	trace_mali_total_alloc_pages_change(event);
 }
 #endif /* CONFIG_MALI_GATOR_SUPPORT */
-
-

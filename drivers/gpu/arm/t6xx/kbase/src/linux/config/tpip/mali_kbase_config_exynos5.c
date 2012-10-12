@@ -53,8 +53,14 @@
 #include <kbase/src/common/mali_kbase_defs.h>
 #include <kbase/src/linux/mali_kbase_config_linux.h>
 
+#ifndef CONFIG_MALI_SYSTEM_TRACE
+/*
+ * NB: if CONFIG_MALI_SYSTEM_TRACE is enabled then trace points
+ *     are declared via mali_kbase.h and constructed in kbase.
+ */
 #define	CREATE_TRACE_POINTS
 #include <trace/events/mali.h>
+#endif
 
 #if CONFIG_MALI_UNCACHED == 0
 #error CONFIG_MALI_UNCACHED should equal 1 for Exynos5 support, your scons commandline should contain 'no_syncsets=1'

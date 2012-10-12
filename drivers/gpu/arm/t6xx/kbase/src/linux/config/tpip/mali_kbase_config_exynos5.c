@@ -52,9 +52,7 @@
 #include <kbase/src/linux/mali_kbase_mem_linux.h>
 #include <kbase/src/common/mali_kbase_defs.h>
 #include <kbase/src/linux/mali_kbase_config_linux.h>
-
-#define	CREATE_TRACE_POINTS
-#include <trace/events/mali.h>
+#include <kbase/src/linux/mali_linux_dvfs_trace.h>
 
 #if CONFIG_MALI_UNCACHED == 0
 #error CONFIG_MALI_UNCACHED should equal 1 for Exynos5 support, your scons commandline should contain 'no_syncsets=1'

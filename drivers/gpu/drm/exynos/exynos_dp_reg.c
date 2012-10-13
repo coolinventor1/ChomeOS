@@ -132,6 +132,9 @@ void exynos_dp_reset(struct exynos_dp_device *dp)
 	writel(0x0, dp->reg_base + EXYNOS_DP_VIDEO_FIFO_THRD);
 	writel(0x20, dp->reg_base + EXYNOS_DP_AUDIO_MARGIN);
 
+	/* Turn on M_VID_GEN_FILTER_EN */
+	writel(0x4, dp->reg_base + EXYNOS_DP_M_CAL_CTL);
+
 	writel(0x4, dp->reg_base + EXYNOS_DP_M_VID_GEN_FILTER_TH);
 	writel(0x2, dp->reg_base + EXYNOS_DP_M_AUD_GEN_FILTER_TH);
 

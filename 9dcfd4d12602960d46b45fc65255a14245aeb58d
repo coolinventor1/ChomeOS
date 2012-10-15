@@ -33,6 +33,24 @@
       "revId": "9dcfd4d12602960d46b45fc65255a14245aeb58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//9jE\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1002049
+      },
+      "writtenOn": "2012-10-15T17:42:25Z",
+      "side": 1,
+      "message": "I might have missed something but as far as I could tell, you only called it from irq context when direct call backs were used.  Admittedly this won\u0027t fix the general usage of kds.",
+      "parentUuid": "AAAAQn//9k0\u003d",
+      "revId": "9dcfd4d12602960d46b45fc65255a14245aeb58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

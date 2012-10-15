@@ -58,6 +58,16 @@
 
 #define get_fimd_context(dev)	platform_get_drvdata(to_platform_device(dev))
 
+#define M_VID_MON		0x145B0718
+#define DP_DEBUG_CTL		0x145B06C0
+#define SYS_CTL_3		0x145B0608
+#define TOTAL_LINE_STA_L 	0x145B0090
+#define TOTAL_LINE_STA_H	0x145B0094
+#define TOTAL_PIXEL_STA_L	0x145B00AC
+#define TOTAL_PIXEL_STA_H	0x145B00B0
+#define ACTIVE_PIXEL_STA_L	0x145B00B4
+#define ACTIVE_PIXEL_STA_H	0x145B00B8
+
 struct fimd_win_data {
 	unsigned int		offset_x;
 	unsigned int		offset_y;
@@ -84,6 +94,14 @@ struct fimd_context {
 	struct resource			*regs_res;
 	void __iomem			*regs;
 	void __iomem			*regs_mie;
+	void __iomem			*m_vid_mon;
+	void __iomem			*sys_ctl_3;
+	void __iomem			*total_line_sta_l;
+	void __iomem			*total_line_sta_h;
+	void __iomem			*total_pixel_sta_l;
+	void __iomem			*total_pixel_sta_h;
+	void __iomem			*active_pixel_sta_l;
+	void __iomem			*active_pixel_sta_h;
 	struct fimd_win_data		win_data[WINDOWS_NR];
 	unsigned int			clkdiv[MAX_NR_PANELS];
 	unsigned int			default_win;
@@ -692,6 +710,11 @@ static struct exynos_drm_manager fimd_manager = {
 	.display_ops	= &fimd_display_ops,
 };
 
+static int count = 0, base_total_line_sta_l, base_total_line_sta_h,
+		  base_total_pixel_sta_l, base_total_pixel_sta_h, 
+		  base_active_pixel_sta_l, base_active_pixel_sta_h,
+		  base_m_vid_mon;
+
 static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
 {
 	struct fimd_context *ctx = (struct fimd_context *)dev_id;
@@ -705,6 +728,52 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
 	if (val & VIDINTCON1_INT_FRAME)
 		/* VSYNC interrupt */
 		writel(VIDINTCON1_INT_FRAME, ctx->regs + VIDINTCON1);
+
+	if(!count) {
+		if(readl(ctx->sys_ctl_3) && (1 << 2)) {
+			base_m_vid_mon = readl(ctx->m_vid_mon);
+			base_total_line_sta_l = readl(ctx->total_line_sta_l);
+			base_total_line_sta_h = readl(ctx->total_line_sta_h);
+			base_total_pixel_sta_l = readl(ctx->total_pixel_sta_l);
+			base_total_pixel_sta_h = readl(ctx->total_pixel_sta_h);
+			base_active_pixel_sta_l = readl(ctx->active_pixel_sta_l);
+			base_active_pixel_sta_h = readl(ctx->active_pixel_sta_h);
+			printk("base_total_line_sta_l = %x\nbase_total_line_sta_h = %x\n"
+				"base_total_pixel_sta_l = %x\nbase_total_pixel_sta_h = %x\n"
+				"base_active_pixel_sta_l = %x\nbase_active_pixel_sta_h = %x\nbase_m_vid_mon = %x\n\n",
+				base_total_line_sta_l, base_total_line_sta_h, base_total_pixel_sta_l,
+				base_total_pixel_sta_h, base_active_pixel_sta_l, base_active_pixel_sta_h, base_m_vid_mon);
+			count++;
+		}
+	}
+
+	val = readl(ctx->m_vid_mon);
+	if((val > (base_m_vid_mon + 2)) || (val < (base_m_vid_mon - 2)))
+		printk("M_VID_MON error: base value = %x, current value = %x\n", base_m_vid_mon, val);
+
+	val = readl(ctx->total_line_sta_l);
+	if(val != base_total_line_sta_l)
+		printk("base_total_line_sta_l = %xchanged_total_line_sta_l = %x\n", base_total_line_sta_l, val);
+
+	val = readl(ctx->total_line_sta_h);
+	if(val != base_total_line_sta_h)
+		printk("base_total_line_sta_h = %xchanged_total_line_sta_h = %x\n", base_total_line_sta_h, val);
+
+	val = readl(ctx->total_pixel_sta_l);
+	if(val != base_total_pixel_sta_l)
+		printk("base_total_pixel_sta_l = %xchanged_total_pixel_sta_l = %x\n", base_total_pixel_sta_l, val);
+
+	val = readl(ctx->total_pixel_sta_h);
+	if(val != base_total_pixel_sta_h)
+		printk("base_total_line_sta_h = %xchanged_total_line_sta_h = %x\n", base_total_pixel_sta_h, val);
+
+	val = readl(ctx->active_pixel_sta_l);
+	if(val != base_active_pixel_sta_l)
+		printk("base_active_pixel_sta_l = %xchanged_active_pixel_sta_l = %x\n", base_active_pixel_sta_l, val);
+
+	val = readl(ctx->active_pixel_sta_h);
+	if(val != base_active_pixel_sta_h)
+		printk("base_active_pixel_sta_h = %xchanged_active_pixel_sta_h= %x\n", base_active_pixel_sta_h, val);
 
 	/* check the crtc is detached already from encoder */
 	if (manager->pipe < 0)
@@ -1040,6 +1109,62 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	ctx->regs_mie = ioremap(MIE_BASE_ADDRESS, 0x400);
 	if (!ctx->regs_mie) {
 		dev_err(dev, "failed to map registers\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->m_vid_mon = ioremap(M_VID_MON, 4);
+	if (!ctx->m_vid_mon) {
+		dev_err(dev, "failed to map M_VID_MON\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->sys_ctl_3 = ioremap(SYS_CTL_3, 4);
+	if (!ctx->sys_ctl_3) {
+		dev_err(dev, "failed to map SYS_CTL_3\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->total_line_sta_l = ioremap(TOTAL_LINE_STA_L, 4);
+	if (!ctx->total_line_sta_l) {
+		dev_err(dev, "failed to map TOTAL_LINE_STA_L\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->total_line_sta_h = ioremap(TOTAL_LINE_STA_H, 4);
+	if (!ctx->total_line_sta_h) {
+		dev_err(dev, "failed to map TOTAL_LINE_STA_H\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->total_pixel_sta_l = ioremap(TOTAL_PIXEL_STA_L, 4);
+	if (!ctx->total_pixel_sta_l) {
+		dev_err(dev, "failed to map TOTAL_PIXEL_STA_L\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->total_pixel_sta_h = ioremap(TOTAL_PIXEL_STA_H, 4);
+	if (!ctx->total_pixel_sta_h) {
+		dev_err(dev, "failed to map TOTAL_PIXEL_STA_H\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->active_pixel_sta_l = ioremap(ACTIVE_PIXEL_STA_L, 4);
+	if (!ctx->active_pixel_sta_l) {
+		dev_err(dev, "failed to map ACTIVE_PIXEL_STA_L\n");
+		ret = -ENXIO;
+		goto err_req_region_io_mie;
+	}
+
+	ctx->active_pixel_sta_h = ioremap(ACTIVE_PIXEL_STA_H, 4);
+	if (!ctx->active_pixel_sta_h) {
+		dev_err(dev, "failed to map ACTIVE_PIXEL_STA_H\n");
 		ret = -ENXIO;
 		goto err_req_region_io_mie;
 	}

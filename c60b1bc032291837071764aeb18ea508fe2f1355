@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//9W4\u003d",
+        "filename": "drivers/regulator/tps65090-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-15T20:15:13Z",
+      "side": 1,
+      "message": "NIT: Tweak the error message to reflect this is a warning (and likely false) and not an error?\n\nI\u0027d also change this block to just be:\n\n if (!(control \u0026 ...)\n  dev_warn(\u0026rdev-\u003edev, \"reg ...\"\n\n return 0\n\nSo it fits the pattern of \"give warning on odd value then continue on normal path\"",
+      "revId": "c60b1bc032291837071764aeb18ea508fe2f1355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

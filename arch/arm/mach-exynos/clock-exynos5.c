@@ -1882,7 +1882,7 @@ static struct clk_ops exynos5_fout_apll_ops = {
 };
 
 static u32 exynos5_vpll_div[][5] = {
-	{70500000, 2, 94, 4, 0 },
+	{281000000, 3, 141, 2, 32768},
 };
 
 static unsigned long exynos5_vpll_get_rate(struct clk *clk)
@@ -2061,13 +2061,30 @@ void __init_or_cpufreq exynos5_setup_clocks(void)
 		printk(KERN_ERR "Unable to set parent %s of clock %s.\n",
 				clk_fout_epll.name, exynos5_clk_mout_epll.clk.name);
 
+	if (clk_set_parent(&exynos5_clk_mout_aclk_300_disp1_mid1.clk,
+			   &exynos5_clk_sclk_vpll.clk))
+		printk(KERN_ERR "Unable to set parent %s of clock %s.\n",
+				exynos5_clk_sclk_vpll.clk.name,
+				exynos5_clk_mout_aclk_300_disp1_mid1.clk.name);
+	if (clk_set_parent(&exynos5_clk_mout_aclk_300_disp1.clk,
+			   &exynos5_clk_mout_aclk_300_disp1_mid1.clk))
+		printk(KERN_ERR "Unable to set parent %s of clock %s.\n",
+				exynos5_clk_mout_aclk_300_disp1_mid1.clk.name,
+				exynos5_clk_mout_aclk_300_disp1.clk.name);
+	if (clk_set_parent(&exynos5_clk_aclk_300_disp1.clk,
+			   &exynos5_clk_dout_aclk_300_disp1.clk))
+		printk(KERN_ERR "Unable to set parent %s of clock %s.\n",
+				exynos5_clk_dout_aclk_300_disp1.clk.name,
+				exynos5_clk_aclk_300_disp1.clk.name);
+
 	clk_set_rate(&exynos5_clk_sclk_apll.clk, 100000000);
 	clk_set_rate(&exynos5_clk_aclk_266.clk, 300000000);
 
 	clk_set_rate(&exynos5_clk_aclk_acp.clk, 267000000);
 	clk_set_rate(&exynos5_clk_pclk_acp.clk, 134000000);
 
-	clk_set_rate(&clk_fout_vpll, 70500000);
+	clk_set_rate(&clk_fout_vpll, 281000000);
+	clk_set_rate(&exynos5_clk_dout_aclk_300_disp1.clk, 281000000);
 
 	for (ptr = 0; ptr < ARRAY_SIZE(exynos5_clksrcs); ptr++)
 		s3c_set_clksrc(&exynos5_clksrcs[ptr], true);

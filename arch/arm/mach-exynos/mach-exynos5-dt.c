@@ -157,9 +157,9 @@ static struct fb_videomode snow_fb_window[] = {
 		.left_margin    = 40,
 		.right_margin   = 40,
 		.upper_margin   = 10,
-		.lower_margin   = 12,
+		.lower_margin   = 10,
 		.hsync_len      = 32,
-		.vsync_len      = 6,
+		.vsync_len      = 5,
 		.xres           = 1366,
 		.yres           = 768,
 	}, {
@@ -1092,7 +1092,7 @@ static void __init exynos5250_dt_machine_init(void)
 			smdk5250_lcd1_pdata.panel[i].timing = snow_fb_window[i];
 
 		smdk5250_lcd1_pdata.panel_type = DP_LCD;
-		smdk5250_lcd1_pdata.clock_rate = 70500000;
+		smdk5250_lcd1_pdata.clock_rate = 70250000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
 #endif
 	}

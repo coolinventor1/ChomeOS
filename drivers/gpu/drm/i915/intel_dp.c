@@ -25,6 +25,7 @@
  *
  */
 
+#include <linux/dmi.h>
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/export.h>
@@ -1270,9 +1271,12 @@ static void intel_dp_sink_dpms(struct intel_dp *intel_dp, int mode)
 static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
 
-	ironlake_edp_backlight_off(intel_dp);
-	ironlake_edp_panel_off(intel_dp);
+	if (!dev_priv->disable_encoder_on_suspend) {
+		ironlake_edp_backlight_off(intel_dp);
+		ironlake_edp_panel_off(intel_dp);
+	}
 
 	/* Wake up the sink first */
 	ironlake_edp_panel_vdd_on(intel_dp);
@@ -1303,6 +1307,14 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 
 	if (HAS_PCH_CPT(dev))
 		intel_cpt_verify_modeset(dev, intel_crtc->pipe);
+}
+
+static void intel_dp_disable(struct drm_encoder *encoder)
+{
+	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+
+	ironlake_edp_backlight_off(intel_dp);
+	ironlake_edp_panel_off(intel_dp);
 }
 
 static void
@@ -2333,6 +2345,7 @@ static const struct drm_encoder_helper_funcs intel_dp_helper_funcs = {
 	.prepare = intel_dp_prepare,
 	.mode_set = intel_dp_mode_set,
 	.commit = intel_dp_commit,
+	.disable = intel_dp_disable,
 };
 
 static const struct drm_connector_funcs intel_dp_connector_funcs = {
@@ -2418,6 +2431,15 @@ intel_dp_add_properties(struct drm_device *dev,
 		intel_attach_panel_gamma_property(connector);
 	}
 }
+
+static const struct dmi_system_id disable_encoder_on_suspend_dmi_table[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+	},
+	{ }
+};
 
 void
 intel_dp_init(struct drm_device *dev, int output_reg)
@@ -2597,4 +2619,7 @@ intel_dp_init(struct drm_device *dev, int output_reg)
 		u32 temp = I915_READ(PEG_BAND_GAP_DATA);
 		I915_WRITE(PEG_BAND_GAP_DATA, (temp & ~0xf) | 0xd);
 	}
+
+	dev_priv->disable_encoder_on_suspend =
+		dmi_check_system(disable_encoder_on_suspend_dmi_table);
 }

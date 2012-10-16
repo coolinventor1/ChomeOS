@@ -28,6 +28,7 @@
  */
 
 #include <linux/device.h>
+#include <linux/dmi.h>
 #include "drmP.h"
 #include "drm.h"
 #include "i915_drm.h"
@@ -476,6 +477,18 @@ static int i915_drm_freeze(struct drm_device *dev)
 			return error;
 		}
 		drm_irq_uninstall(dev);
+
+		if (dev_priv->disable_encoder_on_suspend) {
+			struct drm_encoder *encoder;
+			struct drm_encoder_helper_funcs *encoder_funcs;
+			list_for_each_entry(encoder,
+					    &dev->mode_config.encoder_list,
+					    head) {
+				encoder_funcs = encoder->helper_private;
+				if (encoder_funcs->disable)
+					encoder_funcs->disable(encoder);
+			}
+		}
 	}
 
 	i915_save_state(dev);

@@ -462,6 +462,9 @@ int __gen6_gt_wait_for_fifo(struct drm_i915_private *dev_priv)
 static int i915_drm_freeze(struct drm_device *dev)
 {
 	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct list_head *encoder_list = &dev->mode_config.encoder_list;
+	struct drm_encoder *encoder;
+	struct drm_encoder_helper_funcs *encoder_funcs;
 
 	drm_kms_helper_poll_disable(dev);
 
@@ -476,6 +479,12 @@ static int i915_drm_freeze(struct drm_device *dev)
 			return error;
 		}
 		drm_irq_uninstall(dev);
+
+		list_for_each_entry(encoder, encoder_list, head) {
+			encoder_funcs = encoder->helper_private;
+			if (encoder_funcs->disable)
+				encoder_funcs->disable(encoder);
+		}
 	}
 
 	i915_save_state(dev);

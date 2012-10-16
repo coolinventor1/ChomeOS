@@ -25,6 +25,7 @@
  *
  */
 
+#include <linux/dmi.h>
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/export.h>
@@ -1270,9 +1271,12 @@ static void intel_dp_sink_dpms(struct intel_dp *intel_dp, int mode)
 static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
 
-	ironlake_edp_backlight_off(intel_dp);
-	ironlake_edp_panel_off(intel_dp);
+	if (!dev_priv->disable_encoder_on_suspend) {
+		ironlake_edp_backlight_off(intel_dp);
+		ironlake_edp_panel_off(intel_dp);
+	}
 
 	/* Wake up the sink first */
 	ironlake_edp_panel_vdd_on(intel_dp);
@@ -2422,6 +2426,15 @@ intel_dp_add_properties(struct drm_device *dev,
 	}
 }
 
+static const struct dmi_system_id disable_encoder_on_suspend_dmi_table[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+	},
+	{ }
+};
+
 void
 intel_dp_init(struct drm_device *dev, int output_reg)
 {
@@ -2600,4 +2613,7 @@ intel_dp_init(struct drm_device *dev, int output_reg)
 		u32 temp = I915_READ(PEG_BAND_GAP_DATA);
 		I915_WRITE(PEG_BAND_GAP_DATA, (temp & ~0xf) | 0xd);
 	}
+
+	dev_priv->disable_encoder_on_suspend =
+		dmi_check_system(disable_encoder_on_suspend_dmi_table);
 }

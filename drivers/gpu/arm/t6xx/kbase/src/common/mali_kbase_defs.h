@@ -602,7 +602,7 @@ struct kbase_device {
 
 	/* Platform specific private data to be accessed by mali_kbase_config_xxx.c only */
 	void                    *platform_context;
-#ifdef CONFIG_MALI_T6XX_RT_PM
+#ifdef CONFIG_T6XX_RT_PM
 	struct delayed_work runtime_pm_workqueue;
 #endif
 };

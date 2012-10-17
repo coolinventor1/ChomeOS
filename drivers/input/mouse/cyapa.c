@@ -631,6 +631,12 @@ static int cyapa_get_state(struct cyapa *cyapa)
 		cyapa->state = CYAPA_STATE_BL_ACTIVE;
 	} else {
 		cyapa_dbg(cyapa, "device state: bootloader idle\n");
+		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%x\n",
+			  status[REG_OP_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%x\n",
+			  status[REG_BL_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%x\n",
+			  status[REG_BL_ERROR]);
 		cyapa->state = CYAPA_STATE_BL_IDLE;
 	}
 
@@ -828,6 +834,7 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
 		return ret;
 	if (cyapa->state != CYAPA_STATE_OP) {
 		cyapa->debug = true;
+		cyapa_get_state(cyapa);
 		cyapa_dbg(cyapa, "bl_exit failed. Now in state %s.\n",
 			  cyapa_state_to_string(cyapa));
 		return -EAGAIN;
@@ -1214,7 +1221,7 @@ static int cyapa_firmware(struct cyapa *cyapa)
 
 	ret = cyapa_bl_activate(cyapa);
 	if (ret) {
-		dev_err(dev, "Error in bl_enter\n");
+		dev_err(dev, "Error in bl_activate\n");
 		goto err_detect;
 	}
 

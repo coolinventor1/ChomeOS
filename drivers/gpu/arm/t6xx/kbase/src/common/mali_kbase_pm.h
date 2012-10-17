@@ -46,6 +46,14 @@ typedef enum kbase_pm_policy_id
 	KBASE_PM_POLICY_ID_COARSE_DEMAND
 } kbase_pm_policy_id;
 
+struct exynos_context {
+	/** Indicator if system clock to mail-t604 is active */
+	int cmu_pmu_status;
+	/** cmd & pmu lock */
+	spinlock_t cmu_pmu_lock;
+	struct clk *sclk_g3d;
+};
+
 /** The types of core in a GPU.
  *
  * These enumerated values are used in calls to @ref kbase_pm_invoke_power_up, @ref kbase_pm_invoke_power_down, @ref

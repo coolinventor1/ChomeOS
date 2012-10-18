@@ -17,6 +17,8 @@
 #include <linux/init.h>
 #include <linux/crc32.h>
 #include <linux/ioport.h>
+#include <linux/module.h>
+#include <linux/moduleparam.h>
 #include <linux/slab.h>
 
 #include <plat/pm.h>
@@ -37,10 +39,51 @@
 
 #define CHECK_CHUNKSIZE (CONFIG_SAMSUNG_PM_CHECK_CHUNKSIZE * 1024)
 
+static bool use_xor = 0;
+static bool enabled = 1;
+static bool should_panic = 0;
+
 static u32 crc_size;	/* size needed for the crc block */
 static u32 *crcs;	/* allocated over suspend/resume */
 
 typedef u32 *(run_fn_t)(struct resource *ptr, u32 *arg);
+
+module_param(use_xor, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(use_xor, "Use XOR checks instead of CRC");
+module_param(enabled, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(enabled, "Enable memory validation on suspend/resume");
+module_param(should_panic, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(should_panic, "Panic on CRC errors");
+
+/**
+ * s3c_pm_xor_mem() - XOR all the words in the memory range passed
+ * @ptr: Pointer to the start of the memory range
+ * @len: Length (in bytes) of the memory range
+ *
+ */
+static u32 s3c_pm_xor_mem(u32 *ptr, size_t len) {
+	int xor_value = 0;
+	int i;
+
+	len >>= 2; // get words, not bytes
+	for (i = 0; i < len; i++, ptr++)
+		xor_value ^= *ptr;
+	return xor_value;
+}
+
+/**
+ * s3c_pm_process_mem() - Helper function to pick between CRC or XOR
+ * @start_value: Starting point for crc function
+ * @ptr: Pointer to the start of the memory range
+ * @len: Length (in bytes) of the memory range
+ *
+ */
+static inline u32 s3c_pm_process_mem(u32 start_value, void *ptr, size_t len) {
+	if (use_xor)
+		return s3c_pm_xor_mem(ptr, len);
+	else
+		return crc32_le(start_value, ptr, len);
+}
 
 /* s3c_pm_run_res
  *
@@ -91,7 +134,6 @@ static u32 *s3c_pm_countram(struct resource *res, u32 *val)
  * allocating, and thus touching bits of the kernel we do not
  * know about.
 */
-
 void s3c_pm_check_prepare(void)
 {
 	crc_size = 0;
@@ -116,7 +158,7 @@ static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 		if (left > CHECK_CHUNKSIZE)
 			left = CHECK_CHUNKSIZE;
 
-		*val = crc32_le(~0, phys_to_virt(addr), left);
+		*val = s3c_pm_process_mem(~0, phys_to_virt(addr), left);
 		val++;
 	}
 
@@ -152,6 +194,12 @@ static inline int in_region(void *ptr, int size, void *what, size_t whatsz)
 	return 1;
 }
 
+/* externs from printk.c and sleep.S */
+extern u32 *sleep_save_sp;
+extern char *pm_check_log_buf;
+extern int *pm_check_log_buf_len;
+extern unsigned *pm_check_logged_chars;
+
 /**
  * s3c_pm_runcheck() - helper to check a resource on restore.
  * @res: The resource to check
@@ -185,21 +233,44 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 			S3C_PMDBG("skipping %08lx, has stack in\n", addr);
 			goto skip_check;
 		}
-
 		if (in_region(ptr, left, crcs, crc_size)) {
 			S3C_PMDBG("skipping %08lx, has crc block in\n", addr);
+			goto skip_check;
+		}
+		if (in_region(ptr, left, pm_check_logged_chars,
+				sizeof(unsigned))) {
+			S3C_PMDBG("skipping %08lx, has logged_chars in\n", addr);
+			goto skip_check;
+		}
+		if (in_region(ptr, left, pm_check_log_buf,
+				*pm_check_log_buf_len)) {
+			S3C_PMDBG("skipping %08lx, has log_buf in\n", addr);
+			goto skip_check;
+		}
+		if (in_region(ptr, left, &sleep_save_sp,
+				sizeof(u32 *))) {
+			S3C_PMDBG("skipping %08lx, has sleep_save_sp in\n", addr);
+			goto skip_check;
+		}
+		/* random guess at size of sleep_save_sp stacks */
+		if (in_region(ptr, left, sleep_save_sp, 256)) {
+			S3C_PMDBG("skipping %08lx, has *sleep_save_sp in\n", addr);
 			goto skip_check;
 		}
 
 		/* calculate and check the checksum */
 
-		calc = crc32_le(~0, ptr, left);
+		calc = s3c_pm_process_mem(~0, ptr, left);
 		if (calc != *val) {
 			printk(KERN_ERR "Restore CRC error at "
 			       "%08lx (%08x vs %08x)\n", addr, calc, *val);
 
 			S3C_PMDBG("Restore CRC error at %08lx (%08x vs %08x)\n",
 			    addr, calc, *val);
+			if (should_panic) {
+				panic("Restore CRC error at %08lx (%08x vs %08x)\n",
+					addr, calc, *val);
+			}
 		}
 
 	skip_check:
@@ -234,4 +305,3 @@ void s3c_pm_check_cleanup(void)
 	kfree(crcs);
 	crcs = NULL;
 }
-

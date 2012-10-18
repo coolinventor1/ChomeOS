@@ -53,11 +53,13 @@
 #include <kbase/src/common/mali_kbase_defs.h>
 #include <kbase/src/linux/mali_kbase_config_linux.h>
 
-#ifndef CONFIG_MALI_SYSTEM_TRACE
+#ifdef CONFIG_MALI_SYSTEM_TRACE
 /*
  * NB: if CONFIG_MALI_SYSTEM_TRACE is enabled then trace points
  *     are declared via mali_kbase.h and constructed in kbase.
  */
+#include <drm/drm_notifier.h>
+#else
 #define	CREATE_TRACE_POINTS
 #include <trace/events/mali.h>
 #endif
@@ -119,6 +121,9 @@ void kbase_platform_term(struct kbase_device *kbdev);
 #ifdef CONFIG_T6XX_DEBUG_SYS
 static int kbase_platform_create_sysfs_file(struct device *dev);
 #endif /* CONFIG_T6XX_DEBUG_SYS */
+
+static int mali_setup_system_tracing(struct device *dev);
+static void mali_cleanup_system_tracing(struct device *dev);
 
 struct exynos_context
 {
@@ -1161,6 +1166,9 @@ static int kbase_platform_create_sysfs_file(struct device *dev)
 	}
 #endif
 #endif /* CONFIG_T6XX_DVFS */
+	if (!mali_setup_system_tracing(dev))
+		goto out;
+
 
 	return 0;
 out:
@@ -1180,6 +1188,7 @@ void kbase_platform_remove_sysfs_file(struct device *dev)
 	device_remove_file(dev, &dev_attr_asv);
 #endif
 #endif /* CONFIG_T6XX_DVFS */
+	mali_cleanup_system_tracing(dev);
 }
 #endif /* CONFIG_T6XX_DEBUG_SYS */
 
@@ -1961,3 +1970,490 @@ out:
 	return utilisation;
 }
 #endif
+
+#ifdef CONFIG_MALI_SYSTEM_TRACE
+/* Mali hw counter blocks */
+enum {
+	BLOCK_JM = 0,
+	BLOCK_TILER,
+	BLOCK_SHADER,
+	BLOCK_MMU,
+	BLOCK_MAX,
+};
+
+/* Mali hw counters by block */
+#define	BLOCK_OFF(b)	((b) << 6)
+
+/* Job Manager (Block 0) */
+#define	BLOCK_JM_OFF	BLOCK_OFF(BLOCK_JM)
+/* NB: if enabled the GPU will stay active when idle */
+#define MALI_HW_GPU_ACTIVE		(BLOCK_JM_OFF + 6)
+#define MALI_HW_IRQ_ACTIVE		(BLOCK_JM_OFF + 7)
+
+#define MALI_HW_JS0_JOBS		(BLOCK_JM_OFF + 8*0 + 8)
+#define MALI_HW_JS0_TASKS		(BLOCK_JM_OFF + 8*0 + 9)
+#define MALI_HW_JS0_ACTIVE		(BLOCK_JM_OFF + 8*0 + 10)
+#define MALI_HW_JS0_WAIT_READ		(BLOCK_JM_OFF + 8*0 + 11)
+#define MALI_HW_JS0_WAIT_ISSUE		(BLOCK_JM_OFF + 8*0 + 12)
+#define MALI_HW_JS0_WAIT_DEPEND		(BLOCK_JM_OFF + 8*0 + 13)
+#define MALI_HW_JS0_WAIT_FINISH		(BLOCK_JM_OFF + 8*0 + 14)
+
+#define MALI_HW_JS1_JOBS		(BLOCK_JM_OFF + 8*1 + 8)
+#define MALI_HW_JS1_TASKS		(BLOCK_JM_OFF + 8*1 + 9)
+#define MALI_HW_JS1_ACTIVE		(BLOCK_JM_OFF + 8*1 + 10)
+#define MALI_HW_JS1_WAIT_READ		(BLOCK_JM_OFF + 8*1 + 11)
+#define MALI_HW_JS1_WAIT_ISSUE		(BLOCK_JM_OFF + 8*1 + 12)
+#define MALI_HW_JS1_WAIT_DEPEND		(BLOCK_JM_OFF + 8*1 + 13)
+#define MALI_HW_JS1_WAIT_FINISH		(BLOCK_JM_OFF + 8*1 + 14)
+
+#define MALI_HW_JS2_JOBS		(BLOCK_JM_OFF + 8*2 + 8)
+#define MALI_HW_JS2_TASKS		(BLOCK_JM_OFF + 8*2 + 9)
+#define MALI_HW_JS2_ACTIVE		(BLOCK_JM_OFF + 8*2 + 10)
+#define MALI_HW_JS2_WAIT_READ		(BLOCK_JM_OFF + 8*2 + 11)
+#define MALI_HW_JS2_WAIT_ISSUE		(BLOCK_JM_OFF + 8*2 + 12)
+#define MALI_HW_JS2_WAIT_DEPEND		(BLOCK_JM_OFF + 8*2 + 13)
+#define MALI_HW_JS2_WAIT_FINISH		(BLOCK_JM_OFF + 8*2 + 14)
+
+#define MALI_HW_JS3_JOBS		(BLOCK_JM_OFF + 8*3 + 8)
+#define MALI_HW_JS3_TASKS		(BLOCK_JM_OFF + 8*3 + 9)
+#define MALI_HW_JS3_ACTIVE		(BLOCK_JM_OFF + 8*3 + 10)
+#define MALI_HW_JS3_WAIT_READ		(BLOCK_JM_OFF + 8*3 + 11)
+#define MALI_HW_JS3_WAIT_ISSUE		(BLOCK_JM_OFF + 8*3 + 12)
+#define MALI_HW_JS3_WAIT_DEPEND		(BLOCK_JM_OFF + 8*3 + 13)
+#define MALI_HW_JS3_WAIT_FINISH		(BLOCK_JM_OFF + 8*3 + 14)
+
+#define MALI_HW_JS4_JOBS		(BLOCK_JM_OFF + 8*4 + 8)
+#define MALI_HW_JS4_TASKS		(BLOCK_JM_OFF + 8*4 + 9)
+#define MALI_HW_JS4_ACTIVE		(BLOCK_JM_OFF + 8*4 + 10)
+#define MALI_HW_JS4_WAIT_READ		(BLOCK_JM_OFF + 8*4 + 11)
+#define MALI_HW_JS4_WAIT_ISSUE		(BLOCK_JM_OFF + 8*4 + 12)
+#define MALI_HW_JS4_WAIT_DEPEND		(BLOCK_JM_OFF + 8*4 + 13)
+#define MALI_HW_JS4_WAIT_FINISH		(BLOCK_JM_OFF + 8*4 + 14)
+
+#define MALI_HW_JS5_JOBS		(BLOCK_JM_OFF + 8*5 + 8)
+#define MALI_HW_JS5_TASKS		(BLOCK_JM_OFF + 8*5 + 9)
+#define MALI_HW_JS5_ACTIVE		(BLOCK_JM_OFF + 8*5 + 10)
+#define MALI_HW_JS5_WAIT_READ		(BLOCK_JM_OFF + 8*5 + 11)
+#define MALI_HW_JS5_WAIT_ISSUE		(BLOCK_JM_OFF + 8*5 + 12)
+#define MALI_HW_JS5_WAIT_DEPEND		(BLOCK_JM_OFF + 8*5 + 13)
+#define MALI_HW_JS5_WAIT_FINISH		(BLOCK_JM_OFF + 8*5 + 14)
+
+#define MALI_HW_JS6_JOBS		(BLOCK_JM_OFF + 8*6 + 8)
+#define MALI_HW_JS6_TASKS		(BLOCK_JM_OFF + 8*6 + 9)
+#define MALI_HW_JS6_ACTIVE		(BLOCK_JM_OFF + 8*6 + 10)
+#define MALI_HW_JS6_WAIT_READ		(BLOCK_JM_OFF + 8*6 + 11)
+#define MALI_HW_JS6_WAIT_ISSUE		(BLOCK_JM_OFF + 8*6 + 12)
+#define MALI_HW_JS6_WAIT_DEPEND		(BLOCK_JM_OFF + 8*6 + 13)
+#define MALI_HW_JS6_WAIT_FINISH		(BLOCK_JM_OFF + 8*6 + 14)
+
+/* Tiler (Block 1) */
+#define	BLOCK_TILER_OFF	BLOCK_OFF(BLOCK_TILER)
+#define MALI_HW_JOBS_PROCESSED		(BLOCK_TILER_OFF + 3)
+#define MALI_HW_TRIANGLES		(BLOCK_TILER_OFF + 4)
+#define MALI_HW_QUADS			(BLOCK_TILER_OFF + 5)
+#define MALI_HW_POLYGONS		(BLOCK_TILER_OFF + 6)
+#define MALI_HW_POINTS			(BLOCK_TILER_OFF + 7)
+#define MALI_HW_LINES			(BLOCK_TILER_OFF + 8)
+#define MALI_HW_VCACHE_HIT		(BLOCK_TILER_OFF + 9)
+#define MALI_HW_VCACHE_MISS		(BLOCK_TILER_OFF + 10)
+#define MALI_HW_FRONT_FACING		(BLOCK_TILER_OFF + 11)
+#define MALI_HW_BACK_FACING		(BLOCK_TILER_OFF + 12)
+#define MALI_HW_PRIM_VISIBLE		(BLOCK_TILER_OFF + 13)
+#define MALI_HW_PRIM_CULLED		(BLOCK_TILER_OFF + 14)
+#define MALI_HW_PRIM_CLIPPED		(BLOCK_TILER_OFF + 15)
+
+#define MALI_HW_COMPRESS_IN		(BLOCK_TILER_OFF + 32)
+#define MALI_HW_COMPRESS_OUT		(BLOCK_TILER_OFF + 33)
+#define MALI_HW_COMPRESS_FLUSH		(BLOCK_TILER_OFF + 34)
+#define MALI_HW_TIMESTAMPS		(BLOCK_TILER_OFF + 35)
+#define MALI_HW_PCACHE_HIT		(BLOCK_TILER_OFF + 36)
+#define MALI_HW_PCACHE_MISS		(BLOCK_TILER_OFF + 37)
+#define MALI_HW_PCACHE_LINE		(BLOCK_TILER_OFF + 38)
+#define MALI_HW_PCACHE_STALL		(BLOCK_TILER_OFF + 39)
+#define MALI_HW_WRBUF_HIT		(BLOCK_TILER_OFF + 40)
+#define MALI_HW_WRBUF_MISS		(BLOCK_TILER_OFF + 41)
+#define MALI_HW_WRBUF_LINE		(BLOCK_TILER_OFF + 42)
+#define MALI_HW_WRBUF_PARTIAL		(BLOCK_TILER_OFF + 43)
+#define MALI_HW_WRBUF_STALL		(BLOCK_TILER_OFF + 44)
+#define MALI_HW_ACTIVE			(BLOCK_TILER_OFF + 45)
+#define MALI_HW_LOADING_DESC		(BLOCK_TILER_OFF + 46)
+#define MALI_HW_INDEX_WAIT		(BLOCK_TILER_OFF + 47)
+#define MALI_HW_INDEX_RANGE_WAIT	(BLOCK_TILER_OFF + 48)
+#define MALI_HW_VERTEX_WAIT		(BLOCK_TILER_OFF + 49)
+#define MALI_HW_PCACHE_WAIT		(BLOCK_TILER_OFF + 50)
+#define MALI_HW_WRBUF_WAIT		(BLOCK_TILER_OFF + 51)
+#define MALI_HW_BUS_READ		(BLOCK_TILER_OFF + 52)
+#define MALI_HW_BUS_WRITE		(BLOCK_TILER_OFF + 53)
+
+#define MALI_HW_UTLB_STALL		(BLOCK_TILER_OFF + 59)
+#define MALI_HW_UTLB_REPLAY_MISS	(BLOCK_TILER_OFF + 60)
+#define MALI_HW_UTLB_REPLAY_FULL	(BLOCK_TILER_OFF + 61)
+#define MALI_HW_UTLB_NEW_MISS		(BLOCK_TILER_OFF + 62)
+#define MALI_HW_UTLB_HIT		(BLOCK_TILER_OFF + 63)
+
+/* Shader Core (Block 2) */
+#define	BLOCK_SHADER_OFF	BLOCK_OFF(BLOCK_SHADER)
+#define MALI_HW_SHADER_CORE_ACTIVE	(BLOCK_SHADER_OFF + 3)
+#define MALI_HW_FRAG_ACTIVE		(BLOCK_SHADER_OFF + 4)
+#define MALI_HW_FRAG_PRIMATIVES		(BLOCK_SHADER_OFF + 5)
+#define MALI_HW_FRAG_PRIMATIVES_DROPPED	(BLOCK_SHADER_OFF + 6)
+#define MALI_HW_FRAG_CYCLE_DESC		(BLOCK_SHADER_OFF + 7)
+#define MALI_HW_FRAG_CYCLES_PLR		(BLOCK_SHADER_OFF + 8)
+#define MALI_HW_FRAG_CYCLES_VERT	(BLOCK_SHADER_OFF + 9)
+#define MALI_HW_FRAG_CYCLES_TRISETUP	(BLOCK_SHADER_OFF + 10)
+#define MALI_HW_FRAG_CYCLES_RAST	(BLOCK_SHADER_OFF + 11)
+#define MALI_HW_FRAG_THREADS		(BLOCK_SHADER_OFF + 12)
+#define MALI_HW_FRAG_DUMMY_THREADS	(BLOCK_SHADER_OFF + 13)
+#define MALI_HW_FRAG_QUADS_RAST		(BLOCK_SHADER_OFF + 14)
+#define MALI_HW_FRAG_QUADS_EZS_TEST	(BLOCK_SHADER_OFF + 15)
+#define MALI_HW_FRAG_QUADS_EZS_KILLED	(BLOCK_SHADER_OFF + 16)
+#define MALI_HW_FRAG_QUADS_LZS_TEST	(BLOCK_SHADER_OFF + 17)
+#define MALI_HW_FRAG_QUADS_LZS_KILLED	(BLOCK_SHADER_OFF + 18)
+#define MALI_HW_FRAG_CYCLE_NO_TILE	(BLOCK_SHADER_OFF + 19)
+#define MALI_HW_FRAG_NUM_TILES		(BLOCK_SHADER_OFF + 20)
+#define MALI_HW_FRAG_TRANS_ELIM		(BLOCK_SHADER_OFF + 21)
+#define MALI_HW_COMPUTE_ACTIVE		(BLOCK_SHADER_OFF + 22)
+#define MALI_HW_COMPUTE_TASKS		(BLOCK_SHADER_OFF + 23)
+#define MALI_HW_COMPUTE_THREADS		(BLOCK_SHADER_OFF + 24)
+#define MALI_HW_COMPUTE_CYCLES_DESC	(BLOCK_SHADER_OFF + 25)
+#define MALI_HW_TRIPIPE_ACTIVE		(BLOCK_SHADER_OFF + 26)
+#define MALI_HW_ARITH_WORDS		(BLOCK_SHADER_OFF + 27)
+#define MALI_HW_ARITH_CYCLES_REG	(BLOCK_SHADER_OFF + 28)
+#define MALI_HW_ARITH_CYCLES_L0		(BLOCK_SHADER_OFF + 29)
+#define MALI_HW_ARITH_FRAG_DEPEND	(BLOCK_SHADER_OFF + 30)
+#define MALI_HW_LS_WORDS		(BLOCK_SHADER_OFF + 31)
+#define MALI_HW_LS_ISSUES		(BLOCK_SHADER_OFF + 32)
+#define MALI_HW_LS_RESTARTS		(BLOCK_SHADER_OFF + 33)
+#define MALI_HW_LS_REISSUES_MISS	(BLOCK_SHADER_OFF + 34)
+#define MALI_HW_LS_REISSUES_VD		(BLOCK_SHADER_OFF + 35)
+#define MALI_HW_LS_REISSUE_ATTRIB_MISS	(BLOCK_SHADER_OFF + 36)
+#define MALI_HW_LS_NO_WB		(BLOCK_SHADER_OFF + 37)
+#define MALI_HW_TEX_WORDS		(BLOCK_SHADER_OFF + 38)
+#define MALI_HW_TEX_BUBBLES		(BLOCK_SHADER_OFF + 39)
+#define MALI_HW_TEX_WORDS_L0		(BLOCK_SHADER_OFF + 40)
+#define MALI_HW_TEX_WORDS_DESC		(BLOCK_SHADER_OFF + 41)
+#define MALI_HW_TEX_THREADS		(BLOCK_SHADER_OFF + 42)
+#define MALI_HW_TEX_RECIRC_FMISS	(BLOCK_SHADER_OFF + 43)
+#define MALI_HW_TEX_RECIRC_DESC		(BLOCK_SHADER_OFF + 44)
+#define MALI_HW_TEX_RECIRC_MULTI	(BLOCK_SHADER_OFF + 45)
+#define MALI_HW_TEX_RECIRC_PMISS	(BLOCK_SHADER_OFF + 46)
+#define MALI_HW_TEX_RECIRC_CONF		(BLOCK_SHADER_OFF + 47)
+#define MALI_HW_LSC_READ_HITS		(BLOCK_SHADER_OFF + 48)
+#define MALI_HW_LSC_READ_MISSES		(BLOCK_SHADER_OFF + 49)
+#define MALI_HW_LSC_WRITE_HITS		(BLOCK_SHADER_OFF + 50)
+#define MALI_HW_LSC_WRITE_MISSES	(BLOCK_SHADER_OFF + 51)
+#define MALI_HW_LSC_ATOMIC_HITS		(BLOCK_SHADER_OFF + 52)
+#define MALI_HW_LSC_ATOMIC_MISSES	(BLOCK_SHADER_OFF + 53)
+#define MALI_HW_LSC_LINE_FETCHES	(BLOCK_SHADER_OFF + 54)
+#define MALI_HW_LSC_DIRTY_LINE		(BLOCK_SHADER_OFF + 55)
+#define MALI_HW_LSC_SNOOPS		(BLOCK_SHADER_OFF + 56)
+#define MALI_HW_AXI_TLB_STALL		(BLOCK_SHADER_OFF + 57)
+#define MALI_HW_AXI_TLB_MIESS		(BLOCK_SHADER_OFF + 58)
+#define MALI_HW_AXI_TLB_TRANSACTION	(BLOCK_SHADER_OFF + 59)
+#define MALI_HW_LS_TLB_MISS		(BLOCK_SHADER_OFF + 60)
+#define MALI_HW_LS_TLB_HIT		(BLOCK_SHADER_OFF + 61)
+#define MALI_HW_AXI_BEATS_READ		(BLOCK_SHADER_OFF + 62)
+#define MALI_HW_AXI_BEATS_WRITTEN	(BLOCK_SHADER_OFF + 63)
+
+/* L2 and MMU (Block 3) */
+#define	BLOCK_MMU_OFF	BLOCK_OFF(BLOCK_MMU)
+#define MALI_HW_MMU_TABLE_WALK		(BLOCK_MMU_OFF + 4)
+#define MALI_HW_MMU_REPLAY_MISS		(BLOCK_MMU_OFF + 5)
+#define MALI_HW_MMU_REPLAY_FULL		(BLOCK_MMU_OFF + 6)
+#define MALI_HW_MMU_NEW_MISS		(BLOCK_MMU_OFF + 7)
+#define MALI_HW_MMU_HIT			(BLOCK_MMU_OFF + 8)
+
+#if 0
+#define MALI_HW_UTLB_STALL		(BLOCK_MMU_OFF + 16)
+#define MALI_HW_UTLB_REPLAY_MISS	(BLOCK_MMU_OFF + 17)
+#define MALI_HW_UTLB_REPLAY_FULL	(BLOCK_MMU_OFF + 18)
+#define MALI_HW_UTLB_NEW_MISS		(BLOCK_MMU_OFF + 19)
+#define MALI_HW_UTLB_HIT		(BLOCK_MMU_OFF + 20)
+#endif
+
+#define MALI_HW_L2_WRITE_BEATS		(BLOCK_MMU_OFF + 30)
+#define MALI_HW_L2_READ_BEATS		(BLOCK_MMU_OFF + 31)
+#define MALI_HW_L2_ANY_LOOKUP		(BLOCK_MMU_OFF + 32)
+#define MALI_HW_L2_READ_LOOKUP		(BLOCK_MMU_OFF + 33)
+#define MALI_HW_L2_SREAD_LOOKUP		(BLOCK_MMU_OFF + 34)
+#define MALI_HW_L2_READ_REPLAY		(BLOCK_MMU_OFF + 35)
+#define MALI_HW_L2_READ_SNOOP		(BLOCK_MMU_OFF + 36)
+#define MALI_HW_L2_READ_HIT		(BLOCK_MMU_OFF + 37)
+#define MALI_HW_L2_CLEAN_MISS		(BLOCK_MMU_OFF + 38)
+#define MALI_HW_L2_WRITE_LOOKUP		(BLOCK_MMU_OFF + 39)
+#define MALI_HW_L2_SWRITE_LOOKUP	(BLOCK_MMU_OFF + 40)
+#define MALI_HW_L2_WRITE_REPLAY		(BLOCK_MMU_OFF + 41)
+#define MALI_HW_L2_WRITE_SNOOP		(BLOCK_MMU_OFF + 42)
+#define MALI_HW_L2_WRITE_HIT		(BLOCK_MMU_OFF + 43)
+#define MALI_HW_L2_EXT_READ_FULL	(BLOCK_MMU_OFF + 44)
+#define MALI_HW_L2_EXT_READ_HALF	(BLOCK_MMU_OFF + 45)
+#define MALI_HW_L2_EXT_WRITE_FULL	(BLOCK_MMU_OFF + 46)
+#define MALI_HW_L2_EXT_WRITE_HALF	(BLOCK_MMU_OFF + 47)
+#define MALI_HW_L2_EXT_READ		(BLOCK_MMU_OFF + 48)
+#define MALI_HW_L2_EXT_READ_LINE	(BLOCK_MMU_OFF + 49)
+#define MALI_HW_L2_EXT_WRITE		(BLOCK_MMU_OFF + 50)
+#define MALI_HW_L2_EXT_WRITE_LINE	(BLOCK_MMU_OFF + 51)
+#define MALI_HW_L2_EXT_WRITE_SMALL	(BLOCK_MMU_OFF + 52)
+#define MALI_HW_L2_EXT_BARRIER		(BLOCK_MMU_OFF + 53)
+#define MALI_HW_L2_EXT_AR_STALL		(BLOCK_MMU_OFF + 54)
+#define MALI_HW_L2_EXT_R_BUF_FULL	(BLOCK_MMU_OFF + 55)
+#define MALI_HW_L2_EXT_RD_BUF_FULL	(BLOCK_MMU_OFF + 56)
+#define MALI_HW_L2_EXT_R_RAW		(BLOCK_MMU_OFF + 57)
+#define MALI_HW_L2_EXT_W_STALL		(BLOCK_MMU_OFF + 58)
+#define MALI_HW_L2_EXT_W_BUF_FULL	(BLOCK_MMU_OFF + 59)
+#define MALI_HW_L2_EXT_R_W_HAZARD	(BLOCK_MMU_OFF + 60)
+#define MALI_HW_L2_TAG_HAZARD		(BLOCK_MMU_OFF + 61)
+#define MALI_HW_L2_SNOOP_FULL		(BLOCK_MMU_OFF + 62)
+#define MALI_HW_L2_REPLAY_FULL		(BLOCK_MMU_OFF + 63)
+
+#define	hwc_off(x)	((x) & 0x3f)		/* offset in block */
+#define	hwc_bit(x)	(hwc_off(x) >> 2)	/* block bm enable bit */
+
+struct mali_hwcounter_state {
+	struct workqueue_struct *wq;		/* collection context */
+	struct kbase_context *ctx;		/* kbase device context */
+	void *buf;				/* counter data buffer */
+	kbase_uk_hwcnt_setup setup;		/* hwcounter setup block */
+	bool active;				/* collecting data */
+	u32 last_read[256];
+};
+static struct mali_hwcounter_state mali_hwcs;
+static osk_spinlock mali_hwcounter_spinlock;
+
+#define	__BLOCK_CHECK_ENABLED(block, event) do {			\
+	if (static_key_false(&__tracepoint_mali_hwc_##event.key)) {	\
+		mali_hwcs.setup.block##_bm |= 1<< hwc_bit(MALI_HW_##event);\
+		ncounters++;						\
+	}								\
+} while (0)
+#define	JM_CHECK_ENABLED(ev) __BLOCK_CHECK_ENABLED(jm, ev)
+#define	TILER_CHECK_ENABLED(ev) __BLOCK_CHECK_ENABLED(tiler, ev)
+#define	SHADER_CHECK_ENABLED(ev) __BLOCK_CHECK_ENABLED(shader, ev)
+#define	MMU_CHECK_ENABLED(ev) __BLOCK_CHECK_ENABLED(mmu_l2, ev)
+
+static int block_update(const int boff, const int event_num)
+{
+	const u32 *block = ((const u32 *)((uintptr_t)mali_hwcs.buf + boff));
+	u32 value = block[hwc_off(event_num)];
+	if (boff == 0x000) {
+		value += block[hwc_off(event_num) + 0x100]
+		      +  block[hwc_off(event_num) + 0x200]
+		      +  block[hwc_off(event_num) + 0x300]
+		      ;
+	}
+	if (value != mali_hwcs.last_read[event_num]) {
+		mali_hwcs.last_read[event_num] = value;
+		return true;
+	} else
+		return false;
+}
+
+#define	__BLOCK_DISPATCH_EVENT(bname, boff, event) do {			    \
+	if ((mali_hwcs.setup.bname##_bm & (1<<hwc_bit(MALI_HW_##event))) && \
+	    block_update(boff, MALI_HW_##event))			    \
+		trace_mali_hwc_##event(mali_hwcs.last_read[MALI_HW_##event]);\
+} while (0)
+#define	JM_DISPATCH_EVENT(ev) __BLOCK_DISPATCH_EVENT(jm, 0x700, ev)
+#define	TILER_DISPATCH_EVENT(ev) __BLOCK_DISPATCH_EVENT(tiler, 0x400, ev)
+#define	SHADER_DISPATCH_EVENT(ev) __BLOCK_DISPATCH_EVENT(shader, 0x000, ev)
+#define	MMU_DISPATCH_EVENT(ev) __BLOCK_DISPATCH_EVENT(mmu_l2, 0x500, ev)
+
+static void mali_hwcounter_collect(struct work_struct *w)
+{
+	mali_error error;
+
+	osk_spinlock_lock(&mali_hwcounter_spinlock);
+	if (!mali_hwcs.active) {
+		osk_spinlock_unlock(&mali_hwcounter_spinlock);
+		return;
+	}
+	error = kbase_instr_hwcnt_dump(mali_hwcs.ctx);
+	osk_spinlock_unlock(&mali_hwcounter_spinlock);
+	if (error != MALI_ERROR_NONE) {
+		pr_err("%s: failed to dump hw counters\n", __func__);
+		return;
+	}
+
+	/* extract data and generate trace events */
+
+	/* Job Manager */
+	JM_DISPATCH_EVENT(GPU_ACTIVE);
+	JM_DISPATCH_EVENT(IRQ_ACTIVE);
+
+	/* Tiler */
+	TILER_DISPATCH_EVENT(JOBS_PROCESSED);
+	TILER_DISPATCH_EVENT(TRIANGLES);
+	TILER_DISPATCH_EVENT(QUADS);
+	TILER_DISPATCH_EVENT(POLYGONS);
+	TILER_DISPATCH_EVENT(POINTS);
+	TILER_DISPATCH_EVENT(LINES);
+	TILER_DISPATCH_EVENT(VCACHE_HIT);
+	TILER_DISPATCH_EVENT(VCACHE_MISS);
+	TILER_DISPATCH_EVENT(FRONT_FACING);
+	TILER_DISPATCH_EVENT(BACK_FACING);
+	TILER_DISPATCH_EVENT(PRIM_VISIBLE);
+	TILER_DISPATCH_EVENT(PRIM_CULLED);
+	TILER_DISPATCH_EVENT(PRIM_CLIPPED);
+
+	/* Shader */
+	SHADER_DISPATCH_EVENT(FRAG_ACTIVE);
+	SHADER_DISPATCH_EVENT(FRAG_PRIMATIVES);
+	SHADER_DISPATCH_EVENT(FRAG_TRANS_ELIM);
+}
+static DECLARE_WORK(mali_hwcounter_work, mali_hwcounter_collect);
+
+static int mali_hwcounter_vblank(struct notifier_block *nb,
+	unsigned long unused, void *data)
+{
+	/* punt to work queue where we can block */
+	queue_work(mali_hwcs.wq, &mali_hwcounter_work);
+	return 0;
+}
+static struct notifier_block mali_vblank_notifier = {
+	.notifier_call	= mali_hwcounter_vblank,
+};
+
+static int mali_hwcounter_polling_start(struct kbase_device *kbdev)
+{
+	int ncounters = 0;
+
+	if (mali_hwcs.active)
+		return -EALREADY;
+
+	/* Construct hw counter bitmaps from enabled trace events */
+	memset(&mali_hwcs.setup, 0, sizeof(mali_hwcs.setup));
+
+	/* Job Manager */
+	JM_CHECK_ENABLED(GPU_ACTIVE);
+	JM_CHECK_ENABLED(IRQ_ACTIVE);
+
+	/* Tiler */
+	TILER_CHECK_ENABLED(JOBS_PROCESSED);
+	TILER_CHECK_ENABLED(TRIANGLES);
+	TILER_CHECK_ENABLED(QUADS);
+	TILER_CHECK_ENABLED(POLYGONS);
+	TILER_CHECK_ENABLED(POINTS);
+	TILER_CHECK_ENABLED(LINES);
+	TILER_CHECK_ENABLED(VCACHE_HIT);
+	TILER_CHECK_ENABLED(VCACHE_MISS);
+	TILER_CHECK_ENABLED(FRONT_FACING);
+	TILER_CHECK_ENABLED(BACK_FACING);
+	TILER_CHECK_ENABLED(PRIM_VISIBLE);
+	TILER_CHECK_ENABLED(PRIM_CULLED);
+	TILER_CHECK_ENABLED(PRIM_CLIPPED);
+
+	/* Shader */
+	SHADER_CHECK_ENABLED(FRAG_ACTIVE);
+	SHADER_CHECK_ENABLED(FRAG_PRIMATIVES);
+	SHADER_CHECK_ENABLED(FRAG_TRANS_ELIM);
+
+	if (ncounters > 0) {
+		mali_error error;
+
+		mali_hwcs.ctx = kbase_create_context(kbdev);
+		if (mali_hwcs.ctx == NULL) {
+			pr_err("%s: cannot create context\n", __func__);
+			return -EIO;
+		}
+		mali_hwcs.buf = kbase_va_alloc(mali_hwcs.ctx, 2048);
+		mali_hwcs.setup.dump_buffer = (uintptr_t) mali_hwcs.buf;
+
+		error = kbase_instr_hwcnt_enable(mali_hwcs.ctx,
+						 &mali_hwcs.setup);
+		if (error != MALI_ERROR_NONE) {
+			pr_err("%s: cannot enable hw counters\n", __func__);
+
+			kbase_va_free(mali_hwcs.ctx, mali_hwcs.buf);
+			mali_hwcs.buf = NULL;
+
+			kbase_destroy_context(mali_hwcs.ctx);
+			mali_hwcs.ctx = NULL;
+
+			return -EIO;/*TODO make unique*/
+		}
+		kbase_instr_hwcnt_clear(mali_hwcs.ctx);
+		mali_hwcs.active = true;
+		/* NB: need an invalid value; pick 0xffffffff */
+		memset(mali_hwcs.last_read, 0xff, sizeof(mali_hwcs.last_read));
+
+		drm_vblank_register_notifier(&mali_vblank_notifier);
+	}
+	return 0;
+}
+
+static void mali_hwcounter_polling_stop(struct kbase_device *kbdev)
+{
+	osk_spinlock_lock(&mali_hwcounter_spinlock);
+	if (mali_hwcs.active) {
+		drm_vblank_unregister_notifier(&mali_vblank_notifier);
+
+		kbase_instr_hwcnt_disable(mali_hwcs.ctx);
+
+		kbase_va_free(mali_hwcs.ctx, mali_hwcs.buf);
+		mali_hwcs.buf = NULL;
+
+		kbase_destroy_context(mali_hwcs.ctx);
+		mali_hwcs.ctx = NULL;
+
+		mali_hwcs.active = false;
+	}
+	osk_spinlock_unlock(&mali_hwcounter_spinlock);
+}
+
+static ssize_t mali_sysfs_show_hwc_enable(struct device *dev,
+	struct device_attribute *attr, char *buf)
+{
+	return snprintf(buf, PAGE_SIZE, "%d\n", (mali_hwcs.active == true));
+}
+
+static ssize_t mali_sysfs_set_hwc_enable(struct device *dev,
+	struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	int error;
+	bool enable;
+
+	if (strtobool(buf, &enable) < 0)
+		return -EINVAL;
+	if (enable) {
+		error = mali_hwcounter_polling_start(kbdev);
+		if (error < 0)
+			return error;
+	} else
+		mali_hwcounter_polling_stop(kbdev);
+	return count;
+}
+DEVICE_ATTR(hwc_enable, S_IRUGO|S_IWUSR, mali_sysfs_show_hwc_enable,
+	mali_sysfs_set_hwc_enable);
+
+static int mali_setup_system_tracing(struct device *dev)
+{
+	osk_spinlock_init(&mali_hwcounter_spinlock, OSK_LOCK_ORDER_PM_METRICS);
+	mali_hwcs.wq = create_singlethread_workqueue("mali_hwc");
+	mali_hwcs.active = false;
+
+	if (device_create_file(dev, &dev_attr_hwc_enable)) {
+		dev_err(dev, "Couldn't create sysfs file [hwc_enable]\n");
+		return -ENOENT;
+	}
+	return 0;
+}
+
+static void mali_cleanup_system_tracing(struct device *dev)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+
+	mali_hwcounter_polling_stop(kbdev);
+	destroy_workqueue(mali_hwcs.wq);
+	device_remove_file(dev, &dev_attr_hwc_enable);
+}
+#else /* CONFIG_MALI_SYSTEM_TRACE */
+static int mali_setup_system_tracing(struct device *dev)
+{
+	return 0;
+}
+
+static void mali_cleanup_system_tracing(struct device *dev)
+{
+}
+#endif /* CONFIG_MALI_SYSTEM_TRACE */

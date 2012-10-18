@@ -105,6 +105,14 @@ void s3c_pm_check_prepare(void)
 		printk(KERN_ERR "Cannot allocated CRC save area\n");
 }
 
+static u32 xor_mem(u32 *ptr, u32 len, u32 start) {
+       int i;
+       len >>= 2; // get words, not bytes
+       for (i = 0; i < len; i++, ptr++)
+               start ^= *ptr;
+       return start;
+}
+
 static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 {
 	unsigned long addr, left;
@@ -116,6 +124,7 @@ static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 		if (left > CHECK_CHUNKSIZE)
 			left = CHECK_CHUNKSIZE;
 
+		//*val = xor_mem(phys_to_virt(addr), left, 0);
 		*val = crc32_le(~0, phys_to_virt(addr), left);
 		val++;
 	}
@@ -131,6 +140,7 @@ static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 
 void s3c_pm_check_store(void)
 {
+	printk("DOUG: Saving CRCs on sleep\n");
 	if (crcs != NULL)
 		s3c_pm_run_sysram(s3c_pm_makecheck, crcs);
 }
@@ -151,6 +161,57 @@ static inline int in_region(void *ptr, int size, void *what, size_t whatsz)
 
 	return 1;
 }
+
+
+#define __LOG_BUF_LEN	(1 << CONFIG_LOG_BUF_SHIFT)
+
+extern u32 sleep_save_sp[CONFIG_NR_CPUS];
+extern unsigned printk_logged_chars;
+extern char printk_buf[1024];
+extern char __log_buf[__LOG_BUF_LEN];
+struct {
+	void *start;
+	resource_size_t len;
+	char name[32];
+
+	/*
+	 * If deref is true then we'll pretend that
+	 * start is a void** and we should ignore
+	 * what's pointed to
+	 */
+	bool deref;
+} to_skip[] = {
+	{
+		.start = sleep_save_sp,
+		.len = sizeof(sleep_save_sp),
+		.name = "sleep_save_sp",
+		.deref = false,
+	},
+	{
+		.start = sleep_save_sp,
+		.len = sizeof(sleep_save_sp),
+		.name = "sleep_save_sp",
+		.deref = true,
+	},
+	{
+		.start = &printk_logged_chars,
+		.len = sizeof(printk_logged_chars),
+		.name = "printk_logged_chars",
+		.deref = false,
+	},
+	{
+		.start = printk_buf,
+		.len = sizeof(printk_buf),
+		.name = "printk_buf",
+		.deref = false,
+	},
+	{
+		.start = __log_buf,
+		.len = sizeof(__log_buf),
+		.name = "__log_buf",
+		.deref = false,
+	},
+};
 
 /**
  * s3c_pm_runcheck() - helper to check a resource on restore.
@@ -174,6 +235,7 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 
 	for (addr = res->start; addr < res->end;
 	     addr += CHECK_CHUNKSIZE) {
+		u32 i;
 		left = res->end - addr;
 
 		if (left > CHECK_CHUNKSIZE)
@@ -190,6 +252,26 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 			S3C_PMDBG("skipping %08lx, has crc block in\n", addr);
 			goto skip_check;
 		}
+		for (i = 0; i < ARRAY_SIZE(to_skip); i++) {
+			if (!to_skip[i].deref) {
+				if (in_region(ptr, left, to_skip[i].start, to_skip[i].len)) {
+					S3C_PMDBG("skipping %08lx (has %s)\n", addr, to_skip[i].name);
+					goto skip_check;
+				}
+			} else {
+				u32 j;
+
+				for (j = 0; j < (to_skip[i].len / 4); j += 4) {
+					void *addr = *(void**)(to_skip[j].start);
+
+					if (in_region(ptr, left, addr, 4)) {
+						S3C_PMDBG("skipping %08lx (has %s[%d])\n", addr, to_skip[i].name, j);
+						goto skip_check;
+					}
+				}
+
+			}
+		}
 
 		/* calculate and check the checksum */
 
@@ -198,8 +280,8 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 			printk(KERN_ERR "Restore CRC error at "
 			       "%08lx (%08x vs %08x)\n", addr, calc, *val);
 
-			S3C_PMDBG("Restore CRC error at %08lx (%08x vs %08x)\n",
-			    addr, calc, *val);
+			//S3C_PMDBG("Restore CRC error at %08lx (%08x vs %08x)\n",
+			//    addr, calc, *val);
 		}
 
 	skip_check:
@@ -217,6 +299,7 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 */
 void s3c_pm_check_restore(void)
 {
+	printk("DOUG: Checking CRCs on resume\n");
 	if (crcs != NULL)
 		s3c_pm_run_sysram(s3c_pm_runcheck, crcs);
 }

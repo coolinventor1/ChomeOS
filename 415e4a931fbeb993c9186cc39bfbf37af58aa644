@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//6Mw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-18T22:16:19Z",
+      "side": 1,
+      "message": "Should this be a BUG_ON instead? Do you expect this to ever be called with -1?",
+      "revId": "415e4a931fbeb993c9186cc39bfbf37af58aa644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

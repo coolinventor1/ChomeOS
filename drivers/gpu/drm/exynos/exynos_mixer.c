@@ -671,6 +671,9 @@ static int mixer_enable_vblank(void *ctx, int pipe)
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 
+	if (pipe < 0)
+		return -EINVAL;
+
 	mctx->pipe = pipe;
 
 	/* enable vsync interrupt */
@@ -848,6 +851,7 @@ static irqreturn_t mixer_irq_handler(int irq, void *arg)
 
 	/* handling VSYNC */
 	if (val & MXR_INT_STATUS_VSYNC) {
+
 		/* interlace scan need to check shadow register */
 		if (mctx->interlace) {
 			base = mixer_reg_read(res, MXR_GRAPHIC_BASE(0));
@@ -954,8 +958,6 @@ static void mixer_win_reset(struct mixer_context *mctx)
 	mixer_reg_writemask(res, MXR_CFG, 0, MXR_CFG_GRP1_ENABLE);
 	mixer_reg_writemask(res, MXR_CFG, 0, MXR_CFG_VP_ENABLE);
 
-	mixer_reg_writemask(res, MXR_INT_EN, ~0, MXR_INT_EN_ALL);
-
 	mixer_vsync_set_update(mctx, true);
 	spin_unlock_irqrestore(&res->reg_slock, flags);
 }
@@ -974,6 +976,8 @@ static void mixer_resource_poweron(struct mixer_context *mctx)
 	}
 
 	mixer_win_reset(mctx);
+	mixer_enable_vblank(mctx, mctx->pipe);
+
 	mctx->is_mixer_powered_on = true;
 }
 
@@ -1309,6 +1313,7 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 
 
 	mctx->dev = &pdev->dev;
+	mctx->pipe = -1;
 	drm_hdmi_ctx->ctx = (void *)mctx;
 
 	platform_set_drvdata(pdev, drm_hdmi_ctx);

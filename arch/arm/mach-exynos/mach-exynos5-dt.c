@@ -13,6 +13,7 @@
 #include <linux/of_gpio.h>
 #include <linux/of_platform.h>
 #include <linux/platform_data/dwc3-exynos.h>
+#include <linux/printk.h>
 #include <linux/regulator/fixed.h>
 #include <linux/regulator/machine.h>
 #include <linux/serial_core.h>
@@ -160,8 +161,8 @@ static struct fb_videomode snow_fb_window[] = {
 		.lower_margin   = 12,
 		.hsync_len      = 32,
 		.vsync_len      = 6,
-		.xres           = 1366,
-		.yres           = 768,
+		.xres	   = 1366,
+		.yres	   = 768,
 	}, {
 		.xres		= -1,
 		.yres		= -1,
@@ -195,7 +196,7 @@ static void exynos_dp_gpio_setup_24bpp(void)
 
 #ifdef CONFIG_DRM_EXYNOS_HDMI
 static struct platform_device exynos_drm_hdmi_device = {
-	.name           = "exynos-drm-hdmi",
+	.name	   = "exynos-drm-hdmi",
 };
 
 static struct exynos_drm_hdmi_pdata drm_mixer_pdata = {
@@ -205,8 +206,8 @@ static struct exynos_drm_hdmi_pdata drm_mixer_pdata = {
 		.refresh = 60,
 	},
 	.default_win    = 0,
-	.bpp            = 32,
-	.is_v13         = 0,
+	.bpp	    = 32,
+	.is_v13	 = 0,
 	.is_soc_exynos5	= 1,
 };
 
@@ -217,7 +218,7 @@ static struct exynos_drm_hdmi_pdata drm_hdmi_pdata = {
 		.refresh    = 60,
 	},
 	.default_win    = 0,
-	.bpp            = 32,
+	.bpp	    = 32,
 	.is_v13		= 0,
 	.is_soc_exynos5 = 1,
 };
@@ -226,35 +227,35 @@ static struct exynos_drm_hdmi_pdata drm_hdmi_pdata = {
 #ifdef CONFIG_DRM_EXYNOS_FIMD
 static struct exynos_drm_fimd_pdata smdk5250_lcd1_pdata = {
 	.panel[0].timing   = {
-		.xres           = 1280,
-		.yres           = 800,
+		.xres	   = 1280,
+		.yres	   = 800,
 		.hsync_len      = 4,
 		.left_margin    = 0x4,
 		.right_margin   = 0x4,
 		.vsync_len      = 4,
 		.upper_margin   = 4,
 		.lower_margin   = 4,
-		.refresh        = 60,
+		.refresh	= 60,
 	},
 	.panel[1].timing   = {
-		.xres           = 1280,
-		.yres           = 720,
+		.xres	   = 1280,
+		.yres	   = 720,
 		.hsync_len      = 4,
 		.left_margin    = 0x4,
 		.right_margin   = 0x4,
 		.vsync_len      = 4,
 		.upper_margin   = 4,
 		.lower_margin   = 4,
-		.refresh        = 60,
+		.refresh	= 60,
 	},
 	.panel[2].timing   = {
-		.xres           = -1,
-		.yres           = -1,
+		.xres	   = -1,
+		.yres	   = -1,
 	},
-	.vidcon0        = VIDCON0_VIDOUT_RGB | VIDCON0_PNRMODE_RGB,
-	.vidcon1        = VIDCON1_INV_VCLK,
+	.vidcon0	= VIDCON0_VIDOUT_RGB | VIDCON0_PNRMODE_RGB,
+	.vidcon1	= VIDCON1_INV_VCLK,
 	.default_win    = 0,
-	.bpp            = 32,
+	.bpp	    = 32,
 	.clock_rate     = 800 * 1000 * 1000,
 };
 #else
@@ -336,7 +337,7 @@ static struct s5p_platform_mipi_dsim dsim_platform_data = {
 };
 
 static struct platform_device exynos_drm_device = {
-	.name           = "exynos-drm",
+	.name	   = "exynos-drm",
 	.dev = {
 		.dma_mask = &exynos_drm_device.dev.coherent_dma_mask,
 		.coherent_dma_mask = 0xffffffffUL,
@@ -575,19 +576,19 @@ static const char *rclksrc[] = {
 };
 
 static struct video_info smdk5250_dp_config = {
-	.name                   = "eDP-LVDS NXP PTN3460",
+	.name		   = "eDP-LVDS NXP PTN3460",
 
-	.h_sync_polarity        = 0,
-	.v_sync_polarity        = 0,
-	.interlaced             = 0,
+	.h_sync_polarity	= 0,
+	.v_sync_polarity	= 0,
+	.interlaced	     = 0,
 
-	.color_space            = COLOR_RGB,
-	.dynamic_range          = VESA,
-	.ycbcr_coeff            = COLOR_YCBCR601,
-	.color_depth            = COLOR_8,
+	.color_space	    = COLOR_RGB,
+	.dynamic_range	  = VESA,
+	.ycbcr_coeff	    = COLOR_YCBCR601,
+	.color_depth	    = COLOR_8,
 
-	.link_rate              = LINK_RATE_2_70GBPS,
-	.lane_count             = LANE_COUNT2,
+	.link_rate	      = LINK_RATE_2_70GBPS,
+	.lane_count	     = LANE_COUNT2,
 };
 
 static struct exynos_dp_platdata smdk5250_dp_data = {
@@ -654,6 +655,35 @@ static struct s3c_audio_pdata i2sv5_pdata = {
 	},
 };
 
+static bool disable_mwi87xx();
+static bool enable_mwi87xx();
+
+static ssize_t store_mwi87xx_enable(struct device *kobj,
+				   struct device_attribute *attr,
+				   const char *buf, size_t count)
+{
+	if (count < 1)
+		return count;
+
+	if (*buf == '0') {
+		printk(KERN_ERR "disabling mwi87xx");
+		if (!disable_mwi87xx())
+			printk(KERN_ERR "failed to disable mwi87xx");
+	} else if (*buf == '1') {
+		printk(KERN_ERR "enabling mwi87xx");
+		if (!enable_mwi87xx())
+			printk(KERN_ERR "failed to enable mww87xx");
+	} else
+		printk(KERN_ERR "%s: unexpected value %d", __func__, *buf);
+
+	return count;
+}
+
+static DEVICE_ATTR(mwi87xx_enable, S_IWUSR, NULL, store_mwi87xx_enable);
+static struct platform_device exynos_mwi87xx_power_device = {
+	.name	   = "exynos-mwi87xx-power",
+};
+
 /*
  * Hack to do power-on sequence after the 32khz SLP_CLK is
  * running as doing this entirely in the DT is problematic.
@@ -687,6 +717,36 @@ static bool enable_mwi87xx(void)
 		regulator_put(wifi_en);
 	return ok;
 }
+
+/*
+ * XXX explain
+ */
+static bool disable_mwi87xx(void)
+{
+	struct regulator *wifi_en, *wifi_rst;
+	bool ok;
+
+	wifi_en = regulator_get(NULL, "wifi-en");
+	wifi_rst = regulator_get(NULL, "wifi-rst-l");
+	ok = !IS_ERR(wifi_en) && !IS_ERR(wifi_rst);
+	if (ok) {
+		/*
+		 * This assumes SLP_CLK is enabled and stable by the
+		 * time we get here.  Also any delay required between
+		 * RESETn and PDn should be set in startup-delay-us
+		 * in the DT.
+		 */
+		regulator_disable(wifi_rst);
+		regulator_disable(wifi_en);
+	}
+
+	if (!IS_ERR(wifi_rst))
+		regulator_put(wifi_rst);
+	if (!IS_ERR(wifi_en))
+		regulator_put(wifi_en);
+	return ok;
+}
+
 
 static void exynos_wifi_bt_set_power(u32 slot_id, u32 volt)
 {
@@ -931,6 +991,7 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 	&exynos_device_md2, /* for media device framework */
 	&samsung_asoc_dma,  /* for audio dma interface device */
 	&exynos_drm_device,
+	&exynos_mwi87xx_power_device,
 #ifdef CONFIG_DRM_EXYNOS_HDMI
 	&exynos_drm_hdmi_device,
 #endif
@@ -1024,6 +1085,7 @@ static void __init exynos5250_dt_machine_init(void)
 {
 	struct device_node *srom_np, *np;
 	int i;
+	int res;
 
 	regulator_register_fixed(0, dummy_supplies, ARRAY_SIZE(dummy_supplies));
 
@@ -1167,6 +1229,12 @@ static void __init exynos5250_dt_machine_init(void)
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:
 	of_node_put(srom_np);
+
+	/* XXX register under /sys/platform instead */
+	printk(KERN_ERR "QUICHE: calling sysfs_create_file");
+	res = sysfs_create_file(&exynos_mwi87xx_power_device.dev.kobj,
+				&dev_attr_mwi87xx_enable.attr);
+	printk(KERN_ERR "QUICHE: sysfs_create_file returned %d\n", res);
 	return;
 }
 
@@ -1184,5 +1252,5 @@ DT_MACHINE_START(EXYNOS5_DT, "SAMSUNG EXYNOS5 (Flattened Device Tree)")
 	.init_machine	= exynos5250_dt_machine_init,
 	.timer		= &exynos4_timer,
 	.dt_compat	= exynos5250_dt_compat,
-	.restart        = exynos5_restart,
+	.restart	= exynos5_restart,
 MACHINE_END

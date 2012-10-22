@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//4Yc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-10-22T13:08:44Z",
+      "side": 1,
+      "message": "Is this true for all blocks or just JM?  I\u0027d guess all blocks.  If so should relocate to comment above to clarify\n\nWhat about MESSAGES_SENT \u0026 MESSAGES_RECEIVED?  Note doc I have describing counters is 9/13/2012",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//4YY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-10-22T13:08:44Z",
+      "side": 1,
+      "message": "Nit, Why not\n\n  #define JS_OFF(slot) (slot * 8)\n  #define JS0_OFF JS_OFF(0)",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//4Yk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-10-22T13:08:44Z",
+      "side": 1,
+      "message": "remove or comment explaining why they\u0027re #if 0",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//4Yg\u003d",
+        "filename": "include/trace/events/mali.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-10-22T13:08:44Z",
+      "side": 1,
+      "message": "remove or comment why they\u0027re #if 0",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -421,6 +421,7 @@ struct mwifiex_private {
 	u8 wmm_enabled;
 	u8 wmm_qosinfo;
 	struct mwifiex_wmm_desc wmm;
+	atomic_t wmm_tx_pending[IEEE80211_NUM_ACS];
 	struct list_head tx_ba_stream_tbl_ptr;
 	/* spin lock for tx_ba_stream_tbl_ptr queue */
 	spinlock_t tx_ba_stream_tbl_lock;
@@ -1001,6 +1002,7 @@ struct net_device *mwifiex_add_virtual_intf(struct wiphy *wiphy,
 int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct net_device *dev);
 
 u8 *mwifiex_11d_code_2_region(u8 code);
+int mwifiex_select_wmm_queue(struct mwifiex_private *priv, u32 tid);
 
 #ifdef CONFIG_DEBUG_FS
 void mwifiex_debugfs_init(void);

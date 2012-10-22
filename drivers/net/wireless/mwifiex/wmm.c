@@ -370,6 +370,24 @@ mwifiex_wmm_downgrade_tid(struct mwifiex_private *priv, u32 tid)
 }
 
 /*
+ * This function selects perticular WMM queue depending upon TID.
+ */
+int mwifiex_select_wmm_queue(struct mwifiex_private *priv, u32 tid)
+{
+	int i;
+	enum mwifiex_wmm_ac_e ac;
+
+	ac = mwifiex_wmm_convert_tos_to_ac(priv->adapter, tid);
+
+	for (i = 0; i < IEEE80211_NUM_ACS; i++) {
+		if (priv->wmm.queue_priority[i] == ac)
+			return i;
+	}
+
+	return 0;
+}
+
+/*
  * This function initializes the WMM state information and the
  * WMM data path queues.
  */
@@ -1008,6 +1026,8 @@ mwifiex_send_single_packet(struct mwifiex_private *priv,
 	struct mwifiex_tx_param tx_param;
 	struct mwifiex_adapter *adapter = priv->adapter;
 	struct mwifiex_txinfo *tx_info;
+	struct netdev_queue *txq;
+	int index;
 
 	if (skb_queue_empty(&ptr->skb_head)) {
 		spin_unlock_irqrestore(&priv->wmm.ra_list_spinlock,
@@ -1050,6 +1070,15 @@ mwifiex_send_single_packet(struct mwifiex_private *priv,
 		tx_info->flags |= MWIFIEX_BUF_FLAG_REQUEUED_PKT;
 		spin_unlock_irqrestore(&priv->wmm.ra_list_spinlock,
 				       ra_list_flags);
+		index = mwifiex_select_wmm_queue(priv, skb->priority);
+		atomic_inc(&priv->wmm_tx_pending[index]);
+		if (atomic_read(&priv->wmm_tx_pending[index]) >=
+		    MAX_TX_PENDING) {
+			txq = netdev_get_tx_queue(priv->netdev, index);
+			netif_tx_stop_queue(txq);
+			dev_dbg(adapter->dev, "stop netif queue:%d\n", index);
+		}
+
 	} else {
 		spin_lock_irqsave(&priv->wmm.ra_list_spinlock, ra_list_flags);
 		if (mwifiex_is_ralist_valid(priv, ptr, ptr_index)) {

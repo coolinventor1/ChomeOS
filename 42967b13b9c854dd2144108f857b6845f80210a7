@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//31g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-10-22T22:37:40Z",
+      "side": 1,
+      "message": "- \"sigle\" -\u003e \"single\"\n- \"So that we can avoid\" -\u003e \"This avoids\"",
+      "revId": "42967b13b9c854dd2144108f857b6845f80210a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//31Y\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-10-22T22:37:40Z",
+      "side": 1,
+      "message": "\"places and it\" -\u003e \"places, and it\"",
+      "revId": "42967b13b9c854dd2144108f857b6845f80210a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

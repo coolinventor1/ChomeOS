@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//33w\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k_btcoex/ar9003_mci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-10-22T22:09:47Z",
+      "side": 1,
+      "message": "In the else case below, do we need to switch the mask back to some other value? (Or is it not possible to switch out of 2G?)",
+      "revId": "d462eb5b9ec6018cc2637ceca4ac55be5c391859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

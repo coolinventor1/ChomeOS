@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//4Jw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-22T18:42:55Z",
+      "side": 1,
+      "message": "This is true only for the GPU_ACTIVE counter.  I\u0027ll add the msgs tx/rx counters; forgot \u0027em.",
+      "parentUuid": "AAAAQn//4Yc\u003d",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//4YY\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-22T13:08:44Z",
       "side": 1,
       "message": "Nit, Why not\n\n  #define JS_OFF(slot) (slot * 8)\n  #define JS0_OFF JS_OFF(0)",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//4Jc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-22T18:42:55Z",
+      "side": 1,
+      "message": "can do that but was trying to use exactly the formulae used by the doc to minimize transcription bugs",
+      "parentUuid": "AAAAQn//4YY\u003d",
       "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//4JY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-22T18:42:55Z",
+      "side": 1,
+      "message": "these counter names collided; need to unique\u0027ify \u0027em; this is still wip",
+      "parentUuid": "AAAAQn//4Yk\u003d",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//4Yg\u003d",
         "filename": "include/trace/events/mali.h",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2012-10-22T13:08:44Z",
       "side": 1,
       "message": "remove or comment why they\u0027re #if 0",
+      "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//4JU\u003d",
+        "filename": "include/trace/events/mali.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-22T18:42:55Z",
+      "side": 1,
+      "message": "same as above--need to resolve name collisions",
+      "parentUuid": "AAAAQn//4Yg\u003d",
       "revId": "74606b8645db343747c09f1d1c9cae97165170fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

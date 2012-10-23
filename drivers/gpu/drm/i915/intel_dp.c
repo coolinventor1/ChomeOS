@@ -1325,6 +1325,18 @@ intel_dp_dpms(struct drm_encoder *encoder, int mode)
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	uint32_t dp_reg = I915_READ(intel_dp->output_reg);
 
+	if (dev_priv->skip_redundant_dpms_setting) {
+		struct drm_connector *connector;
+		list_for_each_entry(connector,
+				    &dev->mode_config.connector_list,
+				    head) {
+			if (connector->encoder == encoder &&
+			    connector->dpms == mode) {
+				return;
+			}
+		}
+	}
+
 	if (mode != DRM_MODE_DPMS_ON) {
 		ironlake_edp_backlight_off(intel_dp);
 		ironlake_edp_panel_off(intel_dp);
@@ -2441,6 +2453,15 @@ static const struct dmi_system_id disable_encoder_on_suspend_dmi_table[] = {
 	{ }
 };
 
+static const struct dmi_system_id skip_redundant_dpms_setting_dmi_table[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+	},
+	{ }
+};
+
 void
 intel_dp_init(struct drm_device *dev, int output_reg)
 {
@@ -2622,4 +2643,7 @@ intel_dp_init(struct drm_device *dev, int output_reg)
 
 	dev_priv->disable_encoder_on_suspend =
 		dmi_check_system(disable_encoder_on_suspend_dmi_table);
+
+	dev_priv->skip_redundant_dpms_setting =
+		dmi_check_system(skip_redundant_dpms_setting_dmi_table);
 }

@@ -794,6 +794,7 @@ typedef struct drm_i915_private {
 	struct drm_property *panel_gamma_property;
 
 	int disable_encoder_on_suspend;
+	int skip_redundant_dpms_setting;
 } drm_i915_private_t;
 
 enum hdmi_force_audio {

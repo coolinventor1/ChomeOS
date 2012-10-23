@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//3aA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-10-23T02:20:57Z",
+      "side": 1,
+      "message": "Benson,\n\nHow about change the condition of (max_baseline \u003c 0 || min_baseline \u003c 0) to (max_baseline \u003c\u003d 0 || min_baseline \u003c\u003d 0), theoretically, it\u0027s done quickly and can be done with in 30 ms.\nso if it report 0, then it must means firmware has not been ready for baseline values.\nSo how about recognize it has an error, so user can be notified to retry again.",
+      "revId": "e3f3b58458cdff11db5b6e0cbdcf1507641d63f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

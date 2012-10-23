@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//2uA\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-10-23T20:49:04Z",
+      "side": 1,
+      "message": "I\u0027d still rather not have this. Seems useful for lumpy/stumpy.",
+      "revId": "85a60f2eea16d11ce09fef13e2add83ddc2fcde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

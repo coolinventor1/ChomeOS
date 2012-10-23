@@ -16,6 +16,24 @@
       "revId": "7cfacc72147af7957bc357f23d8bb6e43d988105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//3eQ\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-10-23T01:12:28Z",
+      "side": 1,
+      "message": "I tried to put the full MMC configuration while I was reworking it.\nBut this is not even correct. I will remove it.",
+      "parentUuid": "AAAAQn//4Ew\u003d",
+      "revId": "7cfacc72147af7957bc357f23d8bb6e43d988105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

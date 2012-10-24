@@ -16,6 +16,24 @@
       "revId": "3a7b404bdb1e97a2fa0f2586399344da86407707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//2Sk\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-10-24T01:37:43Z",
+      "side": 0,
+      "message": "Can you look at commit \nd2b996ac698aebb28557355857927b8b934bb4f9\n\nAccording to the message, line seems to fix a bug:\n\n\"However, that code had avery small bug -- it wouldn\u0027t set the dpms_mode at mode set time, and so link retraining would not actually occur on monitor hotplug until the monitor had gone through a DPMS off/DPMS on cycle.\"",
+      "parentUuid": "AAAAQn//2S8\u003d",
+      "revId": "3a7b404bdb1e97a2fa0f2586399344da86407707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

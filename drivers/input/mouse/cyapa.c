@@ -14,7 +14,6 @@
  * more details.
  */
 
-#include <linux/async.h>
 #include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/i2c.h>
@@ -1522,13 +1521,6 @@ static void cyapa_detect(struct cyapa *cyapa)
 	}
 }
 
-static void cyapa_detect_and_start(void *data, async_cookie_t cookie)
-{
-	struct cyapa *cyapa = data;
-
-	cyapa_detect(cyapa);
-}
-
 static int cyapa_probe(struct i2c_client *client,
 		       const struct i2c_device_id *dev_id)
 {
@@ -1596,7 +1588,8 @@ static int cyapa_probe(struct i2c_client *client,
 		dev_warn(dev, "error creating wakeup power entries.\n");
 #endif /* CONFIG_PM_SLEEP */
 
-	async_schedule(cyapa_detect_and_start, cyapa);
+	cyapa_detect(cyapa);
+
 	return 0;
 
 err_mem_free:

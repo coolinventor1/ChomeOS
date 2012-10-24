@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//1vA\u003d",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2012-10-24T20:25:17Z",
+      "side": 1,
+      "message": "This item is noted in Sandy Bridge Processor Family Bios Writers Guide, Revision 1.6.0, page 47. The doc is market Intel Confidential so I won\u0027t link to it here. Ping me offline if you need a copy.",
+      "parentUuid": "AAAAQn//1vs\u003d",
+      "revId": "99f0edc6b7410d3b6dbc30e43168b958021511c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//1vM\u003d",
         "filename": "arch/x86/kernel/cpu/common.c",
         "patchSetId": 1

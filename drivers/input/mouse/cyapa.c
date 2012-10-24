@@ -214,10 +214,6 @@ struct cyapa {
 
 	/* read from query data region. */
 	char product_id[16];
-	u8 fw_maj_ver;  /* firmware major version. */
-	u8 fw_min_ver;  /* firmware minor version. */
-	u8 hw_maj_ver;  /* hardware major version. */
-	u8 hw_min_ver;  /* hardware minor version. */
 	u8 btn_capability;
 	u8 gen;
 	int max_abs_x;
@@ -550,11 +546,6 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 	memcpy(&cyapa->product_id[13], &query_data[11], 2);
 	cyapa->product_id[15] = '\0';
 
-	cyapa->fw_maj_ver = query_data[15];
-	cyapa->fw_min_ver = query_data[16];
-	cyapa->hw_maj_ver = query_data[17];
-	cyapa->hw_min_ver = query_data[18];
-
 	cyapa->btn_capability = query_data[19] & CAPABILITY_BTN_MASK;
 
 	cyapa->gen = query_data[20] & 0x0f;
@@ -632,60 +623,6 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 	}
 	return 0;
 }
-
-/*
- *******************************************************************
- *	Sysfs Interface.
- *******************************************************************
- */
-static ssize_t cyapa_show_fm_ver(struct device *dev,
-				 struct device_attribute *attr, char *buf)
-{
-	struct cyapa *cyapa = dev_get_drvdata(dev);
-	return scnprintf(buf, PAGE_SIZE, "%d.%d\n", cyapa->fw_maj_ver,
-			 cyapa->fw_min_ver);
-}
-
-static ssize_t cyapa_show_hw_ver(struct device *dev,
-				 struct device_attribute *attr, char *buf)
-{
-	struct cyapa *cyapa = dev_get_drvdata(dev);
-	return scnprintf(buf, PAGE_SIZE, "%d.%d\n", cyapa->hw_maj_ver,
-			 cyapa->hw_min_ver);
-}
-
-static ssize_t cyapa_show_product_id(struct device *dev,
-				     struct device_attribute *attr, char *buf)
-{
-	struct cyapa *cyapa = dev_get_drvdata(dev);
-	return scnprintf(buf, PAGE_SIZE, "%s\n", cyapa->product_id);
-}
-
-static ssize_t cyapa_show_protocol_version(struct device *dev,
-					   struct device_attribute *attr,
-					   char *buf)
-{
-	struct cyapa *cyapa = dev_get_drvdata(dev);
-	return scnprintf(buf, PAGE_SIZE, "%d\n", cyapa->gen);
-}
-
-static DEVICE_ATTR(firmware_version, S_IRUGO, cyapa_show_fm_ver, NULL);
-static DEVICE_ATTR(hardware_version, S_IRUGO, cyapa_show_hw_ver, NULL);
-static DEVICE_ATTR(product_id, S_IRUGO, cyapa_show_product_id, NULL);
-static DEVICE_ATTR(protocol_version, S_IRUGO, cyapa_show_protocol_version,
-		   NULL);
-
-static struct attribute *cyapa_sysfs_entries[] = {
-	&dev_attr_firmware_version.attr,
-	&dev_attr_hardware_version.attr,
-	&dev_attr_product_id.attr,
-	&dev_attr_protocol_version.attr,
-	NULL,
-};
-
-static const struct attribute_group cyapa_sysfs_group = {
-	.attrs = cyapa_sysfs_entries,
-};
 
 static irqreturn_t cyapa_irq(int irq, void *dev_id)
 {
@@ -774,14 +711,10 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		 "Cypress APA Trackpad Information:\n" \
 		 "    Product ID:  %s\n" \
 		 "    Protocol Generation:  %d\n" \
-		 "    Firmware Version:  %d.%d\n" \
-		 "    Hardware Version:  %d.%d\n" \
 		 "    Max ABS X,Y:   %d,%d\n" \
 		 "    Physical Size X,Y:   %d,%d\n",
 		 cyapa->product_id,
 		 cyapa->gen,
-		 cyapa->fw_maj_ver, cyapa->fw_min_ver,
-		 cyapa->hw_maj_ver, cyapa->hw_min_ver,
 		 cyapa->max_abs_x, cyapa->max_abs_y,
 		 cyapa->physical_size_x, cyapa->physical_size_y);
 
@@ -960,10 +893,6 @@ static int cyapa_probe(struct i2c_client *client,
 		goto err_mem_free;
 	}
 	disable_irq(cyapa->irq);
-
-	if (sysfs_create_group(&client->dev.kobj, &cyapa_sysfs_group))
-		dev_warn(dev, "error creating sysfs entries.\n");
-
 	cyapa_detect(cyapa);
 
 	return 0;
@@ -977,8 +906,6 @@ err_mem_free:
 static int cyapa_remove(struct i2c_client *client)
 {
 	struct cyapa *cyapa = i2c_get_clientdata(client);
-
-	sysfs_remove_group(&client->dev.kobj, &cyapa_sysfs_group);
 
 	free_irq(cyapa->irq, cyapa);
 

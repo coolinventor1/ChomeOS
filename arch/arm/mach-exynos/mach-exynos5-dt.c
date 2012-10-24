@@ -155,10 +155,10 @@ static struct s3c_fb_pd_win smdk5250_fb_win2 = {
 static struct fb_videomode snow_fb_window[] = {
 	{
 		.left_margin    = 40,
-		.right_margin   = 40,
-		.upper_margin   = 10,
-		.lower_margin   = 12,
-		.hsync_len      = 32,
+		.right_margin   = 66,
+		.upper_margin   = 4,
+		.lower_margin   = 8,
+		.hsync_len      = 26,
 		.vsync_len      = 6,
 		.xres           = 1366,
 		.yres           = 768,

@@ -707,17 +707,6 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	int ret;
 	struct input_dev *input;
 
-	dev_info(dev,
-		 "Cypress APA Trackpad Information:\n" \
-		 "    Product ID:  %s\n" \
-		 "    Protocol Generation:  %d\n" \
-		 "    Max ABS X,Y:   %d,%d\n" \
-		 "    Physical Size X,Y:   %d,%d\n",
-		 cyapa->product_id,
-		 cyapa->gen,
-		 cyapa->max_abs_x, cyapa->max_abs_y,
-		 cyapa->physical_size_x, cyapa->physical_size_y);
-
 	input = cyapa->input = input_allocate_device();
 	if (!input) {
 		dev_err(dev, "allocate memory for input device failed\n");

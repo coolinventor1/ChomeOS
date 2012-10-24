@@ -1201,9 +1201,21 @@ void cpu_disable_vmx(int cpu)
 	}
 
 	printk(KERN_INFO "Disabling VMX on cpu %d\n", cpu);
-	msr &= ~(FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+
+	/* Per vendor BWG: "On a warm reset, this register may come up in
+	 * an uninitialized state." With certain silicon, this register
+	 * does indeed come up in an uninitialized state after warm reset
+	 * and re-writing the bits usually triggers an exception. Therefore,
+	 * rather than masking off the VMX bits, just clear the entire
+	 * register and set the lock bit. This makes warm reset settings
+	 * consistent with cold boot.
+	 * TODO(shawnn), TODO(rminnich): Check with vendor about what is
+	 * really happening here.
+	 */
+	/* msr &= ~(FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
 		FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX);
-	msr |= FEATURE_CONTROL_LOCKED;
+	msr |= FEATURE_CONTROL_LOCKED; */
+	msr = FEATURE_CONTROL_LOCKED;
 	wrmsrl(MSR_IA32_FEATURE_CONTROL, msr);
 }
 /*

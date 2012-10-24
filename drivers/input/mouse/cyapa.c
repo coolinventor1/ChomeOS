@@ -251,56 +251,34 @@ static const struct cyapa_cmd_len cyapa_i2c_cmds[] = {
 static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 					u8 *values)
 {
-	struct device *dev = &cyapa->client->dev;
-	ssize_t ret;
-
-	ret = i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
-
-	return ret;
+	return i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
 }
 
 static ssize_t cyapa_i2c_reg_write_block(struct cyapa *cyapa, u8 reg,
 					 size_t len, const u8 *values)
 {
-	struct device *dev = &cyapa->client->dev;
-	ssize_t ret;
-
-	ret = i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
-
-	return ret;
+	return i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
 }
 
 static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
 {
-	struct device *dev = &cyapa->client->dev;
-	int ret;
-	u8 cmd;
+	u8 cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 
-	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
-	ret = i2c_smbus_read_byte_data(cyapa->client, cmd);
-
-	return ret;
+	return i2c_smbus_read_byte_data(cyapa->client, cmd);
 }
 
 static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
 {
-	struct device *dev = &cyapa->client->dev;
-	int ret;
-	u8 cmd;
+	u8 cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 
-	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
-	ret = i2c_smbus_write_byte_data(cyapa->client, cmd, value);
-
-	return ret;
+	return i2c_smbus_write_byte_data(cyapa->client, cmd, value);
 }
 
 static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
 {
-	u8 cmd;
-	size_t len;
+	u8 cmd = cyapa_i2c_cmds[cmd_idx].cmd;
+	size_t len = cyapa_i2c_cmds[cmd_idx].len;
 
-	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
-	len = cyapa_i2c_cmds[cmd_idx].len;
 	return cyapa_i2c_reg_read_block(cyapa, cmd, len, values);
 }
 

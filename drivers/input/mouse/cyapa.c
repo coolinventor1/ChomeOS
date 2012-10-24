@@ -250,26 +250,6 @@ static const struct cyapa_cmd_len cyapa_i2c_cmds[] = {
 
 static void cyapa_detect(struct cyapa *cyapa);
 
-#define BYTE_PER_LINE  8
-void cyapa_dump_data(struct cyapa *cyapa, size_t length, const u8 *data)
-{
-#ifdef DEBUG
-	struct device *dev = &cyapa->client->dev;
-	int i;
-	char buf[BYTE_PER_LINE * 3 + 1];
-	char *s = buf;
-
-	for (i = 0; i < length; i++) {
-		s += sprintf(s, " %02x", data[i]);
-		if ((i + 1) == length || ((i + 1) % BYTE_PER_LINE) == 0) {
-			dev_dbg(dev, "%s\n", buf);
-			s = buf;
-		}
-	}
-#endif
-}
-#undef BYTE_PER_LINE
-
 static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 					u8 *values)
 {
@@ -277,10 +257,6 @@ static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 	ssize_t ret;
 
 	ret = i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
-	dev_dbg(dev, "i2c read block reg: 0x%02x len: %zu ret: %zd\n",
-		reg, len, ret);
-	if (ret > 0)
-		cyapa_dump_data(cyapa, ret, values);
 
 	return ret;
 }
@@ -292,9 +268,6 @@ static ssize_t cyapa_i2c_reg_write_block(struct cyapa *cyapa, u8 reg,
 	ssize_t ret;
 
 	ret = i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
-	dev_dbg(dev, "i2c write block reg: 0x%02x len: %zu ret: %zd\n",
-		reg, len, ret);
-	cyapa_dump_data(cyapa, len, values);
 
 	return ret;
 }
@@ -307,8 +280,6 @@ static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
 
 	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 	ret = i2c_smbus_read_byte_data(cyapa->client, cmd);
-	dev_dbg(dev, "read byte [0x%02x] = 0x%02x  ret: %d\n",
-		cmd, ret, ret);
 
 	return ret;
 }
@@ -321,8 +292,6 @@ static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
 
 	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 	ret = i2c_smbus_write_byte_data(cyapa->client, cmd, value);
-	dev_dbg(dev, "write byte [0x%02x] = 0x%02x  ret: %d\n",
-		cmd, value, ret);
 
 	return ret;
 }

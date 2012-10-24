@@ -248,8 +248,6 @@ static const struct cyapa_cmd_len cyapa_i2c_cmds[] = {
 	{REG_OFFSET_DATA_BASE, 32}
 };
 
-static void cyapa_detect(struct cyapa *cyapa);
-
 static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 					u8 *values)
 {
@@ -604,15 +602,6 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	int num_fingers;
 	unsigned int mask;
 
-	/*
-	 * Don't read input if input device has not been configured.
-	 * This check check solves a race during probe() between irq_request()
-	 * and irq_disable(), since there is no way to request an irq that is
-	 * initially disabled.
-	 */
-	if (!input)
-		goto irqhandled;
-
 	if (device_may_wakeup(dev))
 		pm_wakeup_event(dev, 0);
 
@@ -771,46 +760,6 @@ err_free_device:
 	return ret;
 }
 
-static void cyapa_detect(struct cyapa *cyapa)
-{
-	struct device *dev = &cyapa->client->dev;
-	char *envp[] = {"ERROR=1", NULL};
-	int ret;
-
-	ret = cyapa_check_is_operational(cyapa);
-	if (ret == -ETIMEDOUT) {
-		dev_err(dev, "no device detected, %d\n", ret);
-	} else if (ret) {
-		dev_err(dev, "device detected, but not operational, %d\n", ret);
-	}
-
-	if (ret) {
-		kobject_uevent_env(&dev->kobj, KOBJ_CHANGE, envp);
-		return;
-	}
-
-	if (!cyapa->input) {
-		ret = cyapa_create_input_dev(cyapa);
-		if (ret)
-			dev_err(dev, "create input_dev instance failed, %d\n",
-				ret);
-
-		/*
-		 * On some systems, a system crash / warm boot does not reset
-		 * the device's current power mode to FULL_ACTIVE.
-		 * If such an event happens during suspend, after the device
-		 * has been put in a low power mode, the device will still be
-		 * in low power mode on a subsequent boot, since there was
-		 * never a matching resume().
-		 * Handle this by always forcing full power here, when a
-		 * device is first detected to be in operational mode.
-		 */
-		ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-		if (ret)
-			dev_warn(dev, "set active power failed, %d\n", ret);
-	}
-}
-
 static int cyapa_probe(struct i2c_client *client,
 		       const struct i2c_device_id *dev_id)
 {
@@ -832,13 +781,26 @@ static int cyapa_probe(struct i2c_client *client,
 		client->addr);
 
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
+	ret = cyapa_check_is_operational(cyapa);
+	if (ret == -ETIMEDOUT) {
+		dev_err(dev, "no device detected, %d\n", ret);
+		goto err_mem_free;
+	} else if (ret) {
+		dev_err(dev, "device detected, but not operational, %d\n", ret);
+		goto err_mem_free;
+	}
+	ret = cyapa_create_input_dev(cyapa);
+	if (ret) {
+		dev_err(dev, "create input_dev instance failed, %d\n", ret);
+		goto err_mem_free;
+	}
 
-	/*
-	 * Note: There is no way to request an irq that is initially disabled.
-	 * Thus, there is a little race here, which is resolved in cyapa_irq()
-	 * by checking that cyapa->input has been allocated, which happens
-	 * in cyapa_detect(), before creating input events.
-	 */
+	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	if (ret) {
+		dev_err(dev, "set active power failed, %d\n", ret);
+		goto err_unregister_device;
+	}
+
 	cyapa->irq = client->irq;
 	ret = request_threaded_irq(cyapa->irq,
 				   NULL,
@@ -848,13 +810,13 @@ static int cyapa_probe(struct i2c_client *client,
 				   cyapa);
 	if (ret) {
 		dev_err(dev, "IRQ request failed: %d\n, ", ret);
-		goto err_mem_free;
+		goto err_unregister_device;
 	}
-	disable_irq(cyapa->irq);
-	cyapa_detect(cyapa);
 
 	return 0;
 
+err_unregister_device:
+	input_unregister_device(cyapa->input);
 err_mem_free:
 	kfree(cyapa);
 
@@ -905,8 +867,6 @@ static int cyapa_resume(struct device *dev)
 
 	if (device_may_wakeup(dev) && cyapa->irq_wake)
 		disable_irq_wake(cyapa->irq);
-
-	cyapa_detect(cyapa);
 
 	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
 	if (ret)

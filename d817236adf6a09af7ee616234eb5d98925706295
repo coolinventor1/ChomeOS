@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//0ok\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T21:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//0rE\u003d",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0rI\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-25T21:06:46Z",
       "side": 1,
       "message": "This adds a lot of checks. Just save the time and only put the prints under the check, easier to read.",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0oY\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T21:23:37Z",
+      "side": 1,
+      "message": "ktime_get() generates a WARN when called at this point in suspend (timekeeping_suspend is true).  I want to prevent the warnings from spamming console/dmesg/kernel logs as they\u0027ll be distracting when looking for real problems.",
+      "parentUuid": "AAAAQn//0rI\u003d",
       "revId": "d817236adf6a09af7ee616234eb5d98925706295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//0oU\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T21:23:37Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "AAAAQn//0rU\u003d",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0rY\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//0oQ\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T21:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//0rY\u003d",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0rc\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2012-10-25T21:06:46Z",
       "side": 1,
       "message": "Same here, always time and just add the print under the condition.",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0oM\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T21:23:37Z",
+      "side": 1,
+      "message": "As above, need to prevent the warning.",
+      "parentUuid": "AAAAQn//0rc\u003d",
       "revId": "d817236adf6a09af7ee616234eb5d98925706295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

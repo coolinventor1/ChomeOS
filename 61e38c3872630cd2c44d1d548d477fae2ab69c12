@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//1Ls\u003d",
+        "filename": "drivers/power/sbs-battery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-10-25T04:19:25Z",
+      "side": 1,
+      "message": "You can remove {}",
+      "revId": "61e38c3872630cd2c44d1d548d477fae2ab69c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

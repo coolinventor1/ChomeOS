@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//0v4\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T20:26:34Z",
+      "side": 1,
+      "message": "That\u0027s my thought but wanted to confirm with everyone.\n\n1 second vs 3 seconds is pretty significant.\n\nUnless we spend time now on reducing the amount of pages scanned or optimizing crc32_le",
+      "parentUuid": "AAAAQn//0yA\u003d",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0xs\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//0v0\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T20:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//0xs\u003d",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0xk\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2012-10-25T20:05:52Z",
       "side": 1,
       "message": "Technically should be looping here CONFIG_NR_CPUS times.  I guess it doesn\u0027t matter, though?",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0vw\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T20:26:34Z",
+      "side": 1,
+      "message": "Thanks, meant to go back and fix this. Changed to 4xCONFIG_NR_CPUS",
+      "parentUuid": "AAAAQn//0xk\u003d",
       "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

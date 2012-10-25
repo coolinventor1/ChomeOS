@@ -122,6 +122,24 @@
       "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//1BQ\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T16:44:47Z",
+      "side": 1,
+      "message": "Not sure of the hit, but agree we should fix this to work at 2G",
+      "parentUuid": "AAAAQn//1Bg\u003d",
+      "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

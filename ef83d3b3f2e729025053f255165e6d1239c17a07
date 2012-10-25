@@ -104,6 +104,24 @@
       "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//1Bg\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-25T16:42:46Z",
+      "side": 1,
+      "message": "I think we want to keep it at 2G and fix it to actually map memory properly like Olof suggests.  ...or will that be too big of a performance hit?",
+      "parentUuid": "AAAAQn//1Bw\u003d",
+      "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

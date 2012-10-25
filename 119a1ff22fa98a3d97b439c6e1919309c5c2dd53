@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//0zU\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-25T21:19:11Z",
+      "side": 0,
+      "message": "This lock is safe to remove because it is acquired by the exynos_pm_resume() caller.  It is not acquired by the exynos_sysmmu_enable() caller, but that function appears to be unused.\nPlease delete that unused exynos_sysmmu_enable() function so __exynos_sysmmu_enable() can be more clearly seen as safe (because the caller gets the lock).",
+      "revId": "119a1ff22fa98a3d97b439c6e1919309c5c2dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0wU\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-25T21:19:11Z",
+      "side": 0,
+      "message": "This function is now unused.  Please remove it.",
+      "revId": "119a1ff22fa98a3d97b439c6e1919309c5c2dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0wQ\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-25T21:19:11Z",
+      "side": 0,
+      "message": "To more clearly limit its scope, declare this static.",
+      "revId": "119a1ff22fa98a3d97b439c6e1919309c5c2dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//1Bs\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T16:39:57Z",
+      "side": 1,
+      "message": "Style guide caught me on that too - will clean that up.\n\nI\u0027ll add a pm_check prefix to them.",
+      "parentUuid": "AAAAQn//1Y0\u003d",
+      "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//1Yo\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//1Bo\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T16:39:57Z",
+      "side": 1,
+      "message": "True.  There isn\u0027t that clean a way to pass an error back to the topmost loop.  I\u0027ll add a global to track errors and panic at the end on it.",
+      "parentUuid": "AAAAQn//1Yo\u003d",
+      "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//1Yk\u003d",
         "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2012-10-25T00:09:29Z",
       "side": 1,
       "message": "Why this change? 2G means we can nearly address it all without mapping it in and out.",
+      "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//1Bw\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-25T16:39:57Z",
+      "side": 1,
+      "message": "This still needs to get cleaned up (and the config changes moved to another CL as well).\n\nWith CONFIG_VMSPLIT_2G\u003dy it gets a bus error ~80% through the RAM.  CONFIG_VMSPLIT_1G works with no error and scans all 2G.",
+      "parentUuid": "AAAAQn//1Yk\u003d",
       "revId": "ef83d3b3f2e729025053f255165e6d1239c17a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

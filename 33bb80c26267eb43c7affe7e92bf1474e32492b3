@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//0yA\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-25T20:05:52Z",
+      "side": 1,
+      "message": "Planning to submit with it turned on and xor by default?",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0xs\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-25T20:05:52Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0xk\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-25T20:05:52Z",
+      "side": 1,
+      "message": "Technically should be looping here CONFIG_NR_CPUS times.  I guess it doesn\u0027t matter, though?",
+      "revId": "33bb80c26267eb43c7affe7e92bf1474e32492b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

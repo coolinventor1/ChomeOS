@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//0rE\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-25T21:06:46Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP()",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0rI\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-25T21:06:46Z",
+      "side": 1,
+      "message": "This adds a lot of checks. Just save the time and only put the prints under the check, easier to read.",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0rU\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-25T21:06:46Z",
+      "side": 1,
+      "message": "Since you\u0027re adding quite a bit to the body, flip this test:\n\nif (crcs \u003d\u003d NULL)\n    return;",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0rY\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-25T21:06:46Z",
+      "side": 1,
+      "message": "Same here, flip to crcs \u003d\u003d NULL and return early.",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//0rc\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-25T21:06:46Z",
+      "side": 1,
+      "message": "Same here, always time and just add the print under the condition.",
+      "revId": "d817236adf6a09af7ee616234eb5d98925706295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

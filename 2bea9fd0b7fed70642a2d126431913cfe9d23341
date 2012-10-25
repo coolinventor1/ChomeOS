@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//05w\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-10-25T18:22:52Z",
+      "side": 1,
+      "message": "You could unroll the loop here, use a count-down loop, or use NEON\n\nDoes the xor catch fewer problems than the crc? If so, even if a full crc is too expensive, perhaps could shift before each xor.",
+      "revId": "2bea9fd0b7fed70642a2d126431913cfe9d23341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

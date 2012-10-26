@@ -16,6 +16,24 @@
       "revId": "b350863e386d0d7a55af50efca6f2d8c2571e04c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///rM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-10-26T19:11:46Z",
+      "side": 1,
+      "message": "This is specified in the Documentation file along with the other values.",
+      "parentUuid": "AAAAQ3///t8\u003d",
+      "revId": "b350863e386d0d7a55af50efca6f2d8c2571e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

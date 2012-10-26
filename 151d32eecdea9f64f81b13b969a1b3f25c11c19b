@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3///mY\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-10-26T20:28:07Z",
+      "side": 1,
+      "message": "I think things would be simpler if you passed the physical address to this function.\n\nThen you can do\n  start \u003d phys_to_pfn(phys)\n  end \u003d phys_to_pfn(phys + size)\n\nfor (int pfn \u003d start; pfn \u003c end; ++i)  {\n    void *virt \u003d kmap_atomic(pfn_to_page(pfn));\n    /* process virt + 4k */\n}\n\nNo need for needs_mapping, etc.",
+      "revId": "151d32eecdea9f64f81b13b969a1b3f25c11c19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

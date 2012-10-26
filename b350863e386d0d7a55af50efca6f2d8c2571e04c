@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3///t8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-10-26T17:56:17Z",
+      "side": 1,
+      "message": "Ok, can you put a comment saying that 5 is 1366x768? Otherwise it looks like a magic value.",
+      "revId": "b350863e386d0d7a55af50efca6f2d8c2571e04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

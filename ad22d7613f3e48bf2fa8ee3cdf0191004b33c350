@@ -16,6 +16,23 @@
       "revId": "ad22d7613f3e48bf2fa8ee3cdf0191004b33c350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///fM\u003d",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-10-26T23:27:10Z",
+      "side": 1,
+      "message": "This function does not look right to me.\nIt looks like it tries to support multiple GSC_CLK_ON calls followed by an equal number of GSC_CLK_OFF calls, and that the first _ON turns on the clock while the last off turns off the clock.\nBut this is not the case.  It actually only hits atomic_inc() the first time, so the first _OFF will turn off the clock.\nAlso, the use of local variable clk_cnt makes decisions based on the clk_cnt field non-atomic.  That is, different threads hitting this function at the same time can lead to problems.\nI recommend we split this function in two: gsc_clock_enable() and gsc_clock_disable() and use the atomic_{inc|dec}_and_test() macros to protect our decisions.\nEven that may not be enough.  Is the case of _OFF and _ON at the same time possible?  If so, and clk_cnt\u003d\u003d1, it is a race to see which thread sets the state.\nBottom line, we need to try again on this.",
+      "revId": "ad22d7613f3e48bf2fa8ee3cdf0191004b33c350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

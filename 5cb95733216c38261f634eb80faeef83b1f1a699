@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3///Vc\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002034
+      },
+      "writtenOn": "2012-10-27T00:11:08Z",
+      "side": 1,
+      "message": "If we require len to be a multiple of page size then we can remove the process and left variables and associated bookkeeping.",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///Xk\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002034
+      },
+      "writtenOn": "2012-10-27T00:11:08Z",
+      "side": 1,
+      "message": "Resources are inclusive so this is one short:\n\nleft \u003d res-\u003eend - addr + 1",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///XM\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002034
+      },
+      "writtenOn": "2012-10-27T00:11:08Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///VU\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002034
+      },
+      "writtenOn": "2012-10-27T00:11:08Z",
+      "side": 1,
+      "message": "This is problematic if \"calc\" is in the upper page of the stack. Then any calls we make (printk) may touch the lower page and cause a CRC error.\n\nFor both x86 and ARM we can do\n\n void *stkbase \u003d current_thread_info();\n size_t stksize \u003d THREAD_SIZE;\n\n in_region(virt, left, stkbase, stksize)",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3///Js\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-28T18:05:01Z",
+      "side": 1,
+      "message": "I went back to just looping through bytes processed instead of effectively having two loop control variables.  Less numbers to off-by-one error with.",
+      "parentUuid": "AAAAQ3///Vc\u003d",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3///Xk\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-27T00:11:08Z",
       "side": 1,
       "message": "Resources are inclusive so this is one short:\n\nleft \u003d res-\u003eend - addr + 1",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///Jg\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-28T18:05:01Z",
+      "side": 1,
+      "message": "Good point, hadn\u0027t thought to check their code on this.  Fixing the loop conditional as well even though it doesn\u0027t matter given the numbers in use.",
+      "parentUuid": "AAAAQ3///Xk\u003d",
       "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3///Jc\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-28T18:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3///XM\u003d",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3///VU\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2012-10-27T00:11:08Z",
       "side": 1,
       "message": "This is problematic if \"calc\" is in the upper page of the stack. Then any calls we make (printk) may touch the lower page and cause a CRC error.\n\nFor both x86 and ARM we can do\n\n void *stkbase \u003d current_thread_info();\n size_t stksize \u003d THREAD_SIZE;\n\n in_region(virt, left, stkbase, stksize)",
+      "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3///JY\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-10-28T18:05:01Z",
+      "side": 1,
+      "message": "Was an even bigger problem - PAGE_MASK is the mask to get the page, not to mask out the page.  stkpage was only getting the lower bits of the address, not the upper.\n\nI\u0027ve gone and changed the two stack page checks to be addr - pagesize for pagesize * 2 length.  That should catch it.",
+      "parentUuid": "AAAAQ3///VU\u003d",
       "revId": "5cb95733216c38261f634eb80faeef83b1f1a699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

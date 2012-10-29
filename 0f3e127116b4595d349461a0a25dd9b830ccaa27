@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//++Q\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-29T15:20:31Z",
+      "side": 1,
+      "message": "Optional: I actually liked spang\u0027s suggestion of getting the stack info directly from current_thread_info().  That allows you target the stack exactly...",
+      "revId": "0f3e127116b4595d349461a0a25dd9b830ccaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//++U\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-29T15:20:31Z",
+      "side": 1,
+      "message": "Can\u0027t you move back to physical addresses here, too?",
+      "revId": "0f3e127116b4595d349461a0a25dd9b830ccaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

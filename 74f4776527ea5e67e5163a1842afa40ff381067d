@@ -70,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//+qs\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-10-29T20:31:57Z",
+      "side": 1,
+      "message": "Should be \u003c\u003d.\n\nNot serious, and can be fixed later.",
+      "revId": "74f4776527ea5e67e5163a1842afa40ff381067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//+qo\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-10-29T20:31:57Z",
+      "side": 1,
+      "message": "Should be \u003e\u003d.",
+      "revId": "74f4776527ea5e67e5163a1842afa40ff381067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//+t4\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 12

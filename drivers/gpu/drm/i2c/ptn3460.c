@@ -65,6 +65,9 @@ static int ptn3460_power_up(struct ptn3460_platform_data *pd)
 
 static int ptn3460_power_down(struct ptn3460_platform_data *pd)
 {
+	if (work_pending(&pd->ptn_work.work))
+		flush_work_sync(&pd->ptn_work.work);
+
 	if (pd->gpio_rst_n > 0)
 		gpio_set_value(pd->gpio_rst_n, 1);
 
@@ -129,6 +132,10 @@ err_pd:
 int ptn3460_remove(struct i2c_client *client)
 {
 	struct ptn3460_platform_data *pd = client->dev.platform_data;
+
+	if (pd && work_pending(&pd->ptn_work.work))
+		flush_work_sync(&pd->ptn_work.work);
+
 	if (pd && pd->free_me)
 		devm_kfree(&client->dev, pd);
 	return 0;

@@ -286,7 +286,6 @@
 		reg = <0x11210000 0x100>;
 		interrupts = <8 5>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&mfc_pd>;
 	};
 
 	sysmmu_4: sysmmu@0x11200000 {
@@ -294,7 +293,6 @@
 		reg = <0x11200000 0x100>;
 		interrupts = <6 2>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&mfc_pd>;
 	};
 
 	sysmmu_27: sysmmu@0x14640000 {
@@ -316,7 +314,6 @@
 		reg = <0x13E80000 0x100>;
 		interrupts = <2 0>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&gsc_pd>;
 	};
 
 	sysmmu_24: sysmmu@0x13E90000 {
@@ -324,7 +321,6 @@
 		reg = <0x13E90000 0x100>;
 		interrupts = <2 2>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&gsc_pd>;
 	};
 
 	sysmmu_25: sysmmu@0x13EA0000 {
@@ -332,7 +328,6 @@
 		reg = <0x13EA0000 0x100>;
 		interrupts = <2 4>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&gsc_pd>;
 	};
 
 	sysmmu_26: sysmmu@0x13EB0000 {
@@ -340,7 +335,6 @@
 		reg = <0x13EB0000 0x100>;
 		interrupts = <2 6>;
                 interrupt-parent = <&combiner>;
-		samsung,pd = <&gsc_pd>;
 	};
 
 	mshc_0: dwmmc0@12200000 {

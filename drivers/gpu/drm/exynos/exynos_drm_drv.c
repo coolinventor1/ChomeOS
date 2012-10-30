@@ -237,6 +237,9 @@ static const struct file_operations exynos_drm_driver_fops = {
 	.release	= drm_release,
 };
 
+int exynos_debugfs_init(struct drm_minor *minor);
+void exynos_debugfs_cleanup(struct drm_minor *minor);
+
 static struct drm_driver exynos_drm_driver = {
 	.driver_features	= DRIVER_HAVE_IRQ | DRIVER_BUS_PLATFORM |
 				  DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME,
@@ -261,6 +264,8 @@ static struct drm_driver exynos_drm_driver = {
 	.gem_prime_import	= exynos_dmabuf_prime_import,
 	.ioctls			= exynos_ioctls,
 	.fops			= &exynos_drm_driver_fops,
+	.debugfs_init 		= exynos_debugfs_init,
+	.debugfs_cleanup 	= exynos_debugfs_cleanup,
 	.name	= DRIVER_NAME,
 	.desc	= DRIVER_DESC,
 	.date	= DRIVER_DATE,

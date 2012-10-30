@@ -169,6 +169,10 @@ static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 		}
 	}
 
+	printk("Dumping EDID info");
+	print_hex_dump(KERN_DEBUG, "EDID: ", DUMP_PREFIX_OFFSET, 16, 1,
+		&edid, EDID_BLOCK_LENGTH, 1);
+
 	dev_err(dp->dev, "EDID Read success!\n");
 	return 0;
 }
@@ -933,6 +937,9 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 	return IRQ_HANDLED;
 }
 
+static int fake_hpd = 1;
+static 	struct exynos_dp_device *last_dp;
+
 static void exynos_dp_hotplug(struct work_struct *work)
 {
 	struct exynos_dp_device *dp;
@@ -940,8 +947,11 @@ static void exynos_dp_hotplug(struct work_struct *work)
 
 	dp = container_of(work, struct exynos_dp_device, hotplug_work);
 
+#if 0
 	ret = exynos_dp_detect_hpd(dp);
 	if (ret) {
+#endif
+	if (!fake_hpd) {
 		/* Cable has been disconnected, we're done */
 		return;
 	}
@@ -974,6 +984,50 @@ static void exynos_dp_hotplug(struct work_struct *work)
 	exynos_dp_config_video(dp);
 }
 
+void force_hotplug(void)
+{
+	if (last_dp)
+		schedule_work(&last_dp->hotplug_work);
+}
+
+static int exynos_dp_hotplugme(struct seq_file *m, void *data)
+{
+	if (!fake_hpd) {
+		seq_printf(m, "SKIP DP=%p hptuply %p\n", last_dp, &last_dp->hotplug_work);
+		return 0;
+	}
+	force_hotplug();
+	seq_printf(m, "Done DP=%p\n", last_dp);
+
+        return 0;
+}
+
+static int exynos_dp_hotplugvalue(struct seq_file *m, void *data)
+{
+	fake_hpd = !fake_hpd;
+	seq_printf(m, "HPD=%d\n", fake_hpd);
+
+        return 0;
+}
+
+static struct drm_info_list exynos_debugfs_list[] = {
+        {"hotplugme", exynos_dp_hotplugme, 0},
+        {"hotplug_value", exynos_dp_hotplugvalue, 0},
+};
+
+
+int exynos_debugfs_init(struct drm_minor *minor)
+{
+	return drm_debugfs_create_files(exynos_debugfs_list, ARRAY_SIZE(exynos_debugfs_list),
+	                          minor->debugfs_root, minor);
+}
+
+void exynos_debugfs_cleanup(struct drm_minor *minor)
+{
+        drm_debugfs_remove_files(exynos_debugfs_list,
+                                ARRAY_SIZE(exynos_debugfs_list), minor);
+}
+
 static int __devinit exynos_dp_probe(struct platform_device *pdev)
 {
 	struct resource *res;
@@ -993,6 +1047,7 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "no memory for device data\n");
 		return -ENOMEM;
 	}
+	last_dp = dp;
 
 	dp->dev = &pdev->dev;
 

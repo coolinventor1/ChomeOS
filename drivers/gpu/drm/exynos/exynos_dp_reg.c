@@ -10,6 +10,7 @@
  * option) any later version.
  */
 
+#define DEBUG
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/delay.h>
@@ -380,7 +381,7 @@ int exynos_dp_get_plug_in_status(struct exynos_dp_device *dp)
 	if (reg & HPD_STATUS)
 		return 0;
 
-	return -EINVAL;
+	return 0;
 }
 
 void exynos_dp_enable_sw_function(struct exynos_dp_device *dp)
@@ -1137,8 +1138,9 @@ void exynos_dp_start_video(struct exynos_dp_device *dp)
 	u32 reg;
 
 	reg = readl(dp->reg_base + EXYNOS_DP_VIDEO_CTL_1);
-	reg |= VIDEO_EN;
+	reg |= VIDEO_EN | 1 << 5;
 	writel(reg, dp->reg_base + EXYNOS_DP_VIDEO_CTL_1);
+	writel(0xFFF, dp->reg_base + 0x34);
 }
 
 int exynos_dp_is_video_stream_on(struct exynos_dp_device *dp)

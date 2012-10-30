@@ -1270,6 +1270,10 @@ static void intel_dp_sink_dpms(struct intel_dp *intel_dp, int mode)
 static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
+
+	if (dev_priv->mm.suspended)
+		return;
 
 	ironlake_edp_backlight_off(intel_dp);
 	ironlake_edp_panel_off(intel_dp);
@@ -1314,6 +1318,9 @@ intel_dp_dpms(struct drm_encoder *encoder, int mode)
 	uint32_t dp_reg = I915_READ(intel_dp->output_reg);
 
 	if (intel_dp->dpms_mode == mode)
+		return;
+
+	if (dev_priv->mm.suspended)
 		return;
 
 	if (mode != DRM_MODE_DPMS_ON) {

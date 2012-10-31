@@ -56,6 +56,9 @@
 #include <plat/ehci.h>
 #include <plat/dp.h>
 #include <plat/s3c64xx-spi.h>
+#ifdef CONFIG_SAMSUNG_PM_CHECK
+#include <plat/pm.h>
+#endif
 
 #include <video/platform_lcd.h>
 
@@ -1194,6 +1197,32 @@ static void __init exynos5250_dt_machine_init(void)
 	ppmu_init(&exynos_ppmu[PPMU_RIGHT0_BUS], &exynos5_busfreq.dev);
 #endif
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
+
+#ifdef CONFIG_SAMSUNG_PM_CHECK
+	/*
+	 * Snow RO firmware 2695.90.0 has a bug where memory can be corrupted
+	 * coming out of resume.  Enable memory checking on the suspend/resume
+	 * path for that bios.  This is a slow (1 second) operation so we do
+	 * not want it on for all devices.
+	 */
+	if (of_machine_is_compatible("google,snow")) {
+		struct device_node *dt_node;
+
+		dt_node = of_find_node_by_path("/firmware/chromeos");
+		if (dt_node) {
+			const char *version;
+			int len;
+
+			if (of_property_read_string(dt_node,
+						    "readonly-firmware-version",
+						    &version) == 0) {
+				if (strcmp(version, "Google_Snow.2695.90.0") == 0)
+					pm_check_enabled = 1;
+			}
+		}
+	}
+#endif
+
 out:
 	of_node_put(srom_np);
 	return;

@@ -40,7 +40,7 @@
 */
 
 static bool pm_check_use_xor = 1;
-static bool pm_check_enabled = 1;
+bool pm_check_enabled; /* mach-exynos5-dt will set this to 1 if needed */
 static bool pm_check_should_panic = 1;
 static bool pm_check_print_skips;
 static bool pm_check_print_timings;

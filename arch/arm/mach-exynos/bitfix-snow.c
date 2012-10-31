@@ -622,8 +622,8 @@ void __init bitfix_reserve(void)
 	int ret;
 
 	if (!bitfix_is_needed())
-		return;
-
+		/* TEST ONLY! */
+		pr_err("Enabling bitfix even though it's not needed\n");
 	bitfix_enabled = true;
 
 	for (i = 0; i < UPPER_LOOPS; i++) {

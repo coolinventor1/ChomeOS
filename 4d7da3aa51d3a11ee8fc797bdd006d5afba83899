@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//8zs\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2012-10-31T00:59:54Z",
+      "side": 1,
+      "message": "the powerd code here looks like it would be (val - 2) / 4 instead:\n\n  controller_factor_ \u003d max_level_ / controller_levels;\n  ...\n  *level -\u003d controller_factor_ / 2;\n  *level /\u003d controller_factor_;\n\nalso, nit: add space after \u0027/\u0027",
+      "revId": "4d7da3aa51d3a11ee8fc797bdd006d5afba83899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//8zg\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2012-10-31T00:59:54Z",
+      "side": 1,
+      "message": "ditto for level * 4 + 2",
+      "revId": "4d7da3aa51d3a11ee8fc797bdd006d5afba83899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

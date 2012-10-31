@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//7yY\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T21:55:13Z",
+      "side": 1,
+      "message": "Don\u0027t need ifdef; just handle this in the header file.",
+      "revId": "c255e2fdbe1d7f0b362ce68e0c6dc6dcb0cfb932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//7yo\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T21:55:13Z",
+      "side": 1,
+      "message": "nit: only 1 star.  2 stars is docstring comment.",
+      "revId": "c255e2fdbe1d7f0b362ce68e0c6dc6dcb0cfb932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//7yk\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/pm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T21:55:13Z",
+      "side": 1,
+      "message": "nit: put else clause",
+      "revId": "c255e2fdbe1d7f0b362ce68e0c6dc6dcb0cfb932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//7x8\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T21:55:13Z",
+      "side": 1,
+      "message": "no need for comment.",
+      "revId": "c255e2fdbe1d7f0b362ce68e0c6dc6dcb0cfb932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//7x4\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T21:55:13Z",
+      "side": 1,
+      "message": "nit: no check here.  Just let it kfree(NULL).  I believe that\u0027s the style Olof prefers.",
+      "revId": "c255e2fdbe1d7f0b362ce68e0c6dc6dcb0cfb932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

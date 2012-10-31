@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//8K8\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T18:13:49Z",
+      "side": 1,
+      "message": "Now takes physical addresses; returns bool.",
+      "revId": "178c7072a94b9b1e168e0326d493e31cae11b933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//8LE\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T18:13:49Z",
+      "side": 1,
+      "message": "Moved \u003c to \u003c\u003d as per spang@",
+      "revId": "178c7072a94b9b1e168e0326d493e31cae11b933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//8LA\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T18:13:49Z",
+      "side": 1,
+      "message": "Moved \u003e to \u003e\u003d as per spang@",
+      "revId": "178c7072a94b9b1e168e0326d493e31cae11b933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

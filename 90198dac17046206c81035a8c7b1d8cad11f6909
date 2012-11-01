@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//6sw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-01T21:52:41Z",
+      "side": 1,
+      "message": "NIT: more than printk buffers now",
+      "revId": "90198dac17046206c81035a8c7b1d8cad11f6909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

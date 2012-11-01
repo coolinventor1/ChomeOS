@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//7Po\u003d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-01T08:30:58Z",
+      "side": 1,
+      "message": "Since this is a USB device, should it be turned on everywhere, not just x86_64?",
+      "revId": "26fe38f2931f3850128d15e8a5919d0499e89ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

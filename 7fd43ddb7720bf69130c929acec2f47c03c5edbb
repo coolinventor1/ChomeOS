@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//6tY\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-01T21:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//6xk\u003d",
+      "revId": "7fd43ddb7720bf69130c929acec2f47c03c5edbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//6xY\u003d",
         "filename": "kernel/printk.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-01T20:05:40Z",
       "side": 1,
       "message": "I\u0027d prefer to see this in a #define but not a clean spot to put one.  plat/pm.h is the easiest spot as that\u0027s where the existing pm_check code is, but including that here is ugly.\n\nMaybe put this in include/linux/pm.h and include that?\n\nSeems a bit hacky either way, although once we get a generic non-arm mechanism for pm-check it will get cleaned up.",
+      "revId": "7fd43ddb7720bf69130c929acec2f47c03c5edbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6tU\u003d",
+        "filename": "kernel/printk.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-01T21:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//6xY\u003d",
       "revId": "7fd43ddb7720bf69130c929acec2f47c03c5edbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

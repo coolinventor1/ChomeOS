@@ -16,6 +16,24 @@
       "revId": "f105978a6e2ecdf13f08b02eef2b87c22999251e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6No\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T15:29:20Z",
+      "side": 1,
+      "message": "That would be extremely hard.  This reserve code needs to run incredibly early at bootup (before memory management is really running).\n\nI think about the best I can do is to add a CONFIG option for enabling that, so let me do that.",
+      "parentUuid": "AAAAQ3//6To\u003d",
+      "revId": "f105978a6e2ecdf13f08b02eef2b87c22999251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

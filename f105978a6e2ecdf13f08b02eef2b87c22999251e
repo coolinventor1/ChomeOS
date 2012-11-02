@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//6To\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T09:38:58Z",
+      "side": 1,
+      "message": "Why don\u0027t you export this through sysfs for overriding for test purposes? We won\u0027t always have the units with the affected firmware in the test lab.",
+      "revId": "f105978a6e2ecdf13f08b02eef2b87c22999251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

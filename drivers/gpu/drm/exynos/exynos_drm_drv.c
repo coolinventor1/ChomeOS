@@ -321,6 +321,8 @@ static int exynos_drm_platform_probe(struct platform_device *pdev)
 #endif
 
 	exynos_drm_driver.num_ioctls = DRM_ARRAY_SIZE(exynos_ioctls);
+	
+	pm_runtime_enable(dev);
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
@@ -333,6 +335,8 @@ static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	
+	pm_runtime_disable(dev);
 
 	pm_runtime_disable(dev);
 

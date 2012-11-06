@@ -986,6 +986,7 @@ static void exynos_dp_hotplug(struct work_struct *work)
 
 static int exynos_dp_power_off(struct exynos_dp_device *dp)
 {
+	DRM_ERROR("%d\n", __LINE__);
 	exynos_dp_disable_hpd(dp);
 
 	if (work_pending(&dp->hotplug_work))
@@ -995,11 +996,13 @@ static int exynos_dp_power_off(struct exynos_dp_device *dp)
 		dp->phy_ops.phy_exit();
 
 	clk_disable(dp->clock);
+	DRM_ERROR("%d\n", __LINE__);
 	return 0;
 }
 
 static int exynos_dp_power_on(struct exynos_dp_device *dp)
 {
+	DRM_ERROR("%d\n", __LINE__);
 	if (dp->phy_ops.phy_init)
 		dp->phy_ops.phy_init();
 
@@ -1007,6 +1010,7 @@ static int exynos_dp_power_on(struct exynos_dp_device *dp)
 
 	exynos_dp_init_dp(dp);
 
+	DRM_ERROR("%d\n", __LINE__);
 	return 0;
 }
 
@@ -1014,16 +1018,20 @@ static int exynos_dp_power(void *ctx, int mode)
 {
 	struct exynos_dp_device *dp = ctx;
 
+	DRM_ERROR("%d\n", __LINE__);
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
+	DRM_ERROR("%d\n", __LINE__);
 		return exynos_dp_power_on(dp);
 
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
+	DRM_ERROR("%d\n", __LINE__);
 		return exynos_dp_power_off(dp);
 
 	default:
+	DRM_ERROR("%d\n", __LINE__);
 		DRM_ERROR("Unknown dpms mode %d\n", mode);
 	}
 	return -EINVAL;

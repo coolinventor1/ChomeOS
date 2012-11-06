@@ -28,7 +28,6 @@
 #include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/delay.h>
-#include <linux/pm_runtime.h>
 #include <linux/clk.h>
 #include <linux/regulator/consumer.h>
 
@@ -1060,6 +1059,7 @@ static void mixer_resource_poweron(struct mixer_context *mctx)
 
 	mixer_win_reset(mctx);
 	mixer_enable_vblank(mctx, mctx->pipe);
+	mixer_win_commit(mctx, 0);
 
 	mctx->is_mixer_powered_on = true;
 }
@@ -1080,68 +1080,12 @@ static void mixer_resource_poweroff(struct mixer_context *mctx)
 	mctx->is_mixer_powered_on = false;
 }
 
-#ifdef CONFIG_PM_SLEEP
-static int mixer_resume(struct device *dev)
-{
-	struct mixer_context *mctx = get_mixer_context(dev);
-
-	DRM_DEBUG_KMS("[mixer] sleep resume - start\n");
-
-	if (!pm_runtime_suspended(dev)) {
-		DRM_DEBUG_KMS("[mixer] sleep resume - end\n");
-		mixer_resource_poweron(mctx);
-		mixer_win_commit(mctx, 0);
-	}
-	DRM_DEBUG_KMS("[mixer] sleep resume - not done\n");
-
-	return 0;
-}
-static int mixer_suspend(struct device *dev)
-{
-	struct mixer_context *mctx = get_mixer_context(dev);
-
-	DRM_DEBUG_KMS("[mixer] suspend - start\n");
-	if (pm_runtime_suspended(dev)) {
-		DRM_DEBUG_KMS("[mixer] suspend - already suspended\n");
-		return 0;
-	}
-
-	mixer_resource_poweroff(mctx);
-	DRM_DEBUG_KMS("[mixer] suspend - end\n");
-	return 0;
-}
-#endif
-#ifdef CONFIG_PM_RUNTIME
-static int mixer_runtime_resume(struct device *dev)
-{
-	struct mixer_context *mctx = get_mixer_context(dev);
-
-	DRM_DEBUG_KMS("[mixer] runtime resume - start\n");
-
-	mixer_resource_poweron(mctx);
-	DRM_DEBUG_KMS("[mixer] runtime resume - end\n");
-
-	return 0;
-}
-
-static int mixer_runtime_suspend(struct device *dev)
-{
-	struct mixer_context *mctx = get_mixer_context(dev);
-
-	DRM_DEBUG_KMS("[mixer] runtime suspend - start\n");
-
-	mixer_resource_poweroff(mctx);
-	DRM_DEBUG_KMS("[mixer] runtime suspend - end\n");
-	return 0;
-}
-
-#endif
-
 static int mixer_power(void *ctx, int mode)
 {
 	struct mixer_context *mctx = ctx;
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+	DRM_ERROR("%d\n", __LINE__);
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
@@ -1149,7 +1093,9 @@ static int mixer_power(void *ctx, int mode)
 			DRM_DEBUG_KMS("[%d] %s returning\n", __LINE__, __func__);
 			break;
 		}
-		pm_runtime_get_sync(mctx->dev);
+	DRM_ERROR("%d\n", __LINE__);
+		mixer_resource_poweron(mctx);
+	DRM_ERROR("%d\n", __LINE__);
 		break;
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
@@ -1158,13 +1104,16 @@ static int mixer_power(void *ctx, int mode)
 			DRM_DEBUG_KMS("[%d] %s returning\n", __LINE__, __func__);
 			break;
 		}
-		pm_runtime_put_sync(mctx->dev);
+	DRM_ERROR("%d\n", __LINE__);
+		mixer_resource_poweroff(mctx);
+	DRM_ERROR("%d\n", __LINE__);
 		break;
 	default:
 		DRM_DEBUG_KMS("unknown dpms mode: %d\n", mode);
 		break;
 	}
 
+	DRM_ERROR("%d\n", __LINE__);
 	return 0;
 }
 
@@ -1190,11 +1139,6 @@ static struct exynos_controller_ops mixer_ops = {
 	.apply			= mixer_apply,
 	.win_commit		= mixer_win_commit,
 	.win_disable		= mixer_win_disable,
-};
-
-static const struct dev_pm_ops mixer_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(mixer_suspend, mixer_resume)
-	SET_RUNTIME_PM_OPS(mixer_runtime_suspend, mixer_runtime_resume, NULL)
 };
 
 #ifdef CONFIG_EXYNOS_IOMMU
@@ -1407,7 +1351,6 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 		goto fail;
 
 	mctx->is_mixer_powered_on = false;
-	pm_runtime_enable(dev);
 
 	exynos_display_attach_controller(EXYNOS_DRM_DISPLAY_TYPE_MIXER,
 			&mixer_ops, mctx);
@@ -1439,7 +1382,6 @@ struct platform_driver mixer_driver = {
 	.driver = {
 		.name = "s5p-mixer",
 		.owner = THIS_MODULE,
-		.pm = &mixer_pm_ops,
 	},
 	.probe = mixer_probe,
 	.remove = __devexit_p(mixer_remove),

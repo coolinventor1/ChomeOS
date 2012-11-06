@@ -78,9 +78,8 @@ static unsigned char exynos_dp_calc_edid_check_sum(unsigned char *edid_data)
 	return sum;
 }
 
-static int exynos_dp_read_edid(struct exynos_dp_device *dp)
+static int exynos_dp_read_edid(struct exynos_dp_device *dp, u8 *edid)
 {
-	unsigned char edid[EDID_BLOCK_LENGTH * 2];
 	unsigned int extend_block = 0;
 	unsigned char sum;
 	unsigned char test_vector;
@@ -181,9 +180,11 @@ static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 
 static int exynos_dp_handle_edid(struct exynos_dp_device *dp)
 {
-	u8 buf[12];
+#if 0
+	u8 buf[12], edid[EDID_BLOCK_LENGTH * 2];
 	int i;
 	int ret;
+	DRM_ERROR("handle edid\n");
 
 	/* Read DPCD DPCD_ADDR_DPCD_REV~RECEIVE_PORT1_CAP_1 */
 	ret = exynos_dp_read_bytes_from_dpcd(dp, DPCD_ADDR_DPCD_REV, 12, buf);
@@ -192,12 +193,15 @@ static int exynos_dp_handle_edid(struct exynos_dp_device *dp)
 
 	/* Read EDID */
 	for (i = 0; i < 3; i++) {
-		ret = exynos_dp_read_edid(dp);
+		ret = exynos_dp_read_edid(dp, edid);
 		if (!ret)
 			break;
 	}
 
 	return ret;
+#else
+	return 0;
+#endif
 }
 
 static void exynos_dp_enable_rx_to_enhanced_mode(struct exynos_dp_device *dp,
@@ -939,6 +943,7 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 	struct exynos_dp_device *dp = arg;
 	enum dp_irq_type irq_type;
 
+	DRM_ERROR("Got DP IRQ\n");
 	irq_type = exynos_dp_get_irq_type(dp);
 	switch (irq_type) {
 	case DP_IRQ_TYPE_HP_CABLE_IN:
@@ -949,6 +954,7 @@ static irqreturn_t exynos_dp_irq_handler(int irq, void *arg)
 	case DP_IRQ_TYPE_HP_CABLE_OUT:
 		dev_dbg(dp->dev, "Received irq - cable out\n");
 		exynos_dp_clear_hotplug_interrupts(dp);
+		dp->connected = false;
 		break;
 	case DP_IRQ_TYPE_HP_CHANGE:
 		/*
@@ -994,6 +1000,7 @@ static void exynos_dp_hotplug(struct work_struct *work)
 	}
 
 	exynos_dp_commit(dp);
+	dp->connected = true;
 }
 
 static int exynos_dp_power_off(struct exynos_dp_device *dp)
@@ -1059,14 +1066,39 @@ static int exynos_dp_check_timing(void *ctx, void *timing)
 	 */
 	return 0;
 }
+#if 0
+static int exynos_dp_get_edid(void *ctx, struct drm_connector *connector,
+		u8 *edid, int len)
+{
+	struct exynos_dp_device *dp = ctx;
+	u8 buf[12];
+	int i, ret;
 
+	DRM_ERROR("Start edid read\n");
+	/* Read DPCD DPCD_ADDR_DPCD_REV~RECEIVE_PORT1_CAP_1 */
+	ret = exynos_dp_read_bytes_from_dpcd(dp, DPCD_ADDR_DPCD_REV, 12, buf);
+	if (ret)
+		return ret;
+
+	/* Read EDID */
+	for (i = 0; i < 3; i++) {
+		ret = exynos_dp_read_edid(dp, edid);
+		if (!ret)
+			break;
+	}
+
+	DRM_ERROR("Boom. Crush. Night. Winning.\n");
+	return ret;
+}
+#endif
 static bool exynos_dp_is_connected(void *ctx)
 {
 	struct exynos_dp_device *dp = ctx;
-	int ret;
-
-	ret = exynos_dp_detect_hpd(dp);
-	return !ret;
+	DRM_ERROR("is_connected =%d\n", dp->connected);
+	return !exynos_dp_detect_hpd(dp);
+#if 0
+	return dp->connected;
+#endif
 }
 
 static int exynos_dp_subdrv_probe(void *ctx, struct drm_device *drm_dev)

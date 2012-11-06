@@ -85,6 +85,24 @@
       "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//38w\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-06T22:53:50Z",
+      "side": 1,
+      "message": "Yes, but future CL.",
+      "parentUuid": "AAAAQ3//4Wg\u003d",
+      "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -69,6 +69,23 @@
       "revId": "384b8f8f2fa479247697406d3997b1fce75391d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//4MY\u003d",
+        "filename": "include/asm-generic/vmlinux.lds.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-06T18:39:43Z",
+      "side": 1,
+      "message": "We could add a second suspend volatile area here to prevent allocating a bunch of space in the image unnecessarily.",
+      "revId": "384b8f8f2fa479247697406d3997b1fce75391d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

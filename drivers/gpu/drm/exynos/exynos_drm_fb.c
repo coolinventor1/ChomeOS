@@ -100,27 +100,6 @@ static int exynos_drm_fb_unmap(struct drm_framebuffer *fb)
 	return 0;
 }
 
-void exynos_drm_wait_for_vsync(struct drm_device *drm_dev)
-{
-	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
-
-	atomic_set(&dev_priv->wait_vsync_event, 1);
-
-	/*
-	 * wait for FIMD to signal VSYNC interrupt or return after
-	 * timeout which is set to 50ms (refresh rate of 20)
-	 * Cannot use DRM_WAIT_ON or wait_event_interruptible_timeout
-	 * here since they exit if there is a signal pending. This
-	 * happens when X is killed and DRM release is called which
-	 * makes these functions return without waiting.
-	 */
-	wait_event_timeout(dev_priv->wait_vsync_queue,
-				!atomic_read(&dev_priv->wait_vsync_event),
-				DRM_HZ/20);
-
-	/* TODO: Add wait for vsync for HDMI*/
-}
-
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 void exynos_drm_kds_callback_rm_fb(void *callback_parameter,
 				   void *callback_extra_parameter)
@@ -164,13 +143,11 @@ static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 #endif
 
 	/*
-	 * We need to wait for non-kds buffers (i.e. some mode-set cases).
-	 * Otherwise, we risk umapping a buffer that is being scanned-out.
-	 * The wait below is actually incorrect in that it only waits for
-	 * a fimd vblank (so is wrong for hdmi).
-	 * TODO(msb) fix this.
+	 * The only way we can hit this path is if we created an fb,
+	 * did nothing with it, and then destroyed it. This should
+	 * ideally never happen so print an error.
 	 */
-	exynos_drm_wait_for_vsync(fb->dev);
+	DRM_ERROR("Destroying a non-kds buffer\n");
 
 	if (exynos_drm_fb_unmap(fb))
 		DRM_ERROR("Couldn't unmap buffer\n");

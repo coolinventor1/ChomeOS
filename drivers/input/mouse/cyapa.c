@@ -142,7 +142,6 @@ enum cyapa_gen {
 #define REG_PROTOCOL_GEN_QUERY_OFFSET  20
 
 #define REG_OFFSET_DATA_BASE     0x0000
-#define REG_OFFSET_CONTROL_BASE  0x0000
 #define REG_OFFSET_COMMAND_BASE  0x0028
 #define REG_OFFSET_QUERY_BASE    0x002a
 
@@ -352,7 +351,7 @@ static const struct cyapa_cmd_len cyapa_i2c_cmds[] = {
 	{REG_OFFSET_COMMAND_BASE + 1, 1},
 	{REG_OFFSET_DATA_BASE, 1},
 	{REG_OFFSET_DATA_BASE, sizeof(struct cyapa_reg_data)},
-	{REG_OFFSET_CONTROL_BASE, 0},
+	{REG_OFFSET_DATA_BASE, 0},
 	{REG_OFFSET_COMMAND_BASE, 0},
 	{REG_OFFSET_QUERY_BASE, QUERY_DATA_SIZE},
 	{BL_HEAD_OFFSET, 3},

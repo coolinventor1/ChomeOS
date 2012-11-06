@@ -34,6 +34,23 @@
       "revId": "384b8f8f2fa479247697406d3997b1fce75391d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//4OA\u003d",
+        "filename": "include/asm-generic/vmlinux.lds.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-06T18:19:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is working correctly but its likely I\u0027m misreading something.  This is meant to align to an 8k boundary, right?  From the symbol map, I see:\n 807ad4a8 d klist_remove_waiters\n807ae000 D __start_suspend_volatile\n807ae000 d crc_err_cnt\n807ae004 d log_buf_len\n807ae008 d log_end\n807ae00c d log_start\n807ae010 d con_start\n807ae014 d logged_chars\n807ae018 d printk_buf\n807ae418 d __log_buf\n807f0000 D __stop_suspend_volatile\n807f0000 D contig_page_data\n\nShouldn\u0027t __stop_suspend_volatile line up as 0x80ab0000?  __start_suspend_volatile is aligned on an 8k boundary.",
+      "revId": "384b8f8f2fa479247697406d3997b1fce75391d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

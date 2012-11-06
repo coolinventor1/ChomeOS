@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQ3//4W0\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-06T15:38:01Z",
+      "side": 1,
+      "message": "NIT: printk.c no longer has exports here",
+      "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//4Ww\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-06T15:38:01Z",
+      "side": 1,
+      "message": "I\u0027m torn on this.  I want to statically allocate the crc\u0027s into a suspend_volatile section, but that doesn\u0027t play nice with dynamically determining if we should be doing the scan or not.\n\nShould leave this as is for now, and something we can examine optimizations for later.",
+      "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//400\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 2
@@ -31,6 +65,23 @@
       "side": 1,
       "message": "Oh. Just saw I misread the order of the CL\u0027s.",
       "parentUuid": "AAAAQ3//400\u003d",
+      "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//4Wg\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-06T15:38:01Z",
+      "side": 1,
+      "message": "Moving this check into s3c_pm_process_mem can give us finer granularity (we skip on page_size boundaries then instead of chunk size) so less likely to miss changed data in a chunk due to tainting of some data in it.",
       "revId": "efb2dbcc2c05c43051c18de78353b40dacf18757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

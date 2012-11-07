@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//3eI\u003d",
+        "filename": "arch/arm/mm/mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-07T16:18:09Z",
+      "side": 1,
+      "message": "Nervous about calling this macro on the boundary (no other code does). Also, looks like KM_TYPE_NR is not the real boundary, since the list is repeated per CPU.\n\nMight want to use FIX_KMAP_END instead.",
+      "revId": "282e616160ca2b1b5205497b464cc34b728379e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,221 +22,91 @@
 #define pr_fmt(fmt) "chromeos_arm: " fmt
 
 #include <linux/chromeos_platform.h>
-#include <linux/ide.h>
+#include <linux/err.h>
 #include <linux/gpio.h>
+#include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
+#include <linux/string.h>
 
+/*
+ * TODO(clchiou): Finding vboot context driver is platform independent. Move
+ * it to chromeos.c and merge with x86.
+ */
 
 #include "../chromeos.h"
 
-/* TODO:
- * Do a proper search for the right mmc device to use
- */
+static const char *vboot_context_device;
 
-#define BLKNV_MAJOR MMC_BLOCK_MAJOR
-#define BLKNV_MINOR 0
-
-/*
- * location where the vboot context data blends into the sector on the
- * MMC device
- */
-static u16 nv_offset, nv_size;
-static u64 nv_lba;
-
-/*
- * Functions to support vboot context on block device. The actual device used
- * is minor 0 of MMC device class, the sector to use is as encoded in
- * firmware_shared_data->nvcxt_lba, the vboot context buffer in the sector
- * starts at offset nv_offset and takes nv_size bytes.
- */
-static void blknv_endio(struct bio *bio, int err)
+static int _match(struct device *dev, void *data)
 {
-	struct completion *c = bio->bi_private;
-	bio->bi_private = (void *)err;
-	complete(c);
+	/* Match devices that are bound to a driver. */
+	return (dev->driver != NULL &&
+			!strcmp(dev_name(dev), vboot_context_device));
 }
 
-static void blknv_submit_bio(struct bio *bio, int rq)
+static struct device *find_vboot_context_device(void)
 {
-	DECLARE_COMPLETION_ONSTACK(wait);
+	struct device *dev;
 
-	bio->bi_end_io	= blknv_endio;
-	bio->bi_private = &wait;
-	submit_bio(rq, bio);
-	wait_for_completion(&wait);
+	dev = class_find_device(&chromeos_vboot_context_class,
+			NULL, NULL, _match);
+	if (!dev) {
+		pr_err("couldn't find vboot context device\n");
+		return ERR_PTR(-ENODEV);
+	}
+
+	return dev;
 }
 
-static int chromeos_access_vboot_context_block(struct page *page,
-		sector_t sector, bool is_read)
+static int _acquire_ptr(struct device **dev_ptr,
+		struct chromeos_vboot_context_driver **vboot_context_drv_ptr)
 {
-	struct block_device *bdev;
-	struct bio *bio = NULL;
-	dev_t mdev;
-	fmode_t devmode = is_read ? FMODE_READ : FMODE_WRITE;
-	int rq, ret;
+	struct device *dev;
+	struct platform_driver *pdrv;
 
-	mdev = MKDEV(BLKNV_MAJOR, BLKNV_MINOR);
-	bdev = blkdev_get_by_dev(mdev, devmode, NULL);
-	if (IS_ERR(bdev)) {
-		pr_err("could not open dev=[%d:%d]\n",
-		       BLKNV_MAJOR, BLKNV_MINOR);
-		ret = -EFAULT;
-		goto out;
-	}
+	dev = find_vboot_context_device();
+	if (IS_ERR(dev))
+		return PTR_ERR(dev);
 
-	/* map the sector to page */
-	bio = bio_alloc(GFP_NOIO, 1);
-	if (!bio) {
-		ret = -ENOMEM;
-		goto out;
-	}
-	bio->bi_bdev	= bdev;
-	bio->bi_sector	= sector;
-	bio->bi_vcnt	= 1;
-	bio->bi_idx	= 0;
-	bio->bi_size	= SECTOR_SIZE;
-	bio->bi_io_vec[0].bv_page	= page;
-	bio->bi_io_vec[0].bv_len	= SECTOR_SIZE;
-	bio->bi_io_vec[0].bv_offset	= 0;
+	pdrv = container_of(dev->driver, struct platform_driver, driver);
+	*dev_ptr = dev;
+	*vboot_context_drv_ptr = to_chromeos_vboot_context_driver(pdrv);
 
-	/* submit bio */
-	rq = REQ_SYNC | REQ_SOFTBARRIER | REQ_NOIDLE;
-	if (!is_read)
-		rq |= REQ_WRITE;
-
-	blknv_submit_bio(bio, rq);
-
-	/* nvblk_endio passes up any error in bi_private */
-	ret = (int)bio->bi_private;
-out:
-	if (bio)
-		bio_put(bio);
-	if (!is_read) {
-		fsync_bdev(bdev);
-		invalidate_bdev(bdev);
-	}
-	if (bdev)
-		blkdev_put(bdev, devmode);
-	return ret;
+	return 0;
 }
 
-/*
- * This function accepts a buffer with exactly nv_size bytes. It reads the
- * appropriate mmc one sector block, extacts the nonvolatile data from there
- * and copies it to the provided buffer.
- */
-static int _chromeos_read(u8 *data)
-{
-	struct page *page;
-	char *virtual_addr;
-	int ret;
-
-	page = alloc_page(GFP_NOIO);
-	if (!page) {
-		pr_err("page allocation failed\n");
-		return -ENOMEM;
-	}
-
-	virtual_addr = page_address(page);
-	if (!virtual_addr) {
-		pr_err("page not mapped!\n");
-		__free_page(page);
-		return -EFAULT;
-	}
-
-	ret = chromeos_access_vboot_context_block(page, nv_lba, 1);
-	if (ret)
-		goto out;
-
-	memcpy(data, virtual_addr + nv_offset, nv_size);
-	ret = nv_size;
-
-out:
-	__free_page(page);
-	return ret;
-}
-
-/*
- * This function accepts a buffer with exactly nv_size bytes. It reads the
- * appropriate mmc one sector block, blends in the new vboot context contents
- * and then writes the sector back.
- */
-static int _chromeos_write(const u8 *data)
-{
-	struct page *page;
-	char *virtual_addr;
-	int ret;
-
-	page = alloc_page(GFP_NOIO);
-	if (!page) {
-		pr_err("page allocation failed\n");
-		return -ENOMEM;
-	}
-
-	virtual_addr = page_address(page);
-	if (!virtual_addr) {
-		pr_err("page not mapped!\n");
-		__free_page(page);
-		return -EFAULT;
-	}
-
-	ret = chromeos_access_vboot_context_block(page, nv_lba, 1);
-	if (ret)
-		goto out;
-
-	/*
-	 * Sector has been read, lets blend in vboot context data and write
-	 * the sector back.
-	 */
-	memcpy(virtual_addr + nv_offset, data, nv_size);
-
-	ret = chromeos_access_vboot_context_block(page, nv_lba, 0);
-	if (!ret)
-		ret = nv_size;
-
-out:
-	__free_page(page);
-	return ret;
-}
-
-/*
- * Read the vboot context buffer contents into the user provided space.
- *
- * returns number of bytes copied, or negative error.
- */
 ssize_t chromeos_platform_read_vboot_context(void *buf, size_t count)
 {
-	if (!nv_size) {
-		pr_err("%s nonvolatile context not configured!\n", __func__);
-		return -ENODEV;
-	}
+	struct device *dev;
+	struct chromeos_vboot_context_driver *vboot_context_drv;
+	int err;
 
-	if (count < nv_size) {
-		pr_err("not enough room to read vboot context (%zd < %d)\n",
-		       count, nv_size);
-		return -ENOSPC;
-	}
-
-	return _chromeos_read(buf);
+	err = _acquire_ptr(&dev, &vboot_context_drv);
+	if (err)
+		return err;
+	else
+		return vboot_context_drv->read(dev, buf, count);
 }
 
 ssize_t chromeos_platform_write_vboot_context(const void *buf, size_t count)
 {
-	if (!nv_size) {
-		pr_err("%s nonvolatile context not configured!\n", __func__);
-		return -ENODEV;
-	}
+	struct device *dev;
+	struct chromeos_vboot_context_driver *vboot_context_drv;
+	int err;
 
-	if (count != nv_size) {
-		pr_err("wrong write buffer size (%zd != %d)\n",
-		       count, nv_size);
-		return -ENOSPC;
-	}
-
-	return _chromeos_write(buf);
+	err = _acquire_ptr(&dev, &vboot_context_drv);
+	if (err)
+		return err;
+	else
+		return vboot_context_drv->write(dev, buf, count);
 }
+
+struct class chromeos_vboot_context_class = {
+	.name = "chromeos_vboot_context",
+};
+EXPORT_SYMBOL_GPL(chromeos_vboot_context_class);
 
 static int __devinit chromeos_arm_platform_gpio(struct platform_device *pdev)
 {
@@ -269,62 +139,12 @@ static int __devinit chromeos_arm_platform_gpio(struct platform_device *pdev)
 
 static int __devinit chromeos_arm_probe(struct platform_device *pdev)
 {
-	int proplen, err;
-	const int *prop;
 	struct device_node *fw_dn = pdev->dev.of_node;
+	int err;
 
 	err = chromeos_arm_platform_gpio(pdev);
 	if (err)
 		goto err;
-
-	prop = of_get_property(fw_dn, "nonvolatile-context-offset", &proplen);
-	if (!prop || proplen != 4) {
-		dev_err(&pdev->dev, "missing nonvolatile memory offset\n");
-		err = -ENODEV;
-		goto err;
-	}
-	nv_offset = be32_to_cpup(prop);
-
-	prop = of_get_property(fw_dn, "nonvolatile-context-size", &proplen);
-	if (!prop || proplen != 4) {
-		dev_err(&pdev->dev, "missing size of nonvolatile memory\n");
-		err = -ENODEV;
-		goto err;
-	}
-	nv_size = be32_to_cpup(prop);
-
-	if ((nv_offset + nv_size > SECTOR_SIZE) ||
-	    (nv_size > MAX_VBOOT_CONTEXT_BUFFER_SIZE)) {
-		/* vboot context block won't fit into a sector */
-		dev_err(&pdev->dev, "bad vboot context location: %d:%d!\n",
-			nv_offset, nv_size);
-		err = -EINVAL;
-		goto err;
-	}
-
-	prop = of_get_property(fw_dn, "nonvolatile-context-lba", &proplen);
-	if (!prop) {
-		dev_err(&pdev->dev, "missing nvcontext lba\n");
-		err = -ENODEV;
-		goto err;
-	}
-	switch (proplen) {
-	case 4:
-		nv_lba = be32_to_cpup(prop);
-		break;
-	case 8:
-		nv_lba = be64_to_cpup((const __be64 *)prop);
-		break;
-	default:
-		dev_err(&pdev->dev, "invalid nvcontext lba\n");
-		err = -EINVAL;
-		goto err;
-	}
-
-	/* XXXOJN FIXME: There should be a search for the right block device to
-	 * use for volatile storage here, not just assume mmcblk0. This should
-	 * include comparing the cached context passed in through a property.
-	 */
 
 	dev_info(&pdev->dev, "chromeos system detected\n");
 
@@ -346,16 +166,61 @@ static int __init chromeos_arm_init(void)
 {
 	struct device_node *fw_dn;
 	struct platform_device *pdev;
+	const char *prop;
+	int err, len;
 
 	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
 	if (!fw_dn)
 		return -ENODEV;
 
+	/*
+	 * Use vboot context blkdev driver if the property is missing (this
+	 * indicates that system has older firmware) or the property equals
+	 * to "disk".
+	 */
+	prop = of_get_property(fw_dn, "nonvolatile-context-storage", &len);
+	if (!prop || !strcmp(prop, "disk")) {
+		vboot_context_device = "chromeos_vboot_context_blkdev";
+	} else if (!strcmp(prop, "mkbp")) {
+		vboot_context_device = "chromeos_vboot_context_ec";
+	} else {
+		pr_err("unknown nonvolatile-context-storage string\n");
+		err = -ENODEV;
+		goto unwind_fw_dn;
+	}
+
 	pdev = platform_device_register_simple("chromeos_arm", -1, NULL, 0);
-	pdev->dev.of_node = fw_dn;
+	if (IS_ERR(pdev)) {
+		err = PTR_ERR(pdev);
+		goto unwind_fw_dn;
+	}
+	pdev->dev.of_node = of_node_get(fw_dn);
 
-	platform_driver_register(&chromeos_arm_driver);
+	err = platform_driver_register(&chromeos_arm_driver);
+	if (err)
+		goto unwind_device;
 
+	err = class_register(&chromeos_vboot_context_class);
+	if (err)
+		goto unwind_driver;
+
+	of_node_put(fw_dn);
 	return 0;
+
+unwind_driver:
+	platform_driver_unregister(&chromeos_arm_driver);
+unwind_device:
+	of_node_put(pdev->dev.of_node);
+	platform_device_unregister(pdev);
+unwind_fw_dn:
+	of_node_put(fw_dn);
+	return err;
 }
+
+static void __exit chromeos_arm_exit(void)
+{
+	class_unregister(&chromeos_vboot_context_class);
+}
+
 subsys_initcall(chromeos_arm_init);
+module_exit(chromeos_arm_exit);

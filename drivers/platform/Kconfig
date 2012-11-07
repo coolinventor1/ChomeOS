@@ -65,3 +65,10 @@ config CHROMEOS_RAMOOPS_DUMP_OOPS
 	  This value can also be set through platform data.
           For this feature to be useful, the selected memory area must be
           preserved across reboot, so not used by the boot loader, for example.
+
+config CHROMEOS_VBOOT_CONTEXT_BLKDEV
+	bool "ChromeOS vboot context block device driver"
+	depends on CHROMEOS
+	default n
+	---help---
+	  This driver provides a ChromeOS vboot context block device driver.

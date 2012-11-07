@@ -72,3 +72,10 @@ config CHROMEOS_NVRAM_BLKDEV
 	default n
 	---help---
 	  This driver provides a ChromeOS NVRAM block device driver.
+
+config CHROMEOS_NVRAM_EC
+	bool "ChromeOS NVRAM EC driver"
+	depends on CHROMEOS
+	default n
+	---help---
+	  This driver provides a ChromeOS NVRAM EC driver.

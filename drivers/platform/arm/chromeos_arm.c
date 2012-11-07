@@ -39,14 +39,24 @@
 static int _match(struct device *dev, void *data)
 {
 	/* Match devices that are bound to a driver. */
-	return dev->driver != NULL;
+	/*
+	 * TODO(clchiou): As I was unable to set chromeos_nvram_class to EC
+	 * mfd's device class, I worked around the problem by matching its
+	 * device name...
+	 */
+	return dev->driver != NULL && (dev->class == &chromeos_nvram_class ||
+			!strcmp(dev_name(dev), "chromeos_nvram_ec"));
 }
 
 static struct device *find_nvram_device(void)
 {
 	struct device *dev;
 
-	dev = class_find_device(&chromeos_nvram_class, NULL, NULL, _match);
+	/*
+	 * TODO(clchiou): Ideally we should call class_find_device() here, but
+	 * I was unable to set chromeos_nvram_class as EC mfd's device class...
+	 */
+	dev = bus_find_device(&platform_bus_type, NULL, NULL, _match);
 	if (!dev) {
 		pr_err("couldn't find nvram device\n");
 		return ERR_PTR(-ENODEV);

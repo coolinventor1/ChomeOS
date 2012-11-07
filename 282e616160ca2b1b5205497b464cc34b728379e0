@@ -16,6 +16,24 @@
       "revId": "282e616160ca2b1b5205497b464cc34b728379e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//3c4\u003d",
+        "filename": "arch/arm/mm/mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-07T16:34:54Z",
+      "side": 1,
+      "message": "Can you maybe exclude pmd_page_vaddr(*top_pmd) + 4k?",
+      "parentUuid": "AAAAQ3//3eI\u003d",
+      "revId": "282e616160ca2b1b5205497b464cc34b728379e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

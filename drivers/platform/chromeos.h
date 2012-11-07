@@ -23,6 +23,8 @@
 #ifndef _DRIVERS_PLATFORM_CHROMEOS_H
 #define _DRIVERS_PLATFORM_CHROMEOS_H
 
+#include <linux/platform_device.h>
+
 #define MAX_NVRAM_BUFFER_SIZE 64  /* Should be enough for anything. */
 
 #ifdef CONFIG_ACPI_CHROMEOS
@@ -33,5 +35,16 @@ static inline int chromeos_legacy_set_need_recovery(void) { return -ENODEV; }
 
 extern int chromeos_platform_read_nvram(u8 *nvram_buffer, int buf_size);
 extern int chromeos_platform_write_nvram(u8 *nvram_buffer, int buf_size);
+
+struct chromeos_nvram_driver {
+	int (*read)(struct device *, void *, size_t);
+	int (*write)(struct device *, const void *, size_t);
+	struct platform_driver pdrv;
+};
+
+#define to_chromeos_nvram_driver(pdrv) \
+	container_of((pdrv), struct chromeos_nvram_driver, pdrv)
+
+extern struct class chromeos_nvram_class;
 
 #endif /* _DRIVERS_PLATFORM_CHROMEOS_H */

@@ -39,6 +39,14 @@
 
 static int _match(struct device *dev, void *data)
 {
+	/*
+	 * TODO(clchiou): As I was unable to set EC mfd's device class, I
+	 * worked around the problem by matching its device name...
+	 */
+	if (dev->class != &chromeos_vboot_context_class &&
+			strcmp(dev_name(dev), "chromeos_vboot_context_ec"))
+		return false;
+
 	/* Match devices that are bound to a driver. */
 	return dev->driver != NULL;
 }
@@ -47,8 +55,12 @@ static struct device *find_vboot_context_device(void)
 {
 	struct device *dev;
 
-	dev = class_find_device(&chromeos_vboot_context_class,
-			NULL, NULL, _match);
+	/*
+	 * TODO(clchiou): Ideally we should call class_find_device() here, but
+	 * I was unable to set chromeos_vboot_context_class as EC mfd's device
+	 * class...
+	 */
+	dev = bus_find_device(&platform_bus_type, NULL, NULL, _match);
 	if (!dev) {
 		pr_err("couldn't find vboot context device\n");
 		return ERR_PTR(-ENODEV);

@@ -144,6 +144,10 @@ static int __devinit check_protocol_version(struct chromeos_ec_device *ec)
 
 static struct mfd_cell cros_devs[] = {
 	{
+		.name = "chromeos_vboot_context_ec",
+		.id = -1,
+	},
+	{
 		.name = "mkbp",
 		.id = 1,
 	},

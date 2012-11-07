@@ -72,3 +72,10 @@ config CHROMEOS_VBOOT_CONTEXT_BLKDEV
 	default n
 	---help---
 	  This driver provides a ChromeOS vboot context block device driver.
+
+config CHROMEOS_VBOOT_CONTEXT_EC
+	bool "ChromeOS vboot context EC driver"
+	depends on CHROMEOS
+	default n
+	---help---
+	  This driver provides a ChromeOS vboot context EC driver.

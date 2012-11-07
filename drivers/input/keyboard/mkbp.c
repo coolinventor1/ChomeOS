@@ -250,7 +250,7 @@ static void mkbp_close(struct input_dev *dev)
 
 static int mkbp_get_state(struct mkbp_device *mkbp_dev, uint8_t *kb_state)
 {
-	return mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE,
+	return mkbp_dev->ec->command_recv(mkbp_dev->ec, EC_CMD_MKBP_STATE, 0,
 					  kb_state, MKBP_NUM_COLS);
 }
 

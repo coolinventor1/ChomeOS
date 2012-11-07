@@ -32,7 +32,7 @@ static ssize_t ec_fw_version_show(struct device *dev,
 	const char * const copy_name[] = {"?", "RO", "RW"};
 	int ret;
 
-	ret = ec->command_recv(ec, EC_CMD_GET_VERSION, &info,
+	ret = ec->command_recv(ec, EC_CMD_GET_VERSION, 0, &info,
 			       sizeof(struct ec_response_get_version));
 	if (ret < 0)
 		return ret;
@@ -52,7 +52,8 @@ static ssize_t ec_build_info_show(struct device *dev,
 	char info[EC_HOST_PARAM_SIZE];
 	int ret;
 
-	ret = ec->command_recv(ec, EC_CMD_GET_BUILD_INFO, info, sizeof(info));
+	ret = ec->command_recv(ec, EC_CMD_GET_BUILD_INFO, 0,
+			info, sizeof(info));
 	if (ret < 0)
 		return ret;
 
@@ -66,7 +67,7 @@ static ssize_t ec_chip_info_show(struct device *dev,
 	struct ec_response_get_chip_info info;
 	int ret;
 
-	ret = ec->command_recv(ec, EC_CMD_GET_CHIP_INFO, &info,
+	ret = ec->command_recv(ec, EC_CMD_GET_CHIP_INFO, 0, &info,
 			       sizeof(struct ec_response_get_chip_info));
 	if (ret < 0)
 		return ret;

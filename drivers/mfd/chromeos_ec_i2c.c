@@ -56,12 +56,34 @@ static int cros_ec_command_xfer_noretry(struct chromeos_ec_device *ec_dev,
 	u8 sum;
 	struct i2c_msg i2c_msg[2];
 
+	/*
+	 * TODO(clchiou): How should we know when to send versioned command and
+	 * when not to?
+	 */
+	bool send_cmd_version = msg->version != 0;
+
 	i2c_msg[0].addr = client->addr;
 	i2c_msg[0].flags = 0;
 	i2c_msg[1].addr = client->addr;
 	i2c_msg[1].flags = I2C_M_RD;
 
-	if (msg->in_len) {
+	/*
+	 * TODO(clchiou): Use cros_ec_prepare_tx() for both code path following
+	 * send_cmd_version == true and msg->in_len != 0, and remove code
+	 * duplication.
+	 */
+	if (send_cmd_version) {
+		/*
+		 * allocate larger packet (one byte for checksum, one byte for
+		 * length, and one for result code)
+		 */
+		packet_len = msg->in_len + 3;
+		in_buf = kzalloc(packet_len, GFP_KERNEL);
+		if (!in_buf)
+			goto done;
+		i2c_msg[1].len = packet_len;
+		i2c_msg[1].buf = (char *)in_buf;
+	} else if (msg->in_len) {
 		/* allocate larger packet
 		 * (one byte for checksum, one for result code)
 		 */
@@ -76,7 +98,30 @@ static int cros_ec_command_xfer_noretry(struct chromeos_ec_device *ec_dev,
 		i2c_msg[1].buf = (char *)&res_code;
 	}
 
-	if (msg->out_len) {
+	if (send_cmd_version) {
+		/*
+		 * allocate larger packet (one byte for checksum, one for
+		 * command code, one for length, and one for command version)
+		 */
+		packet_len = msg->out_len + 4;
+		out_buf = kzalloc(packet_len, GFP_KERNEL);
+		if (!out_buf)
+			goto done;
+		i2c_msg[0].len = packet_len;
+		i2c_msg[0].buf = (char *)out_buf;
+
+		out_buf[0] = EC_CMD_VERSION0 + msg->version;
+		out_buf[1] = msg->cmd;
+		out_buf[2] = msg->out_len;
+
+		/* copy message payload and compute checksum */
+		sum = out_buf[0] + out_buf[1] + out_buf[2];
+		for (i = 0; i < msg->out_len; i++) {
+			out_buf[3 + i] = msg->out_buf[i];
+			sum += out_buf[3 + i];
+		}
+		out_buf[3 + msg->out_len] = sum;
+	} else if (msg->out_len) {
 		/* allocate larger packet
 		 * (one byte for checksum, one for command code)
 		 */
@@ -117,7 +162,30 @@ static int cros_ec_command_xfer_noretry(struct chromeos_ec_device *ec_dev,
 		ret = -EINVAL;
 		goto done;
 	}
-	if (msg->in_len) {
+	if (send_cmd_version && msg->in_len) {
+		if (msg->in_len != in_buf[1]) {
+			dev_err(ec_dev->dev, "bad packet length\n");
+			ret = -EBADMSG;
+			goto done;
+		}
+		/* copy response packet payload and compute checksum */
+		sum = in_buf[0] + in_buf[1];
+		for (i = 0; i < msg->in_len; i++) {
+			msg->in_buf[i] = in_buf[2 + i];
+			sum += in_buf[2 + i];
+		}
+#ifdef DEBUG
+		dev_dbg(ec_dev->dev, "packet: ");
+		for (i = 0; i < i2c_msg[1].len; i++)
+			printk(KERN_CONT " %02x", in_buf[i]);
+		printk(KERN_CONT ", sum = %02x\n", sum);
+#endif
+		if (sum != in_buf[2 + msg->in_len]) {
+			dev_err(ec_dev->dev, "bad packet checksum\n");
+			ret = -EBADMSG;
+			goto done;
+		}
+	} else if (msg->in_len) {
 		/* copy response packet payload and compute checksum */
 		for (i = 0, sum = 0; i < msg->in_len; i++) {
 			msg->in_buf[i] = in_buf[i + 1];

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//3fk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-07T15:25:18Z",
+      "side": 1,
+      "message": "NIT: Mention cleanup of printk.c here?",
+      "revId": "a25b811811f19bbd1a3394f01ceef676a622ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//3fw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-07T15:25:18Z",
+      "side": 1,
+      "message": "NIT: Now uses external function instead of in_region",
+      "revId": "a25b811811f19bbd1a3394f01ceef676a622ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

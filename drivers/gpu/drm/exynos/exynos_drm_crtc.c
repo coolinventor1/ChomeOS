@@ -178,9 +178,14 @@ static void exynos_drm_crtc_prepare(struct drm_crtc *crtc)
 	/* drm framework doesn't check NULL. */
 }
 
+static int __exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
+				       struct drm_framebuffer *fb,
+				       struct drm_pending_vblank_event *event);
+
 static void exynos_drm_crtc_commit(struct drm_crtc *crtc)
 {
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	int ret;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
@@ -206,8 +211,9 @@ static void exynos_drm_crtc_commit(struct drm_crtc *crtc)
 					exynos_drm_encoder_dpms_from_crtc);
 	}
 
-	exynos_drm_fn_encoder(crtc, &exynos_crtc->pipe,
-			exynos_drm_encoder_crtc_commit);
+	ret = __exynos_drm_crtc_page_flip(crtc, crtc->fb, NULL);
+	if (ret)
+		DRM_ERROR("page_flip failed\n");
 
 	/* acquired in exynos_drm_crtc_mode_set */
 	mutex_unlock(&exynos_crtc->flip_lock);
@@ -229,13 +235,26 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 			  struct drm_display_mode *adjusted_mode, int x, int y,
 			  struct drm_framebuffer *old_fb)
 {
+	struct exynos_drm_private *dev_priv = crtc->dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_framebuffer *fb = crtc->fb;
+	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct drm_gem_object *obj = &exynos_fb->exynos_gem_obj[0]->base;
+	struct dma_buf *buf = obj->export_dma_buf;
+	int ret;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	if (!fb)
 		return -EINVAL;
+
+	if (!buf) {
+		buf = crtc->dev->driver->gem_prime_export(crtc->dev, obj, 0666);
+		if (IS_ERR_OR_NULL(buf))
+			return -ENOMEM;
+		drm_gem_object_reference(obj);
+		obj->export_dma_buf = buf;
+	}
 
 	/*
 	 * copy the mode data adjusted by mode_fixup() into crtc->mode
@@ -246,6 +265,13 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 	/* releaseed in exynos_drm_crtc_commit */
 	mutex_lock(&exynos_crtc->flip_lock);
 
+	/* We should never timeout here. */
+	ret = wait_event_timeout(dev_priv->wait_vsync_queue,
+				 !exynos_crtc->flip_in_flight,
+				 DRM_HZ/20);
+	if (!ret)
+		DRM_ERROR("Timed out waiting for flips to complete\n");
+
 	exynos_drm_crtc_update(crtc, fb);
 
 	return 0;
@@ -254,22 +280,44 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 					  struct drm_framebuffer *old_fb)
 {
+	struct exynos_drm_private *dev_priv = crtc->dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_framebuffer *fb = crtc->fb;
+	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct drm_gem_object *obj = &exynos_fb->exynos_gem_obj[0]->base;
+	struct dma_buf *buf = obj->export_dma_buf;
+	int ret;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	if (!fb)
 		return -EINVAL;
 
+	if (!buf) {
+		buf = crtc->dev->driver->gem_prime_export(crtc->dev, obj, 0666);
+		if (IS_ERR_OR_NULL(buf))
+			return -ENOMEM;
+		drm_gem_object_reference(obj);
+		obj->export_dma_buf = buf;
+	}
+
 	mutex_lock(&exynos_crtc->flip_lock);
 
-	exynos_drm_crtc_update(crtc, fb);
-	exynos_drm_crtc_apply(crtc);
+	/* We should never timeout here. */
+	ret = wait_event_timeout(dev_priv->wait_vsync_queue,
+				 !exynos_crtc->flip_in_flight,
+				 DRM_HZ/20);
+	if (!ret)
+		DRM_ERROR("Timed out waiting for flips to complete\n");
+
+
+	ret = __exynos_drm_crtc_page_flip(crtc, fb, NULL);
+	if (ret)
+		DRM_ERROR("page_flip failed\n");
 
 	mutex_unlock(&exynos_crtc->flip_lock);
 
-	return 0;
+	return ret;
 }
 
 static void exynos_drm_crtc_load_lut(struct drm_crtc *crtc)
@@ -335,9 +383,9 @@ static void exynos_drm_crtc_flip_complete(struct drm_pending_vblank_event *e)
 	trace_exynos_fake_flip_complete(e->pipe);
 }
 
-static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
-				     struct drm_framebuffer *fb,
-				     struct drm_pending_vblank_event *event)
+static int __exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
+				       struct drm_framebuffer *fb,
+				       struct drm_pending_vblank_event *event)
 {
 	struct drm_device *dev = crtc->dev;
 	struct exynos_drm_private *dev_priv = dev->dev_private;
@@ -364,8 +412,6 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		DRM_ERROR("Unable to get vblank\n");
 		return -EINVAL;
 	}
-
-	mutex_lock(&exynos_crtc->flip_lock);
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	spin_lock_irqsave(&dev->event_lock, flags);
@@ -435,8 +481,6 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	}
 #endif
 
-	mutex_unlock(&exynos_crtc->flip_lock);
-
 	trace_exynos_flip_request(exynos_crtc->pipe);
 
 	return 0;
@@ -447,8 +491,21 @@ fail_kds:
 	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 fail_max_in_flight:
-	mutex_unlock(&exynos_crtc->flip_lock);
 	drm_vblank_put(dev, exynos_crtc->pipe);
+	return ret;
+}
+
+static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
+				     struct drm_framebuffer *fb,
+				     struct drm_pending_vblank_event *event)
+{
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	int ret;
+
+	mutex_lock(&exynos_crtc->flip_lock);
+	ret = __exynos_drm_crtc_page_flip(crtc, fb, event);
+	mutex_unlock(&exynos_crtc->flip_lock);
+
 	return ret;
 }
 

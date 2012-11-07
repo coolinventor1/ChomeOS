@@ -26,6 +26,9 @@
 #include <linux/ramoops.h>
 #include "chromeos.h"
 
+ssize_t (*chromeos_vbc_read)(void *buf, size_t count);
+ssize_t (*chromeos_vbc_write)(const void *buf, size_t count);
+
 static int vbc_read(u8 *buf, int buf_size);
 static int vbc_write_byte(unsigned offset, u8 value);
 
@@ -68,9 +71,12 @@ static u8 crc8(const u8 *data, int len)
 static int vbc_write_byte(unsigned offset, u8 value)
 {
 	u8 buf[MAX_VBOOT_CONTEXT_BUFFER_SIZE];
+	ssize_t size;
 
-	ssize_t size = vbc_read(buf, sizeof(buf));
+	if (!chromeos_vbc_write)
+		return -ENOSYS;
 
+	size = vbc_read(buf, sizeof(buf));
 	if (size <= 0)
 		return -EINVAL;
 
@@ -93,8 +99,12 @@ static int vbc_write_byte(unsigned offset, u8 value)
  */
 static int vbc_read(u8 *buf, int buf_size)
 {
-	ssize_t size = chromeos_vbc_read(buf, buf_size);
+	ssize_t size;
 
+	if (!chromeos_vbc_read)
+		return -ENOSYS;
+
+	size = chromeos_vbc_read(buf, buf_size);
 	if (size <= 0)
 		return -1;
 

@@ -34,7 +34,7 @@ static inline int chromeos_legacy_set_need_recovery(void) { return -ENODEV; }
  * @return	on success, the number of bytes read is returned and
  *		on error, -err is returned.
  */
-ssize_t chromeos_vbc_read(void *buf, size_t count);
+extern ssize_t (*chromeos_vbc_read)(void *buf, size_t count);
 
 /**
  * Write vboot context from buffer
@@ -44,6 +44,35 @@ ssize_t chromeos_vbc_read(void *buf, size_t count);
  * @return	on success, the number of bytes written is returned and
  *		on error, -err is returned.
  */
-ssize_t chromeos_vbc_write(const void *buf, size_t count);
+extern ssize_t (*chromeos_vbc_write)(const void *buf, size_t count);
+
+struct device_node;
+
+#ifdef CONFIG_ACPI_CHROMEOS
+int chromeos_vbc_nvram_probe(struct device_node *of_node);
+#else /* !CONFIG_ACPI_CHROMEOS */
+static inline int chromeos_vbc_nvram_probe(struct device_node *of_node)
+{
+	return -ENOSYS;
+}
+#endif /* !CONFIG_ACPI_CHROMEOS */
+
+#ifdef CONFIG_CHROMEOS_VBC_BLK
+int chromeos_vbc_blk_probe(struct device_node *of_node);
+#else /* !CONFIG_CHROMEOS_VBC_BLK */
+static inline int chromeos_vbc_blk_probe(struct device_node *of_node)
+{
+	return -ENOSYS;
+}
+#endif /* !CONFIG_CHROMEOS_VBC_BLK */
+
+#ifdef CONFIG_CHROMEOS_VBC_EC
+int chromeos_vbc_ec_probe(struct device_node *of_node);
+#else /* !CONFIG_CHROMEOS_VBC_EC */
+static inline int chromeos_vbc_ec_probe(struct device_node *of_node)
+{
+	return -ENOSYS;
+}
+#endif /* !CONFIG_CHROMEOS_VBC_EC */
 
 #endif /* _DRIVERS_PLATFORM_CHROMEOS_H */

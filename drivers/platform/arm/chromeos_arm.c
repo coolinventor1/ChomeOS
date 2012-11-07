@@ -22,6 +22,9 @@
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
+#include <linux/string.h>
+
+#include "../chromeos.h"
 
 static int __devinit chromeos_arm_probe(struct platform_device *pdev)
 {
@@ -72,10 +75,29 @@ static int __init chromeos_arm_init(void)
 {
 	struct device_node *fw_dn;
 	struct platform_device *pdev;
+	const char *vbc_type;
+	int err, len;
 
 	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
 	if (!fw_dn)
 		return -ENODEV;
+
+	err = of_property_read_string(fw_dn, "nonvolatile-context-storage",
+			&vbc_type);
+	if (err)
+		goto err;
+	if (!strcmp(vbc_type, "disk")) {
+		err = chromeos_vbc_blk_probe(fw_dn);
+		if (err)
+			goto err;
+	} else if (!strcmp(vbc_type, "mkbp")) {
+		err = chromeos_vbc_ec_probe(fw_dn);
+		if (err)
+			goto err;
+	} else {
+		err = -EINVAL;
+		goto err;
+	}
 
 	pdev = platform_device_register_simple("chromeos_arm", -1, NULL, 0);
 	pdev->dev.of_node = fw_dn;
@@ -83,5 +105,9 @@ static int __init chromeos_arm_init(void)
 	platform_driver_register(&chromeos_arm_driver);
 
 	return 0;
+
+err:
+	of_node_put(fw_dn);
+	return err;
 }
 subsys_initcall(chromeos_arm_init);

@@ -198,18 +198,10 @@ out:
 	return ret;
 }
 
-static int vbc_blk_init(void)
+static int vbc_blk_init(struct device_node *fw_dn)
 {
-	struct device_node *fw_dn;
 	int err;
 	u32 prop[4];
-
-	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
-	if (!fw_dn) {
-		pr_err("missing chromeos-firmware device node\n");
-		err = -ENODEV;
-		goto err;
-	}
 
 	err = of_property_read_u32_array(fw_dn, "chromeos-vbc-blk", prop,
 			sizeof(prop) / sizeof(prop[0]));
@@ -235,19 +227,14 @@ static int vbc_blk_init(void)
 	config.initialized = true;
 	err = 0;
 err:
-	of_node_put(fw_dn);
-
 	return err;
 }
 
-ssize_t chromeos_vbc_read(void *buf, size_t count)
+static ssize_t chromeos_vbc_blk_read(void *buf, size_t count)
 {
-	int err;
-
 	if (!config.initialized) {
-		err = vbc_blk_init();
-		if (err < 0)
-			return err;
+		pr_err("not initialized\n");
+		return -ENODEV;
 	}
 
 	if (count < config.size) {
@@ -259,14 +246,11 @@ ssize_t chromeos_vbc_read(void *buf, size_t count)
 	return vbc_blk_read(buf);
 }
 
-ssize_t chromeos_vbc_write(const void *buf, size_t count)
+static ssize_t chromeos_vbc_blk_write(const void *buf, size_t count)
 {
-	int err;
-
 	if (!config.initialized) {
-		err = vbc_blk_init();
-		if (err < 0)
-			return err;
+		pr_err("not initialized\n");
+		return -ENODEV;
 	}
 
 	if (count != config.size) {
@@ -276,4 +260,18 @@ ssize_t chromeos_vbc_write(const void *buf, size_t count)
 	}
 
 	return vbc_blk_write(buf);
+}
+
+int chromeos_vbc_blk_probe(struct device_node *of_node)
+{
+	int err;
+
+	err = vbc_blk_init(of_node);
+	if (err < 0)
+		return err;
+
+	chromeos_vbc_read = chromeos_vbc_blk_read;
+	chromeos_vbc_write = chromeos_vbc_blk_write;
+
+	return 0;
 }

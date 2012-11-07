@@ -34,6 +34,24 @@
       "revId": "282e616160ca2b1b5205497b464cc34b728379e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//3F4\u003d",
+        "filename": "arch/arm/mm/mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-07T21:30:46Z",
+      "side": 1,
+      "message": "Switched to using size as FIX_KMAP_END * sizeof(pte_t).  Simpler and safer.",
+      "parentUuid": "AAAAQ3//3c4\u003d",
+      "revId": "282e616160ca2b1b5205497b464cc34b728379e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

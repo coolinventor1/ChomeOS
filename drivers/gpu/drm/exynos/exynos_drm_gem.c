@@ -26,6 +26,7 @@
 #include "drmP.h"
 #include "drm.h"
 
+#include <linux/kds.h>
 #include <linux/shmem_fs.h>
 #include <drm/exynos_drm.h>
 
@@ -570,6 +571,99 @@ int exynos_drm_gem_mmap_ioctl(struct drm_device *dev, void *data,
 	DRM_DEBUG_KMS("mapped = 0x%lx\n", (unsigned long)args->mapped);
 
 	return 0;
+}
+
+int exynos_drm_gem_cpu_prepare(struct drm_device *dev, void *data,
+				struct drm_file *file_priv)
+{
+	struct drm_exynos_gem_cpu_prepare *args = data;
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct kds_resource *kds;
+	struct kds_resource_set *rset;
+	unsigned long exclusive = 1ul;
+	int ret = 0;
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	mutex_lock(&dev->struct_mutex);
+
+	if (!(dev->driver->driver_features & DRIVER_GEM)) {
+		DRM_ERROR("does not support GEM.\n");
+		ret = -ENODEV;
+		goto out;
+	}
+
+	obj = drm_gem_object_lookup(dev, file_priv, args->handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	mutex_unlock(&dev->struct_mutex);
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+	if (exynos_gem_obj->base.export_dma_buf == NULL) {
+		/* If there is no dmabuf present, there is no cross-process/
+		 * cross-device sharing and sync is unnecessary.
+		 */
+		return 0;
+	}
+
+	/* HACK: prepare/finish is for coherency.  This KDS synchronization
+	 * should be done elsewhere.
+	 */
+	kds = &exynos_gem_obj->base.export_dma_buf->kds;
+	rset = kds_waitall(1, &exclusive, &kds, KDS_WAIT_BLOCKING);
+	if (IS_ERR(rset))
+		return PTR_ERR(rset);
+
+	/* TODO: cache coherency? */
+	kds_resource_set_release(&rset);
+	return 0;
+
+out:
+	mutex_unlock(&dev->struct_mutex);
+	return ret;
+}
+
+int exynos_drm_gem_cpu_finish(struct drm_device *dev, void* data,
+				struct drm_file *file_priv)
+{
+	struct drm_exynos_gem_cpu_finish *args = data;
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	int ret = 0;
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	mutex_lock(&dev->struct_mutex);
+
+	if (!(dev->driver->driver_features & DRIVER_GEM)) {
+		DRM_ERROR("does not support GEM.\n");
+		ret = -ENODEV;
+		goto out;
+	}
+
+	obj = drm_gem_object_lookup(dev, file_priv, args->handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	mutex_unlock(&dev->struct_mutex);
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+
+	/* TODO: cache coherency? */
+	(void)exynos_gem_obj;
+	return 0;
+
+out:
+	mutex_unlock(&dev->struct_mutex);
+	return ret;
 }
 
 int exynos_drm_gem_init_object(struct drm_gem_object *obj)

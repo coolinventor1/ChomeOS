@@ -127,6 +127,17 @@ int exynos_drm_gem_map_offset_ioctl(struct drm_device *dev, void *data,
 int exynos_drm_gem_mmap_ioctl(struct drm_device *dev, void *data,
 			      struct drm_file *file_priv);
 
+/*
+ * prepare gem object for CPU access (cache coherency)
+ */
+int exynos_drm_gem_cpu_prepare(struct drm_device *dev, void* data,
+			       struct drm_file *file_priv);
+/*
+ * finish gem object CPU access (cache coherency)
+ */
+int exynos_drm_gem_cpu_finish(struct drm_device *dev, void* data,
+			       struct drm_file *file_priv);
+
 /* initialize gem object. */
 int exynos_drm_gem_init_object(struct drm_gem_object *obj);
 

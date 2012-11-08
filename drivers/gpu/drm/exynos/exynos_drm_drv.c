@@ -308,6 +308,9 @@ static void iommu_deinit(struct platform_device *pdev)
 
 static int exynos_drm_platform_probe(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
+	int ret;
+
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
 
 #ifdef CONFIG_EXYNOS_IOMMU
@@ -319,12 +322,19 @@ static int exynos_drm_platform_probe(struct platform_device *pdev)
 
 	exynos_drm_driver.num_ioctls = DRM_ARRAY_SIZE(exynos_ioctls);
 
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+
 	return drm_platform_init(&exynos_drm_driver, pdev);
 }
 
 static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
+
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+
+	pm_runtime_disable(dev);
 
 	drm_platform_exit(&exynos_drm_driver, pdev);
 
@@ -333,15 +343,6 @@ static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 #endif
 	return 0;
 }
-
-static struct platform_driver exynos_drm_platform_driver = {
-	.probe		= exynos_drm_platform_probe,
-	.remove		= __devexit_p(exynos_drm_platform_remove),
-	.driver		= {
-		.owner	= THIS_MODULE,
-		.name	= "exynos-drm",
-	},
-};
 
 /* TODO (seanpaul): Once we remove platform drivers, we'll be calling the
  * various panel/controller init functions directly. These init functions will
@@ -434,6 +435,86 @@ void exynos_display_remove(struct exynos_drm_display *display)
 		kfree(display->subdrv);
 	}
 }
+
+static int exynos_drm_power_all_displays(int mode)
+{
+	int i;
+	DRM_ERROR("Power all displays\n");
+	for (i = 0; i < EXYNOS_DRM_DISPLAY_NUM_DISPLAYS; i++) {
+		struct drm_encoder *encoder = displays[i]->subdrv->encoder;
+
+		if (!encoder)
+			continue;
+
+		exynos_drm_encoder_dpms(encoder, mode);
+	}
+	DRM_ERROR("Power all displays done\n");
+
+	return 0;
+}
+
+#ifdef CONFIG_PM_SLEEP
+static int exynos_drm_suspend(struct device *dev)
+{
+	DRM_ERROR("%d\n", __LINE__);
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	DRM_ERROR("%d\n", __LINE__);
+	return exynos_drm_power_all_displays(DRM_MODE_DPMS_OFF);
+}
+
+static int exynos_drm_resume(struct device *dev)
+{
+	DRM_ERROR("%d\n", __LINE__);
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	DRM_ERROR("%d\n", __LINE__);
+	return exynos_drm_power_all_displays(DRM_MODE_DPMS_ON);
+}
+#endif
+
+#ifdef CONFIG_PM_RUNTIME
+static int exynos_drm_runtime_resume(struct device *dev)
+{
+	DRM_ERROR("%d\n", __LINE__);
+	return exynos_drm_power_all_displays(DRM_MODE_DPMS_ON);
+}
+
+static int exynos_drm_runtime_idle(struct device *dev)
+{
+	DRM_ERROR("%d\n", __LINE__);
+	/* 
+	 * Do nothing for now, but register this stub so we don't use the
+	 * default platform_device callback which calls runtime_suspend.
+	 */
+	return 0;
+}
+
+static int exynos_drm_runtime_suspend(struct device *dev)
+{
+	DRM_ERROR("%d\n", __LINE__);
+	dump_stack();
+	return exynos_drm_power_all_displays(DRM_MODE_DPMS_OFF);
+}
+#endif
+
+static const struct dev_pm_ops drm_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(exynos_drm_suspend, exynos_drm_resume)
+	SET_RUNTIME_PM_OPS(exynos_drm_runtime_suspend,
+			exynos_drm_runtime_resume, exynos_drm_runtime_idle)
+};
+
+static struct platform_driver exynos_drm_platform_driver = {
+	.probe		= exynos_drm_platform_probe,
+	.remove		= __devexit_p(exynos_drm_platform_remove),
+	.driver		= {
+		.owner	= THIS_MODULE,
+		.name	= "exynos-drm",
+		.pm	= &drm_pm_ops,
+	},
+};
 
 static int __init exynos_drm_init(void)
 {

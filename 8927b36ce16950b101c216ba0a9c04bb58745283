@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//23I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-08T04:19:19Z",
+      "side": 1,
+      "message": "s/did nothing with it/didn\u0027t display it/\n\nWe could create it, map it, access its pixels on the CPU...",
+      "revId": "8927b36ce16950b101c216ba0a9c04bb58745283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "ab9607c8c5a3f5b5e75fb45e0a63d87b821167a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2Mc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-08T22:20:16Z",
+      "side": 1,
+      "message": "Then why don\u0027t you go through .prime_handle_to_fd() ? That would take care of that properly without layering violations. That will also solve the issue that you don\u0027t hold the prime.lock.",
+      "parentUuid": "AAAAQ3//2OU\u003d",
+      "revId": "ab9607c8c5a3f5b5e75fb45e0a63d87b821167a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

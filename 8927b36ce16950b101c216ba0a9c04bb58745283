@@ -16,6 +16,24 @@
       "revId": "8927b36ce16950b101c216ba0a9c04bb58745283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2T8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-08T19:30:37Z",
+      "side": 1,
+      "message": "But we don\u0027t need to create an fb to do that.",
+      "parentUuid": "AAAAQ3//23I\u003d",
+      "revId": "8927b36ce16950b101c216ba0a9c04bb58745283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

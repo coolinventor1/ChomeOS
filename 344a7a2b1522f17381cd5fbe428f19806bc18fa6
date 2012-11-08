@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//2UY\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-08T19:23:52Z",
+      "side": 1,
+      "message": "Nit. Initializing to zero is unnecessary.",
+      "revId": "344a7a2b1522f17381cd5fbe428f19806bc18fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

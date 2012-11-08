@@ -6020,6 +6020,9 @@ static void alc269_ignore_mic_without_hp(struct hda_codec *codec,
 		spec->automic_hook = alc269_mic_hook_ignore_without_hp;
 		spec->automute_hook = alc269_hp_hook_check_mic;
 	}
+	else if (action == ALC_FIXUP_ACT_PROBE)
+		snd_hda_jack_set_gating_nid(codec, spec->ext_mic_pin,
+					    spec->autocfg.hp_pins[0]);
 }
 
 enum {

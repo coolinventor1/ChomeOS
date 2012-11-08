@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQ3//2co\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "[nit]\nisn\u0027t this a helper below too?\n   static unsigned long zone_dirtyable_memory(struct zone *zone);",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2d0\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "[nit]\nIs this safe enough?\n  dirty_balance_reserve -\u003e unsigned long\n  zone_reclaimable_pages() -\u003e unsigned long\n  zone_page_state() -\u003e unsigned long which is [0, LONG_MAX)\n\nIn theory, domain of use should make an overflow unlikely, but if zone-page_state and zone_reclaimable_pages return anything close to their max (LONG_MAX and ULONG_MAX respectively), then the (fpages \u003e 0) won\u0027t actual suss out the overflow.  Not sure if it really matters but it seems like it could result in badness later. \n\nThat said, I don\u0027t know if zone_reclaimable_pages can return a value that high.  If not, then this is \"mostly\" safe assuming dirty_balance_reserve itself can\u0027t also be a crazy number.",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2dw\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "Is an overflow still a risk?  Might want something along the lines of:\n\n  x +\u003d min(ULONG_MAX - x, fpages);\n\nor\n\n  if (x \u003e ULONG_MAX - fpages)\n    x \u003d ULONG_MAX;\n  else\n    x +\u003d fpages;",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2ds\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "I wonder if the strange VM situations is overflow/underflow :)",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//2fk\u003d",
         "filename": "mm/page-writeback.c",
         "patchSetId": 1
@@ -13,6 +81,40 @@
       "writtenOn": "2012-11-08T15:22:13Z",
       "side": 1,
       "message": "Should (x) be (fpages)? Else it will always be zero? And the min in the function return will make it always return 0?",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2do\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "This could probably be simplified a bit letting the macro take up the slack and not need fpages at all:\n\n    if (!vm_highmem_is_dirtyable)\n        x -\u003d min(x, highmem_dirtyable_memory(x));",
+      "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2cw\u003d",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-08T16:37:03Z",
+      "side": 1,
+      "message": "This a bit dodgy too.  \n\nvm_dirty_ratio -\u003e int\navailable_memory -\u003e unsigned long as computed by our fixed functions above.\n\n\nAn available_memory in the half-gig range (\u003e\u003d 429496730) and a 10% dirty ratio will result in a small or 0 dirty size.\n\nSame below.  Maybe after this lands, someone could help me look through and see how much of this is \"safe\" simply by when the functions are called (never much free memory, etc) or not.  If not, there is a lot to fix in here for 32-bit that 64-bit will be mostly fine with.",
       "revId": "051bd7b1dece94697d995f20432c3b7c384f1f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

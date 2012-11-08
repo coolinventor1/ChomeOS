@@ -122,14 +122,28 @@ void snd_hda_jack_tbl_clear(struct hda_codec *codec)
 	snd_array_free(&codec->jacktbl);
 }
 
+#define get_jack_plug_state(sense) !!(sense & AC_PINSENSE_PRESENCE)
+
 /* update the cached value and notification flag if needed */
 static void jack_detect_update(struct hda_codec *codec,
 			       struct hda_jack_tbl *jack)
 {
-	if (jack->jack_dirty || !jack->jack_detect) {
-		jack->pin_sense = read_pin_sense(codec, jack->nid);
-		jack->jack_dirty = 0;
+	if (!jack->jack_dirty && jack->jack_detect)
+		return;
+
+	jack->pin_sense = read_pin_sense(codec, jack->nid);
+
+	/* A gating jack indicates the jack is invalid if gating is unplugged */
+	if (jack->gating_jack &&
+	    !get_jack_plug_state(jack->gating_jack->pin_sense))
+		jack->pin_sense &= ~AC_PINSENSE_PRESENCE;
+
+	if (jack->gated_jack) {
+		jack->gated_jack->jack_dirty = 1;
+		jack_detect_update(codec, jack->gated_jack);
 	}
+
+	jack->jack_dirty = 0;
 }
 
 /**
@@ -168,8 +182,6 @@ u32 snd_hda_pin_sense(struct hda_codec *codec, hda_nid_t nid)
 }
 EXPORT_SYMBOL_HDA(snd_hda_pin_sense);
 
-#define get_jack_plug_state(sense) !!(sense & AC_PINSENSE_PRESENCE)
-
 /**
  * snd_hda_jack_detect - query pin Presence Detect status
  * @codec: the CODEC to sense
@@ -203,6 +215,27 @@ int snd_hda_jack_detect_enable(struct hda_codec *codec, hda_nid_t nid,
 					 AC_USRSP_EN | jack->tag);
 }
 EXPORT_SYMBOL_HDA(snd_hda_jack_detect_enable);
+
+/**
+ * snd_hda_jack_set_gating_nid - Set gating nid.
+ *
+ * Indicates this jack is only valid when the gating nid is plugged.
+ */
+int snd_hda_jack_set_gating_nid(struct hda_codec *codec, hda_nid_t nid,
+				hda_nid_t gating_nid)
+{
+	struct hda_jack_tbl *jack = snd_hda_jack_tbl_get(codec, nid);
+	struct hda_jack_tbl *gating_jack = snd_hda_jack_tbl_get(codec,
+								gating_nid);
+	if (!jack || !gating_jack)
+		return -EINVAL;
+
+	jack->gating_jack = gating_jack;
+	gating_jack->gated_jack = jack;
+
+	return 0;
+}
+EXPORT_SYMBOL_HDA(snd_hda_jack_set_gating_nid);
 
 /**
  * snd_hda_jack_report_sync - sync the states of all jacks and report if changed

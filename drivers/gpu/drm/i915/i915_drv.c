@@ -958,6 +958,8 @@ static struct pci_driver i915_pci_driver = {
 	.driver.pm = &i915_pm_ops,
 };
 
+#include "rminnich/i915.c"
+
 static int __init i915_init(void)
 {
 	if (!intel_agp_enabled) {
@@ -967,6 +969,14 @@ static int __init i915_init(void)
 
 	driver.num_ioctls = i915_max_ioctl;
 
+    {
+        unsigned int physbase = 0xada0000;
+        unsigned int addrport = 0x1000;
+        unsigned int mmio     = 0xe0000000;
+        unsigned int graphics = 0xd0000000;
+        i915lightup(physbase, addrport, mmio, graphics);
+    }
+    return 0;
 	/*
 	 * If CONFIG_DRM_I915_KMS is set, default to KMS unless
 	 * explicitly disabled with the module pararmeter.

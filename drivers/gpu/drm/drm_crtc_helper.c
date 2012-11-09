@@ -100,7 +100,11 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
 	list_for_each_entry(mode, &connector->modes, head)
 		mode->status = MODE_UNVERIFIED;
 
-	if (connector->force) {
+	if (!dev->driver_initialized &&
+	    connector->connector_type != DRM_MODE_CONNECTOR_eDP &&
+	    connector->connector_type != DRM_MODE_CONNECTOR_LVDS) {
+		connector->status = connector_status_disconnected;
+	} else if (connector->force) {
 		if (connector->force == DRM_FORCE_ON)
 			connector->status = connector_status_connected;
 		else
@@ -108,7 +112,18 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
 		if (connector->funcs->force)
 			connector->funcs->force(connector);
 	} else {
-		connector->status = connector->funcs->detect(connector, true);
+		if (!(drm_fast_boot_options & DRM_FAST_BOOT_NO_CRT) &&
+		    connector->connector_type != DRM_MODE_CONNECTOR_eDP &&
+		    connector->connector_type != DRM_MODE_CONNECTOR_LVDS &&
+		    connector->connector_type !=
+			DRM_MODE_CONNECTOR_DisplayPort &&
+		    connector->connector_type != DRM_MODE_CONNECTOR_HDMIA &&
+		    connector->connector_type != DRM_MODE_CONNECTOR_HDMIB) {
+			connector->status = connector_status_disconnected;
+		} else {
+			connector->status =
+				connector->funcs->detect(connector, true);
+		}
 		drm_kms_helper_poll_enable(dev);
 	}
 
@@ -242,6 +257,9 @@ void drm_helper_disable_unused_functions(struct drm_device *dev)
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
 	struct drm_crtc *crtc;
+
+	if (drm_fast_boot_options & DRM_FAST_BOOT_BASIC)
+		return;
 
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		if (!connector->encoder)
@@ -400,6 +418,10 @@ bool drm_crtc_helper_set_mode(struct drm_crtc *crtc,
 
 		if (encoder->crtc != crtc)
 			continue;
+		if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+		    !dev->driver_initialized) {
+			continue;
+		}
 		encoder_funcs = encoder->helper_private;
 		/* Disable the encoders as the first thing we do. */
 		encoder_funcs->prepare(encoder);
@@ -435,6 +457,10 @@ bool drm_crtc_helper_set_mode(struct drm_crtc *crtc,
 
 		if (encoder->crtc != crtc)
 			continue;
+		if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+		    !dev->driver_initialized) {
+			continue;
+		}
 
 		encoder_funcs = encoder->helper_private;
 		encoder_funcs->commit(encoder);

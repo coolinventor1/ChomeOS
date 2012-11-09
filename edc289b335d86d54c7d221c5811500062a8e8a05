@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//1yU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-09T14:50:13Z",
+      "side": 1,
+      "message": "return -ETIMEDOUT here?",
+      "revId": "edc289b335d86d54c7d221c5811500062a8e8a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1yM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-09T14:50:13Z",
+      "side": 1,
+      "message": "Same here, return error?",
+      "revId": "edc289b335d86d54c7d221c5811500062a8e8a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1yI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-09T14:50:13Z",
+      "side": 1,
+      "message": "return ret",
+      "revId": "edc289b335d86d54c7d221c5811500062a8e8a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

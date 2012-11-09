@@ -33,6 +33,9 @@
 #include "intel_drv.h"
 #include "i915_drm.h"
 #include "i915_drv.h"
+#if 0
+#include "i915_lightup.h"
+#endif
 #include "i915_trace.h"
 #include "../../../platform/x86/intel_ips.h"
 #include <linux/pci.h>
@@ -1951,6 +1954,13 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 	int ret = 0, mmio_bar;
 	uint32_t agp_size;
 
+	struct pci_dev *pdev = dev->pdev;
+#if 0
+	unsigned int physbase = -1;
+	unsigned int addrport = -1;
+	unsigned int mmio     = -1;
+	unsigned int graphics = -1;
+#endif
 	/* i915 has 4 more counters */
 	dev->counters += 4;
 	dev->types[6] = _DRM_STAT_IRQ;
@@ -2002,7 +2012,19 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 		ret = -ENODEV;
 		goto out_rmmap;
 	}
+#if 0
+	pci_read_config_dword(pdev, PCI_BASE_ADDRESS_0, &mmio);
+	pci_read_config_dword(pdev, PCI_BASE_ADDRESS_2, &graphics);
+	pci_read_config_dword(pdev, PCI_BASE_ADDRESS_4, &addrport);
+	pci_read_config_dword(pdev, 0x5c, &physbase);
 
+	mmio &= PCI_BASE_ADDRESS_MEM_MASK;
+	graphics &= PCI_BASE_ADDRESS_MEM_MASK;
+	addrport &= PCI_BASE_ADDRESS_MEM_MASK;
+	physbase &= PCI_BASE_ADDRESS_MEM_MASK;
+
+	i915_lightup(physbase, addrport, mmio, graphics);
+#endif
 	agp_size = dev_priv->mm.gtt->gtt_mappable_entries << PAGE_SHIFT;
 
 	dev_priv->mm.gtt_mapping =
@@ -2116,6 +2138,7 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 			goto out_gem_unload;
 		}
 	}
+	dev_priv->modeset_initialized = 1;
 
 	/* Must be done after probing outputs */
 	intel_opregion_init(dev);

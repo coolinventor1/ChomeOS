@@ -18,11 +18,32 @@
 #ifndef __ASM_ARCH_PM_CORE_H
 #define __ASM_ARCH_PM_CORE_H __FILE__
 
+#include <linux/delay.h>
+#include <linux/gpio.h>
 #include <mach/regs-pmu.h>
+#include <plat/gpio-core.h>
 
 static inline void s3c_pm_debug_init_uart(void)
 {
 	/* nothing here yet */
+}
+
+static inline void s3c_pm_arch_restore_uarts(void)
+{
+	struct samsung_gpio_chip *chip;
+	u32 tmp;
+
+	WARN_ON_ONCE(!(__raw_readl(S5P_PAD_RET_UART_OPTION) &
+		       EXYNOS5_PAD_RET_UART_AUTOMATIC_WAKEUP));
+
+	/* force GPA1CON[4:5] to UART3 mode */
+	chip = samsung_gpiolib_getchip(EXYNOS5_GPA1(0));
+	tmp = __raw_readl(chip->base);
+	tmp = (tmp & ~0x00ff0000) | 0x00220000;
+	__raw_writel(tmp, chip->base);
+
+	/* wait for things to settle */
+	mdelay(1);
 }
 
 static inline void s3c_pm_arch_prepare_irqs(void)

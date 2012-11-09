@@ -382,6 +382,14 @@ static void exynos5_init_pmu(void)
 			 EXYNOS5_OPTION_USE_STANDBYWFI);
 		__raw_writel(tmp, exynos5_list_diable_wfi_wfe[i]);
 	}
+
+#ifdef SAMSUNG_PM_DEBUG
+	/* Enable UART automatic wakeup for resume console output */
+	tmp = __raw_readl(S5P_PAD_RET_UART_OPTION);
+	tmp |= EXYNOS5_PAD_RET_UART_AUTOMATIC_WAKEUP;
+	__raw_writel(tmp, S5P_PAD_RET_UART_OPTION);
+
+#endif
 }
 
 void exynos4_sys_powerdown_conf(enum sys_powerdown mode)

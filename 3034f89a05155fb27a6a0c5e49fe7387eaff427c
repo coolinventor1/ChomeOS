@@ -16,6 +16,24 @@
       "revId": "3034f89a05155fb27a6a0c5e49fe7387eaff427c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1Xw\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-09T23:59:11Z",
+      "side": 1,
+      "message": "Relative makes sense, I think.  If we have bigger chunks we\u0027re actually likely to see more corruption per chunk.\n\n...but looking back on this again and it is pretty overkill.  I looked back at my numbers and I\u0027ve seen at most ~100 fixes in a whole run.  That\u0027s spread over several chunks.\n\nIn any case, I\u0027m happy that (CHUNK_SIZE / 16) would catch major problems so let\u0027s go with it.",
+      "parentUuid": "AAAAQ3//1aA\u003d",
+      "revId": "3034f89a05155fb27a6a0c5e49fe7387eaff427c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

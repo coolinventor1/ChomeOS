@@ -16,6 +16,24 @@
       "revId": "2267b7a5e8c36141cb92b6189e9403224a812254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1+0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-09T01:17:43Z",
+      "side": 1,
+      "message": "That\u0027s what I\u0027m trying to avoid, the case where we double set the mode to ON/OFF, ex:\n\nexynos_encoder-\u003edpms \u003d ON\n\n  A dpms \u003d\u003d mode is false, lock mutex\n  B dpms \u003d\u003d mode is false, block on A\u0027s lock\n  A run apply \u0026 display_power to set mode ON\n  A unlock mutex\n  B run apply \u0026 display_power to set mode ON\n  B unlock mutex",
+      "parentUuid": "AAAAQ3//2K4\u003d",
+      "revId": "2267b7a5e8c36141cb92b6189e9403224a812254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

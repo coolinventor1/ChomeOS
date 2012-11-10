@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//1XE\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-10T00:07:12Z",
+      "side": 1,
+      "message": "Would setting bit 29 prior to suspend work better?  It might let the pads come up in parallel with resume so less time needed to settle.\n\nThis is also done in mach-exynos/pm.c (exynos_pm_resume) and probably not needed in both places.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1X4\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-10T00:07:12Z",
+      "side": 1,
+      "message": "You should read in the current value and modify it.  In the future its possible the firmware might modify other parts of GPA1 and we don\u0027t want to clobber that.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1YM\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-10T00:07:12Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about adding a delay here to live systems for serial port output which we normally have shutoff.  Can you protect this to only trigger on debug builds? Or if console is set to a serial console?\n\nAlso instead of a delay, would polling the S5P_PAD_RET_UART_OPTION bit 28 work?  From the doc it sounds like it clears once the UART is ready.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1W0\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-10T00:07:12Z",
+      "side": 1,
+      "message": "Would calling this from within restore_uarts() make more sense?  Its part of the restore_uart process and makes it a bit more clear on the difference between the two.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

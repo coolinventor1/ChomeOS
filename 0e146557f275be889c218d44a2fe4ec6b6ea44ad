@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//0y4\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T17:54:03Z",
+      "side": 1,
+      "message": "I checked this, and\n\nPAD_RET_UART_OPTION bit 28 reads 0 immediately.\nPAD_RET_UART_STATUS reads 1 immediately.\n\nSo, polling either of those does not help. A 1ms delay is the only thing I\u0027ve found to work well.",
+      "parentUuid": "AAAAQ3//1YM\u003d",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//1W0\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 1

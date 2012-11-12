@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//03o\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T16:18:43Z",
+      "side": 1,
+      "message": "This patch only affects builds with CONFIG_SAMSUNG_PM_DEBUG enabled, and therefore won\u0027t affect official builds.",
+      "parentUuid": "AAAAQ3//1YM\u003d",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//1W0\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 1

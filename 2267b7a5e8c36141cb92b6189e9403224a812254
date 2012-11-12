@@ -34,6 +34,24 @@
       "revId": "2267b7a5e8c36141cb92b6189e9403224a812254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//0gw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-12T21:47:53Z",
+      "side": 1,
+      "message": "Sorry, for some reason I read the patch backwards last time...",
+      "parentUuid": "AAAAQ3//1+0\u003d",
+      "revId": "2267b7a5e8c36141cb92b6189e9403224a812254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

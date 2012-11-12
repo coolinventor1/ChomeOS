@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//018\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T17:22:37Z",
+      "side": 1,
+      "message": "This works as well, and has the advantage that it only needs to be set once.",
+      "parentUuid": "AAAAQ3//1XE\u003d",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//1X4\u003d",
         "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-10T00:07:12Z",
       "side": 1,
       "message": "You should read in the current value and modify it.  In the future its possible the firmware might modify other parts of GPA1 and we don\u0027t want to clobber that.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//014\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T17:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//1X4\u003d",
       "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//01w\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T17:22:37Z",
+      "side": 1,
+      "message": "Er, you were right. I meant for it only to affect CONFIG_SAMSUNG_PM_DEBUG, but screwed that up.\n\nIf we move the call to your suggested location that fixes it.",
+      "parentUuid": "AAAAQ3//03o\u003d",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//1W0\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2012-11-10T00:07:12Z",
       "side": 1,
       "message": "Would calling this from within restore_uarts() make more sense?  Its part of the restore_uart process and makes it a bit more clear on the difference between the two.",
+      "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//01s\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T17:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//1W0\u003d",
       "revId": "0e146557f275be889c218d44a2fe4ec6b6ea44ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

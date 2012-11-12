@@ -414,14 +414,14 @@ static int rtsx_resume(struct pci_dev *pci)
 			chip->msi_en = 0;
 	}
 
+	rtsx_write_register(chip, HOST_SLEEP_STATE, 0x03, 0x00);
+	rtsx_init_chip(chip);
+
 	if (rtsx_acquire_irq(dev) < 0) {
 		/* unlock the device pointers */
 		mutex_unlock(&dev->dev_mutex);
 		return -EIO;
 	}
-
-	rtsx_write_register(chip, HOST_SLEEP_STATE, 0x03, 0x00);
-	rtsx_init_chip(chip);
 
 	/* unlock the device pointers */
 	mutex_unlock(&dev->dev_mutex);
@@ -990,6 +990,8 @@ static int __devinit rtsx_probe(struct pci_dev *pci,
 			dev->chip->msi_en = 0;
 	}
 
+	rtsx_init_chip(dev->chip);
+
 	if (rtsx_acquire_irq(dev) < 0) {
 		err = -EBUSY;
 		goto errout;
@@ -997,8 +999,6 @@ static int __devinit rtsx_probe(struct pci_dev *pci,
 
 	pci_set_master(pci);
 	synchronize_irq(dev->irq);
-
-	rtsx_init_chip(dev->chip);
 
 	/* set the supported max_lun and max_id for the scsi host
 	 * NOTE: the minimal value of max_id is 1 */

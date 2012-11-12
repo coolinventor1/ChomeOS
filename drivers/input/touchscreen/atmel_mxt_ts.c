@@ -223,6 +223,10 @@
 
 #define MXT_FWRESET_TIME	500	/* msec */
 
+/* Typical value for IDLE/ACTV-ACQINT */
+#define MXT_POWER_IDLEACQINT_VALUE     32
+#define MXT_POWER_ACTVACQINT_VALUE     16
+
 /* MXT_SPT_GPIOPWM_T19 field */
 #define MXT_GPIO0_MASK		0x04
 #define MXT_GPIO1_MASK		0x08
@@ -341,6 +345,10 @@ struct mxt_data {
 	 */
 	u8 T7_config[3];
 	bool T7_config_valid;
+
+	/* Idle setting of IDLEACQINT & ACTVACQINT */
+	u8 T7_idleacqint_idle;
+	u8 T7_actvacqint_idle;
 
 	/* Saved T9 Ctrl field */
 	u8 T9_ctrl;
@@ -1975,6 +1983,50 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	return count;
 }
 
+static ssize_t mxt_T7_idleacqint_show(struct device *dev,
+				      struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	return scnprintf(buf, PAGE_SIZE, "%u\n", data->T7_idleacqint_idle);
+}
+
+static ssize_t mxt_T7_idleacqint_store(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf, size_t count)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	int ret;
+	u8 param;
+
+	ret = kstrtou8(buf, 10, &param);
+	if (ret < 0)
+		return -EINVAL;
+	data->T7_idleacqint_idle = param;
+	return count;
+}
+
+static ssize_t mxt_T7_actvacqint_show(struct device *dev,
+				      struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	return scnprintf(buf, PAGE_SIZE, "%u\n", data->T7_actvacqint_idle);
+}
+
+static ssize_t mxt_T7_actvacqint_store(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf, size_t count)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	int ret;
+	u8 param;
+
+	ret = kstrtou8(buf, 10, &param);
+	if (ret < 0)
+		return -EINVAL;
+	data->T7_actvacqint_idle = param;
+	return count;
+}
+
 static DEVICE_ATTR(backupnv, S_IWUSR, NULL, mxt_backupnv_store);
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, mxt_calibrate_store);
 static DEVICE_ATTR(config_csum, S_IRUGO, mxt_config_csum_show, NULL);
@@ -1989,6 +2041,10 @@ static DEVICE_ATTR(matrix_size, S_IRUGO, mxt_matrix_size_show, NULL);
 static DEVICE_ATTR(object, S_IWUSR, NULL, mxt_object_store);
 static DEVICE_ATTR(update_config, S_IWUSR, NULL, mxt_update_config_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
+static DEVICE_ATTR(T7_idleacqint, S_IRUGO | S_IWUSR, mxt_T7_idleacqint_show,
+		   mxt_T7_idleacqint_store);
+static DEVICE_ATTR(T7_actvacqint, S_IRUGO | S_IWUSR, mxt_T7_actvacqint_show,
+		   mxt_T7_actvacqint_store);
 
 static struct attribute *mxt_attrs[] = {
 	&dev_attr_backupnv.attr,
@@ -2003,6 +2059,8 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_object.attr,
 	&dev_attr_update_config.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_T7_idleacqint,
+	&dev_attr_T7_actvacqint,
 	NULL
 };
 
@@ -2606,6 +2664,10 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	data->pdata = pdata;
 	data->irq = client->irq;
 
+	/* Typical idle setting of IDLE/ACTV-ACQINT */
+	data->T7_idleacqint_idle = MXT_POWER_IDLEACQINT_VALUE;
+	data->T7_actvacqint_idle = MXT_POWER_ACTVACQINT_VALUE;
+
 	error = mxt_update_file_name(&client->dev, &data->fw_file, MXT_FW_NAME,
 				     strlen(MXT_FW_NAME));
 	if (error)
@@ -2695,7 +2757,9 @@ static int mxt_suspend(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct mxt_data *data = i2c_get_clientdata(client);
 	struct input_dev *input_dev = data->input_dev;
-	u8 T7_config_idle[3] = {0xfe, 0xfe, 0};
+	u8 T7_config_idle[3] = {data->T7_idleacqint_idle,
+				data->T7_actvacqint_idle,
+				0};
 	u8 T7_config_deepsleep[3] = {0x00, 0x00, 0};
 	u8 *power_config;
 	int ret;

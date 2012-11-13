@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//zgM\u003d",
+        "filename": "drivers/usb/host/pci-quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-13T21:55:36Z",
+      "side": 1,
+      "message": "Time to do a table instead?",
+      "revId": "87c29d374fadf3ff6b5e6bfcc8d944980b81a200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

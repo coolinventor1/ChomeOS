@@ -359,13 +359,13 @@ static int rtsx_suspend(struct pci_dev *pci, pm_message_t state)
 
 	chip = dev->chip;
 
-	rtsx_do_before_power_down(chip, PM_S3);
-
 	if (dev->irq >= 0) {
 		synchronize_irq(dev->irq);
 		free_irq(dev->irq, (void *)dev);
 		dev->irq = -1;
 	}
+
+	rtsx_do_before_power_down(chip, PM_S3);
 
 	if (chip->msi_en)
 		pci_disable_msi(pci);
@@ -446,13 +446,13 @@ static void rtsx_shutdown(struct pci_dev *pci)
 
 	chip = dev->chip;
 
-	rtsx_do_before_power_down(chip, PM_S1);
-
 	if (dev->irq >= 0) {
 		synchronize_irq(dev->irq);
 		free_irq(dev->irq, (void *)dev);
 		dev->irq = -1;
 	}
+
+	rtsx_do_before_power_down(chip, PM_S1);
 
 	if (chip->msi_en)
 		pci_disable_msi(pci);

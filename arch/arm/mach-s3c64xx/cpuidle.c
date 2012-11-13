@@ -14,7 +14,7 @@
 #include <linux/cpuidle.h>
 #include <linux/io.h>
 #include <linux/export.h>
-#include <linux/time.h>
+#include <linux/hrtimer.h>
 
 #include <asm/proc-fns.h>
 
@@ -27,12 +27,11 @@ static int s3c64xx_enter_idle(struct cpuidle_device *dev,
 			      struct cpuidle_driver *drv,
 			      int index)
 {
-	struct timeval before, after;
+	ktime_t kt_before;
 	unsigned long tmp;
-	int idle_time;
 
 	local_irq_disable();
-	do_gettimeofday(&before);
+	kt_before = ktime_get();
 
 	/* Setup PWRCFG to enter idle mode */
 	tmp = __raw_readl(S3C64XX_PWR_CFG);
@@ -42,12 +41,9 @@ static int s3c64xx_enter_idle(struct cpuidle_device *dev,
 
 	cpu_do_idle();
 
-	do_gettimeofday(&after);
+	dev->last_residency = ktime_to_us(ktime_sub(ktime_get(), kt_before));
 	local_irq_enable();
-	idle_time = (after.tv_sec - before.tv_sec) * USEC_PER_SEC +
-		    (after.tv_usec - before.tv_usec);
 
-	dev->last_residency = idle_time;
 	return index;
 }
 

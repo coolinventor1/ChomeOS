@@ -1208,6 +1208,11 @@ static long devqmi_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 
 	struct qmihandle *handle = (struct qmihandle *)file->private_data;
 
+	if (!handle) {
+		GOBI_WARN("handle is NULL");
+		return -EBADF;
+	}
+
 	GOBI_DEBUG("%p %04x %08x", handle, handle->cid, cmd);
 
 	if (!device_valid(handle->dev)) {

@@ -2852,6 +2852,13 @@ static int mxt_resume(struct device *dev)
 
 	mutex_unlock(&input_dev->mutex);
 
+	/* Recalibration in case of environment change */
+	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+			       MXT_COMMAND_CALIBRATE, 1);
+	if (ret)
+		dev_err(dev, "Recalibration on resume failed, %d\n", ret);
+	msleep(MXT_CAL_TIME);
+
 	return 0;
 }
 #endif

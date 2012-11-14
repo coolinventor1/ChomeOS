@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//yps\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-14T20:08:23Z",
+      "side": 1,
+      "message": "How about sizing this buffer using REG_DBG_MAX_NUM instead of a magic number?",
+      "revId": "9bd496f0d1d1fd96a36199ad3a96ecebba752053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ypc\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-14T20:08:23Z",
+      "side": 1,
+      "message": "Why not just |func| here (as at line 1799)?",
+      "revId": "9bd496f0d1d1fd96a36199ad3a96ecebba752053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ypY\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-14T20:08:23Z",
+      "side": 1,
+      "message": "Suggest |num_regs|, or something else that\u0027s more descriptive than just |num|.",
+      "revId": "9bd496f0d1d1fd96a36199ad3a96ecebba752053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

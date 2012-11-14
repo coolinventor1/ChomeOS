@@ -16,6 +16,24 @@
       "revId": "bd1b5227f6026241d24fed28d6df1db7124e108a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ym0\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-14T20:44:40Z",
+      "side": 1,
+      "message": "(And the maximum number of registers to be dumped is defined as REG_DBG_MAX_NUM in sdio.h)",
+      "parentUuid": "AAAAQ3//ym8\u003d",
+      "revId": "bd1b5227f6026241d24fed28d6df1db7124e108a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

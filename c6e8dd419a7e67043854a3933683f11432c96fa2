@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//xyM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2012-11-15T16:59:17Z",
+      "side": 1,
+      "message": "De-tagged.",
+      "parentUuid": "AAAAQ3//xy4\u003d",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//yDI\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

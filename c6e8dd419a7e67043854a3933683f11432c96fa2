@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//xy4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T16:44:16Z",
+      "side": 1,
+      "message": "Can you please either cc me on the bug, or remove the tag? It\u0027s useful to have access to the bug when you review the code. If the code is public, keeping the bug secret seems sort of moot.",
+      "parentUuid": "AAAAQ3//x2I\u003d",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//yDI\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Added to platform_FilePerms: https://gerrit.chromium.org/gerrit/#/c/38121/",
       "parentUuid": "AAAAQ3//yDI\u003d",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//xyw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T16:44:16Z",
+      "side": 1,
+      "message": "Excellent",
+      "parentUuid": "AAAAQ3//x08\u003d",
       "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

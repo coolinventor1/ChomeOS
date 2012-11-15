@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//yDQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T04:14:53Z",
+      "side": 1,
+      "message": "403 forbidden",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//yDI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T04:14:53Z",
+      "side": 1,
+      "message": "We need an autotest for this to catch future regressions.",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//yDA\u003d",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T04:14:53Z",
+      "side": 1,
+      "message": "n is default, so no need to specify it.",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//yDE\u003d",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-15T04:14:53Z",
+      "side": 1,
+      "message": "Would there ever be a case where anyone would need executable /dev? I.e. can we just flip the default instead of adding an option?",
+      "revId": "c6e8dd419a7e67043854a3933683f11432c96fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

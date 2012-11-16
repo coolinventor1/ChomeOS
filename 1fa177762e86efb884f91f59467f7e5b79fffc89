@@ -34,6 +34,24 @@
       "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wig\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T20:53:26Z",
+      "side": 1,
+      "message": "there are three values: enable, disable, default (hw-selected).\nSo I can check for existence and always update the register, but that would change the behavior everywhere. \n\nIf we use existence, then we also have to update device-tree at the same time or make it \"no-low-jitter\" as the existence.\n\nAny preferences?",
+      "parentUuid": "AAAAQ3//wi4\u003d",
+      "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

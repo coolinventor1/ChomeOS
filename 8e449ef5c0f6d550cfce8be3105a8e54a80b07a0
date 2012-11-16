@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//xNc\u003d",
+        "filename": "drivers/net/wireless/mwifiex/debugfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-16T02:09:48Z",
+      "side": 1,
+      "message": "- \"debug register dump\" (instead of \"debug register debug\")?\n- might call out that the data is dumped via printk, rather than being readable from the file.",
+      "revId": "8e449ef5c0f6d550cfce8be3105a8e54a80b07a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//xNA\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-11-16T02:09:48Z",
+      "side": 1,
+      "message": "just |func| instead of |card-\u003efunc|?",
+      "revId": "8e449ef5c0f6d550cfce8be3105a8e54a80b07a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

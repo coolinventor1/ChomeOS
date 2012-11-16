@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//xDg\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T06:16:26Z",
+      "side": 1,
+      "message": "I added these for debugging and I wasn\u0027t sure if we should keep them (pre-read, post-read).  Ideally, I\u0027d just call update_reg().   Should I coalesce now?",
+      "parentUuid": "AAAAQ3//xEc\u003d",
+      "revId": "d3c083fef252d3fb8af2490849f99731506df525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//xEk\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-16T05:24:52Z",
       "side": 1,
       "message": "The comment says \"make sure it was set\" but you aren\u0027t making sure, you\u0027re just dumping the output as dev_info.  If it doesn\u0027t match it should be a dev_err. \n\nSimilarly you jump to an error only if you can\u0027t write it - should failing to set it when you read it back (or failing to read it back) also be a jump to err_mfd?",
+      "revId": "d3c083fef252d3fb8af2490849f99731506df525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//xDk\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T06:16:26Z",
+      "side": 1,
+      "message": "I didn\u0027t want to break my system by bailing if I failed to set it right :)",
+      "parentUuid": "AAAAQ3//xEk\u003d",
       "revId": "d3c083fef252d3fb8af2490849f99731506df525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

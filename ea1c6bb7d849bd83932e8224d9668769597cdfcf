@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//wUk\u003d",
+        "filename": "Documentation/devicetree/bindings/mfd/max77686.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T23:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//wVE\u003d",
+      "revId": "ea1c6bb7d849bd83932e8224d9668769597cdfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//wVA\u003d",
         "filename": "Documentation/devicetree/bindings/mfd/max77686.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-16T23:08:16Z",
       "side": 1,
       "message": "the actual property is \"max77686,disable-low-jitter\" ?",
+      "revId": "ea1c6bb7d849bd83932e8224d9668769597cdfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wUs\u003d",
+        "filename": "Documentation/devicetree/bindings/mfd/max77686.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T23:10:37Z",
+      "side": 1,
+      "message": "Same for buck_ramp_delay but I\u0027ll update it!",
+      "parentUuid": "AAAAQ3//wVA\u003d",
       "revId": "ea1c6bb7d849bd83932e8224d9668769597cdfcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

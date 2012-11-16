@@ -16,6 +16,24 @@
       "revId": "1b885a73afab524ddd826f8ac92b65b646323e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wSM\u003d",
+        "filename": "arch/x86/power/cpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001180
+      },
+      "writtenOn": "2012-11-16T23:27:30Z",
+      "side": 1,
+      "message": "no problem, do you have a file that is the best place? Maybe asm/setup.h where the prototype lives?\n\nIt\u0027s not a security test, just one of the msr value tests. In fact VMX is disabled but the test looks for disabled and locked. It\u0027s locked on all cores save the BSP.",
+      "parentUuid": "AAAAQ3//wS4\u003d",
+      "revId": "1b885a73afab524ddd826f8ac92b65b646323e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

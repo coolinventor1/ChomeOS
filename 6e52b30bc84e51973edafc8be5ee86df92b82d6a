@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//weA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T21:42:05Z",
+      "side": 1,
+      "message": "Agreed!",
+      "parentUuid": "AAAAQ3//we4\u003d",
+      "revId": "6e52b30bc84e51973edafc8be5ee86df92b82d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//wfM\u003d",
         "filename": "include/linux/mfd/max77686.h",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-16T21:24:17Z",
       "side": 1,
       "message": "Oops, should have caught this sooner. If you use 0x00 for _DFL, then you don\u0027t have to initialize anything to default values, etc.",
+      "revId": "6e52b30bc84e51973edafc8be5ee86df92b82d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wd4\u003d",
+        "filename": "include/linux/mfd/max77686.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T21:42:05Z",
+      "side": 1,
+      "message": "I can swap it. Up until this change I was using OFF\u003d0x00 for implicit-ness :0",
+      "parentUuid": "AAAAQ3//wfM\u003d",
       "revId": "6e52b30bc84e51973edafc8be5ee86df92b82d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

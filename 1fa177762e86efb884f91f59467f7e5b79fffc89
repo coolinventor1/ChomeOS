@@ -16,6 +16,24 @@
       "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wi4\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-16T20:50:21Z",
+      "side": 1,
+      "message": "First part not making sense. Second is correct though. :)\n\nI.e. just check if it\u0027s there (if of_get_property returns non-null).",
+      "parentUuid": "AAAAQ3//wjU\u003d",
+      "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

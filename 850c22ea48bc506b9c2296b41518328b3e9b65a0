@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//w3c\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T18:47:30Z",
+      "side": 1,
+      "message": "I was thinking about it being included in feedback logs, but I agree and removed this.",
+      "parentUuid": "AAAAQ3//w4k\u003d",
+      "revId": "850c22ea48bc506b9c2296b41518328b3e9b65a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//w4o\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-16T16:24:40Z",
       "side": 1,
       "message": "This seems like a bit of an overkill + extra log spam.  Do we really think that the register write might not take effect?  If that\u0027s true I think we have bigger problems (and should add retries to the max77686_xxx_reg calls).",
+      "revId": "850c22ea48bc506b9c2296b41518328b3e9b65a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//w3g\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T18:47:30Z",
+      "side": 1,
+      "message": "I\u0027ve just reworked this area.  Let me know what you think of the new version!",
+      "parentUuid": "AAAAQ3//w4o\u003d",
       "revId": "850c22ea48bc506b9c2296b41518328b3e9b65a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

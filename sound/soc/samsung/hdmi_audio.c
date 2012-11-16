@@ -331,7 +331,7 @@ static int hdmi_audio_hw_params(struct device *dev,
 	snd_printdd("sample_rate [%d]\n", ctx->params.sample_rate);
 
 	/* checking here to cache audioparms for hpd plug handling */
-	if (!atomic_read(&ctx->plugged))
+	if (!gpio_get_value(ctx->hpd_gpio))
 		return -EINVAL;
 
 	hdmi_audio_control(ctx, false);
@@ -362,8 +362,13 @@ static int hdmi_audio_trigger(struct device *dev,
 	plugin = dev_get_drvdata(dev);
 	ctx = container_of(plugin, struct hdmi_audio_context, plugin);
 
-	if (!atomic_read(&ctx->plugged))
+	if (!gpio_get_value(ctx->hpd_gpio))
 		return -EINVAL;
+
+	/* Now that we use only external interrupts
+	 * this function can be used as internal interrupt handler*/
+	queue_delayed_work(ctx->hpd_wq, &ctx->hotplug_work,
+			msecs_to_jiffies(1));
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -398,7 +403,7 @@ static int hdmi_set_state(struct device *dev, int enable)
 	ctx = container_of(plugin, struct hdmi_audio_context, plugin);
 	ctx->enabled = !!enable;
 
-	if (!atomic_read(&ctx->plugged))
+	if (!gpio_get_value(ctx->hpd_gpio))
 		return -EINVAL;
 
 	hdmi_audio_control(ctx, !!enable);
@@ -437,7 +442,7 @@ static void hdmi_audio_hotplug_func(struct work_struct *work)
 	snd_printdd("[%d] %s plugged %d\n",
 			__LINE__, __func__, atomic_read(&ctx->plugged));
 
-	plugged = atomic_read(&ctx->plugged);
+	plugged = gpio_get_value(ctx->hpd_gpio);
 	if (plugged) {
 		hdmi_audio_control(ctx, false);
 		hdmi_conf_init(ctx);
@@ -454,14 +459,13 @@ static irqreturn_t hdmi_audio_irq_handler(int irq, void *arg)
 {
 	struct hdmi_audio_context *ctx = arg;
 	u32 val = gpio_get_value(ctx->hpd_gpio);
-
 	atomic_set(&ctx->plugged, !!val);
 	snd_printdd("%s %s\n", __func__,
 			atomic_read(&ctx->plugged) ? "plugged" : "unplugged");
 
-	/* should set audio regs after ip, phy got stable. 5ms suff */
+	/* should set audio regs after ip, phy got stable. 700ms suff */
 	queue_delayed_work(ctx->hpd_wq, &ctx->hotplug_work,
-			msecs_to_jiffies(5));
+			msecs_to_jiffies(700));
 	return IRQ_HANDLED;
 }
 
@@ -542,17 +546,10 @@ static __devinit int hdmi_audio_probe(struct platform_device *pdev)
 	}
 
 	ctx->ext_irq = gpio_to_irq(ctx->hpd_gpio);
-
-	ret = request_irq(res->start, hdmi_audio_irq_handler,
-			IRQF_SHARED, "int_hdmi_audio", ctx);
-	if (ret) {
-		dev_err(&pdev->dev, "request interrupt failed.\n");
-		goto err_workq;
-	}
-	ctx->int_irq = res->start;
-
-	ret = request_irq(ctx->ext_irq, hdmi_audio_irq_handler,
-		IRQ_TYPE_EDGE_BOTH | IRQF_SHARED, "ext_hdmi_audio", ctx);
+	ret = request_threaded_irq(ctx->ext_irq, NULL,
+			hdmi_audio_irq_handler, IRQF_TRIGGER_RISING |
+			IRQF_TRIGGER_FALLING | IRQF_ONESHOT | IRQF_SHARED,
+			"ext_hdmi_audio", ctx);
 	if (ret) {
 		dev_err(&pdev->dev, "request interrupt failed.\n");
 		goto err_irq;

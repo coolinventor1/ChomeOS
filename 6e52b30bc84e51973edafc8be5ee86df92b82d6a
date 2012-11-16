@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//we4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-16T21:24:17Z",
+      "side": 1,
+      "message": "Will need an autotest for this since regressions will be hard to notice in the lab.",
+      "revId": "6e52b30bc84e51973edafc8be5ee86df92b82d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wfM\u003d",
+        "filename": "include/linux/mfd/max77686.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-16T21:24:17Z",
+      "side": 1,
+      "message": "Oops, should have caught this sooner. If you use 0x00 for _DFL, then you don\u0027t have to initialize anything to default values, etc.",
+      "revId": "6e52b30bc84e51973edafc8be5ee86df92b82d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

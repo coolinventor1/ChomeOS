@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//wks\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T20:40:25Z",
+      "side": 1,
+      "message": "correct! cutting and pasting introduced a lot of issues. Sorry!",
+      "parentUuid": "AAAAQ3//wnM\u003d",
+      "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//wsU\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-16T19:11:19Z",
       "side": 1,
       "message": "Slight nit that using the fact that MAX77686_PROP_LOW_JITTER_OFF \u003d\u003d 0 here is a little confusing.",
+      "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//woQ\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T20:40:25Z",
+      "side": 1,
+      "message": "Should I rename this u8? It is going to be the register value and not the property enum.",
+      "parentUuid": "AAAAQ3//wsU\u003d",
       "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//woM\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T20:40:25Z",
+      "side": 1,
+      "message": "This caught the mistake in my original implementation.  I first tried to set this on the rtc device and not the pmic.  write_reg returned success but the register was unchanged. I\u0027m not concerned over an i2c error but over the device say \"OK\" when it isn\u0027t.  For now, I\u0027ll remove this!",
+      "parentUuid": "AAAAQ3//wsI\u003d",
+      "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//wsE\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 3
@@ -82,6 +136,24 @@
       "writtenOn": "2012-11-16T19:11:19Z",
       "side": 1,
       "message": "You are returning an error here but not removing / freeing.  That\u0027s not a good idea.\n\nShould probably have a goto error_mfd",
+      "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wko\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T20:40:25Z",
+      "side": 1,
+      "message": "yup it should!",
+      "parentUuid": "AAAAQ3//wsE\u003d",
       "revId": "b8904630afe2ba7836ef1edc4d8f1ea1eec8868d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

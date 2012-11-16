@@ -130,12 +130,23 @@ static struct max77686_platform_data *max77686_i2c_parse_dt_pdata(struct device
 								  *dev)
 {
 	struct max77686_platform_data *pd;
+	const __be32 *val;
+	u32 low_jitter;
 
 	pd = devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
 	if (!pd) {
 		dev_err(dev, "could not allocate memory for pdata\n");
 		return ERR_PTR(-ENOMEM);
 	}
+
+	/* XXX: This should probably be _DFL before attempting upstream */
+	pd->low_jitter = low_jitter = MAX77686_PROP_LOW_JITTER_ON;
+	val = of_get_property(dev->of_node, "max77686,low-jitter", NULL);
+	if (val)
+		low_jitter = be32_to_cpup(val);
+	if (low_jitter < MAX77686_PROP_LOW_JITTER_END)
+		pd->low_jitter = low_jitter;
+	dbg_info(dev, "low-jitter property: %u\n", pd->low_jitter);
 
 	return pd;
 }
@@ -146,6 +157,22 @@ static struct max77686_platform_data *max77686_i2c_parse_dt_pdata(struct device
 	return 0;
 }
 #endif
+
+static int max77686_set_low_jitter(struct max77686_dev *max77686)
+{
+	int ret;
+	u8 jitter = (max77686->pdata->low_jitter ? LOW_JITTER_MASK : 0);
+
+	if (max77686->pdata->low_jitter == MAX77686_PROP_LOW_JITTER_DFL)
+		return 0;
+
+	ret = max77686_update_reg(max77686->i2c, MAX77686_REG_32KHZ_, jitter,
+				  LOW_JITTER_MASK);
+	if (ret < 0)
+		dev_err(max77686->dev, "%s: failed to update bit: %d\n",
+			__func__, ret);
+	return ret;
+}
 
 static inline int max77686_i2c_get_driver_data(struct i2c_client *i2c,
 					       const struct i2c_device_id *id)
@@ -220,6 +247,12 @@ static int __devinit max77686_i2c_probe(struct i2c_client *i2c,
 		goto err_mfd;
 	} else
 		dev_info(max77686->dev, "device found\n");
+
+	if (max77686_set_low_jitter(max77686) < 0) {
+		dev_err(max77686->dev, "failed to configure low-jitter\n");
+		ret = -EIO;
+		goto err_mfd;
+	}
 
 	return ret;
 

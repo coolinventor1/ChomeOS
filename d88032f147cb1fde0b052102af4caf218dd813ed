@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//wcE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-16T21:52:36Z",
+      "side": 1,
+      "message": "Well, it is now.  ;)",
+      "revId": "d88032f147cb1fde0b052102af4caf218dd813ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wbc\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-16T21:52:36Z",
+      "side": 1,
+      "message": "Could even do it now and just include a 2nd CL that sets the property in the device tree.",
+      "revId": "d88032f147cb1fde0b052102af4caf218dd813ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wbU\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-16T21:52:36Z",
+      "side": 1,
+      "message": "Probably don\u0027t need the dev_err since calling function also logs and this is the only possible error.",
+      "revId": "d88032f147cb1fde0b052102af4caf218dd813ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

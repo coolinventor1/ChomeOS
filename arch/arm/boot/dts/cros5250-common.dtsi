@@ -482,7 +482,7 @@
 	};
 
 	hdmi {
-		hpd-gpio = <&gpx3 7 3 0 3>;
+		hpd-gpio = <&gpx3 7 0xf 0 3>;
 	};
 
 	ehci {

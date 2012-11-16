@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//xC8\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-16T06:53:36Z",
+      "side": 1,
+      "message": "Calling update_reg on its own seems sufficient.  I\u0027d recommend either calling update_reg or doing the debug prints around it but erroring out if it doesn\u0027t work (I\u0027m assuming if we fail to set it better to fail now with a known error instead of later with a flakey one).  But check with Olof or a PM for that :)\n\nToo bad update_reg doesn\u0027t have a mode that does the update and returns the result.  \n\nWhat happens if the driver fails to initialize?  I assume we\u0027d fall back to the SOC\u0027s rtc and just not have an accurate time on boot. In which case we\u0027d fall back on the build time every boot cycle and update from httpdate shortly after?",
+      "parentUuid": "AAAAQ3//xDg\u003d",
+      "revId": "d3c083fef252d3fb8af2490849f99731506df525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//xEk\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I didn\u0027t want to break my system by bailing if I failed to set it right :)",
       "parentUuid": "AAAAQ3//xEk\u003d",
+      "revId": "d3c083fef252d3fb8af2490849f99731506df525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//xC4\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-16T06:53:36Z",
+      "side": 1,
+      "message": "Good point :)  Per above I\u0027m ambivalent on the debug output/checks.\n\nPlease fix the comment though if the code isn\u0027t making sure its set and just printing debug info.",
+      "parentUuid": "AAAAQ3//xDk\u003d",
       "revId": "d3c083fef252d3fb8af2490849f99731506df525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

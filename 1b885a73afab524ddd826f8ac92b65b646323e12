@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//wS4\u003d",
+        "filename": "arch/x86/power/cpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-16T23:17:35Z",
+      "side": 1,
+      "message": "Instead of an ifdef in the code, give an empty static inline stub in the header file for !CONFIG_X86_64.",
+      "revId": "1b885a73afab524ddd826f8ac92b65b646323e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

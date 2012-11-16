@@ -34,6 +34,24 @@
       "revId": "1b885a73afab524ddd826f8ac92b65b646323e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//wRo\u003d",
+        "filename": "arch/x86/power/cpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-16T23:33:09Z",
+      "side": 1,
+      "message": "Yeah, put it in the other side of the ifdef in the header file.",
+      "parentUuid": "AAAAQ3//wSM\u003d",
+      "revId": "1b885a73afab524ddd826f8ac92b65b646323e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

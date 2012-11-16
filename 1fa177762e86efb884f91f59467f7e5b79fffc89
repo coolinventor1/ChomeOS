@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//whM\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T21:10:18Z",
+      "side": 1,
+      "message": "Changing it now.",
+      "parentUuid": "AAAAQ3//wig\u003d",
+      "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//wik\u003d",
         "filename": "drivers/mfd/max77686.c",
         "patchSetId": 4
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "If someone sets this to an illegal value, it means either they don\u0027t know what they are doing, or it was a typo and you have no idea what they meant, should not assume the highest value.\n\nSo yes, I think you should error out, then repartition their hard disk.",
       "parentUuid": "AAAAQ3//wiM\u003d",
+      "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//whI\u003d",
+        "filename": "drivers/mfd/max77686.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-11-16T21:10:18Z",
+      "side": 1,
+      "message": "Changing it now!",
+      "parentUuid": "AAAAQ3//whw\u003d",
       "revId": "1fa177762e86efb884f91f59467f7e5b79fffc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

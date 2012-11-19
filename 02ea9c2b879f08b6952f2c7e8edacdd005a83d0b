@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//vew\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2012-11-19T19:37:00Z",
+      "side": 1,
+      "message": "Change the subject line to \"CHROMIUM: ath9k: do not...\"",
+      "revId": "02ea9c2b879f08b6952f2c7e8edacdd005a83d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

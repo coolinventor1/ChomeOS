@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//vcM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-11-19T20:17:43Z",
+      "side": 1,
+      "message": "this is not building for me.",
+      "revId": "c12c6063ba9ece503bea369ee341af57702312c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

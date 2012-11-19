@@ -16,6 +16,23 @@
       "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//vms\u003d",
+        "filename": "arch/x86/include/asm/setup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-19T18:32:06Z",
+      "side": 1,
+      "message": "Kernel style generally prefer one of these instead:\n\nstatic inline void cpu_control_vmx(int cpu) { }\n\nor\n\n#define cpu_control_vmx(x) do { } while(0)\n\n(I prefer the former but the latter is quite popular too).",
+      "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

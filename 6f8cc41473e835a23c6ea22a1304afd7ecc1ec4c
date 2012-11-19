@@ -33,6 +33,24 @@
       "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//vls\u003d",
+        "filename": "arch/x86/include/asm/setup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-19T18:36:41Z",
+      "side": 1,
+      "message": "Sorry for the dup, I didn\u0027t refresh before hitting post and Kees beat me to it while I was halfway done. :)",
+      "parentUuid": "AAAAQ3//vms\u003d",
+      "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

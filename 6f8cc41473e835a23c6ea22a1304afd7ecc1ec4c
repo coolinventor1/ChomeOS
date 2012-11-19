@@ -51,6 +51,24 @@
       "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//vUc\u003d",
+        "filename": "arch/x86/include/asm/setup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-11-19T21:37:05Z",
+      "side": 1,
+      "message": "The latter is considered by akpm to be bad form because it loses type-checking at compile time. (And at his urging, I recently rewrote all of audit.h to use the static inlines.)",
+      "parentUuid": "AAAAQ3//vms\u003d",
+      "revId": "6f8cc41473e835a23c6ea22a1304afd7ecc1ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

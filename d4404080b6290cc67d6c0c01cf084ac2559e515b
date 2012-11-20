@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//usA\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/Kbuild",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-11-20T18:24:58Z",
+      "side": 1,
+      "message": "I don t think we re gonna have any CONFIG_MACH_MANTA ever here...",
+      "revId": "d4404080b6290cc67d6c0c01cf084ac2559e515b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

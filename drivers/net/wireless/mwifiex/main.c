@@ -570,6 +570,9 @@ mwifiex_tx_timeout(struct net_device *dev)
 
 	if (priv->adapter->if_ops.reg_dbg)
 		priv->adapter->if_ops.reg_dbg(priv->adapter);
+
+	if (priv->adapter->if_ops.card_reset)
+		priv->adapter->if_ops.card_reset(priv->adapter);
 }
 
 /*

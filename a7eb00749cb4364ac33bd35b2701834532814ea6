@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//ukM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_display.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-20T19:44:21Z",
+      "side": 1,
+      "message": "The more I think about this, I think it should return this instead. I\u0027ll upload a new patch.",
+      "revId": "a7eb00749cb4364ac33bd35b2701834532814ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

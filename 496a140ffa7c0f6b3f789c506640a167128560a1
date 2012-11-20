@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//u2g\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-11-20T09:40:25Z",
+      "side": 1,
+      "message": "Hi Bleung,\n\nWe may add more checking as below.\n\nIf is SMBUS and operation mode, then cyapa_i2c_reg_read_block() must be failed, so set to CYAPA_STATE_OP.\nIf is SMBUS and bootloader mode, then cyapa_i2c_reg_read_block() will success, and bl_key must be 0xc0, 0xc1 and 0xc2. So if correct, then must be in bootloader mode, ortherwise is opration mode.\nif is I2C and operation mode, then cyapa_i2c_reg_read_block() will success, and bl_key must be not 0xc0, 0xc1 and 0xc2. So if correct, then must be in operation mode, otherwise is in bootloader mode.\nIf is I2C and bootlaoder mode, then cyapa_i2c_reg_read_block() will success, and bl_key must be 0xc0, 0xc1 and 0xc2. So if correct, then must be in bootloader mode, orthewise is opration mode.\nNOTE:\nFor registers 0x0d, 0x0e and 0x0f, it\u0027s always impossible to read 0xc0, 0xc1 and 0xc2 from these registers, so it\u0027s safe to check these values in operation mode.\n\n...\n#define BL_KEY_OFFSET  0x0d\n#define BL_KEY_BYTES     3\n...\nunsigned char bl_key[3];\n...\n} else if ((status[REG_OP_STATUS] \u0026 OP_STATUS_DEV) \u003d\u003d CYAPA_DEV_BUSY) {\n        bl_key[0] \u003d bl_key[1] \u003d bl_key[2] \u003d 0;\n        cyapa_i2c_reg_read_block(cyapa, BL_KEY_OFFSET, BL_KEY_BYTES, bl_key);\n        if (bl_key[0] \u003d\u003d 0xc0 || bl_key[1] \u003d\u003d 0xc1 || bl_key[2] \u003d\u003d 0xc2) {\n                cyapa_dbg(cyapa, \"device state: bootloader mode - busy\\n\");\n                cyapa-\u003estate \u003d CYAPA_STATE_BL_BUSY;\n        } else {\n                cyapa_dbg(cyapa, \"device state: operational mode - busy\\n\");\n                cyapa-\u003estate \u003d CYAPA_STATE_OP;\n        }\n...",
+      "revId": "496a140ffa7c0f6b3f789c506640a167128560a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

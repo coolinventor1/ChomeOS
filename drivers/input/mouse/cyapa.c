@@ -119,9 +119,8 @@
 #define BL_ERROR_FLASH_PROT  0x08
 #define BL_ERROR_FLASH_CSUM  0x04
 
-#define REG_BL_KEY1 0x0d
-#define REG_BL_KEY2 0x0e
-#define REG_BL_KEY3 0x0f
+#define BL_KEY_OFFSET 0x0d
+#define BL_KEY_SIZE 3
 #define BL_KEY1 0xc0
 #define BL_KEY2 0xc1
 #define BL_KEY3 0xc2
@@ -177,6 +176,7 @@
  * Other values indicate device is in an abnormal state and must be reset.
  */
 #define CYAPA_DEV_NORMAL  0x03
+#define CYAPA_DEV_BUSY    0x01
 
 enum cyapa_state {
 	CYAPA_STATE_OP,
@@ -553,6 +553,9 @@ static int cyapa_get_state(struct cyapa *cyapa)
 {
 	int ret;
 	u8 status[BL_STATUS_SIZE];
+	u8 bl_key[BL_KEY_SIZE];
+	bool smbus_op = false;
+
 
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
 
@@ -575,35 +578,71 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	if (cyapa->smbus && (ret == -ETIMEDOUT || ret == -ENXIO)) {
 		cyapa_dbg(cyapa, "smbus: probing with BL_STATUS command\n");
 		ret = cyapa_read_block(cyapa, CYAPA_CMD_BL_STATUS, status);
+		smbus_op = true;
 	}
 
 	if (ret != BL_STATUS_SIZE)
-		return (ret < 0) ? ret : -EAGAIN;
+		goto error;
+
+	if (!smbus_op) {
+		ret = cyapa_i2c_reg_read_block(cyapa, BL_KEY_OFFSET,
+					       BL_KEY_SIZE, bl_key);
+		if (ret != BL_KEY_SIZE)
+			goto error;
+	}
 
 	cyapa->status[REG_OP_STATUS] = status[REG_OP_STATUS];
 	cyapa->status[REG_BL_STATUS] = status[REG_BL_STATUS];
 	cyapa->status[REG_BL_ERROR] = status[REG_BL_ERROR];
-	if ((status[REG_OP_STATUS] & OP_STATUS_DEV) == CYAPA_DEV_NORMAL) {
-		cyapa_dbg(cyapa, "device state: operational mode\n");
-		cyapa->state = CYAPA_STATE_OP;
-	} else if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
-		cyapa_dbg(cyapa, "device state: bootloader busy\n");
-		cyapa->state = CYAPA_STATE_BL_BUSY;
-	} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
-		cyapa_dbg(cyapa, "device state: bootloader active\n");
-		cyapa->state = CYAPA_STATE_BL_ACTIVE;
+
+	if (!smbus_op && bl_key[0] == BL_KEY1 && bl_key[1] == BL_KEY2 &&
+	    bl_key[2] == BL_KEY3) {
+		/* Key check confirms we are in bootloader mode */
+		if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
+			cyapa_dbg(cyapa, "device state: bootloader busy\n");
+			cyapa->state = CYAPA_STATE_BL_BUSY;
+		} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
+			cyapa_dbg(cyapa, "device state: bootloader active\n");
+			cyapa->state = CYAPA_STATE_BL_ACTIVE;
+		} else {
+			cyapa_dbg(cyapa, "device state: bootloader idle\n");
+			cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+				  status[REG_OP_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+				  status[REG_BL_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+				  status[REG_BL_ERROR]);
+			cyapa->state = CYAPA_STATE_BL_IDLE;
+		}
 	} else {
-		cyapa_dbg(cyapa, "device state: bootloader idle\n");
-		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
-			  status[REG_OP_STATUS]);
-		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
-			  status[REG_BL_STATUS]);
-		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
-			  status[REG_BL_ERROR]);
-		cyapa->state = CYAPA_STATE_BL_IDLE;
+		switch (status[REG_OP_STATUS] & OP_STATUS_DEV) {
+		case CYAPA_DEV_NORMAL:
+			cyapa_dbg(cyapa, "device state: operational mode\n");
+			cyapa->state = CYAPA_STATE_OP;
+			break;
+		case CYAPA_DEV_BUSY:
+			cyapa_dbg(cyapa, "device state: op busy mode\n");
+			cyapa->state = CYAPA_STATE_OP;
+			break;
+		default:
+			cyapa->debug = true;
+			cyapa_dbg(cyapa, "device state: unknown\n");
+			cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+				  status[REG_OP_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+				  status[REG_BL_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+				  status[REG_BL_ERROR]);
+			cyapa->state = CYAPA_STATE_NO_DEVICE;
+			ret = -EAGAIN;
+			goto error;
+			break;
+		}
 	}
 
 	return 0;
+error:
+	return (ret < 0) ? ret : -EAGAIN;
 }
 
 /*

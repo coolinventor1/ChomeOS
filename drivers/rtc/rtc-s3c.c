@@ -83,7 +83,11 @@ static void s3c_rtc_alarm_clk_enable(bool enable)
 
 static irqreturn_t s3c_rtc_alarmirq(int irq, void *id)
 {
-	struct rtc_device *rdev = id;
+	struct platform_device *pdev = id;
+	struct rtc_device *rdev = platform_get_drvdata(pdev);
+
+	if (device_may_wakeup(&pdev->dev))
+		pm_wakeup_event(&pdev->dev, 0);
 
 	clk_enable(rtc_clk);
 	rtc_update_irq(rdev, 1, RTC_AF | RTC_IRQF);
@@ -577,7 +581,7 @@ static int __devinit s3c_rtc_probe(struct platform_device *pdev)
 	s3c_rtc_setfreq(&pdev->dev, 1);
 
 	ret = request_irq(s3c_rtc_alarmno, s3c_rtc_alarmirq,
-			  0,  "s3c2410-rtc alarm", rtc);
+			  0,  "s3c2410-rtc alarm", pdev);
 	if (ret) {
 		dev_err(&pdev->dev, "IRQ%d error %d\n", s3c_rtc_alarmno, ret);
 		goto err_alarm_irq;

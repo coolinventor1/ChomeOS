@@ -34,6 +34,24 @@
       "revId": "76b7b9623407ae3318511496ebb4c774616f3e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//tWs\u003d",
+        "filename": "drivers/rtc/rtc-s3c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-21T23:13:59Z",
+      "side": 1,
+      "message": "FYI, very few drivers actually bother to count their wake events.\n\nIn particular, none of the RTC drivers do in 3.4. So it\u0027s not surprising that none of them have similar looking code.",
+      "parentUuid": "AAAAQ3//tYI\u003d",
+      "revId": "76b7b9623407ae3318511496ebb4c774616f3e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

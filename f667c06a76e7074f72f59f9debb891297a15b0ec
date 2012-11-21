@@ -16,6 +16,24 @@
       "revId": "f667c06a76e7074f72f59f9debb891297a15b0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ta8\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-21T22:17:32Z",
+      "side": 1,
+      "message": "I\u0027ve done some fairly extensive testing and I don\u0027t believe that we have any interrupts pending when the WFI exits.  Definitely none of the interrupts (unmasked wake interrupts) that we care about.\n\nThe comments elsewhere in code say this would fail if the PMU fails to put the unit into sleep.  Unfortunately the circumstances that can cause this are unknown.\n\nIf the user does generate a wake interrupt, the system still properly wakes up (or aborts earlier depending on when the interrupt came in).",
+      "parentUuid": "AAAAQ3//tcc\u003d",
+      "revId": "f667c06a76e7074f72f59f9debb891297a15b0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

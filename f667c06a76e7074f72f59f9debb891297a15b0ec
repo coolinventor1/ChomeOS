@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//tcc\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-11-21T21:56:22Z",
+      "side": 1,
+      "message": "Does somebody really understand the purpose of this loop ?\nif the WFI exits, this means we have a pending interrupt.\ndo we really want to discard it ? (ie the user might already have done an action to exit suspend)\nif yes, why not doing it cleanly ?",
+      "revId": "f667c06a76e7074f72f59f9debb891297a15b0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

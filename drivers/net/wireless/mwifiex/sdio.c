@@ -52,6 +52,8 @@ static struct semaphore add_remove_card_sem;
 
 static int mwifiex_sdio_resume(struct device *dev);
 
+static int hack_reset_mwi87xx;
+
 /*
  * SDIO probe.
  *
@@ -1503,6 +1505,15 @@ static int mwifiex_sdio_host_to_card(struct mwifiex_adapter *adapter,
 		}
 	}
 
+	if (hack_reset_mwi87xx) {
+		dev_warn(adapter->dev, "ASHOK: Triggering reset logic\n");
+		hack_reset_mwi87xx = 0;
+		if (adapter->if_ops.card_reset)
+			adapter->if_ops.card_reset(adapter);
+		else
+			dev_warn(adapter->dev, "ASHOK: Reset ops not found\n");
+	}
+
 	return ret;
 }
 
@@ -1907,6 +1918,9 @@ mwifiex_sdio_init_module(void)
 
 	/* Clear the flag in case user removes the card. */
 	user_rmmod = 0;
+
+	debugfs_create_bool("reset_mwi87xx", 0644, NULL,
+			    &hack_reset_mwi87xx);
 
 	return sdio_register_driver(&mwifiex_sdio);
 }

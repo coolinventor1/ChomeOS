@@ -16,6 +16,24 @@
       "revId": "496a140ffa7c0f6b3f789c506640a167128560a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//uIE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-11-21T00:29:09Z",
+      "side": 1,
+      "message": "Done\n\nHi Dudley,\nI didn\u0027t exactly implement it like you suggested. I used \u0026\u0026 instead of || (i think that\u0027s what you meant anyway). Also, I used the bl_key to check first before determining which BL mode, or OP mode. Please take a look.",
+      "parentUuid": "AAAAQ3//u2g\u003d",
+      "revId": "496a140ffa7c0f6b3f789c506640a167128560a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

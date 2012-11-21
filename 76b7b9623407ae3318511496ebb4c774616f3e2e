@@ -16,6 +16,24 @@
       "revId": "76b7b9623407ae3318511496ebb4c774616f3e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//tYI\u003d",
+        "filename": "drivers/rtc/rtc-s3c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-21T22:56:49Z",
+      "side": 1,
+      "message": "We actually need to be able to report the wake event outside of suspend, i.e. when wake_en is false. That\u0027s one of its main uses.\n\n(wake_en is just state kept by the driver to keep its calls to enable_irq_wake and disable_irq_wake balanced).",
+      "parentUuid": "AAAAQ3//tbU\u003d",
+      "revId": "76b7b9623407ae3318511496ebb4c774616f3e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

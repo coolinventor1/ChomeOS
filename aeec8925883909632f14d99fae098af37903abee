@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQ3//s2I\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-23T04:49:49Z",
+      "side": 1,
+      "message": "It\u0027s probably better to just fetch the entire BL_HEAD here, (15 bytes starting from address 0).  This will include both the BL_STATUS and BL_KEY.",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//tj0\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4
@@ -13,6 +30,40 @@
       "writtenOn": "2012-11-21T19:50:55Z",
       "side": 1,
       "message": "I am actually not familiar with how the cypress chip works, so maybe this is a dumb question: You try to read the status value by i2c first, and if it fails try smbus again. So for reading bl_key, is it needed to try smbus if i2c read fails ?",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//s10\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-23T04:49:49Z",
+      "side": 1,
+      "message": "CYAPA_STATE_OP_BUSY ?",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//s2E\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-23T04:49:49Z",
+      "side": 1,
+      "message": "Check BL_KEY for these states, too?\n\nIn other words, do two passes on status:\n\npass [1]: inspect BL_KEY to determine bl/op\npass [2]: \n   if BL determine BL_STATE\n   else determine OP_STATE",
       "revId": "aeec8925883909632f14d99fae098af37903abee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

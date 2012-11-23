@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//st4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-11-23T16:49:44Z",
+      "side": 1,
+      "message": "We don\u0027t need to do this if we\u0027ve failed once because the smbus firmwares use a i2c bootloader and an smbus operational mode. If the operational mode read worked, it\u0027s only possible if we are in OP mode, so we don\u0027t have to retry reading the key.",
+      "parentUuid": "AAAAQ3//tj0\u003d",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//s10\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4
@@ -64,6 +82,24 @@
       "writtenOn": "2012-11-23T04:49:49Z",
       "side": 1,
       "message": "Check BL_KEY for these states, too?\n\nIn other words, do two passes on status:\n\npass [1]: inspect BL_KEY to determine bl/op\npass [2]: \n   if BL determine BL_STATE\n   else determine OP_STATE",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//st8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-11-23T16:49:44Z",
+      "side": 1,
+      "message": "I tried this in Patch Set 2. It fails very badly during firmware update, as the key doesn\u0027t stay that way after we erase the firmware, so instead, I implemented this to Dudley\u0027s suggestion. Here is Sea\u0027s description.\n\nHi Benson:\n\nWhen FW is in BL mode, meanwhile the FW is in updating, the reg[0x05..0x0f], which saves the production information, will be initialized to default value “0x30”.\n\nThe production information including C0,C1,C2 and FW version is written after all flash image download successfully.\n\n \n\nIt is why the reg[0x0d..0x0f]\u003d{0x30..0x30} when FW is updating.\n\n \n\n \n\nBest Regards\n\n \n\nSea Hou(XIHU)",
+      "parentUuid": "AAAAQ3//s2E\u003d",
       "revId": "aeec8925883909632f14d99fae098af37903abee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

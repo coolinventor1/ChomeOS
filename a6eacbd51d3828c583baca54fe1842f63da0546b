@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//rzM\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-27T01:36:53Z",
+      "side": 1,
+      "message": "This is going to change the default behavior. Is that intended? the upstream version doesn\u0027t change the default, so I\u0027d rather mimic upstream to make things simpler when/if we switch kernels.",
+      "revId": "a6eacbd51d3828c583baca54fe1842f63da0546b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

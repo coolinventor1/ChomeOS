@@ -16,6 +16,24 @@
       "revId": "a6eacbd51d3828c583baca54fe1842f63da0546b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ryk\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2012-11-27T01:41:34Z",
+      "side": 1,
+      "message": "Commit 8e740cd19fd3878453a3794e53c5252110697581 does change the default. This is to make it consistent with LVDS. This is also the behaviour we (and kuscher) desire for eDP.",
+      "parentUuid": "AAAAQ3//rzM\u003d",
+      "revId": "a6eacbd51d3828c583baca54fe1842f63da0546b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

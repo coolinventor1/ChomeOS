@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//r2s\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-11-27T00:57:21Z",
+      "side": 1,
+      "message": "hmm, doesn\u0027t this ignore the max frequency then? What if we\u0027re trying to thermal throttle by setting scaling_max_frequency lower?  Or do we reset hispeed_freq down in that case?",
+      "revId": "4ae46f7de2cddd9aaee64d672ed076061c53b5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

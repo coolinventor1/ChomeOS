@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//ru0\u003d",
+        "filename": "arch/arm/mach-exynos/setup-usb-phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-27T04:27:22Z",
+      "side": 1,
+      "message": "Nit: I think the other function ptr usually uses \"use_ext_clk\" for variable name. Doesn\u0027t really matter though.",
+      "revId": "4e55cd70681a679a3080211e40e92f63de1e39ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//ru4\u003d",
+        "filename": "drivers/usb/dwc3/dwc3-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-27T04:27:22Z",
+      "side": 1,
+      "message": "I normally prefer an early return for the opposite condition instead, since it saves a level of indentation.",
+      "revId": "4e55cd70681a679a3080211e40e92f63de1e39ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

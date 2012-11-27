@@ -16,6 +16,24 @@
       "revId": "4ae46f7de2cddd9aaee64d672ed076061c53b5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//rx8\u003d",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002176
+      },
+      "writtenOn": "2012-11-27T01:58:09Z",
+      "side": 1,
+      "message": "The platform cpufreq driver will set the speed ceiling at scaling_max_frequency from userspace (and/or other mechanisms such as thermal throttling managed by arch-specific code), and any governor\u0027s requested speed will have those ceilings applied to it.\n\nOn Manta/Nexus 10, for example, we set a max speed of 800M from userspace while the screen is off;d load bursts for which the governor requests hispeed_freq (1G on Manta) are capped at 800M.",
+      "parentUuid": "AAAAQ3//r2s\u003d",
+      "revId": "4ae46f7de2cddd9aaee64d672ed076061c53b5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

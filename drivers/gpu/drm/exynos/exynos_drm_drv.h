@@ -232,6 +232,7 @@ int exynos_drm_encoder_get_dpms(struct drm_encoder *encoder);
  */
 struct exynos_drm_fb {
 	struct kref			refcount;
+	struct work_struct		release_work;
 	struct drm_framebuffer		fb;
 	struct exynos_drm_gem_obj	*exynos_gem_obj[MAX_FB_BUFFER];
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS

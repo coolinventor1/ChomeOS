@@ -327,6 +327,7 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 
 	adapter->init_wait_q_woken = false;
 	ret = mwifiex_init_fw(adapter);
+	dev_notice(adapter->dev, "ASHOK: Init fw is done ret=%d \n", ret);
 	if (ret == -1) {
 		goto done;
 	} else if (!ret) {
@@ -336,8 +337,11 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 	/* Wait for mwifiex_init to complete */
 	wait_event_interruptible(adapter->init_wait_q,
 				 adapter->init_wait_q_woken);
-	if (adapter->hw_status != MWIFIEX_HW_STATUS_READY)
+	if (adapter->hw_status != MWIFIEX_HW_STATUS_READY) {
+		dev_notice(adapter->dev, "ASHOK: hw status = %d \n",
+			   adapter->hw_status);
 		goto done;
+	}
 
 	priv = adapter->priv[0];
 	if (mwifiex_register_cfg80211(priv) != 0) {
@@ -345,6 +349,7 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 		goto err_init_fw;
 	}
 
+	dev_notice(adapter->dev, "ASHOK: Registered cfg80211 \n");
 	rtnl_lock();
 	/* Create station interface by default */
 	if (!mwifiex_add_virtual_intf(priv->wdev->wiphy, "mlan%d",
@@ -354,6 +359,7 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 	}
 	rtnl_unlock();
 
+	dev_notice(adapter->dev, "ASHOK: Getting driver version\n");
 	mwifiex_drv_get_driver_version(adapter, fmt, sizeof(fmt) - 1);
 	dev_notice(adapter->dev, "driver_version = %s\n", fmt);
 	goto done;

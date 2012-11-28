@@ -275,6 +275,8 @@ static inline void exynos_drm_fb_put(struct exynos_drm_fb *exynos_fb)
 struct exynos_drm_crtc {
 	struct drm_crtc			drm_crtc;
 	struct exynos_drm_overlay	overlay;
+	struct drm_framebuffer		*current_fb;
+	struct drm_framebuffer		*pending_fb;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 	struct kds_resource_set		*current_kds;

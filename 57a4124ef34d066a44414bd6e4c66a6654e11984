@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH//93U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-29T19:38:15Z",
+      "side": 1,
+      "message": "nit: I think we\u0027re supposed to say \"BACKPORT\" (in upper case). At least everyone does it :)",
+      "revId": "57a4124ef34d066a44414bd6e4c66a6654e11984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH//93M\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-29T19:38:15Z",
+      "side": 1,
+      "message": "nit: I think you\u0027re supposed to add your Sign-off. So when you cherry pick use -s. Or just add it by hand now.",
+      "revId": "57a4124ef34d066a44414bd6e4c66a6654e11984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

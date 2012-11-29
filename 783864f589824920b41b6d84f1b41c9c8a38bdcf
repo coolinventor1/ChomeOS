@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAARH//+E0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-29T15:09:39Z",
+      "side": 1,
+      "message": "I worry about removing the drm_encoder_crtc_commit call here. This calls into the fimd and mixer code win_commit callbacks. Are you certain it\u0027s not needed?",
+      "revId": "783864f589824920b41b6d84f1b41c9c8a38bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARH//+KI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 5

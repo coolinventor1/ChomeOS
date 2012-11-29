@@ -520,7 +520,7 @@ static int exynos_dp_process_clock_recovery(struct exynos_dp_device *dp)
 			return ret;
 
 		dp->link_train.lt_state = EQUALIZER_TRAINING;
-	} else {
+	} else if (lane_count) {
 		for (lane = 0; lane < lane_count; lane++) {
 			training_lane = exynos_dp_get_lane_link_training(
 							dp, lane);

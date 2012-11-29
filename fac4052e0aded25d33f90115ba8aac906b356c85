@@ -121,6 +121,24 @@
       "revId": "fac4052e0aded25d33f90115ba8aac906b356c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH//+Dg\u003d",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-29T16:12:51Z",
+      "side": 1,
+      "message": "Oh right. Makes sense then.",
+      "parentUuid": "AAAARH//+Ds\u003d",
+      "revId": "fac4052e0aded25d33f90115ba8aac906b356c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

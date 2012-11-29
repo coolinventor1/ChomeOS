@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH//+KQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-29T08:10:21Z",
+      "side": 1,
+      "message": "is it possible to have a pref_kds but not prev_fb?",
+      "revId": "fe027e0a205a384649319fb6447b2a0b078d02ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH//+KU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-29T08:10:21Z",
+      "side": 1,
+      "message": "Update kerneldoc",
+      "revId": "fe027e0a205a384649319fb6447b2a0b078d02ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

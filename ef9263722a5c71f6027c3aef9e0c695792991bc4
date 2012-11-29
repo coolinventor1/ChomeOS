@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH//+Kg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-29T08:00:17Z",
+      "side": 1,
+      "message": "Refactor into its own function?\n\nIf you just NULL check exynos_gem_obj[i], and always iterate over the max num of buffers, you could even reuse this function in exynos_user_fb_create\u0027s error path.",
+      "revId": "ef9263722a5c71f6027c3aef9e0c695792991bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

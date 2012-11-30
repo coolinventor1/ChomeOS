@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH///Kw\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:05Z",
+      "side": 1,
+      "message": "protect under SASMUNG_PM_DEBUG to avoid unused function warning.",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH///LM\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:05Z",
+      "side": 1,
+      "message": "s3c_gpio_cfgpin ?",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH///K0\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/gpio-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:05Z",
+      "side": 1,
+      "message": "is this a separate patch ?",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

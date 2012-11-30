@@ -36,6 +36,41 @@
     },
     {
       "key": {
+        "uuid": "AAAARX///aI\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-30T15:29:01Z",
+      "side": 1,
+      "message": "Agreed.  Sorry for not catching that on first review.",
+      "parentUuid": "AAAARH///LM\u003d",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARX///aE\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-30T15:29:01Z",
+      "side": 1,
+      "message": "In patch set 1 you\u0027d mentioned moving this to be protected via CONFIG_SAMSUNG_PM_DEBUG or moved elsewhere to avoid the 1 ms delay for normal builds.  I don\u0027t notice that here but may be missing it.",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARH///K0\u003d",
         "filename": "arch/arm/plat-samsung/include/plat/gpio-core.h",
         "patchSetId": 3

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH///LU\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:45:44Z",
+      "side": 1,
+      "message": "nit - place brace on the next line.",
+      "revId": "cf96bc6d2df7057049ce5c7bfbc70690d1f67536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH///LQ\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:45:44Z",
+      "side": 1,
+      "message": "nit - place brace on the next line.",
+      "revId": "cf96bc6d2df7057049ce5c7bfbc70690d1f67536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

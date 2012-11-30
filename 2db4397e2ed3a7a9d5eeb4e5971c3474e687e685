@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARX///MY\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-30T20:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAARH///Kw\u003d",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARH///LM\u003d",
         "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARX///Mc\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-30T20:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAARX///aI\u003d",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARX///aE\u003d",
         "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
         "patchSetId": 3
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARX///OM\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-30T20:11:25Z",
+      "side": 1,
+      "message": "It\u0027s called from s3c_pm_restore_uarts, which is itself protected by CONFIG_SAMSUNG_PM_DEBUG.",
+      "parentUuid": "AAAARX///aE\u003d",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARH///K0\u003d",
         "filename": "arch/arm/plat-samsung/include/plat/gpio-core.h",
         "patchSetId": 3
@@ -82,6 +136,24 @@
       "writtenOn": "2012-11-30T04:46:05Z",
       "side": 1,
       "message": "is this a separate patch ?",
+      "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARX///MM\u003d",
+        "filename": "arch/arm/plat-samsung/include/plat/gpio-core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-30T20:11:25Z",
+      "side": 1,
+      "message": "This goes along with this patch to fix a build problem.\n\nI can make it a separate patch if we want.",
+      "parentUuid": "AAAARH///K0\u003d",
       "revId": "2db4397e2ed3a7a9d5eeb4e5971c3474e687e685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

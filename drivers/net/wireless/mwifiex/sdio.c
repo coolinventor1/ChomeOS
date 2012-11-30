@@ -1743,6 +1743,37 @@ mwifiex_update_mp_end_port(struct mwifiex_adapter *adapter, u16 port)
 		port, card->mp_data_port_mask);
 }
 
+static struct mmc_host *reset_host;
+static void sdio_card_reset_worker(struct work_struct *work)
+{
+	/* The actual reset operation must be run outside of driver thread.
+	 * This is because mmc_remove_host() will cause the device to be
+	 * instantly destroyed, and the driver then needs to end its thread,
+	 * leading to a deadlock.
+	 *
+	 * We run it in a totally independent workqueue.
+	 */
+
+	pr_err("Resetting card...\n");
+	mmc_remove_host(reset_host);
+	/* 20ms delay is based on experiment with sdhci controller */
+	mdelay(20);
+	mmc_add_host(reset_host);
+}
+static DECLARE_WORK(card_reset_work, sdio_card_reset_worker);
+
+/* This function resets the card */
+static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
+{
+	struct sdio_mmc_card *card = adapter->card;
+
+	if (work_pending(&card_reset_work))
+		return;
+
+	reset_host = card->func->card->host;
+	schedule_work(&card_reset_work);
+}
+
 /*
  * This function reads and displays SDIO registers for debugging.
  */
@@ -1829,6 +1860,9 @@ static void mwifiex_sdio_reg_dbg_worker(struct work_struct *work)
 	}
 
 	sdio_release_host(func);
+
+	/* start card_reset after reg_dbg worker is done */
+	mwifiex_sdio_card_reset(adapter);
 }
 static DECLARE_WORK(reg_dbg_work, mwifiex_sdio_reg_dbg_worker);
 
@@ -1898,6 +1932,7 @@ mwifiex_sdio_cleanup_module(void)
 	user_rmmod = 1;
 
 	cancel_work_sync(&reg_dbg_work);
+	cancel_work_sync(&card_reset_work);
 	sdio_unregister_driver(&mwifiex_sdio);
 }
 

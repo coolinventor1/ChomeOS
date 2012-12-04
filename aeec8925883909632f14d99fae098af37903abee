@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARn///pg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-12-04T01:43:14Z",
+      "side": 1,
+      "message": "No longer reading BL_KEY.",
+      "parentUuid": "AAAAQ3//s2I\u003d",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//tj0\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2012-11-23T04:49:49Z",
       "side": 1,
       "message": "CYAPA_STATE_OP_BUSY ?",
+      "revId": "aeec8925883909632f14d99fae098af37903abee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn///pc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-12-04T01:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//s10\u003d",
       "revId": "aeec8925883909632f14d99fae098af37903abee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

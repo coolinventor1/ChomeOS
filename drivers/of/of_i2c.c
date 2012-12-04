@@ -12,10 +12,13 @@
  */
 
 #include <linux/i2c.h>
+#include <linux/i2c-arbitrator.h>
 #include <linux/irq.h>
+#include <linux/gpio.h>
 #include <linux/of.h>
 #include <linux/of_i2c.h>
 #include <linux/of_irq.h>
+#include <linux/of_gpio.h>
 #include <linux/module.h>
 
 void of_i2c_register_devices(struct i2c_adapter *adap)
@@ -96,5 +99,76 @@ struct i2c_client *of_find_i2c_device_by_node(struct device_node *node)
 	return to_i2c_client(dev);
 }
 EXPORT_SYMBOL(of_find_i2c_device_by_node);
+
+/**
+ * Parse a list of GPIOs from a node property and request each one
+ *
+ * This might be better as of_gpio_get_array() one day.
+ *
+ * @param dev		i2c device
+ * @param name		name of property to read from
+ * @param gpios		returns an array of GPIOs
+ * @param count		number of GPIOs to read
+ * @param required	true if the property is required, false if it is
+ *			optional so no warning is printed (avoids a separate
+ *			check in caller)
+ * @return 0 on success, -ve on error, in which case no GPIOs remain
+ * requested
+ */
+int of_i2c_parse_gpio(struct device *dev, const char *name, int gpios[],
+						size_t count, bool required)
+{
+	struct device_node *node = dev->of_node;
+	int idx, gpio;
+
+	/*
+	 * It would be nice if there were an of function to return a list
+	 * of GPIOs
+	 */
+	for (idx = 0; idx < count; idx++) {
+		gpio = of_get_named_gpio(node, name, idx);
+		if (!gpio_is_valid(gpio)) {
+			if (idx || required)
+				dev_err(dev, "invalid gpio[%d]: %d\n",
+								idx, gpio);
+			return -EINVAL;
+		}
+		gpios[idx] = gpio;
+
+		if (devm_gpio_request(dev, gpio, "i2c-bus")) {
+			dev_err(dev, "gpio [%d] request failed\n", gpio);
+			return -EINVAL;
+		}
+	}
+	return 0;
+}
+
+/*
+ * Parse the device tree nodes and populate the timing information for
+ * GPIO based bus arbitrator.
+ *
+ * returns "i2c-arbitrator,arbitrate" as defined in device tree node
+ */
+int of_get_arbitrator_info(struct device_node *node,
+					struct i2c_gpio_arbit *i2c_arbit)
+{
+	/* Arbitration parameters */
+	/* TODO: remove setting the defaults here */
+	if (of_property_read_u32(node, "i2c-arbitration,arbitrate",
+				&i2c_arbit->arbitrate))
+		i2c_arbit->arbitrate = 0;
+	if (of_property_read_u32(node, "i2c-arbitration,slew-delay-us",
+				&i2c_arbit->slew_delay_us))
+		i2c_arbit->slew_delay_us = 10;
+	if (of_property_read_u32(node, "i2c-arbitration,wait-retry-us",
+				&i2c_arbit->wait_retry_us))
+		i2c_arbit->wait_retry_us = 2000;
+	if (of_property_read_u32(node, "i2c-arbitration,wait-free-us",
+				&i2c_arbit->wait_free_us))
+		i2c_arbit->wait_free_us = 50000;
+
+	return i2c_arbit->arbitrate;
+}
+EXPORT_SYMBOL_GPL(of_get_arbitrator_info);
 
 MODULE_LICENSE("GPL");

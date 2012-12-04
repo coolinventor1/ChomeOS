@@ -1,0 +1,28 @@
+Device-Tree bindings for i2c gpio based arbitrator driver
+
+arbitration-gpios :
+	Two GPIOs to use with the GPIO-based bus arbitration protocol
+(see below).
+The first should be an output, and is used to claim the I2C bus,
+the second should be an input, and signals that the other side (Client)
+wants to claim the bus. This allows two masters to share the same I2C bus.
+
+Required properties:
+	- compatible = "i2c-arbitration";
+	- gpios: AP_CLAIM and Client_CLAIM gpios
+	- i2c-arbitration,slew-delay-us:
+	- i2c-arbitration,wait-retry-us:
+	- i2c-arbitration,wait-free-us:
+
+Example nodes:
+
+i2c@0 {
+	/* If you want GPIO-based bus arbitration */
+	compatible = "i2c-arbitration";
+	gpios = <&gpf0 3 1 0 0>, /* AP_CLAIM */
+		<&gpe0 4 0 3 0>; /* EC_CLAIM */
+
+	i2c-arbitration,slew-delay-us = <10>;
+	i2c-arbitration,wait-retry-us = <2000>;
+	i2c-arbitration,wait-free-us = <50000>;
+};

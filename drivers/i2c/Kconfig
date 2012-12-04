@@ -60,6 +60,13 @@ config I2C_MUX
 
 source drivers/i2c/muxes/Kconfig
 
+config I2C_ARBITRATOR
+	tristate "I2C bus GPIO based arbitrator support"
+	depends on EXPERIMENTAL
+	help
+	  Say Y here if you want the I2C core to support the ability to
+	  handle bus arbitration between AP and Client using GPIO protocol.
+
 config I2C_HELPER_AUTO
 	bool "Autoselect pertinent helper modules"
 	default y

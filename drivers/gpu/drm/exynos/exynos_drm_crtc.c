@@ -324,31 +324,27 @@ void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_para
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_device *dev = crtc->dev;
 	struct kds_resource_set **pkds = callback_extra_parameter;
-	struct kds_resource_set *prev_kds;
 	struct drm_framebuffer *prev_fb;
 	unsigned long flags;
 
-	exynos_drm_crtc_update(crtc, fb);
-	exynos_drm_crtc_apply(crtc);
-
 	spin_lock_irqsave(&dev->event_lock, flags);
-	prev_kds = exynos_crtc->pending_kds;
 	prev_fb = exynos_crtc->pending_fb;
-	exynos_crtc->pending_kds = *pkds;
-	exynos_crtc->pending_fb = fb;
+	if (prev_fb) {
+		exynos_crtc->pending_kds_extra = *pkds;
+		exynos_crtc->pending_fb_extra = fb;
+	} else {
+		exynos_crtc->pending_kds = *pkds;
+		exynos_crtc->pending_fb = fb;
+	}
 	*pkds = NULL;
-	if (prev_fb)
-		exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 
 	if (prev_fb) {
-		DRM_ERROR("previous work detected\n");
-		exynos_drm_fb_put(to_exynos_fb(prev_fb));
-		if (prev_kds)
-			kds_resource_set_release(&prev_kds);
+		DRM_ERROR("previous work detected, pipe = %d, in_flight =%d, kds = %p, fb = %p, prev_fb = %p\n", exynos_crtc->pipe, exynos_crtc->flip_in_flight, exynos_crtc->pending_kds, exynos_fb, to_exynos_fb(prev_fb));
 	} else {
 		BUG_ON(atomic_read(&exynos_crtc->flip_pending));
-		BUG_ON(prev_kds);
+		exynos_drm_crtc_update(crtc, fb);
+		exynos_drm_crtc_apply(crtc);
 		atomic_set(&exynos_crtc->flip_pending, 1);
 	}
 }
@@ -383,6 +379,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_pending_vblank_event *event_to_send;
 #endif
 	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	exynos_fb->pipe = exynos_crtc->pipe;
 
 	/*
 	 * the pipe from user always is 0 so we can set pipe number
@@ -454,7 +452,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		}
 	} else {
 		*pkds = NULL;
-		DRM_ERROR("flipping a non-kds buffer\n");
+		
+		DRM_ERROR("flipping a non-kds buffer, pipe = %d, event = %p, fb = %p\n", exynos_crtc->pipe, event, exynos_fb);
 		exynos_drm_kds_callback(fb, pkds);
 	}
 
@@ -486,9 +485,10 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
 	struct drm_crtc *crtc = dev_priv->crtc[crtc_idx];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
-	struct kds_resource_set *kds;
-	struct drm_framebuffer *fb;
+	struct kds_resource_set *kds, *pending_kds = NULL;
+	struct drm_framebuffer *fb, *pending_fb = NULL;
 	unsigned long flags;
+	
 
 	/* set wait vsync wake up queue. */
 	DRM_WAKEUP(&dev_priv->wait_vsync_queue);
@@ -505,10 +505,18 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	}
 	kds = exynos_crtc->current_kds;
 	exynos_crtc->current_kds = exynos_crtc->pending_kds;
-	exynos_crtc->pending_kds = NULL;
 	fb = exynos_crtc->current_fb;
 	exynos_crtc->current_fb = exynos_crtc->pending_fb;
-	exynos_crtc->pending_fb = NULL;
+	if (exynos_crtc->pending_fb_extra) {
+		pending_fb = exynos_crtc->pending_fb = exynos_crtc->pending_fb_extra;
+		pending_kds = exynos_crtc->pending_kds = exynos_crtc->pending_kds_extra;
+		exynos_crtc->pending_fb_extra = NULL;
+		exynos_crtc->pending_kds_extra = NULL;
+
+	} else {
+		exynos_crtc->pending_fb = NULL;
+		exynos_crtc->pending_kds = NULL;
+	}
 	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 
@@ -516,6 +524,12 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 		exynos_drm_fb_put(to_exynos_fb(fb));
 	if (kds)
 		kds_resource_set_release(&kds);
+
+	if (pending_fb) {
+		exynos_drm_crtc_update(crtc, pending_fb);
+		exynos_drm_crtc_apply(crtc);
+		atomic_set(&exynos_crtc->flip_pending, 1);		
+	}
 
 	drm_vblank_put(drm_dev, crtc_idx);
 }

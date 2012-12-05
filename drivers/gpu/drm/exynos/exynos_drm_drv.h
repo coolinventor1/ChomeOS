@@ -225,6 +225,7 @@ int exynos_drm_encoder_get_dpms(struct drm_encoder *encoder);
  * @exynos_gem_obj: array of exynos specific gem object containing a gem object.
  */
 struct exynos_drm_fb {
+	int				pipe;
 	struct kref			refcount;
 	struct work_struct		release_work;
 	struct drm_framebuffer		fb;
@@ -272,10 +273,12 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 	struct drm_framebuffer		*current_fb;
 	struct drm_framebuffer		*pending_fb;
+	struct drm_framebuffer		*pending_fb_extra;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 	struct kds_resource_set		*current_kds;
 	struct kds_resource_set		*pending_kds;
+	struct kds_resource_set		*pending_kds_extra;
 	struct kds_resource_set		*future_kds;
 	struct kds_resource_set		*future_kds_extra;
 #endif

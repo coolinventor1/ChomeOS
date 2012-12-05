@@ -128,6 +128,8 @@ static void exynos_drm_fb_release_work_fn(struct work_struct *work)
 
 	drm_framebuffer_cleanup(fb);
 
+	DRM_ERROR("MANDEEP: pipe = %d\n", exynos_fb->pipe);
+
 	if (exynos_drm_fb_unmap(fb))
 		DRM_ERROR("Couldn't unmap buffer\n");
 

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARn//+Ho\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-12-05T22:07:13Z",
+      "side": 1,
+      "message": "There\u0027s a conditional that applies this only on 5250.\n\nYou\u0027re right, I\u0027m only restoring UART 3. It probably doesn\u0027t work for other console settings, but it also should not break them.\n\nI can try to restore the other UARTs as well, but I am not sure how to test that (can we get at the other UARTs on snow?)",
+      "parentUuid": "AAAARn//+J0\u003d",
+      "revId": "865626dd05410dc8aad4060295eea5e4d6293784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//+Jg\u003d",
         "filename": "arch/arm/mach-exynos/pmu.c",
         "patchSetId": 4

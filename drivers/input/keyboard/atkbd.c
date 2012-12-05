@@ -395,8 +395,22 @@ static irqreturn_t atkbd_interrupt(struct serio *serio, unsigned char data,
 		if  (ps2_handle_response(&atkbd->ps2dev, data))
 			goto out;
 
-	if (!atkbd->enabled)
+	if (!atkbd->enabled) {
+		if (atkbd_platform_scancode_fixup)
+			code = atkbd_platform_scancode_fixup(atkbd, code);
+
+		/* Keyboard is disabled, but we still received some data from
+		 * it. For multi-byte scancodes, keep track of EMUL0 / EMUL1
+		 * bytes in case we go into enable state mid-scancode */
+		if (code == ATKBD_RET_EMUL0)
+			atkbd->emul = 1;
+		else if (code == ATKBD_RET_EMUL1)
+			atkbd->emul = 2;
+		else
+			atkbd->emul = 0;
+
 		goto out;
+	}
 
 	input_event(dev, EV_MSC, MSC_RAW, code);
 

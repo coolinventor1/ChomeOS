@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARn//+Ek\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/pm-core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-12-05T22:50:09Z",
+      "side": 1,
+      "message": "Agree this isn\u0027t beautiful code, but I think it\u0027s better than what we\u0027ve got.\n\nRight now the platform code makes an effort to resume the UART immediately and fails because the pinmux settings are wrong. That early resume code should be either removed or fixed. This works towards the latter.\n\nThe good news it that SAMSUNG_PM_DEBUG is not (and should never be) a default setting. That entire option is a bunch of ugly hacks for people working on samsung PM.",
+      "parentUuid": "AAAARn//+GM\u003d",
+      "revId": "865626dd05410dc8aad4060295eea5e4d6293784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//+Jg\u003d",
         "filename": "arch/arm/mach-exynos/pmu.c",
         "patchSetId": 4
@@ -101,6 +119,24 @@
       "writtenOn": "2012-12-05T21:38:50Z",
       "side": 1,
       "message": "As kliegs says, would prefer to have no ifdef here.  Should make a function for this and if CONFIG_SAMSUNG_PM_DEBUG is not defined then make the function a \"static inline\" function that has no contents.",
+      "revId": "865626dd05410dc8aad4060295eea5e4d6293784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+FM\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-12-05T22:50:09Z",
+      "side": 1,
+      "message": "If we simply want to move it out-of-line then we can do\n\nstatic void exynos5_maybe_enable_uart_wakeup(void)\n{\n#ifdef CONFIG_SAMSUNG_PM_DEBUG\n        tmp \u003d __raw_readl(S5P_PAD_RET_UART_OPTION);\n        tmp |\u003d EXYNOS5_PAD_RET_UART_AUTOMATIC_WAKEUP;\n        __raw_writel(tmp, S5P_PAD_RET_UART_OPTION);\n#endif\n}\n\nI would prefer not to have two copies (one empty, one not) as I believe that to be a potential source of confusion.",
+      "parentUuid": "AAAARn//+Jg\u003d",
       "revId": "865626dd05410dc8aad4060295eea5e4d6293784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

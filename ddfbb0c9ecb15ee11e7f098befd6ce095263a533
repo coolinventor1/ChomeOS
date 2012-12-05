@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//+TA\u003d",
+        "filename": "Documentation/devicetree/bindings/i2c/arbitrator-i2c.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "This should be expressed with a property, not with a compatible value. \"bus-needs-gpio-arbitration\" or similar.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+S8\u003d",
+        "filename": "Documentation/devicetree/bindings/i2c/arbitrator-i2c.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "Using these prefixes are nonstandard. Just something like bus-arbitration-slew-delay-us instead.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+S4\u003d",
+        "filename": "drivers/i2c/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a config option for this.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+Sw\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "There is nothing i2c-specific about this, this funciton is in the wrong place and has the wrong name.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+So\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "I think this should go in the i2c core instead.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//+Sk\u003d",
+        "filename": "include/linux/i2c-arbitrator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-05T19:38:50Z",
+      "side": 1,
+      "message": "Why do we need to expose these? It should be private to the i2c core. Same for the rest of this file.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

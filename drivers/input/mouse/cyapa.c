@@ -184,6 +184,7 @@ enum cyapa_state {
 	CYAPA_STATE_BL_IDLE,
 	CYAPA_STATE_BL_ACTIVE,
 	CYAPA_STATE_BL_BUSY,
+	CYAPA_STATE_OP_BUSY,
 	CYAPA_STATE_NO_DEVICE,
 };
 
@@ -592,7 +593,7 @@ static int cyapa_get_state(struct cyapa *cyapa)
 			break;
 		case CYAPA_DEV_BUSY:
 			cyapa_dbg(cyapa, "device state: operational busy\n");
-			cyapa->state = CYAPA_STATE_OP;
+			cyapa->state = CYAPA_STATE_OP_BUSY;
 			break;
 		default:
 			cyapa->debug = true;
@@ -674,6 +675,7 @@ static const char *cyapa_state_to_string(struct cyapa *cyapa)
 	case CYAPA_STATE_BL_IDLE: return "BL_IDLE";
 	case CYAPA_STATE_BL_BUSY: return "BL_BUSY";
 	case CYAPA_STATE_OP: return "OPERATIONAL";
+	case CYAPA_STATE_OP_BUSY: return "OPERATIONAL BUSY";
 	default: return "UNKNOWN";
 	}
 }
@@ -703,7 +705,7 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 		cyapa->input = NULL;
 	}
 
-	ret = cyapa_get_state(cyapa);
+	ret = cyapa_poll_state(cyapa, 2000);
 	if (ret < 0)
 		return ret;
 	if (cyapa->state == CYAPA_STATE_BL_IDLE) {
@@ -908,8 +910,25 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 		dev_err(dev, "failed to set power_mode 0x%02x err = %d\n",
 			power_mode, ret);
 		cyapa->debug = true;
+		return ret;
 	}
-	return ret;
+	ret = cyapa_poll_state(cyapa, 2000);
+	if (ret < 0)
+		return ret;
+
+	if (cyapa->state != CYAPA_STATE_OP) {
+		cyapa->debug = true;
+		cyapa_dbg(cyapa, "power mode set failed. Now in state %s.\n",
+			  cyapa_state_to_string(cyapa));
+		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_OP_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_BL_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+			  cyapa->status[REG_BL_ERROR]);
+		return -EAGAIN;
+	}
+	return 0;
 }
 
 static int cyapa_get_query_data(struct cyapa *cyapa)

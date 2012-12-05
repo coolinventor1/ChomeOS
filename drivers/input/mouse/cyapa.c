@@ -300,7 +300,6 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	 */
 	ret = cyapa_i2c_reg_read_block(cyapa, BL_HEAD_OFFSET, BL_STATUS_SIZE,
 				       status);
-
 	if (ret != BL_STATUS_SIZE)
 		goto error;
 
@@ -316,7 +315,6 @@ static int cyapa_get_state(struct cyapa *cyapa)
 			break;
 		default:
 			dev_dbg(dev, "device state: unknown\n");
-			cyapa->state = CYAPA_STATE_NO_DEVICE;
 			ret = -EAGAIN;
 			goto error;
 		}

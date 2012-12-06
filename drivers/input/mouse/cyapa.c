@@ -2055,8 +2055,8 @@ static void cyapa_detect_and_start(void *data, async_cookie_t cookie)
 	cyapa_start_runtime(cyapa);
 }
 
-static int __devinit cyapa_probe(struct i2c_client *client,
-				 const struct i2c_device_id *dev_id)
+static int cyapa_probe(struct i2c_client *client,
+		       const struct i2c_device_id *dev_id)
 {
 	int ret;
 	u8 adapter_func;
@@ -2135,7 +2135,7 @@ err_mem_free:
 	return ret;
 }
 
-static int __devexit cyapa_remove(struct i2c_client *client)
+static int cyapa_remove(struct i2c_client *client)
 {
 	struct cyapa *cyapa = i2c_get_clientdata(client);
 
@@ -2257,7 +2257,7 @@ static struct i2c_driver cyapa_driver = {
 	},
 
 	.probe = cyapa_probe,
-	.remove = __devexit_p(cyapa_remove),
+	.remove = cyapa_remove,
 	.id_table = cyapa_id_table,
 };
 

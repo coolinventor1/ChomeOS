@@ -1955,6 +1955,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		__set_bit(BTN_MIDDLE, input->keybit);
 	if (cyapa->btn_capability & CAPABILITY_RIGHT_BTN_MASK)
 		__set_bit(BTN_RIGHT, input->keybit);
+	if (cyapa->btn_capability == CAPABILITY_LEFT_BTN_MASK)
+		__set_bit(INPUT_PROP_BUTTONPAD, input->propbit);
 
 	/*
 	 * We are using the number of buttons reported to infer BUTTONPAD.

@@ -725,13 +725,11 @@ static int cyapa_probe(struct i2c_client *client,
 
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
 	ret = cyapa_check_is_operational(cyapa);
-	if (ret == -ETIMEDOUT) {
-		dev_err(dev, "no device detected, %d\n", ret);
-		goto err_mem_free;
-	} else if (ret) {
-		dev_err(dev, "device detected, but not operational, %d\n", ret);
+	if (ret) {
+		dev_err(dev, "device not operational, %d\n", ret);
 		goto err_mem_free;
 	}
+
 	ret = cyapa_create_input_dev(cyapa);
 	if (ret) {
 		dev_err(dev, "create input_dev instance failed, %d\n", ret);

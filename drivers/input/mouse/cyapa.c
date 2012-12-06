@@ -787,8 +787,10 @@ static int cyapa_suspend(struct device *dev)
 
 	disable_irq(cyapa->irq);
 
-	/* set trackpad device to idle mode if wakeup is allowed
-	 * otherwise turn off. */
+	/*
+	 * Set trackpad device to idle mode if wakeup is allowed,
+	 * otherwise turn off.
+	 */
 	power_mode = device_may_wakeup(dev) ? PWR_MODE_IDLE
 					    : PWR_MODE_OFF;
 	ret = cyapa_set_power_mode(cyapa, power_mode);

@@ -286,7 +286,6 @@ static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
  */
 static int cyapa_get_state(struct cyapa *cyapa)
 {
-	struct device *dev = &cyapa->client->dev;
 	int ret;
 	u8 status[BL_STATUS_SIZE];
 
@@ -306,29 +305,20 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	if ((status[REG_OP_STATUS] & OP_STATUS_SRC) == OP_STATUS_SRC) {
 		switch (status[REG_OP_STATUS] & OP_STATUS_DEV) {
 		case CYAPA_DEV_NORMAL:
-			dev_dbg(dev, "device state: operational mode\n");
-			cyapa->state = CYAPA_STATE_OP;
-			break;
 		case CYAPA_DEV_BUSY:
-			dev_dbg(dev, "device state: operational busy\n");
 			cyapa->state = CYAPA_STATE_OP;
 			break;
 		default:
-			dev_dbg(dev, "device state: unknown\n");
 			ret = -EAGAIN;
 			goto error;
 		}
 	} else {
-		if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
-			dev_dbg(dev, "device state: bootloader busy\n");
+		if (status[REG_BL_STATUS] & BL_STATUS_BUSY)
 			cyapa->state = CYAPA_STATE_BL_BUSY;
-		} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
-			dev_dbg(dev, "device state: bootloader active\n");
+		else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING)
 			cyapa->state = CYAPA_STATE_BL_ACTIVE;
-		} else {
-			dev_dbg(dev, "device state: bootloader idle\n");
+		else
 			cyapa->state = CYAPA_STATE_BL_IDLE;
-		}
 	}
 
 	return 0;

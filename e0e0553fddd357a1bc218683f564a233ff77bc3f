@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//98I\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-12-06T00:18:35Z",
+      "side": 1,
+      "message": "Kernel seems to do this stuff all the time without the \"maybe\", but OK.  Could call it \"exynos5_debug_enable_uart_wakeup()\" to make it clearer that it\u0027s only for debug mode...",
+      "revId": "e0e0553fddd357a1bc218683f564a233ff77bc3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

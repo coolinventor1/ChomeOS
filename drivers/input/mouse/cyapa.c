@@ -148,7 +148,6 @@
 /*
  * CYAPA trackpad device states.
  * Used in register 0x00, bit1-0, DeviceStatus field.
- * After trackpad boots, and can report data, it sets this value.
  * Other values indicate device is in an abnormal state and must be reset.
  */
 #define CYAPA_DEV_NORMAL  0x03

@@ -157,7 +157,7 @@ static int chromiumos_security_load_module(struct file *file)
 {
 	struct dentry *module_root;
 
-	if (!file) {
+	if (!file && module_locking) {
 		report_load_module(NULL, "old-api-denied");
 		return -EPERM;
 	}

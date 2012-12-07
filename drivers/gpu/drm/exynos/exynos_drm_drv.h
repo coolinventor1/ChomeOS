@@ -256,6 +256,7 @@ static inline void exynos_drm_fb_put(struct exynos_drm_fb *exynos_fb)
  *	contents of this overlay object would be copied to sub driver size.
  * @current_fb: current fb that is being scanned out
  * @pending_fb: fb that will start scanout on next flip
+ * @pending_fb_extra: fb that will start scanout on next-to-next flip
  * @event: vblank event that is currently queued for flip
  * @pipe: a crtc index created at load() with a new crtc object creation
  *	and the crtc object would be set to private->crtc array
@@ -272,10 +273,12 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 	struct drm_framebuffer		*current_fb;
 	struct drm_framebuffer		*pending_fb;
+	struct drm_framebuffer		*pending_fb_extra;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 	struct kds_resource_set		*current_kds;
 	struct kds_resource_set		*pending_kds;
+	struct kds_resource_set		*pending_kds_extra;
 	struct kds_resource_set		*future_kds;
 	struct kds_resource_set		*future_kds_extra;
 #endif

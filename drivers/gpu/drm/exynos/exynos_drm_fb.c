@@ -45,7 +45,7 @@ static int exynos_drm_fb_map(struct drm_framebuffer *fb)
 	struct exynos_drm_gem_buf *buf;
 	int ret;
 
-	buf = exynos_drm_fb_buffer(fb, 0);
+	buf = gem_ob->buffer;
 	if (!buf) {
 		DRM_ERROR("buffer is null\n");
 		return -ENOMEM;
@@ -74,7 +74,7 @@ static int exynos_drm_fb_unmap(struct drm_framebuffer *fb)
 	struct drm_gem_object *obj = &gem_ob->base;
 	struct exynos_drm_gem_buf *buf;
 
-	buf = exynos_drm_fb_buffer(fb, 0);
+	buf = gem_ob->buffer;
 	if (!buf) {
 		DRM_ERROR("buffer is null\n");
 		return -ENOMEM;

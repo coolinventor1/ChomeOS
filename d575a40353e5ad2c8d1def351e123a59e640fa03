@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//62M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-12-11T14:40:26Z",
+      "side": 1,
+      "message": "We\u0027re up to 3 fb/kds to keep track of, I wonder if it\u0027s time to formalize this with a container? Maybe a pending_fb/pending_kds list?",
+      "revId": "d575a40353e5ad2c8d1def351e123a59e640fa03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

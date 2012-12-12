@@ -24,6 +24,9 @@
 
 #define VERSION	"1.0"
 
+struct platform_wifi_data mwifiex_wd;
+EXPORT_SYMBOL_GPL(mwifiex_wd);
+
 const char driver_version[] = "mwifiex " VERSION " (%s) ";
 
 /*
@@ -853,6 +856,32 @@ exit_sem_err:
 }
 EXPORT_SYMBOL_GPL(mwifiex_remove_card);
 
+static int mwifiex_ext_probe(struct platform_device *pdev)
+{
+	struct platform_wifi_data *wd;
+	wd = pdev->dev.platform_data;
+
+	if (wd) {
+		WARN_ON(!wd->ext_reset);
+		mwifiex_wd.ext_reset = wd->ext_reset;
+	}
+	return 0;
+}
+
+static int mwifiex_ext_remove(struct platform_device *pdev)
+{
+	return 0;
+}
+
+static struct platform_driver mwifiex_ext_driver = {
+	.probe      = mwifiex_ext_probe,
+	.remove     = mwifiex_ext_remove,
+	.driver         = {
+		.name   = "mwifiex",
+		.owner  = THIS_MODULE,
+	},
+};
+
 /*
  * This function initializes the module.
  *
@@ -861,6 +890,7 @@ EXPORT_SYMBOL_GPL(mwifiex_remove_card);
 static int
 mwifiex_init_module(void)
 {
+	platform_driver_register(&mwifiex_ext_driver);
 #ifdef CONFIG_DEBUG_FS
 	mwifiex_debugfs_init();
 #endif
@@ -875,6 +905,7 @@ mwifiex_init_module(void)
 static void
 mwifiex_cleanup_module(void)
 {
+	platform_driver_unregister(&mwifiex_ext_driver);
 #ifdef CONFIG_DEBUG_FS
 	mwifiex_debugfs_remove();
 #endif

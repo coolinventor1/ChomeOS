@@ -87,6 +87,11 @@ mwifiex_sdio_probe(struct sdio_func *func, const struct sdio_device_id *id)
 		return -EIO;
 	}
 
+	if (!mwifiex_wd.ext_reset) {
+		pr_err("Missing needed platform-specific reset data\n");
+		sdio_ops.card_reset = NULL;
+	}
+
 	if (mwifiex_add_card(card, &add_remove_card_sem, &sdio_ops,
 			     MWIFIEX_SDIO)) {
 		pr_err("%s: add card failed\n", __func__);
@@ -1743,6 +1748,38 @@ mwifiex_update_mp_end_port(struct mwifiex_adapter *adapter, u16 port)
 		port, card->mp_data_port_mask);
 }
 
+static struct mwifiex_adapter *reset_phy;
+static void sdio_card_reset_worker(struct work_struct *work)
+{
+	struct sdio_mmc_card *card = reset_phy->card;
+	struct mmc_host *host = card->func->card->host;
+	/* The actual reset operation must be run outside of driver thread.
+	 * This is because mmc_remove_host() will cause the device to be
+	 * instantly destroyed, and the driver then needs to end its thread,
+	 * leading to a deadlock.
+	 *
+	 * We run it in a totally independent workqueue.
+	 */
+
+	pr_err("Resetting card...\n");
+	mmc_remove_host(host);
+	mwifiex_wd.ext_reset(reset_phy->dev);
+	/* 20ms delay is based on experiment with sdhci controller */
+	mdelay(20);
+	mmc_add_host(host);
+}
+static DECLARE_WORK(card_reset_work, sdio_card_reset_worker);
+
+/* This function resets the card */
+static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
+{
+	if (work_pending(&card_reset_work))
+		return;
+
+	reset_phy = adapter;
+	schedule_work(&card_reset_work);
+}
+
 /*
  * This function reads and displays SDIO registers for debugging.
  */
@@ -1860,6 +1897,7 @@ static struct mwifiex_if_ops sdio_ops = {
 	.cmdrsp_complete = mwifiex_sdio_cmdrsp_complete,
 	.event_complete = mwifiex_sdio_event_complete,
 	.reg_dbg = mwifiex_sdio_reg_dbg,
+	.card_reset = mwifiex_sdio_card_reset,
 };
 
 /*
@@ -1898,6 +1936,7 @@ mwifiex_sdio_cleanup_module(void)
 	user_rmmod = 1;
 
 	cancel_work_sync(&reg_dbg_work);
+	cancel_work_sync(&card_reset_work);
 	sdio_unregister_driver(&mwifiex_sdio);
 }
 

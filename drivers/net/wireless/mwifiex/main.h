@@ -32,6 +32,8 @@
 #include <net/lib80211.h>
 #include <linux/firmware.h>
 #include <linux/ctype.h>
+#include <linux/platform_data/wifi.h>
+#include <linux/platform_device.h>
 
 #include "decl.h"
 #include "ioctl.h"
@@ -557,6 +559,7 @@ struct mwifiex_if_ops {
 	int (*cmdrsp_complete) (struct mwifiex_adapter *, struct sk_buff *);
 	int (*event_complete) (struct mwifiex_adapter *, struct sk_buff *);
 	void (*reg_dbg) (struct mwifiex_adapter *);
+	void (*card_reset) (struct mwifiex_adapter *);
 };
 
 struct mwifiex_adapter {
@@ -676,6 +679,8 @@ struct mwifiex_adapter {
 	u8 empty_tx_q_cnt;
 	atomic_t is_tx_received;
 };
+
+extern struct platform_wifi_data mwifiex_wd;
 
 int mwifiex_init_lock_list(struct mwifiex_adapter *adapter);
 

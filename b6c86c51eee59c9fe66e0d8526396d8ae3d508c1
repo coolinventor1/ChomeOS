@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//6cI\u003d",
+        "filename": "include/linux/i2c.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:44:34Z",
+      "side": 1,
+      "message": "This enum is a concern, i\u0027m not sure if the arbitration can be supported between more than 2 masters (in that case the bus_claim function too needs changes)",
+      "revId": "b6c86c51eee59c9fe66e0d8526396d8ae3d508c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//6bc\u003d",
+        "filename": "include/linux/i2c.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:44:34Z",
+      "side": 1,
+      "message": "i2c_adapter seems to be carrying the bus related information.\nAlso we can get i2c_adapter in i2c_transfer()",
+      "revId": "b6c86c51eee59c9fe66e0d8526396d8ae3d508c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

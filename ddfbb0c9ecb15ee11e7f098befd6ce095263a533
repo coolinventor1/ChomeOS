@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARn//6fM\u003d",
+        "filename": "Documentation/devicetree/bindings/i2c/arbitrator-i2c.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAARn//+TA\u003d",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//+S8\u003d",
         "filename": "Documentation/devicetree/bindings/i2c/arbitrator-i2c.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-12-05T19:38:50Z",
       "side": 1,
       "message": "Using these prefixes are nonstandard. Just something like bus-arbitration-slew-delay-us instead.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//6fQ\u003d",
+        "filename": "Documentation/devicetree/bindings/i2c/arbitrator-i2c.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAARn//+S8\u003d",
       "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,41 @@
     },
     {
       "key": {
+        "uuid": "AAAARn//6fI\u003d",
+        "filename": "drivers/i2c/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAARn//+S4\u003d",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//6fE\u003d",
+        "filename": "drivers/i2c/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "Neither this entry :)",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//+Sw\u003d",
         "filename": "drivers/of/of_i2c.c",
         "patchSetId": 1
@@ -64,6 +135,24 @@
       "writtenOn": "2012-12-05T19:38:50Z",
       "side": 1,
       "message": "There is nothing i2c-specific about this, this funciton is in the wrong place and has the wrong name.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//6fA\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "i agree, sorry",
+      "parentUuid": "AAAARn//+Sw\u003d",
       "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "AAAARn//6e8\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "i2c-core does not have anything about of nodes (calls).\nin the v2, i\u0027ve given a different approach. kindly, review",
+      "parentUuid": "AAAARn//+So\u003d",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//+Sk\u003d",
         "filename": "include/linux/i2c-arbitrator.h",
         "patchSetId": 1
@@ -98,6 +205,24 @@
       "writtenOn": "2012-12-05T19:38:50Z",
       "side": 1,
       "message": "Why do we need to expose these? It should be private to the i2c core. Same for the rest of this file.",
+      "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//6e4\u003d",
+        "filename": "include/linux/i2c-arbitrator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-12T08:15:22Z",
+      "side": 1,
+      "message": "as such i2c-core does not do of_get_prop calls,\nHence, in v2 these are popluates  in i2c_adapter structure by i2c-controllers,\nwhich are used by i2c_core",
+      "parentUuid": "AAAARn//+Sk\u003d",
       "revId": "ddfbb0c9ecb15ee11e7f098befd6ce095263a533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -27,6 +27,7 @@
 #include <linux/of_fdt.h>
 #include <linux/err.h>
 #include <linux/platform_data/ntc_thermistor.h>
+#include <linux/platform_data/wifi.h>
 
 #include <asm/mach/arch.h>
 #include <asm/hardware/gic.h>
@@ -664,7 +665,7 @@ static struct s3c_audio_pdata i2sv5_pdata = {
  * specific but must be done before the device is recognized
  * so cannot go in the driver.
  */
-static bool enable_mwi87xx(void)
+static bool enable_mwi87xx(bool reset)
 {
 	struct regulator *wifi_en, *wifi_rst;
 	bool ok;
@@ -679,8 +680,17 @@ static bool enable_mwi87xx(void)
 		 * RESETn and PDn should be set in startup-delay-us
 		 * in the DT.
 		 */
-		regulator_enable(wifi_rst);
-		regulator_enable(wifi_en);
+		if (reset) {
+			regulator_disable(wifi_rst);
+			regulator_disable(wifi_en);
+			regulator_enable(wifi_rst);
+			/* as per 8797 datasheet section 1.5.2 */
+			mdelay(1);
+			regulator_enable(wifi_en);
+		} else {
+			regulator_enable(wifi_rst);
+			regulator_enable(wifi_en);
+		}
 	}
 
 	if (!IS_ERR(wifi_rst))
@@ -690,13 +700,35 @@ static bool enable_mwi87xx(void)
 	return ok;
 }
 
+static struct platform_wifi_data wifid;
+
+static struct platform_device wifi_dev = {
+	.name		= "mwifiex",
+	.id		= 0,
+	.dev = {
+		.platform_data = &wifid,
+	},
+};
+
+static int reset_mwi87xx(struct device *dev)
+{
+	return (int) enable_mwi87xx(true);
+}
+
+static bool register_mwi87xx(void)
+{
+	wifid.ext_reset = reset_mwi87xx;
+	platform_device_register(&wifi_dev);
+	return enable_mwi87xx(false);
+}
+
 static void exynos_wifi_bt_set_power(u32 slot_id, u32 volt)
 {
 	if (volt == 0 || (!of_machine_is_compatible("google,snow") &&
 			  !of_machine_is_compatible("google,spring") &&
 			  !of_machine_is_compatible("google,daisy")))
 		return;
-	if (!enable_mwi87xx())
+	if (!register_mwi87xx())
 		pr_err("%s: problem enabling WiFi+BT\n", __func__);
 	/* NB: bt-reset-l is tied to wifi-rst-l so BT should be ready too */
 }

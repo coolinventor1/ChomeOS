@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAASH///8U\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-13T17:35:14Z",
+      "side": 1,
+      "message": "I meant that if i2c_adapter-\u003ei2c_arbit is NULL, then there is no arbitration, so no need for a flag - just don\u0027t allocate the structure. However, I see that you need to allocate it to call this function anyway, so it\u0027s probably better as you have it.",
+      "parentUuid": "AAAASH///9g\u003d",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//52A\u003d",
         "filename": "include/linux/i2c.h",
         "patchSetId": 3

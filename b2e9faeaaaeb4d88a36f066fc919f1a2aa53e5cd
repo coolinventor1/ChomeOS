@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//52U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-13T07:45:47Z",
+      "side": 1,
+      "message": "CHROME: config: is the format we use.\n\nIt\u0027s also good to get just a one-liner (if you can) for why this is done. The bug is pretty long so a quick brief note makes sense (if possible from a public/confidential point of view).",
+      "revId": "b2e9faeaaaeb4d88a36f066fc919f1a2aa53e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

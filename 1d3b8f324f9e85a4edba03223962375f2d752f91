@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAASH///9o\u003d",
+        "filename": "drivers/i2c/i2c-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T17:07:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAASH////A\u003d",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAARn//52E\u003d",
         "filename": "drivers/of/of_i2c.c",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "This looks fine to me. It would also be fine to refuse to enable arbitration unless all the properties are present. Up to you.",
       "parentUuid": "AAAARn//52E\u003d",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAASH///9g\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T17:07:17Z",
+      "side": 1,
+      "message": "I thought of it, enable arbitrate only if the must fields are filled.\nBut, wasn\u0027t sure if which ones are optional",
+      "parentUuid": "AAAASH////E\u003d",
       "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARn//52E\u003d",
+        "filename": "drivers/of/of_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T08:22:15Z",
+      "side": 1,
+      "message": "As Olof mentioned, error handling can be added here.\nBut, i want an opinion from Simon on which values are required and options.",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//52A\u003d",
+        "filename": "include/linux/i2c.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T08:22:15Z",
+      "side": 1,
+      "message": "Is there a need for more than 2 masters trying for bus arbitration.\ni2c_bus_claim() needs changes in that case.",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//518\u003d",
+        "filename": "include/linux/i2c.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T08:22:15Z",
+      "side": 1,
+      "message": "The bus_claim() and bus_release are done in i2c_transfer(). and the easily available struct there is i2c_adapter. Suggest me if there is a better option",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARn//514\u003d",
+        "filename": "include/linux/of_i2c.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001370
+      },
+      "writtenOn": "2012-12-13T08:22:15Z",
+      "side": 1,
+      "message": "This function is common and can be kept in of_i2c.c so exported here",
+      "revId": "1d3b8f324f9e85a4edba03223962375f2d752f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

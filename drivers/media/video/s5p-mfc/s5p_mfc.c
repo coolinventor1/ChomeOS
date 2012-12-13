@@ -890,12 +890,11 @@ static unsigned int s5p_mfc_poll(struct file *file,
 	src_q = &ctx->vq_src;
 	dst_q = &ctx->vq_dst;
 	/*
-	 * There has to be at least one buffer queued on each queued_list, which
-	 * means either in driver already or waiting for driver to claim it
-	 * and start processing.
+	 * s5p_mfc can start dequeuing OUTPUT buffers as soon as src_q is
+	 * queued, e.g. when initially parsing the video stream headers without
+	 * producing CAPTURE buffers.
 	 */
-	if ((!src_q->streaming || list_empty(&src_q->queued_list))
-		&& (!dst_q->streaming || list_empty(&dst_q->queued_list))) {
+	if (!src_q->streaming || list_empty(&src_q->queued_list)) {
 		rc = POLLERR;
 		goto end;
 	}

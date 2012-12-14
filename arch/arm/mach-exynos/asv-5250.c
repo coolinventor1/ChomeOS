@@ -289,6 +289,8 @@ static void exynos5250_pre_set_abb(void)
 		 */
 		exynos5250_set_abb_member(ABB_MIF, ABB_MODE_BYPASS);
 	} else {
+		/* TODO: Should MIF use exynos_result_mif_asv? */
+
 		switch (exynos_result_of_asv) {
 		case 0:
 		case 1:
@@ -402,6 +404,8 @@ static int exynos5250_asv_init(void)
 
 		printk(KERN_INFO "EXYNOS5250: ORIG: %d MOD: %d RESULT: %d\n",
 			exynos_orig_sp, exynos_mod_sp, exynos_result_of_asv);
+
+		exynos5250_pre_set_abb();
 
 		return 0;
 	}

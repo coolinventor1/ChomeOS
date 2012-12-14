@@ -19,6 +19,8 @@
 #include <linux/bitmap.h>
 #include <linux/rcupdate.h>
 #include <linux/export.h>
+#include <linux/ip.h>
+#include <linux/ipv6.h>
 #include <net/net_namespace.h>
 #include <net/ieee80211_radiotap.h>
 #include <net/cfg80211.h>
@@ -1724,6 +1726,7 @@ netdev_tx_t ieee80211_subif_start_xmit(struct sk_buff *skb,
 	int nh_pos, h_pos;
 	struct sta_info *sta = NULL;
 	bool wme_sta = false, authorized = false, tdls_auth = false;
+	bool low_rate = false;
 	bool tdls_direct = false;
 	bool multicast;
 	u32 info_flags = 0;
@@ -1954,6 +1957,50 @@ netdev_tx_t ieee80211_subif_start_xmit(struct sk_buff *skb,
 
 		ret = NETDEV_TX_OK;
 		goto fail;
+	}
+
+	/*
+	 * Disable rate control for IP and EAPOL traffic until we see the first
+	 * packet stamped with a real IP address.  This has the pleasant side
+	 * effect of disabling high rates until we've gotten through any EAPOL
+	 * exchanges and DHCP negotiations.  This prevents the rate control
+	 * algorithm from causing these time sensitive negotiations to time out
+	 * while it winds down the rates in a poor signal environment.
+	 */
+	rcu_read_lock();
+	sta = sta_info_get(sdata, hdr.addr1);
+	if (sta)
+		low_rate = test_sta_flag(sta, WLAN_STA_LOW_RATE);
+	rcu_read_unlock();
+	if (unlikely(low_rate && (ethertype == ETH_P_IP ||
+				ethertype == ETH_P_IPV6 ||
+				cpu_to_be16(ethertype) ==
+					sdata->control_port_protocol))) {
+		/* Drop IP traffic and EAPOL traffic down to minrate. */
+		bool enable_rate_control = false;
+		if (ethertype == ETH_P_IP) {
+			enable_rate_control = !multicast &&
+						(ip_hdr(skb)->saddr != 0);
+		} else if (ethertype == ETH_P_IPV6) {
+			enable_rate_control = !multicast &&
+				(ipv6_hdr(skb)->saddr.s6_addr32[0] != 0 ||
+				ipv6_hdr(skb)->saddr.s6_addr32[1] != 0 ||
+				ipv6_hdr(skb)->saddr.s6_addr32[2] != 0 ||
+				ipv6_hdr(skb)->saddr.s6_addr32[3] != 0);
+		}
+		if (enable_rate_control) {
+			printk(KERN_DEBUG "%s: Clearing low WiFi rate bit.",
+								dev->name);
+			rcu_read_lock();
+			sta = sta_info_get(sdata, skb->data);
+			if (sta)
+				clear_sta_flag(sta, WLAN_STA_LOW_RATE);
+			rcu_read_unlock();
+		} else {
+			printk(KERN_DEBUG "%s: Dropping down to lower rate.",
+								dev->name);
+			info_flags |= IEEE80211_TX_CTL_USE_MINRATE;
+		}
 	}
 
 	if (unlikely(!multicast && skb->sk &&

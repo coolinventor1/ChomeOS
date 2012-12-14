@@ -2128,6 +2128,10 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
 		return false;
 	}
 
+	/* Disable rate control on STATION until we get into steady state. */
+	if (sdata->vif.type == NL80211_IFTYPE_STATION)
+		set_sta_flag(sta, WLAN_STA_LOW_RATE);
+
 	mutex_unlock(&sdata->local->sta_mtx);
 
 	/*

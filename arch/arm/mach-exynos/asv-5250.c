@@ -194,6 +194,7 @@ static int exynos5250_check_lot_id(struct samsung_asv *asv_info)
 	char lot_id[6];
 
 	lid_reg = __raw_readl(LOT_ID_REG);
+	pr_info("ASV: LOT_ID_REG reports %08x\n", lid_reg);
 
 	for (i = 0; i < 32; i++) {
 		tmp = (lid_reg >> i) & 0x1;
@@ -369,7 +370,8 @@ static int exynos5250_asv_store_result(struct samsung_asv *asv_info)
 
 static int exynos5250_asv_init(void)
 {
-	unsigned int tmp;
+	u32 chip_id;
+	u32 mif_id;
 	unsigned int exynos_orig_sp;
 	unsigned int exynos_mod_sp;
 	int exynos_cal_asv;
@@ -381,13 +383,19 @@ static int exynos5250_asv_init(void)
 	if (!exynos_asv)
 		return -ENOMEM;
 
-	tmp = __raw_readl(CHIP_ID_REG);
-	exynos_asv->package_id = tmp; /* Store PKG_ID */
+	chip_id = __raw_readl(CHIP_ID_REG);
+	pr_info("ASV: CHIP_ID (0x10000004) reports %08x\n", chip_id);
+	exynos_asv->package_id = chip_id; /* Store PKG_ID */
+
+	mif_id = __raw_readl(MIF_ID_REG);
+	pr_info("ASV: MIF_ID (0x10000008) reports %08x (%d, %d)\n", mif_id,
+		(mif_id >> MIF_ORIG_SG_OFFSET) & MIF_ORIG_SG_MASK,
+		(mif_id >> MIF_MOD_SG_OFFSET) & MIF_MOD_SG_MASK);
 
 	/* If Speed group is fused then retrieve it from there */
-	if ((tmp >> FUSED_SG_OFFSET) & 0x1) {
-		exynos_orig_sp = (tmp >> ORIG_SG_OFFSET) & ORIG_SG_MASK;
-		exynos_mod_sp = (tmp >> MOD_SG_OFFSET) & MOD_SG_MASK;
+	if ((chip_id >> FUSED_SG_OFFSET) & 0x1) {
+		exynos_orig_sp = (chip_id >> ORIG_SG_OFFSET) & ORIG_SG_MASK;
+		exynos_mod_sp = (chip_id >> MOD_SG_OFFSET) & MOD_SG_MASK;
 		exynos_cal_asv = exynos_orig_sp - exynos_mod_sp;
 
 		/*
@@ -409,6 +417,9 @@ static int exynos5250_asv_init(void)
 
 		printk(KERN_INFO "EXYNOS5250: ORIG: %d MOD: %d RESULT: %d\n",
 			exynos_orig_sp, exynos_mod_sp, exynos_result_of_asv);
+
+		/* HACK: check lot ID just to get the printout */
+		exynos5250_check_lot_id(exynos_asv);
 
 		return 0;
 	}

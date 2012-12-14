@@ -1956,6 +1956,11 @@ netdev_tx_t ieee80211_subif_start_xmit(struct sk_buff *skb,
 		goto fail;
 	}
 
+	if (unlikely(!authorized && (cpu_to_be16(ethertype) ==
+				     sdata->control_port_protocol))) {
+		info_flags |= IEEE80211_TX_CTL_USE_MINRATE;
+	}
+
 	if (unlikely(!multicast && skb->sk &&
 		     skb_shinfo(skb)->tx_flags & SKBTX_WIFI_STATUS)) {
 		struct sk_buff *orig_skb = skb;

@@ -760,6 +760,8 @@ struct rtl8169_private {
 		} phy_action;
 	} *rtl_fw;
 #define RTL_FIRMWARE_UNKNOWN	ERR_PTR(-EAGAIN)
+
+	struct timer_list link_timer;
 };
 
 static int aspm_disable = 0;
@@ -5578,6 +5580,14 @@ out_unlock:
 	rtl_unlock_work(tp);
 }
 
+static void rtl_link_timer(unsigned long __opaque)
+{
+	struct rtl8169_private *tp = (struct rtl8169_private *)__opaque;
+
+	tp->link_ok(tp->mmio_addr);
+	mod_timer(&tp->link_timer, jiffies + HZ);
+}
+
 static int rtl8169_poll(struct napi_struct *napi, int budget)
 {
 	struct rtl8169_private *tp = container_of(napi, struct rtl8169_private, napi);
@@ -5660,6 +5670,7 @@ static int rtl8169_close(struct net_device *dev)
 	/* Update counters before going down */
 	rtl8169_update_counters(dev);
 
+	del_timer_sync(&tp->link_timer);
 	rtl_lock_work(tp);
 	clear_bit(RTL_FLAG_TASK_ENABLED, tp->wk.flags);
 
@@ -5745,6 +5756,12 @@ static int rtl_open(struct net_device *dev)
 	netif_start_queue(dev);
 
 	rtl_unlock_work(tp);
+
+	init_timer(&tp->link_timer);
+	tp->link_timer.expires = jiffies + 5 * HZ;
+	tp->link_timer.data = (unsigned long)(tp);
+	tp->link_timer.function = rtl_link_timer;
+	add_timer(&tp->link_timer);
 
 	tp->saved_wolopts = 0;
 	tp->runtime_suspended = false;
@@ -5834,6 +5851,7 @@ static int rtl8169_suspend(struct device *device)
 	tp->saved_wolopts = __rtl8169_get_wol(tp);
 	rtl_unlock_work(tp);
 
+	del_timer_sync(&tp->link_timer);
 	rtl8169_net_suspend(dev);
 
 	return 0;
@@ -5867,8 +5885,10 @@ static int rtl8169_resume(struct device *device)
 
 	rtl8169_init_phy(dev, tp);
 
-	if (netif_running(dev))
+	if (netif_running(dev)) {
 		__rtl8169_resume(dev);
+		mod_timer(&tp->link_timer, jiffies + 5 * HZ);
+	}
 
 	return 0;
 }

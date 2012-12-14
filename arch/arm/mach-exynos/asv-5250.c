@@ -36,12 +36,19 @@
 #define MOD_SG_OFFSET		21
 #define MOD_SG_MASK		0x7
 
+/* For MIF_ID_REG */
+#define MIF_ORIG_SG_OFFSET	26
+#define MIF_ORIG_SG_MASK	0x3
+#define MIF_MOD_SG_OFFSET	28
+#define MIF_MOD_SG_MASK		0x3
+
 #define DEFAULT_ASV_GROUP	1
 #define DEFAULT_MIF_ASV_GROUP	0
 
 #define ABB_MODE_BYPASS		255
 
 #define CHIP_ID_REG		(S5P_VA_CHIPID + 0x4)
+#define MIF_ID_REG		(S5P_VA_CHIPID + 0x8)
 #define LOT_ID_REG		(S5P_VA_CHIPID + 0x14)
 
 /* ASV choice table based on HPM and IDS values */

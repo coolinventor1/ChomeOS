@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAATH//+/w\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-12-18T16:40:48Z",
+      "side": 1,
+      "message": "If 0 is special (and this is unsigned) checking explicitly for 0 seems cleaner to me.\n\nIf this isn\u0027t allowed, should we print an error/warning in the logs here?  Does it imply a misconfiguration somewhere?",
+      "revId": "694d9c8f6225f8e5ed8d88ee7be50f37740fa705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

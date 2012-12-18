@@ -1291,6 +1291,8 @@ config ASYNC_RAID6_TEST
 
 source "samples/Kconfig"
 
+source "testcases/Kconfig"
+
 source "lib/Kconfig.kgdb"
 
 source "lib/Kconfig.kmemcheck"

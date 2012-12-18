@@ -1,0 +1,17 @@
+menuconfig TESTCASES
+	bool "Non-production test cases"
+	help
+	  This section should build modules for use only in autotest,
+	  and have no other purpose, or are potentially dangerous on
+	  a production system.
+
+if TESTCASES
+
+config TESTCASE_HELLO
+	tristate "Build 'hello world' loadable module"
+	depends on m
+	help
+	  This builds a simple "test-hello" module, designed to be used
+	  for basic evaluation of the module loading subsystem.
+
+endif # TESTCASES

@@ -36,6 +36,18 @@
 #include "exynos_drm_gem.h"
 #include "exynos_trace.h"
 
+enum exynos_drm_flip_desc_state {
+	EXYNOS_DRM_FLIP_UNALLOCATED = 0,
+	EXYNOS_DRM_FLIP_NEW,
+	EXYNOS_DRM_FLIP_RENDERED,
+};
+
+struct exynos_drm_flip_desc {
+	struct drm_framebuffer		*fb;
+	struct kds_resource_set		*kds;
+	enum exynos_drm_flip_desc_state	state;
+};
+
 /*
  * Exynos specific crtc structure.
  *
@@ -60,15 +72,14 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 	struct drm_framebuffer		*current_fb;
 	struct drm_framebuffer		*pending_fb;
-	struct drm_framebuffer		*pending_fb_extra;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 	struct kds_resource_set		*current_kds;
 	struct kds_resource_set		*pending_kds;
-	struct kds_resource_set		*pending_kds_extra;
-	struct kds_resource_set		*future_kds;
-	struct kds_resource_set		*future_kds_extra;
 #endif
+	struct exynos_drm_flip_desc	flip_desc[2];
+	unsigned int			head_idx;
+	unsigned int			tail_idx;
 	unsigned int			pipe;
 	unsigned int			dpms;
 	unsigned int			flip_in_flight;
@@ -359,11 +370,11 @@ static struct drm_crtc_helper_funcs exynos_crtc_helper_funcs = {
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_parameter)
 {
-	struct drm_framebuffer *prev_fb, *fb = callback_parameter;
-	struct drm_crtc *crtc =  to_exynos_fb(fb)->crtc;
+	struct exynos_drm_flip_desc *flip_desc = callback_parameter;
+	struct drm_framebuffer *fb = flip_desc->fb;
+	struct drm_crtc *crtc =  callback_extra_parameter;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_device *dev = crtc->dev;
-	struct kds_resource_set **pkds = callback_extra_parameter;
 	unsigned long flags;
 
 	/*
@@ -377,18 +388,17 @@ void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_para
 	 */
 
 	spin_lock_irqsave(&dev->event_lock, flags);
-	prev_fb = exynos_crtc->pending_fb;
-	if (unlikely(prev_fb)) {
-		exynos_crtc->pending_kds_extra = *pkds;
-		exynos_crtc->pending_fb_extra = fb;
+	if (likely(!exynos_crtc->pending_fb)) {
+		exynos_crtc->pending_kds = flip_desc->kds;
+		exynos_crtc->pending_fb = flip_desc->fb;
+		flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
+		exynos_crtc->tail_idx ^= 1;
 	} else {
-		exynos_crtc->pending_kds = *pkds;
-		exynos_crtc->pending_fb = fb;
+		flip_desc->state = EXYNOS_DRM_FLIP_RENDERED;
 	}
-	*pkds = NULL;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 
-	if (likely(!prev_fb)) {
+	if (likely(exynos_crtc->pending_fb == fb)) {
 		BUG_ON(atomic_read(&exynos_crtc->flip_pending));
 		exynos_drm_crtc_update(crtc, fb);
 		exynos_drm_crtc_apply(crtc);
@@ -417,12 +427,12 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct exynos_drm_private *dev_priv = dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_flip_desc *flip_desc;
 	unsigned long flags;
 	int ret;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
-	struct kds_resource_set **pkds;
 	struct drm_pending_vblank_event *event_to_send;
 #endif
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -456,10 +466,6 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		event_to_send = event;
 		exynos_crtc->event = NULL;
 	}
-	pkds = &exynos_crtc->future_kds;
-	if (*pkds)
-		pkds = &exynos_crtc->future_kds_extra;
-	*pkds = ERR_PTR(-EINVAL); /* Make it non-NULL */
 	exynos_crtc->flip_in_flight++;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 #endif
@@ -471,7 +477,9 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	mutex_unlock(&dev->struct_mutex);
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-	exynos_fb->crtc = crtc;
+	flip_desc = &exynos_crtc->flip_desc[exynos_crtc->head_idx];
+	flip_desc->fb = fb;
+	flip_desc->state = EXYNOS_DRM_FLIP_NEW;
 	if (gem_ob->base.export_dma_buf) {
 		struct dma_buf *buf = gem_ob->base.export_dma_buf;
 		unsigned long shared = 0UL;
@@ -488,8 +496,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		BUG_ON(exynos_fb->dma_buf !=  buf);
 
 		/* Waiting for the KDS resource*/
-		ret = kds_async_waitall(pkds, KDS_FLAG_LOCKED_WAIT,
-					&dev_priv->kds_cb, fb, pkds, 1,
+		ret = kds_async_waitall(&flip_desc->kds, KDS_FLAG_LOCKED_WAIT,
+					&dev_priv->kds_cb, flip_desc, crtc, 1,
 					&shared, &res_list);
 		if (ret) {
 			DRM_ERROR("kds_async_waitall failed: %d\n", ret);
@@ -502,8 +510,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		 */
 		if (event)
 			DRM_ERROR("flipping a non-kds buffer\n");
-		*pkds = NULL;
-		exynos_drm_kds_callback(fb, pkds);
+		flip_desc->kds = NULL;
+		exynos_drm_kds_callback(flip_desc, crtc);
 	}
 
 	if (event_to_send) {
@@ -514,13 +522,14 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 #endif
 
 	exynos_drm_fb_get(exynos_fb);
+	exynos_crtc->head_idx ^= 1;
 
 	trace_exynos_flip_request(exynos_crtc->pipe);
 
 	return 0;
 
 fail_kds:
-	*pkds = NULL;
+	flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
 	spin_lock_irqsave(&dev->event_lock, flags);
 	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
@@ -534,6 +543,7 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
 	struct drm_crtc *crtc = dev_priv->crtc[crtc_idx];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_flip_desc *flip_desc;
 	struct kds_resource_set *kds;
 	struct drm_framebuffer *fb, *pending_fb;
 	unsigned long flags;
@@ -547,6 +557,7 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	trace_exynos_flip_complete(crtc_idx);
 
 	spin_lock_irqsave(&drm_dev->event_lock, flags);
+	flip_desc = &exynos_crtc->flip_desc[exynos_crtc->tail_idx];
 	if (exynos_crtc->event) {
 		exynos_drm_crtc_flip_complete(exynos_crtc->event);
 		exynos_crtc->event = NULL;
@@ -555,11 +566,11 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	exynos_crtc->current_kds = exynos_crtc->pending_kds;
 	fb = exynos_crtc->current_fb;
 	exynos_crtc->current_fb = exynos_crtc->pending_fb;
-	if (unlikely(exynos_crtc->pending_fb_extra)) {
-		exynos_crtc->pending_fb = exynos_crtc->pending_fb_extra;
-		exynos_crtc->pending_kds = exynos_crtc->pending_kds_extra;
-		exynos_crtc->pending_fb_extra = NULL;
-		exynos_crtc->pending_kds_extra = NULL;
+	if (unlikely(flip_desc->state == EXYNOS_DRM_FLIP_RENDERED)) {
+		exynos_crtc->pending_fb = flip_desc->fb;
+		exynos_crtc->pending_kds = flip_desc->kds;
+		flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
+		exynos_crtc->tail_idx ^= 1;
 	} else {
 		exynos_crtc->pending_fb = NULL;
 		exynos_crtc->pending_kds = NULL;

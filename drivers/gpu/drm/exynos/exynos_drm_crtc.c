@@ -40,6 +40,7 @@ enum exynos_drm_flip_desc_state {
 	EXYNOS_DRM_FLIP_UNALLOCATED = 0,
 	EXYNOS_DRM_FLIP_NEW,
 	EXYNOS_DRM_FLIP_RENDERED,
+	EXYNOS_DRM_FLIP_PENDING,
 };
 
 struct exynos_drm_flip_desc {
@@ -55,7 +56,6 @@ struct exynos_drm_flip_desc {
  * @overlay: contain information common to display controller and hdmi and
  *	contents of this overlay object would be copied to sub driver size.
  * @current_fb: current fb that is being scanned out
- * @pending_fb: fb that will start scanout on next flip
  * @event: vblank event that is currently queued for flip
  * @pipe: a crtc index created at load() with a new crtc object creation
  *	and the crtc object would be set to private->crtc array
@@ -71,11 +71,9 @@ struct exynos_drm_crtc {
 	struct drm_crtc			drm_crtc;
 	struct exynos_drm_overlay	overlay;
 	struct drm_framebuffer		*current_fb;
-	struct drm_framebuffer		*pending_fb;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 	struct kds_resource_set		*current_kds;
-	struct kds_resource_set		*pending_kds;
 #endif
 	struct exynos_drm_flip_desc	flip_desc[2];
 	unsigned int			head_idx;
@@ -371,10 +369,10 @@ static struct drm_crtc_helper_funcs exynos_crtc_helper_funcs = {
 void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_parameter)
 {
 	struct exynos_drm_flip_desc *flip_desc = callback_parameter;
-	struct drm_framebuffer *fb = flip_desc->fb;
 	struct drm_crtc *crtc =  callback_extra_parameter;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_device *dev = crtc->dev;
+	unsigned int tail_idx, my_idx;
 	unsigned long flags;
 
 	/*
@@ -387,20 +385,19 @@ void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_para
 	 * apply it on the next vblank.
 	 */
 
+	my_idx = flip_desc - &exynos_crtc->flip_desc[0];
+
 	spin_lock_irqsave(&dev->event_lock, flags);
-	if (likely(!exynos_crtc->pending_fb)) {
-		exynos_crtc->pending_kds = flip_desc->kds;
-		exynos_crtc->pending_fb = flip_desc->fb;
-		flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
-		exynos_crtc->tail_idx ^= 1;
-	} else {
+	tail_idx = exynos_crtc->tail_idx;
+	if (likely(tail_idx == my_idx))
+		flip_desc->state = EXYNOS_DRM_FLIP_PENDING;
+	else
 		flip_desc->state = EXYNOS_DRM_FLIP_RENDERED;
-	}
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 
-	if (likely(exynos_crtc->pending_fb == fb)) {
+	if (likely(tail_idx == my_idx)) {
 		BUG_ON(atomic_read(&exynos_crtc->flip_pending));
-		exynos_drm_crtc_update(crtc, fb);
+		exynos_drm_crtc_update(crtc, flip_desc->fb);
 		exynos_drm_crtc_apply(crtc);
 		atomic_set(&exynos_crtc->flip_pending, 1);
 	}
@@ -545,7 +542,7 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct exynos_drm_flip_desc *flip_desc;
 	struct kds_resource_set *kds;
-	struct drm_framebuffer *fb, *pending_fb;
+	struct drm_framebuffer *fb, *pending_fb = NULL;
 	unsigned long flags;
 
 	/* set wait vsync wake up queue. */
@@ -558,24 +555,21 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 
 	spin_lock_irqsave(&drm_dev->event_lock, flags);
 	flip_desc = &exynos_crtc->flip_desc[exynos_crtc->tail_idx];
+	exynos_crtc->tail_idx ^= 1;
 	if (exynos_crtc->event) {
 		exynos_drm_crtc_flip_complete(exynos_crtc->event);
 		exynos_crtc->event = NULL;
 	}
 	kds = exynos_crtc->current_kds;
-	exynos_crtc->current_kds = exynos_crtc->pending_kds;
+	exynos_crtc->current_kds = flip_desc->kds;
 	fb = exynos_crtc->current_fb;
-	exynos_crtc->current_fb = exynos_crtc->pending_fb;
+	exynos_crtc->current_fb = flip_desc->fb;
+	flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
+	flip_desc = &exynos_crtc->flip_desc[exynos_crtc->tail_idx];
 	if (unlikely(flip_desc->state == EXYNOS_DRM_FLIP_RENDERED)) {
-		exynos_crtc->pending_fb = flip_desc->fb;
-		exynos_crtc->pending_kds = flip_desc->kds;
-		flip_desc->state = EXYNOS_DRM_FLIP_UNALLOCATED;
-		exynos_crtc->tail_idx ^= 1;
-	} else {
-		exynos_crtc->pending_fb = NULL;
-		exynos_crtc->pending_kds = NULL;
+		flip_desc->state = EXYNOS_DRM_FLIP_PENDING;
+		pending_fb = flip_desc->fb;
 	}
-	pending_fb = exynos_crtc->pending_fb;
 	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 

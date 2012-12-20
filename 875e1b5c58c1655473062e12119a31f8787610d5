@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAATn///vM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-12-20T00:26:50Z",
+      "side": 1,
+      "message": "CHROMIUM: drm: ...",
+      "revId": "875e1b5c58c1655473062e12119a31f8787610d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAATn///vU\u003d",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-12-20T00:26:50Z",
+      "side": 1,
+      "message": "Nit: The other DRN_ENUM_NAME have one-line of white-space above.",
+      "revId": "875e1b5c58c1655473062e12119a31f8787610d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

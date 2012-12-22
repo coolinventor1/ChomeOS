@@ -357,6 +357,25 @@
 		// i2c4 hsic hub @0x8, eeprom @0x50, batt @0xb
 	};
 
+	battery-system {
+		compatible = "google,battery-system";
+		google,polling-interval-ms = <30000>;
+		google,polling-mode = "always";
+		google,voltage-drop-ms = <30000>;
+		google,voltage-drop-uv = <100000>;
+		google.fullbattery-uv = <42000000>;
+		google,battery-present = "fuel-guage";
+		google,regulators = <&VBAT>;
+		google,fuel_guage = <&battery>;
+		google,temperature-high = <60000>;
+		google,temperature-high-recovery = <40000>;
+		google,temperature-low = <0>;
+		google,temperature-low-recovery = <5000>;
+		google,battery-knows-temperature;
+		google,battery-knows-online;
+		google,assume-online;
+	};
+
 	i2c@12CB0000 {
 		samsung,i2c-sda-delay = <100>;
 		samsung,i2c-max-bus-freq = <66000>;

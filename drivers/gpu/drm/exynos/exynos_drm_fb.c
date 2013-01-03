@@ -37,22 +37,15 @@
 #include "exynos_drm_crtc.h"
 
 /* Helper functions to push things in/out of the iommu. */
-static int exynos_drm_fb_map(struct exynos_drm_fb *exynos_fb)
+static int exynos_drm_fb_gem_map(struct exynos_drm_gem_obj *exynos_gem_obj)
 {
-	struct exynos_drm_gem_obj *gem_ob = exynos_fb->exynos_gem_obj[0];
-	struct drm_gem_object *obj = &gem_ob->base;
-	struct exynos_drm_gem_buf *buf;
+	struct drm_gem_object *drm_gem_object = &exynos_gem_obj->base;
+	struct exynos_drm_gem_buf *buf = exynos_gem_obj->buffer;
 	int ret;
 
-	buf = exynos_drm_fb_buffer(exynos_fb, 0);
-	if (!buf) {
-		DRM_ERROR("buffer is null\n");
-		return -ENOMEM;
-	}
+	drm_gem_object_reference(drm_gem_object);
 
-	drm_gem_object_reference(obj);
-
-	ret = dma_map_sg(obj->dev->dev,
+	ret = dma_map_sg(drm_gem_object->dev->dev,
 			 buf->sgt->sgl,
 			 buf->sgt->orig_nents,
 			 DMA_BIDIRECTIONAL);
@@ -66,15 +59,10 @@ static int exynos_drm_fb_map(struct exynos_drm_fb *exynos_fb)
 	return 0;
 }
 
-static void exynos_drm_fb_unmap(struct exynos_drm_fb *exynos_fb)
+static void exynos_drm_fb_gem_unmap(struct exynos_drm_gem_obj *exynos_gem_obj)
 {
-	struct exynos_drm_gem_obj *gem_ob = exynos_fb->exynos_gem_obj[0];
-	struct drm_gem_object *obj = &gem_ob->base;
-	struct exynos_drm_gem_buf *buf;
-
-	buf = exynos_drm_fb_buffer(exynos_fb, 0);
-	if (!buf)
-		return;
+	struct drm_gem_object *drm_gem_object = &exynos_gem_obj->base;
+	struct exynos_drm_gem_buf *buf = exynos_gem_obj->buffer;
 
 	if (!buf->dma_addr)
 		return;
@@ -82,12 +70,12 @@ static void exynos_drm_fb_unmap(struct exynos_drm_fb *exynos_fb)
 	buf->dma_addr = 0;
 
 	/* Unmap the SGT to remove the IOMMU mapping created for this buffer */
-	dma_unmap_sg(obj->dev->dev,
+	dma_unmap_sg(drm_gem_object->dev->dev,
 		     buf->sgt->sgl,
 		     buf->sgt->orig_nents,
 		     DMA_BIDIRECTIONAL);
 
-	drm_gem_object_unreference_unlocked(obj);
+	drm_gem_object_unreference_unlocked(drm_gem_object);
 }
 
 void exynos_drm_fb_release(struct kref *kref)
@@ -116,15 +104,15 @@ static void exynos_drm_fb_release_work_fn(struct work_struct *work)
 
 	drm_framebuffer_cleanup(fb);
 
-	exynos_drm_fb_unmap(exynos_fb);
-
 	nr = exynos_drm_format_num_buffers(fb->pixel_format);
 
 	for (i = 0; i < nr; i++) {
-		struct drm_gem_object *obj;
+		struct exynos_drm_gem_obj *exynos_gem_obj =
+				exynos_fb->exynos_gem_obj[i];
+		struct drm_gem_object *drm_gem_object = &exynos_gem_obj->base;
 
-		obj = &exynos_fb->exynos_gem_obj[i]->base;
-		drm_gem_object_unreference_unlocked(obj);
+		exynos_drm_fb_gem_unmap(exynos_gem_obj);
+		drm_gem_object_unreference_unlocked(drm_gem_object);
 	}
 
 	kfree(exynos_fb);
@@ -199,8 +187,9 @@ static struct drm_framebuffer *
 exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 		      struct drm_mode_fb_cmd2 *mode_cmd)
 {
-	struct drm_gem_object *obj;
+	struct drm_gem_object *drm_gem_object;
 	struct exynos_drm_fb *exynos_fb;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
 	int i, nr, ret = 0;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -211,35 +200,38 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 
 	nr = exynos_drm_format_num_buffers(mode_cmd->pixel_format);
 	for (i = 0; i < nr; i++) {
-		obj = drm_gem_object_lookup(dev, file_priv,
+		drm_gem_object = drm_gem_object_lookup(dev, file_priv,
 				mode_cmd->handles[i]);
-		if (!obj) {
+		if (!drm_gem_object) {
 			DRM_ERROR("failed to lookup gem object\n");
 			ret = -ENOENT;
 			goto err_lookup;
+		}
+		exynos_gem_obj = to_exynos_gem_obj(drm_gem_object);
+
+		ret = exynos_drm_fb_gem_map(exynos_gem_obj);
+		if (ret) {
+			DRM_ERROR("Failed to map gem object\n");
+			goto err_map;
 		}
 
 		/*
 		 * We keep the reference which came from drm_gem_object_lookup.
 		 * It is used to ensure the bo's lifetime is >= the framebuffer.
 		 */
-
-		exynos_fb->exynos_gem_obj[i] = to_exynos_gem_obj(obj);
-	}
-
-	if (exynos_drm_fb_map(exynos_fb)) {
-		DRM_ERROR("Failed to map gem object\n");
-		ret = -ENOMEM;
-		goto err_map;
+		exynos_fb->exynos_gem_obj[i] = exynos_gem_obj;
 	}
 
 	return &exynos_fb->fb;
 
 err_map:
+	drm_gem_object_unreference_unlocked(drm_gem_object);
 err_lookup:
 	while (--i >= 0) {
-		obj = &exynos_fb->exynos_gem_obj[i]->base;
-		drm_gem_object_unreference_unlocked(obj);
+		exynos_gem_obj = exynos_fb->exynos_gem_obj[i];
+		exynos_drm_fb_gem_unmap(exynos_gem_obj);
+		drm_gem_object = &exynos_gem_obj->base;
+		drm_gem_object_unreference_unlocked(drm_gem_object);
 	}
 	kfree(exynos_fb);
 	return ERR_PTR(ret);

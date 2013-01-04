@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//+j0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-01-04T23:58:43Z",
+      "side": 1,
+      "message": "I think that instead of making it a gem_map, we should instead loop in here, mapping all the required gem objects. Same with unmap.",
+      "revId": "a57e1195da80450d779f563be42ec6ad57557af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

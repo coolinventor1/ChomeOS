@@ -43,8 +43,6 @@ static int exynos_drm_fb_gem_map(struct exynos_drm_gem_obj *exynos_gem_obj)
 	struct exynos_drm_gem_buf *buf = exynos_gem_obj->buffer;
 	int ret;
 
-	drm_gem_object_reference(drm_gem_object);
-
 	ret = dma_map_sg(drm_gem_object->dev->dev,
 			 buf->sgt->sgl,
 			 buf->sgt->orig_nents,
@@ -74,8 +72,6 @@ static void exynos_drm_fb_gem_unmap(struct exynos_drm_gem_obj *exynos_gem_obj)
 		     buf->sgt->sgl,
 		     buf->sgt->orig_nents,
 		     DMA_BIDIRECTIONAL);
-
-	drm_gem_object_unreference_unlocked(drm_gem_object);
 }
 
 void exynos_drm_fb_release(struct kref *kref)

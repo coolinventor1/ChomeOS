@@ -1739,7 +1739,6 @@ int vb2_expbuf(struct vb2_queue *q, struct v4l2_exportbuffer *eb)
 {
 	struct vb2_buffer *vb = NULL;
 	struct vb2_plane *vb_plane;
-	unsigned int buffer, plane;
 	int ret;
 	struct dma_buf *dbuf;
 
@@ -1758,35 +1757,32 @@ int vb2_expbuf(struct vb2_queue *q, struct v4l2_exportbuffer *eb)
 		return -EINVAL;
 	}
 
-	/*
-	 * Find the plane corresponding to the offset passed by userspace.
-	 */
-	ret = __find_plane_by_offset(q, eb->mem_offset, &buffer, &plane);
-	if (ret) {
-		dprintk(1, "invalid offset %u\n", eb->mem_offset);
-		return ret;
+	vb = q->bufs[eb->index];
+
+	if (eb->plane >= vb->num_planes) {
+		dprintk(1, "buffer plane out of range\n");
+		return -EINVAL;
 	}
 
-	vb = q->bufs[buffer];
-	vb_plane = &vb->planes[plane];
+	vb_plane = &vb->planes[eb->plane];
 
 	dbuf = call_memop(q, get_dmabuf, vb_plane->mem_priv);
 	if (IS_ERR_OR_NULL(dbuf)) {
 		dprintk(1, "Failed to export buffer %d, plane %d\n",
-			buffer, plane);
+			eb->index, eb->plane);
 		return -EINVAL;
 	}
 
 	ret = dma_buf_fd(dbuf, eb->flags);
 	if (ret < 0) {
 		dprintk(3, "buffer %d, plane %d failed to export (%d)\n",
-			buffer, plane, ret);
+			eb->index, eb->plane, ret);
 		dma_buf_put(dbuf);
 		return ret;
 	}
 
 	dprintk(3, "buffer %d, plane %d exported as %d descriptor\n",
-		buffer, plane, ret);
+		eb->index, eb->plane, ret);
 	eb->fd = ret;
 
 	return 0;

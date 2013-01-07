@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//9/0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-07T19:21:41Z",
+      "side": 1,
+      "message": "The bulk of this patch is just the local variable name change. If you really want to change the name (I suggest not changing the name since obj is used consistently), please do so in a separate change.\n\n\"One change per change.\"",
+      "revId": "a49fc0dc10a56569f38448f0552b3b250b5ab39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

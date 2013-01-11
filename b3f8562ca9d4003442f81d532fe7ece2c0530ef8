@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAVH//69Y\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "no need to quote $# here",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//69w\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 3
@@ -13,6 +30,143 @@
       "writtenOn": "2013-01-11T02:53:49Z",
       "side": 1,
       "message": "Not sure if the parentheses are being used correctly.",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//68g\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "the logic would be:\n\nif ! emerge-${board} chromeos-kernel |\u0026 tee \"${LOG_FILE}\" || \\\n   (grep -q \"Failed to emerge\" \"${LOG_FILE}\" \u0026\u0026 \\\n    ! egrep -q \"smatch found [0-9]+ unknown errors\" \"${LOG_FILE}\")\nthen\n\nbut it seems like you\u0027re attempting to compensate for the pipeline swallowing the exit status.  instead, do:\n\n emerge-${board} chromeos-kernel |\u0026 tee \"${LOG_FILE}\"\n local pipestatus\u003d${PIPESTATUS[*]}\n if [[ ${pipestatus// } -ne 0 ]]; then",
+      "parentUuid": "AAAAVH//69w\u003d",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//69I\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "hmm, you could delete this line ...",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//69E\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "... change this line to ...\n\n done \u003c \"${log_file}\"",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//688\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "... and change this to:\n\n done \u003e \"${NEW_ERRORS_FILE}\"",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//680\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "BOARDS_NO_SPACES\u003d$(printf -- -%s \"${BOARDS[@]}\")",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//684\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "if it\u0027s just a merged log file, why both including the board names ?  you could just do:\n\n NEW_ERRORS_FILE_FINAL\u003d\"smatch_new_errors.log\"\n\notherwise, use:\n\n NEW_ERRORS_FILE_FINAL\u003d\"smatch_new_errors${BOARDS_NO_SPACES}.log\"",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//68w\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "mv \"${NEW_ERRORS_FILE}\" \"${NEW_ERRORS_FILE_FINAL}\" || exit",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//68o\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-11T03:21:17Z",
+      "side": 1,
+      "message": "echo \"Done building kernel for these boards: ${BOARDS[*]}\"",
       "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

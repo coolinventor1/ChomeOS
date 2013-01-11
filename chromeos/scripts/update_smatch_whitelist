@@ -1,0 +1,75 @@
+#! /bin/sh
+#
+# Copyright (c) 2013 The Chromium OS Authors. All rights reserved.
+# Distributed under the terms of the GNU General Public License v2
+
+# Print help if no args provided.
+if [[ "$#" = 0 ]]; then
+	name=$(basename $0)
+	echo "USAGE: ./${name} [list of boards]"
+	echo "  e.g. ./${name} x86-generic amd64-generic daisy"
+	echo "  This command will build kernel for the following boards:"
+	echo "    - x86-generic"
+	echo "    - amd64-generic"
+	echo "    - daisy"
+	echo "  It will then generate a file containing all smatch errors not"
+	echo "  already in the known errors whitelist.  Duplicates will be"
+	echo "  listed only once."
+	echo
+	exit
+fi
+
+# Put board name arguments into a list.
+BOARDS=""
+SKIPPED_BOARDS=""
+while [[ -n "$1" ]]; do
+	board=$1
+	# If kernel is not cros-workon'd, then skip this board.
+	if echo $(cros_workon-${board} list) | fgrep -q chromeos-kernel; then
+		BOARDS="${BOARDS} ${board}"
+	else
+		SKIPPED_BOARDS="${SKIPPED_BOARDS} ${board}"
+	fi
+	shift
+done
+
+export FEATURES=test
+export USE="smatch ignore_test_errors"
+LOG_FILES=""
+for board in ${BOARDS}; do
+	LOG_FILE=/tmp/${board}-kernel-$(date +%F%T | sed "s/:\|-//g").log
+	if ! emerge-${board} chromeos-kernel |& tee "${LOG_FILE}"; then
+		echo "Error building kernel for ${board}"
+		exit
+	fi
+
+	grep "Non-whitelisted error found:" "${LOG_FILE}" | \
+		grep -o "kernel/files.*" | sort > "${LOG_FILE}.new_errors"
+	LOG_FILES="${LOG_FILES} ${LOG_FILE}.new_errors"
+done
+
+# Create a new log file to contain all errors, and make sure it doesn't already
+# exist.  For each board's new errors, add to this log file the errors that
+# haven't already been added.  This creates the union of all new errors.
+NEW_ERRORS_FILE=/tmp/smatch_new_errors-$(date +%F%T | sed "s/:\|-//g").log
+[[ -e ${NEW_ERRORS_FILE} ]] && rm ${NEW_ERRORS_FILE}
+touch ${NEW_ERRORS_FILE}
+for log_file in ${LOG_FILES}; do
+	while read line; do
+		fgrep -q "${line}" "${NEW_ERRORS_FILE}" && continue
+		echo "${line}" >> "${NEW_ERRORS_FILE}" || exit
+	done < "${log_file}"
+	rm "${log_file}"
+done
+
+# Rename the new errors file to reflect the new boards, and move it to the
+# current working directory.
+BOARDS_NO_SPACES=$(echo ${BOARDS} | sed "s/ /-/g")
+NEW_ERRORS_FILE_FINAL=smatch_new_errors-${BOARDS_NO_SPACES}.log
+mv ${NEW_ERRORS_FILE} ${NEW_ERRORS_FILE_FINAL} || exit
+
+echo "*****************************************************"
+echo "Done building kernel for these boards:" ${BOARDS}
+[[ -n ${SKIPPED_BOARDS} ]] && \
+	echo "Skipped building kernel for these boards:" ${SKIPPED_BOARDS}
+echo "New smatch errors are in ${NEW_ERRORS_FILE_FINAL}"

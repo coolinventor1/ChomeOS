@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7CU\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7LU\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7LQ\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "if [[ $# -eq 0 ]]; then",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7CY\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7LQ\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7Cc\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7LI\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7K8\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "BOARDS\u003d()",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7CQ\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7K8\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7CM\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7K4\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7LM\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "while [[ $# -gt 0 ]]; do",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7CE\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7LM\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7CA\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7LA\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7K0\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "BOARDS+\u003d( \"${board}\" )",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7B4\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7K0\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7B0\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7Kw\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7KI\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "declare here a new func like:\n\ndatestamp() {\n  date +%Y%m%d%H%M%S\n}",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7Bg\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7KI\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7BE\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7KU\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7Ks\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "for board in \"${BOARDS[@]}\"; do",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7A4\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7Ks\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7Aw\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7Kk\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7KY\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -234,6 +468,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "echo \"Error building kernel for ${board}\" \u003e\u00262",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7As\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7KY\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7Ao\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7Kc\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7KQ\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -268,6 +538,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "LOG_FILES+\u003d( \"${LOG_FILE}.new_errors\" )\n\nrm -f \"${LOG_FILE}\"",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6/s\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7KQ\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6/k\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7KE\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7J8\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -302,6 +608,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "delete this",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6/Y\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7J8\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6/U\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7J4\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7J0\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -336,6 +678,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "for log_file in \"${LOG_FILES[@]}\"; do",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6/E\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7J0\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6+k\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7Js\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7Jg\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -370,6 +748,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "done \u003c \"${log_file}\" \u003e\u003e \"${NEW_ERRORS_FILE}\"",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6+g\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done.  Will the \u003e\u003e \"${NEW_ERRORS_FILE}\" be done line-by-line?",
+      "parentUuid": "AAAAVH//7Jg\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6+Y\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "We decided to have a universal whitelist to keep things simpler.\n\nThe file that\u0027s created is only a temporary file.  The developer still has to paste its contents into the universal whitelist.",
+      "parentUuid": "AAAAVH//7JU\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7JQ\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -410,6 +824,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6+U\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//7JQ\u003d",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7JM\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 1
@@ -421,6 +853,24 @@
       "writtenOn": "2013-01-11T02:17:50Z",
       "side": 1,
       "message": "echo \"Skipped building kernel for these boards:\" ${SKIPPED_BOARDS[*]}",
+      "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6+M\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:52:40Z",
+      "side": 1,
+      "message": "Done. Can it be inside the parentheses?",
+      "parentUuid": "AAAAVH//7JM\u003d",
       "revId": "5a26fa4fa7028c42826edb9150642ef2693c42f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

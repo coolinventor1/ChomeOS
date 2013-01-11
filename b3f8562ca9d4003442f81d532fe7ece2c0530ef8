@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//69w\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T02:53:49Z",
+      "side": 1,
+      "message": "Not sure if the parentheses are being used correctly.",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

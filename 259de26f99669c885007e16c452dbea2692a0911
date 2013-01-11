@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6Uk\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T22:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//6VA\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//6U4\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2013-01-11T22:13:14Z",
       "side": 1,
       "message": "you don\u0027t need these greps anymore.  just do:\n\n if [[ ${pipestatus// } -ne 0 ]]; then\n   echo \"Error building kernel for ${board}\" \u003e\u00262\n   exit 1\n fi",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6Ug\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T22:18:08Z",
+      "side": 1,
+      "message": "Wouldn\u0027t the script exit prematurely if the only errors were smatch errors?",
+      "parentUuid": "AAAAVH//6U4\u003d",
       "revId": "259de26f99669c885007e16c452dbea2692a0911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

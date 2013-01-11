@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//6iU\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T19:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//68g\u003d",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//69I\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 3
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "What if the file already exists?  Will the next 2 changes you proposed overwrite the contents even from the first iteration of the inner while loop?",
       "parentUuid": "AAAAVH//69I\u003d",
+      "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//6iw\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-11T19:18:51Z",
+      "side": 1,
+      "message": "Actually, the file should not exist since it has a datestamp... but in the off chance that it does...",
+      "parentUuid": "AAAAVH//6no\u003d",
       "revId": "b3f8562ca9d4003442f81d532fe7ece2c0530ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

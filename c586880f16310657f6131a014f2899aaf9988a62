@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//7Sk\u003d",
+        "filename": "arch/x86/kernel/test_nx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-01-11T00:34:20Z",
+      "side": 1,
+      "message": "It will get past this point -- it doesn\u0027t return until the end. It\u0027s set up to fail if the unsafe kernel configurations are chosen for this memory region.",
+      "parentUuid": "AAAAVH//7YI\u003d",
+      "revId": "c586880f16310657f6131a014f2899aaf9988a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//7X8\u003d",
         "filename": "arch/x86/kernel/test_nx.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-01-10T23:00:47Z",
       "side": 1,
       "message": "Same thing here. This test is a module. It will only run when the module is loaded. I don\u0027t see any reason to make this conditional on an additional CONFIG_DEBUG option.",
+      "revId": "c586880f16310657f6131a014f2899aaf9988a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//7Sg\u003d",
+        "filename": "arch/x86/kernel/test_nx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-01-11T00:34:20Z",
+      "side": 1,
+      "message": "They\u0027re both separate build-time features of how to mark up the kernel memory. I could adjust these to include the pr_err but also run the check too, but it should always fail.",
+      "parentUuid": "AAAAVH//7X8\u003d",
       "revId": "c586880f16310657f6131a014f2899aaf9988a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

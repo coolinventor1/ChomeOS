@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//4l4\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-15T23:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//4yI\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//6U4\u003d",
         "filename": "chromeos/scripts/update_smatch_whitelist",
         "patchSetId": 7
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "ok, that makes sense.  after you update the ${FEATURES} above, you can drop the grep here.",
       "parentUuid": "AAAAVH//40M\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//4l8\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-15T23:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//4yQ\u003d",
       "revId": "259de26f99669c885007e16c452dbea2692a0911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

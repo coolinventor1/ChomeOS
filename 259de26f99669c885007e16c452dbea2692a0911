@@ -69,6 +69,24 @@
       "revId": "259de26f99669c885007e16c452dbea2692a0911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//5JA\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-15T03:18:28Z",
+      "side": 1,
+      "message": "i don\u0027t know what you mean.  the only time \u0027unknown errors\u0027 is shown is when die is called.  since pipestatus will never be 0 in that case, that leaves one scenario: a build fails unrelated to smatch errors.  i think aborting the kernel build in that scenario is the correct thing to do.\n\nhence, the could should simply be:\n\n if [[ ${pipestatus// } -ne 0 ]]; then\n     echo \"...\"\n     exit 1\n fi",
+      "parentUuid": "AAAAVH//6Ug\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

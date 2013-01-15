@@ -87,6 +87,24 @@
       "revId": "259de26f99669c885007e16c452dbea2692a0911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//5Ic\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-15T03:22:45Z",
+      "side": 1,
+      "message": "So you\u0027re saying... the die() function terminates with zero rather than nonzero?",
+      "parentUuid": "AAAAVH//5JA\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

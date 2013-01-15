@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//4kk\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-15T23:56:04Z",
+      "side": 1,
+      "message": "use \u003d\u003d rather than \u003d\n\nyou might want to check for -h too\n\nif [[ $# -eq 0 || $1 \u003d\u003d \"--help\" || $1 \u003d\u003d \"-h\" ]]; then",
+      "revId": "a99d036bbe6a7929217ec06efe7b4e70ca51076b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//4ko\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-15T23:56:04Z",
+      "side": 1,
+      "message": "please quote and use math:\n\n if [[ $(wc -l \u003c \"${NEW_ERRORS_FILE}\") -ne 0 ]]; then",
+      "revId": "a99d036bbe6a7929217ec06efe7b4e70ca51076b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

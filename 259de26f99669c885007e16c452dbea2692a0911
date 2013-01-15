@@ -123,6 +123,24 @@
       "revId": "259de26f99669c885007e16c452dbea2692a0911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//40M\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-15T19:11:38Z",
+      "side": 1,
+      "message": "But we don\u0027t want this code to abort.  If the build failed due to unknown smatch errors, we want it to continue.  That way we can add unknown smatch errors to the whitelist.  For any other build failure, the code should abort and exit.\n\nThe multiple layers of logic is getting hard to follow... so I\u0027m not 100% confident about what I just wrote. :)",
+      "parentUuid": "AAAAVH//5IU\u003d",
+      "revId": "259de26f99669c885007e16c452dbea2692a0911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

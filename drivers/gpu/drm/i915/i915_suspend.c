@@ -887,7 +887,7 @@ int i915_restore_state(struct drm_device *dev)
 	}
 
 	if (INTEL_INFO(dev)->gen >= 6) {
-		gen6_enable_rps(dev_priv);
+		gen6_enable_rps(dev);
 		gen6_update_ring_freq(dev_priv);
 	}
 

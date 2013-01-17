@@ -16,6 +16,24 @@
       "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//3Mo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-17T14:44:28Z",
+      "side": 1,
+      "message": "I think the proper solution is to show all of the frames. It\u0027s possible to do that with this queue.",
+      "parentUuid": "AAAAVH//3dw\u003d",
+      "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

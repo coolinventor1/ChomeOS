@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//3Do\u003d",
+        "filename": "drivers/media/video/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-17T18:25:09Z",
+      "side": 1,
+      "message": "white-space\n\nWhy so much space between \"if (\" and \"clear_user\".",
+      "revId": "d7ed745ba6716ad79bc364205c4edce158e09663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

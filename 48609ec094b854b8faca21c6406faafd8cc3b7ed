@@ -34,6 +34,24 @@
       "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//3FM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-01-17T18:03:05Z",
+      "side": 1,
+      "message": "We should think about what is going to make the least jitter. If you show all the frames, and if you\u0027re rendering at 60 fps, then you will have a higher latency until you miss one. If instead you drop the older frame, you can catch up right away. I\u0027m not sure what\u0027s better, but my intuition says catching up right away is.\n\nI guess that might not be an issue until we reach the mystical land of 60-fps-everywhere, though.",
+      "parentUuid": "AAAAVH//3Mo\u003d",
+      "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

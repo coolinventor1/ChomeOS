@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//24E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-01-17T19:41:36Z",
+      "side": 1,
+      "message": "opened chromium-os:37994 to track the CQ bug",
+      "parentUuid": "AAAAVH//24U\u003d",
+      "revId": "d7ed745ba6716ad79bc364205c4edce158e09663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//3Do\u003d",
         "filename": "drivers/media/video/uvc/uvc_v4l2.c",
         "patchSetId": 2

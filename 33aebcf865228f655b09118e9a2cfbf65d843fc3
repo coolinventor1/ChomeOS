@@ -34,6 +34,24 @@
       "revId": "33aebcf865228f655b09118e9a2cfbf65d843fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//2ts\u003d",
+        "filename": "drivers/gpu/drm/drm_info.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-17T21:33:27Z",
+      "side": 1,
+      "message": "But at that time, the upstream patch didn\u0027t exist.  It was added in Oct 2012:\nhttp://git.kernel.org/?p\u003dlinux/kernel/git/torvalds/linux.git;a\u003dpatch;h\u003d7b8505300525d7e802ecf52ae160bc63f4ba28d7",
+      "parentUuid": "AAAAVH//2t4\u003d",
+      "revId": "33aebcf865228f655b09118e9a2cfbf65d843fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

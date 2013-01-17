@@ -16,6 +16,24 @@
       "revId": "33aebcf865228f655b09118e9a2cfbf65d843fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//2t4\u003d",
+        "filename": "drivers/gpu/drm/drm_info.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-01-17T21:30:31Z",
+      "side": 1,
+      "message": "Please see https://gerrit.chromium.org/gerrit/#/c/32839/1/drivers/gpu/drm/drm_info.c for why this isn\u0027t the proper fix",
+      "parentUuid": "AAAAVH//2uE\u003d",
+      "revId": "33aebcf865228f655b09118e9a2cfbf65d843fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

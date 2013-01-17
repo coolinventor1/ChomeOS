@@ -34,6 +34,24 @@
       "revId": "9d1212468eba106256ebc6669e24a124ad067aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//3CM\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-17T18:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//3Vk\u003d",
+      "revId": "9d1212468eba106256ebc6669e24a124ad067aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

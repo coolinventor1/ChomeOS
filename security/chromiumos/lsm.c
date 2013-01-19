@@ -83,6 +83,7 @@ static void report_load_module(struct path *path, char *operation)
 
 static int module_locking = 1;
 static struct dentry *locked_root;
+static DEFINE_SPINLOCK(locked_root_spinlock);
 
 #ifdef CONFIG_SYSCTL
 static int zero;
@@ -170,11 +171,13 @@ static int chromiumos_security_load_module(struct file *file)
 	module_root = file->f_vfsmnt->mnt_root;
 
 	/* First loaded module defines the root for all others. */
+	spin_lock(&locked_root_spinlock);
 	if (!locked_root) {
 		locked_root = dget(module_root);
 		report_load_module(&file->f_path, "locked");
 		check_locking_enforcement();
 	}
+	spin_unlock(&locked_root_spinlock);
 
 	if (module_root != locked_root) {
 		if (unlikely(!module_locking)) {

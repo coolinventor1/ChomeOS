@@ -60,7 +60,7 @@
 			interrupt-parent = <&wakeup_eint>;
 			interrupts = <26 0>;
 			wakeup-source;
-			reg = <0x9>;
+			reg = <0x66>;
 
 			max77686,buck_ramp_delay = <1>;		/* default */
 			max77686,enable-low-jitter;

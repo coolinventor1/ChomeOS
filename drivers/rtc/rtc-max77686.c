@@ -389,6 +389,7 @@ static int max77686_rtc_alarm_irq_enable(struct device *dev,
 	return ret;
 }
 
+#if 0
 static irqreturn_t max77686_rtc_alarm_irq(int irq, void *data)
 {
 	struct max77686_rtc_info *info = data;
@@ -399,6 +400,7 @@ static irqreturn_t max77686_rtc_alarm_irq(int irq, void *data)
 
 	return IRQ_HANDLED;
 }
+#endif
 
 static const struct rtc_class_ops max77686_rtc_ops = {
 	.read_time = max77686_rtc_read_time,
@@ -469,6 +471,7 @@ static int __devinit max77686_rtc_probe(struct platform_device *pdev)
 		goto err_rtc;
 	}
 
+#if 0
 	ret = request_threaded_irq(info->virq, NULL, max77686_rtc_alarm_irq, 0,
 			"rtc-alarm0", info);
 	if (ret < 0) {
@@ -476,6 +479,7 @@ static int __devinit max77686_rtc_probe(struct platform_device *pdev)
 			info->virq, ret);
 		goto err_rtc;
 	}
+#endif
 
 	return 0;
 err_rtc:

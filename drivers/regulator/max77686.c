@@ -221,7 +221,7 @@ static int max77686_vreg_is_enabled(struct regulator_dev *rdev)
 	if (ret)
 		return ret;
 
-	return (val & mask) == pattern;
+	return 1; //(val & mask) == pattern;
 }
 
 static int max77686_vreg_enable(struct regulator_dev *rdev)
@@ -250,6 +250,7 @@ static int max77686_vreg_disable(struct regulator_dev *rdev)
 	return max77686_update_reg(i2c, reg, ~mask, mask);
 }
 
+#if 0
 static int max77686_get_voltage_register(struct regulator_dev *rdev,
 					 int *_reg, int *_shift, int *_mask)
 {
@@ -288,15 +289,17 @@ static int max77686_get_voltage_register(struct regulator_dev *rdev,
 
 	return 0;
 }
+#endif
 
 static int max77686_get_voltage(struct regulator_dev *rdev)
 {
 	struct max77686_data *max77686 = rdev_get_drvdata(rdev);
-	struct i2c_client *i2c = max77686->iodev->i2c;
+	//struct i2c_client *i2c = max77686->iodev->i2c;
 	int rid = rdev_get_id(rdev);
-	int reg, shift, mask, ret;
+	//int reg, shift, mask, ret;
 	u8 val;
 
+#if 0
 	ret = max77686_get_voltage_register(rdev, &reg, &shift, &mask);
 	if (ret)
 		return ret;
@@ -311,6 +314,8 @@ static int max77686_get_voltage(struct regulator_dev *rdev)
 	val &= mask;
 
 	max77686->current_val[rid] = val;
+#endif
+	val = max77686->current_val[rid];
 
 	return max77686_list_voltage(rdev, val);
 }
@@ -344,14 +349,14 @@ static int max77686_set_voltage(struct regulator_dev *rdev,
 				int min_uV, int max_uV, unsigned *selector)
 {
 	struct max77686_data *max77686 = rdev_get_drvdata(rdev);
-	struct i2c_client *i2c = max77686->iodev->i2c;
+	//struct i2c_client *i2c = max77686->iodev->i2c;
 	int min_vol = min_uV, max_vol = max_uV, unit = 0;
 	const struct voltage_map_desc *desc;
 	int rid = rdev_get_id(rdev);
-	int reg, shift = 0, mask, ret;
+	int /*reg, shift = 0, mask,*/ ret = 0;
 	int i;
-	int ramp[] = {13750, 27500, 55000, 100000};	/* ramp_rate in uV/uS */
-	u8 org;
+	//int ramp[] = {13750, 27500, 55000, 100000};	/* ramp_rate in uV/uS */
+	//u8 org;
 
 	unit = max77686_get_voltage_unit(rid);
 	min_vol /= unit;
@@ -363,10 +368,10 @@ static int max77686_set_voltage(struct regulator_dev *rdev,
 	if (i < 0)
 		return i;
 
+#if 0
 	ret = max77686_get_voltage_register(rdev, &reg, &shift, &mask);
 	if (ret)
 		return ret;
-
 	org = max77686->current_val[rid];
 	if (org == -1) {
 		ret = max77686_read_reg(i2c, reg, &org);
@@ -376,9 +381,11 @@ static int max77686_set_voltage(struct regulator_dev *rdev,
 	}
 
 	ret = max77686_update_reg(i2c, reg, i << shift, mask << shift);
-	max77686->current_val[rid] = (ret) ? -1 : i;
+#endif
+	max77686->current_val[rid] =/* (ret) ? -1 :*/ i;
 	*selector = i;
 
+#if 0
 	if (rid == MAX77686_BUCK2 || rid == MAX77686_BUCK3 ||
 	    rid == MAX77686_BUCK4) {
 		/* If the voltage is increasing */
@@ -386,6 +393,7 @@ static int max77686_set_voltage(struct regulator_dev *rdev,
 			udelay(DIV_ROUND_UP(desc->step * (i - org),
 					    ramp[max77686->ramp_delay]));
 	}
+#endif
 
 	return ret;
 }
@@ -601,7 +609,7 @@ static __devinit int max77686_pmic_probe(struct platform_device *pdev)
 	max77686->num_regulators = pdata->num_regulators;
 
 	for (i = 0; i < MAX77686_REG_MAX; i++)
-		max77686->current_val[i] = -1;
+		max77686->current_val[i] = 0 /*-1*/;
 
 	if (pdata->ramp_delay) {
 		max77686->ramp_delay = pdata->ramp_delay;

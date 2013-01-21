@@ -223,7 +223,7 @@ int max77686_irq_resume(struct max77686_dev *max77686)
 int max77686_irq_init(struct max77686_dev *max77686)
 {
 	int i;
-	int ret;
+	//int ret;
 	int cur_irq;
 
 	if (!max77686->irq) {
@@ -260,6 +260,7 @@ int max77686_irq_init(struct max77686_dev *max77686)
 		set_irq_flags(cur_irq, IRQF_VALID);
 	}
 
+#if 0
 	ret = request_threaded_irq(max77686->irq, NULL, max77686_irq_thread,
 				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				   "max77686-irq", max77686);
@@ -269,6 +270,7 @@ int max77686_irq_init(struct max77686_dev *max77686)
 			max77686->irq, ret);
 		return ret;
 	}
+#endif
 
 	dbg_info("%s : returning\n", __func__);
 

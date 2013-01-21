@@ -32,7 +32,7 @@
 #include <linux/mfd/max77686.h>
 #include <linux/mfd/max77686-private.h>
 
-#define I2C_ADDR_RTC    (0x0C >> 1)
+#define I2C_ADDR_RTC    (0x06 >> 1)
 
 #ifdef CONFIG_OF
 static struct of_device_id __devinitdata max77686_pmic_dt_match[] = {
@@ -52,7 +52,7 @@ int max77686_read_reg(struct i2c_client *i2c, u8 reg, u8 *dest)
 	int ret;
 
 	mutex_lock(&max77686->iolock);
-	ret = i2c_smbus_read_byte_data(i2c, reg);
+	ret = 0x00; //i2c_smbus_read_byte_data(i2c, reg);
 	mutex_unlock(&max77686->iolock);
 	if (ret < 0)
 		return ret;
@@ -69,7 +69,8 @@ int max77686_bulk_read(struct i2c_client *i2c, u8 reg, int count, u8 *buf)
 	int ret;
 
 	mutex_lock(&max77686->iolock);
-	ret = i2c_smbus_read_i2c_block_data(i2c, reg, count, buf);
+	ret = 0; //i2c_smbus_read_i2c_block_data(i2c, reg, count, buf);
+	memset(buf, 0, count);
 	mutex_unlock(&max77686->iolock);
 	if (ret < 0)
 		return ret;
@@ -84,7 +85,7 @@ int max77686_write_reg(struct i2c_client *i2c, u8 reg, u8 value)
 	int ret;
 
 	mutex_lock(&max77686->iolock);
-	ret = i2c_smbus_write_byte_data(i2c, reg, value);
+	ret =0; // i2c_smbus_write_byte_data(i2c, reg, value);
 	mutex_unlock(&max77686->iolock);
 	return ret;
 }
@@ -96,7 +97,7 @@ int max77686_bulk_write(struct i2c_client *i2c, u8 reg, int count, u8 *buf)
 	int ret;
 
 	mutex_lock(&max77686->iolock);
-	ret = i2c_smbus_write_i2c_block_data(i2c, reg, count, buf);
+	ret = 0; //i2c_smbus_write_i2c_block_data(i2c, reg, count, buf);
 	mutex_unlock(&max77686->iolock);
 	if (ret < 0)
 		return ret;
@@ -114,12 +115,14 @@ int max77686_update_reg(struct i2c_client *i2c, u8 reg, u8 val, u8 mask)
 		return max77686_write_reg(i2c, reg, val);
 
 	mutex_lock(&max77686->iolock);
-	ret = i2c_smbus_read_byte_data(i2c, reg);
+	ret = 0; //i2c_smbus_read_byte_data(i2c, reg);
+#if 0
 	if (ret >= 0) {
 		u8 old_val = ret & 0xff;
 		u8 new_val = (val & mask) | (old_val & (~mask));
 		ret = i2c_smbus_write_byte_data(i2c, reg, new_val);
 	}
+#endif
 	mutex_unlock(&max77686->iolock);
 	return ret;
 }

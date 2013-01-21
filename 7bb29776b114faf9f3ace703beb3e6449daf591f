@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//1gU\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-01-21T18:37:37Z",
+      "side": 1,
+      "message": "the NTCs are board specific, they should be in exynos5250-snow.dts",
+      "revId": "7bb29776b114faf9f3ace703beb3e6449daf591f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

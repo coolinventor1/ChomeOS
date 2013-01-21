@@ -395,6 +395,37 @@
 		// LCD @0x50-57 ALS @? mic-detect @0x3b
 	};
 
+	adc@12D10000 {
+		ncp15wb473@0 {
+			compatible = "ntc,ncp15wb473";
+			reg = <0x0>;
+			pullup-uV = <1800000>;
+			pullup-ohm = <47000>;
+			pulldown-ohm = <0>;
+		};
+		ncp15wb473@1 {
+			compatible = "ntc,ncp15wb473";
+			reg = <0x1>;
+			pullup-uV = <1800000>;
+			pullup-ohm = <47000>;
+			pulldown-ohm = <0>;
+		};
+		ncp15wb473@2 {
+			compatible = "ntc,ncp15wb473";
+			reg = <0x2>;
+			pullup-uV = <1800000>;
+			pullup-ohm = <47000>;
+			pulldown-ohm = <0>;
+		};
+		ncp15wb473@3 {
+			compatible = "ntc,ncp15wb473";
+			reg = <0x3>;
+			pullup-uV = <1800000>;
+			pullup-ohm = <47000>;
+			pulldown-ohm = <0>;
+		};
+	};
+
 	spi_0: spi@12d20000 {
 		status = "disabled";
 	};

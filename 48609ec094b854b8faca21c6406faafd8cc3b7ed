@@ -88,6 +88,24 @@
       "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//1nI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-21T02:45:06Z",
+      "side": 1,
+      "message": "I\u0027d just like to confirm that I am following this comment and discussion correctly: This special handling is expected to only be used during a modeset (ie., setting a new resolution).  The framebuffer requested with the modeset has been programmed into the mixer shadow registers, but has not yet been scanned out as the mixer is still waiting for next vblank / top [in interleaved mode].  Meanwhile, a flip request arrives, which includes a new framebuffer (at the *new* resolution).  The GPU finishes rendering this new frame and signals via KDS that it is now ready to flip...  all while still waiting for the vblank/top of the modeset frame.\n\nIn this case, it does seem like we would just want to drop the original framebuffer that arrived with the modeset change and go straight for the flip requested buffer (as suggested by marcheu \u0026 seanpaul), even if this means potentially missing a vblank (since we would need to temporarily hide the shadow registers again).\n\nIt seems like this is a general problem that could theoretically occur whenever there were multiple framebuffer flip / set requests in a single vblank interval, and not just in the mode-set case.  For example, whenever armsoc switch between blit/flip mode (ie a windowed X program such as mtplot starts or quits).",
+      "parentUuid": "AAAAVH//26w\u003d",
+      "revId": "48609ec094b854b8faca21c6406faafd8cc3b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

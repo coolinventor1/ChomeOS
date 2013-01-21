@@ -30,6 +30,11 @@
 
 #include <linux/platform_data/ntc_thermistor.h>
 
+#include <../staging/iio/iio.h>
+#include <../staging/iio/machine.h>
+#include <../staging/iio/driver.h>
+#include <../staging/iio/consumer.h>
+
 #include <linux/hwmon.h>
 #include <linux/hwmon-sysfs.h>
 
@@ -163,9 +168,25 @@ struct ntc_data {
 
 static int ntc_adc_read(struct ntc_thermistor_platform_data *pdata)
 {
-	/* TODO define your function here */
+	struct iio_channel *channel = pdata->chan[pdata->id];
+	int val;
+	int ret;
+	unsigned int result;
 
-	return 0;
+	if (!channel)
+		return -EINVAL;
+
+	ret = iio_st_read_channel_raw(channel, &val);
+	if (ret < 0) {
+		printk(KERN_ERR "read channel() error: %d\n", ret);
+		return ret;
+	}
+
+	/* unit: mV */
+	result = pdata->pullup_uV * (s64) val;
+	result >>= 12;
+
+	return result;
 }
 
 #ifdef CONFIG_OF
@@ -385,6 +406,7 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 	struct ntc_data *data;
 	struct device_node *np = pdev->dev.of_node;
 	struct ntc_thermistor_platform_data *pdata = NULL;
+	struct iio_channel *chan = NULL;
 	int ret = 0;
 
 	if (np) {
@@ -430,6 +452,23 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 	if (!data)
 		return -ENOMEM;
 
+	switch (pdata->id) {
+	case 0:
+		chan = iio_st_channel_get(dev_name(&pdev->dev), "adc3");
+		break;
+	case 1:
+		chan = iio_st_channel_get(dev_name(&pdev->dev), "adc4");
+		break;
+	case 2:
+		chan = iio_st_channel_get(dev_name(&pdev->dev), "adc5");
+		break;
+	case 3:
+		chan = iio_st_channel_get(dev_name(&pdev->dev), "adc6");
+		break;
+	}
+
+	pdata->chan[pdata->id] = IS_ERR(chan) ? NULL : chan;
+
 	data->dev = &pdev->dev;
 	data->pdev = pdev;
 	data->pdata = pdata;
@@ -471,6 +510,9 @@ static int __devinit ntc_thermistor_probe(struct platform_device *pdev)
 	return 0;
 err_after_sysfs:
 	sysfs_remove_group(&data->dev->kobj, &ntc_attr_group);
+
+	iio_st_channel_release(pdata->chan[pdata->id]);
+
 err:
 	kfree(data);
 	return ret;
@@ -479,9 +521,11 @@ err:
 static int __devexit ntc_thermistor_remove(struct platform_device *pdev)
 {
 	struct ntc_data *data = platform_get_drvdata(pdev);
+	struct ntc_thermistor_platform_data *pdata = data->pdata;
 
 	hwmon_device_unregister(data->hwmon_dev);
 	sysfs_remove_group(&data->dev->kobj, &ntc_attr_group);
+	iio_st_channel_release(pdata->chan[pdata->id]);
 	platform_set_drvdata(pdev, NULL);
 
 	kfree(data);

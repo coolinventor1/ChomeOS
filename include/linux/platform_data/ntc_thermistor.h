@@ -26,6 +26,8 @@ enum ntc_thermistor_type {
 	TYPE_NCPXXWL333,
 };
 
+#define IIO_CHANNELS_MAX	4
+
 struct ntc_thermistor_platform_data {
 	/*
 	 * One (not both) of read_uV and read_ohm should be provided and only
@@ -40,6 +42,9 @@ struct ntc_thermistor_platform_data {
 	 * described at Documentation/hwmon/ntc_thermistor
 	 *
 	 * pullup/down_ohm: 0 for infinite / not-connected
+	 *
+	 * iio_channel array to communicate with the ADC channel which the
+	 * thermistor is using for conversion of the analog values.
 	 */
 	int (*read_uV)(struct ntc_thermistor_platform_data *);
 	int (*read_ohm)(void);
@@ -50,6 +55,7 @@ struct ntc_thermistor_platform_data {
 	unsigned int id;
 
 	enum { NTC_CONNECTED_POSITIVE, NTC_CONNECTED_GROUND } connect;
+	struct iio_channel *chan[IIO_CHANNELS_MAX];
 };
 
 #endif /* _LINUX_NTC_H */

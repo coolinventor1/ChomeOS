@@ -16,6 +16,24 @@
       "revId": "f13119c60f0ed8e2cefdea2a8b234c27fea5ea65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//1Es\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-22T21:08:46Z",
+      "side": 1,
+      "message": "We are guaranteed since this is after we turn off the hardware.",
+      "parentUuid": "AAAAVH//1Fg\u003d",
+      "revId": "f13119c60f0ed8e2cefdea2a8b234c27fea5ea65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

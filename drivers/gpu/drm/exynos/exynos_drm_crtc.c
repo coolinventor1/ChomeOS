@@ -170,6 +170,16 @@ static void exynos_drm_crtc_update(struct drm_crtc *crtc,
 	exynos_drm_overlay_update(overlay, fb, mode, &pos);
 }
 
+static void exynos_drm_crtc_release_kds(struct drm_crtc *crtc)
+{
+	struct drm_device *drm_dev = crtc->dev;
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_flip_desc *cur_descp = &exynos_crtc->scanout_desc;
+
+	if (cur_descp->kds)
+		kds_resource_set_release(&cur_descp->kds);
+}
+
 static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
 	struct drm_device *dev = crtc->dev;
@@ -195,6 +205,7 @@ static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 	case DRM_MODE_DPMS_OFF:
 		exynos_drm_fn_encoder(crtc, &mode,
 				exynos_drm_encoder_crtc_dpms);
+		exynos_drm_crtc_release_kds(crtc);
 		exynos_crtc->dpms = mode;
 		break;
 	default:

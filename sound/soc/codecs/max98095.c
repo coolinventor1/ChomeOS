@@ -51,6 +51,7 @@ struct max98095_priv {
 	u8 lin_state;
 	unsigned int mic1pre;
 	unsigned int mic2pre;
+	u8 mclksel;
 };
 
 static const u8 max98095_reg_def[M98095_REG_CNT] = {
@@ -1494,6 +1495,36 @@ static int max98095_dai3_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+static int max98095_configure_sysclk(struct snd_soc_codec *codec,
+				     unsigned int freq)
+{
+	struct max98095_priv *max98095 = snd_soc_codec_get_drvdata(codec);
+	u8 sysclk = max98095->mclksel;
+
+	/* Setup clocks for slave mode, and using the PLL
+	 * PSCLK = 0x01 (when master clk is 10MHz to 20MHz)
+	 *         0x02 (when master clk is 20MHz to 40MHz)..
+	 *         0x03 (when master clk is 40MHz to 60MHz)..
+	 */
+	if ((freq >= 10000000) && (freq < 20000000)) {
+		sysclk |= M98095_PSCLK_DIV1;
+	} else if ((freq >= 20000000) && (freq < 40000000)) {
+		sysclk |= M98095_PSCLK_DIV2;
+	} else if ((freq >= 40000000) && (freq < 60000000)) {
+		sysclk |= M98095_PSCLK_DIV4;
+	} else {
+		dev_err(codec->dev, "Invalid master clock frequency\n");
+		return -EINVAL;
+	}
+	snd_soc_write(codec, M98095_026_SYS_CLK, sysclk);
+
+	dev_dbg(codec->dev, "Clock source is MCLK%d at %uHz\n",
+		max98095->mclksel + 1, freq);
+
+	max98095->sysclk = freq;
+	return 0;
+}
+
 static int max98095_dai_set_sysclk(struct snd_soc_dai *dai,
 				   int clk_id, unsigned int freq, int dir)
 {
@@ -1504,26 +1535,7 @@ static int max98095_dai_set_sysclk(struct snd_soc_dai *dai,
 	if (freq == max98095->sysclk)
 		return 0;
 
-	/* Setup clocks for slave mode, and using the PLL
-	 * PSCLK = 0x01 (when master clk is 10MHz to 20MHz)
-	 *         0x02 (when master clk is 20MHz to 40MHz)..
-	 *         0x03 (when master clk is 40MHz to 60MHz)..
-	 */
-	if ((freq >= 10000000) && (freq < 20000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x10);
-	} else if ((freq >= 20000000) && (freq < 40000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x20);
-	} else if ((freq >= 40000000) && (freq < 60000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x30);
-	} else {
-		dev_err(codec->dev, "Invalid master clock frequency\n");
-		return -EINVAL;
-	}
-
-	dev_dbg(dai->dev, "Clock source is %d at %uHz\n", clk_id, freq);
-
-	max98095->sysclk = freq;
-	return 0;
+	return max98095_configure_sysclk(codec, freq);
 }
 
 static int max98095_dai1_set_fmt(struct snd_soc_dai *codec_dai,
@@ -2083,6 +2095,22 @@ static int max98095_get_bq_enum(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+static int max98095_codec_set_sysclk(struct snd_soc_codec *codec, int clk_id,
+			      int source, unsigned int freq, int dir)
+{
+	struct max98095_priv *max98095 = snd_soc_codec_get_drvdata(codec);
+
+	if ((source < M98095_MCLKSEL_MCLK1) ||
+		(source > M98095_MCLKSEL_MCLK2)) {
+		dev_err(codec->dev, "Invalid master clock selection\n");
+		return -EINVAL;
+	}
+
+	max98095->mclksel = source;
+
+	return max98095_configure_sysclk(codec, freq ? freq : max98095->sysclk);
+}
+
 static void max98095_handle_bq_pdata(struct snd_soc_codec *codec)
 {
 	struct max98095_priv *max98095 = snd_soc_codec_get_drvdata(codec);
@@ -2265,6 +2293,7 @@ static int max98095_probe(struct snd_soc_codec *codec)
 	max98095->lin_state = 0;
 	max98095->mic1pre = 0;
 	max98095->mic2pre = 0;
+	max98095->mclksel = M98095_MCLKSEL_MCLK1;
 
 	ret = snd_soc_read(codec, M98095_0FF_REV_ID);
 	if (ret < 0) {
@@ -2322,6 +2351,7 @@ static struct snd_soc_codec_driver soc_codec_dev_max98095 = {
 	.remove  = max98095_remove,
 	.suspend = max98095_suspend,
 	.resume  = max98095_resume,
+	.set_sysclk = max98095_codec_set_sysclk,
 	.set_bias_level = max98095_set_bias_level,
 	.reg_cache_size = ARRAY_SIZE(max98095_reg_def),
 	.reg_word_size = sizeof(u8),

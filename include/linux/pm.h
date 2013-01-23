@@ -593,6 +593,17 @@ struct dev_pm_domain {
 };
 
 /*
+ * For devices that determine if a dark resume should happen or not. These
+ * devices (and parents) are resumed ina step before the rest of the devices. If
+ * any of these devices return true for is_wake_source, we do a dark resume.
+ */
+struct dev_pm_dark {
+	struct list_head list_node;
+	struct device *dev;
+	bool (*is_wake_source)(struct device *dev);
+};
+
+/*
  * The PM_EVENT_ messages are also used by drivers implementing the legacy
  * suspend framework, based on the ->suspend() and ->resume() callbacks common
  * for suspend and hibernation transitions, according to the rules below.
@@ -652,6 +663,10 @@ extern void dpm_resume_start(pm_message_t state);
 extern void dpm_resume_end(pm_message_t state);
 extern void dpm_resume(pm_message_t state);
 extern void dpm_complete(pm_message_t state);
+
+extern void dpm_add_dark_device(struct dev_pm_dark *dpd);
+extern void dpm_del_dark_device(struct dev_pm_dark *dpd);
+extern bool dpm_is_dark_resume(void);
 
 extern void device_pm_unlock(void);
 extern int dpm_suspend_end(pm_message_t state);

@@ -27,6 +27,7 @@
 #include <linux/interrupt.h>
 #include <linux/sched.h>
 #include <linux/async.h>
+#include <linux/rtc.h>
 #include <linux/suspend.h>
 
 #include "../base.h"
@@ -49,12 +50,15 @@ LIST_HEAD(dpm_prepared_list);
 LIST_HEAD(dpm_suspended_list);
 LIST_HEAD(dpm_late_early_list);
 LIST_HEAD(dpm_noirq_list);
+LIST_HEAD(dpm_dark_list);
+LIST_HEAD(dpm_dark_suspended_list);
 
 struct suspend_stats suspend_stats;
 static DEFINE_MUTEX(dpm_list_mtx);
 static pm_message_t pm_transition;
 
 static int async_error;
+static bool dark_resume;
 
 /**
  * device_pm_init - Initialize the PM-related part of a device object.
@@ -658,25 +662,18 @@ static bool is_async(struct device *dev)
 		&& !pm_trace_is_enabled();
 }
 
-/**
- * dpm_resume - Execute "resume" callbacks for non-sysdev devices.
- * @state: PM transition of the system being carried out.
- *
- * Execute the appropriate "resume" callback for all devices whose status
- * indicates that they are suspended.
- */
-void dpm_resume(pm_message_t state)
+static void add_dark_dependency(struct device *dev)
+{
+	list_move_tail(&dev->power.entry, &dpm_dark_suspended_list);
+	if (dev->parent != NULL)
+		add_dark_dependency(dev->parent);
+}
+
+static void resume_devices(struct list_head *list, pm_message_t state)
 {
 	struct device *dev;
-	ktime_t starttime = ktime_get();
 
-	might_sleep();
-
-	mutex_lock(&dpm_list_mtx);
-	pm_transition = state;
-	async_error = 0;
-
-	list_for_each_entry(dev, &dpm_suspended_list, power.entry) {
+	list_for_each_entry(dev, list, power.entry) {
 		INIT_COMPLETION(dev->power.completion);
 		if (is_async(dev)) {
 			get_device(dev);
@@ -684,8 +681,8 @@ void dpm_resume(pm_message_t state)
 		}
 	}
 
-	while (!list_empty(&dpm_suspended_list)) {
-		dev = to_device(dpm_suspended_list.next);
+	while (!list_empty(list)) {
+		dev = to_device(list->next);
 		get_device(dev);
 		if (!is_async(dev)) {
 			int error;
@@ -706,6 +703,49 @@ void dpm_resume(pm_message_t state)
 			list_move_tail(&dev->power.entry, &dpm_prepared_list);
 		put_device(dev);
 	}
+}
+
+static bool check_dark_resume(void)
+{
+	struct dev_pm_dark *dpd;
+	bool dark = false;
+
+	list_for_each_entry(dpd, &dpm_dark_list, list_node) {
+		if (dpd->is_wake_source)
+			dark |= dpd->is_wake_source(dpd->dev);
+	}
+
+	return dark;
+}
+
+/**
+ * dpm_resume - Execute "resume" callbacks for non-sysdev devices.
+ * @state: PM transition of the system being carried out.
+ *
+ * Execute the appropriate "resume" callback for all devices whose status
+ * indicates that they are suspended.
+ */
+void dpm_resume(pm_message_t state)
+{
+	struct dev_pm_dark *dpd;
+	ktime_t starttime = ktime_get();
+
+	might_sleep();
+
+	mutex_lock(&dpm_list_mtx);
+	pm_transition = state;
+	async_error = 0;
+
+	list_for_each_entry(dpd, &dpm_dark_list, list_node) {
+		add_dark_dependency(dpd->dev);
+	}
+	resume_devices(&dpm_dark_suspended_list, state);
+	async_synchronize_full();
+	dark_resume = check_dark_resume();
+
+	printk(KERN_INFO "Dark resume of device: %d\n", dark_resume);
+
+	resume_devices(&dpm_suspended_list, state);
 	mutex_unlock(&dpm_list_mtx);
 	async_synchronize_full();
 	dpm_show_time(starttime, state, NULL);
@@ -796,6 +836,44 @@ void dpm_resume_end(pm_message_t state)
 }
 EXPORT_SYMBOL_GPL(dpm_resume_end);
 
+/**
+ * dpm_add_dark_device - Add a device to the dpm_dark_list.
+ * @dpd: struct that contains a pointer to the device and the function pointer
+ * that returns true if the device is the wake source.
+ *
+ * We resume the devices in dpm_dark_list before others so we can check if we
+ * need to do a dark resume.
+ */
+void dpm_add_dark_device(struct dev_pm_dark *dpd)
+{
+	list_add(&dpd->list_node, &dpm_dark_list);
+}
+EXPORT_SYMBOL_GPL(dpm_add_dark_device);
+
+/**
+ * dpm_del_dark_device - Remove a device from the dpm_dark_list.
+ * @dpd: the struct that contains a pointer to the device we no longer count as
+ * a dark device.
+ */
+void dpm_del_dark_device(struct dev_pm_dark *dpd)
+{
+	list_del(&dpd->list_node);
+}
+EXPORT_SYMBOL_GPL(dpm_del_dark_device);
+
+/**
+ * dpm_is_dark_resume - Check if we are in the middle of a dark resume.
+ *
+ * Devices may call this during their resume function to check if we are in the
+ * middle of a dark resume (and accordingly change behavior). Note that a dark
+ * device (in dpm_dark_list) should not call this function since it's largely
+ * meaningless at that point.
+ */
+bool dpm_is_dark_resume(void)
+{
+	return dark_resume;
+}
+EXPORT_SYMBOL_GPL(dpm_is_dark_resume);
 
 /*------------------------- Suspend routines -------------------------*/
 

@@ -371,6 +371,10 @@ static int daisy_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_card *card = codec->card;
 	struct device_node *dn = card->dev->of_node;
 	struct audio_codec_plugin *plugin;
+	unsigned long xtal;
+	struct clk *xtal_clk;
+	int sysclk;
+	int ret;
 
 	if (dn) {
 		enum of_gpio_flags flags;
@@ -424,7 +428,20 @@ static int daisy_init(struct snd_soc_pcm_runtime *rtd)
 
 	snd_soc_dapm_sync(dapm);
 
-	return 0;
+	xtal_clk = clk_get(NULL, "xtal"); /* xtal clk is input to codec MCLK */
+	if (IS_ERR(xtal_clk)) {
+		printk(KERN_ERR "%s: failed to get xtal clock\n", __func__);
+		return PTR_ERR(xtal_clk);
+	}
+	xtal = clk_get_rate(xtal_clk);
+	clk_put(xtal_clk);
+
+	sysclk = of_machine_is_compatible("google,spring") ?
+		M98095_MCLKSEL_MCLK2 : M98095_MCLKSEL_MCLK1;
+	ret = snd_soc_codec_set_sysclk(codec, 0, sysclk, xtal,
+		SND_SOC_CLOCK_IN);
+
+	return ret;
 }
 
 static int daisy_resume_post(struct snd_soc_card *card)

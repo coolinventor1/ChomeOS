@@ -170,6 +170,52 @@ static void exynos_drm_crtc_update(struct drm_crtc *crtc,
 	exynos_drm_overlay_update(overlay, fb, mode, &pos);
 }
 
+static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
+{
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_flip_desc *cur_desc = &exynos_crtc->scanout_desc;
+	struct exynos_drm_flip_desc next_desc;
+
+	/* Release the kds resource set on the current frame */
+	if (cur_desc->kds)
+		kds_resource_set_release(&cur_desc->kds);
+
+	/* If there aren't any pending frames, be merry and exit */
+	if (!kfifo_len(&exynos_crtc->flip_fifo))
+		return;
+
+	/* Loop through the fifo and drop all frames except the last */
+	while (kfifo_len(&exynos_crtc->flip_fifo) > 1) {
+		BUG_ON(!kfifo_get(&exynos_crtc->flip_fifo, &next_desc));
+
+		if (next_desc.fb)
+			exynos_drm_fb_put(to_exynos_fb(next_desc.fb));
+		if (next_desc.kds)
+			kds_resource_set_release(&next_desc.kds);
+	}
+
+	/* Now we'll promote the pending frame to front */
+	BUG_ON(!kfifo_get(&exynos_crtc->flip_fifo, &next_desc));
+	BUG_ON(kfifo_len(&exynos_crtc->flip_fifo));
+
+	atomic_xchg(&exynos_crtc->flip_pending, 0);
+
+	if (next_desc.kds)
+		kds_resource_set_release(&next_desc.kds);
+	if (next_desc.fb) {
+		to_exynos_fb(next_desc.fb)->rendered = true;
+		exynos_drm_crtc_update(crtc, next_desc.fb);
+		exynos_drm_crtc_apply(crtc);
+		to_exynos_fb(next_desc.fb)->prepared = true;
+	}
+
+	/* Purge the current frame, we don't need it any longer */
+	if (cur_desc->fb)
+		exynos_drm_fb_put(to_exynos_fb(cur_desc->fb));
+
+	*cur_desc = next_desc;
+}
+
 static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
 	struct drm_device *dev = crtc->dev;
@@ -195,6 +241,7 @@ static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 	case DRM_MODE_DPMS_OFF:
 		exynos_drm_fn_encoder(crtc, &mode,
 				exynos_drm_encoder_crtc_dpms);
+		exynos_drm_crtc_release_flips(crtc);
 		exynos_crtc->dpms = mode;
 		break;
 	default:

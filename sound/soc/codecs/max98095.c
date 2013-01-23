@@ -92,7 +92,7 @@ static const u8 max98095_reg_def[M98095_REG_CNT] = {
 	0x00, /* 23 */
 	0x00, /* 24 */
 	0x00, /* 25 */
-	0x00, /* 26 */
+	0x01, /* 26 */
 	0x00, /* 27 */
 	0x00, /* 28 */
 	0x00, /* 29 */
@@ -1526,11 +1526,11 @@ static int max98095_dai_set_sysclk(struct snd_soc_dai *dai,
 	 *         0x03 (when master clk is 40MHz to 60MHz)..
 	 */
 	if ((freq >= 10000000) && (freq < 20000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x10);
+		snd_soc_write(codec, M98095_026_SYS_CLK, 0x11);
 	} else if ((freq >= 20000000) && (freq < 40000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x20);
+		snd_soc_write(codec, M98095_026_SYS_CLK, 0x21);
 	} else if ((freq >= 40000000) && (freq < 60000000)) {
-		snd_soc_write(codec, M98095_026_SYS_CLK, 0x30);
+		snd_soc_write(codec, M98095_026_SYS_CLK, 0x31);
 	} else {
 		dev_err(codec->dev, "Invalid master clock frequency\n");
 		return -EINVAL;

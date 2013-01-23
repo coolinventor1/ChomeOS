@@ -74,6 +74,7 @@
 #define EXYNOS5_ABB_MEMBER(_member)		EXYNOS5_##_member
 
 #define ABB_MODE_080				4
+#define ABB_MODE_100				8
 #define ABB_MODE_130				14
 
 #define EXYNOS5_ABB_INIT			(0x80000080)

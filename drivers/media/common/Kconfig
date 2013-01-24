@@ -1,3 +1,11 @@
+config MEDIA_TUNER_SUPPORT
+	tristate
+	depends on VIDEO_MEDIA && I2C
+	help
+	  This enables the tuner modules in the tuners directory.  Use this
+	  option to turn on tuners.  The individual tuner modules can then be
+	  turned on/off one-by-one.
+
 config VIDEO_SAA7146
 	tristate
 	depends on I2C && PCI

@@ -16,6 +16,24 @@
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yjQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T01:06:04Z",
+      "side": 1,
+      "message": "oh, sorry for the mistaken. The code should be.\n\n#define FW_MAX_BASELINE 132\n#define FW_MIN_BASELINE 72\nif ((max_baseline \u003c\u003d FW_MAX_BASELINE) \u0026\u0026 (min_baseline \u003e\u003d  FW_MIN_BASELINE) \u0026\u0026 (min_baseline \u003c max_baseline)) {\n    ret \u003d sprintf(buf, \"Max Baseline: %d\\nMin Baseline: %d\\nBaseline Check \u003d Pass\\n\",\n            max_baseline, min_baseline);\n} else {\n    ret \u003d sprintf(buf, \"Max Baseline: %d\\nMin Baseline: %d\\nBaseline Check \u003d Fail\\n\",\n            max_baseline, min_baseline);\n}",
+      "parentUuid": "AAAAVH//yjc\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

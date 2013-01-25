@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAVH//yjM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "One sentence description of what \"baseline values\" are, and why they are useful would be nice.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yho\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "This looks weird.  REG_OFFSET_COMMAND_BASE is the first address (offset) for the \"COMMAND\" register group.\n\nAre the MAX/MIN offsets really defined as negative offset relative to this?  Or are they defined as a positive offset from their own group (the data group?), ie:\n\n  #define REG_OFFSET_MIN_BASELINE    REG_OFFSET_DATA_BASE + 0x26\n  #define REG_OFFSET_MAX_BASELINE    REG_OFFSET_DATA_BASE + 0x27\n\nOr, just hard code their values if they are not part of the \"data\" register group.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yhU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "You would think this would be:\n\n  if (dev_state \u0026 CYAPA_DEV_BUSY) { ... }\n\nBut, alas, that won\u0027t work :(\n\n\nBesides, what does this busy check really accomplish?  How could we be busy here?\n\nMy real question is:\n  (a) does the device ever set this bit itself during normal processing?\n  (b) or, is this bit only ever set in response to a user/host action (ie, while processing a \"command\" issued with, e.g power mode command register, or the soft_reset command register)\n\nIf (a), then the check here doesn\u0027t solve the race, since there is no guarantee that the device doesn\u0027t become busy immediately after we check it here.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yhM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "And if cyapa_read_byte() fails?\n\nIs RMW of the SOFT_RESET command register really necessary?  It is a command register...  its job is to perform a command.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yg0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "FYI: For normal soft reset, we allow 25-50 ms range.\n\nDo we expect the baseline version to be shorter?",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ygs\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "When are these registers updated?\n\nAre they update continuously, or only in response to a write to SOFT_RESET.REPORT_BASELINE?\n\nIf these registers are updated due to internal processing, I\u0027d rather see two sysfs entries:\n\n  (1) Request the  SOFT_RESET.REPORT_BASELINE\n  (2) Read \u0026 report min/max baseline values",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yhY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "sysfs entries must output single values, or an array of values.\n\nhttp://kernel.org/doc/Documentation/filesystems/sysfs.txt\n\n\"Attributes should be ASCII text files, preferably with only one value per file. It is noted that it may not be efficient to contain only one value per file, so it is socially acceptable to express an array of values of the same type. \n\nMixing types, expressing multiple lines of data, and doing fancy formatting of data is heavily frowned upon. Doing these things may get you publicly humiliated and your code rewritten without notice. \"\n\nAnd for consistency, use scnprintf() whenever generating sysfs output strings.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yjc\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -30,6 +149,24 @@
       "writtenOn": "2013-01-25T01:06:04Z",
       "side": 1,
       "message": "oh, sorry for the mistaken. The code should be.\n\n#define FW_MAX_BASELINE 132\n#define FW_MIN_BASELINE 72\nif ((max_baseline \u003c\u003d FW_MAX_BASELINE) \u0026\u0026 (min_baseline \u003e\u003d  FW_MIN_BASELINE) \u0026\u0026 (min_baseline \u003c max_baseline)) {\n    ret \u003d sprintf(buf, \"Max Baseline: %d\\nMin Baseline: %d\\nBaseline Check \u003d Pass\\n\",\n            max_baseline, min_baseline);\n} else {\n    ret \u003d sprintf(buf, \"Max Baseline: %d\\nMin Baseline: %d\\nBaseline Check \u003d Fail\\n\",\n            max_baseline, min_baseline);\n}",
+      "parentUuid": "AAAAVH//yjc\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ygo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T01:58:26Z",
+      "side": 1,
+      "message": "Please do not add pass/fail policy like this to the kernel.  This looks like something that should be handled by a userspace script.",
       "parentUuid": "AAAAVH//yjc\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//ySY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T06:58:42Z",
+      "side": 1,
+      "message": "range is valid",
+      "revId": "231236009b2e20ea57b04485f9f06148ac3f7bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ySM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T06:58:42Z",
+      "side": 1,
+      "message": "check errors for all cyapa_read_byte calls",
+      "revId": "231236009b2e20ea57b04485f9f06148ac3f7bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ySE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-25T06:58:42Z",
+      "side": 1,
+      "message": "Or...\n  ret \u003d cyapa_read_byte();\n  if (ret \u003c 0) {\n    dev_err()\n    goto out;\n  }\n  cyapa-\u003em_bl \u003d ret;",
+      "revId": "231236009b2e20ea57b04485f9f06148ac3f7bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

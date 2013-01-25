@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAVH//ycg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-01-25T04:19:32Z",
+      "side": 1,
+      "message": "At worst you\u0027ll see an incomplete frame until it\u0027s done rendering, right? It\u0027s not as bad as you make it sound. You\u0027d need a quick succession of dpms off/on to trigger it. Also I think we can handle this case, see my other comment.",
+      "revId": "75f6d54231130c79ace7f90a27afb6921013eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//z/g\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +30,23 @@
       "writtenOn": "2013-01-23T20:35:00Z",
       "side": 1,
       "message": "s/Unforunately/Unfortunately/",
+      "revId": "75f6d54231130c79ace7f90a27afb6921013eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yWs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-01-25T04:19:32Z",
+      "side": 1,
+      "message": "I think before releasing, you could wait on this kds_resource_set right? That should solve the potential corruption by waiting for the pending draw commands to complete.",
       "revId": "75f6d54231130c79ace7f90a27afb6921013eae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

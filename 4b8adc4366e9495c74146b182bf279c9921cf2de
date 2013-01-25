@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//yV8\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-25T04:35:25Z",
+      "side": 1,
+      "message": "Magic number. Can we do this in a more robust fashion.",
+      "revId": "4b8adc4366e9495c74146b182bf279c9921cf2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

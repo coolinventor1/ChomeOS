@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//yf4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-01-25T02:27:56Z",
+      "side": 1,
+      "message": "Looking at the register specification, there is no harm to writing 0 to the rest of the bits in register 0x28. I\u0027ll pull out the RMW.",
+      "parentUuid": "AAAAVH//yhM\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yg0\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//yfY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-01-25T02:27:56Z",
+      "side": 1,
+      "message": "According to the register document, the registers are only updated on a write to REPORT_BASELINE, and then they keep the last value until the command is sent again to search for the min/max again.\n\nI will follow your suggestion.",
+      "parentUuid": "AAAAVH//ygs\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yhY\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -115,6 +151,24 @@
       "writtenOn": "2013-01-25T01:58:26Z",
       "side": 1,
       "message": "sysfs entries must output single values, or an array of values.\n\nhttp://kernel.org/doc/Documentation/filesystems/sysfs.txt\n\n\"Attributes should be ASCII text files, preferably with only one value per file. It is noted that it may not be efficient to contain only one value per file, so it is socially acceptable to express an array of values of the same type. \n\nMixing types, expressing multiple lines of data, and doing fancy formatting of data is heavily frowned upon. Doing these things may get you publicly humiliated and your code rewritten without notice. \"\n\nAnd for consistency, use scnprintf() whenever generating sysfs output strings.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yfU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-01-25T02:27:56Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "AAAAVH//yhY\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -168,6 +222,24 @@
       "side": 1,
       "message": "Please do not add pass/fail policy like this to the kernel.  This looks like something that should be handled by a userspace script.",
       "parentUuid": "AAAAVH//yjc\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yfQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-01-25T02:27:56Z",
+      "side": 1,
+      "message": "Agreed. Should be  done from user space.",
+      "parentUuid": "AAAAVH//ygo\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

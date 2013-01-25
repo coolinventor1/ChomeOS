@@ -369,6 +369,24 @@
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yZQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T03:20:15Z",
+      "side": 1,
+      "message": "Hi Benson,\n\ndepending on Daniel\u0027s suggestion.\nHow about just output the string: \"%d %d\"\nthe first %d is max_baseline.\nthe second %d is min_baseline.",
+      "parentUuid": "AAAAVH//ygE\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

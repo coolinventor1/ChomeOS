@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//yfc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "read min and max baseline values back from firmware to check that the baseline value ranges is valid for normal usage after FW calibrated.",
+      "parentUuid": "AAAAVH//yjM\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yho\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//yfs\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "These two registries is not part of the \"data\" registry group.\nOnly valid after report baseline command is executed and before they be rewritten.\nThey always exists in the last two bytes of \"data\" registry group after baseline command.",
+      "parentUuid": "AAAAVH//yho\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yhU\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-01-25T01:58:26Z",
       "side": 1,
       "message": "You would think this would be:\n\n  if (dev_state \u0026 CYAPA_DEV_BUSY) { ... }\n\nBut, alas, that won\u0027t work :(\n\n\nBesides, what does this busy check really accomplish?  How could we be busy here?\n\nMy real question is:\n  (a) does the device ever set this bit itself during normal processing?\n  (b) or, is this bit only ever set in response to a user/host action (ie, while processing a \"command\" issued with, e.g power mode command register, or the soft_reset command register)\n\nIf (a), then the check here doesn\u0027t solve the race, since there is no guarantee that the device doesn\u0027t become busy immediately after we check it here.",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yfI\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "Yes, you are correct.\nIt may no guarantee that the device doesn\u0027t become busy immediately after we check.\nBut on the other hand, it can sync the commands comes from outside of FW.\ne.g.: when calibrate is running, then this checking will block baseline command to be sent.",
+      "parentUuid": "AAAAVH//yhU\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//yfo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "or we can just hardcode the report_baseline command here.",
+      "parentUuid": "AAAAVH//yhM\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//yg0\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -99,6 +171,24 @@
       "writtenOn": "2013-01-25T01:58:26Z",
       "side": 1,
       "message": "FYI: For normal soft reset, we allow 25-50 ms range.\n\nDo we expect the baseline version to be shorter?",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ygA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "Report baseline will make FW search the baseline value array, and find out the max and min value. I will double check with Sea, i think it may the suggestion data of the chipset.",
+      "parentUuid": "AAAAVH//yg0\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +223,24 @@
       "writtenOn": "2013-01-25T02:27:56Z",
       "side": 1,
       "message": "According to the register document, the registers are only updated on a write to REPORT_BASELINE, and then they keep the last value until the command is sent again to search for the min/max again.\n\nI will follow your suggestion.",
+      "parentUuid": "AAAAVH//ygs\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//yf8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "They are only response to report baseline, and will exist until be update by next report baseline.",
       "parentUuid": "AAAAVH//ygs\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -239,6 +347,24 @@
       "writtenOn": "2013-01-25T02:27:56Z",
       "side": 1,
       "message": "Agreed. Should be  done from user space.",
+      "parentUuid": "AAAAVH//ygo\u003d",
+      "revId": "5721fa43922388280e73f85200b455dae3884f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ygE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-25T02:36:55Z",
+      "side": 1,
+      "message": "I think we can do it in a script in the terminal.\nThanks.",
       "parentUuid": "AAAAVH//ygo\u003d",
       "revId": "5721fa43922388280e73f85200b455dae3884f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

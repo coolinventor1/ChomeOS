@@ -452,9 +452,15 @@ static int s3c_adc_probe(struct platform_device *pdev)
 
 	adc->vdd = regulator_get(dev, "vdd");
 	if (IS_ERR(adc->vdd)) {
-		dev_err(dev, "operating without regulator \"vdd\" .\n");
-		ret = PTR_ERR(adc->vdd);
-		goto err_alloc;
+		dev_warn(dev,
+			 "No regulator \"vdd\".  Looking for \"vdd_1v8\".\n");
+		adc->vdd = regulator_get(NULL, "vdd_1v8");
+		if (IS_ERR(adc->vdd)) {
+			dev_err(dev,
+				"operating without regulator \"vdd_1v8\".\n");
+			ret = PTR_ERR(adc->vdd);
+			goto err_alloc;
+		}
 	}
 
 	if (adc->cpu == TYPE_ADCV4)

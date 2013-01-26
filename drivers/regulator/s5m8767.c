@@ -1,3 +1,4 @@
+#define DEBUG 1
 /*
  * s5m8767.c
  *
@@ -313,6 +314,7 @@ static int s5m8767_set_voltage(struct regulator_dev *rdev,
 	int reg_id = rdev_get_id(rdev);
 	int sel, reg, mask, ret;
 	u8 val;
+        printk(KERN_INFO "tbroch: %s: @begin\n", __func__);
 
 	switch (reg_id) {
 	case S5M8767_LDO1 ... S5M8767_LDO28:

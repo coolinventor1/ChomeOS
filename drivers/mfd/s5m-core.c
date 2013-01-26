@@ -1,3 +1,4 @@
+#define DEBUG 1
 /*
  * s5m87xx.c
  *
@@ -25,6 +26,13 @@
 #include <linux/mfd/s5m87xx/s5m-pmic.h>
 #include <linux/mfd/s5m87xx/s5m-rtc.h>
 #include <linux/regmap.h>
+
+#ifdef CONFIG_OF
+static struct of_device_id __devinitdata s5m87xx_pmic_dt_match[] = {
+	{.compatible = "samsung,s5m8767-pmic"},
+	{},
+};
+#endif
 
 static struct mfd_cell s5m8751_devs[] = {
 	{
@@ -89,6 +97,19 @@ static struct regmap_config s5m_regmap_config = {
 	.val_bits = 8,
 };
 
+static inline int s5m87xx_i2c_get_driver_data(struct i2c_client *i2c,
+					       const struct i2c_device_id *id)
+{
+#ifdef CONFIG_OF
+	if (i2c->dev.of_node) {
+		const struct of_device_id *match;
+		match = of_match_node(s5m87xx_pmic_dt_match, i2c->dev.of_node);
+		return (int)match->data;
+	}
+#endif
+	return (int)id->driver_data;
+}
+
 static int s5m87xx_i2c_probe(struct i2c_client *i2c,
 			    const struct i2c_device_id *id)
 {
@@ -105,7 +126,7 @@ static int s5m87xx_i2c_probe(struct i2c_client *i2c,
 	s5m87xx->dev = &i2c->dev;
 	s5m87xx->i2c = i2c;
 	s5m87xx->irq = i2c->irq;
-	s5m87xx->type = id->driver_data;
+	s5m87xx->type = s5m87xx_i2c_get_driver_data(i2c, id);
 
 	if (pdata) {
 		s5m87xx->device_type = pdata->device_type;
@@ -113,6 +134,8 @@ static int s5m87xx_i2c_probe(struct i2c_client *i2c,
 		s5m87xx->irq_base = pdata->irq_base;
 		s5m87xx->wakeup = pdata->wakeup;
 	}
+
+	s5m87xx->device_type = S5M8767X;
 
 	s5m87xx->regmap = regmap_init_i2c(i2c, &s5m_regmap_config);
 	if (IS_ERR(s5m87xx->regmap)) {
@@ -184,6 +207,7 @@ static struct i2c_driver s5m87xx_i2c_driver = {
 	.driver = {
 		   .name = "s5m87xx",
 		   .owner = THIS_MODULE,
+		   .of_match_table = of_match_ptr(s5m87xx_pmic_dt_match),
 	},
 	.probe = s5m87xx_i2c_probe,
 	.remove = s5m87xx_i2c_remove,

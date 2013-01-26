@@ -1,3 +1,4 @@
+#define DEBUG 1
 /*
  * OF helpers for the I2C API
  *

@@ -543,6 +543,7 @@ struct dev_pm_info {
 	struct completion	completion;
 	struct wakeup_source	*wakeup;
 	bool			wakeup_path:1;
+	bool			use_dark_resume:1;
 #else
 	unsigned int		should_wakeup:1;
 #endif

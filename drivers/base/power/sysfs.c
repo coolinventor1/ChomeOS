@@ -398,6 +398,39 @@ static ssize_t wakeup_last_time_show(struct device *dev,
 }
 
 static DEVICE_ATTR(wakeup_last_time_ms, 0444, wakeup_last_time_show, NULL);
+
+
+static ssize_t wakeup_dark_resume_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	return dev->power.use_dark_resume ? sprintf(buf, "%s\n", enabled) :
+			sprintf(buf, "%s\n", disabled);
+}
+
+static ssize_t wakeup_dark_resume_store(struct device *dev,
+				struct device_attribute *attr,
+				const char *buf, size_t n)
+{
+	char *cp;
+	int len = n;
+
+	cp = memchr(buf, '\n', n);
+	if (cp)
+		len = cp - buf;
+	if (len == sizeof enabled - 1
+			&& strncmp(buf, enabled, sizeof enabled - 1) == 0)
+		dev->power.use_dark_resume = true;
+	else if (len == sizeof disabled - 1
+			&& strncmp(buf, disabled, sizeof disabled - 1) == 0)
+		dev->power.use_dark_resume = false;
+	else
+		return -EINVAL;
+	return n;
+}
+
+static DEVICE_ATTR(wakeup_dark_resume, 0644,
+		   wakeup_dark_resume_show, wakeup_dark_resume_store);
+
 #endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_PM_ADVANCED_DEBUG
@@ -491,6 +524,7 @@ static struct attribute *wakeup_attrs[] = {
 	&dev_attr_wakeup_total_time_ms.attr,
 	&dev_attr_wakeup_max_time_ms.attr,
 	&dev_attr_wakeup_last_time_ms.attr,
+	&dev_attr_wakeup_dark_resume.attr,
 #endif
 	NULL,
 };

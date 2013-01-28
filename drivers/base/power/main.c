@@ -59,6 +59,7 @@ static pm_message_t pm_transition;
 
 static int async_error;
 static bool dark_resume;
+static bool use_dark;
 
 /**
  * device_pm_init - Initialize the PM-related part of a device object.
@@ -735,13 +736,16 @@ void dpm_resume(pm_message_t state)
 	mutex_lock(&dpm_list_mtx);
 	pm_transition = state;
 	async_error = 0;
+	dark_resume = false;
 
-	list_for_each_entry(dpd, &dpm_dark_list, list_node) {
-		add_dark_dependency(dpd->dev);
+	if (use_dark) {
+		list_for_each_entry(dpd, &dpm_dark_list, list_node) {
+			add_dark_dependency(dpd->dev);
+		}
+		resume_devices(&dpm_dark_suspended_list, state);
+		async_synchronize_full();
+		dark_resume = check_dark_resume();
 	}
-	resume_devices(&dpm_dark_suspended_list, state);
-	async_synchronize_full();
-	dark_resume = check_dark_resume();
 
 	printk(KERN_INFO "Dark resume of device: %d\n", dark_resume);
 
@@ -874,6 +878,18 @@ bool dpm_is_dark_resume(void)
 	return dark_resume;
 }
 EXPORT_SYMBOL_GPL(dpm_is_dark_resume);
+
+void dpm_get_use_dark(int *val)
+{
+	*val = use_dark ? 1 : 0;
+}
+EXPORT_SYMBOL_GPL(dpm_get_use_dark);
+
+void dpm_save_use_dark(int val)
+{
+	use_dark = val ? true : false;
+}
+EXPORT_SYMBOL_GPL(dpm_save_use_dark);
 
 /*------------------------- Suspend routines -------------------------*/
 

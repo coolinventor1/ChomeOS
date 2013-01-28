@@ -2,6 +2,7 @@
 #include <linux/suspend_ioctls.h>
 #include <linux/utsname.h>
 #include <linux/freezer.h>
+#include <linux/pm.h>
 
 struct swsusp_info {
 	struct new_utsname	uts;

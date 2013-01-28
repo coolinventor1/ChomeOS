@@ -389,6 +389,57 @@ static ssize_t wakeup_count_store(struct kobject *kobj,
 }
 
 power_attr(wakeup_count);
+
+/**
+ * The wakeup_dark_resume attribute allows user space to turn on and off the
+ * ability to do a dark resume. By setting this to 0, no devices will be woken
+ * early to check if we should perform a dark resume.
+ *
+ * This provides a simple way to turn off this feature for devices that may not
+ * want to perform this wakeup which is largely part of a power saving feature.
+ */
+
+static ssize_t wakeup_dark_resume_show(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				char *buf)
+{
+	int val;
+
+	dpm_get_use_dark(&val);
+	return sprintf(buf, "%u\n", val);
+}
+
+static ssize_t wakeup_dark_resume_store(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				const char *buf, size_t n)
+{
+	int val;
+
+	if (sscanf(buf, "%u", &val) == 1) {
+		dpm_save_use_dark(val);
+		return n;
+	}
+	return -EINVAL;
+}
+
+power_attr(wakeup_dark_resume);
+
+static ssize_t wakeup_dark_state_show(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				char *buf)
+{
+	int val = dpm_is_dark_resume() ? 1 : 0;
+	return sprintf(buf, "%u\n", val);
+}
+
+static ssize_t wakeup_dark_state_store(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				const char *buf, size_t n)
+{
+	return -EINVAL;
+}
+
+power_attr(wakeup_dark_state);
 #endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_PM_TRACE
@@ -442,6 +493,8 @@ static struct attribute * g[] = {
 #ifdef CONFIG_PM_SLEEP
 	&pm_async_attr.attr,
 	&wakeup_count_attr.attr,
+	&wakeup_dark_resume_attr.attr,
+	&wakeup_dark_state_attr.attr,
 #ifdef CONFIG_PM_DEBUG
 	&pm_test_attr.attr,
 	&pm_print_times_attr.attr,

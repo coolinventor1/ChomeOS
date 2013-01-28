@@ -667,6 +667,8 @@ extern void dpm_complete(pm_message_t state);
 extern void dpm_add_dark_device(struct dev_pm_dark *dpd);
 extern void dpm_del_dark_device(struct dev_pm_dark *dpd);
 extern bool dpm_is_dark_resume(void);
+extern void dpm_get_use_dark(int *val);
+extern void dpm_save_use_dark(int val);
 
 extern void device_pm_unlock(void);
 extern int dpm_suspend_end(pm_message_t state);

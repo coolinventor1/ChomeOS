@@ -16,6 +16,23 @@
       "revId": "ddb0a20d32a4f03263ebe4c3cf4ceb4ea0d8bb18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//xE4\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2013-01-28T03:18:19Z",
+      "side": 1,
+      "message": "Table 8-17 in PMU chapter",
+      "revId": "ddb0a20d32a4f03263ebe4c3cf4ceb4ea0d8bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

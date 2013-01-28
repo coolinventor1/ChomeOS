@@ -48,6 +48,7 @@ struct cmos_rtc {
 	struct device		*dev;
 	int			irq;
 	struct resource		*iomem;
+	struct dev_pm_dark	dpd;
 
 	void			(*wake_on)(struct device *);
 	void			(*wake_off)(struct device *);
@@ -59,6 +60,7 @@ struct cmos_rtc {
 	u8			day_alrm;
 	u8			mon_alrm;
 	u8			century;
+	bool			wake_source;
 };
 
 /* both platform and pnp busses use negative numbers for invalid irqs */
@@ -434,6 +436,16 @@ static int cmos_procfs(struct device *dev, struct seq_file *seq)
 #define	cmos_procfs	NULL
 #endif
 
+static bool cmos_is_wake_source(struct device *dev)
+{
+	struct cmos_rtc *cmos = dev_get_drvdata(dev);
+
+	if (!cmos)
+		return false;
+
+	return cmos->wake_source;
+}
+
 static const struct rtc_class_ops cmos_rtc_ops = {
 	.read_time		= cmos_read_time,
 	.set_time		= cmos_set_time,
@@ -667,6 +679,10 @@ cmos_do_probe(struct device *dev, struct resource *ports, int rtc_irq)
 		goto cleanup0;
 	}
 
+	cmos_rtc.dpd.dev = dev;
+	cmos_rtc.dpd.is_wake_source = cmos_is_wake_source;
+	dpm_add_dark_device(&cmos_rtc.dpd);
+
 	rename_region(ports, dev_name(&cmos_rtc.rtc->dev));
 
 	spin_lock_irq(&rtc_lock);
@@ -843,6 +859,7 @@ static int cmos_resume(struct device *dev)
 {
 	struct cmos_rtc	*cmos = dev_get_drvdata(dev);
 	unsigned char	tmp = cmos->suspend_ctrl;
+	cmos->wake_source = false;
 
 	/* re-enable any irqs previously active */
 	if (tmp & RTC_IRQMASK) {
@@ -863,6 +880,7 @@ static int cmos_resume(struct device *dev)
 
 			mask = CMOS_READ(RTC_INTR_FLAGS);
 			mask &= (tmp & RTC_IRQMASK) | RTC_IRQF;
+			cmos->wake_source |= is_intr(mask) ? true : false;
 			if (!is_hpet_enabled() || !is_intr(mask))
 				break;
 

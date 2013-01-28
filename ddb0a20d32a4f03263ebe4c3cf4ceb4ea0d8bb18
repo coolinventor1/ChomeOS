@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//xGQ\u003d",
+        "filename": "arch/arm/mach-exynos/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2013-01-28T00:41:15Z",
+      "side": 1,
+      "message": "This register can be removed as Doug\u0027s patch handles it.",
+      "revId": "ddb0a20d32a4f03263ebe4c3cf4ceb4ea0d8bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

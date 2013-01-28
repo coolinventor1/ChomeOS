@@ -284,6 +284,8 @@ static int usb_dev_suspend(struct device *dev)
 
 static int usb_dev_resume(struct device *dev)
 {
+	if (dev->power.use_dark_resume && dpm_is_dark_resume())
+		return 0;
 	return usb_resume(dev, PMSG_RESUME);
 }
 

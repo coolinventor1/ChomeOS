@@ -16,6 +16,24 @@
       "revId": "6584cad4532a4a3f5e1ed8f1e3e9858e2ef94395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//wg0\u003d",
+        "filename": "chromeos/scripts/update_smatch_whitelist",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2013-01-28T22:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//whU\u003d",
+      "revId": "6584cad4532a4a3f5e1ed8f1e3e9858e2ef94395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

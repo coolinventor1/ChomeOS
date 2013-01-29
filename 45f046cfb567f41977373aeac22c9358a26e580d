@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//wDE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "Maybe this should go above the kds check. You can\u0027t have a kds resource without an fb.\n\nif (!desc-\u003efb) {\n  BUG_ON(desc-\u003ekds);\n  return;\n}",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//wC4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "Other than the unlikely the comment is really just describing what the code is doing. Maybe add an unlikely and drop the comment.",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//v/s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "Why wait? If you don\u0027t put this frame up, don\u0027t you end up putting up one of the frames you just deleted?",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//v/o\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "BUG_ON should not have side-effects.",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//v/c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "BUG_ON with side-effect.",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//v/k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-29T18:47:19Z",
+      "side": 1,
+      "message": "Why not atomic_set()?",
+      "revId": "45f046cfb567f41977373aeac22c9358a26e580d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

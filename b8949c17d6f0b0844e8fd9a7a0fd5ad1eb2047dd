@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//vYw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "dived?",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "chrome-os-partner:16819",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYo\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "Usually one \"struct list_head\" is embedded in the object for each list which for which it can be added.  You don\u0027t need a separate \"list_element\" struct.",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "Declare variable at top of function and avoid extra indentation...\n\nOr refactor this into its own helper function.\n\nOr, move the list_head into kbase_context, and avoid \u0027element\u0027 entirely.",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "This is more consistent with the rest of the style of this file:\n   if (element)",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "list_for_each_entry_safe(element, tmp, \u0026kbdev-\u003ekctx_list, link)",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vQA\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "found_element \u003d MALI_TRUE;",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vQE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "if (!found_element)",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vYM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-30T04:16:38Z",
+      "side": 1,
+      "message": "It is pretty, but a bit much for a sysfs entry:\n\nhttp://kernel.org/doc/Documentation/filesystems/sysfs.txt\n\n\"Mixing types, expressing multiple lines of data, and doing fancy\nformatting of data is heavily frowned upon. Doing these things may get you publicly humiliated and your code rewritten without notice.\"\n\nPerhaps use a debugfs entry?\nOr emit an array, but parse with a script?",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

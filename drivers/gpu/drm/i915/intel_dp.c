@@ -1280,9 +1280,8 @@ static void intel_dp_sink_dpms(struct intel_dp *intel_dp, int mode)
 static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
 
-	if (!dev_priv->modeset_initialized)
+	if (!encoder->dev->driver_initialized)
 		return;
 
 	/*
@@ -1309,9 +1308,8 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 	struct drm_device *dev = encoder->dev;
 	struct intel_crtc *intel_crtc = to_intel_crtc(intel_dp->base.base.crtc);
-	struct drm_i915_private *dev_priv = dev->dev_private;
 
-	if (!dev_priv->modeset_initialized) {
+	if (!dev->driver_initialized) {
 		intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
 		return;
 	}
@@ -1332,13 +1330,12 @@ static void
 intel_dp_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-	struct drm_device *dev = encoder->dev;
-	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
 	uint32_t dp_reg = I915_READ(intel_dp->output_reg);
 
 	if (intel_dp->dpms_mode == mode)
 		return;
-	if (!dev_priv->modeset_initialized) {
+	if (!encoder->dev->driver_initialized) {
 		intel_dp->dpms_mode = mode;
 		return;
 	}

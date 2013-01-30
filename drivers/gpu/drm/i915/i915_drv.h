@@ -800,8 +800,6 @@ typedef struct drm_i915_private {
 	struct drm_property *force_audio_property;
 	struct drm_property *adaptive_backlight_property;
 	struct drm_property *panel_gamma_property;
-
-	bool modeset_initialized;
 } drm_i915_private_t;
 
 enum hdmi_force_audio {

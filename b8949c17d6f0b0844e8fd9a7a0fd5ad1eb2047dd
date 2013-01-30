@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//vGE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "ops...divided...I going to fix this",
+      "parentUuid": "AAAAVH//vYw\u003d",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//vYs\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-01-30T04:16:38Z",
       "side": 1,
       "message": "chrome-os-partner:16819",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vGA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "ok I am going to fix this too",
+      "parentUuid": "AAAAVH//vYs\u003d",
       "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//vDQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "Yes you re right. Anyway at the moment we ll stick to this implementation. We ll take an action task to improve this in the future releases.",
+      "parentUuid": "AAAAVH//vYo\u003d",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//vYg\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2013-01-30T04:16:38Z",
       "side": 1,
       "message": "Declare variable at top of function and avoid extra indentation...\n\nOr refactor this into its own helper function.\n\nOr, move the list_head into kbase_context, and avoid \u0027element\u0027 entirely.",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vDI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "agreed...this is a bit messed up because originally it was into an #ifdef that has been removed later on....I\u0027ll fix it",
+      "parentUuid": "AAAAVH//vYg\u003d",
       "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//vDE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "AAAAVH//vYc\u003d",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//vYU\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2013-01-30T04:16:38Z",
       "side": 1,
       "message": "list_for_each_entry_safe(element, tmp, \u0026kbdev-\u003ekctx_list, link)",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vDA\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "AAAAVH//vYU\u003d",
       "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//vC8\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "AAAAVH//vQE\u003d",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//vYM\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
         "patchSetId": 1
@@ -149,6 +275,24 @@
       "writtenOn": "2013-01-30T04:16:38Z",
       "side": 1,
       "message": "It is pretty, but a bit much for a sysfs entry:\n\nhttp://kernel.org/doc/Documentation/filesystems/sysfs.txt\n\n\"Mixing types, expressing multiple lines of data, and doing fancy\nformatting of data is heavily frowned upon. Doing these things may get you publicly humiliated and your code rewritten without notice.\"\n\nPerhaps use a debugfs entry?\nOr emit an array, but parse with a script?",
+      "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vC4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 1,
+      "message": "I would prefer to stay with this implementation for the moment. I would defer this for future improvements. Now I will change it only if you really feel like this is a big issue...",
+      "parentUuid": "AAAAVH//vYM\u003d",
       "revId": "b8949c17d6f0b0844e8fd9a7a0fd5ad1eb2047dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

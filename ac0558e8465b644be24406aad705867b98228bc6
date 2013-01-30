@@ -16,6 +16,24 @@
       "revId": "ac0558e8465b644be24406aad705867b98228bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//vDM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-01-30T15:03:35Z",
+      "side": 0,
+      "message": "Well to be honest it looks redundant considering the new logging system. The reason why I kept all in the same commit is that I didn\u0027t want to have a commit without any memlog mechanism. Anyway it\u0027s up to you...if you think more appropriate to remove in a separate commit I will do so.",
+      "parentUuid": "AAAAVH//vP8\u003d",
+      "revId": "ac0558e8465b644be24406aad705867b98228bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

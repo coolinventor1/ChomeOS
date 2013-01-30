@@ -1128,6 +1128,8 @@ s3c24xx_i2c_parse_dt(struct device_node *np, struct s3c24xx_i2c *i2c)
 	if (of_property_read_u32(np, "samsung,wait-free-us",
 				 &i2c->wait_free_us))
 		i2c->wait_free_us = 50000;
+
+	of_property_read_u32(np, "linux,i2c-class", &i2c->adap.class);
 }
 #else
 static void
@@ -1179,7 +1181,6 @@ static int s3c24xx_i2c_probe(struct platform_device *pdev)
 	i2c->adap.owner   = THIS_MODULE;
 	i2c->adap.algo    = &s3c24xx_i2c_algorithm;
 	i2c->adap.retries = 2;
-	i2c->adap.class   = I2C_CLASS_HWMON | I2C_CLASS_SPD;
 	i2c->tx_setup     = 50;
 
 	init_waitqueue_head(&i2c->wait);

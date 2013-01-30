@@ -100,7 +100,9 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
 	list_for_each_entry(mode, &connector->modes, head)
 		mode->status = MODE_UNVERIFIED;
 
-	if (connector->force) {
+	if (connector->connector_type != DRM_MODE_CONNECTOR_eDP) {
+		connector->status = connector_status_disconnected;
+	} else if (connector->force) {
 		if (connector->force == DRM_FORCE_ON)
 			connector->status = connector_status_connected;
 		else

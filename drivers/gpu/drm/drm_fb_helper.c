@@ -1321,6 +1321,11 @@ bool drm_fb_helper_initial_config(struct drm_fb_helper *fb_helper, int bpp_sel)
 
 	drm_fb_helper_parse_command_line(fb_helper);
 
+	count = drm_fb_helper_probe_connector_modes(
+		fb_helper,
+		dev->mode_config.max_width,
+		dev->mode_config.max_height);
+
 	drm_setup_crtcs(fb_helper);
 
 	return drm_fb_helper_single_fb_probe(fb_helper, bpp_sel);

@@ -176,6 +176,11 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
+	if (!dev->pm_domain) {
+		dev_err(dev, "Failed to dev->pm_domain\n");
+		return -EPROBE_DEFER;
+	}
+
 	pm_runtime_enable(dev);
 	dev_set_drvdata(dev, larbdata);
 	return 0;

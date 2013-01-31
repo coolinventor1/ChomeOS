@@ -230,19 +230,19 @@ struct cyapa_cmd_len {
 };
 
 static const struct cyapa_cmd_len cyapa_i2c_cmds[] = {
-	{CYAPA_OFFSET_SOFT_RESET, 1},
-	{REG_OFFSET_COMMAND_BASE + 1, 1},
-	{REG_OFFSET_DATA_BASE, 1},
-	{REG_OFFSET_DATA_BASE, sizeof(struct cyapa_reg_data)},
-	{REG_OFFSET_COMMAND_BASE, 0},
-	{REG_OFFSET_QUERY_BASE, QUERY_DATA_SIZE},
-	{BL_HEAD_OFFSET, 3},
-	{BL_HEAD_OFFSET, 16},
-	{BL_HEAD_OFFSET, 16},
-	{BL_DATA_OFFSET, 16},
-	{BL_HEAD_OFFSET, 32},
-	{REG_OFFSET_QUERY_BASE, PRODUCT_ID_SIZE},
-	{REG_OFFSET_DATA_BASE, 32}
+	{ CYAPA_OFFSET_SOFT_RESET, 1 },
+	{ REG_OFFSET_COMMAND_BASE + 1, 1 },
+	{ REG_OFFSET_DATA_BASE, 1 },
+	{ REG_OFFSET_DATA_BASE, sizeof(struct cyapa_reg_data) },
+	{ REG_OFFSET_COMMAND_BASE, 0 },
+	{ REG_OFFSET_QUERY_BASE, QUERY_DATA_SIZE },
+	{ BL_HEAD_OFFSET, 3 },
+	{ BL_HEAD_OFFSET, 16 },
+	{ BL_HEAD_OFFSET, 16 },
+	{ BL_DATA_OFFSET, 16 },
+	{ BL_HEAD_OFFSET, 32 },
+	{ REG_OFFSET_QUERY_BASE, PRODUCT_ID_SIZE },
+	{ REG_OFFSET_DATA_BASE, 32 }
 };
 
 static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//t2Q\u003d",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-01-31T22:05:43Z",
+      "side": 1,
+      "message": "Sergei Shtylyov is right: this comment needs to be above the assignment.\n\nAnd I can suggest a more concise phrasing:\n/* Ensure end_io_data is set to NULL before complete() calls blk_put_request(). */",
+      "revId": "8386e58deb4511f020ad9ec6610228ec8abcb498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//trc\u003d",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-01-31T22:05:43Z",
+      "side": 1,
+      "message": "James Bottomley asked:\n\u003e What is the point of open coding sd_start_stop_device() instead\n\u003e  of just calling it in the async function?\n\nWork on responding to this so it shows up in the archives. :)",
+      "revId": "8386e58deb4511f020ad9ec6610228ec8abcb498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

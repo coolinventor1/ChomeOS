@@ -22,6 +22,7 @@
 #include <linux/device-mapper.h>
 #include <crypto/hash.h>
 #include "dm-verity.h"
+#include "kbug.h"
 
 #define DM_MSG_PREFIX			"verity"
 
@@ -621,6 +622,7 @@ static int verity_map(struct dm_target *ti, struct bio *bio,
 	struct dm_verity *v = ti->private;
 	struct dm_verity_io *io;
 
+nFN;
 	bio->bi_bdev = v->data_dev->bdev;
 	bio->bi_sector = verity_map_sector(v, bio->bi_sector);
 
@@ -676,6 +678,7 @@ static int verity_status(struct dm_target *ti, status_type_t type,
 	unsigned sz = 0;
 	unsigned x;
 
+kPRd(type);
 	switch (type) {
 	case STATUSTYPE_INFO:
 		DMEMIT("%c", v->hash_failed ? 'C' : 'V');
@@ -705,12 +708,13 @@ static int verity_status(struct dm_target *ti, status_type_t type,
 	return 0;
 }
 
-static int verity_ioctl(struct dm_target *ti, unsigned cmd,
+/*static*/ int verity_ioctl(struct dm_target *ti, unsigned cmd,
 			unsigned long arg)
 {
 	struct dm_verity *v = ti->private;
 	int r = 0;
 
+kFN;
 	if (v->data_start ||
 	    ti->len != i_size_read(v->data_dev->bdev->bd_inode) >> SECTOR_SHIFT)
 		r = scsi_verify_blk_ioctl(NULL, cmd);
@@ -725,6 +729,7 @@ static int verity_merge(struct dm_target *ti, struct bvec_merge_data *bvm,
 	struct dm_verity *v = ti->private;
 	struct request_queue *q = bdev_get_queue(v->data_dev->bdev);
 
+nFN;
 	if (!q->merge_bvec_fn)
 		return max_size;
 
@@ -739,6 +744,7 @@ static int verity_iterate_devices(struct dm_target *ti,
 {
 	struct dm_verity *v = ti->private;
 
+nFN;
 	return fn(ti, v->data_dev, v->data_start, ti->len, data);
 }
 
@@ -746,6 +752,7 @@ static void verity_io_hints(struct dm_target *ti, struct queue_limits *limits)
 {
 	struct dm_verity *v = ti->private;
 
+nFN;
 	if (limits->logical_block_size < 1 << v->data_dev_block_bits)
 		limits->logical_block_size = 1 << v->data_dev_block_bits;
 
@@ -759,6 +766,7 @@ static void verity_dtr(struct dm_target *ti)
 {
 	struct dm_verity *v = ti->private;
 
+kFN;
 	if (v->verify_wq)
 		destroy_workqueue(v->verify_wq);
 
@@ -1093,6 +1101,7 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 	int i;
 	sector_t hash_position;
 
+kFN;
 	if (argc == DM_VERITY_NUM_POSITIONAL_ARGS)
 		ti->error = positional_args(argc, argv, &args);
 	else
@@ -1301,7 +1310,7 @@ static struct target_type verity_target = {
 	.dtr		= verity_dtr,
 	.map		= verity_map,
 	.status		= verity_status,
-	.ioctl		= verity_ioctl,
+//	.ioctl		= verity_ioctl,
 	.merge		= verity_merge,
 	.iterate_devices = verity_iterate_devices,
 	.io_hints	= verity_io_hints,

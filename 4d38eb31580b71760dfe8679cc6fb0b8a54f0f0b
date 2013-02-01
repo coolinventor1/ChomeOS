@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//tg4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "It should be straightforward to fix even in this release, right?\n\nJust move \"link\" inside kbase_context.  This will even make this patch a bit smaller since you will won\u0027t have to alloc/free k_k_l_e, and all of its associated error checking.",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tdk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "(1) Just remove this check; it is not necessary since the for loop below will just not do any iterations.\n\nThis will unify the function flow and make it easier to follow with just a single \"ERROR_NONE\" exit point (like we had before).\n\n(2) Do this in a separate commit, since it is an unrelated change.\n\n(3) By the way... what happens if i \u003e nr_pages ?",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tdw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "This assumes max_shared_memory is PAGE_SIZE aligned (this might be a good assumption, I don\u0027t know).\n\nIf not, this will init one page too few (that last, partially filled page).",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tc4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "I\u0027m trying to figure out if these changes are related to the new mem display in sysfs?\n\nThey should probably be their own patch.",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tdE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "Please remove this sysfs entry in a separate patch.\n\nHowever, I think it is fine to have a sysfs entry that provides a sum of all memory in addition to the detailed report - especially since your detailed report may be truncated in its current form...",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tgs\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "if (element) \n\n\nBut, if you get rid of k_k_l_e, this all goes away...",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//tgw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "dev_warn() ?",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//te4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-01T02:01:19Z",
+      "side": 1,
+      "message": "How many entries do you expect to have?\n\nUsing sysfs, you can return at most PAGE_SIZE (4096) bytes on arm.  With this formatting you are using ~80 char header, at least 42 chars per device \u0026 per context. \n\nThus, this will report at most 95 devices+contexts (this may be plenty, I really don\u0027t know!). \n\nAlso, I foresee we will probably want to read, parse, collect, analyze and/or report this data from userspace utilities.  In which case the kernel provided formatting here just gets in the way.  It would be easier to parse a simple array of (ASCII encoded) numbers.\n\nAnother way would be to provide a sysfs directory hierarchy, where each sudirectory was a node (osdev?), and had two files, \"max_pages\" and \"cur_pages\", and a subdirectory \"contexts\" with its own \"max_pages\" and \"cur_pages\".\n\nI would prefer:\n  a) either remove this pretty printed output - or move it to debugfs instead of sysfs.\n  b) for sysfs, use multiple files (so it can scale w/out hitting the page limit), and for each just return an array of numbers (leave the presentation to userspace).",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

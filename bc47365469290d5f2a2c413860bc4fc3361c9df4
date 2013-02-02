@@ -16,6 +16,24 @@
       "revId": "bc47365469290d5f2a2c413860bc4fc3361c9df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//s7c\u003d",
+        "filename": "drivers/base/dma-buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-02T04:53:56Z",
+      "side": 1,
+      "message": "Ah nevermind, mmap will need the vma file to be setup. Hrm. So yeah, it\u0027s going to look ugly.",
+      "parentUuid": "AAAAVH//s7k\u003d",
+      "revId": "bc47365469290d5f2a2c413860bc4fc3361c9df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

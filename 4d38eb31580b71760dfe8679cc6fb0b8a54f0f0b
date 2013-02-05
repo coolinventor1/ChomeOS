@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//sog\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-02-05T18:05:45Z",
+      "side": 1,
+      "message": "(1) and (2) agreed\n\n(3) is not possible..see ln157",
+      "parentUuid": "AAAAVH//tdk\u003d",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//tdw\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_mem.c",
         "patchSetId": 2
@@ -115,6 +133,24 @@
       "writtenOn": "2013-02-01T02:01:19Z",
       "side": 1,
       "message": "dev_warn() ?",
+      "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//rrg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2013-02-05T18:05:45Z",
+      "side": 1,
+      "message": "in theory you re right as per\nhttp://lxr.linux.no/#linux+v3.7.6/Documentation/CodingStyle#L655\nIn practice all the driver is inconsistent. I\u0027ve opened a bug internally to raise the problem. It ll be probably fixed in next releases",
+      "parentUuid": "AAAAVH//tgw\u003d",
       "revId": "4d38eb31580b71760dfe8679cc6fb0b8a54f0f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

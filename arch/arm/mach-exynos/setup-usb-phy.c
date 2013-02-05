@@ -443,6 +443,7 @@ static int exynos5_usb_phy20_exit(struct platform_device *pdev)
 {
 	u32 hostphy_ctrl0, otgphy_sys, hsic_ctrl;
 	struct clk *host_clk = NULL;
+	struct regulator *hub_reset;
 
 	if (atomic_dec_return(&host_usage) > 0) {
 		dev_info(&pdev->dev, "still being used\n");
@@ -475,6 +476,13 @@ static int exynos5_usb_phy20_exit(struct platform_device *pdev)
 	exynos_usb_phy_control(USB_PHY1, PHY_DISABLE);
 
 	exynos_usb_phy_clock_disable(host_clk);
+
+	/* put HSIC under reset */
+	hub_reset = regulator_get(NULL, "hsichub-reset-l");
+	if (!IS_ERR(hub_reset)) {
+		regulator_disable(hub_reset);
+		regulator_put(hub_reset);
+	}
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//rVU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-05T20:45:17Z",
+      "side": 1,
+      "message": "I almost missed this. The kernel tree commit header needs to be:\n\nCHROMIUM: gobi: check for overflow in buffer_new()",
+      "revId": "9238d53d02d49d049235a373d60515bf2628d7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//rVM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-05T20:45:41Z",
+      "side": 1,
+      "message": "This needs to be:\n\nCHROMIUM: gobi: fix integer wraparound bug",
+      "revId": "950cef87aaa663fc571ba9d44d37f523df53238a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

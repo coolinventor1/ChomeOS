@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//rUo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-05T20:58:36Z",
+      "side": 1,
+      "message": "the kernel standard (used for doing up-rev merging) is:\n\nCHROMIUM: AREA: TITLE\n\nso this really does need to literally be:\n\nCHROMIUM: gobi: fix integer wraparound bug",
+      "revId": "11b1cf0770682a0f0d4bebde7420c3e248fed4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

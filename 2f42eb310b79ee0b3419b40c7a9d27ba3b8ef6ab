@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//qiQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-06T16:46:11Z",
+      "side": 1,
+      "message": "This cherry-pick doesn\u0027t make sense to me; isn\u0027t this the initial commit for this patch?",
+      "revId": "2f42eb310b79ee0b3419b40c7a9d27ba3b8ef6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

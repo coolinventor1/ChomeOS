@@ -15,6 +15,7 @@
 #include <linux/bug.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/watchdog.h>	/* for WDIOF_CARDRESET */
 
 #include <mach/regs-clock.h>
 #include <mach/pmu.h>
@@ -331,6 +332,17 @@ void __iomem *exynos5_list_diable_wfi_wfe[] = {
 	EXYNOS5_FSYS_ARM_OPTION,
 };
 
+
+/*
+ * RST_STAT bits:
+ *	power-on boot  will set bit 16
+ *	Watchdog reset will set bit 20
+ *	"warm" reboot  will set bit 29
+ */
+#define EXYNOS4_RST_STAT	(S3C_ADDR(0x10020000) + 0x0404)
+#define EXYNOS5_RST_STAT	(S3C_ADDR(0x02180000) + 0x0404)
+#define EXYNOS_WDTRESET		(1 << 20)
+
 static void exynos5_power_off(void)
 {
 	unsigned int tmp;
@@ -448,6 +460,34 @@ static void exynos5250_disable_isp(void)
 		usleep_range(80, 100);
 	}
 	WARN_ON(i == ISP_DISABLE_TRIES);
+}
+
+
+/*
+ * exynos_get_bootstatus() is referenced by drivers/watchdog/s3c2410_wdt.c
+ * to support generic WDIOC_GETBOOTSTATUS ioctl.
+ * See Documentation/watchdog/watchdog-api.txt for user API.
+ *
+ * Other subsystems might need to set bits too.
+ * (e.g. WDIOF_OVERHEAT or WDIOF_FANFAULT).
+ */
+unsigned int __init exynos_get_bootstatus(void)
+{
+	unsigned int rst_stat;
+	void __iomem *reg;
+
+	if (soc_is_exynos5250())
+		reg = EXYNOS5_RST_STAT;
+	else
+		reg = EXYNOS4_RST_STAT;
+
+	rst_stat = readl(reg);
+	if (rst_stat & EXYNOS_WDTRESET) {
+		pr_warning("EXYNOS Watchdog timed out - caused last reboot!"
+				"(RST_STAT %#0x)\n", rst_stat);
+		return WDIOF_CARDRESET;
+	}
+	return 0;
 }
 
 static int __init exynos4_pmu_init(void)

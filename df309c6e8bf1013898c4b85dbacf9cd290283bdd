@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//qLE\u003d",
+        "filename": "drivers/watchdog/s3c2410_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-06T21:13:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this will fly upstream.  Needs to be more generic.  I notice that things in \"arch/arm/mach-sa1100\" and \"arch/arm/mach-pxa\" use reset_status to accomplish something like this.  Maybe that would work?\n\nAnother option that might (?) work is to do something like what the USB driver in linuxnext does.  There\u0027s a device tree node that specifies an address that should be used for phy control and that address is in a different functional block.  See \"usbphy-sys\" in \"Documentation/devicetree/bindings/usb/samsung-usbphy.txt\".  I\u0027m not sure if that\u0027s an officially sanctioned way to do stuff like this, though.\n\nMike: do you have any thoughts?",
+      "revId": "df309c6e8bf1013898c4b85dbacf9cd290283bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//qLI\u003d",
+        "filename": "drivers/watchdog/s3c2410_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-06T21:13:41Z",
+      "side": 1,
+      "message": "Remove this.  It doesn\u0027t belong in this driver.",
+      "revId": "df309c6e8bf1013898c4b85dbacf9cd290283bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

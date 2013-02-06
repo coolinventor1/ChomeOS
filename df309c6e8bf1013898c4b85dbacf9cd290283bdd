@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//qG0\u003d",
+        "filename": "drivers/watchdog/s3c2410_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-02-06T21:52:32Z",
+      "side": 1,
+      "message": "Not only that, but in some cases you can build for exynos4+5, so the ifdef doesn\u0027t mean anything at runtime.\n\nDo we know what families of the watchdog have this? If it\u0027s only 5250 then we can add a check for \"samsung,exynos5-wdt\" and add that as a compatible field in the device tree. Or, whatever other versions of the IP implement the same funcitonality (the first version of product that had this version of the IP would be used to name it)",
+      "parentUuid": "AAAAVH//qJA\u003d",
+      "revId": "df309c6e8bf1013898c4b85dbacf9cd290283bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//qLI\u003d",
         "filename": "drivers/watchdog/s3c2410_wdt.c",
         "patchSetId": 1

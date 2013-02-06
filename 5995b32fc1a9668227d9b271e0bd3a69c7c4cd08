@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//qiI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-06T16:47:20Z",
+      "side": 1,
+      "message": "sorry, missed this the first time: BUG\u003d and TEST\u003d should be included here too.",
+      "revId": "5995b32fc1a9668227d9b271e0bd3a69c7c4cd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

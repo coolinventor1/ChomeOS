@@ -320,6 +320,11 @@ static void wdt_reset_init(void)
 {
 	unsigned int value;
 
+	value = __raw_readl(EXYNOS_RST_STAT);
+	if (value & EXYNOS_WDTRESET)
+		printk(KERN_WARNING "EXYNOS Watchdog timed out caused reboot!"
+				"(RST_STAT 0x%0x)\n", value);
+
 	value = __raw_readl(EXYNOS5_AUTOMATIC_WDT_RESET_DISABLE);
 	value &= ~EXYNOS5_SYS_WDTRESET;
 	__raw_writel(value, EXYNOS5_AUTOMATIC_WDT_RESET_DISABLE);

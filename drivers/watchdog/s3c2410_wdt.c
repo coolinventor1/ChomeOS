@@ -206,6 +206,25 @@ static int s3c2410wdt_set_heartbeat(struct watchdog_device *wdd, unsigned timeou
 
 	wdd->timeout = timeout;
 
+#ifdef CONFIG_SOC_EXYNOS5250
+	/*
+	 * wdd->bootstatus is referenced by drivers/watchdog/watchdog_dev.c
+	 * to support generic WDIOC_GETBOOTSTATUS ioctl.
+	 * See Documentation/watchdog/watchdog-api.txt for user API.
+	 */
+	wdd->bootstatus = 0;
+	count = readl(EXYNOS_RST_STAT);
+	/* power-on boot will set EXYNOS_PINRESET */
+	/* "warm" reboot will set EXYNOS_SWRESET */
+	if (count & EXYNOS_WDTRESET)
+		wdd->bootstatus |= WDIOF_CARDRESET;
+
+	/* TODO: could report WDIOF_OVERHEAT here too
+	 * if (count & TBD)
+	 *	wdd->bootstatus |= WDIOF_OVERHEAT;
+	 */
+#endif
+
 	return 0;
 }
 

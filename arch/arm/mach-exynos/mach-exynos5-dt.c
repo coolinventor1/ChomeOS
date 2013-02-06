@@ -939,10 +939,12 @@ static struct platform_device *smdk5250_devices[] __initdata = {
 #ifdef CONFIG_DRM_EXYNOS_HDMI
 	&exynos_drm_hdmi_device,
 #endif
+#if 0
 	&s3c_device_adc_ntc_thermistor0,
 	&s3c_device_adc_ntc_thermistor1,
 	&s3c_device_adc_ntc_thermistor2,
 	&s3c_device_adc_ntc_thermistor3,
+#endif
 #ifdef CONFIG_BUSFREQ_OPP
 	&exynos5_busfreq,
 #endif

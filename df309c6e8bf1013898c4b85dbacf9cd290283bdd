@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//qJA\u003d",
+        "filename": "drivers/watchdog/s3c2410_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-02-06T21:18:05Z",
+      "side": 1,
+      "message": "yeah, i think doing it through DT is about the only way to make this generic :/\n\nif there\u0027s a pre-existing example for specifying an address + size + bits to read, then that\u0027s even better",
+      "parentUuid": "AAAAVH//qLE\u003d",
+      "revId": "df309c6e8bf1013898c4b85dbacf9cd290283bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//qLI\u003d",
         "filename": "drivers/watchdog/s3c2410_wdt.c",
         "patchSetId": 1

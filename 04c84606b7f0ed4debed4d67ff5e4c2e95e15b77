@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//oo4\u003d",
+        "filename": "kernel/power/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-02-08T17:12:41Z",
+      "side": 1,
+      "message": "S3 is an x86 specific term. Change it to suspend-to-RAM.",
+      "revId": "04c84606b7f0ed4debed4d67ff5e4c2e95e15b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//oow\u003d",
+        "filename": "kernel/power/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-02-08T17:12:41Z",
+      "side": 1,
+      "message": "good to give an example here -- backlight not turning on, audio off, USB devices not coming up etc.",
+      "revId": "04c84606b7f0ed4debed4d67ff5e4c2e95e15b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//oos\u003d",
+        "filename": "kernel/power/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-02-08T17:12:41Z",
+      "side": 1,
+      "message": "s/case/choose",
+      "revId": "04c84606b7f0ed4debed4d67ff5e4c2e95e15b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

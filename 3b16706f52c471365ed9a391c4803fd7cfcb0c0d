@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//op0\u003d",
+        "filename": "arch/x86/kernel/msr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-02-08T16:50:04Z",
+      "side": 1,
+      "message": "nit: these registers relate to the entire Ivy Bridge package and not just the GPU (i915).",
+      "revId": "3b16706f52c471365ed9a391c4803fd7cfcb0c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

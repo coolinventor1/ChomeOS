@@ -284,6 +284,13 @@ static int usb_dev_suspend(struct device *dev)
 
 static int usb_dev_resume(struct device *dev)
 {
+#ifdef CONFIG_PM_SLEEP
+	if (dev->power.use_dark_resume && dpm_is_dark_resume()) {
+		pr_info("%s: disabled for dark resume\n", dev_name(dev));
+		return 0;
+	}
+#endif
+
 	return usb_resume(dev, PMSG_RESUME);
 }
 

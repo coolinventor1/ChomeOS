@@ -243,3 +243,16 @@ config PM_GENERIC_DOMAINS_RUNTIME
 config CPU_PM
 	bool
 	depends on SUSPEND || CPU_IDLE
+
+config PM_DARK_RESUME
+	bool "PM Dark Resume"
+	depends on PM_SLEEP
+	help
+	  This adds functionality to the kernel that allows us to wakeup from S3 in
+	  a special state. Drivers can do something different for resume based on
+	  this state and user space can check if we are in this space through
+	  /sys/power/dark_resume_state. The expectation is that user space can case
+	  what it does on whether this state is met. If this dark resume happened,
+	  we can go back to S3 or hibernate based on variables that user space
+	  determines.
+

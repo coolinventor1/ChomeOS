@@ -49,12 +49,18 @@ LIST_HEAD(dpm_prepared_list);
 LIST_HEAD(dpm_suspended_list);
 LIST_HEAD(dpm_late_early_list);
 LIST_HEAD(dpm_noirq_list);
+#ifdef CONFIG_PM_DARK_RESUME
+LIST_HEAD(dpm_dark_list);
+#endif
 
 struct suspend_stats suspend_stats;
 static DEFINE_MUTEX(dpm_list_mtx);
 static pm_message_t pm_transition;
 
 static int async_error;
+#ifdef CONFIG_PM_DARK_RESUME
+static bool dark_resume;
+#endif
 
 /**
  * device_pm_init - Initialize the PM-related part of a device object.
@@ -658,6 +664,23 @@ static bool is_async(struct device *dev)
 		&& !pm_trace_is_enabled();
 }
 
+#ifdef CONFIG_PM_DARK_RESUME
+
+static bool check_dark_resume(void)
+{
+	struct dev_pm_dark *dpd;
+	bool dark = false;
+
+	list_for_each_entry(dpd, &dpm_dark_list, list_node) {
+		if (dpd->is_wake_source)
+			dark |= dpd->is_wake_source(dpd->dev);
+	}
+
+	return dark;
+}
+
+#endif
+
 /**
  * dpm_resume - Execute "resume" callbacks for non-sysdev devices.
  * @state: PM transition of the system being carried out.
@@ -675,6 +698,10 @@ void dpm_resume(pm_message_t state)
 	mutex_lock(&dpm_list_mtx);
 	pm_transition = state;
 	async_error = 0;
+#ifdef CONFIG_PM_DARK_RESUME
+	dark_resume = check_dark_resume();
+	printk(KERN_INFO "Dark resume of system: %d\n", dark_resume);
+#endif
 
 	list_for_each_entry(dev, &dpm_suspended_list, power.entry) {
 		INIT_COMPLETION(dev->power.completion);
@@ -796,6 +823,54 @@ void dpm_resume_end(pm_message_t state)
 }
 EXPORT_SYMBOL_GPL(dpm_resume_end);
 
+#ifdef CONFIG_PM_DARK_RESUME
+
+/**
+ * dpm_add_dark_device - Add a device to the dpm_dark_list.
+ * @dpd: struct that contains a pointer to the device and the function pointer
+ * that returns true if the device is the wake source.
+ *
+ * We resume the devices in dpm_dark_list before others so we can check if we
+ * need to do a dark resume.
+ */
+void dpm_add_dark_source(struct dev_pm_dark *dpd)
+{
+	if (!dpd->is_source) {
+		list_add(&dpd->list_node, &dpm_dark_list);
+		dpd->is_source = true;
+	}
+}
+EXPORT_SYMBOL_GPL(dpm_add_dark_source);
+
+/**
+ * dpm_del_dark_device - Remove a device from the dpm_dark_list.
+ * @dpd: the struct that contains a pointer to the device we no longer count as
+ * a dark device.
+ */
+void dpm_del_dark_source(struct dev_pm_dark *dpd)
+{
+	if (dpd->is_source) {
+		list_del(&dpd->list_node);
+		dpd->is_source = false;
+	}
+}
+EXPORT_SYMBOL_GPL(dpm_del_dark_source);
+
+/**
+ * dpm_is_dark_resume - Check if we are in the middle of a dark resume.
+ *
+ * Devices may call this during their resume function to check if we are in the
+ * middle of a dark resume (and accordingly change behavior). Note that a dark
+ * device (in dpm_dark_list) should not call this function since it's largely
+ * meaningless at that point.
+ */
+bool dpm_is_dark_resume(void)
+{
+	return dark_resume;
+}
+EXPORT_SYMBOL_GPL(dpm_is_dark_resume);
+
+#endif /* CONFIG_PM_DARK_RESUME */
 
 /*------------------------- Suspend routines -------------------------*/
 

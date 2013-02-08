@@ -542,7 +542,9 @@ struct dev_pm_info {
 	struct list_head	entry;
 	struct completion	completion;
 	struct wakeup_source	*wakeup;
+	struct dev_pm_dark	*dpd;
 	bool			wakeup_path:1;
+	bool			use_dark_resume:1;
 #else
 	unsigned int		should_wakeup:1;
 #endif
@@ -590,6 +592,17 @@ extern int dev_pm_put_subsys_data(struct device *dev);
  */
 struct dev_pm_domain {
 	struct dev_pm_ops	ops;
+};
+
+/*
+ * For devices that determine if a dark resume should happen or not. caused_wake
+ * should be called one time after resume.
+ */
+struct dev_pm_dark {
+	struct list_head list_node;
+	struct device *dev;
+	bool (*caused_wake)(struct device *dev);
+	bool is_source;
 };
 
 /*
@@ -652,6 +665,10 @@ extern void dpm_resume_start(pm_message_t state);
 extern void dpm_resume_end(pm_message_t state);
 extern void dpm_resume(pm_message_t state);
 extern void dpm_complete(pm_message_t state);
+
+extern int dpm_add_dark_source(struct dev_pm_dark *dpd);
+extern int dpm_del_dark_source(struct dev_pm_dark *dpd);
+extern bool dpm_is_dark_resume(void);
 
 extern void device_pm_unlock(void);
 extern int dpm_suspend_end(pm_message_t state);

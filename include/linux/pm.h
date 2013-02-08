@@ -543,6 +543,10 @@ struct dev_pm_info {
 	struct completion	completion;
 	struct wakeup_source	*wakeup;
 	bool			wakeup_path:1;
+#ifdef CONFIG_PM_DARK_RESUME
+	struct dev_pm_dark	*dpd;
+	bool			use_dark_resume:1;
+#endif
 #else
 	unsigned int		should_wakeup:1;
 #endif
@@ -591,6 +595,22 @@ extern int dev_pm_put_subsys_data(struct device *dev);
 struct dev_pm_domain {
 	struct dev_pm_ops	ops;
 };
+
+#ifdef CONFIG_PM_DARK_RESUME
+
+/*
+ * For devices that determine if a dark resume should happen or not. These
+ * devices (and parents) are resumed ina step before the rest of the devices. If
+ * any of these devices return true for is_wake_source, we do a dark resume.
+ */
+struct dev_pm_dark {
+	struct list_head list_node;
+	struct device *dev;
+	bool (*is_wake_source)(struct device *dev);
+	bool is_source;
+};
+
+#endif
 
 /*
  * The PM_EVENT_ messages are also used by drivers implementing the legacy
@@ -652,6 +672,13 @@ extern void dpm_resume_start(pm_message_t state);
 extern void dpm_resume_end(pm_message_t state);
 extern void dpm_resume(pm_message_t state);
 extern void dpm_complete(pm_message_t state);
+
+#ifdef CONFIG_PM_DARK_RESUME
+extern void dpm_add_dark_source(struct dev_pm_dark *dpd);
+extern void dpm_del_dark_source(struct dev_pm_dark *dpd);
+extern bool dpm_is_dark_resume(void);
+extern void dpm_save_use_dark(int val);
+#endif
 
 extern void device_pm_unlock(void);
 extern int dpm_suspend_end(pm_message_t state);

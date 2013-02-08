@@ -389,6 +389,28 @@ static ssize_t wakeup_count_store(struct kobject *kobj,
 }
 
 power_attr(wakeup_count);
+
+#ifdef CONFIG_PM_DARK_RESUME
+/*
+ * State that user space can query to check if a dark resume happened.
+ */
+static ssize_t dark_resume_state_show(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				char *buf)
+{
+	int val = dpm_is_dark_resume() ? 1 : 0;
+	return sprintf(buf, "%u\n", val);
+}
+
+static ssize_t dark_resume_state_store(struct kobject *kobj,
+				struct kobj_attribute *attr,
+				const char *buf, size_t n)
+{
+	return -EINVAL;
+}
+
+power_attr(dark_resume_state);
+#endif /* CONFIG_PM_DARK_RESUME */
 #endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_PM_TRACE
@@ -442,6 +464,9 @@ static struct attribute * g[] = {
 #ifdef CONFIG_PM_SLEEP
 	&pm_async_attr.attr,
 	&wakeup_count_attr.attr,
+#ifdef CONFIG_PM_DARK_RESUME
+	&dark_resume_state_attr.attr,
+#endif
 #ifdef CONFIG_PM_DEBUG
 	&pm_test_attr.attr,
 	&pm_print_times_attr.attr,

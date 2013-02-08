@@ -16,6 +16,24 @@
       "revId": "3b16706f52c471365ed9a391c4803fd7cfcb0c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ois\u003d",
+        "filename": "arch/x86/kernel/msr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-02-08T18:57:28Z",
+      "side": 1,
+      "message": "Ah! Good to know. Okay, thanks.",
+      "parentUuid": "AAAAVH//op0\u003d",
+      "revId": "3b16706f52c471365ed9a391c4803fd7cfcb0c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

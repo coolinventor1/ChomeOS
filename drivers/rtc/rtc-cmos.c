@@ -44,6 +44,9 @@
 #include <asm-generic/rtc.h>
 
 struct cmos_rtc {
+#ifdef CONFIG_PM_DARK_RESUME
+	struct dev_pm_dark	dpd;
+#endif
 	struct rtc_device	*rtc;
 	struct device		*dev;
 	int			irq;
@@ -59,6 +62,10 @@ struct cmos_rtc {
 	u8			day_alrm;
 	u8			mon_alrm;
 	u8			century;
+#ifdef CONFIG_PM_DARK_RESUME
+	unsigned char		stored_mask;
+	bool			wake_source_checked;
+#endif
 };
 
 /* both platform and pnp busses use negative numbers for invalid irqs */
@@ -434,6 +441,36 @@ static int cmos_procfs(struct device *dev, struct seq_file *seq)
 #define	cmos_procfs	NULL
 #endif
 
+#ifdef CONFIG_PM_DARK_RESUME
+
+static bool cmos_is_wake_source(struct device *dev)
+{
+	struct cmos_rtc *cmos = dev_get_drvdata(dev);
+	unsigned char tmp;
+	bool ret = false;
+
+	if (!cmos)
+		return false;
+
+	tmp = cmos->suspend_ctrl;
+	if (tmp & RTC_IRQMASK) {
+		spin_lock_irq(&rtc_lock);
+
+		cmos->wake_source_checked = true;
+		CMOS_WRITE(tmp, RTC_CONTROL);
+		hpet_set_rtc_irq_bit(tmp & RTC_IRQMASK);
+		cmos->stored_mask = CMOS_READ(RTC_INTR_FLAGS);
+		cmos->stored_mask &= (tmp & RTC_IRQMASK) | RTC_IRQF;
+		ret = is_intr(cmos->stored_mask);
+
+		spin_unlock_irq(&rtc_lock);
+	}
+
+	return ret;
+}
+
+#endif /* CONFIG_PM_DARK_RESUME */
+
 static const struct rtc_class_ops cmos_rtc_ops = {
 	.read_time		= cmos_read_time,
 	.set_time		= cmos_set_time,
@@ -667,6 +704,13 @@ cmos_do_probe(struct device *dev, struct resource *ports, int rtc_irq)
 		goto cleanup0;
 	}
 
+#ifdef CONFIG_PM_DARK_RESUME
+	dev->power.dpd = &cmos_rtc.dpd;
+	cmos_rtc.dpd.is_wake_source = cmos_is_wake_source;
+	cmos_rtc.dpd.dev = dev;
+	cmos_rtc.dpd.is_source = false;
+#endif
+
 	rename_region(ports, dev_name(&cmos_rtc.rtc->dev));
 
 	spin_lock_irq(&rtc_lock);
@@ -858,11 +902,24 @@ static int cmos_resume(struct device *dev)
 
 		spin_lock_irq(&rtc_lock);
 		do {
+#ifdef CONFIG_PM_DARK_RESUME
+			if (cmos->wake_source_checked) {
+				cmos->wake_source_checked = false;
+				mask = cmos->stored_mask;
+			} else {
+				CMOS_WRITE(tmp, RTC_CONTROL);
+				hpet_set_rtc_irq_bit(tmp & RTC_IRQMASK);
+
+				mask = CMOS_READ(RTC_INTR_FLAGS);
+				mask &= (tmp & RTC_IRQMASK) | RTC_IRQF;
+			}
+#else
 			CMOS_WRITE(tmp, RTC_CONTROL);
 			hpet_set_rtc_irq_bit(tmp & RTC_IRQMASK);
 
 			mask = CMOS_READ(RTC_INTR_FLAGS);
 			mask &= (tmp & RTC_IRQMASK) | RTC_IRQF;
+#endif
 			if (!is_hpet_enabled() || !is_intr(mask))
 				break;
 

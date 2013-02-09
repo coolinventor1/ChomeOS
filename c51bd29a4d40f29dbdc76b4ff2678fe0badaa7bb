@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//oQs\u003d",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-09T00:03:58Z",
+      "side": 1,
+      "message": "it\u0027s a really low performance way of finding the right entry, but as the max77686 driver is doing this, let\u0027s say it\u0027s acceptable.",
+      "revId": "c51bd29a4d40f29dbdc76b4ff2678fe0badaa7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//oRA\u003d",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-09T00:03:58Z",
+      "side": 1,
+      "message": "we probably need this to keep legacy working, but that\u0027s a bit sad, regular (non DT enabled) users should also fill their platdata correctly.\nit\u0027s good enough for now.",
+      "revId": "c51bd29a4d40f29dbdc76b4ff2678fe0badaa7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

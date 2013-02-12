@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//m4Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-02-12T22:51:03Z",
+      "side": 1,
+      "message": "Stray whitespace.",
+      "revId": "03812407fbdf46a45621c9b0d86e8faf779f5327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

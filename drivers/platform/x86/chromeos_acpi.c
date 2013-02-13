@@ -787,6 +787,9 @@ static int __init chromeos_acpi_init(void)
 	}
 	printk(MY_INFO "installed%s\n",
 	       chromeos_on_legacy_firmware() ? " (legacy mode)" : "");
+
+	printk("chromeos_acpi: enabling S3 USB wake\n");
+	acpi_evaluate_object(NULL, "\\S3UE", NULL, NULL);
 	return 0;
 }
 

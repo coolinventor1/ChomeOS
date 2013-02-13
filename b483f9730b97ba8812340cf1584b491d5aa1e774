@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//mYU\u003d",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000122
+      },
+      "writtenOn": "2013-02-13T15:03:58Z",
+      "side": 1,
+      "message": "call the following code before goto getid_retry:\n\n  ps2_drain(\u0026atkbd-\u003eps2dev, 16, 100/*ms*/);",
+      "revId": "b483f9730b97ba8812340cf1584b491d5aa1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//mYQ\u003d",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000122
+      },
+      "writtenOn": "2013-02-13T15:03:58Z",
+      "side": 1,
+      "message": "call the following code before goto getid_retry:\n\n  ps2_drain(\u0026atkbd-\u003eps2dev, 16, 100/*ms*/);",
+      "revId": "b483f9730b97ba8812340cf1584b491d5aa1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

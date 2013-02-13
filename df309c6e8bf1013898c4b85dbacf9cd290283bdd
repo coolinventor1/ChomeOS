@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//mjo\u003d",
+        "filename": "drivers/watchdog/s3c2410_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-02-13T01:50:30Z",
+      "side": 1,
+      "message": "Olof, I found exynos4 has the same RST_STAT and have moved most of this code to exynos/pmu.c as suggested last night.\n\nHowever I still can\u0027t escape from using an #ifdef since the following ARCH\u0027s use s3c2410_wdt driver:\n    ARCH_S3C24XX\n    ARCH_S3C64XX\n    ARCH_S5P64X0\n    ARCH_S5PC100\n    ARCH_S5PV210\n    ARCH_EXYNOS\n\nand I\u0027ve only provided support for the last one. Will need some additional guidance on this.",
+      "parentUuid": "AAAAVH//qG0\u003d",
+      "revId": "df309c6e8bf1013898c4b85dbacf9cd290283bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//qLI\u003d",
         "filename": "drivers/watchdog/s3c2410_wdt.c",
         "patchSetId": 1

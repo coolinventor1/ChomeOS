@@ -22,7 +22,6 @@
  * @get_edid: Returns an edid with mode data from the panel
  * @check_timing: Returns 0 if the given timing is valid for the panel
  * @power: Sets the panel's power to mode
- * @dpms: Same as power, but called in different places. Best to avoid it
  * @mode_fixup: Copies and optionally alters mode to adjusted_mode
  * @mode_set: Sets the panel to output mode
  * @commit: Commits changes to the panel from mode_set
@@ -35,7 +34,6 @@ struct exynos_panel_ops {
 	struct edid *(*get_edid)(void *ctx, struct drm_connector *connector);
 	int (*check_timing)(void *ctx, void *timing);
 	int (*power)(void *ctx, int mode);
-	int (*dpms)(void *ctx, int mode);
 	void (*mode_fixup)(void *ctx, struct drm_connector *connector,
 				struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode);
@@ -54,7 +52,6 @@ struct exynos_panel_ops {
  * @enable_vblank: Enable the controller's vblank interrupt and set pipe
  * @disable_vblank: Disable the controller's vblank interrupt
  * @power: Sets the controller's power to mode
- * @dpms: Same as power, but called in different places. Best to avoid it
  * @mode_set: Sets the controller to output mode
  * @commit: Applies controller level settings (as opposed to window level)
  * @apply: Commits the changes on all of the controller's windows
@@ -67,7 +64,6 @@ struct exynos_controller_ops {
 	int (*enable_vblank)(void *ctx, int pipe);
 	void (*disable_vblank)(void *ctx);
 	int (*power)(void *ctx, int mode);
-	int (*dpms)(void *ctx, int mode);
 	void (*mode_set)(void *ctx, struct exynos_drm_overlay *overlay);
 	void (*commit)(void *ctx);
 	void (*apply)(void *ctx);

@@ -669,7 +669,15 @@ static void exit_mm(struct task_struct * tsk)
 			set_task_state(tsk, TASK_UNINTERRUPTIBLE);
 			if (!self.task) /* see coredump_finish() */
 				break;
+			/*
+			 * If core_pattern is set to pipe, then we could
+			 * wait here for unbounded time. We don't want to
+			 * prevent suspend. We also don't want to trigger
+			 * the hung_task detector. So skip freezer.
+			 */
+			freezer_do_not_count();
 			schedule();
+			freezer_count();
 		}
 		__set_task_state(tsk, TASK_RUNNING);
 		down_read(&mm->mmap_sem);

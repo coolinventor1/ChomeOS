@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//kmo\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-15T01:08:49Z",
+      "side": 1,
+      "message": "you mean 98095 ?",
+      "revId": "fc5778242a24e86ce18239345a229a18e9aaf645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//kmk\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-15T01:08:49Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "fc5778242a24e86ce18239345a229a18e9aaf645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

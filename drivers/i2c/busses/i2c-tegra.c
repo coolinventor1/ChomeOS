@@ -233,6 +233,9 @@ struct tegra_i2c_dev {
 	struct clk *div_clk;
 	struct clk *fast_clk;
 	struct clk *slow_clk;
+	bool needs_cl_dvfs_clock;
+	struct clk *dvfs_ref_clk;
+	struct clk *dvfs_soc_clk;
 	struct clk *host1x_clk;
 	struct clk *sor_clk;
 	struct clk *dpaux_clk;
@@ -550,7 +553,26 @@ static inline int tegra_i2c_clock_enable(struct tegra_i2c_dev *i2c_dev)
 		}
 	}
 
+	if (i2c_dev->needs_cl_dvfs_clock) {
+		ret = clk_enable(i2c_dev->dvfs_soc_clk);
+		if (ret < 0) {
+			dev_err(i2c_dev->dev,
+				"Error in enabling dvfs soc clock %d\n", ret);
+			goto err_dpaux_disable;
+		}
+		ret = clk_enable(i2c_dev->dvfs_ref_clk);
+		if (ret < 0) {
+			dev_err(i2c_dev->dev,
+				"Error in enabling dvfs ref clock %d\n", ret);
+			goto err_ref_clk;
+		}
+	}
+
 	return 0;
+
+err_ref_clk:
+	if (i2c_dev->needs_cl_dvfs_clock)
+		clk_disable(i2c_dev->dvfs_soc_clk);
 
 err_dpaux_disable:
 	if (i2c_dev->hw->is_dpaux)
@@ -580,6 +602,10 @@ static inline void tegra_i2c_clock_disable(struct tegra_i2c_dev *i2c_dev)
 	clk_disable(i2c_dev->div_clk);
 	if (!i2c_dev->hw->has_single_clk_source)
 		clk_disable(i2c_dev->fast_clk);
+	if (i2c_dev->needs_cl_dvfs_clock) {
+		clk_disable(i2c_dev->dvfs_soc_clk);
+		clk_disable(i2c_dev->dvfs_ref_clk);
+	}
 }
 
 static int tegra_i2c_wait_for_config_load(struct tegra_i2c_dev *i2c_dev)
@@ -1020,6 +1046,8 @@ static void tegra_i2c_parse_dt(struct tegra_i2c_dev *i2c_dev)
 
 	i2c_dev->is_multimaster_mode = of_property_read_bool(np,
 			"nvidia,multimaster-mode");
+	i2c_dev->needs_cl_dvfs_clock = of_property_read_bool(np,
+			"nvidia,require-cldvfs-clock");
 }
 
 static const struct i2c_algorithm tegra_i2c_algo = {
@@ -1246,6 +1274,21 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 		}
 	}
 
+	if (i2c_dev->needs_cl_dvfs_clock) {
+		i2c_dev->dvfs_ref_clk = devm_clk_get(&pdev->dev,
+						     "cl_dvfs_ref");
+		if (IS_ERR(i2c_dev->dvfs_ref_clk)) {
+			dev_err(&pdev->dev, "missing cl_dvfs_ref clock\n");
+			return PTR_ERR(i2c_dev->dvfs_ref_clk);
+		}
+		i2c_dev->dvfs_soc_clk = devm_clk_get(&pdev->dev,
+						     "cl_dvfs_soc");
+		if (IS_ERR(i2c_dev->dvfs_soc_clk)) {
+			dev_err(&pdev->dev, "missing cl_dvfs_soc clock\n");
+			return PTR_ERR(i2c_dev->dvfs_soc_clk);
+		}
+	}
+
 	if (i2c_dev->hw->is_vi) {
 		i2c_dev->slow_clk = devm_clk_get(&pdev->dev, "slow-clk");
 		if (IS_ERR(i2c_dev->slow_clk)) {
@@ -1330,7 +1373,25 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 	}
 	i2c_dev->cont_id = i2c_dev->adapter.nr & PACKET_HEADER0_CONT_ID_MASK;
 
+	if (i2c_dev->needs_cl_dvfs_clock) {
+		ret = clk_prepare(i2c_dev->dvfs_ref_clk);
+		if (ret < 0) {
+			dev_err(i2c_dev->dev, "Clock dvfs_ref_clk prepare failed %d\n", ret);
+			goto unprepare_div_clk;
+		}
+
+		ret = clk_prepare(i2c_dev->dvfs_soc_clk);
+		if (ret < 0) {
+			dev_err(i2c_dev->dev, "Clock dvfs_soc_clk prepare failed %d\n", ret);
+			goto unprepare_dvfs_ref_clk;
+		}
+	}
+
 	return 0;
+
+unprepare_dvfs_ref_clk:
+	if (i2c_dev->needs_cl_dvfs_clock)
+		clk_unprepare(i2c_dev->dvfs_ref_clk);
 
 unprepare_div_clk:
 	clk_unprepare(i2c_dev->div_clk);
@@ -1351,6 +1412,10 @@ static int tegra_i2c_remove(struct platform_device *pdev)
 	if (!i2c_dev->hw->has_single_clk_source)
 		clk_unprepare(i2c_dev->fast_clk);
 
+	if (i2c_dev->needs_cl_dvfs_clock) {
+		clk_unprepare(i2c_dev->dvfs_ref_clk);
+		clk_unprepare(i2c_dev->dvfs_soc_clk);
+	}
 	return 0;
 }
 

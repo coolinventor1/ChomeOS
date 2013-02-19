@@ -1140,7 +1140,7 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	if (gpio_is_valid(pdata->hpd_gpio)) {
 		dp->hpd_gpio = pdata->hpd_gpio;
-		ret = gpio_request_one(dp->hpd_gpio, GPIOF_IN, "dp_hpd");
+		ret = gpio_request(dp->hpd_gpio, "dp_hpd");
 		if (ret)
 			goto err_ioremap;
 		dp->irq = gpio_to_irq(dp->hpd_gpio);

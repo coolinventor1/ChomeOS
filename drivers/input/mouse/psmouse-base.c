@@ -1273,7 +1273,6 @@ static void psmouse_cleanup(struct serio *serio)
 
 		psmouse_activate(parent);
 	}
-
 	mutex_unlock(&psmouse_mutex);
 }
 
@@ -1501,8 +1500,12 @@ static int psmouse_reconnect(struct serio *serio)
 	psmouse_set_state(psmouse, PSMOUSE_INITIALIZING);
 
 	if (psmouse->reconnect) {
-		if (psmouse->reconnect(psmouse))
-			goto out;
+#ifdef CONFIG_MOUSE_PS2_SYNAPTICS
+		/* Skip trackpoint reconnect to reduce the latency */
+		if (serio->id.type != SERIO_PS_PSTHRU)
+#endif
+			if (psmouse->reconnect(psmouse))
+				goto out;
 	} else {
 		psmouse_reset(psmouse);
 

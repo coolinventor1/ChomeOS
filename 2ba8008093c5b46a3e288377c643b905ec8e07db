@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//iwY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-19T18:58:21Z",
+      "side": 1,
+      "message": "kfifo_get is a must_check, so I need to at least sanity check ret. I\u0027ll remove the len check.",
+      "parentUuid": "AAAAVH//i2k\u003d",
+      "revId": "2ba8008093c5b46a3e288377c643b905ec8e07db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//i2c\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-02-19T18:01:59Z",
       "side": 1,
       "message": "Why would this not be true?",
+      "revId": "2ba8008093c5b46a3e288377c643b905ec8e07db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//iwQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-19T18:58:21Z",
+      "side": 1,
+      "message": "never, i\u0027ll remove the check and NULL deref if that isn\u0027t the case.",
+      "parentUuid": "AAAAVH//i2c\u003d",
       "revId": "2ba8008093c5b46a3e288377c643b905ec8e07db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -750,7 +750,6 @@ static int mixer_enable_vblank(void *ctx, int pipe)
 	/* enable vsync interrupt */
 	mixer_reg_writemask(res, MXR_INT_EN, MXR_INT_EN_VSYNC,
 			MXR_INT_EN_VSYNC);
-
 	return 0;
 }
 
@@ -888,11 +887,6 @@ static void mixer_win_disable(void *ctx, int zpos)
 	mixer_vsync_set_update(mctx, true);
 
 	spin_unlock_irqrestore(&res->reg_slock, flags);
-
-	if (win == MIXER_DEFAULT_WIN) {
-		mixer_win_reset(mctx);
-		mixer_enable_vblank(mctx, mctx->pipe);
-	}
 }
 
 /* for pageflip event */

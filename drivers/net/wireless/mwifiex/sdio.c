@@ -58,6 +58,8 @@ static struct mwifiex_adapter *reset_adapter;
 
 static int mwifiex_sdio_resume(struct device *dev);
 
+static int sdio_hack_timeout;
+
 /*
  * SDIO probe.
  *
@@ -1453,6 +1455,12 @@ static int mwifiex_sdio_host_to_card(struct mwifiex_adapter *adapter,
 	u8 *payload = (u8 *)skb->data;
 	u32 pkt_len = skb->len;
 
+	if (sdio_hack_timeout) {
+		dev_warn(adapter->dev, "DOUG: skipping a packet\n");
+		sdio_hack_timeout = 0;
+		return 0;
+	}
+
 	/* Allocate buffer and copy payload */
 	blk_size = MWIFIEX_SDIO_BLOCK_SIZE;
 	buf_block_len = (pkt_len + blk_size - 1) / blk_size;
@@ -1941,6 +1949,9 @@ mwifiex_sdio_init_module(void)
 
 	/* Clear the flag in case user removes the card. */
 	user_rmmod = 0;
+
+	debugfs_create_bool("hack_sdio_timeout", 0644, NULL,
+			    &sdio_hack_timeout);
 
 	return sdio_register_driver(&mwifiex_sdio);
 }

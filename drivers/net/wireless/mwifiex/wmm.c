@@ -1154,7 +1154,10 @@ mwifiex_send_processed_packet(struct mwifiex_private *priv,
 		break;
 	case -EINPROGRESS:
 		adapter->data_sent = false;
+	case 0:
+		break;
 	default:
+		dev_err(adapter->dev, "unknown error: %#x\n", ret);
 		break;
 	}
 	if (ret != -EBUSY) {

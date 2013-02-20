@@ -784,7 +784,7 @@ static int fimd_power_on(struct fimd_context *fimd_ctx, bool enable)
 
 		fimd_window_resume(fimd_ctx);
 	} else {
-		fimd_enable_vblank(fimd_ctx, fimd_ctx->pipe);
+		fimd_disable_vblank(fimd_ctx);
 
 		/*
 		 * We need to make sure that all windows are disabled before we

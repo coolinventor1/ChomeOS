@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//iDw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T04:48:36Z",
+      "side": 1,
+      "message": "So we\u0027re back to the problem that we should keep the kds on the current fb. If you fix this does that work better with your other fixes now?",
+      "revId": "4dd398ec3a15ef9da77f6c66759d24474b8b1010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

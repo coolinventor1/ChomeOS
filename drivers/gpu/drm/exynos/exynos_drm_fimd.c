@@ -785,6 +785,8 @@ static int fimd_power_on(struct fimd_context *fimd_ctx, bool enable)
 
 		fimd_window_resume(fimd_ctx);
 	} else {
+		fimd_disable_vblank(fimd_ctx);
+
 		/*
 		 * We need to make sure that all windows are disabled before we
 		 * suspend that connector. Otherwise we might try to scan from

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//iMs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-02-20T01:10:22Z",
+      "side": 1,
+      "message": "Ah.\n\nWhat if you did this:\n\nlen \u003d kfifo_len(..);\nif (!len)\n  return;\n\nwhile (kfifo_get(..) \u0026\u0026 (--len \u003e 0)) {\n..\n}\n\nThat way you wouldn\u0027t need the BUG_ONs.",
+      "parentUuid": "AAAAVH//iwY\u003d",
+      "revId": "2ba8008093c5b46a3e288377c643b905ec8e07db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//i2c\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 5

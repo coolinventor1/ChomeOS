@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//iCo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T05:49:55Z",
+      "side": 1,
+      "message": "\"substituted with a plane property\"",
+      "revId": "86b281da0ac4d65c48021cfe38a69dd571b9b7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//iCk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T05:49:55Z",
+      "side": 1,
+      "message": "So since we are now using a property, and property changes are supposed to take effect right away, this code should probably update the affected plane by calling into the overlay ops. Is this also wrong upstream?",
+      "revId": "86b281da0ac4d65c48021cfe38a69dd571b9b7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

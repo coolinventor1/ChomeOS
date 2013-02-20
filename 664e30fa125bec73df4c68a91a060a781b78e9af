@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//hpE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-20T20:25:43Z",
+      "side": 1,
+      "message": "As far as I can tell, you are also fixing chrome-os-partner:17858",
+      "revId": "664e30fa125bec73df4c68a91a060a781b78e9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

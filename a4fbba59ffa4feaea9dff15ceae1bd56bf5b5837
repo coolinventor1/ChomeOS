@@ -34,6 +34,24 @@
       "revId": "a4fbba59ffa4feaea9dff15ceae1bd56bf5b5837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//gsQ\u003d",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2013-02-21T17:14:25Z",
+      "side": 1,
+      "message": "Ashok, can you trigger tx_timeout (using Doug\u0027s method) after a card reset? If we don\u0027t see timeout counter is reset to 0 we need fix it in mwifiex driver init code.",
+      "parentUuid": "AAAAVH//gss\u003d",
+      "revId": "a4fbba59ffa4feaea9dff15ceae1bd56bf5b5837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

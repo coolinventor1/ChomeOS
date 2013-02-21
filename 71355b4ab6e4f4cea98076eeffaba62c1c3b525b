@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//gyA\u003d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2013-02-21T14:18:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure how realistic this situation is, but can btusb_probe() be called by 2 different threads? I think khubd serializes the probing, but I didn\u0027t know how prudent we should be w/ protected the global kmem cache for all bt usb devices.\n\nI guess when we see this issue we are on a board that should have this only probed once at startup on the builtin device. So that might not be such an issue then.",
+      "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

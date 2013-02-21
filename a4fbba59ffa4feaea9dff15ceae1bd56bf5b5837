@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//gtY\u003d",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-02-21T17:00:39Z",
+      "side": 1,
+      "message": "Considering that this timeout counter never resets over the lifetime of the device, are we saying then that transmit timeouts scattered across a long period of time (with long periods of intervening good operation) should be treated the same as a number of transmit timeouts in a row?  Almost seems like you should track consecutive (or near-consecutive) failures this in a separate counter.",
+      "revId": "a4fbba59ffa4feaea9dff15ceae1bd56bf5b5837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

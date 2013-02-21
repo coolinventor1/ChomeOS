@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//grU\u003d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-21T17:28:09Z",
+      "side": 1,
+      "message": "Yeah, I thought about this.  I tried to add a module_init/exit function to create/destroy the slab but this didn\u0027t play well with the usb module macros and wouldn\u0027t build.  I didn\u0027t see any guarantees that probe() would only be called by a single thread, so it is potentially racy.  I also tested a machine with two USB bluetooth adapters just in case.  I guess we could add a lock around it if we are worried, but apparently the kernel doesn\u0027t seem to mind if you create a slab with the same name.  I noticed that because i tried removing and re-adding the module and got two copies of the slab (only when SLUB_DEBUG was on and enabled).",
+      "parentUuid": "AAAAVH//gyA\u003d",
+      "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//gx4\u003d",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2

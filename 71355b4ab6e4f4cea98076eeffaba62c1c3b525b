@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//glk\u003d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-21T18:55:10Z",
+      "side": 1,
+      "message": "Thinking about it more... the separate slab actually doesn\u0027t buy us much.  I originally was thinking using a separate slab would let us measure how much memory got leaked, but with SLUB (and no SLUB_DEBUG enabled), this slab doesn\u0027t really show up as a separate entitiy.  So, I think I\u0027m going to redo this to not have a separate slab, which will be a lot simpler and won\u0027t have this race.",
+      "parentUuid": "AAAAVH//grU\u003d",
+      "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//gx4\u003d",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2

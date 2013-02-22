@@ -990,6 +990,9 @@ out:
 	drm_helper_hpd_irq_event(dp->drm_dev);
 }
 
+extern void ptn3460_down(void);
+extern void ptn3460_up(void);
+
 static int exynos_dp_power_off(struct exynos_dp_device *dp)
 {
 	exynos_dp_disable_hpd(dp);
@@ -1001,11 +1004,13 @@ static int exynos_dp_power_off(struct exynos_dp_device *dp)
 		dp->phy_ops.phy_exit();
 
 	clk_disable(dp->clock);
+	ptn3460_down();
 	return 0;
 }
 
 static int exynos_dp_power_on(struct exynos_dp_device *dp)
 {
+	ptn3460_up();
 	if (dp->phy_ops.phy_init)
 		dp->phy_ops.phy_init();
 

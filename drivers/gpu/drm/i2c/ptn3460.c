@@ -42,6 +42,7 @@ struct ptn3460_platform_data {
 #define PTN3460_READY_BLOCK	0
 #define PTN3460_READY_UNBLOCK	1
 
+static struct ptn3460_platform_data *global_pd;
 static atomic_t ptn3460_ready;
 static wait_queue_head_t ptn3460_wait_queue;
 
@@ -151,6 +152,7 @@ static void ptn3460_work(struct work_struct *work)
 
 	atomic_set(&ptn3460_ready, PTN3460_READY_UNBLOCK);
 	wake_up(&ptn3460_wait_queue);
+	global_pd = pd;
 }
 
 static int ptn3460_power_up(struct ptn3460_platform_data *pd)
@@ -187,6 +189,20 @@ static int ptn3460_power_down(struct ptn3460_platform_data *pd)
 		gpio_set_value(pd->gpio_pd_n, 0);
 
 	return 0;
+}
+
+void ptn3460_down(void)
+{
+	if (!global_pd)
+		return;
+	ptn3460_power_down(global_pd);
+}
+
+void ptn3460_up(void)
+{
+	if (!global_pd)
+		return;
+	ptn3460_power_up(global_pd);
 }
 
 int ptn3460_suspend(struct device *dev)

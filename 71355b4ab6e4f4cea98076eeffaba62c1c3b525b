@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//gIo\u003d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-22T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//gyE\u003d",
+      "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//gyA\u003d",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -83,6 +101,24 @@
       "writtenOn": "2013-02-21T14:22:34Z",
       "side": 1,
       "message": "For the flags, I would put SLAB_HWCACHE_ALIGN to meet all USB HW constraints.\nbut it is probably a no-op here due to the overall alignment.",
+      "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//gIY\u003d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-22T01:21:57Z",
+      "side": 1,
+      "message": "I changed it to set the alignment (3rd argument) to the size, so hopefully that would be enough.. or do i need SLAB_HWCACHE_ALIGN also?",
+      "parentUuid": "AAAAVH//gx4\u003d",
       "revId": "71355b4ab6e4f4cea98076eeffaba62c1c3b525b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

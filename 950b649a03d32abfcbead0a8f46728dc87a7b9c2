@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//f8Y\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-22T09:10:55Z",
+      "side": 1,
+      "message": "yes, SLAB_POISON and SLAB_RED_ZONE",
+      "parentUuid": "AAAAVH//f/c\u003d",
+      "revId": "950b649a03d32abfcbead0a8f46728dc87a7b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//f/s\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-02-22T05:30:41Z",
       "side": 1,
       "message": "What is the warning we\u0027d expect in dmesg?",
+      "revId": "950b649a03d32abfcbead0a8f46728dc87a7b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//f8A\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-02-22T09:10:55Z",
+      "side": 1,
+      "message": "actually, now that I look more carefully, it will only happen if you compile with CONFIG_SLAB (instead of SLUB) and don\u0027t have CONFIG_DEBUG_SLAB enabled.  Then you\u0027ll hit the BUG_ON() at line 2350 of mm/slab.c.\nI\u0027ll update the commit message.",
+      "parentUuid": "AAAAVH//f/s\u003d",
       "revId": "950b649a03d32abfcbead0a8f46728dc87a7b9c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

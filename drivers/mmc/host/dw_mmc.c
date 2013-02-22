@@ -76,6 +76,7 @@ struct idmac_desc {
 /* As per emmc4.5 spec section 6.6.7.1, max tunning loop is set to 40 */
 #define MAX_TUNING_LOOP	40
 
+
 /*
  * Tunning patterns are from emmc4.5 spec section 6.6.7.1
  * Figure 27 (for 8-bit) and Figure 28 (for 4bit).
@@ -819,10 +820,109 @@ static void dw_mci_request(struct mmc_host *mmc, struct mmc_request *mrq)
 	spin_unlock_bh(&host->lock);
 }
 
+
+/* Given the desired clock speed, return appropriate clksel.
+ *
+ * "CLKSEL" doesn't exist in the v2.40 (Dec 2010) Sysnopsys design guide.
+ * Code below is based on CLKSEL description in Samsung Exynos 5250 docs.
+ *
+ * SDMMC_CLKSEL_CCLK_SAMPLE value is determined in dw_mci_execute_tuning().
+ */
+static u32 dw_mci_clksel(struct mmc_host *mmc, u32 wantclk, u32 clksel)
+{
+	struct dw_mci_slot *slot = mmc_priv(mmc);
+	u32 ciu_rate = clk_get_rate(slot->host->ciu_clk);
+	u32 divratio = SDMMC_CLKSEL_GET_DIVRATIO(clksel);
+	int clkerr = 0;
+
+	/* First try to set the upstream clock rate */
+	if (wantclk && (ciu_rate != (wantclk * divratio))) {
+		ciu_rate = wantclk * divratio;
+		clkerr = clk_set_rate(slot->host->ciu_clk, ciu_rate);
+	}
+
+	slot->host->bus_hz = ciu_rate / divratio;
+
+	/* If we wanted to and were able to change the input clock, exit
+	 * here since we won't need to touch the CLKSEL parameters.
+	 */
+	if (!clkerr)
+		return clksel;
+
+	/* Darn. Couldn't change the input clock. Frob DIVRATIO  and phase. */
+	if (ciu_rate >= (wantclk * 2)) {
+		/* phase shift */
+		u32 clksel_phs = SDMMC_CLKSEL_GET_SELCLK_DRV(clksel);
+
+		u32 newratio = (ciu_rate + wantclk - 1) / wantclk;
+		WARN_ON(newratio > 8);
+
+		/* clock isn't identical but resulting params are */
+		if (divratio == newratio)
+			return clksel;
+
+		newratio--;
+
+		clksel &= ~(SDMMC_CLKSEL_CCLK_DIVIDER(7) |
+				SDMMC_CLKSEL_CCLK_DRIVE(7));
+
+		clksel |= SDMMC_CLKSEL_CCLK_DIVIDER(newratio);
+		/*
+		 * Following code assumes Clock Phase Shift is specified
+		 * with DIVRATIO == 3 ; the default value used in
+		 * DW_MCI_DEF_SDR_TIMING and DW_MCI_DEF_DDR_TIMING.
+		 * The additional two cases have not been validated.
+		 *
+		 * See "Table A3 Test Results for Simulation-Based Host
+		 *	Controller Output Path" of Version 2.40a, Design
+		 *	Ware dwc_mobile_storage_db.pdf
+		 *   OR
+		 * See "10.6 Implementing Delay_D" of Version 2.41a, July 2011.
+		 */
+		switch (newratio) {
+		case 7:
+			/* Samsung Exynos5250 Users Guide v1.10:
+			 * "When you set DIVRATIO to higher than 3 (SDCLKIN
+			 * is divided by higher than 4), clock phase shifter
+			 * can not cover all of 360 degree."
+			 */
+			clksel_phs *= 2;
+			break;
+
+		case 3:
+			/* "When you set DIVRATIO to 3 (SDCLKIN is divided
+			 * by 4), you can use all of 8 phase shifted clocks
+			 * from 0 to 315 by 45 degree units."
+			 */
+			break;
+
+		case 1:
+			/* "If you set DIVRATIO to 1 (SDCLKIN is divided by 2),
+			 * you can use all of 4 phase shifted clocks from
+			 * 0 degree to 270 degree by 90 units. In this case,
+			 * phase 1 and phase 5 are same clocks."
+			 */
+			clksel_phs /= 2;
+			break;
+		}
+		clksel |= SDMMC_CLKSEL_CCLK_DRIVE(clksel_phs);
+	} else {
+		/* Samsung Exynos5250 Users Guide v1.10:
+		 * "If you set DIVRATIO to 0, set SelClk_drv and
+		 * SelClk_sample to 0."
+		 */
+		clksel &= ~(SDMMC_CLKSEL_CCLK_DIVIDER(7) |
+			SDMMC_CLKSEL_CCLK_DRIVE(7) |
+			SDMMC_CLKSEL_CCLK_SAMPLE(7));
+	}
+	return clksel;
+}
+
 static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 {
 	struct dw_mci_slot *slot = mmc_priv(mmc);
-	u32 regs;
+	u32 regs, clksel;
+	u32 wantclk = 0;
 
 	/* set default 1 bit mode */
 	slot->ctype = SDMMC_CTYPE_1BIT;
@@ -841,19 +941,28 @@ static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 
 	regs = mci_readl(slot->host, UHS_REG);
 
-	/* DDR mode set */
+	/* Setup clksel value for SDR/DDR modes.  */
 	if (ios->timing == MMC_TIMING_UHS_DDR50) {
+		wantclk = 50 * 1000 * 1000;
+		/* exynos5250 wants 2x clock input only for DDR timing */
+		if (slot->host->drv_data->ctrl_type == DW_MCI_TYPE_EXYNOS5250)
+			wantclk *= 2;
+		clksel = slot->host->ddr_timing;
 		regs |= (0x1 << slot->id) << 16;
-		mci_writel(slot->host, CLKSEL, slot->host->ddr_timing);
-	} else {
+
+	} else if (ios->timing == MMC_TIMING_MMC_HS200) {
+		wantclk = 200 * 1000 * 1000;
+		clksel = mci_readl(slot->host, CLKSEL);
 		regs &= ~(0x1 << slot->id) << 16;
-		mci_writel(slot->host, CLKSEL, slot->host->sdr_timing);
+	} else {
+		clksel = slot->host->sdr_timing;
+		regs &= ~(0x1 << slot->id) << 16;
+		wantclk = 0;	/* do not change clocks */
 	}
 
 	if (slot->host->drv_data->ctrl_type == DW_MCI_TYPE_EXYNOS5250) {
-		slot->host->bus_hz = clk_get_rate(slot->host->ciu_clk);
-		slot->host->bus_hz /= SDMMC_CLKSEL_GET_DIVRATIO(
-					mci_readl(slot->host, CLKSEL));
+		clksel = dw_mci_clksel(mmc, wantclk, clksel);
+		mci_writel(slot->host, CLKSEL, clksel);
 	}
 
 	mci_writel(slot->host, UHS_REG, regs);
@@ -2316,12 +2425,12 @@ static struct dw_mci_of_quirks {
 } of_quriks[] = {
 	{
 		.quirk	= "supports-highspeed",
-		.id 	= DW_MCI_QUIRK_HIGHSPEED,
+		.id	= DW_MCI_QUIRK_HIGHSPEED,
 	}, {
-		.quirk 	= "card-detection-broken",
-		.id 	= DW_MCI_QUIRK_BROKEN_CARD_DETECTION,
+		.quirk	= "card-detection-broken",
+		.id	= DW_MCI_QUIRK_BROKEN_CARD_DETECTION,
 	}, {
-		.quirk 	= "no-write-protect",
+		.quirk	= "no-write-protect",
 		.id	= DW_MCI_QUIRK_NO_WRITE_PROTECT,
 	}, {
 		.quirk	= "disable-mmc",
@@ -2489,15 +2598,21 @@ int dw_mci_probe(struct dw_mci *host)
 	} else {
 		fifo_size = host->pdata->fifo_depth;
 	}
+
 	host->fifo_depth = fifo_size;
 
 	/*
-	 * Reccomended FIFO threshold settings:
-	 *	RxWMark = fifo_size / 2 - 1
-	 *	TxWMark = fifo_size / 2
+	 * Synopsys recommended FIFO threshold settings:
+	 *	Rx_WMark = fifo_size / 2 - 1,
+	 *      Tx_WMark = fifo_size / 2
 	 *
-	 * See dwc_mobile_storage_db.pdf section 6.2.20 FIFOTH
-	 * register discription for details.
+	 * See sections:
+	 *	"6.2.20 FIFOTH" (FIFOTH register details)
+	 *	"7.2.14 Card Read Threshold" and in particular
+	 *	"7.2.14.2 Card Read Threshold Programming Sequence"
+	 *
+	 * Synopsys "Design Ware" dwc_mobile_storage_db.pdf document.
+	 * Version 2.40a, December 2010
 	 *
 	 * We divide by 4 to support HS200 (faster than DDR50) transfer speeds.
 	 * Just don't always have enough FIFO depth to handle HS200 burst rate

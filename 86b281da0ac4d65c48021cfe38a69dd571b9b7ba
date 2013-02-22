@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//gCo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-22T04:01:22Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "AAAAVH//gyw\u003d",
+      "revId": "86b281da0ac4d65c48021cfe38a69dd571b9b7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//iCk\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Hmm. I guess we have to call update_plane after set_property to ensure property changes take effect. Currently, this works similar to the set_zpos_ioctl.",
       "parentUuid": "AAAAVH//iCk\u003d",
+      "revId": "86b281da0ac4d65c48021cfe38a69dd571b9b7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//gCk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-22T04:01:22Z",
+      "side": 1,
+      "message": "Yes, we should do that. All the other properties in all the drivers take effect immediately. I don\u0027t think we want to set a precedent...",
+      "parentUuid": "AAAAVH//gy0\u003d",
       "revId": "86b281da0ac4d65c48021cfe38a69dd571b9b7ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

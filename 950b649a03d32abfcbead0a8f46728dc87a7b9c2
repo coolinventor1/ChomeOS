@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//f/c\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2013-02-22T05:30:41Z",
+      "side": 1,
+      "message": "Is that through some of the parameters to kmem_cache_create()?",
+      "revId": "950b649a03d32abfcbead0a8f46728dc87a7b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//f/s\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2013-02-22T05:30:41Z",
+      "side": 1,
+      "message": "What is the warning we\u0027d expect in dmesg?",
+      "revId": "950b649a03d32abfcbead0a8f46728dc87a7b9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

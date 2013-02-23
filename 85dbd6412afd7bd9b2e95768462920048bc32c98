@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//fFk\u003d",
+        "filename": "drivers/i2c/busses/i2c-chromeos_ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-23T01:35:04Z",
+      "side": 1,
+      "message": "Nit, num is always 0 ... could simplify macro.",
+      "revId": "85dbd6412afd7bd9b2e95768462920048bc32c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//fFg\u003d",
+        "filename": "drivers/i2c/busses/i2c-chromeos_ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-23T01:35:04Z",
+      "side": 1,
+      "message": "Nit, num is always 1 ... could simplify macro",
+      "revId": "85dbd6412afd7bd9b2e95768462920048bc32c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -14,6 +14,9 @@
 #ifndef _DRM_I2C_PTN3460_H_
 #define _DRM_I2C_PTN3460_H_
 
-int ptn3460_wait_until_ready(int timeout_ms);
+struct drm_device;
+struct i2c_client;
+
+int ptn3460_init(struct drm_device *dev, struct i2c_client *client);
 
 #endif

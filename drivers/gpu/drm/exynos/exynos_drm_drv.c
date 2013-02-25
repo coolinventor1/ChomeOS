@@ -475,7 +475,6 @@ void exynos_display_remove(struct exynos_drm_display *display)
 static int exynos_drm_resume_displays(void)
 {
 	int i;
-
 	for (i = 0; i < EXYNOS_DRM_DISPLAY_NUM_DISPLAYS; i++) {
 		struct exynos_drm_display *display = displays[i];
 		struct drm_connector *connector = display->subdrv->connector;
@@ -484,7 +483,11 @@ static int exynos_drm_resume_displays(void)
 			continue;
 
 		connector->funcs->dpms(connector, display->suspend_dpms);
+
+		if (connector->dev)
+			drm_helper_resume_force_mode(connector->dev);
 	}
+
 	return 0;
 }
 

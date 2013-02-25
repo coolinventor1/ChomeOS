@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//d+4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-02-25T22:56:09Z",
+      "side": 1,
+      "message": "Please give this patch a better subject.",
+      "revId": "4455a0a62a3a97b260cd05079b3dc80771c9d666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//d+k\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-02-25T22:56:09Z",
+      "side": 1,
+      "message": "Is this the test that showed the problems in the first place, so running it will make sure they are resolved?",
+      "revId": "4455a0a62a3a97b260cd05079b3dc80771c9d666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

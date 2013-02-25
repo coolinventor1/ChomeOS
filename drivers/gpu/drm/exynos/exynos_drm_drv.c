@@ -42,6 +42,13 @@
 #include "exynos_drm_dmabuf.h"
 #include "exynos_drm_display.h"
 
+#include <linux/i2c.h>
+#include <linux/of_i2c.h>
+
+#ifdef CONFIG_DRM_PTN3460
+#include <drm/bridge/ptn3460.h>
+#endif
+
 #define DRIVER_NAME	"exynos"
 #define DRIVER_DESC	"Samsung SoC DRM"
 #define DRIVER_DATE	"20110530"
@@ -60,11 +67,30 @@
  */
 static struct exynos_drm_display *displays[EXYNOS_DRM_DISPLAY_NUM_DISPLAYS];
 
+static struct i2c_client *get_bridge_client(const char *name)
+{
+	struct device_node *node;
+	struct i2c_client *client;
+
+	node = of_find_node_by_name(NULL, name);
+	if (!node)
+		return NULL;
+
+	client = of_find_i2c_device_by_node(node);
+	if (!client)
+		return ERR_PTR(-ENODEV);
+
+	return client;
+}
+
 static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 {
 	struct exynos_drm_private *private;
 	int ret;
 	int nr;
+#ifdef CONFIG_DRM_PTN3460
+	struct i2c_client *ptn3460_client;
+#endif
 
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
 
@@ -113,6 +139,22 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 	ret = drm_vblank_init(dev, EXYNOS_DRM_DISPLAY_NUM_DISPLAYS);
 	if (ret)
 		goto err_crtc;
+
+#ifdef CONFIG_DRM_PTN3460
+	ptn3460_client = get_bridge_client("ptn3460-bridge");
+	if (IS_ERR(ptn3460_client)) {
+		DRM_ERROR("Could not get PTN3460 bridge client %ld\n",
+				PTR_ERR(ptn3460_client));
+		goto err_kds;
+
+	} else if (ptn3460_client) {
+		ret = ptn3460_init(dev, ptn3460_client);
+		if (ret) {
+			DRM_ERROR("Failed to initialize the ptn bridge\n");
+			goto err_kds;
+		}
+	}
+#endif
 
 	/*
 	 * probe sub drivers such as display controller and hdmi driver,

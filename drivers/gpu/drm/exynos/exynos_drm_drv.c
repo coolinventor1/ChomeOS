@@ -484,6 +484,9 @@ static int exynos_drm_resume_displays(void)
 			continue;
 
 		connector->funcs->dpms(connector, display->suspend_dpms);
+
+		if (connector->dev)
+			drm_helper_resume_force_mode(connector->dev);
 	}
 	return 0;
 }

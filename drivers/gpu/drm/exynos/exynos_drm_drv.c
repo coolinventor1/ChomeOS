@@ -474,6 +474,7 @@ void exynos_display_remove(struct exynos_drm_display *display)
 
 static int exynos_drm_resume_displays(void)
 {
+	struct drm_device *dev = NULL;
 	int i;
 
 	for (i = 0; i < EXYNOS_DRM_DISPLAY_NUM_DISPLAYS; i++) {
@@ -484,7 +485,15 @@ static int exynos_drm_resume_displays(void)
 			continue;
 
 		connector->funcs->dpms(connector, display->suspend_dpms);
+
+		/* This hack sucks, but we only want to force mode once */
+		if (!dev && !strcmp(connector->dev->driver->name, DRIVER_NAME))
+			dev = connector->dev;
 	}
+
+	if (dev)
+		drm_helper_resume_force_mode(dev);
+
 	return 0;
 }
 

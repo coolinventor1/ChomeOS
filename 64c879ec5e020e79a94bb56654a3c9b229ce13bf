@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//cq4\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-26T22:24:59Z",
+      "side": 1,
+      "message": "nit: tab indent",
+      "revId": "64c879ec5e020e79a94bb56654a3c9b229ce13bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cqw\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-26T22:24:59Z",
+      "side": 1,
+      "message": "Just store the lock index and always do the min.",
+      "revId": "64c879ec5e020e79a94bb56654a3c9b229ce13bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cqs\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-26T22:24:59Z",
+      "side": 1,
+      "message": "No need to init to false; .bss",
+      "revId": "64c879ec5e020e79a94bb56654a3c9b229ce13bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cqk\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-26T22:24:59Z",
+      "side": 1,
+      "message": "Just set",
+      "revId": "64c879ec5e020e79a94bb56654a3c9b229ce13bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cqI\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-26T22:24:59Z",
+      "side": 1,
+      "message": "Should have a pr_info here so that we can get histograms.",
+      "revId": "64c879ec5e020e79a94bb56654a3c9b229ce13bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

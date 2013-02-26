@@ -34,6 +34,24 @@
       "revId": "fddaedc01fa960f4dbae4ce91762564c97671c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//c0k\u003d",
+        "filename": "arch/arm/mach-exynos/setup-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-02-26T20:55:44Z",
+      "side": 1,
+      "message": "pr_debug sounds good.",
+      "parentUuid": "AAAAVH//dDA\u003d",
+      "revId": "fddaedc01fa960f4dbae4ce91762564c97671c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

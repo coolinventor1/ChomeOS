@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//cNY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-27T02:11:53Z",
+      "side": 1,
+      "message": "I think you can remove that if. If it\u0027s NULL something really wrong is going on, and I think I\u0027d rather crash.",
+      "revId": "1f2d5895e2fbc52895f362c98ed4a40ee3d5ef34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

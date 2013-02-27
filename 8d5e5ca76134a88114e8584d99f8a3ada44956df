@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//cSc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-27T01:23:18Z",
+      "side": 1,
+      "message": "This goes away in future patches (since the synchronization occurs in the ptn driver). Your point is valid, though. I\u0027ll reduce the delay in the ptn driver.",
+      "parentUuid": "AAAAVH//ccU\u003d",
+      "revId": "8d5e5ca76134a88114e8584d99f8a3ada44956df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//ccQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//cSQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-27T01:23:18Z",
+      "side": 1,
+      "message": "I still need it to call drm_helper_hpd_irq_event",
+      "parentUuid": "AAAAVH//ccQ\u003d",
+      "revId": "8d5e5ca76134a88114e8584d99f8a3ada44956df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//cas\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-02-27T00:18:17Z",
       "side": 1,
       "message": "So instead of that, exynos_drm_resume() gets a device which I think you should pass down here, and to drm_helper_resume_force_mode().\n\nUnless I missed something?",
+      "revId": "8d5e5ca76134a88114e8584d99f8a3ada44956df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cRM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-27T01:23:18Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right, that\u0027s much better!",
+      "parentUuid": "AAAAVH//cas\u003d",
       "revId": "8d5e5ca76134a88114e8584d99f8a3ada44956df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

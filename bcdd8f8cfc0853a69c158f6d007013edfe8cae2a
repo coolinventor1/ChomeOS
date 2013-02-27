@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//boE\u003d",
+        "filename": "fs/ecryptfs/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:29:26Z",
+      "side": 1,
+      "message": "I don\u0027t know enough about this to be sure that the result of lock_parent() doesn\u0027t need to have an IS_ERR check like before in do_create.  Since this is called when after do_create is successful but initialize_file fails, I suspect that unless the lower fs stays locked (and unlock_dir seems to imply independent locking per function here) that there may be a race where the lower file could be deleted prior to upper file init failure. In fact, removing the file (if possible?) before ecryptfs_file_initialize is called but after ecryptfs_do_create completes would cause file_initialize to fail and then call ecryptfs_do_unlink.  Am I crazy?\n\nSeems like some matching error checking is all that needed here to start with, but maybe someone with some VFS skills can weigh in.",
+      "revId": "bcdd8f8cfc0853a69c158f6d007013edfe8cae2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

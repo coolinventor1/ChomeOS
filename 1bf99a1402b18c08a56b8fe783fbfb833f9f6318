@@ -16,6 +16,24 @@
       "revId": "1bf99a1402b18c08a56b8fe783fbfb833f9f6318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cH4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-27T04:35:08Z",
+      "side": 1,
+      "message": "Sure, as long as I stub out ptn3460_init in the ptn header.",
+      "parentUuid": "AAAAVH//cIA\u003d",
+      "revId": "1bf99a1402b18c08a56b8fe783fbfb833f9f6318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

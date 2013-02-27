@@ -1369,8 +1369,6 @@ static int cyapa_probe(struct i2c_client *client,
 		dev_err(dev, "IRQ request failed: %d\n, ", ret);
 		goto err_mem_free;
 	}
-	disable_irq(cyapa->irq);
-	cyapa_detect(cyapa);
 
 	if (sysfs_create_group(&client->dev.kobj, &cyapa_sysfs_group))
 		dev_warn(dev, "error creating sysfs entries.\n");

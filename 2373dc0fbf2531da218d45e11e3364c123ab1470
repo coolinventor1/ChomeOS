@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//cCc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-02-27T06:43:07Z",
+      "side": 1,
+      "message": "Needed to get the runtime pm state consistent with the hardware state so that regular suspend/resume works.",
+      "revId": "2373dc0fbf2531da218d45e11e3364c123ab1470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

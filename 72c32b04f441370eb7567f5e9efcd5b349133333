@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//bx4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-02-27T16:38:20Z",
+      "side": 1,
+      "message": "This patch only changes MFC iommu memory size... I guess it\u0027s because it\u0027s already there and other files are noops, but this might confuse people...",
+      "revId": "72c32b04f441370eb7567f5e9efcd5b349133333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "935b9a49f7778d7c9f6015d377b52dbbb7cfb0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cHw\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-02-27T04:36:54Z",
+      "side": 0,
+      "message": "This is a straight-up backport from upstream.  The Exynos-specific bits (like iommu setup, etc.) are in the dependent changes (check this changes\u0027s dependencies)",
+      "parentUuid": "AAAAVH//cLc\u003d",
+      "revId": "935b9a49f7778d7c9f6015d377b52dbbb7cfb0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

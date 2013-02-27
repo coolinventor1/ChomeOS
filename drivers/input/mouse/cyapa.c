@@ -931,6 +931,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		dev_err(dev, "input device register failed, %d\n", ret);
 		goto err_free_device;
 	}
+
+	enable_irq(cyapa->irq);
 	return 0;
 
 err_free_device:
@@ -1051,7 +1053,10 @@ static int cyapa_remove(struct i2c_client *client)
 	sysfs_remove_group(&client->dev.kobj, &cyapa_sysfs_group);
 
 	free_irq(cyapa->irq, cyapa);
-	input_unregister_device(cyapa->input);
+
+	if (cyapa->input)
+		input_unregister_device(cyapa->input);
+
 	cyapa_set_power_mode(cyapa, PWR_MODE_OFF);
 	kfree(cyapa);
 

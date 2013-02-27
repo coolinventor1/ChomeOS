@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//cIA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-27T04:32:21Z",
+      "side": 1,
+      "message": "So maybe this is crazy, but can we remove that ifdef and use of to probe the presence of the ptn3460? And that extends nicely to other chips.",
+      "revId": "1bf99a1402b18c08a56b8fe783fbfb833f9f6318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

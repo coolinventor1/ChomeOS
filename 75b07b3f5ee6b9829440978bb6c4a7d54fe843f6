@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVX///vI\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-01T19:15:12Z",
+      "side": 1,
+      "message": "Ok, then it should be 98089, 98088. Just in case there\u0027s a need for 89-specific changes/awareness later.",
+      "parentUuid": "AAAAVX///zQ\u003d",
+      "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVX///zk\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2013-03-01T18:36:04Z",
       "side": 1,
       "message": "Same here, if the hardware is actually 98095 then that\u0027s what the compatible string should be. Especially here, since it\u0027s just the name of the \"complex\", not the actual codec driver.",
+      "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX///vE\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-01T19:15:12Z",
+      "side": 1,
+      "message": "...and this should be 089 as well then.",
+      "parentUuid": "AAAAVX///zk\u003d",
       "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVX///zQ\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-03-01T18:37:37Z",
+      "side": 1,
+      "message": "98095 is the old codec on proto boards\n98089 (compatible with 98088) is the new codec on EVT boards.",
+      "parentUuid": "AAAAVX///zs\u003d",
+      "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVX///zk\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
         "patchSetId": 3

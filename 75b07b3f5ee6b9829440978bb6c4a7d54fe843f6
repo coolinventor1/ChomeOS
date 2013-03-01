@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVX///zs\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-01T18:36:04Z",
+      "side": 1,
+      "message": "Is there hardware 98088 or 98095? My schematics say 95.\n\nIf it is 95, and 95 is software compatible with 98088 (just with added features), then this should be:\n\n   compatible \u003d \"maxim,max98095\", \"maxim,max98088\";\n\nI.e. the list goes from specific to generic. If there is a driver for 98095 it will bind for the more specific compatible string, otherwise the 98088 driver will take the next one.",
+      "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX///zk\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-01T18:36:04Z",
+      "side": 1,
+      "message": "Same here, if the hardware is actually 98095 then that\u0027s what the compatible string should be. Especially here, since it\u0027s just the name of the \"complex\", not the actual codec driver.",
+      "revId": "75b07b3f5ee6b9829440978bb6c4a7d54fe843f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

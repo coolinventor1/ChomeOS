@@ -690,6 +690,12 @@ static int atkbd_probe(struct atkbd *atkbd)
 	int getid_attempts_left = 5;
 
 /*
+ * Disable GETID reprobe for non-KBD i8042 ports.
+ */
+	if (ps2dev->serio && strcmp(ps2dev->serio->name, "i8042 KBD port"))
+		getid_attempts_left = 1;
+
+/*
  * Some systems, where the bit-twiddling when testing the io-lines of the
  * controller may confuse the keyboard need a full reset of the keyboard. On
  * these systems the BIOS also usually doesn't do it for us.

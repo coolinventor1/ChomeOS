@@ -690,6 +690,13 @@ static int atkbd_probe(struct atkbd *atkbd)
 	int getid_attempts_left = 5;
 
 /*
+ * Probe on "i8042 KBD port" only.
+ */
+	if (ps2dev && ps2dev->serio &&
+	    strcmp(ps2dev->serio->name, "i8042 KBD port"))
+		return -1;
+
+/*
  * Some systems, where the bit-twiddling when testing the io-lines of the
  * controller may confuse the keyboard need a full reset of the keyboard. On
  * these systems the BIOS also usually doesn't do it for us.

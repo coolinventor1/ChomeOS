@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVX//+Lo\u003d",
+        "filename": "drivers/gpu/drm/bridge/ptn3460.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-03-04T20:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//bZ0\u003d",
+      "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//bZY\u003d",
         "filename": "drivers/gpu/drm/bridge/ptn3460.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2013-02-27T20:45:26Z",
       "side": 1,
       "message": "gpio_is_valid",
+      "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX//+L4\u003d",
+        "filename": "drivers/gpu/drm/bridge/ptn3460.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-03-04T20:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//bZY\u003d",
       "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVX//+L8\u003d",
+        "filename": "drivers/gpu/drm/bridge/ptn3460.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-03-04T20:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//bWg\u003d",
+      "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//bWk\u003d",
         "filename": "drivers/gpu/drm/bridge/ptn3460.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2013-02-27T20:45:26Z",
       "side": 1,
       "message": "I think you need to gpio_free(bridge-\u003egpio_pd_n) here?",
+      "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX//+L0\u003d",
+        "filename": "drivers/gpu/drm/bridge/ptn3460.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-03-04T20:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//bWk\u003d",
       "revId": "73044ee3fe76750699bc6b6b8ba6dd63d2a14dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

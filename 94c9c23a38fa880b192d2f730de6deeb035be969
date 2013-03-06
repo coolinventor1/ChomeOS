@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVX//8Nc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-03-06T02:33:59Z",
+      "side": 1,
+      "message": "s/that/and/.  Either or \"then\".",
+      "revId": "94c9c23a38fa880b192d2f730de6deeb035be969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

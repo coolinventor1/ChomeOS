@@ -142,6 +142,24 @@
       "revId": "a4fbba59ffa4feaea9dff15ceae1bd56bf5b5837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX//8OE\u003d",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1002255
+      },
+      "writtenOn": "2013-03-06T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//grs\u003d",
+      "revId": "a4fbba59ffa4feaea9dff15ceae1bd56bf5b5837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

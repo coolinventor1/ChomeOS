@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWH///QY\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/battery-system.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-03-08T00:24:11Z",
+      "side": 1,
+      "message": "s/celcius/celsius",
+      "revId": "80658d702e0bc27c569ba03302a0fa295f4db4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

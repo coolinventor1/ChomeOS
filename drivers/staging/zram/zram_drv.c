@@ -696,7 +696,61 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+/* Horrible temporary (yeah, right) hack.  Once the zram device has been
+ * configured for swapping (by sys_swapon), we don't want any user process to
+ * be able to open it.  The swapon() call opens the block device twice, the
+ * first time in normal mode, the second time with FMODE_EXCL.  We keep track
+ * of the number of outstanding opens.  We set zram->exclusive the second time,
+ * and we allow one previous open at that time.
+ */
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	int error = 0;
+
+	down_write(&zram->open_lock);
+	if (zram->exclusive) {
+		error = -EBUSY;
+		goto done;
+	}
+	if (mode & FMODE_EXCL) {
+		pr_debug("exclusive open");
+		if (zram->n_opens > 1) {
+			pr_err("preventing zram swapon for security");
+			error = -EPERM;
+			goto done;
+		}
+		zram->exclusive = 1;
+	}
+	zram->n_opens++;
+done:
+	up_write(&zram->open_lock);
+	return error;
+}
+
+
+static int zram_release(struct gendisk *disk, fmode_t mode)
+{
+	struct zram *zram = disk->private_data;
+
+	down_write(&zram->open_lock);
+	if (zram->exclusive) {
+		if (mode & FMODE_EXCL) {
+			pr_debug("releasing exclusive flag");
+			zram->exclusive = 0;
+		} else
+			pr_err("unexpected exclusive close");
+	} else if (mode & FMODE_EXCL)
+		pr_err("unexpected non-exclusive close");
+	zram->n_opens--;
+	up_write(&zram->open_lock);
+	return 0;
+}
+
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
+	.release = zram_release,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };
@@ -707,6 +761,7 @@ static int create_device(struct zram *zram, int device_id)
 
 	init_rwsem(&zram->lock);
 	init_rwsem(&zram->init_lock);
+	init_rwsem(&zram->open_lock);
 	spin_lock_init(&zram->stat64_lock);
 
 	zram->queue = blk_alloc_queue(GFP_KERNEL);

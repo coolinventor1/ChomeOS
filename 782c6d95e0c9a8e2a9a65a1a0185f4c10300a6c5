@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWH//7T0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-12T22:17:30Z",
+      "side": 1,
+      "message": "TEST\u003d is supposed to tell the test team what to do to test this change, which hopefully can be a bit more verbose and precise than this?",
+      "revId": "782c6d95e0c9a8e2a9a65a1a0185f4c10300a6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//91g\u003d",
+        "filename": "fs/block_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-14T23:26:15Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "AAAAWX//94E\u003d",
+      "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//94M\u003d",
         "filename": "fs/block_dev.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-14T22:41:45Z",
       "side": 1,
       "message": "These should check for overflow and reject opens if they would wrap to zero.",
+      "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//91I\u003d",
+        "filename": "fs/block_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-14T23:26:15Z",
+      "side": 1,
+      "message": "Overflow seems overkill.  None of the other counters in this file do that.  I don\u0027t run often (if ever) into such checks in the kernel.",
+      "parentUuid": "AAAAWX//94M\u003d",
       "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//91A\u003d",
+        "filename": "fs/block_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-14T23:26:15Z",
+      "side": 1,
+      "message": "Yes.  Thanks.",
+      "parentUuid": "AAAAWX//94Q\u003d",
+      "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//95A\u003d",
         "filename": "fs/open.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2013-03-14T22:41:45Z",
       "side": 1,
       "message": "I wonder if there might be other paths to here from userspace that won\u0027t get caught. Presently, I don\u0027t have a better suggestion, though.",
+      "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//9zw\u003d",
+        "filename": "fs/open.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-14T23:26:15Z",
+      "side": 1,
+      "message": "That\u0027s OK: as long as swapon() is the only code that uses O_KERN_SWAP, other opens from the kernel will be segregated too.\n\nUnless there is a path (other than open() and openat()) from userspace to here that allows userspace to pass those flags, which I doubt very much.",
+      "parentUuid": "AAAAWX//95A\u003d",
       "revId": "a96817a4ff5382434bf8d3d1eb740abe1adbe55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

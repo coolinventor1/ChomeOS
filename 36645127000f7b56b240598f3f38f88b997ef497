@@ -16,6 +16,24 @@
       "revId": "36645127000f7b56b240598f3f38f88b997ef497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//9S8\u003d",
+        "filename": "fs/open.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-15T16:52:10Z",
+      "side": 1,
+      "message": "FMODE_NONOTIFY is being cleared, since it is part of O_KERN_FLAGS as declared in fs.h.  I tried to preserve the exact semantics.",
+      "parentUuid": "AAAAWX//9UQ\u003d",
+      "revId": "36645127000f7b56b240598f3f38f88b997ef497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

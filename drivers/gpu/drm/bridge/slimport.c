@@ -23,7 +23,6 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
-#include <linux/wakelock.h>
 #include "slimport_tx_drv.h"
 #include "slimport.h"
 
@@ -31,18 +30,14 @@ struct i2c_client *anx7808_client;
 
 int hdcp_en = 1;
 struct anx7808_data {
-	struct anx7808_platform_data    *pdata;
-	struct delayed_work    work;
-	struct workqueue_struct    *workqueue;
-	struct mutex    lock;
-	struct wake_lock slimport_lock;
+	struct anx7808_platform_data *pdata;
+	struct delayed_work work;
+	struct workqueue_struct *workqueue;
+	struct mutex lock;
 	int cab_irq;
 };
 
-
 static bool hdcp_enable = 1;
-
-
 
 /*sysfs read interface*/
 static ssize_t hdcp_ctrl_show(
@@ -57,7 +52,9 @@ static ssize_t hdcp_ctrl_store(
 	struct device *dev, struct device_attribute *attr,
 	 const char *buf, size_t count)
 {
-	int val = simple_strtol(buf, NULL, 10);
+	long val;
+	if (kstrtol(buf, 10, &val) == -EINVAL)
+		val = 0;
 	hdcp_en = val;
 	return count;
 }
@@ -66,9 +63,6 @@ static ssize_t hdcp_ctrl_store(
 static struct device_attribute slimport_device_attrs[] = {
 	__ATTR(hdcp_switch, S_IRUGO | S_IWUSR, hdcp_ctrl_show, hdcp_ctrl_store),
 };
-
-
-
 
 int sp_read_reg(uint8_t slave_addr, uint8_t offset, uint8_t *buf)
 {
@@ -101,12 +95,13 @@ int sp_write_reg(uint8_t slave_addr, uint8_t offset, uint8_t value)
 
 void sp_tx_hardware_poweron(void)
 {
-	struct anx7808_platform_data *pdata = anx7808_client->dev.platform_data;
+	struct anx7808_platform_data *pdata =
+		anx7808_client->dev.platform_data;
 
 	gpio_set_value(pdata->gpio_reset, 0);
-	msleep(1);
+	udelay(1000);
 	gpio_set_value(pdata->gpio_p_dwn, 0);
-	msleep(2);
+	udelay(2000);
 	gpio_set_value(pdata->gpio_v10_ctrl, 1);
 	msleep(20);
 	gpio_set_value(pdata->gpio_reset, 1);
@@ -116,21 +111,21 @@ void sp_tx_hardware_poweron(void)
 
 void sp_tx_hardware_powerdown(void)
 {
-	struct anx7808_platform_data *pdata = anx7808_client->dev.platform_data;
+	struct anx7808_platform_data *pdata =
+		anx7808_client->dev.platform_data;
 
 	gpio_set_value(pdata->gpio_reset, 0);
-	msleep(1);
+	udelay(1000);
 	gpio_set_value(pdata->gpio_v10_ctrl, 0);
-	msleep(5);
+	udelay(5000);
 	gpio_set_value(pdata->gpio_p_dwn, 1);
-	msleep(1);
+	udelay(1000);
 
 	DEV_DBG("%s: anx7808 power down\n", __func__);
 }
 
 static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
 {
-
 	if (gpio_get_value_cansleep(anx7808->pdata->gpio_cbl_det)) {
 		msleep(50);
 		if (gpio_get_value_cansleep(anx7808->pdata->gpio_cbl_det)) {
@@ -160,18 +155,18 @@ static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
 				}
 				sp_tx_rx_type_backup = sp_tx_rx_type;
 			}
-			switch(sp_tx_rx_type) {
+			switch (sp_tx_rx_type) {
 			case RX_HDMI:
-				if(sp_tx_get_hdmi_connection())
+				if (sp_tx_get_hdmi_connection())
 					sp_tx_set_sys_state(STATE_PARSE_EDID);
 				break;
 			case RX_DP:
-				if(sp_tx_get_dp_connection())
+				if (sp_tx_get_dp_connection())
 					sp_tx_set_sys_state(STATE_PARSE_EDID);
 				break;
 			case RX_VGA:
-				if(sp_tx_get_vga_connection()){
-					sp_tx_send_message(MSG_CLEAR_IRQ); 
+				if (sp_tx_get_vga_connection()) {
+					sp_tx_send_message(MSG_CLEAR_IRQ);
 					sp_tx_set_sys_state(STATE_PARSE_EDID);
 				}
 				break;
@@ -244,11 +239,11 @@ static void slimport_config_output(void)
 
 static void slimport_playback_proc(void)
 {
-	if(sp_tx_rx_type == RX_VGA) {
-		if((sp_tx_hw_hdcp_en==0)&&(hdcp_en ==1)) {
+	if (sp_tx_rx_type == RX_VGA) {
+		if ((sp_tx_hw_hdcp_en == 0) && (hdcp_en == 1)) {
 			sp_tx_video_mute(1);
 			sp_tx_set_sys_state(STATE_HDCP_AUTH);
-		} else if((sp_tx_hw_hdcp_en==1)&&(hdcp_en ==0))
+		} else if ((sp_tx_hw_hdcp_en == 1) && (hdcp_en == 0))
 			sp_tx_disable_slimport_hdcp();
 	}
 }
@@ -280,9 +275,9 @@ static void slimport_main_proc(struct anx7808_data *anx7808)
 		slimport_config_output();
 
 	if (sp_tx_system_state == STATE_HDCP_AUTH) {
-		if (hdcp_enable && 
+		if (hdcp_enable &&
 			((sp_tx_rx_type == RX_HDMI) ||
-			( sp_tx_rx_type ==RX_DP))) {
+			(sp_tx_rx_type == RX_DP))) {
 			sp_tx_hdcp_process();
 		} else {
 			sp_tx_power_down(SP_TX_PWR_HDCP);
@@ -388,7 +383,7 @@ out:
 	return ret;
 }
 
-static int  anx7808_system_init(void)
+static int anx7808_system_init(void)
 {
 	int ret = 0;
 
@@ -409,15 +404,13 @@ static irqreturn_t anx7808_cbl_det_isr(int irq, void *data)
 
 
 	if (gpio_get_value(anx7808->pdata->gpio_cbl_det)) {
-		wake_lock(&anx7808->slimport_lock);
 		DEV_DBG("%s : detect cable insertion\n", __func__);
 		queue_delayed_work(anx7808->workqueue, &anx7808->work, 0);
 	} else {
 		DEV_DBG("%s : detect cable removal\n", __func__);
 		status = cancel_delayed_work_sync(&anx7808->work);
-		if(status == 0)
-			flush_workqueue(anx7808 ->workqueue);
-		wake_unlock(&anx7808->slimport_lock);
+		if (status == 0)
+			flush_workqueue(anx7808->workqueue);
 	}
 
 	return IRQ_HANDLED;
@@ -442,12 +435,6 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 	struct anx7808_data *anx7808;
 	int ret = 0;
 	int i;
-
-	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK)) {
-		DEV_ERR("%s: i2c bus does not support the anx7808\n", __func__);
-		ret = -ENODEV;
-		goto exit;
-	}
 
 	anx7808 = kzalloc(sizeof(struct anx7808_data), GFP_KERNEL);
 	if (!anx7808) {
@@ -489,7 +476,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		goto err2;
 	}
 
-	anx7808->cab_irq= gpio_to_irq(anx7808->pdata->gpio_cbl_det);
+	anx7808->cab_irq = gpio_to_irq(anx7808->pdata->gpio_cbl_det);
 	if (anx7808->cab_irq < 0) {
 		DEV_ERR("%s : failed to get gpio irq\n", __func__);
 		goto err3;
@@ -499,13 +486,13 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 					IRQF_TRIGGER_RISING
 					| IRQF_TRIGGER_FALLING,
 					"anx7808_cabel_det", anx7808);
-	if (ret  < 0) {
+	if (ret < 0) {
 		DEV_ERR("%s : failed to request irq\n", __func__);
 		goto err3;
 	}
 
 	ret = enable_irq_wake(anx7808->cab_irq);
-	if (ret  < 0) {
+	if (ret < 0) {
 		DEV_ERR("%s : Enable irq for cable detect", __func__);
 		DEV_ERR("interrupt wake enable fail\n");
 		goto err3;
@@ -515,22 +502,17 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		ret = device_create_file(
 			&client->dev, &slimport_device_attrs[i]);
 		if (ret) {
-			DEV_ERR( "%s :anx7808 sysfs register failed\n",__func__);
+			DEV_ERR("%s :anx7808 sysfs register failed\n",
+				__func__);
 			goto err4;
 		}
 	}
 
-	wake_lock_init(&anx7808->slimport_lock, WAKE_LOCK_SUSPEND, "slimport_wake_lock");
-
-
 	goto exit;
 
 err4:
-
-	for (i = 0; i < ARRAY_SIZE(slimport_device_attrs); i++) {
+	for (i = 0; i < ARRAY_SIZE(slimport_device_attrs); i++)
 		device_remove_file(&client->dev, &slimport_device_attrs[i]);
-	}
-
 err3:
 	free_irq(anx7808->cab_irq, anx7808);
 err2:
@@ -547,14 +529,11 @@ static int anx7808_i2c_remove(struct i2c_client *client)
 {
 	struct anx7808_data *anx7808 = i2c_get_clientdata(client);
 	int i = 0;
-	for (i = 0; i < ARRAY_SIZE(slimport_device_attrs); i++) {
+	for (i = 0; i < ARRAY_SIZE(slimport_device_attrs); i++)
 		device_remove_file(&client->dev, &slimport_device_attrs[i]);
-	}
-
 	free_irq(anx7808->cab_irq, anx7808);
 	anx7808_free_gpio(anx7808);
 	destroy_workqueue(anx7808->workqueue);
-	wake_lock_destroy(&anx7808->slimport_lock);
 	kfree(anx7808);
 	return 0;
 }
@@ -567,13 +546,13 @@ static const struct i2c_device_id anx7808_id[] = {
 MODULE_DEVICE_TABLE(i2c, anx7808_id);
 
 static struct i2c_driver anx7808_driver = {
-	.driver  = {
-		.name  = "anx7808",
-		.owner  = THIS_MODULE,
+	.driver = {
+		.name = "anx7808",
+		.owner = THIS_MODULE,
 	},
-	.probe  = anx7808_i2c_probe,
-	.remove  = anx7808_i2c_remove,
-	.id_table  = anx7808_id,
+	.probe = anx7808_i2c_probe,
+	.remove = anx7808_i2c_remove,
+	.id_table = anx7808_id,
 };
 
 static int __init anx7808_init(void)
@@ -582,7 +561,8 @@ static int __init anx7808_init(void)
 
 	ret = i2c_add_driver(&anx7808_driver);
 	if (ret < 0)
-		DEV_ERR("%s: failed to register anx7808 i2c drivern", __func__);
+		DEV_ERR("%s: failed to register anx7808 i2c drivern",
+			__func__);
 	return ret;
 }
 

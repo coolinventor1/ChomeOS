@@ -19,9 +19,6 @@
 #define FALSE 0
 #define TRUE 1
 
-
-/*#define D(fmt, arg...) printk("<1>```%s:%d: " fmt, __func__, __LINE__, ##arg)*/
-
 #define MAX_BUF_CNT 10
 
 #define VID_DVI_MODE 0x00
@@ -177,5 +174,3 @@ void hdmi_rx_int_irq_handler(void);
 void hdmi_rx_set_termination(unchar enable);
 
 #endif
-
-

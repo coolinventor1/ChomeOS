@@ -24,12 +24,12 @@
 
 /***************************************************************/
 /* DEV_ADDR = 0x7e , HDMI port register*/
-#define HDMI_RX_PORT_SEL_REG 0x10		
+#define HDMI_RX_PORT_SEL_REG 0x10
 #define DDC_EN 0x10
 #define TMDS_EN 0x01
 
 #define HDMI_RX_SRST_REG 0x11
-#define VIDEO_RST 0x10		
+#define VIDEO_RST 0x10
 #define HDCP_MAN_RST 0X04
 #define TMDS_RST 0X02
 #define SW_MAN_RST 0X01
@@ -56,13 +56,13 @@
 #define HDMI_RX_SYS_PWDN1_REG 0X18
 #define PWDN_CTRL	0X01
 
-#define HDMI_RX_AEC_CTRL_REG 0X20	
+#define HDMI_RX_AEC_CTRL_REG 0X20
 #define AVC_OE 0x80
 #define AAC_OE 0X40
 #define AVC_EN 0X02
 #define AAC_EN 0X01
 
-#define HDMI_RX_AEC_EN0_REG 0X24 
+#define HDMI_RX_AEC_EN0_REG 0X24
 #define AEC_EN07 0X80
 #define AEC_EN06 0X40
 #define AEC_EN05 0X20
@@ -338,27 +338,27 @@
 #define N_VID_2 0xC5
 
 #define SP_TX_SYS_CTRL1_REG 0x80
-#define CHIP_AUTH_RESET 0x80    
-#define PD_BYPASS_CHIP_AUTH 0x40    
-#define DET_STA  0x04    
-#define FORCE_DET 0x02    
-#define DET_CTRL 0x01    
+#define CHIP_AUTH_RESET 0x80
+#define PD_BYPASS_CHIP_AUTH 0x40
+#define DET_STA  0x04
+#define FORCE_DET 0x02
+#define DET_CTRL 0x01
 
 #define SP_TX_SYS_CTRL2_REG 0x81
-#define CHA_STA  0x04    
-#define FORCE_CHA  0x02    
-#define CHA_CTRL 0x01    
+#define CHA_STA  0x04
+#define FORCE_CHA  0x02
+#define CHA_CTRL 0x01
 
 #define SP_TX_SYS_CTRL3_REG 0x82
-#define HPD_STATUS 0x40    
-#define F_HPD  0x20    
-#define HPD_CTRL 0x10    
-#define STRM_VALID 0x04    
-#define F_VALID 0x02    
-#define VALID_CTRL  0x01    
+#define HPD_STATUS 0x40
+#define F_HPD  0x20
+#define HPD_CTRL 0x10
+#define STRM_VALID 0x04
+#define F_VALID 0x02
+#define VALID_CTRL  0x01
 
 #define SP_TX_SYS_CTRL4_REG 0x83
-#define ENHANCED_MODE 	0x08
+#define ENHANCED_MODE	0x08
 
 #define SP_TX_VID_CTRL 0x84
 
@@ -369,14 +369,14 @@
 #define  I2C_GEN_10US_TIMER1	0x89
 
 #define SP_TX_PKT_EN_REG 0x90
-#define AUD_IF_UP 0x80  
-#define AVI_IF_UD 0x40  
-#define MPEG_IF_UD 0x20      
-#define SPD_IF_UD 0x10     
-#define AUD_IF_EN 0x08  
-#define AVI_IF_EN 0x04            
-#define MPEG_IF_EN 0x02       
-#define SPD_IF_EN 0x01         
+#define AUD_IF_UP 0x80
+#define AVI_IF_UD 0x40
+#define MPEG_IF_UD 0x20
+#define SPD_IF_UD 0x10
+#define AUD_IF_EN 0x08
+#define AVI_IF_EN 0x04
+#define MPEG_IF_EN 0x02
+#define SPD_IF_EN 0x01
 
 #define SP_TX_HDCP_CTRL 0x92
 #define AUTO_EN	0x80
@@ -420,8 +420,8 @@
 #define SP_TX_LINK_DEBUG_REG 0xB8
 #define M_VID_DEBUG 0x20
 #define NEW_PRBS7 0x10
-#define INSERT_ER  0x02        
-#define PRBS31_EN  0x01        
+#define INSERT_ER  0x02
+#define PRBS31_EN  0x01
 
 #define SP_TX_PLL_CTRL_REG 0xC7
 #define PLL_RST 0x40
@@ -433,11 +433,11 @@
 
 #define SP_TX_MISC_CTRL_REG 0xCD
 #define EQ_TRAINING_LOOP 0x40
-#define SP_TX_DOWN_SPREADING_CTRL1 0xD0  
+#define SP_TX_DOWN_SPREADING_CTRL1 0xD0
 #define SP_TX_DOWN_SPREADING_CTRL2 0xD1
 #define SP_TX_DOWN_SPREADING_CTRL3 0xD2
-#define SSC_D_CTRL  0x40       
-#define FS_CTRL_TH_CTRL 0x20       
+#define SSC_D_CTRL  0x40
+#define FS_CTRL_TH_CTRL 0x20
 
 #define SP_TX_M_CALCU_CTRL	0xD9
 #define M_GEN_CLK_SEL 0x01
@@ -485,14 +485,14 @@
 #define TOTAL_PD 0x02
 
 #define SP_TX_RST_CTRL_REG 0x06
-#define MISC_RST 0x80	
-#define VIDCAP_RST 0x40	
-#define VIDFIF_RST 0x20    
-#define AUDFIF_RST 0x10    
-#define AUDCAP_RST 0x08    
-#define HDCP_RST 0x04    
-#define SW_RST 0x02    
-#define HW_RST 0x01    
+#define MISC_RST 0x80
+#define VIDCAP_RST 0x40
+#define VIDFIF_RST 0x20
+#define AUDFIF_RST 0x10
+#define AUDCAP_RST 0x08
+#define HDCP_RST 0x04
+#define SW_RST 0x02
+#define HW_RST 0x01
 
 #define SP_TX_RST_CTRL2_REG 0x07
 #define SSC_RST 0x80
@@ -501,11 +501,11 @@
 #define I2C_REG_RST	0x01
 
 #define SP_TX_VID_CTRL1_REG 0x08
-#define VIDEO_EN 0x80    
-#define VIDEO_MUTE 0x40      
-#define IN_BIT_SEl 0x04    
-#define DDR_CTRL 0x02    
-#define EDGE_CTRL 0x01    
+#define VIDEO_EN 0x80
+#define VIDEO_MUTE 0x40
+#define IN_BIT_SEl 0x04
+#define DDR_CTRL 0x02
+#define EDGE_CTRL 0x01
 
 #define SP_TX_VID_CTRL2_REG 0x09
 #define IN_BPC_12BIT 0x30
@@ -513,7 +513,7 @@
 #define IN_BPC_8BIT 0x10
 
 #define SP_TX_VID_CTRL3_REG 0x0A
-#define HPD_OUT 0x40   
+#define HPD_OUT 0x40
 
 #define SP_TX_VID_CTRL5_REG 0x0C
 #define CSC_STD_SEL 0x80
@@ -580,7 +580,7 @@
 #define SP_TX_PLL_FILTER_CTRL11 0xDF
 #define PD_RING_OSC	0x40
 #define AUX_TERM_50OHM 0x30
-#define V33_SWITCH_ON 0x02 
+#define V33_SWITCH_ON 0x02
 
 #define SP_TX_PLL_FILTER_CTRL6	0xE4
 #define P5V_PROTECT 0X80
@@ -597,23 +597,23 @@
 #define VIDEO_CLOCK_CHG 0x02
 
 #define SP_COMMON_INT_STATUS2 0xF2
-#define HDCP_AUTH_CHG 0x02 
-#define HDCP_AUTH_DONE 0x01 
+#define HDCP_AUTH_CHG 0x02
+#define HDCP_AUTH_DONE 0x01
 #define SP_COMMON_INT_STATUS3 0xF3
 #define HDCP_LINK_CHK_FAIL 0x01
 
 #define SP_COMMON_INT_STATUS4 0xF4
-#define PLUG 0x01   
-#define ESYNC_ERR 0x10   
-#define HPD_LOST 0x02   
-#define HPD_CHANGE 0x04   
+#define PLUG 0x01
+#define ESYNC_ERR 0x10
+#define HPD_LOST 0x02
+#define HPD_CHANGE 0x04
 
 #define SP_TX_INT_STATUS1 0xF7
-#define DPCD_IRQ_REQUEST 0x80 
-#define HPD 0x40 
-#define TRAINING_Finish 0x20   
-#define POLLING_ERR 0x10   
-#define LINK_CHANGE 0x04   
+#define DPCD_IRQ_REQUEST 0x80
+#define HPD 0x40
+#define TRAINING_Finish 0x20
+#define POLLING_ERR 0x10
+#define LINK_CHANGE 0x04
 #define SINK_CHG 0x08
 
 #define SP_COMMON_INT_MASK1 0xF8
@@ -648,7 +648,7 @@
 #define SP_TX_LT_CTRL_REG18 0x4A
 #define SP_TX_LT_CTRL_REG19 0x4B
 
-#define SP_TX_AUD_INTERFACE_CTRL0  0x5f 
+#define SP_TX_AUD_INTERFACE_CTRL0  0x5f
 #define AUD_INTERFACE_DISABLE 0x80
 
 #define SP_TX_AUD_INTERFACE_CTRL2 0x60

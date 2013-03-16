@@ -18,13 +18,13 @@
 #define DEBUG
 
 #ifdef DEBUG
-#define DEV_DBG(args... )  pr_info(args)
+#define DEV_DBG(args...) pr_info(args)
 #else
-#define DEV_DBG(args... ) (void)0
+#define DEV_DBG(args...) (void)0
 #endif
 
-#define DEV_NOTICE(args... ) pr_notice(args)
-#define DEV_ERR(args... ) pr_err(args)
+#define DEV_NOTICE(args...) pr_notice(args)
+#define DEV_ERR(args...) pr_err(args)
 
 
 #define SSC_EN
@@ -35,20 +35,20 @@
 #define EDID_DEBUG_PRINT
 #endif
 
-#define AUX_ERR  1
-#define AUX_OK   0
+#define AUX_ERR 1
+#define AUX_OK 0
 
-extern bool  sp_tx_hw_lt_done;
-extern bool  sp_tx_hw_lt_enable;
+extern bool sp_tx_hw_lt_done;
+extern bool sp_tx_hw_lt_enable;
 extern bool	sp_tx_link_config_done ;
 extern enum SP_TX_System_State sp_tx_system_state;
 extern enum RX_CBL_TYPE sp_tx_rx_type;
-extern enum RX_CBL_TYPE  sp_tx_rx_type_backup;
+extern enum RX_CBL_TYPE sp_tx_rx_type_backup;
 extern unchar sp_tx_pd_mode;
 
 extern unchar bedid_break;
 extern unchar sp_tx_hw_hdcp_en;
-//extern struct i2c_client *anx7808_client;
+/*extern struct i2c_client *anx7808_client;*/
 
 int sp_read_reg(uint8_t slave_addr, uint8_t offset, uint8_t *buf);
 int sp_write_reg(uint8_t slave_addr, uint8_t offset, uint8_t value);

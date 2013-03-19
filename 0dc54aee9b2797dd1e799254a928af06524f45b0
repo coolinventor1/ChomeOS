@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWX//6Zw\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-03-19T16:38:17Z",
+      "side": 0,
+      "message": "You added those additional formats here for YUV textures, but I don\u0027t see them being added back anywhere in this patch series?",
+      "revId": "0dc54aee9b2797dd1e799254a928af06524f45b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

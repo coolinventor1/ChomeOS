@@ -16,6 +16,24 @@
       "revId": "0dc54aee9b2797dd1e799254a928af06524f45b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//6HA\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-03-19T20:26:21Z",
+      "side": 0,
+      "message": "The driver moved to just blacklisting V4L2_PIX_FMT_NV12MT for MFCv6, so I\u0027m just using that logic.  (The allowable formats are checked with find_format() above.)\n\nThe patch here:\n\nhttps://gerrit.chromium.org/gerrit/#/c/45654/\n\nin this series restores the format-checking changes I had in the last revision.",
+      "parentUuid": "AAAAWX//6Zw\u003d",
+      "revId": "0dc54aee9b2797dd1e799254a928af06524f45b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

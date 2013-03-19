@@ -16,6 +16,7 @@
 #include <linux/module.h>
 #include <linux/types.h>
 #include <linux/kernel.h>
+#include "drmP.h"
 #include "slimport_tx_drv.h"
 #include "slimport_tx_reg.h"
 #include "slimport.h"
@@ -159,7 +160,8 @@ void sp_tx_initialization(void)
 	unchar c;
 
 	sp_read_reg(TX_P0, SP_TX_EXTRA_ADDR_REG, &c);
-	c |= I2C_EXTRA_ADDR | I2C_STRETCH_DISABLE;
+	c |= I2C_EXTRA_ADDR;
+	c &= ~I2C_STRETCH_DISABLE;
 	sp_write_reg(TX_P0, SP_TX_EXTRA_ADDR_REG, c);
 
 	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL , &c);
@@ -585,7 +587,7 @@ static void sp_tx_lvttl_bit_mapping(void)
 	else if (c1 == 0x60)
 		hdmi_input_color_depth = Hdmi_36bit;
 	else
-		pr_warn("HDMI input color depth is not supported .\n");
+		DRM_ERROR("HDMI input color depth is not supported .\n");
 
 	switch (hdmi_input_color_depth) {
 	case Hdmi_legacy:
@@ -1062,7 +1064,7 @@ void sp_tx_vbus_powerdown(void)
 	sp_read_reg(TX_P2, SP_TX_PLL_FILTER_CTRL6, &c);
 	c |= P5V_PROTECT_PD | SHORT_PROTECT_PD;
 	sp_write_reg(TX_P2, SP_TX_PLL_FILTER_CTRL6, c);
-	DEV_NOTICE("3.3V output disabled\n");
+	DRM_DEBUG("3.3V output disabled\n");
 }
 
 static void sp_tx_spread_enable(unchar benable)
@@ -1198,7 +1200,7 @@ static void sp_tx_config_audio(void)
 	int i;
 	ulong M_AUD, LS_Clk = 0;
 	ulong AUD_Freq = 0;
-	DEV_NOTICE("##Config audio ##");
+	DRM_DEBUG("##Config audio ##");
 	sp_tx_power_on(SP_TX_PWR_AUDIO);
 	sp_read_reg(RX_P0, 0xCA, &c);
 
@@ -1719,7 +1721,7 @@ static unchar sp_tx_bw_lc_sel(void)
 	else if (c == 0x60)
 		hdmi_input_color_depth = Hdmi_36bit;
 	else
-		pr_warn("HDMI input color depth is not supported .\n");
+		DRM_ERROR("HDMI input color depth is not supported .\n");
 
 	switch (hdmi_input_color_depth) {
 	case Hdmi_legacy:
@@ -1757,7 +1759,7 @@ static unchar sp_tx_bw_lc_sel(void)
 	if (over_bw)
 		DRM_ERROR("over bw!\n");
 	else
-		DEV_NOTICE("The optimized BW =%.2x\n", sp_tx_bw);
+		DRM_DEBUG("The optimized BW =%.2x\n", sp_tx_bw);
 
 	return over_bw;
 }
@@ -1769,7 +1771,7 @@ unchar sp_tx_hw_link_training(void)
 
 	if (!sp_tx_hw_lt_enable) {
 
-		DEV_NOTICE("Hardware link training");
+		DRM_DEBUG("Hardware link training");
 		if (!sp_tx_get_pll_lock_status()) {
 			DRM_ERROR("PLL not lock!");
 			return 1;
@@ -2039,7 +2041,7 @@ unchar sp_tx_get_cable_type(void)
 		case 0x00:
 			sp_tx_rx_type = RX_DP;
 			ds_port_recoginze = 1;
-			DEV_NOTICE("Downstream is DP dongle.");
+			DRM_DEBUG("Downstream is DP dongle.");
 			break;
 		case 0x03:
 			sp_tx_aux_dpcdread_bytes(0x00, 0x04, 0x00, 8,
@@ -2059,11 +2061,11 @@ unchar sp_tx_get_cable_type(void)
 					(SINK_OUI[4] == 0x69) &&
 					(SINK_OUI[5] == 0x76) &&
 					(SINK_OUI[6] == 0x61))) {
-				DEV_NOTICE("Downstream is VGA dongle.");
+				DRM_DEBUG("Downstream is VGA dongle.");
 				sp_tx_rx_type = RX_VGA;
 			} else {
 				sp_tx_rx_type = RX_DP;
-				DEV_NOTICE("Downstream is DP2VGA converter.");
+				DRM_DEBUG("Downstream is DP2VGA converter.");
 			}
 			ds_port_recoginze = 1;
 			break;
@@ -2077,12 +2079,12 @@ unchar sp_tx_get_cable_type(void)
 					&& (SINK_OUI[4] == 0x00)
 					&& (SINK_OUI[5] == 0x00)
 					&& (SINK_OUI[6] == 0x00)) {
-				DEV_NOTICE("Downstream is HDMI dongle.");
+				DRM_DEBUG("Downstream is HDMI dongle.");
 				sp_tx_send_message(MSG_OCM_EN);
 				sp_tx_rx_type = RX_HDMI;
 			} else {
 				sp_tx_rx_type = RX_DP;
-				DEV_NOTICE("Downstream is DP2HDMI converter.");
+				DRM_DEBUG("Downstream is DP2HDMI converter.");
 			}
 			ds_port_recoginze = 1;
 			break;
@@ -2275,7 +2277,7 @@ static void sp_tx_auth_done_int_handler(void)
 			sp_tx_clean_hdcp();
 			DRM_ERROR("Re-authentication!");
 		} else {
-			DEV_NOTICE("Authentication pass in Auth_Done");
+			DRM_DEBUG("Authentication pass in Auth_Done");
 			sp_tx_hdcp_auth_pass = 1;
 			sp_tx_hdcp_auth_fail_counter = 0;
 		}
@@ -2340,8 +2342,8 @@ static void sp_tx_lt_done_int_handler(void)
 		sp_tx_hw_lt_done = 1;
 		sp_read_reg(TX_P0, SP_TX_LT_SET_REG, &c);
 		sp_read_reg(TX_P0, SP_TX_LINK_BW_SET_REG, &c1);
-		DEV_NOTICE("HW LT succeed,LANE0_SET = %.2x,", (uint) c);
-		DEV_NOTICE("link_bw = %.2x\n", (uint) c1);
+		DRM_DEBUG("HW LT succeed,LANE0_SET = %.2x,", (uint) c);
+		DRM_DEBUG("link_bw = %.2x\n", (uint) c1);
 	}
 
 
@@ -2476,13 +2478,13 @@ static void sp_tx_irq_isr(void)
 		if ((Int_vector1 & 0x01) == 0x01) {
 			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
 			if (c & 0x01)
-				DEV_NOTICE("Downstream HDMI is pluged!\n");
+				DRM_DEBUG("Downstream HDMI is pluged!\n");
 		}
 
 		if ((Int_vector1 & 0x02) == 0x02) {
 			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
 			if ((c & 0x01) != 0x01) {
-				DEV_NOTICE("Downstream HDMI is unpluged!\n");
+				DRM_DEBUG("Downstream HDMI is unpluged!\n");
 
 				if ((sp_tx_system_state >
 							STATE_CABLE_PLUG)
@@ -2612,7 +2614,7 @@ static void sp_tx_irq_isr(void)
 			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
 
 			if ((c & 0x40) == 0x40)
-				DEV_NOTICE("Downstream HDMI detected!\n");
+				DRM_DEBUG("Downstream HDMI detected!\n");
 		}
 
 		/* specific int */
@@ -2809,12 +2811,12 @@ void sp_tx_hdcp_process(void)
 
 			sp_tx_hdcp_encryption_enable();
 			sp_tx_video_mute(0);
-			DEV_NOTICE("@@@@@@@hdcp_auth_pass@@@@@@\n");
+			DRM_DEBUG("@@@@@@@hdcp_auth_pass@@@@@@\n");
 
 		} else {
 			sp_tx_hdcp_encryption_disable();
 			sp_tx_video_mute(1);
-			DEV_NOTICE("*********hdcp_auth_failed*********\n");
+			DRM_DEBUG("*********hdcp_auth_failed*********\n");
 			return;
 		}
 
@@ -2827,43 +2829,43 @@ void sp_tx_hdcp_process(void)
 void sp_tx_set_sys_state(enum SP_TX_System_State ss)
 {
 
-	DEV_NOTICE("SP_TX To System State: ");
+	DRM_DEBUG("SP_TX To System State: ");
 
 	switch (ss) {
 	case STATE_INIT:
 		sp_tx_system_state = STATE_INIT;
-		DEV_NOTICE("STATE_INIT");
+		DRM_DEBUG("STATE_INIT");
 		break;
 	case STATE_CABLE_PLUG:
 		sp_tx_system_state = STATE_CABLE_PLUG;
-		DEV_NOTICE("STATE_CABLE_PLUG");
+		DRM_DEBUG("STATE_CABLE_PLUG");
 		break;
 	case STATE_PARSE_EDID:
 		sp_tx_system_state = STATE_PARSE_EDID;
-		DEV_NOTICE("SP_TX_READ_PARSE_EDID");
+		DRM_DEBUG("SP_TX_READ_PARSE_EDID");
 		break;
 	case STATE_CONFIG_HDMI:
 		sp_tx_system_state = STATE_CONFIG_HDMI;
-		DEV_NOTICE("STATE_CONFIG_HDMI");
+		DRM_DEBUG("STATE_CONFIG_HDMI");
 		break;
 	case STATE_CONFIG_OUTPUT:
 		sp_tx_system_state = STATE_CONFIG_OUTPUT;
-		DEV_NOTICE("STATE_CONFIG_OUTPUT");
+		DRM_DEBUG("STATE_CONFIG_OUTPUT");
 		break;
 	case STATE_LINK_TRAINING:
 		sp_tx_system_state = STATE_LINK_TRAINING;
 		sp_tx_link_config_done = 0;
 		sp_tx_hw_lt_enable = 0;
 		sp_tx_hw_lt_done = 0;
-		DEV_NOTICE("STATE_LINK_TRAINING");
+		DRM_DEBUG("STATE_LINK_TRAINING");
 		break;
 	case STATE_HDCP_AUTH:
 		sp_tx_system_state = STATE_HDCP_AUTH;
-		DEV_NOTICE("STATE_HDCP_AUTH");
+		DRM_DEBUG("STATE_HDCP_AUTH");
 		break;
 	case STATE_PLAY_BACK:
 		sp_tx_system_state = STATE_PLAY_BACK;
-		DEV_NOTICE("STATE_PLAY_BACK");
+		DRM_DEBUG("STATE_PLAY_BACK");
 		break;
 	default:
 		break;
@@ -3003,7 +3005,7 @@ void hdmi_rx_set_hpd(unchar enable)
 		c |= HPD_OUT;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL3_REG, c);
 
-		DEV_NOTICE("HPD high is issued\n");
+		DRM_DEBUG("HPD high is issued\n");
 	} else {
 
 		/* set HPD low */
@@ -3012,7 +3014,7 @@ void hdmi_rx_set_hpd(unchar enable)
 		c &= ~HPD_OUT;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL3_REG, c);
 
-		DEV_NOTICE("HPD low is issued\n");
+		DRM_DEBUG("HPD low is issued\n");
 	}
 }
 
@@ -3026,7 +3028,7 @@ void hdmi_rx_set_termination(unchar enable)
 		sp_read_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, &c);
 		c &= ~TERM_PD;
 		sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, c);
-		DEV_NOTICE("Termination high is issued\n");
+		DRM_DEBUG("Termination high is issued\n");
 	} else {
 
 		/* set termination low */
@@ -3034,7 +3036,7 @@ void hdmi_rx_set_termination(unchar enable)
 		sp_read_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, &c);
 		c |= TERM_PD;
 		sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, c);
-		DEV_NOTICE("Termination low is issued\n");
+		DRM_DEBUG("Termination low is issued\n");
 	}
 }
 
@@ -3050,25 +3052,24 @@ static void hdmi_rx_restart_audio_chk(void)
 static void hdmi_rx_set_sys_state(enum HDMI_RX_System_State ss)
 {
 	if (hdmi_system_state != ss) {
-		DEV_NOTICE("");
 		hdmi_system_state = ss;
 
 		switch (ss) {
 		case HDMI_CLOCK_DET:
-			DEV_NOTICE("HDMI_RX:  HDMI_CLOCK_DET");
+			DRM_DEBUG("HDMI_RX:  HDMI_CLOCK_DET");
 			break;
 		case HDMI_SYNC_DET:
-			DEV_NOTICE("HDMI_RX:  HDMI_SYNC_DET");
+			DRM_DEBUG("HDMI_RX:  HDMI_SYNC_DET");
 			break;
 		case HDMI_VIDEO_CONFIG:
-			DEV_NOTICE("HDMI_RX:  HDMI_VIDEO_CONFIG");
+			DRM_DEBUG("HDMI_RX:  HDMI_VIDEO_CONFIG");
 			break;
 		case HDMI_AUDIO_CONFIG:
-			DEV_NOTICE("HDMI_RX:  HDMI_AUDIO_CONFIG");
+			DRM_DEBUG("HDMI_RX:  HDMI_AUDIO_CONFIG");
 			hdmi_rx_restart_audio_chk();
 			break;
 		case HDMI_PLAYBACK:
-			DEV_NOTICE("HDMI_RX:  HDMI_PLAYBACK");
+			DRM_DEBUG("HDMI_RX:  HDMI_PLAYBACK");
 			break;
 		default:
 			break;
@@ -3199,7 +3200,6 @@ static void hdmi_rx_show_video_info(void)
 	n = (n << 8) + cl;
 	v_res = n;
 
-	DRM_DEBUG("");
 	DRM_DEBUG("*****************HDMI_RX Info*******************");
 	DRM_DEBUG("HDMI_RX Is Normally Play Back.\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &c);
@@ -3294,7 +3294,6 @@ static void hdmi_rx_show_video_info(void)
 
 
 	DRM_DEBUG("********************************************************");
-	DRM_DEBUG("");
 }
 
 static void hdmi_rx_show_audio_info(void)
@@ -3327,8 +3326,6 @@ static void hdmi_rx_show_audio_info(void)
 	default:
 		break;
 	}
-
-	DRM_DEBUG("");
 }
 
 
@@ -3442,14 +3439,14 @@ void hdmi_rx_initialization(void)
 	hdmi_rx_tmds_phy_initialization();
 	hdmi_rx_set_hpd(0);
 	hdmi_rx_set_termination(0);
-	DEV_NOTICE("HDMI Rx is initialized...\n");
+	DRM_DEBUG("HDMI Rx is initialized...\n");
 }
 
 static void hdmi_rx_clk_det_int(void)
 {
 	unchar c;
 
-	DEV_NOTICE("*HDMI_RX Interrupt: Pixel Clock Change.\n");
+	DRM_DEBUG("*HDMI_RX Interrupt: Pixel Clock Change.\n");
 	if (sp_tx_system_state > STATE_CONFIG_HDMI) {
 		hdmi_rx_mute_audio();
 		hdmi_rx_mute_video();
@@ -3481,7 +3478,7 @@ static void hdmi_rx_sync_det_int(void)
 {
 	unchar c;
 
-	DEV_NOTICE("*HDMI_RX Interrupt: Sync Detect.");
+	DRM_DEBUG("*HDMI_RX Interrupt: Sync Detect.");
 
 	if (sp_tx_system_state > STATE_CONFIG_HDMI) {
 		hdmi_rx_mute_audio();
@@ -3497,7 +3494,7 @@ static void hdmi_rx_sync_det_int(void)
 
 	sp_read_reg(RX_P0, HDMI_RX_SYS_STATUS_REG, &c);
 	if (c & TMDS_DE_DET) {
-		DEV_NOTICE("Sync found.");
+		DRM_DEBUG("Sync found.");
 
 		if (hdmi_system_state == HDMI_SYNC_DET)
 			hdmi_rx_set_sys_state(HDMI_VIDEO_CONFIG);
@@ -3519,12 +3516,12 @@ static void hdmi_rx_hdmi_dvi_int(void)
 {
 	unchar c;
 
-	DEV_NOTICE("*HDMI_RX Interrupt: HDMI-DVI Mode Change.");
+	DRM_DEBUG("*HDMI_RX Interrupt: HDMI-DVI Mode Change.");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &c);
 	hdmi_rx_get_video_info();
 
 	if ((c & HDMI_MODE) == HDMI_MODE) {
-		DEV_NOTICE("hdmi_rx_hdmi_dvi_int: HDMI MODE.");
+		DRM_DEBUG("hdmi_rx_hdmi_dvi_int: HDMI MODE.");
 
 		if (hdmi_system_state == HDMI_PLAYBACK)
 			hdmi_rx_set_sys_state(HDMI_AUDIO_CONFIG);
@@ -3540,7 +3537,7 @@ static void hdmi_rx_avmute_int(void)
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG,
 			&avmute_status);
 	if (avmute_status & MUTE_STAT) {
-		DEV_NOTICE("HDMI_RX AV mute packet received.");
+		DRM_DEBUG("HDMI_RX AV mute packet received.");
 
 		if (!g_video_muted)
 			hdmi_rx_mute_video();
@@ -3641,7 +3638,7 @@ static void hdmi_rx_hdcp_done_int(void)
 static void hdmi_rx_new_avi_int(void)
 {
 
-	DEV_NOTICE("*HDMI_RX Interrupt: New AVI Packet.");
+	DRM_DEBUG("*HDMI_RX Interrupt: New AVI Packet.");
 	sp_tx_avi_setup();
 	sp_tx_config_packets(AVI_PACKETS);
 }
@@ -3791,7 +3788,7 @@ void sp_tx_config_hdmi_input(void)
 
 	} else if (g_video_stable_cntr < VIDEO_STABLE_TH) {
 		g_video_stable_cntr++;
-		DEV_NOTICE("WAIT_VIDEO: Wait for video stable cntr.");
+		DRM_DEBUG("WAIT_VIDEO: Wait for video stable cntr.");
 	} else if (hdmi_system_state == HDMI_VIDEO_CONFIG) {
 		sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &avmute_status);
 		if (!(avmute_status & MUTE_STAT)) {
@@ -3803,11 +3800,11 @@ void sp_tx_config_hdmi_input(void)
 			sp_tx_power_down(SP_TX_PWR_AUDIO);
 
 			if (g_hdmi_dvi_status) {
-				DEV_NOTICE("HDMI mode: Video is stable.");
+				DRM_DEBUG("HDMI mode: Video is stable.");
 				sp_tx_send_message(MSG_INPUT_HDMI);
 				hdmi_rx_set_sys_state(HDMI_AUDIO_CONFIG);
 			} else {
-				DEV_NOTICE("DVI mode: Video is stable.");
+				DRM_DEBUG("DVI mode: Video is stable.");
 				sp_tx_send_message(MSG_INPUT_DVI);
 				hdmi_rx_unmute_audio();
 				hdmi_rx_set_sys_state(HDMI_PLAYBACK);

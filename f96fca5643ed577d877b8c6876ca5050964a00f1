@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//4qU\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-03-20T20:02:14Z",
+      "side": 1,
+      "message": "Yes. Some of it is just characteristics of the battery or the way it is hooked up. It helps if you think of it as the system, rather than just the hardware connections. So for example the system needs to know how often to poll (poll less often and you might miss an important change in the battery state).",
+      "parentUuid": "AAAAWX//4x4\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//4x0\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-20T18:46:28Z",
       "side": 1,
       "message": "cm is not a vendor, so it shouldn\u0027t be used as a prefix.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//4qo\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-03-20T20:02:14Z",
+      "side": 1,
+      "message": "Yes agreed, do you think it is ok to do\n\ncm-rtc\n\nor should I be using\n\ncharger-manager-rtc\n\n(which obviously takes a lot more device tree space)",
+      "parentUuid": "AAAAWX//4x0\u003d",
       "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWX//4x4\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-20T18:46:28Z",
+      "side": 1,
+      "message": "Hm. This starts to get real close to the border of what describes hardware and not.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//4x0\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-20T18:46:28Z",
+      "side": 1,
+      "message": "cm is not a vendor, so it shouldn\u0027t be used as a prefix.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//4xw\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-20T18:46:28Z",
+      "side": 1,
+      "message": "No need for @0 here.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//4xs\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-20T18:46:28Z",
+      "side": 1,
+      "message": "Why have a name member here? Just name the node appropriately.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

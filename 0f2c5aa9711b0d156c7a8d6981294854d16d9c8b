@@ -16,6 +16,24 @@
       "revId": "0f2c5aa9711b0d156c7a8d6981294854d16d9c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//43g\u003d",
+        "filename": "drivers/power/charger-manager.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-03-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAWX//6oY\u003d",
+      "revId": "0f2c5aa9711b0d156c7a8d6981294854d16d9c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

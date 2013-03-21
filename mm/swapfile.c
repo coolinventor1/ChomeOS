@@ -1563,6 +1563,8 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 
 	BUG_ON(!current->mm);
 
+	current->zram_swapoff = true;
+
 	pathname = getname(specialfile);
 	err = PTR_ERR(pathname);
 	if (IS_ERR(pathname))
@@ -1677,6 +1679,7 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 out_dput:
 	filp_close(victim, NULL);
 out:
+	current->zram_swapoff = false;
 	return err;
 }
 
@@ -2021,6 +2024,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	unsigned char *swap_map = NULL;
 	struct page *page = NULL;
 	struct inode *inode = NULL;
+	static unsigned int swapon_key = 1;
 
 	if (swap_flags & ~SWAP_FLAGS_VALID)
 		return -EINVAL;
@@ -2031,6 +2035,11 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	p = alloc_swap_info();
 	if (IS_ERR(p))
 		return PTR_ERR(p);
+
+	/* Unique key, to identify this call */
+	current->zram_swapon_key = swapon_key++;
+	if (swapon_key == 0)
+		panic("swapon_key overflow");
 
 	name = getname(specialfile);
 	if (IS_ERR(name)) {
@@ -2162,6 +2171,7 @@ out:
 		putname(name);
 	if (inode && S_ISREG(inode->i_mode))
 		mutex_unlock(&inode->i_mutex);
+	current->zram_swapon_key = 0;
 	return error;
 }
 

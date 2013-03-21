@@ -120,6 +120,11 @@ struct zram {
 	 */
 	u64 disksize;	/* bytes */
 
+	/* Security hack */
+	struct rw_semaphore open_lock;
+	unsigned int swapon_key;
+	int n_opens;
+
 	struct zram_stats stats;
 };
 

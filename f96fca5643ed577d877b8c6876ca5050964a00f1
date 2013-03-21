@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//3aE\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "Yeah, agreed. It\u0027s somewhat similar to the asoc nodes, or some of the discussions about DRM nodes.",
+      "parentUuid": "AAAAWX//4qU\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3Zs\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "Maybe something like \"charger-complex\" or something like that, to disconnect it from the linux software construct? :)",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//4x0\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -72,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//3aA\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "if it\u0027s a properly defined binding, then no prefix is really needed. Vendor prefixes are only supposed to be used with vendor-specific additions to common bindings, etc.",
+      "parentUuid": "AAAAWX//4qo\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//4xw\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -100,6 +153,74 @@
       "writtenOn": "2013-03-20T18:46:28Z",
       "side": 1,
       "message": "Why have a name member here? Just name the node appropriately.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3Z4\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "Is there more than one polling mode? If not, a boolean property would be clenaer (always-poll or something).",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3Z8\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "Should this be a phandle? What about devices that don\u0027t have present detection (snow doesn\u0027t, I think?)",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3Z0\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "is millidegrees really needed, or would full C be sufficient?",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3Zw\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-03-21T22:01:33Z",
+      "side": 1,
+      "message": "Could this be derived from some other property of the battery device node instead?",
       "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

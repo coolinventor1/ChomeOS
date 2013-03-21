@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWX//3gc\u003d",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-21T21:11:16Z",
+      "side": 1,
+      "message": "Yikes! This means 4+ extra bytes per process.  Why not just make an extern\u0027d global and mutex in mm/swapfile.h which is exported so that zram can check is_in_swapon()?",
+      "revId": "aa68238e54ffc520ff4fdc69548e4924b2b94701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3gU\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-21T21:11:16Z",
+      "side": 1,
+      "message": "This still means any other file/block device can be register as a swap device, no?\n\nThe two problems are:\n- being able to create/drop arbitrary swap devices\n- being able to modify swap devices while they are in use\n\nWe really want swapon to only work for the zram device and we really only want zram accessible by swap.",
+      "revId": "aa68238e54ffc520ff4fdc69548e4924b2b94701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

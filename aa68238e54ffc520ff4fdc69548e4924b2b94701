@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//3fI\u003d",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-21T21:50:31Z",
+      "side": 1,
+      "message": "The problem (and I think the reason why Aaron didn\u0027t suggest that) is that swapon() opens the swap device twice, and we need to know that the second open() is coming from the same process.",
+      "parentUuid": "AAAAWX//3gc\u003d",
+      "revId": "aa68238e54ffc520ff4fdc69548e4924b2b94701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//3gU\u003d",
         "filename": "mm/swapfile.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-21T21:11:16Z",
       "side": 1,
       "message": "This still means any other file/block device can be register as a swap device, no?\n\nThe two problems are:\n- being able to create/drop arbitrary swap devices\n- being able to modify swap devices while they are in use\n\nWe really want swapon to only work for the zram device and we really only want zram accessible by swap.",
+      "revId": "aa68238e54ffc520ff4fdc69548e4924b2b94701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//3dM\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-03-21T21:50:31Z",
+      "side": 1,
+      "message": "OK---now I also understand your comments on the other patch.  Let me add this.",
+      "parentUuid": "AAAAWX//3gU\u003d",
       "revId": "aa68238e54ffc520ff4fdc69548e4924b2b94701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

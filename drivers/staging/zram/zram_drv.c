@@ -696,7 +696,74 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+
+/* Horrible temporary (yeah, right) hack for security.  Once the zram device
+ * has been configured for swapping (by swapon()), we don't want any user
+ * process to be able to open it for reading/writing.  Also, we don't let
+ * swapon() succeed if other processes are holding the device open.  However,
+ * the swapon() call is permitted to open the device more than once.
+ */
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	int error = 0;
+
+	down_write(&zram->open_lock);
+	if (current->zram_swapon_key) {
+		/* swapon() is calling us.  If the key matches, we're done. */
+		if (current->zram_swapon_key != zram->swapon_key) {
+			/* The key doesn't match. */
+			if (zram->swapon_key == 0) {
+				/* First call from swapon().  Check if anybody
+				 * else has this device opened.
+				 */
+				if (zram->n_opens > 0) {
+					pr_err("zram swapon security denial");
+					error = -EBUSY;
+					goto done;
+				}
+				/* No other openers, so we're OK. */
+				zram->swapon_key = current->zram_swapon_key;
+			} else {
+				/* Someone else has called swapon() first.
+				 * Unclear that we can even get to this point.
+				 */
+				pr_err("multiple swapon calls to zram");
+				error = -EPERM;
+				goto done;
+			}
+		}
+	} else if (zram->swapon_key && !current->zram_swapoff) {
+		/* Deny opens from callers except swapon() and swapoff() if
+		 * this is already used for swap.
+		 */
+		error = -EBUSY;
+		goto done;
+	}
+	zram->n_opens++;
+done:
+	up_write(&zram->open_lock);
+	return error;
+}
+
+static int zram_release(struct gendisk *disk, fmode_t mode)
+{
+	struct zram *zram = disk->private_data;
+
+	down_write(&zram->open_lock);
+	zram->n_opens--;
+	if (current->zram_swapoff && zram->swapon_key) {
+		/* Force a reset to clear the swapped data. */
+		zram_reset_device(zram);
+		zram->swapon_key = 0;
+	}
+	up_write(&zram->open_lock);
+	return 0;
+}
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
+	.release = zram_release,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };

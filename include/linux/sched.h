@@ -1563,6 +1563,12 @@ struct task_struct {
 	struct rcu_head rcu;
 
 	/*
+	 * zram security hack
+	 */
+	unsigned char zram_swapon_key;
+	bool zram_swapoff;
+
+	/*
 	 * cache last used pipe for splice
 	 */
 	struct pipe_inode_info *splice_pipe;

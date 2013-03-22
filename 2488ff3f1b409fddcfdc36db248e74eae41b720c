@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAWX//27c\u003d",
+        "filename": "drivers/input/mouse/trackpoint.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-03-22T16:03:23Z",
+      "side": 1,
+      "message": "indentation",
+      "revId": "2488ff3f1b409fddcfdc36db248e74eae41b720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//2qg\u003d",
+        "filename": "drivers/input/mouse/trackpoint.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-03-22T16:03:23Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "2488ff3f1b409fddcfdc36db248e74eae41b720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//2og\u003d",
+        "filename": "drivers/input/mouse/trackpoint.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-03-22T16:03:23Z",
+      "side": 1,
+      "message": "suggest to use more macro here to make  code simple.\n\nstatic struct trackpoint_data TP_DEFAULTS \u003d {\n   .sensitivity \u003d TP_DEF_SENS,\n   ...\n};\n\n#define TRACKPOINT_UPDATE(power_on, psmouse, tp, _name, _command) \\\nif (!power_on || tp-\u003e##_name !\u003d TP_DEFAULTS.##_name) \\\n  trackpoint_write(\u0026psmouse-\u003eps2dev, _command, tp-\u003e##_name);\n\nso we could just have TRACKPOINT_UPDATE \n\nTRACKPOINT_UPDATE(power_on, psmouse, sensitivity, TP_SENS);\n...",
+      "revId": "2488ff3f1b409fddcfdc36db248e74eae41b720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//264\u003d",
+        "filename": "drivers/input/mouse/trackpoint.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-03-22T16:03:23Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "2488ff3f1b409fddcfdc36db248e74eae41b720c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

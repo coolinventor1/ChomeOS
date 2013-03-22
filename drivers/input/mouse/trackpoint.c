@@ -20,6 +20,26 @@
 #include "trackpoint.h"
 
 /*
+ * Power-on Reset: Resets all trackpoint parameters, including RAM values,
+ * to defaults.
+ * Returns zero on success, non-zero on failure.
+ */
+static int trackpoint_power_on_reset(struct ps2dev *ps2dev)
+{
+	unsigned char results[2];
+
+	if (ps2_command(ps2dev, NULL, MAKE_PS2_CMD(0, 0, TP_COMMAND)) ||
+	    ps2_command(ps2dev, results, MAKE_PS2_CMD(0, 2, TP_POR))) {
+		return -1;
+	}
+
+	/* POR response should be 0xAA00 or 0xFC00 */
+	if ((results[0] != 0xAA && results[0] != 0xFC) || results[1] != 0x00)
+		return -1;
+	return 0;
+}
+
+/*
  * Device IO: read, write and toggle bit
  */
 static int trackpoint_read(struct ps2dev *ps2dev, unsigned char loc, unsigned char *results)
@@ -202,50 +222,93 @@ static int trackpoint_start_protocol(struct psmouse *psmouse, unsigned char *fir
 	return 0;
 }
 
-static int trackpoint_sync(struct psmouse *psmouse)
+/*
+ * Write parameters to trackpad.
+ * in_power_on_state: Set to true if TP is in default / power-on state (ex. if
+ *		      power-on reset was run). If so, values will only be
+ *		      written to TP if they differ from power-on default.
+ */
+static int trackpoint_sync(struct psmouse *psmouse, bool in_power_on_state)
 {
 	struct trackpoint_data *tp = psmouse->private;
 	unsigned char toggle;
 
-	/* Disable features that may make device unusable with this driver */
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_TWOHAND, &toggle);
-	if (toggle & TP_MASK_TWOHAND)
-		trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_TWOHAND, TP_MASK_TWOHAND);
+/*
+ * All of these features are disabled on the TP by default, and never turned
+ * in this driver. Only set them to disabled if the TP is in an unknown state.
+ */
+	if (!in_power_on_state) {
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_TWOHAND, &toggle);
+		if (toggle & TP_MASK_TWOHAND)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_TWOHAND,
+					      TP_MASK_TWOHAND);
 
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_SOURCE_TAG, &toggle);
-	if (toggle & TP_MASK_SOURCE_TAG)
-		trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_SOURCE_TAG, TP_MASK_SOURCE_TAG);
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_SOURCE_TAG,
+				&toggle);
+		if (toggle & TP_MASK_SOURCE_TAG)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_SOURCE_TAG,
+					      TP_MASK_SOURCE_TAG);
 
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_MB, &toggle);
-	if (toggle & TP_MASK_MB)
-		trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_MB, TP_MASK_MB);
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_MB, &toggle);
+		if (toggle & TP_MASK_MB)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_MB,
+					      TP_MASK_MB);
+	}
 
-	/* Push the config to the device */
-	trackpoint_write(&psmouse->ps2dev, TP_SENS, tp->sensitivity);
-	trackpoint_write(&psmouse->ps2dev, TP_INERTIA, tp->inertia);
-	trackpoint_write(&psmouse->ps2dev, TP_SPEED, tp->speed);
+/*
+ * The remaining properties can be changed in this driver. Only configure them
+ * of the values are non-default or if the TP is in an unknown state.
+ */
+	if (!in_power_on_state || tp->sensitivity != TP_DEF_SENS)
+		trackpoint_write(&psmouse->ps2dev, TP_SENS, tp->sensitivity);
+	if (!in_power_on_state || tp->inertia != TP_DEF_INERTIA)
+		trackpoint_write(&psmouse->ps2dev, TP_INERTIA, tp->inertia);
+	if (!in_power_on_state || tp->speed != TP_DEF_SPEED)
+		trackpoint_write(&psmouse->ps2dev, TP_SPEED, tp->speed);
+	if (!in_power_on_state || tp->reach != TP_DEF_REACH)
+		trackpoint_write(&psmouse->ps2dev, TP_REACH, tp->reach);
+	if (!in_power_on_state || tp->draghys != TP_DEF_DRAGHYS)
+		trackpoint_write(&psmouse->ps2dev, TP_DRAGHYS, tp->draghys);
+	if (!in_power_on_state || tp->mindrag != TP_DEF_MINDRAG)
+		trackpoint_write(&psmouse->ps2dev, TP_MINDRAG, tp->mindrag);
+	if (!in_power_on_state || tp->thresh != TP_DEF_THRESH)
+		trackpoint_write(&psmouse->ps2dev, TP_THRESH, tp->thresh);
+	if (!in_power_on_state || tp->upthresh != TP_DEF_UP_THRESH)
+		trackpoint_write(&psmouse->ps2dev, TP_UP_THRESH, tp->upthresh);
+	if (!in_power_on_state || tp->ztime != TP_DEF_Z_TIME)
+		trackpoint_write(&psmouse->ps2dev, TP_Z_TIME, tp->ztime);
+	if (!in_power_on_state || tp->jenks != TP_DEF_JENKS_CURV)
+		trackpoint_write(&psmouse->ps2dev, TP_JENKS_CURV, tp->jenks);
 
-	trackpoint_write(&psmouse->ps2dev, TP_REACH, tp->reach);
-	trackpoint_write(&psmouse->ps2dev, TP_DRAGHYS, tp->draghys);
-	trackpoint_write(&psmouse->ps2dev, TP_MINDRAG, tp->mindrag);
+	if (!in_power_on_state || tp->press_to_select != TP_DEF_PTSON) {
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_PTSON, &toggle);
+		if (((toggle & TP_MASK_PTSON) == TP_MASK_PTSON) !=
+		      tp->press_to_select)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_PTSON,
+					      TP_MASK_PTSON);
+	}
 
-	trackpoint_write(&psmouse->ps2dev, TP_THRESH, tp->thresh);
-	trackpoint_write(&psmouse->ps2dev, TP_UP_THRESH, tp->upthresh);
+	if (!in_power_on_state || tp->skipback != TP_DEF_SKIPBACK) {
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_SKIPBACK, &toggle);
+		if (((toggle & TP_MASK_SKIPBACK) == TP_MASK_SKIPBACK) !=
+		      tp->skipback)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_SKIPBACK,
+					      TP_MASK_SKIPBACK);
+	}
 
-	trackpoint_write(&psmouse->ps2dev, TP_Z_TIME, tp->ztime);
-	trackpoint_write(&psmouse->ps2dev, TP_JENKS_CURV, tp->jenks);
-
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_PTSON, &toggle);
-	if (((toggle & TP_MASK_PTSON) == TP_MASK_PTSON) != tp->press_to_select)
-		 trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_PTSON, TP_MASK_PTSON);
-
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_SKIPBACK, &toggle);
-	if (((toggle & TP_MASK_SKIPBACK) == TP_MASK_SKIPBACK) != tp->skipback)
-		trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_SKIPBACK, TP_MASK_SKIPBACK);
-
-	trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_EXT_DEV, &toggle);
-	if (((toggle & TP_MASK_EXT_DEV) == TP_MASK_EXT_DEV) != tp->ext_dev)
-		trackpoint_toggle_bit(&psmouse->ps2dev, TP_TOGGLE_EXT_DEV, TP_MASK_EXT_DEV);
+	if (!in_power_on_state || tp->ext_dev != TP_DEF_EXT_DEV) {
+		trackpoint_read(&psmouse->ps2dev, TP_TOGGLE_EXT_DEV, &toggle);
+		if (((toggle & TP_MASK_EXT_DEV) == TP_MASK_EXT_DEV) !=
+		      tp->ext_dev)
+			trackpoint_toggle_bit(&psmouse->ps2dev,
+					      TP_TOGGLE_EXT_DEV,
+					      TP_MASK_EXT_DEV);
+	}
 
 	return 0;
 }
@@ -281,10 +344,13 @@ static void trackpoint_disconnect(struct psmouse *psmouse)
 
 static int trackpoint_reconnect(struct psmouse *psmouse)
 {
+	int reset_fail;
+
 	if (trackpoint_start_protocol(psmouse, NULL))
 		return -1;
 
-	if (trackpoint_sync(psmouse))
+	reset_fail = trackpoint_power_on_reset(&psmouse->ps2dev);
+	if (trackpoint_sync(psmouse, !reset_fail))
 		return -1;
 
 	return 0;
@@ -322,7 +388,13 @@ int trackpoint_detect(struct psmouse *psmouse, bool set_properties)
 		__set_bit(BTN_MIDDLE, psmouse->dev->keybit);
 
 	trackpoint_defaults(psmouse->private);
-	trackpoint_sync(psmouse);
+
+	error = trackpoint_power_on_reset(&psmouse->ps2dev);
+/*
+ * Write defaults to TP only if reset fails.
+ */
+	if (error)
+		trackpoint_sync(psmouse, false);
 
 	error = sysfs_create_group(&ps2dev->serio->dev.kobj, &trackpoint_attr_group);
 	if (error) {

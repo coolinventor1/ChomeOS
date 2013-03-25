@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3///p4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-03-25T18:21:50Z",
+      "side": 1,
+      "message": "This commit message is quite terse. I was able to understand why you are making this change but can you please describe in more detail what is broken and how this change fixes it.",
+      "revId": "2d461a2aa4d7944b0b17e3f5b590a3979aeb72af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///qQ\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-03-25T18:21:50Z",
+      "side": 1,
+      "message": "Why make this change? Is it cleanup or does it fix a bug. Now you are checking for error twice.",
+      "revId": "2d461a2aa4d7944b0b17e3f5b590a3979aeb72af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

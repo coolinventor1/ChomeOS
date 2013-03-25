@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3///vI\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-25T18:58:00Z",
+      "side": 1,
+      "message": "This means that if \" bootcache \" is ever in the cmdline, this logic is broken.  I worry this could lead to a crazy submarine bug in the future given how late this turned up as is.\n\nPerhaps we can use the same approach, but spend a few more cycles on the block device walking instead of char parsing?\n\n  #ifdef CONFIG_SYSFS\n  /* To upstream, push this out of block_dev.c */\n  struct bd_holder_disk {\n    struct list_head        list;\n    struct gendisk          *disk;\n    int                     refcnt;\n  };\n  /*\n   * Returns the a dev held by the passed in disk.\n   */\n  static int match_dev_by_holder(struct device *dev, void *parent_disk)\n  {\n    int match \u003d 0;\n    /* litter in some NULL checks */\n    struct hd_struct *part \u003d dev_to_part(dev);\n    struct block_device *bdev \u003d bdget(part_devt(part));\n    struct bd_holder_disk *holder;\n    struct gendisk *disk \u003d parent_disk;\n\n    /* XXX: Does bd_contains or any other metadata track holder-ship like this? */\n    list_for_each_entry(holder, \u0026bdev-\u003ebd_holder_disks, list)\n      if (holder-\u003edisk \u003d\u003d disk) {\n        match \u003d 1;\n        break;\n      }\n\n    bdput(bdev);\n    return match; \n  }\n  #else\n  static int match_dev_by_holder(struct device *dev, void *parent_disk)\n  {\n    return 0;\n  }\n  #error dm-verity-chromeos requires CONFIG_SYSFS\n  #endif\n...\n  /* See if the payload disk is a holder, like bootcache */\n  dev \u003d class_find_device(\u0026block_class, NULL, root_bdev-\u003ebd_disk, \u0026match_by_holder);\n  if (!dev) {\n    /* Just use root_bdev */\n  }\n\n...",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///vY\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-25T18:58:00Z",
+      "side": 1,
+      "message": "Please comment on where the code is lifted from so it\u0027s easier to confirm correctness!",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///vc\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-25T18:58:00Z",
+      "side": 1,
+      "message": "This should be populated prior to the error situation if possible.  As is, I\u0027m nervous that we will parse /proc/cmdline even in cases where bootcache isn\u0027t being used.  It seems like the simpler case should go first to minimize risk in a merge?\n\nAn easy, but dumb, check could be if MAJOR(root_bdev-\u003ebd_dev) \u003d\u003d dm_major then we need to see what that device has as its payload?",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///vg\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-25T18:58:00Z",
+      "side": 1,
+      "message": "The other option is to have bootcache just pass through the first sector rewrite if the bio contents are DMVERROR.",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

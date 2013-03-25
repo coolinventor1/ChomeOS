@@ -93,13 +93,15 @@
  * bit 7: Busy
  * bit 6 - 5: Reserved
  * bit 4: Bootloader running
- * bit 3 - 1: Reserved
+ * bit 3 - 2: Reserved
+ * bit 1: Write into flash would fail
  * bit 0: Checksum valid
  */
 #define REG_BL_STATUS        0x01
 #define BL_STATUS_BUSY       0x80
 #define BL_STATUS_RUNNING    0x10
 #define BL_STATUS_DATA_VALID 0x08
+#define BL_STATUS_NO_WRITE   0x02
 #define BL_STATUS_CSUM_VALID 0x01
 
 /*
@@ -734,7 +736,8 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 	ret = cyapa_poll_state(cyapa, 500);
 	if (ret < 0)
 		return ret;
-	if (cyapa->state != CYAPA_STATE_BL_IDLE) {
+	if ((cyapa->state != CYAPA_STATE_BL_IDLE) ||
+	    (cyapa->status[REG_BL_STATUS] & BL_STATUS_NO_WRITE)) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_enter failed. Now in state %s\n",
 			  cyapa_state_to_string(cyapa));

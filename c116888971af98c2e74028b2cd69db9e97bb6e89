@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//+mU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-03-26T17:40:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is any clearer than the previous commit message. Its important for reviewers to understand why a change is being made.\n\nFrom reading the code it sounds like the bug was that the transient flag was not being set so dm-verity-chromeos.c would not invalidate the kernel.\n\nThe missed error path should be a separate change with a less terse description.",
+      "revId": "c116888971af98c2e74028b2cd69db9e97bb6e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

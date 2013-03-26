@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3///J0\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:01Z",
+      "side": 1,
+      "message": "s/bad signature on a block/invalid block/\n\nSince we don\u0027t use cryptographic signatures for verity, I\u0027d like to avoid confusing the language at all!",
+      "revId": "cb20ff50ebf98ca51b7ecbe539e2fb16ba5b9e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///JU\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:01Z",
+      "side": 1,
+      "message": "s/wants/will attempt/",
+      "revId": "cb20ff50ebf98ca51b7ecbe539e2fb16ba5b9e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///Ic\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:01Z",
+      "side": 1,
+      "message": "see updated comments on the last patchset for a viable alternative that is less fiddly.  Unfortunately, you still end up with the match code which I don\u0027t like to duplicate in a third place :(",
+      "revId": "cb20ff50ebf98ca51b7ecbe539e2fb16ba5b9e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///H4\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:01Z",
+      "side": 1,
+      "message": "Can we please invert this so any mistakes don\u0027t break all platforms?  Can we check if the root dev is a dm major # (or blk dev) and only call the extra code in that case? If not, should we change the err handler to pass in the dm_dev so we can use more context from there?\n\nI don\u0027t like parsing first if we don\u0027t need to, especially since it seems like a good way for this breakage to go unnoticed.  (Also means we need to make this code more autotest friendly so we can write a regression after we get the fix in :/ )",
+      "revId": "cb20ff50ebf98ca51b7ecbe539e2fb16ba5b9e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

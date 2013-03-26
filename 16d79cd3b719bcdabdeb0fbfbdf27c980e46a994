@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3///JA\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:10Z",
+      "side": 1,
+      "message": "The code I put in there is my rough guess at everything needed to traverse the path. It\u0027s just not compile-tested :)  I don\u0027t see any non-opaque paths other than that one (or walking sysfs kobjects).\n\nIf not, can you just grab the \"kern_guid\" argument instead of parsing the bootcache?  kern_guid\u003d%U is on all our cmdlines afaict and it always points to the kernel partition uuid.",
+      "parentUuid": "AAAAW3///d8\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3///vY\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3///Iw\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:10Z",
+      "side": 1,
+      "message": "I meant init loosely.  I was thinking it could be resolved in verity and passed in the handler data.  However, that violates the platform/upstream boundary.  Probably kern_guid is better.",
+      "parentUuid": "AAAAW3///dc\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3///vg\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 1
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "The device mapper may stop it before it gets to the bootcache layer because the device is marked read only but it might not be checked except for when coming from user space.",
       "parentUuid": "AAAAW3///vg\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3///I0\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T00:40:10Z",
+      "side": 1,
+      "message": "Yeah - you\u0027d need to mark the table rw then drop writes. Probably not worth it.",
+      "parentUuid": "AAAAW3///d0\u003d",
       "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

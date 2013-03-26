@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//+r8\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T16:51:57Z",
+      "side": 1,
+      "message": "I was going down the block_device-\u003ebdev-\u003egendisk-\u003eprivate chain. However, I like the kern_guid suggestion best because it maps to what the bios thinks it used to get the kernel and that is what it will be checking.",
+      "parentUuid": "AAAAW3///JA\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3///vY\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 1
@@ -143,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//+q8\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T16:51:57Z",
+      "side": 1,
+      "message": "Going with kern_guid.",
+      "parentUuid": "AAAAW3///Iw\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3///vg\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 1
@@ -190,6 +226,24 @@
       "side": 1,
       "message": "Yeah - you\u0027d need to mark the table rw then drop writes. Probably not worth it.",
       "parentUuid": "AAAAW3///d0\u003d",
+      "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+r4\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T16:51:57Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "AAAAW3///I0\u003d",
       "revId": "16d79cd3b719bcdabdeb0fbfbdf27c980e46a994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

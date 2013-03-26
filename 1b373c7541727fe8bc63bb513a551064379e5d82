@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//+aU\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T19:17:17Z",
+      "side": 1,
+      "message": "GFP_NOIO is probably fine too, but I\u0027ll take GFP_ATOMIC :)\n\nOf course, is there any reason we can\u0027t just use this memory directly at this point -- if it is returned as a const char?",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+aA\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T19:17:17Z",
+      "side": 1,
+      "message": "which is based on the same code in dm-verity which is based on the code in init/do_mounts.c :p",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+Zg\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T19:17:17Z",
+      "side": 1,
+      "message": "Any reason to change the name to devt from kdev?",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+Zw\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-26T19:17:17Z",
+      "side": 1,
+      "message": "You can\u0027t just swap these can you? if not, won\u0027t devt always work or does the partno check make this work?\n\nAs you suggested kern_guid\u003d is probably the right one from a priority perspective though it\u0027d be nicer to have this copied in during init-ish rather than now. Maybe we can move to a chromeos.kern_guid module_param later :/",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

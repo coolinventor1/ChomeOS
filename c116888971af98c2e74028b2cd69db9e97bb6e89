@@ -16,6 +16,24 @@
       "revId": "c116888971af98c2e74028b2cd69db9e97bb6e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+mA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-03-26T17:46:21Z",
+      "side": 1,
+      "message": "Correction. The transient flag was not being cleared.",
+      "parentUuid": "AAAAW3//+mU\u003d",
+      "revId": "c116888971af98c2e74028b2cd69db9e97bb6e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

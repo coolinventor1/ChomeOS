@@ -69,6 +69,24 @@
       "revId": "2d461a2aa4d7944b0b17e3f5b590a3979aeb72af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+mo\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-03-26T17:41:05Z",
+      "side": 1,
+      "message": "Ah. verity_verify_io could fail and we\u0027d miss that. This should really be a separate change.",
+      "parentUuid": "AAAAW3///iE\u003d",
+      "revId": "2d461a2aa4d7944b0b17e3f5b590a3979aeb72af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

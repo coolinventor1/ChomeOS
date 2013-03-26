@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//+RQ\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T20:56:41Z",
+      "side": 1,
+      "message": "I like having a \u0027\\0\u0027 terminated string and I don\u0027t want to change the contents of saved_command_line.",
+      "parentUuid": "AAAAW3//+aU\u003d",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//+aA\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-26T19:17:17Z",
       "side": 1,
       "message": "which is based on the same code in dm-verity which is based on the code in init/do_mounts.c :p",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+Rc\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T20:56:41Z",
+      "side": 1,
+      "message": "Actually the code in dm-verity now was taken form dm-bootcache which took it from the legacy dm-verity :-)\n\nIt would be nice if the kernel had libraries.",
+      "parentUuid": "AAAAW3//+aA\u003d",
       "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//+Ro\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T20:56:41Z",
+      "side": 1,
+      "message": "I was merging code from two different sources and one used devt and the other used kdev. I felt the devt made more sense because that was name of the field it was being pulled from.",
+      "parentUuid": "AAAAW3//+Zg\u003d",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//+Zw\u003d",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2013-03-26T19:17:17Z",
       "side": 1,
       "message": "You can\u0027t just swap these can you? if not, won\u0027t devt always work or does the partno check make this work?\n\nAs you suggested kern_guid\u003d is probably the right one from a priority perspective though it\u0027d be nicer to have this copied in during init-ish rather than now. Maybe we can move to a chromeos.kern_guid module_param later :/",
+      "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//+Rk\u003d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-03-26T20:56:41Z",
+      "side": 1,
+      "message": "I added an additional check in get_boot_dev_from_root_dev for dm device major number. Not pretty.",
+      "parentUuid": "AAAAW3//+Zw\u003d",
       "revId": "1b373c7541727fe8bc63bb513a551064379e5d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

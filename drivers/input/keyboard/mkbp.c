@@ -55,6 +55,8 @@ struct mkbp_device {
  */
 #define MKBP_NUM_ROWS 8
 #define MKBP_NUM_COLS 13
+#define MKBP_KEY_BATTERY_ROW 7
+#define NOT_KEY_BATTERY(row, col) (col || (row != MKBP_KEY_BATTERY_ROW))
 
 /* We will read this table from the Device Tree when we have one. */
 static uint16_t mkbp_keycodes[MKBP_NUM_ROWS][MKBP_NUM_COLS] = {
@@ -155,7 +157,7 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	for (row = 0; row < MKBP_NUM_ROWS; row++) {
 		mask = 1 << row;
 		for (col = 0; col < MKBP_NUM_COLS; col++) {
-			if (buf[col] & mask) {
+			if ((buf[col] & mask) && NOT_KEY_BATTERY(col, row)) {
 				pressed_in_row[row] += 1;
 				row_has_teeth[row] |= buf[col] & ~mask;
 				if (pressed_in_row[row] > 1 &&

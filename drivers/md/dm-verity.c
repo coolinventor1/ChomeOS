@@ -170,6 +170,15 @@ static void verity_error(struct dm_verity *v, struct dm_verity_io *io,
 	case -EFAULT:
 		message = "crypto operation failure";
 		break;
+	case -EIO:
+		if (v->hash_failed) {
+			message = "integrity failure";
+			/* Image is bad. */
+			transient = 0;
+		} else {
+			message = "io failure";
+		}
+		break;
 	case -EACCES:
 		message = "integrity failure";
 		/* Image is bad. */

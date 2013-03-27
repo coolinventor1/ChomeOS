@@ -1181,8 +1181,8 @@ void sk_prot_clear_portaddr_nulls(struct sock *sk, int size);
 /* About 10 seconds */
 #define SOCK_DESTROY_TIME (10*HZ)
 
-/* Sockets 0-1023 can't be bound to unless you are superuser */
-#define PROT_SOCK	1024
+/* Disable PROT_SOCK altogether */
+#define PROT_SOCK	1
 
 #define SHUTDOWN_MASK	3
 #define RCV_SHUTDOWN	1

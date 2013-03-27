@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//9z8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2013-03-27T02:34:57Z",
+      "side": 1,
+      "message": "I didn\u0027t try to get the minimum time in this case - I just tested 100 and it works. For the others, the numbers are minimum which are obtained by stress testing on Parrot. I can go get the minimum for BTN only mode too.",
+      "parentUuid": "AAAAW3//+Q8\u003d",
+      "revId": "9baddc7c5a959b9e20468a3f5aaa20c404b77679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//+RI\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-26T20:50:25Z",
       "side": 1,
       "message": "This is a bit confusing. just do : \nif ((ret \u0026 PWR_MODE_MASK) \u003d\u003d power_mode)",
+      "revId": "9baddc7c5a959b9e20468a3f5aaa20c404b77679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//9z4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2013-03-27T02:34:57Z",
+      "side": 1,
+      "message": "That is much better! Thanks!",
+      "parentUuid": "AAAAW3//+RI\u003d",
       "revId": "9baddc7c5a959b9e20468a3f5aaa20c404b77679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//8V0\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "if (current-\u003ein_swapon) { ?",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//8Vw\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "Would a single zram variable like:\n  zram-\u003eis_swap \u003d {0,1}\nbe enough?  Even if swapoff is allowed, leaving that as is_swap\u003d1 will disallow all future swapon calls.\n\nLike,\n  if (current-\u003ein_swapon \u0026\u0026 !zram-\u003eis_swap) {\n  } else if (zram-\u003eis_swap \u0026\u0026 current-\u003ein_swapoff) {\n    /* allow swapoff even if zram isn\u0027t swap anymore. */\n  } else {\n    error \u003d -EBUSY;\n   . .. \n }\n\n?",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//8V4\u003d",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "I still don\u0027t get why a key is needed. The swapon() syscall with current should be uninterruptible, so\n\n  unsigned in_swapon:1;\n\nwould be enough without any sort of key.  At least that would minimize the footprint and maybe simplify the logic?\n\nIf you can move to two bits, then it means in the next step, we could move to just checking syscall_get_nr() against __NR_zram_swap or __NR_zram_swap32 (is_compat_task()) where we hardcode those like __NR_seccomp_read and __NR_seccomp_read32 for the supported arches and leave task_struct alone.  But even if not, we\u0027d only be down to a few bits plus packing and alignment, so that\u0027s something.",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//8Vs\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "I don\u0027t think bools are collapsed to unsigned foo:1, so it may be worth using 1 or 0.",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//8Vk\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "is this bdput still needed? I don\u0027t see it on line 1872 unless bdevname is grabbing it or blkdev_get() auto releases?",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//8Vc\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-03-28T04:44:40Z",
+      "side": 1,
+      "message": "Is this to align swapon with swapoff counts?  If so, it may not matter. We could just always allow swapoff since if the device isn\u0027t swap, -EINVAL will be returned.  Then we can just track in_swapon and in_swapoff.",
+      "revId": "6c0d119820388cf659e52573abf2cb48f3c20f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

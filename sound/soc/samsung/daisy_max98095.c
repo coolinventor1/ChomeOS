@@ -307,7 +307,7 @@ static struct snd_soc_jack_gpio daisy_mic_jack_gpio = {
 };
 
 static const struct snd_soc_dapm_route daisy_audio_map[] = {
-	{"Mic Jack", "NULL", "MICBIAS2"},
+	{"Mic Jack", "NULL", "MICBIAS"},
 	{"MIC2", "NULL", "Mic Jack"},
 };
 
@@ -423,7 +423,7 @@ static int daisy_init(struct snd_soc_pcm_runtime *rtd)
 	 *   Microphone not in jack => MICBIAS2 disabled &&
 	 *			       'External Mic' = MIC1
 	*/
-	snd_soc_dapm_force_enable_pin(dapm, "MICBIAS2");
+	snd_soc_dapm_force_enable_pin(dapm, "MICBIAS");
 
 	snd_soc_dapm_sync(dapm);
 

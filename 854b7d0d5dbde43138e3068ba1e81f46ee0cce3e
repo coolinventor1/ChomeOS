@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//6sQ\u003d",
+        "filename": "drivers/staging/zram/zram_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-03-29T21:13:06Z",
+      "side": 1,
+      "message": "Why semaphore instead of a mutex?  I don\u0027t think we care about interrupt context here (only situation where mutex cannot be used)",
+      "revId": "854b7d0d5dbde43138e3068ba1e81f46ee0cce3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

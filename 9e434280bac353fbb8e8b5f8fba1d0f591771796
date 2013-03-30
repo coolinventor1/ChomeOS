@@ -70,6 +70,24 @@
       "revId": "9e434280bac353fbb8e8b5f8fba1d0f591771796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//6Ps\u003d",
+        "filename": "drivers/char/agp/intel-gtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1002369
+      },
+      "writtenOn": "2013-03-30T12:31:12Z",
+      "side": 1,
+      "message": "What does the e820 map look like on the affected systems? If everything is reserved below 1 \u003c\u003c 20 then you don\u0027t need this check as the page allocator won\u0027t give out pages from this range. If it isn\u0027t all e820 reserved it probably wouldn\u0027t be a big deal to reserve the remaining available pages under 1 MiB fairly early in the kernel boot sequence.",
+      "parentUuid": "AAAAW3//6T0\u003d",
+      "revId": "9e434280bac353fbb8e8b5f8fba1d0f591771796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

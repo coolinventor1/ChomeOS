@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//5jE\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-04-01T22:08:30Z",
+      "side": 1,
+      "message": "Are the device contents lost on close? (i.e. is it actually safe to clear the exclusive flag here?)",
+      "revId": "c0009a5d93803f86310699a79bbdde1320e46afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

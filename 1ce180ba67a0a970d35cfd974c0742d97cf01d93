@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//58s\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-01T14:39:03Z",
+      "side": 1,
+      "message": "This will cause us some grief in compat environments and why I didn\u0027t suggest it upfront. You\u0027ll also need\n\nis_compat_task() and __NR_swapon for 32-bit and __NR_swapoff for 32-bit as this check as is will block 32-bit userland swapon calls (leaving swapon open for later use, etc).",
+      "revId": "1ce180ba67a0a970d35cfd974c0742d97cf01d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

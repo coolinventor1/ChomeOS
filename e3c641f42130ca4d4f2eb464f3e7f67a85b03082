@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//4oo\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-02T19:24:05Z",
+      "side": 1,
+      "message": "Sure :)",
+      "parentUuid": "AAAAW3//4pQ\u003d",
+      "revId": "e3c641f42130ca4d4f2eb464f3e7f67a85b03082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//4pM\u003d",
         "filename": "mm/swapfile.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2013-04-02T19:04:40Z",
       "side": 1,
       "message": "IIUC, you need bdput() before returning, which is weird, since this is missing in the other error path from upstream.",
+      "revId": "e3c641f42130ca4d4f2eb464f3e7f67a85b03082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//4oY\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-02T19:24:05Z",
+      "side": 1,
+      "message": "Exactly. I\u0027ll put it in both places.",
+      "parentUuid": "AAAAW3//4pM\u003d",
       "revId": "e3c641f42130ca4d4f2eb464f3e7f67a85b03082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

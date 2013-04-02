@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//4nY\u003d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2013-04-02T19:34:05Z",
+      "side": 1,
+      "message": "Ah-ha, no, this one isn\u0027t needed. blkdev_get does a bdput() on error. So just the bdput() in the zram string mismatch failure above is needed.",
+      "revId": "492b469df21bfe025cbfddd706b99a39d512820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

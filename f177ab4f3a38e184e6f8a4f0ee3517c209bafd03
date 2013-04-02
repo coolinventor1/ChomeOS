@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//4RE\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-02T22:12:08Z",
+      "side": 1,
+      "message": "Need to finish the comment.",
+      "revId": "f177ab4f3a38e184e6f8a4f0ee3517c209bafd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

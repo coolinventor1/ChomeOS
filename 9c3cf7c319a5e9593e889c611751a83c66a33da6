@@ -16,6 +16,24 @@
       "revId": "9c3cf7c319a5e9593e889c611751a83c66a33da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH///ws\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-03T22:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH///1o\u003d",
+      "revId": "9c3cf7c319a5e9593e889c611751a83c66a33da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

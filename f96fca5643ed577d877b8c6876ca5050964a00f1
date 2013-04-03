@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//32c\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "Sounds better, yes, done",
+      "parentUuid": "AAAAWX//3Zs\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//4x0\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//32Y\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAWX//4xw\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//4xs\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -153,6 +189,24 @@
       "writtenOn": "2013-03-20T18:46:28Z",
       "side": 1,
       "message": "Why have a name member here? Just name the node appropriately.",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//32U\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAWX//4xs\u003d",
       "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -176,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//32Q\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "See cm,polling-mode above - there are 4 options",
+      "parentUuid": "AAAAWX//3Z4\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//3Z8\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -187,6 +259,24 @@
       "writtenOn": "2013-03-21T22:01:33Z",
       "side": 1,
       "message": "Should this be a phandle? What about devices that don\u0027t have present detection (snow doesn\u0027t, I think?)",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//32M\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "Actually snow can detect the battery by looking for the fuel gauge, although admittedly it should always be there, so we could use \u0027always\u0027. But for proto units we sometimes remove the battery and still want the kernel to boot.\n\nThere are 4 options here - it is not pointing to the battery, just telling the charger manager how to figure out whether it exists or not.",
+      "parentUuid": "AAAAWX//3Z8\u003d",
       "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -210,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//32I\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "So far we use 1C accuracy from what I have seen. I was concerned about creating a binding which was not future-proof against hardware changes where the different might matter. The battery can report temperature in 0.1C intervals, so perhaps that is enough?\n\nLet me know on this one please",
+      "parentUuid": "AAAAWX//3Z0\u003d",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//3Zw\u003d",
         "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
         "patchSetId": 3
@@ -221,6 +329,24 @@
       "writtenOn": "2013-03-21T22:01:33Z",
       "side": 1,
       "message": "Could this be derived from some other property of the battery device node instead?",
+      "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//314\u003d",
+        "filename": "Documentation/devicetree/bindings/power_supply/charger-manager.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-04-03T03:43:05Z",
+      "side": 1,
+      "message": "This is perhaps badly named. What I am getting at here is whether we want to use the battery temperature. It is quite common that this information is available from the battery/fuel gague, but in many cases we have a separate thermistor that we want to use instead. So it is really indicating whether we can ask the battery for the temperature or not.\n\nI think I will change this to:\n\ntemperature-source \u003d \"battery\";",
+      "parentUuid": "AAAAWX//3Zw\u003d",
       "revId": "f96fca5643ed577d877b8c6876ca5050964a00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

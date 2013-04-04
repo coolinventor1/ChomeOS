@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//+cc\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-04T21:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//+eQ\u003d",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//+eM\u003d",
         "filename": "drivers/md/dm-verity.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//+ZA\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-04T21:21:33Z",
+      "side": 1,
+      "message": "Yea, I deleted the place where verity_error was called with io \u003d\u003d NULL. Done.",
+      "parentUuid": "AAAAXH//+eM\u003d",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//+eE\u003d",
         "filename": "drivers/md/dm-verity.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2013-04-04T20:13:43Z",
       "side": 1,
       "message": "Not sure we need a temporary variable for this.",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+ZE\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-04T21:21:33Z",
+      "side": 1,
+      "message": "It is used in a couple of places but it should be a constant. Done.",
+      "parentUuid": "AAAAXH//+eE\u003d",
       "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

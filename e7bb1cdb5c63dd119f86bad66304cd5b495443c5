@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//+eQ\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-04-04T20:13:43Z",
+      "side": 1,
+      "message": "We call verity_error in one place and in that case v !\u003d NULL.",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+eM\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-04-04T20:13:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure this io check is necessary now.",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+eE\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-04-04T20:13:43Z",
+      "side": 1,
+      "message": "Not sure we need a temporary variable for this.",
+      "revId": "e7bb1cdb5c63dd119f86bad66304cd5b495443c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

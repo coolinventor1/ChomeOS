@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//+vc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-04T17:12:40Z",
+      "side": 1,
+      "message": "Prepend \"CHROMIUM:\" to patch subject.  If the patch gets accepted upstream, switch to \"UPSTREAM:\" instead.",
+      "revId": "166e5194fe6d1aca6a5cb28e3e460c6cc28d487b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+vQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-04T17:12:40Z",
+      "side": 1,
+      "message": "This needs to describe how QA needs to test the fix and not how you tested.",
+      "revId": "166e5194fe6d1aca6a5cb28e3e460c6cc28d487b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

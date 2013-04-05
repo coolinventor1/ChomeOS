@@ -61,5 +61,4 @@ enum exynos_mixer_mode_type {
 };
 
 enum exynos_mixer_mode_type exynos_mixer_get_mode_type(int width, int height);
-
 #endif

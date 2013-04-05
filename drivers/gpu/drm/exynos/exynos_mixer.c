@@ -69,6 +69,7 @@ struct hdmi_win_data {
 	unsigned int		mode_height;
 	unsigned int		scan_flags;
 	bool			updated;
+	bool			is_mode_changed;
 };
 
 struct mixer_resources {
@@ -100,6 +101,9 @@ struct mixer_context {
 	unsigned long		event_flags;
 	int			previous_dxy;
 	bool			is_800x600_initialized;
+
+	struct workqueue_struct		*wq;
+	struct delayed_work		work;
 };
 
 /* event flags used  */
@@ -346,11 +350,23 @@ static void mixer_set_layer_offset(struct mixer_context *mctx, u32 offset)
 static void mixer_toggle_3d_path(struct mixer_context *mctx)
 {
 	struct mixer_resources *res = &mctx->mixer_res;
+	struct hdmi_win_data *win_data;
+
+	win_data = &mctx->win_data[MIXER_DEFAULT_WIN];
+
+	if (win_data->is_mode_changed == true) {
+		/* For 800x600@60fps, vsync inerval is 16.6 msecs. 33
+		msecs ensures that one frame has been completed.*/
+
+		cancel_delayed_work(&mctx->work);
+		queue_delayed_work(mctx->wq, &mctx->work, msecs_to_jiffies(33));
+
+		/* Clearing the flag after switching to 800x600 */
+		win_data->is_mode_changed = false;
+	}
 
 	mixer_reg_write(res, MXR_TVOUT_CFG,
 			mctx->is_800x600_initialized ? 0x13 : 0x17);
-
-	mctx->is_800x600_initialized = true;
 }
 
 static void mixer_cfg_rgb_fmt(struct mixer_context *mctx, unsigned int height)
@@ -686,7 +702,7 @@ static void mixer_graph_buffer(struct mixer_context *mctx, int win)
 
 	mixer_cfg_scan(mctx, mode_width, mode_height);
 
-	if (res->is_soc_exynos5) {
+	if (res->is_soc_exynos5 && win == MIXER_DEFAULT_WIN) {
 		/* Workaround 4 implementation for 1440x900 resolution support */
 		if (mode_width == 1440 && mode_height == 900)
 			mixer_set_layer_offset(mctx, 224);
@@ -708,6 +724,7 @@ static void mixer_graph_buffer(struct mixer_context *mctx, int win)
 		mixer_layer_update(mctx);
 
 	win_data->updated = true;
+
 	mixer_run(mctx);
 
 	mixer_vsync_set_update(mctx, true);
@@ -784,10 +801,10 @@ static void mixer_win_mode_set(void *ctx,
 	}
 
 	DRM_DEBUG_KMS("set [%d]x[%d] at (%d,%d) to [%d]x[%d] at (%d,%d)\n",
-				 overlay->fb_width, overlay->fb_height,
-				 overlay->fb_x, overlay->fb_y,
-				 overlay->crtc_width, overlay->crtc_height,
-				 overlay->crtc_x, overlay->crtc_y);
+				overlay->fb_width, overlay->fb_height,
+				overlay->fb_x, overlay->fb_y,
+				overlay->crtc_width, overlay->crtc_height,
+				overlay->crtc_x, overlay->crtc_y);
 
 	win = overlay->zpos;
 	if (win == DEFAULT_ZPOS)
@@ -814,6 +831,10 @@ static void mixer_win_mode_set(void *ctx,
 	win_data->fb_y = overlay->fb_y;
 	win_data->fb_width = overlay->fb_pitch / (overlay->bpp >> 3);
 	win_data->fb_height = overlay->fb_height;
+
+	if (win_data->mode_width != overlay->mode_width ||
+			win_data->mode_height != overlay->mode_height)
+		win_data->is_mode_changed = true;
 
 	win_data->mode_width = overlay->mode_width;
 	win_data->mode_height = overlay->mode_height;
@@ -863,6 +884,9 @@ static void mixer_apply(void *ctx)
 		if (!mctx->enabled[i])
 			continue;
 
+		/* Calling mixer_win_commit after power cycle, is
+		equivalent to set any resolution for first time.*/
+		mctx->win_data[i].is_mode_changed = true;
 		mixer_win_commit(ctx, i);
 	}
 }
@@ -1069,6 +1093,7 @@ static void mixer_resource_poweroff(struct mixer_context *mctx)
 		clk_disable(res->sclk_mixer);
 	}
 	mixer_win_reset(mctx);
+	mctx->is_800x600_initialized = false;
 	mctx->is_mixer_powered_on = false;
 }
 
@@ -1156,6 +1181,15 @@ static void iommu_deinit(struct platform_device *pdev)
 }
 #endif
 
+static void mixer_work_func(struct work_struct *work)
+{
+	struct mixer_context *mctx =
+		container_of(work, struct mixer_context, work.work);
+
+	mctx->is_800x600_initialized = true;
+	mixer_toggle_3d_path(mctx);
+}
+
 static int __devinit mixer_resources_init_exynos(
 			struct mixer_context *mctx,
 			struct platform_device *pdev,
@@ -1174,6 +1208,18 @@ static int __devinit mixer_resources_init_exynos(
 
 	if(is_exynos5)
 		init_waitqueue_head(&mixer_res->event_queue);
+
+
+	/* create workqueue and hotplug work */
+	mctx->wq = alloc_workqueue("exynos-drm-mixer",
+			WQ_UNBOUND | WQ_NON_REENTRANT, 1);
+	if (mctx->wq == NULL) {
+		DRM_ERROR("Failed to create workqueue.\n");
+		ret = -ENOMEM;
+		goto fail;
+	}
+
+	INIT_DELAYED_WORK(&mctx->work, mixer_work_func);
 
 	mixer_res->mixer = clk_get(dev, "mixer");
 	if (IS_ERR_OR_NULL(mixer_res->mixer)) {

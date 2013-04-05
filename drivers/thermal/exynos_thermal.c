@@ -766,7 +766,7 @@ static struct exynos_tmu_platform_data const exynos4_default_tmu_data = {
 
 #if defined(CONFIG_SOC_EXYNOS5250)
 static struct exynos_tmu_platform_data const exynos5_default_tmu_data = {
-	.trigger_levels[0] = 85,	/* slow e.g. 800Mhz */
+	.trigger_levels[0] = 100,	/* slow e.g. 800Mhz */
 	.trigger_levels[1] = 103,	/* very slow e.g. 200Mhz */
 	.trigger_levels[2] = 108,	/* kernel issues shutdown */
 	.trigger_levels[3] = 110,	/* HW poweroff trigger */

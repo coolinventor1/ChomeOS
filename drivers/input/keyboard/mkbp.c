@@ -122,7 +122,14 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	int col, row;
 	int mask;
 	int pressed_in_row[MKBP_NUM_ROWS];
-	int row_has_teeth[MKBP_NUM_ROWS];
+	int pressed_in_col[MKBP_NUM_COLS];
+	int max_in_row = 0;
+	int max_in_col = 0;
+	int n_corners = 0;
+	struct {
+		int row, col;
+	} corners[10];	/* fingers in a human (aliens: sorry) */
+	int col_corner, row_corner;
 
 	memset(pressed_in_row, 0, sizeof(pressed_in_row));
 	memset(row_has_teeth, 0, sizeof(row_has_teeth));
@@ -139,15 +146,14 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	 * In this case only X, Y, and Z are pressed, but g appears to be
 	 * pressed too (see Wikipedia).
 	 *
-	 * We can detect ghosting in a single pass (*) over the keyboard state
-	 * by maintaining two arrays.  pressed_in_row counts how many pressed
-	 * keys we have found in a row.  row_has_teeth is true if any of the
-	 * pressed keys for this row has other pressed keys in its column.  If
-	 * at any point of the scan we find that a row has multiple pressed
-	 * keys, and at least one of them is at the intersection with a column
-	 * with multiple pressed keys, we're sure there is ghosting.
-	 * Conversely, if there is ghosting, we will detect such situation for
-	 * at least one key during the pass.
+	 * We could do this in one pass but it's messy.  So we use more passes.
+	 * In the first pass we compute the number of keys pressed at each row
+	 * and each column.  In the second pass we see if for any pressed key
+	 * its row and column both have more than 1 pressed key.  In the third
+	 * pass we check if the fourth key is actually wired.
+	 *
+	 * Keys whose keycode is 0 are not wired and thus cannot produce
+	 * ghosting.  We simply skip them.
 	 *
 	 * (*) This looks linear in the number of keys, but it's not.  We can
 	 * cheat because the number of rows is small.
@@ -155,18 +161,74 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	for (row = 0; row < MKBP_NUM_ROWS; row++) {
 		mask = 1 << row;
 		for (col = 0; col < MKBP_NUM_COLS; col++) {
-			if (buf[col] & mask) {
+			if (buf[col] & mask & valid_keys[col]) {
 				pressed_in_row[row] += 1;
-				row_has_teeth[row] |= buf[col] & ~mask;
-				if (pressed_in_row[row] > 1 &&
-				    row_has_teeth[row]) {
-					/* ghosting */
-					dev_dbg(dev, "ghost found at: r%d c%d,"
-						" pressed %d, teeth 0x%x\n",
-						row, col, pressed_in_row[row],
-						row_has_teeth[row]);
+				if (pressed_in_row[row] > max_in_row)
+					max_in_row = pressed_in_row[row];
+				pressed_in_col[col] += 1;
+				if (pressed_in_col[col] > max_in_col)
+					max_in_col = pressed_in_col[col];
+			}
+		}
+	}
+
+	if (max_in_col < 2 || max_in_row < 2)
+		return false;
+
+	/* Find possible ghosting locations.  These are the corners of the L's.
+	 * We know there is at least one L (i.e. one point whose row has at
+	 * least 2 keys ON and whose column has at least two keys ON).
+	 */
+	for (row = 0; row < MKBP_NUM_ROWS; row++) {
+		mask = 1 << row;
+		if (pressed_in_row[row] <= 1)
+			continue;
+		for (col = 0; col < MKBP_NUM_COLS; col++) {
+			if (buf[col] & mask & valid_keys[col] &&
+			  pressed_in_col[col] > 1) {
+				corners[n_corners].row = row;
+				corners[n_corners].col = col;
+				n_corners++;
+				if (n_corners == sizeof(corners) /
+				    sizeof(corners[0])) {
+					/* give up */
+					dev_dbg(dev, "too many keys!");
 					return true;
 				}
+			}
+		}
+	}
+	/* Examine all corners for possible ghosting. */
+	for (n_corners--; n_corners >= 0; n_corners--) {
+		row_corner = corners[n_corners].row;
+		col_corner = corners[n_corners].col;
+		mask_corner = 1 << row_corner;
+		/* Find the other bits in this column. */
+		for (row = 0; row < MKBP_NUM_ROWS; row++) {
+			if (row == row_corner)
+				/* Skip the corner. */
+				continue;
+			mask = 1 << row;
+			if (!(buf[col_corner] & mask))
+				/* Key is OFF */
+				continue;
+			/* [row, col_corner] is ON.  Find the other bits in
+			 * row_corner.
+			 */
+			for (col = 0; col < MKBP_NUM_COLS; col++) {
+				if (col == col_corner)
+					/* Skip the corner. */
+					continue;
+				if (!(buf[col] & mask_corner))
+					/* Key is OFF. */
+					continue;
+				/* If we get here, [row_corner, col] is ON,
+				 * therefore [row, col] is the possible
+				 * ghosting location (diagonally opposite).  If
+				 * that key is wired, we have ghosting.
+				 */
+				if (valid_keys[col] & mask)
+					return true;
 			}
 		}
 	}

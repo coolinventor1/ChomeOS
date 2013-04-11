@@ -378,13 +378,31 @@ void cyapa_dump_data(struct cyapa *cyapa, size_t length, const u8 *data)
 static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 					u8 *values)
 {
-	return i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
+	struct device *dev = &cyapa->client->dev;
+	ssize_t ret;
+
+	ret = i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
+	dev_dbg(dev, "i2c read block reg: 0x%02x len: %zu ret: %zd\n",
+		reg, len, ret);
+	if (ret > 0)
+		cyapa_dump_data(cyapa, ret, values);
+
+	return ret;
 }
 
 static ssize_t cyapa_i2c_reg_write_block(struct cyapa *cyapa, u8 reg,
 					 size_t len, const u8 *values)
 {
-	return i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
+	struct device *dev = &cyapa->client->dev;
+	ssize_t ret;
+
+	ret = i2c_smbus_write_i2c_block_data(cyapa->client, reg, len, values);
+	dev_dbg(dev, "i2c write block reg: 0x%02x len: %zu ret: %zd\n",
+		reg, len, ret);
+	if (ret > 0)
+		cyapa_dump_data(cyapa, ret, values);
+
+	return ret;
 }
 
 /*
@@ -436,6 +454,8 @@ out:
 
 static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
 {
+	struct device *dev = &cyapa->client->dev;
+	ssize_t ret;
 	u8 cmd;
 
 	if (cyapa->smbus) {
@@ -444,11 +464,17 @@ static s32 cyapa_read_byte(struct cyapa *cyapa, u8 cmd_idx)
 	} else {
 		cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 	}
-	return i2c_smbus_read_byte_data(cyapa->client, cmd);
+	ret = i2c_smbus_read_byte_data(cyapa->client, cmd);
+	dev_dbg(dev, "read byte [0x%02x] = 0x%02x  ret: %d\n",
+		cmd, ret, ret);
+
+	return ret;
 }
 
 static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
 {
+	struct device *dev = &cyapa->client->dev;
+	ssize_t ret;
 	u8 cmd;
 
 	if (cyapa->smbus) {
@@ -457,7 +483,11 @@ static s32 cyapa_write_byte(struct cyapa *cyapa, u8 cmd_idx, u8 value)
 	} else {
 		cmd = cyapa_i2c_cmds[cmd_idx].cmd;
 	}
-	return i2c_smbus_write_byte_data(cyapa->client, cmd, value);
+	ret = i2c_smbus_write_byte_data(cyapa->client, cmd, value);
+	dev_dbg(dev, "write byte [0x%02x] = 0x%02x  ret: %d\n",
+		cmd, value, ret);
+
+	return ret;
 }
 
 static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)

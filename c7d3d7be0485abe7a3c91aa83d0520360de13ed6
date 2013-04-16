@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX///UM\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-04-16T22:35:10Z",
+      "side": 1,
+      "message": "I\u0027m wondering why these got pulled up into base, maybe something else was selecting them",
+      "revId": "c7d3d7be0485abe7a3c91aa83d0520360de13ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///UE\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-04-16T22:35:10Z",
+      "side": 1,
+      "message": "also this, should only be turned on for exynos... wondering why it got pulled into base?",
+      "revId": "c7d3d7be0485abe7a3c91aa83d0520360de13ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

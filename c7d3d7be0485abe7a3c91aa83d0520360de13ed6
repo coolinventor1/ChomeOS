@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Sc\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-04-16T22:43:35Z",
+      "side": 1,
+      "message": "Ok, I see it now, CONFIG_DRM seems to select CONFIG_DMA_SHARED_BUFFER which in turn selects CONFIG_KDS... sigh",
+      "parentUuid": "AAAAXX///UM\u003d",
+      "revId": "c7d3d7be0485abe7a3c91aa83d0520360de13ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///UE\u003d",
         "filename": "chromeos/config/base.config",
         "patchSetId": 1

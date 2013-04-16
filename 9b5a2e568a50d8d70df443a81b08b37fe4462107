@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX///o4\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "I\u0027m not entirely clear on how/where these are used.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///tQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "I\u0027d prefer to split this stuff out into its own CL",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///s0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "Can remove braces here",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///ss\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "Need space between these lines",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///sM\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "We\u0027ll need a separate CL to convert all of these small msleep calls into usleep_range (see https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/timers/timers-howto.txt?id\u003drefs/tags/v3.9-rc7)",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///r0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "The order here seems suspicious, we cut the regulator before asserting powerdown?",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///rk\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "Interesting that we keep going here. I hope we can just axe this.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///q8\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "These values are set in gpio_direction_output, so these 2 calls are redundant.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///q0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "These names need to be more descriptive at some point.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///m8\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t actually check for error. If you look at i2c_new_dummy, it states that it returns NULL on error.\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/drivers/i2c/i2c-core.c?id\u003drefs/tags/v3.9-rc7",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///oo\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "extra space",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///mQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "if (!pdata)",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///oQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "vdd_mydp \u003d\u003d NULL is actually a valid value for a regulator pointer. You really want to check IS_ERR here.\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/drivers/regulator/core.c?id\u003drefs/tags/v3.9-rc7",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///oU\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "I think these should be gpio_is_valid checks, and I believe they will be error values that you can use in ret (instead of EINVAL).\n\nIt would also be useful to print the value in the DRM_ERROR.\n\nFinally, I don\u0027t think there\u0027s any point to having the checks separate from the of_get_named_gpio calls. One after another seems to be the popular way to do this (then use labels to exit early).",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///oI\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "only put the regulator if the get was successful (ie: you\u0027re potentially sending an IS_ERR pointer into regulator_put here).",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///mo\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "NULL dereference if rx_p1 is NULL\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/drivers/i2c/i2c-core.c?id\u003drefs/tags/v3.9-rc7",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///k0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "This is functionally different, and as such needs to be in a separate CL.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///kk\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "Remove the space before the .",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///kc\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "missing newline?",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///kY\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "same space nit",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///kQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "More newline nits here and below.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///kA\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "s/pluged/plugged/",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///j4\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "s/unpluged/unplugged/",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///jw\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "I\u0027m not crazy about the symbols either. Feels like we should just clean up all of the DRM_ messages in a big CL.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///jo\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2868,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "missing newlines.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///jc\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-16T21:14:34Z",
+      "side": 1,
+      "message": "newlines",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

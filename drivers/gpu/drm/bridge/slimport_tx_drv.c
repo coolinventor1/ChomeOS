@@ -1474,7 +1474,7 @@ static unchar sp_tx_bw_lc_sel(void)
 	DRM_DEBUG("Bandwidth available %02x, required %02x", sp_tx_bw, req_bw);
 
 	if (sp_tx_bw >= req_bw) {
-		sp_tx_bw = req_bw;
+		DRM_ERROR("Should call: sp_tx_bw = req_bw;");
 	} else {
 		DRM_ERROR("DP link has insufficient bandwidth\n");
 		return 1;

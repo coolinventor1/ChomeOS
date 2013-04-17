@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///dQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "They\u0027re the \"dummy\" i2c clients.  They exist because device tree assumes that an i2c device has only 1 base address.  This device uses 5, and these are the other 4.",
+      "parentUuid": "AAAAXX///o4\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///tQ\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "I\u0027d prefer to split this stuff out into its own CL",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///cI\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Pushing to Id3587c1e (initial commit), which is reasonable, since I had to change from their logging to DRM logging in that commit.",
+      "parentUuid": "AAAAXX///tQ\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///cA\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///s0\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///ss\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "Need space between these lines",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///b8\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///ss\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///bc\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "I\u0027ve seen that.  However, I would like to push that work off until I\u0027ve hacked this down to size.  It will be much easier to test then.",
+      "parentUuid": "AAAAXX///sM\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///r0\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "The order here seems suspicious, we cut the regulator before asserting powerdown?",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///ak\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Analogix is at least consistent about it in that they do the reverse order on power up.  There are several independent power domains in this chip.  I\u0027ll check this, but for now assume it\u0027s right.",
+      "parentUuid": "AAAAXX///r0\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///ac\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Me too.",
+      "parentUuid": "AAAAXX///rk\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///q8\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -132,6 +258,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "These values are set in gpio_direction_output, so these 2 calls are redundant.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///aY\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///q8\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///aQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Noted.",
+      "parentUuid": "AAAAXX///q0\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///m8\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -166,6 +328,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "This doesn\u0027t actually check for error. If you look at i2c_new_dummy, it states that it returns NULL on error.\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/drivers/i2c/i2c-core.c?id\u003drefs/tags/v3.9-rc7",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///Yk\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Crap.  Thank you.  Fixed now.",
+      "parentUuid": "AAAAXX///m8\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Yc\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///oo\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///mQ\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -200,6 +398,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "if (!pdata)",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///YU\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///mQ\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Xg\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "I can\u0027t remember why I did it this way, but I agree this is not nice.  Note that vdd_mydp is set to NULL (\u003d\u003d 0) above.\n\nI\u0027ll fix.",
+      "parentUuid": "AAAAXX///oQ\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///oU\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -234,6 +468,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "I think these should be gpio_is_valid checks, and I believe they will be error values that you can use in ret (instead of EINVAL).\n\nIt would also be useful to print the value in the DRM_ERROR.\n\nFinally, I don\u0027t think there\u0027s any point to having the checks separate from the of_get_named_gpio calls. One after another seems to be the popular way to do this (then use labels to exit early).",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///Sw\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Changed so that assignments and checks are adjacent.\n\n-EINVAL is used in exynos_hdmi, and I can\u0027t find any examples of generating better error codes within DRM.",
+      "parentUuid": "AAAAXX///oU\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Ro\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX///oI\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///mo\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 5
@@ -268,6 +538,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "NULL dereference if rx_p1 is NULL\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/drivers/i2c/i2c-core.c?id\u003drefs/tags/v3.9-rc7",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///RM\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Well, if that happens, it\u0027s a bug, but my understanding is that remove shouldn\u0027t be called unless probe was successful, and these will all not non-null if it was.",
+      "parentUuid": "AAAAXX///mo\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Pk\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Eesh.. okay.",
+      "parentUuid": "AAAAXX///k0\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///kk\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
         "patchSetId": 5
@@ -302,6 +608,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "Remove the space before the .",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///Pg\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Fixed in future CL",
+      "parentUuid": "AAAAXX///kk\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///PE\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "They put newlines about half the time.  I fixed up logging in a later CL.",
+      "parentUuid": "AAAAXX///kc\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///kY\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
         "patchSetId": 5
@@ -336,6 +678,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "same space nit",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///PA\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Future CL.",
+      "parentUuid": "AAAAXX///kY\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///O0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "I know.",
+      "parentUuid": "AAAAXX///kQ\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///kA\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
         "patchSetId": 5
@@ -370,6 +748,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "s/pluged/plugged/",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///OE\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Later.",
+      "parentUuid": "AAAAXX///kA\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///N8\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Later.",
+      "parentUuid": "AAAAXX///j4\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///jw\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
         "patchSetId": 5
@@ -404,6 +818,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "I\u0027m not crazy about the symbols either. Feels like we should just clean up all of the DRM_ messages in a big CL.",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///Os\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Great idea :-)",
+      "parentUuid": "AAAAXX///jw\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -427,6 +859,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX///Oo\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2868,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Will fix in big logging CL.",
+      "parentUuid": "AAAAXX///jo\u003d",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX///jc\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
         "patchSetId": 5
@@ -438,6 +888,24 @@
       "writtenOn": "2013-04-16T21:14:34Z",
       "side": 1,
       "message": "newlines",
+      "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX///Ok\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-17T01:16:15Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "AAAAXX///jc\u003d",
       "revId": "9b5a2e568a50d8d70df443a81b08b37fe4462107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

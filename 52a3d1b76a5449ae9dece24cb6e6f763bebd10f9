@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//+XQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "Why is this patch the right place to introduce this? I don\u0027t think there are any new drm calls added.",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+W8\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "This is actually pretty interesting. From the anx7808 Programming Guide, it looks like all DPCD/DDC stuff goes through TX_P0 (address 0x70). This means it would be trivial to spawn a new dedicated i2c driver/client for the DDC bus (assuming HW passthrough fails). This would allow us to get rid of the all edid stuff in the driver and simplify the DPCD stuff to just i2c transfer calls.\n\nI think we can actually do a much better job of naming these as well. [rt]x_p[0-2] is meaningless. There\u0027s also an implicit assumption that this driver is tx_p0 (0x70). My suggestions:\n\n- tx_p0 (this driver) is anx_i2c_ddc\n- tx_p1 is anx_i2c_audio_ctl\n- tx_p2 is anx_i2c_generic_ctl\n- rx_p0 is anx_i2c_hdmi_ctl\n- rx_p1 is anx_i2c_hdmi_unused\n\nSo now that we have actual i2c_clients for all of the possible i2c addresses, we should probably use them :). The hack in sp_read/write_reg where the address is changes is pretty egregious. Can you please spin up a new CL to make use of these?\n\nLastly, one might argue that the proper i2c address to use for this driver in the device tree is not 0x70 (which is DDC bus), but rather 0x72 since it seems like the analogix control.",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+zU\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "The convention is \"return 0;\" here.\n\n(Sorry I missed this in the initial pass)",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+LU\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "Please remove exit label",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+Xw\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "ret \u003d pdata-\u003egpio_p_dwn?",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+Lc\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "if (ret)\n  goto err;\n\nreturn 0;",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+LY\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "please remove exit label",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+Xg\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "Right, but version 5 allowed probe to complete successfully with rx_p1 NULL. I agree that the check in probe now prevents this crash.",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+LM\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "Same comment as previous file, adding this now doesn\u0027t make sense.",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+LQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:29:00Z",
+      "side": 1,
+      "message": "Comment still stands about not bundling these in this CL",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

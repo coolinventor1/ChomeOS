@@ -262,6 +262,8 @@ unsigned long get_taint(void)
 
 void add_taint(unsigned flag)
 {
+	printk(KERN_WARNING "------------[ TAYSOM ]------------\n");
+	dump_stack();
 	/*
 	 * Can't trust the integrity of the kernel anymore.
 	 * We don't call directly debug_locks_off() because the issue

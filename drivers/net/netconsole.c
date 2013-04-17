@@ -755,7 +755,7 @@ static int __init init_netconsole(void)
 		goto undonotifier;
 
 	register_console(&netconsole);
-	printk(KERN_INFO "netconsole: network logging started\n");
+	printk(KERN_INFO "netconsole: TAYSOM network logging started\n");
 
 	return err;
 

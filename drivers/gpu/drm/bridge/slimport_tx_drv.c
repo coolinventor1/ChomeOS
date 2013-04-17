@@ -160,7 +160,8 @@ void sp_tx_initialization(void)
 	unchar c;
 
 	sp_read_reg(TX_P0, SP_TX_EXTRA_ADDR_REG, &c);
-	c |= I2C_EXTRA_ADDR | I2C_STRETCH_DISABLE;
+	c |= I2C_EXTRA_ADDR;
+	c &= ~I2C_STRETCH_DISABLE;
 	sp_write_reg(TX_P0, SP_TX_EXTRA_ADDR_REG, c);
 
 	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL , &c);

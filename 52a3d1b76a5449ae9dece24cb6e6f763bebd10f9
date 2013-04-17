@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAXX//+K0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:30:28Z",
+      "side": 1,
+      "message": "CHROMIUM: drm/bridge:",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//+XQ\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 8

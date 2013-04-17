@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//+zo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T04:02:30Z",
+      "side": 1,
+      "message": "CHROMIUM: spring: dts: Adds a binding for anx7808\n\n(consistent with other commits in arch/boot/dts/)",
+      "revId": "908890636fbbb093543be187a62cbf21d0ebc8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+zk\u003d",
+        "filename": "Documentation/devicetree/bindings/video/anx7808.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T04:02:30Z",
+      "side": 1,
+      "message": "This file should be added in the patch which adds the code to the driver and the dts changes should be separate.",
+      "revId": "908890636fbbb093543be187a62cbf21d0ebc8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

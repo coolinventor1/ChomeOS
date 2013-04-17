@@ -51,7 +51,8 @@ struct kds_resource
 };
 
 /* callback API */
-
+#ifdef CONFIG_KDS
+#error "KDS Defined"
 /* Initialize a callback object.
  *
  * Typically created per context or per hw resource.
@@ -175,5 +176,38 @@ void kds_resource_set_release(struct kds_resource_set **pprset);
  */
 
 void kds_resource_set_release_sync(struct kds_resource_set **pprset);
+
+#else /* CONFIG_KDS */
+
+static inline void kds_callback_term(struct kds_callback *cb) { }
+static inline int kds_callback_init(struct kds_callback *cb, int direct,
+				    kds_callback_fn user_cb)
+{
+	return 0;
+}
+static inline void kds_resource_init(struct kds_resource *resource) { }
+static inline int kds_resource_term(struct kds_resource *resource) { return 0; }
+static inline int kds_async_waitall(
+		struct kds_resource_set **pprset,
+		unsigned long             flags,
+		struct kds_callback      *cb,
+		void                     *callback_parameter,
+		void                     *callback_extra_parameter,
+		int                       number_resources,
+		unsigned long            *exclusive_access_bitmap,
+		struct kds_resource     **resource_list) { return 0; }
+static inline struct kds_resource_set *kds_waitall(
+		int                   number_resources,
+		unsigned long        *exclusive_access_bitmap,
+		struct kds_resource **resource_list,
+		unsigned long         jifies_timeout) { return NULL; }
+
+static inline void kds_resource_set_release(struct kds_resource_set **pprset)
+{
+}
+static inline
+void kds_resource_set_release_sync(struct kds_resource_set **pprset) { }
+
+#endif /* CONFIG_KDS */
 
 #endif /* _KDS_H_ */

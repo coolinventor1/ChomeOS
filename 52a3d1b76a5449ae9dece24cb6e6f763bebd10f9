@@ -356,6 +356,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//8PM\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-18T22:31:21Z",
+      "side": 1,
+      "message": "Well, I tried this, and (obviously, in hindsight), it requires a cast to go from a pointer.  Most callers, including exynos/exynos_hdmi.c, just return -EINVAL or something similar.  How about sticking to the way it is.",
+      "parentUuid": "AAAAXX//8xU\u003d",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//+Lc\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 8

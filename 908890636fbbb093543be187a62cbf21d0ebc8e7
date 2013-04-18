@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//8vw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-18T18:09:56Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "AAAAXX//+zo\u003d",
+      "revId": "908890636fbbb093543be187a62cbf21d0ebc8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//+zk\u003d",
         "filename": "Documentation/devicetree/bindings/video/anx7808.txt",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-17T04:02:30Z",
       "side": 1,
       "message": "This file should be added in the patch which adds the code to the driver and the dts changes should be separate.",
+      "revId": "908890636fbbb093543be187a62cbf21d0ebc8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//8t0\u003d",
+        "filename": "Documentation/devicetree/bindings/video/anx7808.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-18T18:09:56Z",
+      "side": 1,
+      "message": "will do.  this is my preferred way too, but i have been forced to separate binding from code too.",
+      "parentUuid": "AAAAXX//+zk\u003d",
       "revId": "908890636fbbb093543be187a62cbf21d0ebc8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

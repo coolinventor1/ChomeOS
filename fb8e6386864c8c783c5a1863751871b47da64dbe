@@ -16,6 +16,24 @@
       "revId": "fb8e6386864c8c783c5a1863751871b47da64dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//82U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-18T16:51:30Z",
+      "side": 1,
+      "message": "I just use the -s flag to git commit. From a quick glance of the kernel git log, it looks like this is common practice.",
+      "parentUuid": "AAAAXX//83E\u003d",
+      "revId": "fb8e6386864c8c783c5a1863751871b47da64dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

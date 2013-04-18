@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//8p0\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-18T19:44:36Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "AAAAXX//8rs\u003d",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//+W8\u003d",
         "filename": "drivers/gpu/drm/bridge/slimport.c",
         "patchSetId": 8
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I don\u0027t see anything other than audio for 0x7A in the programmer\u0027s guide. What am I missing?\n\ntx_p0 is the DDC bus for the analogix part. That\u0027s what the DPCD/aux/hdcp/edid transactions are carried out on. ie: \"overall control of the DP link\" \u003d\u003d DDC bus. I also realize that this is separate from the HDMI DDC bus.\n\nWe\u0027re going to have to code in all of these addresses into the devicetree anyways, so changing this to 0x70 should be little overhead.",
       "parentUuid": "AAAAXX//8yA\u003d",
+      "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//8jk\u003d",
+        "filename": "drivers/gpu/drm/bridge/slimport.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-18T19:44:36Z",
+      "side": 1,
+      "message": "Well there\u0027s only 4 registers mentioned in the programming guide.  Register spec describes 45.  The ones that are used in the actual code are SP_TX_LT_CTRL_REG* and 0x80~0x89 (unnamed!), plus the audio ones mentioned in the programming guide (31 in total).\n\nI don\u0027t know what you mean by \"DDC for analogix part\". Displayport spec describes Aux channel, which is, according to wikipedia, \"High-speed auxiliary channel for DDC, EDID, MCCS, DPMS, HDCP, adapter identification etc. traffic\".  \n\nWhen you write to this i2c bank, you are talking to an Aux channel controller.  It\u0027s not pass-through; see the implementation of sp_tx_aux_dpcdread_bytes and many friends.\n\nI don\u0027t mind renaming, if we can agree on names.  Existing names leave something to be desired.",
+      "parentUuid": "AAAAXX//8rw\u003d",
       "revId": "52a3d1b76a5449ae9dece24cb6e6f763bebd10f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

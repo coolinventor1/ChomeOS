@@ -22,6 +22,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include "drmP.h"
+#include "anx7808regs.h"
 
 struct anx7808_data {
 	int pd_gpio;
@@ -29,9 +30,66 @@ struct anx7808_data {
 	int intp_gpio;
 	int cable_det_gpio;
 	struct regulator *vdd_mydp;
+	struct i2c_client *client;
+	struct i2c_client *tx_p1_dummy;
+	struct i2c_client *tx_p2_dummy;
+	struct i2c_client *rx_p0_dummy;
+	struct i2c_client *rx_p1_dummy;
 };
 
 static struct anx7808_data *anx7808;
+
+static uint8_t anx7808_read_reg(uint16_t addr)
+{
+	int value = 0;
+
+	anx7808->client->addr = (addr >> 9);
+	value = i2c_smbus_read_byte_data(anx7808->client, addr & 0xff);
+	if (value < 0) {
+		DRM_ERROR("Failed to read i2c addr=%04x.\n", addr);
+		return 0;
+	}
+
+	return (uint8_t)value;
+}
+
+static void anx7808_power_on(void)
+{
+	DRM_DEBUG("Powering on ANX7808.\n");
+
+	gpio_set_value(anx7808->reset_gpio, 0);
+	usleep_range(1000, 2000);
+	gpio_set_value(anx7808->pd_gpio, 0);
+	usleep_range(2000, 4000);
+	regulator_enable(anx7808->vdd_mydp);
+	msleep(20);
+	gpio_set_value(anx7808->reset_gpio, 1);
+}
+
+static void anx7808_power_off(void)
+{
+	DRM_DEBUG("Powering off ANX7808.\n");
+
+	gpio_set_value(anx7808->reset_gpio, 0);
+	usleep_range(1000, 2000);
+	regulator_disable(anx7808->vdd_mydp);
+	usleep_range(5000, 10000);
+	gpio_set_value(anx7808->pd_gpio, 1);
+	usleep_range(1000, 2000);
+}
+
+static int anx7808_chip_located(void)
+{
+	uint16_t id = anx7808_read_reg(SP_TX_DEV_IDL_REG) +
+		      (anx7808_read_reg(SP_TX_DEV_IDH_REG) << 8);
+	if (id == 0x7808) {
+		DRM_DEBUG("ANX7808 found.\n");
+	} else {
+		DRM_ERROR("ANX7808 not found.\n");
+		return -ENODEV;
+	}
+	return 0;
+}
 
 static void anx7808_free_gpios(void)
 {
@@ -39,6 +97,18 @@ static void anx7808_free_gpios(void)
 	gpio_free(anx7808->intp_gpio);
 	gpio_free(anx7808->reset_gpio);
 	gpio_free(anx7808->pd_gpio);
+}
+
+static void unregister_i2c_clients(void)
+{
+	if (anx7808->rx_p1_dummy)
+		i2c_unregister_device(anx7808->rx_p1_dummy);
+	if (anx7808->rx_p0_dummy)
+		i2c_unregister_device(anx7808->rx_p0_dummy);
+	if (anx7808->tx_p2_dummy)
+		i2c_unregister_device(anx7808->tx_p2_dummy);
+	if (anx7808->tx_p1_dummy)
+		i2c_unregister_device(anx7808->tx_p1_dummy);
 }
 
 static int anx7808_probe(struct i2c_client *client,
@@ -119,10 +189,50 @@ static int anx7808_probe(struct i2c_client *client,
 		goto err_gpio;
 	}
 
+	anx7808->client = client;
+	if (!((anx7808->client->addr) == TX_P0 >> 1)) {
+		DRM_ERROR("I2C client address %02x != expected value %02x.\n",
+			  anx7808->client->addr, TX_P0 >> 1);
+		goto err_i2c;
+	}
+	anx7808->tx_p1_dummy = i2c_new_dummy(client->adapter, TX_P1 >> 1);
+	if (!anx7808->tx_p1_dummy) {
+		DRM_ERROR("Failed to reserve i2c bus %02x.\n", TX_P1 >> 1);
+		ret = -EINVAL;
+		goto err_i2c;
+	}
+	anx7808->tx_p2_dummy = i2c_new_dummy(client->adapter, TX_P2 >> 1);
+	if (!anx7808->tx_p2_dummy) {
+		DRM_ERROR("Failed to reserve i2c bus %02x.\n", TX_P2 >> 1);
+		ret = -EINVAL;
+		goto err_i2c;
+	}
+	anx7808->rx_p0_dummy = i2c_new_dummy(client->adapter, RX_P0 >> 1);
+	if (!anx7808->rx_p0_dummy) {
+		DRM_ERROR("Failed to reserve i2c bus %02x.\n", RX_P0 >> 1);
+		ret = -EINVAL;
+		goto err_i2c;
+	}
+	anx7808->rx_p1_dummy = i2c_new_dummy(client->adapter, RX_P1 >> 1);
+	if (!anx7808->rx_p1_dummy) {
+		DRM_ERROR("Failed to reserve i2c bus %02x.\n", RX_P1 >> 1);
+		ret = -EINVAL;
+		goto err_i2c;
+	}
+
+	DRM_DEBUG("Initializing ANX7808.\n");
+	anx7808_power_on();
+	ret = anx7808_chip_located();
+	anx7808_power_off();
+	if (ret)
+		goto err_i2c;
+
 	DRM_INFO("ANX7808 initialization successful.\n");
 
 	return 0;
 
+err_i2c:
+	unregister_i2c_clients();
 err_gpio:
 	anx7808_free_gpios();
 err_reg:
@@ -133,6 +243,7 @@ err_reg:
 static int anx7808_remove(struct i2c_client *client)
 {
 	anx7808_free_gpios();
+	unregister_i2c_clients();
 	regulator_put(anx7808->vdd_mydp);
 	return 0;
 }

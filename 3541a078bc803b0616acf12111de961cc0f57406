@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAXX//6SA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "I think this should be 2013 Google.\n\nOlof also suggests adding  \"Based on driver from Analogix: \u003ctheir copyright\u003e\".",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6Q8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "Best not to do this. This should go away once you are using drm_bridge.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6VA\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -19,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Rg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "gpio_free does this check for you.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6VI\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -30,6 +81,57 @@
       "writtenOn": "2013-04-22T18:01:53Z",
       "side": 1,
       "message": "You probably want to use DRM_DEBUG_KMS for all modesetting-related messages",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6RU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "You can do this in one call with gpio_request_one(anx7808-\u003epd_gpio, GPIOF_OUT_INIT_HIGH, \"anx7808_pd_gpio\");",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6Qw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "devm_kzalloc",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6RM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "Probably not worth an extra call, just get/request them all at once.",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -64,6 +166,57 @@
       "writtenOn": "2013-04-22T18:01:53Z",
       "side": 1,
       "message": "err_dev maybe?",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6Qs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "Not needed if you use devm_kzalloc",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6Qk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "Not needed if you use devm_kzalloc",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6R0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-22T19:00:20Z",
+      "side": 1,
+      "message": "Check out the other bridge drivers. They aren\u0027t separate drivers, but rather just a collection drm_bridge callback functions with an init. This is what anx should do as well.\n\nie: Please remove everything from line 155 down.",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

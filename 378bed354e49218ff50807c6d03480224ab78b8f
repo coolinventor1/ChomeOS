@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//6So\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-04-22T18:10:36Z",
+      "side": 1,
+      "message": "Why not static? Same for the next couple functions",
+      "revId": "378bed354e49218ff50807c6d03480224ab78b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

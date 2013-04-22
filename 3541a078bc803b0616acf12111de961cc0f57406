@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Ds\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "AAAAXX//6SA\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Q8\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-22T19:00:20Z",
       "side": 1,
       "message": "Best not to do this. This should go away once you are using drm_bridge.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//560\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "I assume you mean that it should be a per-instance data structure.  If so, will do.",
+      "parentUuid": "AAAAXX//6Q8\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Dc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6VA\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Rg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Dg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Rg\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6VI\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2013-04-22T18:01:53Z",
       "side": 1,
       "message": "You probably want to use DRM_DEBUG_KMS for all modesetting-related messages",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56o\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like like mode setting in the sense of changing resolution and depth in the kernel.",
+      "parentUuid": "AAAAXX//6VI\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +247,78 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//56c\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6LY\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56Y\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6KM\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6RU\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56g\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Oc\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6OU\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -168,6 +330,24 @@
       "writtenOn": "2013-04-22T19:04:46Z",
       "side": 1,
       "message": "ditto gpio_request_one(anx7808-\u003ereset_gpio, GPIOF_OUT_INIT_LOW, \"anx7808_reset_gpio\")",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56U\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6OU\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -191,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//56Q\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6OM\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6OI\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -202,6 +400,24 @@
       "writtenOn": "2013-04-22T19:04:46Z",
       "side": 1,
       "message": "ditto",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//56M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6OI\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -225,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//5/A\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Qw\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6RM\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -236,6 +470,24 @@
       "writtenOn": "2013-04-22T19:00:20Z",
       "side": 1,
       "message": "Probably not worth an extra call, just get/request them all at once.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5+8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6RM\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -259,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//5+4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Uk\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6T4\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -270,6 +540,24 @@
       "writtenOn": "2013-04-22T18:01:53Z",
       "side": 1,
       "message": "err_dev maybe?",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6DA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Skipping this case altogether, in light of Sean\u0027s optimization.",
+      "parentUuid": "AAAAXX//6T4\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -293,6 +581,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6DI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Wonderful.",
+      "parentUuid": "AAAAXX//6Qs\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Qk\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -310,6 +616,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//5+0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Qk\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Lk\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -321,6 +645,24 @@
       "writtenOn": "2013-04-22T19:04:46Z",
       "side": 1,
       "message": "not really so far.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//564\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Lk\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -355,6 +697,42 @@
       "writtenOn": "2013-04-22T19:04:46Z",
       "side": 1,
       "message": "that\u0027s useless, you can skip it.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//57M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//6Lo\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//57I\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-22T22:09:49Z",
+      "side": 1,
+      "message": "I understand what you are asking for.  Let me get all of the features working like they do in my other patch sequence, and then address this aspect.",
+      "parentUuid": "AAAAXX//6R0\u003d",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

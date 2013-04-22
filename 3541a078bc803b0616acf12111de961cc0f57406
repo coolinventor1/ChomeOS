@@ -104,6 +104,74 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Oc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "you can use gpio_request_one(anx7808-\u003epd_gpio, GPIOF_OUT_INIT_HIGH, \"anx7808_pd_gpio\")  above instead of gpio_request, and skip this call",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6OU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "ditto gpio_request_one(anx7808-\u003ereset_gpio, GPIOF_OUT_INIT_LOW, \"anx7808_reset_gpio\")",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6OM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "ditto gpio_request_one(anx7808-\u003eintp_gpio, GPIOF_IN, \"anx7808_intp_gpio\")",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6OI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Qw\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -206,6 +274,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6Lk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "not really so far.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6R0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -217,6 +302,23 @@
       "writtenOn": "2013-04-22T19:00:20Z",
       "side": 1,
       "message": "Check out the other bridge drivers. They aren\u0027t separate drivers, but rather just a collection drm_bridge callback functions with an init. This is what anx should do as well.\n\nie: Please remove everything from line 155 down.",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//6Lo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-22T19:04:46Z",
+      "side": 1,
+      "message": "that\u0027s useless, you can skip it.",
       "revId": "3541a078bc803b0616acf12111de961cc0f57406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -139,6 +139,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//6KM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000434
+      },
+      "writtenOn": "2013-04-22T19:10:51Z",
+      "side": 1,
+      "message": "took me more than 4 minutes to do the review and I missed your comments, but I like them too",
+      "parentUuid": "AAAAXX//6LY\u003d",
+      "revId": "3541a078bc803b0616acf12111de961cc0f57406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6OU\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1

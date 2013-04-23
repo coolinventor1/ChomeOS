@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAXX//5fA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-04-23T04:59:54Z",
+      "side": 1,
+      "message": "Can you be more specific here on how to test?\nOther than getting lucky and having a monitor that has exactly the mode you want to test, and only that mode, it isn\u0027t clear how to change modes using the normal chrome OS UI.\n\n(Perhaps add details to crbug.com/221411, and then say here to follow those instructions)",
+      "revId": "217585b6194eb107cc98c711e7365c4b6a590056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5pM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//5SU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2013-04-23T16:11:22Z",
+      "side": 1,
+      "message": "Not sure how this is used, but do we need the same native_support protection here as in mixer_adjust_modes? Or will the result of this just cause a call to mixer_adjust_modes that does nothing?",
+      "revId": "c4fb5b46fd9f8a0ea44b56906ebc54d5db73dc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//5V0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:56:56Z",
+      "side": 1,
+      "message": "I missed this comment (just looked at Patchset 2). I don\u0027t think we should do a lookup like this.\n\nEach time you call sp_read_reg, you should know which bus to use (they are organized in a semi-reasonable fashion). You should just pass the correct client in at that point instead of obfuscating it.\n\nie: \n\nstatic int sp_read_reg(struct i2c_client *client, uint16_t addr)\n\nYou can swap int for int32_t if you want to be particular about the size of the return value, but I don\u0027t think it\u0027s worth it.",
+      "parentUuid": "AAAAXX//6D8\u003d",
+      "revId": "378bed354e49218ff50807c6d03480224ab78b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//6Pc\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Unfortunately, we can either be consistent with all of the analogix documentation or with the i2c driver calls.  The way it is seems like the lesser of the two evils.",
       "parentUuid": "AAAAXX//6Pc\u003d",
+      "revId": "378bed354e49218ff50807c6d03480224ab78b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Vw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:56:56Z",
+      "side": 1,
+      "message": "This problem solves itself with device tree.",
+      "parentUuid": "AAAAXX//6F4\u003d",
       "revId": "378bed354e49218ff50807c6d03480224ab78b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

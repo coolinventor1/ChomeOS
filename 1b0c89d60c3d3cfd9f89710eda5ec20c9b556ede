@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//5qU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-04-23T00:32:55Z",
+      "side": 1,
+      "message": "Format is:\n\nCHROMIUM: config: make touchpad modules loadable\n\nBut this changes chromeos_laptop too, which also drives ALS device registration.",
+      "revId": "1b0c89d60c3d3cfd9f89710eda5ec20c9b556ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5qM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-04-23T00:32:55Z",
+      "side": 1,
+      "message": "TEST should also really be that bootperf doesn\u0027t change. It needs to be tested on more than just link as well.",
+      "revId": "1b0c89d60c3d3cfd9f89710eda5ec20c9b556ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

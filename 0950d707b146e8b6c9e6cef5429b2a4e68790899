@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//5XE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "My comment about using descriptive names still stands. Since we\u0027re doing this from scratch, we also have the opportunity to add all of these devices to the dts and pick them out of there instead of using hardcoded values and dummy clients.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5XA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "This is a hack. We should be using the discrete clients for these.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5W8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "Yikes! What if 0 is a valid register value (which I have to assume it is).",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Ws\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "Need to check return value here.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Wo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "Need to check return value.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5W4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "We need to error check each and every i2c transaction.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5W0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "This magic value should be pulled out as a ppv.\n\n\nI\u0027d also prefer the following code since it saves an indent block:\n\nif (id !\u003d ANX7808_DEVICE_ID) {\n  DRM_ERROR(\"Unknown device found id\u003d0x%x\\n\", id);\n  return -ENODEV;\n}\n\nDRM_DEBUG(\"Found anx7808 device, id\u003d0x%x\\n\", id);\nreturn 0;",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Wg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "This is coming (or should come from) device tree, so we should just eliminate the hardcoded addresses.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Ww\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Wk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "This can take up to 40ms plus the time to read the id. I\u0027d be inclined to just trust the device tree instead of incurring the time penalty.\n\nIs there any realistic chance that we can fail here?",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Wc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T14:41:46Z",
+      "side": 1,
+      "message": "Let\u0027s not add this all at once, I bet there\u0027s a bunch of stuff we\u0027ll never use. Let\u0027s add things as needed.\n\nThis also allows us to use better names than Analogix did :)",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

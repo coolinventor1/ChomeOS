@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//5YU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-23T12:06:01Z",
+      "side": 1,
+      "message": "There is no way to test using cros ui. You either need to hack the kernel to reject all modes other than 1024x768, or have a monitor which has a best resolution of 1024x768.",
+      "parentUuid": "AAAAXX//5fA\u003d",
+      "revId": "217585b6194eb107cc98c711e7365c4b6a590056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5pM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2

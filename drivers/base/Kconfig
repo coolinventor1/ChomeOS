@@ -194,8 +194,6 @@ config DMA_SHARED_BUFFER
 	bool
 	default n
 	select ANON_INODES
-	select KDS
-	select DMA_SHARED_BUFFER_USES_KDS
 	depends on EXPERIMENTAL
 	help
 	  This option enables the framework for buffer-sharing between

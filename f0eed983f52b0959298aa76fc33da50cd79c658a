@@ -16,6 +16,24 @@
       "revId": "f0eed983f52b0959298aa76fc33da50cd79c658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//4GE\u003d",
+        "filename": "drivers/media/video/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2013-04-24T00:06:13Z",
+      "side": 1,
+      "message": "Changed to [5000,6000]. In my testing, this is almost always long enough for uvc_status_stop to complete. \n\nIt seems msleep(n) for n \u003c 20 is strongly discouraged, there is even a pre-commit check for it.",
+      "parentUuid": "AAAAXX//4KU\u003d",
+      "revId": "f0eed983f52b0959298aa76fc33da50cd79c658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

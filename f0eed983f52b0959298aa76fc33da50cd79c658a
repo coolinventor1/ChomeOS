@@ -34,6 +34,24 @@
       "revId": "f0eed983f52b0959298aa76fc33da50cd79c658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//4Ek\u003d",
+        "filename": "drivers/media/video/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-24T00:13:07Z",
+      "side": 1,
+      "message": "msleep is discouraged because it is not precise enough, but in that case, that\u0027s axactly what we want , something cheap and not precise.",
+      "parentUuid": "AAAAXX//4GE\u003d",
+      "revId": "f0eed983f52b0959298aa76fc33da50cd79c658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

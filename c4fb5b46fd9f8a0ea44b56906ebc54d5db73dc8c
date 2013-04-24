@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//3pc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-24T13:36:44Z",
+      "side": 1,
+      "message": "I think we need some clock check here. I\u0027m thinking of the case where we have 2 refresh rates. We\u0027ll be in trouble if userspace picks one, and we choose the other one here.\n\nI can check vrefresh instead, but I kept it consistent with how the previous rev was working.",
+      "parentUuid": "AAAAXX//3ys\u003d",
+      "revId": "c4fb5b46fd9f8a0ea44b56906ebc54d5db73dc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5SU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 3

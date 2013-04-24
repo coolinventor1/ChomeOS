@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAXX//3ys\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-04-24T05:10:08Z",
+      "side": 1,
+      "message": "Here checking the clock doesn\u0027t seem essential. For example if user space constructs a mode you won\u0027t get the right clock, but can still apply the workaround.",
+      "revId": "c4fb5b46fd9f8a0ea44b56906ebc54d5db73dc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5SU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 3

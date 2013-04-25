@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//1vk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2013-04-25T21:26:39Z",
+      "side": 1,
+      "message": "an -\u003e and ?",
+      "revId": "5d04b87aad3f861314f08e40d01d08002df70d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//y+I\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "I agree with you on this.  My point though is that tx_p0 etc. are actually more accurate descriptions than post hoc ones we come up with after scanning the programming guide/register spec.\n\nIt looks to me like there are basically two sets of registers, one for the HDMI side (0x7E, 0x80) and another for the DP side (0x70, 0x72, 0x7A).  I can\u0027t see any simple, consistent patten beyond that.\n\nExamples:\n - Link training control is split across registers in 0x70 and 0x7E\n - Displayport audio control is split across 0x70, 0x72, and 0x7A\n - HDMI audio control is split across 0x7E and 0x80\n - HDCP control is split across 0x7E and 0x80.\n\nSo, my point is that the names that Analogix used in their driver are already an accurate reflection of actual organization of the hardware.",
+      "parentUuid": "AAAAXX//5XE\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5XA\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-23T14:41:46Z",
       "side": 1,
       "message": "This is a hack. We should be using the discrete clients for these.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//y9k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "I tried using discreet clients in a previous version.  Vincent said that it doesn\u0027t add anything useful and I tend to agree.\n\nThere is no hardware customizability in the ANX7808.  Every chip will come up with these 5 addresses (0x70, 0x72, 0x7A, 0x7E, 0x80).  All the documentation is written with respect to them.\n\nThe way it is, when you read:\n\nid \u003d anx7808_read_reg(SP_TX_DEV_IDL_REG);\n\nAll you have to do is look in anx7808regs.h for SP_TX_DEV_IDL_REG, see that its value is 0x7202, then look in the documentation for register 72:02 and read about it.\n\nSo, let me ask you, what is your purpose in removing this \"hack\"?",
+      "parentUuid": "AAAAXX//5XA\u003d",
       "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zGg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Then it shows up as an error in the logs.  Register reads weren\u0027t checked in the previous version of the driver either, btw.\n\nI\u0027ll fix this though.",
+      "parentUuid": "AAAAXX//5W8\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Ws\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2013-04-23T14:41:46Z",
       "side": 1,
       "message": "Need to check return value here.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//y8M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Okay.\n\nFunny enough, this isn\u0027t done in ps8622.c.",
+      "parentUuid": "AAAAXX//5Ws\u003d",
       "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//y2M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "AAAAXX//5Wo\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5W4\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2013-04-23T14:41:46Z",
       "side": 1,
       "message": "We need to error check each and every i2c transaction.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//y8I\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "AAAAXX//5W4\u003d",
       "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//y2E\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5W0\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Wg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2013-04-23T14:41:46Z",
       "side": 1,
       "message": "This is coming (or should come from) device tree, so we should just eliminate the hardcoded addresses.",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//y2c\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "I just talked to Vincent about this.  What you are asking for will break one of the following two properties.\n\nFirst, the code is currently readable independent of any particular device tree (the same way that ps8622 driver is).  Documentation is written in terms of addresses, so as an absolute minimum, one needs to be able to read the driver, excluding device tree entries, to see what address is being written and read.\n\nSecond, the code currently checks that the addresses reserved are the same as the addresses written to, again independent of what the device tree says.\n\nAlready we are getting all of the configurable pieces from the device tree (regulators, gpios, i2c bus).  What isn\u0027t configurable has every right to be hardcoded in the driver.",
+      "parentUuid": "AAAAXX//5Wg\u003d",
       "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zC0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5Ww\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Wk\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zCo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "It\u0027s not supposed to fail, but if it does, we\u0027ll be debugging a bit to figure out that the hardware is just not responding to us.\n\nHow about if we leave it here for now and then optimize it out later, when we have confidence that it never fails?",
+      "parentUuid": "AAAAXX//5Wk\u003d",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Wc\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
         "patchSetId": 2
@@ -183,6 +363,24 @@
       "writtenOn": "2013-04-23T14:41:46Z",
       "side": 1,
       "message": "Let\u0027s not add this all at once, I bet there\u0027s a bunch of stuff we\u0027ll never use. Let\u0027s add things as needed.\n\nThis also allows us to use better names than Analogix did :)",
+      "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//y1k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:10Z",
+      "side": 1,
+      "message": "Changing the register names would be a big step backward, as code would become nearly impossible to cross-reference with the code we got from Analogix.",
+      "parentUuid": "AAAAXX//5Wc\u003d",
       "revId": "0950d707b146e8b6c9e6cef5429b2a4e68790899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

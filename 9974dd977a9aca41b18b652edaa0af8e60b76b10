@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//yyg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-04-29T20:03:14Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:19034\n\nI created it and copied over Sunil \u0026 Prashanth\u0027s review comments since they seem more relevant to the bug than the fix.  Please update the commit message, and continue conversation on the issue tracker.  Thanks!",
+      "revId": "9974dd977a9aca41b18b652edaa0af8e60b76b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

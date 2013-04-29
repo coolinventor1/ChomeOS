@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zIs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Indeed!",
+      "parentUuid": "AAAAXX//5X0\u003d",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Xw\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-23T14:25:39Z",
       "side": 1,
       "message": "This should be from http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-Which-copyright-header-should-I-use-",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//5Lc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5Xw\u003d",
       "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zJs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "It looks like there are three things to do to make this work:\n\n1. drm_bridge_funcs\n2. drm_bridge_helper_funcs\n3. Create an init function, expose through header. and call it from ../exynos/exynos_drm_drv.c\n\nDo I have this right, or is there a way to integrate the driver without doing step 3?",
+      "parentUuid": "AAAAXX//5XU\u003d",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Xo\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2013-04-23T14:25:39Z",
       "side": 1,
       "message": "I don\u0027t think we need this DEBUG message since we DRM_ERROR if something goes wrong and DRM_INFO if things go right.\n\nSame comment applies for the rest of the DEBUG messages.",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//zQk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5Xo\u003d",
       "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zQo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5XM\u003d",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5XY\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2013-04-23T14:25:39Z",
       "side": 1,
       "message": "return PTR_ERR(anx7808-\u003evdd_mydp);",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//zQU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//5XY\u003d",
       "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zOQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "Done.  Weirdly, this is not done in anything else in bridge.",
+      "parentUuid": "AAAAXX//5XQ\u003d",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//5Xg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2013-04-23T14:25:39Z",
       "side": 1,
       "message": "I really don\u0027t think there\u0027s any point driverifying this code if the plan is to use drm_bridge, it\u0027s just make-work.",
+      "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//zIw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-04-29T19:40:35Z",
+      "side": 1,
+      "message": "To be perfectly clear, I don\u0027t see any reason to make this into a drm_bridge.  By design, this component is independent of the AP, (of course the driver runs on the AP, but that is just for cost saving)\n\nI will do this the way you guys tell me though, since you (Sean, Stephane) are naturally the ones that are on the hook for supporting it long term.",
+      "parentUuid": "AAAAXX//5Xg\u003d",
       "revId": "ca0b89f0d1a3460e19a2fbaaff0f53b3739033d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

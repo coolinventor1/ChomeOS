@@ -21,10 +21,19 @@
 #include <linux/module.h>
 #include <linux/of_gpio.h>
 #include <linux/regulator/consumer.h>
+#include <linux/workqueue.h>
 #include "drmP.h"
 #include "anx7808regs.h"
 
 #define ANX7808_DEVICE_ID 0x7808
+
+enum anx7808_state {
+	STATE_INIT,
+	STATE_CONFIG_HDMI,
+	STATE_LINK_TRAINING,
+	STATE_CONFIG_OUTPUT,
+	STATE_PLAY_BACK
+};
 
 struct anx7808_data {
 	int pd_gpio;
@@ -38,8 +47,9 @@ struct anx7808_data {
 	struct i2c_client *tx_p2;
 	struct i2c_client *rx_p0;
 	struct i2c_client *rx_p1;
-
-	struct work_struct work;
+	struct delayed_work loop;
+	struct workqueue_struct *wq;
+	enum anx7808_state state;
 };
 
 static struct i2c_client *anx7808_addr_to_client(struct anx7808_data *anx7808,
@@ -400,18 +410,146 @@ static int anx7808_cable_plug(struct anx7808_data *anx7808)
 	return 0;
 }
 
-void anx7808_work(struct work_struct *work)
+static int anx7808_config_hdmi_input(struct anx7808_data *anx7808)
 {
+	uint8_t sys_status, hresl, hresh, vresl, vresh;
+	uint16_t hres, vres;
+
+	anx7808_read_reg(anx7808, HDMI_RX_SYS_STATUS_REG, &sys_status);
+	if (!(sys_status & TMDS_CLOCK_DET)) {
+		DRM_INFO("Waiting for HDMI clock.\n");
+		return -EFAULT;
+	}
+
+	anx7808_read_reg(anx7808, HDMI_RX_SYS_STATUS_REG, &sys_status);
+	if (!(sys_status & TMDS_DE_DET)) {
+		DRM_INFO("Waiting for HDMI signal.\n");
+		return -EFAULT;
+	}
+
+	anx7808_read_reg(anx7808, HDMI_RX_HTOTAL_LOW, &hresl);
+	anx7808_read_reg(anx7808, HDMI_RX_HTOTAL_HIGH, &hresh);
+	anx7808_read_reg(anx7808, HDMI_RX_VTOTAL_LOW, &vresl);
+	anx7808_read_reg(anx7808, HDMI_RX_VTOTAL_HIGH, &vresh);
+	hres = hresl | (hresh << 8);
+	vres = vresl | (vresh << 8);
+	DRM_INFO("Video resolution: %dx%d\n", hres, vres);
+
+	anx7808_write_reg(anx7808, HDMI_RX_HDMI_MUTE_CTRL_REG, 0x00);
+
+	return 0;
+}
+
+static int anx7808_dp_link_training(struct anx7808_data *anx7808)
+{
+	uint8_t dp_bw, status;
+	int err;
+
+	err = anx7808_aux_dpcd_read(anx7808, 0x00, 0x00, DPCD_MAX_LINK_RATE, 1,
+				    &dp_bw);
+	if (err)
+		return err;
+	DRM_INFO("DP link bandwidth: 0x%02x\n", dp_bw);
+
+	anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG, VIDEO_PD);
+	anx7808_set_bits(anx7808, SP_TX_VID_CTRL1_REG, VIDEO_EN | VIDEO_MUTE);
+
+	msleep(20);
+
+	anx7808_read_reg(anx7808, SP_TX_SYS_CTRL2_REG, &status);
+	anx7808_write_reg(anx7808, SP_TX_SYS_CTRL2_REG, status);
+	anx7808_read_reg(anx7808, SP_TX_SYS_CTRL2_REG, &status);
+	if (status & CHA_STA) {
+		DRM_INFO("Waiting to detect clock stable: 0x%02x\n", status);
+		return -EFAULT;
+	}
+
+	anx7808_set_bits(anx7808, SP_TX_SYS_CTRL3_REG, STRM_VALID);
+	anx7808_read_reg(anx7808, SP_TX_SYS_CTRL3_REG, &status);
+	if (!(status & STRM_VALID)) {
+		DRM_INFO("Waiting to detect video stream valid: 0x%02x\n",
+			  status);
+		return -EFAULT;
+	}
+
+	anx7808_clear_bits(anx7808, SP_TX_VID_CTRL1_REG, VIDEO_EN);
+
+	anx7808_set_bits(anx7808, SP_TX_ANALOG_PD_REG, CH0_PD);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(anx7808, SP_TX_ANALOG_PD_REG, CH0_PD);
+
+	anx7808_set_bits(anx7808, SP_TX_PLL_CTRL_REG, PLL_RST);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(anx7808, SP_TX_PLL_CTRL_REG, PLL_RST);
+
+	anx7808_write_reg(anx7808, SP_TX_LINK_BW_SET_REG, 0x14);
+	anx7808_write_reg(anx7808, SP_TX_LT_CTRL_REG, SP_TX_LT_EN);
+
+	anx7808_read_reg(anx7808, SP_TX_LT_CTRL_REG, &status);
+	if (status & 0x70) {
+		DRM_INFO("Waiting for DP link training: 0x%02x\n", status);
+		return -EFAULT;
+	}
+
+	anx7808_clear_bits(anx7808, SP_TX_VID_CTRL1_REG, VIDEO_MUTE);
+
+	return 0;
+}
+
+static void anx7808_config_dp_output(struct anx7808_data *anx7808)
+{
+	anx7808_set_bits(anx7808, SP_TX_VID_CTRL1_REG, VIDEO_EN);
+}
+
+static int anx7808_work(struct anx7808_data *anx7808)
+{
+	DRM_INFO("State: %d", anx7808->state);
+
+	if (!gpio_get_value(anx7808->cable_det_gpio)) {
+		anx7808_power_off(anx7808);
+		return 1;
+	}
+
+	if (anx7808->state == STATE_INIT) {
+		if (!anx7808_cable_plug(anx7808))
+			anx7808->state = STATE_CONFIG_HDMI;
+	}
+
+	if (anx7808->state == STATE_CONFIG_HDMI) {
+		if (!anx7808_config_hdmi_input(anx7808))
+			anx7808->state = STATE_LINK_TRAINING;
+	}
+
+	if (anx7808->state == STATE_LINK_TRAINING) {
+		if (!anx7808_dp_link_training(anx7808))
+			anx7808->state = STATE_CONFIG_OUTPUT;
+	}
+
+	if (anx7808->state == STATE_CONFIG_OUTPUT) {
+		anx7808_config_dp_output(anx7808);
+		anx7808->state = STATE_PLAY_BACK;
+	}
+
+	return 0;
+}
+
+static void anx7808_loop(struct work_struct *loop)
+{
+	struct delayed_work *dw =
+		container_of(loop, struct delayed_work, work);
 	struct anx7808_data *anx7808 =
-		container_of(work, struct anx7808_data, work);
-	anx7808_cable_plug(anx7808);
+		container_of(dw, struct anx7808_data, loop);
+	if (!anx7808_work(anx7808))
+		queue_delayed_work(anx7808->wq, &anx7808->loop,
+				   msecs_to_jiffies(300));
 }
 
 static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
 {
 	struct anx7808_data *anx7808 = data;
 	DRM_INFO("Detected cable insertion.\n");
-	schedule_work(&anx7808->work);
+	anx7808->state = STATE_INIT;
+	queue_delayed_work(anx7808->wq, &anx7808->loop, 0);
 
 	return IRQ_HANDLED;
 }
@@ -556,7 +694,7 @@ static int anx7808_probe(struct i2c_client *client,
 		goto err_i2c;
 	}
 
-	INIT_WORK(&anx7808->work, anx7808_work);
+	INIT_DELAYED_WORK(&anx7808->loop, anx7808_loop);
 
 	ret = devm_request_irq(&client->dev,
 			       anx7808->cable_det_irq,
@@ -566,6 +704,13 @@ static int anx7808_probe(struct i2c_client *client,
 			       anx7808);
 	if (ret < 0) {
 		DRM_ERROR("Failed to request irq: %d\n", ret);
+		goto err_i2c;
+	}
+
+	anx7808->wq = create_singlethread_workqueue("anx7808_loop");
+	if (anx7808->wq == NULL) {
+		DRM_ERROR("Failed to create work queue.\n");
+		ret = -ENOMEM;
 		goto err_i2c;
 	}
 
@@ -584,6 +729,7 @@ err_reg:
 static int anx7808_remove(struct i2c_client *client)
 {
 	struct anx7808_data *anx7808 = i2c_get_clientdata(client);
+	destroy_workqueue(anx7808->wq);
 	unregister_i2c_clients(anx7808);
 	anx7808_free_gpios(anx7808);
 	regulator_put(anx7808->vdd_mydp);

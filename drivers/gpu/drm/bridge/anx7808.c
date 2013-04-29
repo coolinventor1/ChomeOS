@@ -405,10 +405,70 @@ static int anx7808_config_hdmi_input(void)
 	return 0;
 }
 
+static int anx7808_dp_link_training(void)
+{
+	uint8_t dp_bw, status;
+	int err;
+
+	err = anx7808_aux_dpcd_read(0x00, 0x00, DPCD_MAX_LINK_RATE, 1, &dp_bw);
+	if (err)
+		return err;
+	DRM_INFO("DP link bandwidth: 0x%02x\n", dp_bw);
+
+	anx7808_clear_bits(SP_POWERD_CTRL_REG, VIDEO_PD);
+	anx7808_set_bits(SP_TX_VID_CTRL1_REG, VIDEO_EN | VIDEO_MUTE);
+
+	msleep(20);
+
+	anx7808_read_reg(SP_TX_SYS_CTRL2_REG, &status);
+	anx7808_write_reg(SP_TX_SYS_CTRL2_REG, status);
+	anx7808_read_reg(SP_TX_SYS_CTRL2_REG, &status);
+	if (status & CHA_STA) {
+		DRM_ERROR("Waiting to detect clock stable: 0x%02x\n", status);
+		return -EFAULT;
+	}
+
+	anx7808_set_bits(SP_TX_SYS_CTRL3_REG, STRM_VALID);
+	anx7808_read_reg(SP_TX_SYS_CTRL3_REG, &status);
+	if (!(status & STRM_VALID)) {
+		DRM_ERROR("Waiting to detect video stream valid: 0x%02x\n",
+			  status);
+		return -EFAULT;
+	}
+
+	anx7808_clear_bits(SP_TX_VID_CTRL1_REG, VIDEO_EN);
+
+	anx7808_set_bits(SP_TX_ANALOG_PD_REG, CH0_PD);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(SP_TX_ANALOG_PD_REG, CH0_PD);
+
+	anx7808_set_bits(SP_TX_PLL_CTRL_REG, PLL_RST);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(SP_TX_PLL_CTRL_REG, PLL_RST);
+
+	anx7808_write_reg(SP_TX_LINK_BW_SET_REG, 0x14);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG, SP_TX_LT_EN);
+
+	anx7808_read_reg(SP_TX_LT_CTRL_REG, &status);
+	if (status & 0x70) {
+		DRM_ERROR("Waiting for DP link training: 0x%02x\n", status);
+		return -EFAULT;
+	}
+
+	anx7808_clear_bits(SP_TX_VID_CTRL1_REG, VIDEO_MUTE);
+
+	return 0;
+}
+
+static void anx7808_config_dp_output(void)
+{
+	anx7808_set_bits(SP_TX_VID_CTRL1_REG, VIDEO_EN);
+}
+
 static void anx7808_work_func(struct work_struct *work)
 {
 	uint8_t hdmi_connection = 0;
-	int err;
+	int i, err;
 
 	if (anx7808->working)
 		return;
@@ -441,6 +501,19 @@ static void anx7808_work_func(struct work_struct *work)
 	err = anx7808_config_hdmi_input();
 	if (err)
 		goto err;
+
+	msleep(100);
+	for (i = 0; i < 16; i++) {
+		err = anx7808_dp_link_training();
+		if (!err)
+			break;
+		msleep(500);
+	}
+	if (err)
+		goto err;
+
+	msleep(100);
+	anx7808_config_dp_output();
 
 	anx7808->working = 0;
 	return;

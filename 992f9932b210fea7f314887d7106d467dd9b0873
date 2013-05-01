@@ -36,6 +36,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//wAI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-01T18:06:03Z",
+      "side": 1,
+      "message": "I think this is needed for DRM_* messages",
+      "parentUuid": "AAAAXX//wn0\u003d",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//v+8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-01T18:06:03Z",
+      "side": 1,
+      "message": "If you\u0027re not going to do drm_bridge off the bat, you should make use of the device\u0027s platform_data  field to keep track of this pointer instead.",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//woI\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 4
@@ -47,6 +82,23 @@
       "writtenOn": "2013-05-01T00:34:27Z",
       "side": 1,
       "message": "DRM_DEBUG_KMS, and same thing in the next patch",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//v/k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-01T18:06:03Z",
+      "side": 1,
+      "message": "We don\u0027t need this level of logging. All messages but the last (initialization successful) should be removed.",
       "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//woA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-01T00:34:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this header is needed. However I think you need linux/device.h for devm_* (you use devm_kzalloc).",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//wn0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-01T00:34:27Z",
+      "side": 1,
+      "message": "I didn\u0027t see any drm bits. Depending on where you want to add drm support (this patch or a later patch), you might want to remove this include.",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//woI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-01T00:34:27Z",
+      "side": 1,
+      "message": "DRM_DEBUG_KMS, and same thing in the next patch",
+      "revId": "992f9932b210fea7f314887d7106d467dd9b0873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

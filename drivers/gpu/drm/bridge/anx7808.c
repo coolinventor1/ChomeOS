@@ -82,6 +82,45 @@ static int anx7808_read_reg(struct anx7808_data *anx7808, uint16_t addr,
 	return 0;
 }
 
+static int anx7808_write_reg(struct anx7808_data *anx7808, uint16_t addr,
+			     uint8_t value)
+{
+	int ret = 0;
+
+	struct i2c_client *client = anx7808_addr_to_client(anx7808, addr);
+	if (client == NULL)
+		return -EINVAL;
+
+	ret = i2c_smbus_write_byte_data(client, addr & 0xff, value);
+	if (ret < 0) {
+		DRM_ERROR("Failed to write i2c addr=%04x.\n", addr);
+		return -EIO;
+	}
+	return 0;
+}
+
+static int anx7808_set_bits(struct anx7808_data *anx7808, uint16_t addr,
+			    uint8_t bits)
+{
+	uint8_t c;
+	int ret = 0;
+	ret = anx7808_read_reg(anx7808, addr, &c);
+	if (ret)
+		return ret;
+	return anx7808_write_reg(anx7808, addr, c | bits);
+}
+
+static int anx7808_clear_bits(struct anx7808_data *anx7808, uint16_t addr,
+			      uint8_t bits)
+{
+	uint8_t c;
+	int ret = 0;
+	ret = anx7808_read_reg(anx7808, addr, &c);
+	if (ret)
+		return ret;
+	return anx7808_write_reg(anx7808, addr, c & (~bits));
+}
+
 static int anx7808_power_on(struct anx7808_data *anx7808)
 {
 	int ret = 0;
@@ -139,9 +178,81 @@ static int anx7808_chip_located(struct anx7808_data *anx7808)
 	return 0;
 }
 
+static int anx7808_aux_wait(struct anx7808_data *anx7808)
+{
+	uint8_t status;
+	unsigned long start = jiffies;
+
+	while (1) {
+		anx7808_read_reg(anx7808, SP_TX_AUX_STATUS, &status);
+		if (!(status & AUX_BUSY))
+			break;
+		if ((jiffies - start) > msecs_to_jiffies(100))
+			break;
+	}
+
+	if (status != 0)
+		DRM_INFO("AUX status 0x%02x.\n", status);
+
+	if (status & 0x0F) {
+		DRM_ERROR("Failed to read AUX channel: 0x%02x\n", status);
+		return -EIO;
+	}
+	return 0;
+}
+
+static int anx7808_aux_read(struct anx7808_data *anx7808, uint32_t addr,
+			    uint8_t cmd, uint8_t count, uint8_t *pBuf)
+{
+	int i;
+	int err;
+	int addrl = (addr >> 0) & 0xff;
+	int addrm = (addr >> 8) & 0xff;
+	int addrh = (addr >> 16) & 0x0f;
+
+	anx7808_write_reg(anx7808, SP_TX_BUF_DATA_COUNT_REG, 0x80);
+	anx7808_write_reg(anx7808, SP_TX_AUX_CTRL_REG,
+			  ((count - 1) << 4) | cmd);
+	anx7808_write_reg(anx7808, SP_TX_AUX_ADDR_7_0_REG, addrl);
+	anx7808_write_reg(anx7808, SP_TX_AUX_ADDR_15_8_REG, addrm);
+	anx7808_write_reg(anx7808, SP_TX_AUX_ADDR_19_16_REG, addrh);
+	anx7808_set_bits(anx7808, SP_TX_AUX_CTRL_REG2, AUX_OP_EN);
+	usleep_range(2000, 4000);
+
+	for (i = 0; i < 4; i++) {
+		err = anx7808_aux_wait(anx7808);
+		if (err == 0)
+			break;
+	}
+	if (err)
+		return err;
+
+	for (i = 0; i < count; i++)
+		anx7808_read_reg(anx7808, SP_TX_BUF_DATA_0_REG + i, pBuf + i);
+
+	return 0;
+}
+
+static int anx7808_aux_dpcd_read(struct anx7808_data *anx7808, uint32_t addr,
+				 uint8_t count, uint8_t *pBuf)
+{
+	return anx7808_aux_read(anx7808, addr, 0x09, count, pBuf);
+}
+
 static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
 {
+	struct anx7808_data *anx7808 = data;
+	uint8_t version;
+
 	DRM_INFO("Detected cable insertion.\n");
+
+	anx7808_power_on(anx7808);
+	anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG, REGISTER_PD);
+	anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG, TOTAL_PD);
+	anx7808_clear_bits(anx7808, SP_TX_VID_CTRL1_REG, VIDEO_MUTE);
+
+	anx7808_aux_dpcd_read(anx7808, 0x000523, 1, &version);
+	DRM_DEBUG("ANX7730 Firmware version 0x%02x.\n", (version & 0x7f));
 
 	return IRQ_HANDLED;
 }

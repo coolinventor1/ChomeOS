@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXn//7pY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-06T16:22:40Z",
+      "side": 1,
+      "message": "Please move this extra line below the client definition",
+      "revId": "658a7fdc165caecfc48165c4754b2dae8214a0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//7pM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-06T16:22:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.",
+      "revId": "658a7fdc165caecfc48165c4754b2dae8214a0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//7pE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-06T16:22:40Z",
+      "side": 1,
+      "message": "Please remove extra line",
+      "revId": "658a7fdc165caecfc48165c4754b2dae8214a0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

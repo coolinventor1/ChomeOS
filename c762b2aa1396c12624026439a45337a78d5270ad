@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//4uY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T02:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4+k\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//49s\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//4uc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T02:17:20Z",
+      "side": 1,
+      "message": "These addresses are written in the manual as 5 hex digit numbers, which is consistent with how many bits are actually used.  6 digits is a mistake that I will fix.",
+      "parentUuid": "AAAAXn//49s\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//43s\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2013-05-08T00:40:24Z",
       "side": 1,
       "message": "Why do you need to maintain state for this? Is that used in the next patches of the series?",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//4uk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T02:17:20Z",
+      "side": 1,
+      "message": "It is necessary even for the current way.  Each thing can fail a few times, and I will need to wait for a second or two.  I can\u0027t sleep without blocking the thread.  This solution is to remember what we are doing.\n\nThe thing that is massively better than the original version is that the state is kept track of within this function + cable detect handler, not all throughout a 5500 line driver.",
+      "parentUuid": "AAAAXn//43s\u003d",
       "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

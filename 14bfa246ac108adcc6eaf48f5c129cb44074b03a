@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3///vo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-09T01:03:14Z",
+      "side": 1,
+      "message": "not sure, drm prefix is right here.\nmaybe doesn\u0027t",
+      "revId": "14bfa246ac108adcc6eaf48f5c129cb44074b03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///vk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-09T01:03:14Z",
+      "side": 1,
+      "message": "it would be nicer with a line of description, eg what is anx7808",
+      "revId": "14bfa246ac108adcc6eaf48f5c129cb44074b03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

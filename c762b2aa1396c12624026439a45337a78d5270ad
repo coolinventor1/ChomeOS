@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3sk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Yep.  now it\u0027s anx7808_detect_hdmi_input.",
+      "parentUuid": "AAAAXn//4Ik\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4I0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-08T14:34:43Z",
       "side": 1,
       "message": "Do you actually need to read this same register twice?",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3ss\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4I0\u003d",
       "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3sg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Mostly for debugging.  Changed it to DRM_DEBUG_KMS.",
+      "parentUuid": "AAAAXn//4Is\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//49s\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -157,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3sc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Changed to DEBUG.",
+      "parentUuid": "AAAAXn//4Ic\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4IM\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -174,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3sY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "AAAAXn//4IM\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4II\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 5
@@ -185,6 +275,24 @@
       "writtenOn": "2013-05-08T14:34:43Z",
       "side": 1,
       "message": "EAGAIN?",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3sU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4II\u003d",
       "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -273,6 +381,24 @@
       "side": 1,
       "message": "I agree with Stephane, you should get rid of the states, and do all of this in sequence. I think once you put this in drm_bridge, you\u0027ll want to do this all in a blocking manner anyways.\n\nIt also greatly simplifies the code :)",
       "parentUuid": "AAAAXn//4sg\u003d",
+      "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Vo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-09T14:01:50Z",
+      "side": 1,
+      "message": "I went ahead and rewrote it without an any state machine.\n\nI can\u0027t say I like it much more.  There are multiple processes happening.  First, we\u0027re of course trying to set up video a step a time.  We\u0027re also monitoring all of the things that can go wrong, like cable being yanked.  Soon we\u0027ll have to keep track of errors reported by the chip, etc.\n\nWhat I am considering for the future is to write it with a state machine in a single function.\n\nAnyway, let\u0027s just get it in the way it is, if there\u0027s nothing show-stopping.",
+      "parentUuid": "AAAAXn//4IA\u003d",
       "revId": "c762b2aa1396c12624026439a45337a78d5270ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

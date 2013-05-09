@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3///LI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:40:17Z",
+      "side": 1,
+      "message": "Do you actually need to read this same register twice?",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Kg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:40:17Z",
+      "side": 1,
+      "message": "I\u0027d prefer to do the debouncing like we do in the hdmi driver (see https://gerrit.chromium.org/gerrit/#/c/49349/). This avoids scheduling the work function twice and avoids the need for the mutex.\n\nDoing the debouce like that, you\u0027ll need to trigger the irq on both rising and falling edges.",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Kc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:40:17Z",
+      "side": 1,
+      "message": "I don\u0027t think you actually need this call. The right way to do this would be to fail out properly if the connection has been removed while we\u0027re initializing.",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///KE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:40:17Z",
+      "side": 1,
+      "message": "This should be removed. The work function should be set off by the IRQ, it should initialize the link and then exit, it shouldn\u0027t hang around.\n\nI think the reason you have this here is to avoid the multiple scheduling issue that I touched on above. If you properly debounce the interrupt, this should be unnecessary.",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//+wM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T12:41:28Z",
+      "side": 1,
+      "message": "Fix must have gotten lost in the mist of git.  Will fix in next iteration.",
+      "parentUuid": "AAAAX3///LI\u003d",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///Kg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-09T16:40:17Z",
       "side": 1,
       "message": "I\u0027d prefer to do the debouncing like we do in the hdmi driver (see https://gerrit.chromium.org/gerrit/#/c/49349/). This avoids scheduling the work function twice and avoids the need for the mutex.\n\nDoing the debouce like that, you\u0027ll need to trigger the irq on both rising and falling edges.",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//90k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T12:41:28Z",
+      "side": 1,
+      "message": "I\u0027ve investigated this.  The debouncing solution that you use essentially just throttles interrupts to one every 1.1 seconds, and adds a latency of 1.1 seconds.\n\nIn my case, the typical time to wait for the pipeline to complete is 3~6 seconds.  The minimum latency I would have to add using your solution would be 6 seconds, and that would be aggressive.",
+      "parentUuid": "AAAAX3///Kg\u003d",
       "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3///Jg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T12:41:28Z",
+      "side": 1,
+      "message": "Checking the connection status at multiple levels seems more wrong than this.",
+      "parentUuid": "AAAAX3///Kc\u003d",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///KE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2013-05-09T16:40:17Z",
       "side": 1,
       "message": "This should be removed. The work function should be set off by the IRQ, it should initialize the link and then exit, it shouldn\u0027t hang around.\n\nI think the reason you have this here is to avoid the multiple scheduling issue that I touched on above. If you properly debounce the interrupt, this should be unnecessary.",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Jo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T12:41:28Z",
+      "side": 1,
+      "message": "The function here is to check that video is still running, fix if possible, and power down the chip otherwise.  That has nothing at all to do with debouncing cable detect interrupt.\n\nThe work function can\u0027t be invoked in the IRQ handler proper since even an i2c transaction is not possible in atomic context.\n\nYour overall point is that you want this process to be interrupt driven, rather than done by polling.  This does seem possible from the documentation.  I am working on this now.",
+      "parentUuid": "AAAAX3///KE\u003d",
       "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

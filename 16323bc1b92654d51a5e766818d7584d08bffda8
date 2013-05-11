@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//82A\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-11T05:39:48Z",
+      "side": 1,
+      "message": "Change to the following subject and add the below line:\n\nUPSTREAM: Don\u0027t disable hpet emulation on suspend\n\n(This syncs up our early commit with the upstream version of the same).",
+      "revId": "16323bc1b92654d51a5e766818d7584d08bffda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//818\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-11T05:39:48Z",
+      "side": 1,
+      "message": "Take out this line.",
+      "revId": "16323bc1b92654d51a5e766818d7584d08bffda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

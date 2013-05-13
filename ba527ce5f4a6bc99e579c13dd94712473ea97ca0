@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//77U\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "This isn\u0027t needed",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//75Y\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "0xff is changed to 0xFF in 2 CLs, may as well do that here instead.",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//77Q\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "This isn\u0027t needed",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//75k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "Unnecessary",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//75g\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "Unnecessary",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//77A\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "We discussed using tx_p2 (0x72) as the primary client, not tx_p0.",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//77M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "Should check power_on/power_off return values",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//77E\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:28:23Z",
+      "side": 1,
+      "message": "Already defined in drm_dp_helper.h",
+      "revId": "ba527ce5f4a6bc99e579c13dd94712473ea97ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

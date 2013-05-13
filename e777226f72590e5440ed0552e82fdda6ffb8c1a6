@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//7Rw\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-13T23:37:46Z",
+      "side": 1,
+      "message": "So is this a property of the controller, or of the slot? \n\nAlso, the binding needs to be documented. I\u0027m not sure supports-hs200 is a good description of the hardware (compare to the other options). Maybe \"supports-hs200-mode\" or something like that?",
+      "revId": "e777226f72590e5440ed0552e82fdda6ffb8c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

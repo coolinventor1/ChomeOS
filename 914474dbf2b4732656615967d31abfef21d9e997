@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//7sM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "new line unrelated",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7sY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this change relates to the current patch.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7rs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "According to the programming manual, you should wait for PLL lock here.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7r0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "DP_MAX_LINK_RATE from drm_dp_helper",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7qo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "Why disable video only to re-enable below? The programmer\u0027s guide doesn\u0027t have this step.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7p0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "This sets the bandwidth to a constant 5.4Gbps, which is likely way more than we need. We should pull the possible values out into constants and set the bandwidth to something more reasonable.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7pc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "Should probably just spin on this for some amount of time to wait for the link to train.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7pE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "I don\u0027t think we should have this at all, just keep video enabled through link training",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7ok\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "This should be done using INTP interrupts.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7og\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "These can probably go in anx7808_power_on",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7oQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "if (state \u003d\u003d STATE_PLAY)",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7n4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "I still don\u0027t understand why we need to keep this going forever. Can\u0027t you just do the initialization work and then exit? Then when you get a cable_det-\u003e0 interrupt, do the power off.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7oI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "There\u0027s no need for a timer and delayed workqueue, just do the work here.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7n0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:30:22Z",
+      "side": 1,
+      "message": "1000 should be pulled out into a constant",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

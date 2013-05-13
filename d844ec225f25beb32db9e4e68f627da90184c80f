@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//7UM\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-13T23:29:07Z",
+      "side": 1,
+      "message": "I only see these used once below, just open code instead of adding these somewhat nonstandard constants.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7U0\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-13T23:29:07Z",
+      "side": 1,
+      "message": "Done what? Comment adds no value.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7UY\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-13T23:29:07Z",
+      "side": 1,
+      "message": "Nice comments above.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7UQ\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-05-13T23:29:07Z",
+      "side": 1,
+      "message": "So, is this the case for non-5250 instantiations of this IP as well? If not, we might need a quirk.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

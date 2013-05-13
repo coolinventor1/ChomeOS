@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//8LM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-13T18:26:26Z",
+      "side": 1,
+      "message": "I\u0027ve settled on a modified version of what you do in the DRM HDMI code.  I set a timer when cable detect comes up, and delete it when cable detect goes away.\n\nThis is indeed more bulletproof than my previous method.",
+      "parentUuid": "AAAAX3//90k\u003d",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///Kc\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//8LA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-13T18:26:26Z",
+      "side": 1,
+      "message": "Rewritten.",
+      "parentUuid": "AAAAX3///Jg\u003d",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///KE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "The function here is to check that video is still running, fix if possible, and power down the chip otherwise.  That has nothing at all to do with debouncing cable detect interrupt.\n\nThe work function can\u0027t be invoked in the IRQ handler proper since even an i2c transaction is not possible in atomic context.\n\nYour overall point is that you want this process to be interrupt driven, rather than done by polling.  This does seem possible from the documentation.  I am working on this now.",
       "parentUuid": "AAAAX3///KE\u003d",
+      "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//8K8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-13T18:26:26Z",
+      "side": 1,
+      "message": "Rewritten.",
+      "parentUuid": "AAAAX3///Jo\u003d",
       "revId": "fe0a76a163e9f772edf286b129ad064715effe56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -15,6 +15,7 @@
  *
  */
 
+#include <plat/gpio-cfg.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/i2c.h>
@@ -41,6 +42,7 @@ struct anx7808_data {
 	int pd_gpio;
 	int reset_gpio;
 	int intp_gpio;
+	int intp_irq;
 	int cable_det_gpio;
 	int cable_det_irq;
 	struct timer_list cable_det_timer;
@@ -551,6 +553,12 @@ static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
+static irqreturn_t anx7808_intp_isr(int irq, void *data)
+{
+	DRM_INFO("Detected intp.\n");
+	return IRQ_HANDLED;
+}
+
 static void anx7808_free_gpios(struct anx7808_data *anx7808)
 {
 	gpio_free(anx7808->cable_det_gpio);
@@ -696,6 +704,21 @@ static int anx7808_probe(struct i2c_client *client,
 		goto err_i2c;
 	}
 
+#ifdef CONFIG_S5P_GPIO_INT
+	ret = s5p_register_gpio_interrupt(anx7808->intp_gpio);
+	if (ret < 0) {
+		DRM_ERROR("cannot register/get GPIO irq\n");
+		goto err_i2c;
+	}
+	s3c_gpio_cfgpin(anx7808->intp_gpio, S3C_GPIO_SFN(0xf));
+#endif
+
+	anx7808->intp_irq = gpio_to_irq(anx7808->intp_gpio);
+	if (anx7808->intp_irq < 0) {
+		DRM_ERROR("Failed to get irq: %d\n", anx7808->intp_irq);
+		goto err_i2c;
+	}
+
 	anx7808->wq = create_singlethread_workqueue("anx7808_work");
 	if (anx7808->wq == NULL) {
 		DRM_ERROR("Failed to create work queue.\n");
@@ -708,6 +731,17 @@ static int anx7808_probe(struct i2c_client *client,
 			       anx7808_cable_det_isr,
 			       IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING,
 			       "anx7808_cable_det",
+			       anx7808);
+	if (ret < 0) {
+		DRM_ERROR("Failed to request irq: %d\n", ret);
+		goto err_wq;
+	}
+
+	ret = devm_request_irq(&client->dev,
+			       anx7808->intp_irq,
+			       anx7808_intp_isr,
+			       IRQF_TRIGGER_RISING,
+			       "anx7808_intp",
 			       anx7808);
 	if (ret < 0) {
 		DRM_ERROR("Failed to request irq: %d\n", ret);

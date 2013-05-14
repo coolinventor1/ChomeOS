@@ -16,6 +16,24 @@
       "revId": "e777226f72590e5440ed0552e82fdda6ffb8c1a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//6KE\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2013-05-14T16:35:49Z",
+      "side": 1,
+      "message": "This is the property of the controller.\nyes, supports-hs200-mode make more sense.",
+      "parentUuid": "AAAAX3//7Rw\u003d",
+      "revId": "e777226f72590e5440ed0552e82fdda6ffb8c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

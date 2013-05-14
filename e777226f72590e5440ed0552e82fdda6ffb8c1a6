@@ -34,6 +34,24 @@
       "revId": "e777226f72590e5440ed0552e82fdda6ffb8c1a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//6GE\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T18:11:53Z",
+      "side": 1,
+      "message": "I thought it was a property of the combination (both slot and host controller).\n\nI\u0027m not particular about the name. We can make it whatever you want. \"supports-hs200-mode\" is fine with me too.",
+      "parentUuid": "AAAAX3//7Rw\u003d",
+      "revId": "e777226f72590e5440ed0552e82fdda6ffb8c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

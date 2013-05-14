@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7Vo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//7sM\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7sY\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "I don\u0027t understand how this change relates to the current patch.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7Vs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Good point.  gone.",
+      "parentUuid": "AAAAX3//7sY\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7WA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "I will add this in the next round of changes, since I want to be able to submit without substantial retesting.  Presumably the next 2 checks won\u0027t succeed while PLL is not locked.",
+      "parentUuid": "AAAAX3//7rs\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7r0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "DP_MAX_LINK_RATE from drm_dp_helper",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7WU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Unfortunately drm_dp_helper only has some of the named constants that are in the 7730 register spec, and we do use ones that aren\u0027t there.  I do not know whether drm_dp_helper is incomplete with respect to the spec, or whether (more likely) the 7730 has extra registers defined.\n\nEither way, I\u0027d prefer to only have to look in one place to see what we are looking",
+      "parentUuid": "AAAAX3//7r0\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7HI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "This is done in the reference code, and it appears deliberate.\n\nI will investigate after this CL goes in.",
+      "parentUuid": "AAAAX3//7qo\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7p0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "This sets the bandwidth to a constant 5.4Gbps, which is likely way more than we need. We should pull the possible values out into constants and set the bandwidth to something more reasonable.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7W4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Hardcoding to 5.4Gbps was a fix for a(n unsubmitted) bug where the code selected to small a value.\n\nI am planning to implement the recommended algorithm soon.",
+      "parentUuid": "AAAAX3//7p0\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7Vc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "As written, this adds at most 300 ms delay relative to spinning.\n\nI assume we would still sleep for a few ms to avoid the thrash.\n\nWill investigate in next CL.",
+      "parentUuid": "AAAAX3//7pc\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7pE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -132,6 +258,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "I don\u0027t think we should have this at all, just keep video enabled through link training",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7XY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "I believe that this is required.  It is definitely how the reference code does it.\n\nI will investigate after this checkin and simplify if possible.",
+      "parentUuid": "AAAAX3//7pE\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7Xk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Agreed.  Our goal is to have an interrupt driven driver.  We are currently blocked by crosbug.com/p/19400.",
+      "parentUuid": "AAAAX3//7ok\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7og\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -166,6 +328,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "These can probably go in anx7808_power_on",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7aU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "I am anticipating more subsystem powering on/off later.  I would prefer to keep anx7808_power_on as simple as possible and keep the subsystem stuff at this level.",
+      "parentUuid": "AAAAX3//7og\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7Zw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "I guess I am anticipating more stuff here, but it does look awkward.  Will change.",
+      "parentUuid": "AAAAX3//7oQ\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7n4\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -200,6 +398,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "I still don\u0027t understand why we need to keep this going forever. Can\u0027t you just do the initialization work and then exit? Then when you get a cable_det-\u003e0 interrupt, do the power off.",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7bk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Once the chip is powered on, cable_detect stays high, even after 660KOhm resistor goes away.",
+      "parentUuid": "AAAAX3//7n4\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7Y0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "No can do.  We are in atomic context.",
+      "parentUuid": "AAAAX3//7oI\u003d",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7n0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -234,6 +468,24 @@
       "writtenOn": "2013-05-13T21:30:22Z",
       "side": 1,
       "message": "1000 should be pulled out into a constant",
+      "revId": "914474dbf2b4732656615967d31abfef21d9e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7Yw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//7n0\u003d",
       "revId": "914474dbf2b4732656615967d31abfef21d9e997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

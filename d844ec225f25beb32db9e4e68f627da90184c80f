@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//51E\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T22:20:28Z",
+      "side": 1,
+      "message": "Yup - will do\n\nOriginally the code was doing math with these constants.  Since then I was able to refactor using \"wantclk\" and the #defines aren\u0027t necessary any more.",
+      "parentUuid": "AAAAX3//7UM\u003d",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7U0\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-13T23:29:07Z",
       "side": 1,
       "message": "Done what? Comment adds no value.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//52E\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T22:20:28Z",
+      "side": 1,
+      "message": "Yeah - it doesn\u0027t. But it was fun to add when writing the code. :) \n\nWill explain how clkerr indicates we successfully (or didn\u0027t need to) set the input clock rate and thus don\u0027t need to touch clksel parameters.",
+      "parentUuid": "AAAAX3//7U0\u003d",
       "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//51A\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T22:20:28Z",
+      "side": 1,
+      "message": "Thanks! :)",
+      "parentUuid": "AAAAX3//7UY\u003d",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7UQ\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2
@@ -64,6 +118,41 @@
       "writtenOn": "2013-05-13T23:29:07Z",
       "side": 1,
       "message": "So, is this the case for non-5250 instantiations of this IP as well? If not, we might need a quirk.",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//5zM\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T22:20:28Z",
+      "side": 1,
+      "message": "My impression is anything touching CLKSEL is *Samsung* specific. The Synopsys docs for dw_mmc never mention CLKSEL but do talk about \"phase shift\" and describe what needs to be implemented, not how it\u0027s implemented. My impression is the code was already read/writing CLKSEL before any of these CLs were proposed. This could be a separate bug that I can address in these CLs as well - need some help from Alim to scope what is \"samsung specific\" and how to properly mark that. Right now I only see Synopsys and Exynos5250 \"variations\":\n/* Variations in the dw_mci controller */\n#define DW_MCI_TYPE_SYNOPSIS            0\n#define DW_MCI_TYPE_EXYNOS5250          1 /* Samsung Exynos5250 Extensions */\n\nAlim will also have to tell me if any part of CLKSEL register is 5250 specific. I suspect \"SelClk_drv\" is. 5250 uses SelClk_drv as a clock phase shift, not clock input multiplexer/selector.",
+      "parentUuid": "AAAAX3//7UQ\u003d",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//5zI\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-05-14T22:20:28Z",
+      "side": 1,
+      "message": "This is essentially a repeat of the previous comment...I will collapse them into one. I didn\u0027t catch this when merging patches together.",
       "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAYH//+mE\u003d",
+        "filename": "drivers/hid/hid-ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2013-05-15T20:44:01Z",
+      "side": 1,
+      "message": "use tabs, and line them up. I think in linux source, tabs are 8 spaces (horrors, I know)",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+ls\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2013-05-15T20:44:01Z",
+      "side": 1,
+      "message": "maybe call this sign_extend_s12()?",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+k8\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2013-05-15T20:44:01Z",
+      "side": 1,
+      "message": "s/4/arraysize(event-\u003efingers)/",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -567,6 +567,8 @@ int xhci_run(struct usb_hcd *hcd)
 	if (xhci->quirks & XHCI_NEC_HOST)
 		xhci_queue_vendor_command(xhci, 0, 0, 0,
 				TRB_TYPE(TRB_NEC_GET_FW));
+	if (xhci->quirks & XHCI_RESET_ON_RESUME)
+		pm_runtime_forbid(hcd->self.controller);
 
 	xhci_dbg(xhci, "Finished xhci_run for USB2 roothub\n");
 	return 0;

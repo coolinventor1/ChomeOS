@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//+8s\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "Whoops.",
+      "parentUuid": "AAAAYH///+c\u003d",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH///9k\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-14T22:38:03Z",
       "side": 1,
       "message": "rather than using 1 as the software id, use SOFTWARE_ID above, we can track this usage? So maybe for these do something like:\n\n#define TMRTP_CMD_GET_TOUCHPAD_INFO (0x00 \u0026 SOFTWARE_ID)",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+8o\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "Done. Also changed in previous CL.",
+      "parentUuid": "AAAAYH///9k\u003d",
       "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///AA\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "I suggest we keep this for completeness. These defines reflect the API provided by the hid feature, however we do not use all commands of this API.\nIf this conflicts with the kernel guidelines however I will just remove it.",
+      "parentUuid": "AAAAYH///9w\u003d",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH///9Q\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2013-05-14T22:38:03Z",
       "side": 1,
       "message": "inconsistent tabs/spaces",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+8Y\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH///9Q\u003d",
       "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//+8Q\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH///8I\u003d",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH///8A\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2013-05-14T22:38:03Z",
       "side": 1,
       "message": "remove?",
+      "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+8E\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:30:42Z",
+      "side": 1,
+      "message": "see previous CL. I suggest to keep those to print the output of this driver for debugging. It\u0027s only visible if the dbg flag is set.",
+      "parentUuid": "AAAAYH///8A\u003d",
       "revId": "b28709d48e9705ec512bb59cb07be86296bf8b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

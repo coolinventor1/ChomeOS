@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//+dU\u003d",
+        "filename": "drivers/hid/hid-ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T21:36:45Z",
+      "side": 1,
+      "message": "brrrr.... done!",
+      "parentUuid": "AAAAYH//+mE\u003d",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH//+ls\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//+c8\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T21:36:45Z",
+      "side": 1,
+      "message": "how about u12_to_s12? It basically is converting an unsigned to signed 12 bit integer... stored in a 16 bit integer.",
+      "parentUuid": "AAAAYH//+ls\u003d",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH//+k8\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-05-15T20:44:01Z",
       "side": 1,
       "message": "s/4/arraysize(event-\u003efingers)/",
+      "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+c0\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T21:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH//+k8\u003d",
       "revId": "fdefbca9ffbd6921ace0fd976ba91876900d9d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

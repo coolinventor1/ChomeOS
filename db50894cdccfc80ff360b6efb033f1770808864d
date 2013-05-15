@@ -16,6 +16,24 @@
       "revId": "db50894cdccfc80ff360b6efb033f1770808864d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+cU\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-05-15T21:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH//+hg\u003d",
+      "revId": "db50894cdccfc80ff360b6efb033f1770808864d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

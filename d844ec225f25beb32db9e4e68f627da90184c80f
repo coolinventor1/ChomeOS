@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//90I\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2013-05-16T03:38:58Z",
+      "side": 1,
+      "message": "Grant, exynos(5250/5420 etc) uses a modified version of synopsys dw_mmc controller. so there are two variants of dw_mmc, TYPE_SYNOPSIS and TYPE_EXYNOS5250, CLKSEL is indeed exynos/samsung (both can be interchangeably used) specific. And SELCLK_DRV is there for exynos5 (5250/5420), I need to check exynos4 datasheet if it is there also.",
+      "parentUuid": "AAAAX3//5zM\u003d",
+      "revId": "d844ec225f25beb32db9e4e68f627da90184c80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5zI\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2

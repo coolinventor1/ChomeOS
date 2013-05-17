@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//7T0\u003d",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2013-05-17T23:53:57Z",
+      "side": 1,
+      "message": "You are correct, the usage counter is not actually being reset. My misuse of pm_runtime_forbid led me to the wrong conclusion. pm_runtime_forbid (and later pm_runtime_allow) are later called somewhere, and since forbid doesn\u0027t increment the usage counter if runtime_auto is unset, the single call to pm_runtime_allow succeeds in \"undoing\" both calls to pm_runtime_forbid.",
+      "parentUuid": "AAAAYH//840\u003d",
+      "revId": "a3c265e284cdd718dd1e2850d5a116a91c23cdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH//+DY\u003d",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "I think forbid()/allow() are essentially equivalent to writing /sys/devices/.../power/control: they sync on the runtime_auto flag and only change the usage counter when that toggles. So if /sys/.../power/control is \"on\" during boot (when your code runs), forbid() will do nothing... and when userspace later writes \"auto\" to it, it will decrement the usage counter to 0.\n\nIf you instead use a plain get(), the usage counter should get incremented unconditionally and nothing should ever take that away from the semaphore again, essentially making sure it never reaches 0.",
       "parentUuid": "AAAAYH//86A\u003d",
+      "revId": "a3c265e284cdd718dd1e2850d5a116a91c23cdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//7Ts\u003d",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2013-05-17T23:53:57Z",
+      "side": 1,
+      "message": "Thanks, you are 100% right. I was encountering the exact case you described.",
+      "parentUuid": "AAAAYH//84U\u003d",
       "revId": "a3c265e284cdd718dd1e2850d5a116a91c23cdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

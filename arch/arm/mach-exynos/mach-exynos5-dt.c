@@ -990,10 +990,8 @@ static void __init exynos5_ramoops_reserve(void)
 
 	of_scan_flat_dt(init_dt_scan_ramoops, NULL);
 
-	/* If necessary, lower start and raise size to align to 1M. */
-	start = round_down(ramoops_dt_start, SZ_1M);
-	size = ramoops_dt_size + ramoops_dt_start - start;
-	size = round_up(size, SZ_1M);
+	start = ramoops_dt_start;
+	size = ramoops_dt_size;
 
 	if (memblock_remove(start, size)) {
 		pr_err("Failed to remove ramoops %08lx@%08lx from memory\n",

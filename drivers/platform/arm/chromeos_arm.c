@@ -19,16 +19,95 @@
 #define pr_fmt(fmt) "chromeos_arm: " fmt
 
 #include <linux/gpio.h>
+#include <linux/notifier.h>
+#include <linux/io.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
+#include <linux/slab.h>
 
 #include "../chromeos.h"
+
+struct chromeos_arm_elog_panic_buffer {
+	uint32_t start;
+	uint32_t size;
+	void *virt_addr;
+	struct notifier_block nb;
+};
+
+static int chromeos_arm_elog_panic(struct notifier_block *this,
+				   unsigned long event, void *ptr)
+{
+	struct chromeos_arm_elog_panic_buffer *buf;
+	u8 *event_data;
+
+	buf = container_of(this, struct chromeos_arm_elog_panic_buffer, nb);
+	event_data = buf->virt_addr;
+	event_data[0] = 0x17;
+	event_data[1] = 0x0d;
+	event_data[2] = 0x13;
+	event_data[3] = 0x05;
+	event_data[4] = 0x01;
+	event_data[5] = 0x21;
+	event_data[6] = 0x19;
+	event_data[7] = 0x07;
+	event_data[8] = 0x00;
+	event_data[9] = 0x00;
+	event_data[10] = 0x00;
+	event_data[11] = 0x00;
+	event_data[12] = 0x82;
+
+	return NOTIFY_DONE;
+}
+
+static int __devinit chromeos_arm_panic_init(struct platform_device *pdev,
+					     u32 start, u32 size)
+{
+	int ret = -EINVAL;
+	struct chromeos_arm_elog_panic_buffer *buf;
+
+	buf = kmalloc(sizeof(*buf), GFP_KERNEL);
+	if (!buf) {
+		dev_err(&pdev->dev, "failed to allocate panic notifier.\n");
+		ret = -ENOMEM;
+		goto fail1;
+	}
+
+	buf->start = start;
+	buf->size = size;
+	buf->nb.notifier_call = chromeos_arm_elog_panic;
+
+	if (!request_mem_region(start, size, "elog panic event")) {
+		dev_err(&pdev->dev, "failed to request panic event buffer.\n");
+		goto fail2;
+	}
+
+	buf->virt_addr = ioremap(start, size);
+	if (!buf->virt_addr) {
+		dev_err(&pdev->dev, "failed to map panic event buffer.\n");
+		goto fail3;
+	}
+
+	atomic_notifier_chain_register(&panic_notifier_list, &buf->nb);
+
+	platform_set_drvdata(pdev, buf);
+
+	return 0;
+
+fail3:
+	release_mem_region(start, size);
+fail2:
+	kfree(buf);
+fail1:
+	return ret;
+}
 
 static int __devinit chromeos_arm_probe(struct platform_device *pdev)
 {
 	int gpio, err, active_low;
 	enum of_gpio_flags flags;
+	const u32 *elog_panic_event;
+	int len;
 	struct device_node *np = pdev->dev.of_node;
 
 	if (!np) {
@@ -54,6 +133,24 @@ static int __devinit chromeos_arm_probe(struct platform_device *pdev)
 	gpio_export(gpio, 0);
 	gpio_export_link(&pdev->dev, "write-protect", gpio);
 
+	elog_panic_event = of_get_property(np, "elog-panic-event", &len);
+	if (elog_panic_event) {
+		u32 start, size;
+
+		if (len != (sizeof(u32) * 2)) {
+			dev_err(&pdev->dev,
+				"invalid elog-panic-event buffer\n");
+			err = -EINVAL;
+			goto err;
+		}
+
+		start = be32_to_cpu(elog_panic_event[0]);
+		size = be32_to_cpu(elog_panic_event[1]);
+		err = chromeos_arm_panic_init(pdev, start, size);
+		if (err)
+			goto err;
+	}
+
 	dev_info(&pdev->dev, "chromeos system detected\n");
 
 	err = 0;
@@ -63,8 +160,25 @@ err:
 	return err;
 }
 
+static int __devexit chromeos_arm_remove(struct platform_device *pdev)
+{
+	struct chromeos_arm_elog_panic_buffer *buf;
+
+	buf = platform_get_drvdata(pdev);
+	platform_set_drvdata(pdev, NULL);
+	if (buf) {
+		atomic_notifier_chain_unregister(&panic_notifier_list,
+						 &buf->nb);
+		release_mem_region(buf->start, buf->size);
+		iounmap(buf->virt_addr);
+		kfree(buf);
+	}
+	return 0;
+}
+
 static struct platform_driver chromeos_arm_driver = {
 	.probe = chromeos_arm_probe,
+	.remove = __devexit_p(chromeos_arm_remove),
 	.driver = {
 		.name = "chromeos_arm",
 	},

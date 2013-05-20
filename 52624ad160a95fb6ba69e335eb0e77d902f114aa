@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAYH//6MQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-20T18:10:39Z",
+      "side": 1,
+      "message": "I think you\u0027re safer to switch on dp_bw and assign valid values to dp_supported_bw. Handle the error in the default case.\n\nThis will guard against an invalid value such as 0x17 being used.",
+      "revId": "52624ad160a95fb6ba69e335eb0e77d902f114aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

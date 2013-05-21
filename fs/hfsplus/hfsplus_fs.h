@@ -448,10 +448,9 @@ int hfsplus_uni2asc(struct super_block *,
 int hfsplus_asc2uni(struct super_block *,
 		struct hfsplus_unistr *, const char *, int);
 int hfsplus_hash_dentry(const struct dentry *dentry,
-		const struct inode *inode, struct qstr *str);
+			struct qstr *str);
 int hfsplus_compare_dentry(const struct dentry *parent,
-		const struct inode *pinode,
-		const struct dentry *dentry, const struct inode *inode,
+		const struct dentry *dentry,
 		unsigned int len, const char *str, const struct qstr *name);
 
 /* wrapper.c */

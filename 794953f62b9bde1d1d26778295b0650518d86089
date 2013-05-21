@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAYX//+WM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2013-05-21T21:04:11Z",
+      "side": 1,
+      "message": "If this is a temporary hack that is not on its way to the ToT kernel (and maybe upstream) we may want to label it as such (for record keeping purposes when we make another factory branch later and check all the commits).",
+      "revId": "794953f62b9bde1d1d26778295b0650518d86089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYX//+UM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2013-05-21T21:04:11Z",
+      "side": 1,
+      "message": "Potential nit, this seems to depend on dp_manual_bw defaulting to 0, the only place I see we modify anx7808-\u003edp_manual_bw is in anx7808_bw_store(), maybe we should initialize this value in the probe?",
+      "revId": "794953f62b9bde1d1d26778295b0650518d86089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

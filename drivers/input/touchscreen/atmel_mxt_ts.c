@@ -1460,7 +1460,13 @@ static int mxt_cfg_proc_line(struct mxt_data *data, const char *line,
 	u8 *content;
 	size_t i;
 
+    printk("TTT: Parsing line '%s'\n", line);
 	ret = sscanf(line, "%hx %hx %hx%n", &type, &instance, &size, &len);
+    printk("TTT: type '%d'\n", type);
+    printk("TTT: instance '%d'\n", instance);
+    printk("TTT: size '%d'\n", size);
+    printk("TTT: len '%d'\n", len);
+
 	/* Skip unparseable lines */
 	if (ret < 3)
 		return 0;
@@ -1470,6 +1476,8 @@ static int mxt_cfg_proc_line(struct mxt_data *data, const char *line,
 
 	/* Supplied object MUST be a valid instance and match object size */
 	object = mxt_get_object(data, type);
+    printk("TTT: max_instances %d\n", object->instances);
+    printk("TTT: expected_size %d\n", object->size);
 	if (!object || instance > object->instances || size != object->size)
 		return -EINVAL;
 

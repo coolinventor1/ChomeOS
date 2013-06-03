@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//9R0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-06-03T23:20:22Z",
+      "side": 1,
+      "message": "nit: I usually like to understand what the observed bug was first, just so it\u0027s clear what the patch fixes and the severity of the problem.  So I\u0027d suggest moving the below explanation of the partition table getting overwritten up to the top.  So, I\u0027d say mention that we have a multi-partition SD-Card with ext2 filesystems and the partition table gets overwritten by a race between card removal and unmount of the 2nd partition\u0027s ext2 filesystem.",
+      "revId": "dc3e9c7ae739869b114cecdae06d0d1f4fa25c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//9RE\u003d",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-06-03T23:20:22Z",
+      "side": 1,
+      "message": "nit: once you delete the comment above del_gendisk, the part of this comment about del_gendisk becomes confusing, I\u0027d just delete the \", not del_gendisk\"",
+      "revId": "dc3e9c7ae739869b114cecdae06d0d1f4fa25c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

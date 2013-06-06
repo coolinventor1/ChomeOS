@@ -16,6 +16,24 @@
       "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//4eY\u003d",
+        "filename": "drivers/power/chromeos_ec-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-06-06T21:21:17Z",
+      "side": 1,
+      "message": "figured this made the most sense given we potentially charge up to 2A w/ our PSU connected via myDP.\n\nI\u0027d be happy to change to USB_HOST as well if folks feel it should under promise the maximum amount.",
+      "parentUuid": "AAAAZ3//4ek\u003d",
+      "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

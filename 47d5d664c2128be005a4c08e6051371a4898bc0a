@@ -34,6 +34,24 @@
       "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//4Ck\u003d",
+        "filename": "drivers/power/chromeos_ec-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001139
+      },
+      "writtenOn": "2013-06-07T02:01:03Z",
+      "side": 1,
+      "message": "I think DCP is fine. The maximum amount is not promised for anything other than Mains anyway. (The user might have a bad cable.) So the type here is more like a reference than a promise. I\u0027m fine with either option.",
+      "parentUuid": "AAAAZ3//4eY\u003d",
+      "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

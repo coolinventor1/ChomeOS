@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//zW8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:34:52Z",
+      "side": 1,
+      "message": "I think it would be more clear to me if you split these into an anx7808_assert_hdmi_hpd function. Then you could call that from the 3 places you\u0027re setting and clearing the registers now.",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zWw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:34:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer a DRM_ERROR and break; here instead of implicitly breaking out",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zWo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:34:52Z",
+      "side": 1,
+      "message": "If you break above, this becomes\n\nif (state \u003d\u003d STATE_CABLE_DETECTED)\n\nWhich guards against someone re-ordering your enums, or adding a new state.\n\nThis is also a tight polling loop without delay, maybe move your msleep above this chunk of code?",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

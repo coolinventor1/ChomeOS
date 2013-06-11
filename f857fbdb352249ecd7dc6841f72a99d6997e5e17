@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZ3//zD4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAZ3//zW8\u003d",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZ3//zWw\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZ3//zCU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:00Z",
+      "side": 1,
+      "message": "I\u0027ll go ahead and break.  This is not an error at the driver level though, so going ahead and logging at info level.",
+      "parentUuid": "AAAAZ3//zWw\u003d",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZ3//zWo\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-06-11T20:34:52Z",
       "side": 1,
       "message": "If you break above, this becomes\n\nif (state \u003d\u003d STATE_CABLE_DETECTED)\n\nWhich guards against someone re-ordering your enums, or adding a new state.\n\nThis is also a tight polling loop without delay, maybe move your msleep above this chunk of code?",
+      "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zAI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:00Z",
+      "side": 1,
+      "message": "I went ahead and rewrote so that this check is conditioned on exactly what it should be.\n\nOrdering of the enums is meaningful.  Higher numbered states imply the preconditions for all lower numbered states.\n\nBy the way, there\u0027s no \"while\" here, and no tight loop.",
+      "parentUuid": "AAAAZ3//zWo\u003d",
       "revId": "f857fbdb352249ecd7dc6841f72a99d6997e5e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

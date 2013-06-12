@@ -52,6 +52,24 @@
       "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//xSg\u003d",
+        "filename": "drivers/power/chromeos_ec-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-06-12T23:01:09Z",
+      "side": 1,
+      "message": "Done.\n\nChanged to USB host per Vincent\u0027s request.",
+      "parentUuid": "AAAAZ3//4Ck\u003d",
+      "revId": "47d5d664c2128be005a4c08e6051371a4898bc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

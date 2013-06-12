@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//xLA\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-06-12T23:43:17Z",
+      "side": 1,
+      "message": "Bing, I don\u0027t understand how this initialization works like this.  This means the \"if (tlv_idx \u003c max_chan_per_scan)\"  test always returns true for max_chan_per_scan \u003e 0.  Is this what you want?  If indeed that was false at some point we\u0027d still fall through and call  mwifiex_send_cmd_async().  I\u0027m not sure what that would mean.",
+      "revId": "1ed3cf188c702b28c1504ba1f1b3699403d9d073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

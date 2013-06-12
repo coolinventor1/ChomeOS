@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//xT4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-12T23:28:33Z",
+      "side": 1,
+      "message": "|value| should be a boolean, and it should probably be called \"enable\" or something bearing semantics.",
+      "revId": "223ceea9c12783940a7658a8bd21f153414ab829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//xMc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-12T23:28:33Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to add yet another polling hotplug detection function. Either use hpd irq, or rely on drm polling.",
+      "revId": "223ceea9c12783940a7658a8bd21f153414ab829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "1ed3cf188c702b28c1504ba1f1b3699403d9d073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//wmg\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-06-13T14:04:08Z",
+      "side": 1,
+      "message": "I think I understand the provenance of this code now.  If the issue is only cosmetic, I\u0027d prefer that we do the cleanup work in a separate CL rather than mix the two efforts in one patch.",
+      "parentUuid": "AAAAZ3//w98\u003d",
+      "revId": "1ed3cf188c702b28c1504ba1f1b3699403d9d073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

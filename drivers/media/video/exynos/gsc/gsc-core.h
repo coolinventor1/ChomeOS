@@ -1,9 +1,8 @@
-/* linux/drivers/media/video/exynos/gsc/gsc-core.h
- *
- * Copyright (c) 2011 Samsung Electronics Co., Ltd.
+/*
+ * Copyright (c) 2011 - 2012 Samsung Electronics Co., Ltd.
  *		http://www.samsung.com
  *
- * header file for Samsung EXYNOS5 SoC series G-scaler driver
+ * header file for Samsung EXYNOS5 SoC series G-Scaler driver
 
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -21,116 +20,54 @@
 #include <linux/io.h>
 #include <linux/pm_runtime.h>
 #include <media/videobuf2-core.h>
+#ifdef CONFIG_EXYNOS_IOMMU
+#include <linux/dma-mapping.h>
+#endif
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/v4l2-mediabus.h>
-#include <media/exynos_mc.h>
-#include <media/exynos_gscaler.h>
-#define CONFIG_VB2_GSC_DMA_CONTIG	1
 #include <media/videobuf2-dma-contig.h>
-#include "regs-gsc.h"
-extern int gsc_dbg;
 
-#define gsc_info(fmt, args...)						\
-	do {								\
-		if (gsc_dbg >= 6)						\
-			printk(KERN_INFO "[INFO]%s:%d: "fmt "\n",	\
-				__func__, __LINE__, ##args);		\
-	} while (0)
+#include "gsc-regs.h"
 
-#define gsc_err(fmt, args...)						\
-	do {								\
-		if (gsc_dbg >= 3)						\
-			printk(KERN_ERR "[ERROR]%s:%d: "fmt "\n",	\
-				__func__, __LINE__, ##args);		\
-	} while (0)
+#define CONFIG_VB2_GSC_DMA_CONTIG	1
+#define GSC_MODULE_NAME			"exynos-gsc"
 
-#define gsc_warn(fmt, args...)						\
-	do {								\
-		if (gsc_dbg >= 4)						\
-			printk(KERN_WARNING "[WARN]%s:%d: "fmt "\n",	\
-				__func__, __LINE__, ##args);		\
-	} while (0)
-
-#define gsc_dbg(fmt, args...)						\
-	do {								\
-		if (gsc_dbg >= 7)						\
-			printk(KERN_DEBUG "[DEBUG]%s:%d: "fmt "\n",	\
-				__func__, __LINE__, ##args);		\
-	} while (0)
-
-#define GSC_MAX_CLOCKS			3
 #define GSC_SHUTDOWN_TIMEOUT		((100*HZ)/1000)
 #define GSC_MAX_DEVS			4
-#define WORKQUEUE_NAME_SIZE		32
-#define FIMD_NAME_SIZE			32
 #define GSC_M2M_BUF_NUM			0
-#define GSC_OUT_BUF_MAX			2
 #define GSC_MAX_CTRL_NUM		10
-#define GSC_OUT_MAX_MASK_NUM		7
 #define GSC_SC_ALIGN_4			4
 #define GSC_SC_ALIGN_2			2
-#define GSC_OUT_DEF_SRC			15
-#define GSC_OUT_DEF_DST			7
-#define DEFAULT_GSC_SINK_WIDTH		800
-#define DEFAULT_GSC_SINK_HEIGHT		480
-#define DEFAULT_GSC_SOURCE_WIDTH	800
-#define DEFAULT_GSC_SOURCE_HEIGHT	480
 #define DEFAULT_CSC_EQ			1
 #define DEFAULT_CSC_RANGE		1
 
-#define GSC_LAST_DEV_ID			3
-#define GSC_PAD_SINK			0
-#define GSC_PAD_SOURCE			1
-#define GSC_PADS_NUM			2
-
-#define	GSC_PARAMS			(1 << 0)
-#define	GSC_SRC_FMT			(1 << 1)
-#define	GSC_DST_FMT			(1 << 2)
-#define	GSC_CTX_M2M			(1 << 3)
-#define	GSC_CTX_OUTPUT			(1 << 4)
-#define	GSC_CTX_START			(1 << 5)
-#define	GSC_CTX_STOP_REQ		(1 << 6)
-#define	GSC_CTX_CAP			(1 << 10)
-#define MAX_MDEV			2
+#define GSC_PARAMS			(1 << 0)
+#define GSC_SRC_FMT			(1 << 1)
+#define GSC_DST_FMT			(1 << 2)
+#define GSC_CTX_M2M			(1 << 3)
+#define GSC_CTX_STOP_REQ		(1 << 6)
 
 enum gsc_dev_flags {
 	/* for global */
-	ST_PWR_ON,
-	ST_STOP_REQ,
+	ST_SUSPEND,
+
 	/* for m2m node */
 	ST_M2M_OPEN,
 	ST_M2M_RUN,
-	/* for output node */
-	ST_OUTPUT_OPEN,
-	ST_OUTPUT_STREAMON,
-	/* for capture node */
-	ST_CAPT_OPEN,
-	ST_CAPT_PEND,
-	ST_CAPT_RUN,
-	ST_CAPT_STREAM,
-	ST_CAPT_PIPE_STREAM,
-	ST_CAPT_SUSPENDED,
-	ST_CAPT_SHUT,
-	ST_CAPT_APPLY_CFG,
-	ST_CAPT_JPEG,
-};
-
-enum gsc_cap_input_entity {
-	GSC_IN_NONE,
-	GSC_IN_FLITE_PREVIEW,
-	GSC_IN_FLITE_CAMCORDING,
-	GSC_IN_FIMD_WRITEBACK,
+	ST_M2M_PEND,
+	ST_M2M_SUSPENDED,
+	ST_M2M_SUSPENDING,
 };
 
 enum gsc_irq {
-	GSC_OR_IRQ = 17,
-	GSC_DONE_IRQ = 16,
+	GSC_IRQ_DONE,
+	GSC_IRQ_OVERRUN
 };
 
 /**
- * enum gsc_datapath - the path of data used for gscaler
+ * enum gsc_datapath - the path of data used for G-Scaler
  * @GSC_CAMERA: from camera
  * @GSC_DMA: from/to DMA
  * @GSC_LOCAL: to local path
@@ -162,19 +99,13 @@ enum gsc_yuv_fmt {
 #define is_rgb(x) (!!((x) & 0x1))
 #define is_yuv420(x) (!!((x) & 0x2))
 #define is_yuv422(x) (!!((x) & 0x4))
-#define gsc_m2m_run(dev) test_bit(ST_M2M_RUN, &(dev)->state)
-#define gsc_m2m_opened(dev) test_bit(ST_M2M_OPEN, &(dev)->state)
-#define gsc_out_run(dev) test_bit(ST_OUTPUT_STREAMON, &(dev)->state)
-#define gsc_out_opened(dev) test_bit(ST_OUTPUT_OPEN, &(dev)->state)
-#define gsc_cap_opened(dev) test_bit(ST_CAPT_OPEN, &(dev)->state)
-#define gsc_cap_active(dev) test_bit(ST_CAPT_RUN, &(dev)->state)
+
+#define gsc_m2m_active(dev)	test_bit(ST_M2M_RUN, &(dev)->state)
+#define gsc_m2m_pending(dev)	test_bit(ST_M2M_PEND, &(dev)->state)
+#define gsc_m2m_opened(dev)	test_bit(ST_M2M_OPEN, &(dev)->state)
 
 #define ctrl_to_ctx(__ctrl) \
 	container_of((__ctrl)->handler, struct gsc_ctx, ctrl_handler)
-#define entity_data_to_gsc(data) \
-	container_of(data, struct gsc_dev, md_data)
-#define gsc_capture_get_frame(ctx, pad)\
-	((pad == GSC_PAD_SINK) ? &ctx->s_frame : &ctx->d_frame)
 /**
  * struct gsc_fmt - the driver's internal color format data
  * @mbus_code: Media Bus pixel code, -1 if not applicable
@@ -195,7 +126,7 @@ struct gsc_fmt {
 	u32	yorder;
 	u32	corder;
 	u16	num_planes;
-	u16	nr_comp;
+	u16	num_comp;
 	u8	depth[VIDEO_MAX_PLANES];
 	u32	flags;
 };
@@ -219,9 +150,9 @@ struct gsc_input_buf {
  * @cr:	 Cr plane address
  */
 struct gsc_addr {
-	dma_addr_t	y;
-	dma_addr_t	cb;
-	dma_addr_t	cr;
+	dma_addr_t y;
+	dma_addr_t cb;
+	dma_addr_t cr;
 };
 
 /* struct gsc_ctrls - the G-Scaler control set
@@ -229,28 +160,12 @@ struct gsc_addr {
  * @hflip: horizontal flip
  * @vflip: vertical flip
  * @global_alpha: the alpha value of current frame
- * @layer_blend_en: enable mixer layer alpha blending
- * @layer_alpha: set alpha value for mixer layer
- * @pixel_blend_en: enable mixer pixel alpha blending
- * @chroma_en: enable chromakey
- * @chroma_val:	set value for chromakey
- * @csc_eq_mode: mode to select csc equation of current frame
- * @csc_eq: csc equation of current frame
- * @csc_range: csc range of current frame
  */
 struct gsc_ctrls {
-	struct v4l2_ctrl	*rotate;
-	struct v4l2_ctrl	*hflip;
-	struct v4l2_ctrl	*vflip;
-	struct v4l2_ctrl	*global_alpha;
-	struct v4l2_ctrl	*layer_blend_en;
-	struct v4l2_ctrl	*layer_alpha;
-	struct v4l2_ctrl	*pixel_blend_en;
-	struct v4l2_ctrl	*chroma_en;
-	struct v4l2_ctrl	*chroma_val;
-	struct v4l2_ctrl	*csc_eq_mode;
-	struct v4l2_ctrl	*csc_eq;
-	struct v4l2_ctrl	*csc_range;
+	struct v4l2_ctrl *rotate;
+	struct v4l2_ctrl *hflip;
+	struct v4l2_ctrl *vflip;
+	struct v4l2_ctrl *global_alpha;
 };
 
 /**
@@ -262,11 +177,11 @@ struct gsc_ctrls {
  * @main_vratio:	the main scaler's vertical ratio
  */
 struct gsc_scaler {
-	u32	pre_shfactor;
-	u32	pre_hratio;
-	u32	pre_vratio;
-	unsigned long main_hratio;
-	unsigned long main_vratio;
+	u32 pre_shfactor;
+	u32 pre_hratio;
+	u32 pre_vratio;
+	u32 main_hratio;
+	u32 main_vratio;
 };
 
 struct gsc_dev;
@@ -280,69 +195,19 @@ struct gsc_ctx;
  * @crop:	cropped(source)/scaled(destination) size
  * @payload:	image size in bytes (w x h x bpp)
  * @addr:	image frame buffer physical addresses
- * @fmt:	G-scaler color format pointer
- * @alph:	frame's alpha value
+ * @fmt:	G-Scaler color format pointer
+ * @colorspace: value indicating v4l2_colorspace
+ * @alpha:	frame's alpha value
  */
 struct gsc_frame {
-	u32	f_width;
-	u32	f_height;
-	struct v4l2_rect	crop;
+	u32 f_width;
+	u32 f_height;
+	struct v4l2_rect crop;
 	unsigned long payload[VIDEO_MAX_PLANES];
-	struct gsc_addr		addr;
-	struct gsc_fmt		*fmt;
-	u8	alpha;
-};
-
-struct gsc_sensor_info {
-	struct exynos_isp_info *pdata;
-	struct v4l2_subdev *sd;
-	struct clk *camclk;
-};
-
-struct gsc_capture_device {
-	struct gsc_ctx			*ctx;
-	struct video_device		*vfd;
-	struct v4l2_subdev		*sd_cap;
-	struct v4l2_subdev		*sd_disp;
-	struct v4l2_subdev		*sd_flite[FLITE_MAX_ENTITIES];
-	struct v4l2_subdev		*sd_csis[CSIS_MAX_ENTITIES];
-	struct gsc_sensor_info		sensor[SENSOR_MAX_ENTITIES];
-	struct media_pad		vd_pad;
-	struct media_pad		sd_pads[GSC_PADS_NUM];
-	struct v4l2_mbus_framefmt	mbus_fmt[GSC_PADS_NUM];
-	struct vb2_queue		vbq;
-	int				active_buf_cnt;
-	int				buf_index;
-	int				input_index;
-	int				refcnt;
-	u32				frame_cnt;
-	u32				reqbufs_cnt;
-	enum gsc_cap_input_entity	input;
-	u32				cam_index;
-};
-
-/**
- * struct gsc_output_device - v4l2 output device data
- * @vfd: the video device node for v4l2 output mode
- * @alloc_ctx: v4l2 memory-to-memory device data
- * @ctx: hardware context data
- * @sd: v4l2 subdev pointer of gscaler
- * @vbq: videobuf2 queue of gscaler output device
- * @vb_pad: the pad of gscaler video entity
- * @sd_pads: pads of gscaler subdev entity
- * @active_buf_q: linked list structure of input buffer
- * @req_cnt: the number of requested buffer
- */
-struct gsc_output_device {
-	struct video_device	*vfd;
-	struct vb2_alloc_ctx	*alloc_ctx;
-	struct gsc_ctx		*ctx;
-	struct v4l2_subdev	*sd;
-	struct vb2_queue	vbq;
-	struct media_pad	vd_pad;
-	struct media_pad	sd_pads[GSC_PADS_NUM];
-	struct list_head	active_buf_q;
-	int			req_cnt;
+	struct gsc_addr	addr;
+	const struct gsc_fmt *fmt;
+	u32 colorspace;
+	u8 alpha;
 };
 
 /**
@@ -443,7 +308,7 @@ struct gsc_variant {
  * struct gsc_driverdata - per device type driver data for init time.
  *
  * @variant: the variant information for this driver.
- * @lclk_frequency: g-scaler clock frequency
+ * @lclk_frequency: G-Scaler clock frequency
  * @num_entities: the number of g-scalers
  */
 struct gsc_driverdata {
@@ -452,46 +317,21 @@ struct gsc_driverdata {
 	int		num_entities;
 };
 
-struct gsc_vb2 {
-	const struct vb2_mem_ops *ops;
-	void *(*init)(struct gsc_dev *gsc);
-	void (*cleanup)(void *alloc_ctx);
-
-	void (*resume)(void *alloc_ctx);
-	void (*suspend)(void *alloc_ctx);
-
-	int (*cache_flush)(struct vb2_buffer *vb, u32 num_planes);
-	void (*set_cacheable)(void *alloc_ctx, bool cacheable);
-	void (*set_sharable)(void *alloc_ctx, bool sharable);
-};
-
-struct gsc_pipeline {
-	struct media_pipeline *pipe;
-	struct v4l2_subdev *sd_gsc;
-	struct v4l2_subdev *disp;
-	struct v4l2_subdev *flite;
-	struct v4l2_subdev *csis;
-	struct v4l2_subdev *sensor;
-};
-
 /**
  * struct gsc_dev - abstraction for G-Scaler entity
  * @slock:	the spinlock protecting this data structure
  * @lock:	the mutex protecting this data structure
  * @pdev:	pointer to the G-Scaler platform device
  * @variant:	the IP variant information
- * @id:		g_scaler device index (0..GSC_MAX_DEVS)
+ * @id:		G-Scaler device index (0..GSC_MAX_DEVS)
+ * @clock:	clocks required for G-Scaler operation
  * @regs:	the mapped hardware registers
- * @regs_res:	the resource claimed for IO registers
- * @irq:	G-scaler interrupt number
  * @irq_queue:	interrupt handler waitqueue
  * @m2m:	memory-to-memory V4L2 device information
- * @out:	memory-to-local V4L2 output device information
  * @state:	flags used to synchronize m2m and capture mode operation
  * @alloc_ctx:	videobuf2 memory allocator context
- * @vb2:	videobuf2 memory allocator call-back functions
- * @mdev:	pointer to exynos media device
- * @pipeline:	pointer to subdevs that are connected with gscaler
+ * @vdev:	video device for G-Scaler instance
+ * @mapping:	dma_mapping for G-Scaler IOMMU device
  */
 struct gsc_dev {
 	spinlock_t			slock;
@@ -501,24 +341,19 @@ struct gsc_dev {
 	u16				id;
 	struct clk			*clock;
 	void __iomem			*regs;
-	struct resource			*regs_res;
-	int				irq;
 	wait_queue_head_t		irq_queue;
 	struct gsc_m2m_device		m2m;
-	struct gsc_output_device	out;
-	struct gsc_capture_device	cap;
 	struct exynos_platform_gscaler	*pdata;
 	unsigned long			state;
 	struct vb2_alloc_ctx		*alloc_ctx;
-	const struct gsc_vb2		*vb2;
-	struct exynos_md		*mdev[MAX_MDEV];
-	struct gsc_pipeline		pipeline;
-	struct exynos_entity_data	md_data;
+	struct video_device		vdev;
+#ifdef CONFIG_EXYNOS_IOMMU
+	struct dma_iommu_mapping	*mapping;
+#endif
 };
 
 /**
  * gsc_ctx - the device context data
- * @slock:		spinlock protecting this data structure
  * @s_frame:		source frame properties
  * @d_frame:		destination frame properties
  * @in_path:		input mode (DMA or camera)
@@ -526,16 +361,14 @@ struct gsc_dev {
  * @scaler:		image scaler properties
  * @flags:		additional flags for image conversion
  * @state:		flags to keep track of user configuration
- * @gsc_dev:		the g-scaler device this context applies to
+ * @gsc_dev:		the G-Scaler device this context applies to
  * @m2m_ctx:		memory-to-memory device context
  * @fh:                 v4l2 file handle
  * @ctrl_handler:       v4l2 controls handler
- * @ctrls_rdy:          true if the control handler is initialized
  * @gsc_ctrls		G-Scaler control set
- * @m2m_ctx:		memory-to-memory device context
+ * @ctrls_rdy:          true if the control handler is initialized
  */
 struct gsc_ctx {
-	spinlock_t		slock;
 	struct gsc_frame	s_frame;
 	struct gsc_frame	d_frame;
 	enum gsc_datapath	in_path;
@@ -543,6 +376,9 @@ struct gsc_ctx {
 	struct gsc_scaler	scaler;
 	u32			flags;
 	u32			state;
+	int			rotation;
+	unsigned int		hflip:1;
+	unsigned int		vflip:1;
 	struct gsc_dev		*gsc_dev;
 	struct v4l2_m2m_ctx	*m2m_ctx;
 	struct v4l2_fh		fh;
@@ -551,19 +387,14 @@ struct gsc_ctx {
 	bool			ctrls_rdy;
 };
 
-void gsc_set_prefbuf(struct gsc_dev *gsc, struct gsc_frame frm);
-void gsc_clk_release(struct gsc_dev *gsc);
+void gsc_set_prefbuf(struct gsc_dev *gsc, struct gsc_frame *frm);
 int gsc_register_m2m_device(struct gsc_dev *gsc);
 void gsc_unregister_m2m_device(struct gsc_dev *gsc);
-int gsc_register_output_device(struct gsc_dev *gsc);
-void gsc_unregister_output_device(struct gsc_dev *gsc);
-int gsc_register_capture_device(struct gsc_dev *gsc);
-void gsc_unregister_capture_device(struct gsc_dev *gsc);
+void gsc_m2m_job_finish(struct gsc_ctx *ctx, int vb_state);
 
 u32 get_plane_size(struct gsc_frame *fr, unsigned int plane);
-char gsc_total_fmts(void);
-struct gsc_fmt *get_format(int index);
-struct gsc_fmt *find_fmt(u32 *pixelformat, u32 *mbus_code, int index);
+const struct gsc_fmt *get_format(int index);
+const struct gsc_fmt *find_fmt(u32 *pixelformat, u32 *mbus_code, u32 index);
 int gsc_enum_fmt_mplane(struct v4l2_fmtdesc *f);
 int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f);
 void gsc_set_frame_size(struct gsc_frame *frame, int width, int height);
@@ -571,55 +402,41 @@ int gsc_g_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f);
 void gsc_check_crop_change(u32 tmp_w, u32 tmp_h, u32 *w, u32 *h);
 int gsc_g_crop(struct gsc_ctx *ctx, struct v4l2_crop *cr);
 int gsc_try_crop(struct gsc_ctx *ctx, struct v4l2_crop *cr);
-int gsc_cal_prescaler_ratio(struct gsc_variant *var, u32 src, u32 dst, u32 *ratio);
+int gsc_cal_prescaler_ratio(struct gsc_variant *var, u32 src, u32 dst,
+							u32 *ratio);
 void gsc_get_prescaler_shfactor(u32 hratio, u32 vratio, u32 *sh);
-void gsc_check_src_scale_info(struct gsc_variant *var, struct gsc_frame *s_frame,
-			      u32 *wratio, u32 tx, u32 ty, u32 *hratio);
+void gsc_check_src_scale_info(struct gsc_variant *var,
+				struct gsc_frame *s_frame,
+				u32 *wratio, u32 tx, u32 ty, u32 *hratio);
 int gsc_check_scaler_ratio(struct gsc_variant *var, int sw, int sh, int dw,
 			   int dh, int rot, int out_path);
 int gsc_set_scaler_info(struct gsc_ctx *ctx);
 int gsc_ctrls_create(struct gsc_ctx *ctx);
 void gsc_ctrls_delete(struct gsc_ctx *ctx);
-int gsc_out_hw_set(struct gsc_ctx *ctx);
-int gsc_out_set_in_addr(struct gsc_dev *gsc, struct gsc_ctx *ctx,
-		   struct gsc_input_buf *buf, int index);
 int gsc_prepare_addr(struct gsc_ctx *ctx, struct vb2_buffer *vb,
 		     struct gsc_frame *frame, struct gsc_addr *addr);
-int gsc_out_link_validate(const struct media_pad *source,
-			  const struct media_pad *sink);
-int gsc_pipeline_s_stream(struct gsc_dev *gsc, bool on);
 
 static inline void gsc_ctx_state_lock_set(u32 state, struct gsc_ctx *ctx)
 {
 	unsigned long flags;
 
-	spin_lock_irqsave(&ctx->slock, flags);
+	spin_lock_irqsave(&ctx->gsc_dev->slock, flags);
 	ctx->state |= state;
-	spin_unlock_irqrestore(&ctx->slock, flags);
+	spin_unlock_irqrestore(&ctx->gsc_dev->slock, flags);
 }
 
 static inline void gsc_ctx_state_lock_clear(u32 state, struct gsc_ctx *ctx)
 {
 	unsigned long flags;
 
-	spin_lock_irqsave(&ctx->slock, flags);
+	spin_lock_irqsave(&ctx->gsc_dev->slock, flags);
 	ctx->state &= ~state;
-	spin_unlock_irqrestore(&ctx->slock, flags);
+	spin_unlock_irqrestore(&ctx->gsc_dev->slock, flags);
 }
 
-static inline int get_win_num(struct gsc_dev *dev)
-{
-	return (dev->id == 3) ? 2 : dev->id;
-}
-static inline int is_tiled(struct gsc_fmt *fmt)
+static inline int is_tiled(const struct gsc_fmt *fmt)
 {
 	return fmt->pixelformat == V4L2_PIX_FMT_NV12MT_16X16;
-}
-
-static inline int is_output(enum v4l2_buf_type type)
-{
-	return (type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE ||
-		type == V4L2_BUF_TYPE_VIDEO_OUTPUT) ? 1 : 0;
 }
 
 static inline void gsc_hw_enable_control(struct gsc_dev *dev, bool on)
@@ -637,20 +454,20 @@ static inline void gsc_hw_enable_control(struct gsc_dev *dev, bool on)
 static inline int gsc_hw_get_irq_status(struct gsc_dev *dev)
 {
 	u32 cfg = readl(dev->regs + GSC_IRQ);
-	if (cfg & (1 << GSC_OR_IRQ))
-		return GSC_OR_IRQ;
+	if (cfg & GSC_IRQ_STATUS_OR_IRQ)
+		return GSC_IRQ_OVERRUN;
 	else
-		return GSC_DONE_IRQ;
+		return GSC_IRQ_DONE;
 
 }
 
 static inline void gsc_hw_clear_irq(struct gsc_dev *dev, int irq)
 {
 	u32 cfg = readl(dev->regs + GSC_IRQ);
-	if (irq == GSC_OR_IRQ)
+	if (irq == GSC_IRQ_OVERRUN)
 		cfg |= GSC_IRQ_STATUS_OR_IRQ;
-	else if (irq == GSC_DONE_IRQ)
-		cfg |= GSC_IRQ_STATUS_OR_FRM_DONE;
+	else if (irq == GSC_IRQ_DONE)
+		cfg |= GSC_IRQ_STATUS_FRM_DONE_IRQ;
 	writel(cfg, dev->regs + GSC_IRQ);
 }
 
@@ -671,9 +488,9 @@ static inline bool gsc_ctx_state_is_set(u32 mask, struct gsc_ctx *ctx)
 	unsigned long flags;
 	bool ret;
 
-	spin_lock_irqsave(&ctx->slock, flags);
+	spin_lock_irqsave(&ctx->gsc_dev->slock, flags);
 	ret = (ctx->state & mask) == mask;
-	spin_unlock_irqrestore(&ctx->slock, flags);
+	spin_unlock_irqrestore(&ctx->gsc_dev->slock, flags);
 	return ret;
 }
 
@@ -687,55 +504,24 @@ static inline struct gsc_frame *ctx_get_frame(struct gsc_ctx *ctx,
 	} else if (V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE == type) {
 		frame = &ctx->d_frame;
 	} else {
-		gsc_err("Wrong buffer/video queue type (%d)", type);
+		pr_err("Wrong buffer/video queue type (%d)", type);
 		return ERR_PTR(-EINVAL);
 	}
 
 	return frame;
 }
 
-static inline struct gsc_input_buf *
-active_queue_pop(struct gsc_output_device *vid_out, struct gsc_dev *dev)
-{
-	struct gsc_input_buf *buf;
-
-	buf = list_entry(vid_out->active_buf_q.next, struct gsc_input_buf, list);
-	return buf;
-}
-
-static inline void active_queue_push(struct gsc_output_device *vid_out,
-				     struct gsc_input_buf *buf, struct gsc_dev *dev)
-{
-	unsigned long flags;
-	spin_lock_irqsave(&dev->slock, flags);
-	list_add_tail(&buf->list, &vid_out->active_buf_q);
-	spin_unlock_irqrestore(&dev->slock, flags);
-}
-
-static inline struct gsc_dev *entity_to_gsc(struct media_entity *me)
-{
-	struct v4l2_subdev *sd;
-
-	sd = container_of(me, struct v4l2_subdev, entity);
-	return entity_data_to_gsc(v4l2_get_subdevdata(sd));
-}
-
-static inline void user_to_drv(struct v4l2_ctrl *ctrl, s32 value)
-{
-	ctrl->cur.val = ctrl->val = value;
-}
-
 void gsc_hw_set_sw_reset(struct gsc_dev *dev);
-void gsc_hw_set_one_frm_mode(struct gsc_dev *dev, bool mask);
+int gsc_wait_reset(struct gsc_dev *dev);
+
 void gsc_hw_set_frm_done_irq_mask(struct gsc_dev *dev, bool mask);
-void gsc_hw_set_overflow_irq_mask(struct gsc_dev *dev, bool mask);
 void gsc_hw_set_gsc_irq_enable(struct gsc_dev *dev, bool mask);
-void gsc_hw_set_input_buf_mask_all(struct gsc_dev *dev);
-void gsc_hw_set_output_buf_mask_all(struct gsc_dev *dev);
 void gsc_hw_set_input_buf_masking(struct gsc_dev *dev, u32 shift, bool enable);
 void gsc_hw_set_output_buf_masking(struct gsc_dev *dev, u32 shift, bool enable);
-void gsc_hw_set_input_addr(struct gsc_dev *dev, struct gsc_addr *addr, int index);
-void gsc_hw_set_output_addr(struct gsc_dev *dev, struct gsc_addr *addr, int index);
+void gsc_hw_set_input_addr(struct gsc_dev *dev, struct gsc_addr *addr,
+							int index);
+void gsc_hw_set_output_addr(struct gsc_dev *dev, struct gsc_addr *addr,
+							int index);
 void gsc_hw_set_input_path(struct gsc_ctx *ctx);
 void gsc_hw_set_in_size(struct gsc_ctx *ctx);
 void gsc_hw_set_in_image_rgb(struct gsc_ctx *ctx);
@@ -749,20 +535,5 @@ void gsc_hw_set_mainscaler(struct gsc_ctx *ctx);
 void gsc_hw_set_rotation(struct gsc_ctx *ctx);
 void gsc_hw_set_global_alpha(struct gsc_ctx *ctx);
 void gsc_hw_set_sfr_update(struct gsc_ctx *ctx);
-void gsc_hw_set_local_dst(int id, bool on);
-void gsc_hw_set_sysreg_writeback(struct gsc_ctx *ctx);
-void gsc_hw_set_sysreg_camif(bool on);
-
-int gsc_hw_get_input_buf_mask_status(struct gsc_dev *dev);
-int gsc_hw_get_done_input_buf_index(struct gsc_dev *dev);
-int gsc_hw_get_done_output_buf_index(struct gsc_dev *dev);
-int gsc_hw_get_nr_unmask_bits(struct gsc_dev *dev);
-int gsc_wait_reset(struct gsc_dev *dev);
-int gsc_wait_operating(struct gsc_dev *dev);
-int gsc_wait_stop(struct gsc_dev *dev);
-
-void gsc_disp_fifo_sw_reset(struct gsc_dev *dev);
-void gsc_pixelasync_sw_reset(struct gsc_dev *dev);
-
 
 #endif /* GSC_CORE_H_ */

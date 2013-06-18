@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAaH//+EY\u003d",
+        "filename": "drivers/cpufreq/exynos-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-06-18T00:53:42Z",
+      "side": 1,
+      "message": "that\u0027s an option (given we put it inside the cpufreq_lock critical section to avoid races), we actually only need to tweak the policy to get the right index from cpufreq_frequency_table_target function. So keeping it localized here might be easier to understand for people reading that code (or not)",
+      "parentUuid": "AAAAaH//+Lo\u003d",
+      "revId": "f08fd665609519ddb47ad94e328ae316044f06f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAaH//+IM\u003d",
         "filename": "drivers/cpufreq/exynos-cpufreq.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2013-06-18T00:42:56Z",
       "side": 1,
       "message": "We might want to fix this comment since its no longer true.",
+      "revId": "f08fd665609519ddb47ad94e328ae316044f06f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAaH//+E4\u003d",
+        "filename": "drivers/cpufreq/exynos-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-06-18T00:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAaH//+IM\u003d",
       "revId": "f08fd665609519ddb47ad94e328ae316044f06f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

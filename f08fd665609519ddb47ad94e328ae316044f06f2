@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAaH//+Lo\u003d",
+        "filename": "drivers/cpufreq/exynos-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2013-06-18T00:10:01Z",
+      "side": 1,
+      "message": "Why not do this in exynos_cpufreq_pm_notifier()?  That\u0027s where we save/restore locking_frequency...",
+      "revId": "f08fd665609519ddb47ad94e328ae316044f06f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

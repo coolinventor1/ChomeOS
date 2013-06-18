@@ -168,6 +168,11 @@ static char user_alpha2[2];
 module_param(ieee80211_regdom, charp, 0444);
 MODULE_PARM_DESC(ieee80211_regdom, "IEEE 802.11 regulatory domain code");
 
+static char *ieee80211_default_driver_regdom = "00";
+module_param(ieee80211_default_driver_regdom, charp, 0444);
+MODULE_PARM_DESC(ieee80211_default_driver_regdom,
+		 "Default driver-level IEEE 802.11 regulatory domain code");
+
 static void reset_regdomains(bool full_reset)
 {
 	/* avoid freeing static information or freeing something twice */
@@ -1164,6 +1169,13 @@ void regulatory_update(struct wiphy *wiphy,
 	mutex_lock(&reg_mutex);
 	wiphy_update_regulatory(wiphy, setby);
 	mutex_unlock(&reg_mutex);
+}
+
+void set_default_driver_regdom(struct wiphy *wiphy)
+{
+	if (!is_world_regdom(ieee80211_default_driver_regdom)) {
+		regulatory_hint(wiphy, ieee80211_default_driver_regdom);
+	}
 }
 
 static void update_all_wiphy_regulatory(enum nl80211_reg_initiator initiator)

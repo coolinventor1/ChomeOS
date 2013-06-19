@@ -444,6 +444,7 @@ static irqreturn_t s5m_rtc_alarm_irq(int irq, void *data)
 {
 	struct s5m_rtc_info *info = data;
 
+	dev_info(info->dev, "rtc wakealarm irq triggered\n");
 	rtc_update_irq(info->rtc_dev, 1, RTC_IRQF | RTC_AF);
 
 	return IRQ_HANDLED;

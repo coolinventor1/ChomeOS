@@ -395,6 +395,7 @@ static irqreturn_t max77686_rtc_alarm_irq(int irq, void *data)
 
 	dev_dbg(info->dev, "%s: irq(%d)\n", __func__, irq);
 
+	dev_info(info->dev, "rtc wakealarm irq triggered\n");
 	rtc_update_irq(info->rtc_dev, 1, RTC_IRQF | RTC_AF);
 
 	return IRQ_HANDLED;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAaH//4hw\u003d",
+        "filename": "drivers/cpufreq/exynos-cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-06-20T18:25:51Z",
+      "side": 1,
+      "message": "should we move assignment above pr_info and use policy-\u003emax in printk?\n\n  policy-\u003emax \u003d min(policy-\u003emax, cap_max)\n  pr_info(\"Capping CPU%d frequency to %d Mhz\\n\",\n             policy-\u003ecpu, policy-\u003emax / 1000);\n\nOr better yet should we pr_warn in the unlikely chance that somehow policy-\u003emax is in fact \u003c cap_max?",
+      "revId": "2ce6ac2bb07007cf8d395b1c90c79709c0a3b628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

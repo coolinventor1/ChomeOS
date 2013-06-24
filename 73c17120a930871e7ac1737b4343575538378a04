@@ -124,6 +124,24 @@
       "revId": "73c17120a930871e7ac1737b4343575538378a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAan///uA\u003d",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-06-24T20:18:28Z",
+      "side": 1,
+      "message": "I guess I need to be more careful.  :(\n\nHow about this answer: it does matter.  ...but the feature to just compile a single dtb is rarely used.  Usually people compile all dtbs \"make dtbs\" (which should really be PHONY, btw).\n\nIf you explicitly try to make \u0027exynos5250-snow.dtb\u0027 then it will always run this rule.  This rule will go into the \"arch/arm/boot\" Makefile which will then realize that all of its dependencies are current.\n\nSee \u003chttps://gerrit.chromium.org/gerrit/59822\u003e.  I\u0027ll post that upstream if it looks good.",
+      "parentUuid": "AAAAan///yM\u003d",
+      "revId": "73c17120a930871e7ac1737b4343575538378a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

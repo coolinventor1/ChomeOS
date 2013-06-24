@@ -16,6 +16,24 @@
       "revId": "73c17120a930871e7ac1737b4343575538378a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAan///1I\u003d",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-06-24T18:51:20Z",
+      "side": 1,
+      "message": "Let me check.  This is straight from upstream so we should probably take and then fix, but still good to understand...",
+      "parentUuid": "AAAAan///1w\u003d",
+      "revId": "73c17120a930871e7ac1737b4343575538378a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

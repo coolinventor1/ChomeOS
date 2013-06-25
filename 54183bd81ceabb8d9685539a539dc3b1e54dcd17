@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAbn///V0\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-06-25T14:56:01Z",
+      "side": 1,
+      "message": "While you\u0027re at it, can you correct the aligned min/maxes for v4l_bound_align_image here, since you\u0027re aligning to 16 now?",
+      "revId": "54183bd81ceabb8d9685539a539dc3b1e54dcd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -142,6 +142,8 @@ static int ps8622_send_config(struct ps8622_bridge *bridge)
 						  * revision '01' */
 	err |= ps8622_set(cl, 0x01, 0xcb, 0x05); /* DPCD40B, Initial Code minor
 						  * revision '05' */
+	err |= ps8622_set(cl, 0x01, 0xce, 0x04); /* DPCD40E, Pwr seq timings */
+	err |= ps8622_set(cl, 0x01, 0xcf, 0x81); /* DPCD40F, Pwr seq timings */
 	err |= ps8622_set(cl, 0x01, 0xa5, 0xa0); /* DPCD720, internal PWM */
 	err |= ps8622_set(cl, 0x01, 0xa7, bridge->bl->props.brightness);
 						 /* FFh for 100% brightness,
@@ -169,6 +171,20 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 	if (bridge->enabled)
 		return;
 
+	/*
+	 * LCD timing spec for power up. Part of this is enforced by the
+	 * PS8622 via DPCD registers 40E & 40F, while some is enforced below.
+	 * The parts enforced in this function are marked DNS in the table.
+	 * +--------------+-----------------------------+---------------------+
+	 * | TIME(MS)     | TRANSITION                  | PS8622 EQUIV        |
+	 * +--------------+-----------------------------+---------------------+
+	 * | 0 < t2 <= 50 | LCD_VCC -> VIDEO_SIGNAL	| T(3+4+5+6+7+8) (DNS)|
+	 * | 200 <= t5	  | VIDEO_SIGNAL -> LED_EN	| T9 + T10	      |
+	 * | 0 <= t9	  | LCD_BL_PWM -> LED_EN	| T10		      |
+	 * | 10 <= t8	  | VLED -> LCD_BL_PWM		| --		      |
+	 * +--------------+-----------------------------+---------------------+
+	 */
+
 	if (bridge->v12)
 		regulator_enable(bridge->v12);
 	if (bridge->bck_fet)
@@ -189,6 +205,9 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 	if (ret)
 		DRM_ERROR("Failed to send config to bridge (%d)\n", ret);
 
+	/* This delay waits for the PS8622 to properly sequence power up */
+	msleep(200);
+
 	bridge->enabled = true;
 }
 
@@ -197,18 +216,38 @@ static void ps8622_power_down(struct ps8622_bridge *bridge)
 	if (!bridge->enabled)
 		return;
 
-	bridge->enabled = false;
+	/*
+	 * LCD timing spec for power down. Part of this is enforced by the
+	 * PS8622 via DPCD registers 40E & 40F, while some is enforced below.
+	 * The parts enforced in this function are marked DNS in the table.
+	 * +--------------+-----------------------------+---------------+
+	 * | TIME(MS)     | TRANSITION                  | PS8622 EQUIV  |
+	 * +--------------+-----------------------------+---------------+
+	 * | 200 <= t6	  | !LED_EN -> !VIDEO_SIGNAL	| T11 + T12	|
+	 * | 0 < t3 <= 50 | !VIDEO_SIGNAL -> !LCD_VCC	| T13 (DNS)	|
+	 * | 400 <= t4	  | !LCD_VCC -> LCD_VCC		| T15 (DNS)	|
+	 * | 0 <= t10	  | !LED_EN -> !LCD_BL_PWM	| T11		|
+	 * | 10 <= t11	  | !LCD_BL_PWM -> !VLED	| --		|
+	 * +--------------+-----------------------------+---------------+
+	 */
 
-	if (gpio_is_valid(bridge->gpio_rst_n))
-		gpio_set_value(bridge->gpio_rst_n, 1);
+	bridge->enabled = false;
 
 	if (gpio_is_valid(bridge->gpio_slp_n))
 		gpio_set_value(bridge->gpio_slp_n, 0);
 
-	if (bridge->lcd_fet)
-		regulator_disable(bridge->lcd_fet);
+	/* This delay waits for the PS8622 to properly sequence power down */
+	msleep(210);
+
+	if (gpio_is_valid(bridge->gpio_rst_n))
+		gpio_set_value(bridge->gpio_rst_n, 1);
+
 	if (bridge->bck_fet)
 		regulator_disable(bridge->bck_fet);
+
+	if (bridge->lcd_fet)
+		regulator_disable(bridge->lcd_fet);
+
 	if (bridge->v12)
 		regulator_disable(bridge->v12);
 }

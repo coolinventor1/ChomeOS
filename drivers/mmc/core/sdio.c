@@ -1058,6 +1058,8 @@ int mmc_attach_sdio(struct mmc_host *host)
 	if (err)
 		return err;
 
+	pr_info("Bing: %s: %s: ocr=%#x\n", __func__, mmc_hostname(host), ocr);
+
 	mmc_attach_bus(host, &mmc_sdio_ops);
 	if (host->ocr_avail_sdio)
 		host->ocr_avail = host->ocr_avail_sdio;

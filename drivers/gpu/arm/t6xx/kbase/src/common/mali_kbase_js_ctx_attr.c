@@ -226,7 +226,7 @@ void kbasep_js_ctx_attr_runpool_retain_ctx(kbase_device *kbdev, kbase_context *k
 {
 	mali_bool runpool_state_changed;
 	int i;
-
+	kbase_context_integrity_check(kctx, "kbasep_js_ctx_attr_runpool_retain_ctx enter" );
 	/* Retain any existing attributes */
 	for (i = 0; i < KBASEP_JS_CTX_ATTR_COUNT; ++i) {
 		if (kbasep_js_ctx_attr_is_attr_on_ctx(kctx, (kbasep_js_ctx_attr) i) != MALI_FALSE) {
@@ -239,6 +239,7 @@ void kbasep_js_ctx_attr_runpool_retain_ctx(kbase_device *kbdev, kbase_context *k
 			CSTD_UNUSED(runpool_state_changed);
 		}
 	}
+	kbase_context_integrity_check(kctx, "kbasep_js_ctx_attr_runpool_retain_ctx exit" );
 }
 
 mali_bool kbasep_js_ctx_attr_runpool_release_ctx(kbase_device *kbdev, kbase_context *kctx)

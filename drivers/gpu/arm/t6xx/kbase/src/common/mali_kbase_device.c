@@ -314,6 +314,10 @@ void kbase_reg_write(kbase_device *kbdev, u16 offset, u32 value, kbase_context *
 	KBASE_DEBUG_ASSERT(kctx == NULL || kctx->as_nr != KBASEP_AS_NR_INVALID);
 	KBASE_DEBUG_PRINT_INFO(KBASE_CORE, "w: reg %04x val %08x", offset, value);
 	kbase_os_reg_write(kbdev, offset, value);
+
+	if ( kctx )
+		kbase_context_integrity_check(kctx, "kbase_reg_write" );
+
 	if (kctx && kctx->jctx.tb)
 		kbase_device_trace_register_access(kctx, REG_WRITE, offset, value);
 }
@@ -327,6 +331,10 @@ u32 kbase_reg_read(kbase_device *kbdev, u16 offset, kbase_context *kctx)
 	KBASE_DEBUG_ASSERT(kctx == NULL || kctx->as_nr != KBASEP_AS_NR_INVALID);
 	val = kbase_os_reg_read(kbdev, offset);
 	KBASE_DEBUG_PRINT_INFO(KBASE_CORE, "r: reg %04x val %08x", offset, val);
+
+	if ( kctx )
+		kbase_context_integrity_check(kctx, "kbase_reg_read" );
+
 	if (kctx && kctx->jctx.tb)
 		kbase_device_trace_register_access(kctx, REG_READ, offset, val);
 	return val;

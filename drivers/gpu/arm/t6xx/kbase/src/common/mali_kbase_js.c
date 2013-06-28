@@ -335,6 +335,8 @@ STATIC void assign_and_activate_kctx_addr_space(kbase_device *kbdev, kbase_conte
 	KBASE_DEBUG_ASSERT(kctx != NULL);
 	KBASE_DEBUG_ASSERT(current_as != NULL);
 
+	kbase_context_integrity_check(kctx,"assign_and_activate_kctx_addr_space enter");
+
 	js_devdata = &kbdev->js_data;
 	as_nr = current_as->number;
 
@@ -354,8 +356,9 @@ STATIC void assign_and_activate_kctx_addr_space(kbase_device *kbdev, kbase_conte
 	kbase_trace_mali_mmu_as_in_use(kctx->as_nr);
 #endif				/* CONFIG_MALI_GATOR_SUPPORT */
 	/* Activate this address space on the MMU */
+	kbase_context_integrity_check(kctx,"assign_and_activate_kctx_addr_space pre-mmu update");
 	kbase_mmu_update(kctx);
-
+	kbase_context_integrity_check(kctx,"assign_and_activate_kctx_addr_space post-mmu update");
 	/* Allow it to run jobs */
 	kbasep_js_set_submit_allowed(js_devdata, kctx);
 
@@ -365,7 +368,7 @@ STATIC void assign_and_activate_kctx_addr_space(kbase_device *kbdev, kbase_conte
 
 	/* Lastly, add the context to the policy's runpool - this really allows it to run jobs */
 	kbasep_js_policy_runpool_add_ctx(&js_devdata->policy, kctx);
-
+	kbase_context_integrity_check(kctx,"assign_and_activate_kctx_addr_space exit");
 }
 
 void kbasep_js_try_run_next_job_nolock(kbase_device *kbdev)
@@ -1120,6 +1123,9 @@ STATIC kbasep_js_release_result kbasep_js_runpool_release_ctx_internal(kbase_dev
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
 	KBASE_DEBUG_ASSERT(kctx != NULL);
+
+	kbase_context_integrity_check(kctx,"kbasep_js_runpool_release_ctx_internal enter");
+
 	js_kctx_info = &kctx->jctx.sched_info;
 	js_devdata = &kbdev->js_data;
 	js_policy = &kbdev->js_data.policy;
@@ -1239,7 +1245,7 @@ STATIC kbasep_js_release_result kbasep_js_runpool_release_ctx_internal(kbase_dev
 		spin_unlock_irqrestore(&js_devdata->runpool_irq.lock, flags);
 		mutex_unlock(&current_as->transaction_mutex);
 	}
-
+	kbase_context_integrity_check(kctx,"kbasep_js_runpool_release_ctx_internal exit");
 	return release_result;
 }
 
@@ -1251,6 +1257,9 @@ void kbasep_js_runpool_requeue_or_kill_ctx(kbase_device *kbdev, kbase_context *k
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
 	KBASE_DEBUG_ASSERT(kctx != NULL);
+
+	kbase_context_integrity_check(kctx,"kbasep_js_runpool_requeue_or_kill_ctx enter");
+
 	js_kctx_info = &kctx->jctx.sched_info;
 	js_policy = &kbdev->js_data.policy;
 	js_devdata = &kbdev->js_data;
@@ -1282,6 +1291,8 @@ void kbasep_js_runpool_requeue_or_kill_ctx(kbase_device *kbdev, kbase_context *k
 		/* In all cases where we had a pm active refcount, release it */
 		kbase_pm_context_idle(kbdev);
 	}
+
+	kbase_context_integrity_check(kctx,"kbasep_js_runpool_requeue_or_kill_ctx exit");
 }
 
 void kbasep_js_runpool_release_ctx_and_katom_retained_state(kbase_device *kbdev, kbase_context *kctx, kbasep_js_atom_retained_state *katom_retained_state)
@@ -1968,7 +1979,7 @@ void kbasep_js_job_done_slot_irq(kbase_jd_atom *katom, int slot_nr,
 
 	js_devdata = &kbdev->js_data;
 	js_policy = &kbdev->js_data.policy;
-
+	kbase_context_integrity_check( parent_ctx, "kbasep_js_job_done_slot_irq enter");
 	lockdep_assert_held(&js_devdata->runpool_irq.lock);
 
 	/*
@@ -2027,6 +2038,7 @@ void kbasep_js_job_done_slot_irq(kbase_jd_atom *katom, int slot_nr,
 		KBASE_TRACE_ADD_SLOT(kbdev, JS_JOB_DONE_RETRY_NEEDED, parent_ctx, katom, katom->jc, slot_nr);
 		kbasep_js_set_job_retry_submit_slot(katom, slot_nr);
 	}
+	kbase_context_integrity_check( parent_ctx, "kbasep_js_job_done_slot_irq exit");
 }
 
 void kbasep_js_suspend(kbase_device *kbdev)
@@ -2050,9 +2062,13 @@ void kbasep_js_suspend(kbase_device *kbdev)
 	for (i = BASE_MAX_NR_AS - 1; i >= 0; --i) {
 		kbasep_js_per_as_data *js_per_as_data = &js_devdata->runpool_irq.per_as_data[i];
 		kbase_context *kctx = js_per_as_data->kctx;
+
+
+
 		retained = retained << 1;
 
 		if (kctx) {
+			kbase_context_integrity_check(kctx,"kbasep_js_suspend retain");
 			++(js_per_as_data->as_busy_refcount);
 			retained |= 1u;
 			/* We can only cope with up to 1 privileged context - the
@@ -2072,6 +2088,8 @@ void kbasep_js_suspend(kbase_device *kbdev)
 		 ++i, retained = retained >> 1) {
 		kbasep_js_per_as_data *js_per_as_data = &js_devdata->runpool_irq.per_as_data[i];
 		kbase_context *kctx = js_per_as_data->kctx;
+
+		kbase_context_integrity_check(kctx,"kbasep_js_suspend de-ref");
 
 		if (retained & 1u)
 			kbasep_js_runpool_release_ctx(kbdev,kctx);

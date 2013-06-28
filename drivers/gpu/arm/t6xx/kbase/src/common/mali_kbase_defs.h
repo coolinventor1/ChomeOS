@@ -271,7 +271,16 @@ struct kbase_jd_atom {
 
 #define KBASE_JD_DEP_QUEUE_SIZE 256
 
+typedef struct kbase_integrity_block
+{
+	u32 blocks[2];
+}kbase_integrity_block;
+
+
+
 typedef struct kbase_jd_context {
+	kbase_integrity_block  start;
+
 	struct mutex lock;
 	kbasep_js_kctx_info sched_info;
 	kbase_jd_atom atoms[BASE_JD_ATOM_COUNT];
@@ -307,7 +316,9 @@ typedef struct kbase_jd_context {
 	struct workqueue_struct *job_done_wq;
 
 	spinlock_t tb_lock;
+	kbase_integrity_block  pre_tb;
 	u32 *tb;
+	kbase_integrity_block  post_tb;
 	size_t tb_wrap_offset;
 
 #ifdef CONFIG_KDS
@@ -316,6 +327,7 @@ typedef struct kbase_jd_context {
 #ifdef CONFIG_GPU_TRACEPOINTS
 	atomic_t work_id;
 #endif
+	kbase_integrity_block end;
 } kbase_jd_context;
 
 typedef struct kbase_jm_slot {
@@ -641,6 +653,7 @@ struct kbase_device {
 };
 
 struct kbase_context {
+	kbase_integrity_block  start;
 	kbase_device *kbdev;
 	phys_addr_t pgd;
 	struct list_head event_list;
@@ -659,7 +672,9 @@ struct kbase_context {
 	struct rb_root          reg_rbtree; /* Red-Black tree of GPU regions (live regions) */
 
 	kbase_os_context osctx;
+	kbase_integrity_block  pre_jctx;
 	kbase_jd_context jctx;
+	kbase_integrity_block  post_jctx;
 	kbasep_mem_usage usage;
 	atomic_t         nonmapped_pages;
 
@@ -695,6 +710,7 @@ struct kbase_context {
 #ifdef CONFIG_MALI_TRACE_TIMELINE
 	kbase_trace_kctx_timeline timeline;
 #endif
+	kbase_integrity_block  end;
 };
 
 typedef enum kbase_reg_access_type {

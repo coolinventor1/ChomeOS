@@ -432,4 +432,133 @@ void kbasep_trace_clear(kbase_device *kbdev);
 #endif
 /** PRIVATE - do not use directly. Use KBASE_TRACE_DUMP() instead */
 void kbasep_trace_dump(kbase_device *kbdev);
+
+static inline void kbase_integrity_init_block( kbase_integrity_block * block )
+{
+	block->blocks[0] = (u32)&block->blocks[0];
+	block->blocks[1] = (u32)&block->blocks[1];
+}
+
+static inline mali_bool kbase_integrity_check_block( kbase_integrity_block * block )
+{
+	return ( (block->blocks[0] != (u32)&block->blocks[0] ) || ( block->blocks[1] != (u32)&block->blocks[1] ) );
+}
+
+
+
+static inline void kbase_js_context_integrity_dump(kbase_jd_context * jctx, const char * msg)
+{
+	if ( kbase_integrity_check_block(&jctx->start) )
+	{
+		printk("on %s, jctx->start is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					 jctx->start.blocks[0], &jctx->start.blocks[0],
+																					 jctx->start.blocks[1], &jctx->start.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&jctx->pre_tb) )
+	{
+		printk("on %s, jctx->pre_tb is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					  jctx->pre_tb.blocks[0], &jctx->pre_tb.blocks[0],
+																					  jctx->pre_tb.blocks[1], &jctx->pre_tb.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&jctx->post_tb) )
+	{
+		printk("on %s, jctx->post_tb is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					   jctx->post_tb.blocks[0], &jctx->post_tb.blocks[0],
+																					   jctx->post_tb.blocks[1], &jctx->post_tb.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&jctx->end) )
+	{
+		printk("on %s, jctx->end is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																				   jctx->end.blocks[0], &jctx->end.blocks[0],
+																				   jctx->end.blocks[1], &jctx->end.blocks[1] );
+	}
+}
+
+
+static inline void kbase_context_integrity_dump(struct kbase_context*kctx, const char * msg)
+{
+	if ( kbase_integrity_check_block(&kctx->start) )
+	{
+		printk("on %s, kctx->start is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					 kctx->start.blocks[0], &kctx->start.blocks[0],
+																					 kctx->start.blocks[1], &kctx->start.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&kctx->pre_jctx) )
+	{
+		printk("on %s, kctx->pre_jctx is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					  kctx->pre_jctx.blocks[0], &kctx->pre_jctx.blocks[0],
+																					  kctx->pre_jctx.blocks[1], &kctx->pre_jctx.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&kctx->post_jctx) )
+	{
+		printk("on %s, kctx->post_jctx is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																					   kctx->post_jctx.blocks[0], &kctx->post_jctx.blocks[0],
+																					   kctx->post_jctx.blocks[1], &kctx->post_jctx.blocks[1] );
+	}
+	if ( kbase_integrity_check_block(&kctx->end) )
+	{
+		printk("on %s, kctx->end is corrupt blk0(%08x != %p), blk1(%08x != %p)\n", msg,
+																				   kctx->end.blocks[0], &kctx->end.blocks[0],
+																				   kctx->end.blocks[1], &kctx->end.blocks[1] );
+	}
+}
+
+static inline mali_bool kbase_js_context_integrity_check(kbase_jd_context * jctx, const char * msg, mali_bool bug_on )
+{
+
+	if ( kbase_integrity_check_block(&jctx->start) ||
+		 kbase_integrity_check_block(&jctx->pre_tb) ||
+	     kbase_integrity_check_block(&jctx->post_tb) ||
+	     kbase_integrity_check_block(&jctx->end) )
+	{
+		kbase_js_context_integrity_dump(jctx,msg);
+		BUG_ON(bug_on);
+		return MALI_TRUE;
+	}
+	return MALI_FALSE;
+}
+
+static inline void kbase_context_integrity_check(struct kbase_context * kctx, const char * msg)
+{
+	/* Some paths are unsafe to check, as the context may be destroyed */
+	if (!kctx)
+		return;
+
+	if ( kbase_integrity_check_block(&kctx->start) ||
+		 kbase_integrity_check_block(&kctx->pre_jctx) ||
+	     kbase_integrity_check_block(&kctx->post_jctx) ||
+	     kbase_integrity_check_block(&kctx->end) ||
+	     kbase_js_context_integrity_check(&kctx->jctx, msg, MALI_FALSE ) ) /*Don't BUG_ON yet we want to dump all the state*/
+	{
+		kbase_context_integrity_dump(kctx,msg);
+		BUG_ON(1);
+	}
+}
+
+static inline void kbase_js_context_integrity_init(kbase_jd_context * jctx)
+{
+	kbase_integrity_init_block(&jctx->start);
+	kbase_integrity_init_block(&jctx->pre_tb);
+	kbase_integrity_init_block(&jctx->post_tb);
+	kbase_integrity_init_block(&jctx->end);
+
+	kbase_js_context_integrity_check(jctx, "js ctx initialization", MALI_TRUE );
+}
+
+static inline void kbase_context_integrity_init(struct kbase_context*kctx)
+{
+
+	kbase_integrity_init_block(&kctx->start);
+	kbase_integrity_init_block(&kctx->pre_jctx);
+	kbase_integrity_init_block(&kctx->post_jctx);
+	kbase_integrity_init_block(&kctx->end);
+
+	kbase_js_context_integrity_init(&kctx->jctx);
+
+	kbase_context_integrity_check(kctx, "kbase ctx initialization" );
+
+
+}
+
+
 #endif

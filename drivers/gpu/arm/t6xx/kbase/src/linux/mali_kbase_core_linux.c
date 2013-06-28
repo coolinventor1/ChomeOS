@@ -297,12 +297,13 @@ mali_error kbase_external_buffer_lock(kbase_context *kctx, kbase_uk_ext_buff_kds
 
 static mali_error kbase_dispatch(kbase_context *kctx, void * const args, u32 args_size)
 {
+	char id_string[50];
 	struct kbase_device *kbdev;
 	uk_header *ukh = args;
 	u32 id;
 
 	KBASE_DEBUG_ASSERT(ukh != NULL);
-
+	kbase_context_integrity_check( kctx, "kbase_dispatch enter" );
 	kbdev = kctx->kbdev;
 	id = ukh->id;
 	ukh->ret = MALI_ERROR_NONE;	/* Be optimistic */
@@ -355,6 +356,9 @@ static mali_error kbase_dispatch(kbase_context *kctx, void * const args, u32 arg
 		}
 	}
 
+	snprintf(id_string, sizeof(id_string), "before switch(%d)", id );
+
+	kbase_context_integrity_check( kctx, id_string );
 	/* setup complete, perform normal operation */
 	switch (id) {
 	case KBASE_FUNC_TMEM_ALLOC:
@@ -735,12 +739,15 @@ static mali_error kbase_dispatch(kbase_context *kctx, void * const args, u32 arg
 		dev_err(kbdev->osdev.dev, "unknown ioctl %u", id);
 		goto out_bad;
 	}
-
+	snprintf(id_string, sizeof(id_string), "after switch(%d)", id );
+	kbase_context_integrity_check( kctx, id_string );
 	return MALI_ERROR_NONE;
 
  bad_size:
 	dev_err(kbdev->osdev.dev, "Wrong syscall size (%d) for %08x\n", args_size, id);
  out_bad:
+	snprintf(id_string, sizeof(id_string), "error id(%d)", id );
+	kbase_context_integrity_check( kctx, id_string );
 	return MALI_ERROR_FUNCTION_FAILED;
 }
 
@@ -828,6 +835,9 @@ static int kbase_release(struct inode *inode, struct file *filp)
 	kbasep_kctx_list_element *element, *tmp;
 	mali_bool found_element = MALI_FALSE;
 
+	kbase_context_integrity_check(kctx, "kbase_release enter");
+
+
 	mutex_lock(&kbdev->kctx_list_lock);
 	list_for_each_entry_safe(element, tmp, &kbdev->kctx_list, link) {
 		if (element->kctx == kctx) {
@@ -841,6 +851,7 @@ static int kbase_release(struct inode *inode, struct file *filp)
 		printk(KERN_WARNING KBASE_DRV_NAME "kctx not in kctx_list\n");
 
 	filp->private_data = NULL;
+
 	kbase_destroy_context(kctx);
 
 	dev_dbg(kbdev->osdev.dev, "deleted base context\n");
@@ -856,21 +867,29 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	u32 size = _IOC_SIZE(cmd);
 	kbase_context *kctx = filp->private_data;
 
+	kbase_context_integrity_check(kctx, "kbase_ioctl enter");
+
 	if (size > CALL_MAX_SIZE)
 		return -ENOTTY;
 
 	if (0 != copy_from_user(&msg, (void *)arg, size)) {
 		pr_err("failed to copy ioctl argument into kernel space\n");
+		kbase_context_integrity_check(kctx, "kbase_ioctl copy_from_user");
 		return -EFAULT;
 	}
 
 	if (MALI_ERROR_NONE != kbase_dispatch(kctx, &msg, size))
-		return -EFAULT;
-
-	if (0 != copy_to_user((void *)arg, &msg, size)) {
-		pr_err("failed to copy results of UK call back to user space\n");
+	{
+		kbase_context_integrity_check(kctx, "kbase_dispatch fail");
 		return -EFAULT;
 	}
+	if (0 != copy_to_user((void *)arg, &msg, size)) {
+		pr_err("failed to copy results of UK call back to user space\n");
+		kbase_context_integrity_check(kctx, "kbase_ioctl copy_to_user");
+		return -EFAULT;
+	}
+
+	kbase_context_integrity_check(kctx, "kbase_ioctl exit");
 	return 0;
 }
 
@@ -880,6 +899,8 @@ static ssize_t kbase_read(struct file *filp, char __user *buf, size_t count, lof
 	base_jd_event_v2 uevent;
 	int out_count = 0;
 
+	kbase_context_integrity_check(kctx, "kbase_read enter");
+
 	if (count < sizeof(uevent))
 		return -ENOBUFS;
 
@@ -888,37 +909,53 @@ static ssize_t kbase_read(struct file *filp, char __user *buf, size_t count, lof
 			if (out_count > 0)
 				goto out;
 
-			if (filp->f_flags & O_NONBLOCK)
+			if (filp->f_flags & O_NONBLOCK) {
+				kbase_context_integrity_check(kctx, "kbase_read EAGAIN");
 				return -EAGAIN;
+			}
 
-			if (wait_event_interruptible(kctx->osctx.event_queue, kbase_event_pending(kctx)))
+			if (wait_event_interruptible(kctx->osctx.event_queue, kbase_event_pending(kctx))) {
+				kbase_context_integrity_check(kctx, "kbase_read ERESTARTSYS");
 				return -ERESTARTSYS;
+			}
 		}
 		if (uevent.event_code == BASE_JD_EVENT_DRV_TERMINATED) {
-			if (out_count == 0)
+			if (out_count == 0) {
+				kbase_context_integrity_check(kctx, "kbase_read EPIPE");
 				return -EPIPE;
+			}
 			goto out;
 		}
 
-		if (copy_to_user(buf, &uevent, sizeof(uevent)))
+		if (copy_to_user(buf, &uevent, sizeof(uevent))) {
+			kbase_context_integrity_check(kctx, "kbase_read EFAULT");
 			return -EFAULT;
+		}
 
 		buf += sizeof(uevent);
 		out_count++;
 		count -= sizeof(uevent);
 	} while (count >= sizeof(uevent));
 
+
+
  out:
+	kbase_context_integrity_check(kctx, "kbase_read exit");
+
 	return out_count * sizeof(uevent);
 }
 
 static unsigned int kbase_poll(struct file *filp, poll_table *wait)
 {
 	kbase_context *kctx = filp->private_data;
+	kbase_context_integrity_check(kctx, "kbase_poll enter");
 
 	poll_wait(filp, &kctx->osctx.event_queue, wait);
-	if (kbase_event_pending(kctx))
+	if (kbase_event_pending(kctx)) {
+		kbase_context_integrity_check(kctx, "kbase_poll event");
 		return POLLIN | POLLRDNORM;
+	}
+	kbase_context_integrity_check(kctx, "kbase_poll exit");
 
 	return 0;
 }

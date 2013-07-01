@@ -18,12 +18,24 @@
 
 #define pr_fmt(fmt) "chromeos_arm: " fmt
 
+#include <linux/dmi.h>
 #include <linux/gpio.h>
-#include <linux/of.h>
+#include <linux/i2c/atmel_mxt_ts.h>
+#include <linux/i2c.h>
+#include <linux/interrupt.h>
+#include <linux/module.h>
 #include <linux/of_gpio.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 
 #include "../chromeos.h"
+
+#define ATMEL_TP_I2C_ADDR	0x4a
+//static struct i2c_board_info __initdata atmel_336s_device = {
+//	I2C_BOARD_INFO("atmel_mxt_ts", ATMEL_TP_I2C_ADDR),
+//	.platform_data = NULL,
+//	.flags		= I2C_CLIENT_WAKE,
+//};
 
 static int __devinit chromeos_arm_probe(struct platform_device *pdev)
 {
@@ -70,10 +82,23 @@ static struct platform_driver chromeos_arm_driver = {
 	},
 };
 
+//static int __init __find_i2c_adap(struct device *dev, void *data)
+//{
+//	const char *name = data;
+//	const char *prefix = "i2c-";
+//	struct i2c_adapter *adapter;
+//	if (strncmp(dev_name(dev), prefix, strlen(prefix)))
+//		return 0;
+//	adapter = to_i2c_adapter(dev);
+//	return !strncmp(adapter->name, name, strlen(name));
+//}
+
 static int __init chromeos_arm_init(void)
 {
 	struct device_node *fw_dn;
 	struct platform_device *pdev;
+//    struct device* dev;
+//    struct i2c_adapter* adapter;
 
 	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
 	if (!fw_dn)
@@ -83,6 +108,11 @@ static int __init chromeos_arm_init(void)
 	pdev->dev.of_node = fw_dn;
 
 	platform_driver_register(&chromeos_arm_driver);
+
+
+    //dev = bus_find_device(&i2c_bus_type, NULL, (void *)"i915 gmbus vga", __find_i2c_adap);
+    //adapter = to_i2c_adapter(dev);
+    //i2c_new_device(adapter, &atmel_336s_device);
 
 	return 0;
 }

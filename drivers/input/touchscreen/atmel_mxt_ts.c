@@ -22,6 +22,7 @@
 #include <linux/i2c/atmel_mxt_ts.h>
 #include <linux/input/mt.h>
 #include <linux/interrupt.h>
+#include <linux/kernel.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 
@@ -1033,6 +1034,7 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 	char *envp[] = {"ERROR=1", NULL};
 	int ret;
 
+    printk("TTT: yep");
 	if (mxt_in_bootloader(data)) {
 		/* bootloader state transition completion */
 		complete(&data->bl_completion);

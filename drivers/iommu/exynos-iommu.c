@@ -462,9 +462,15 @@ static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
 	if (is_sysmmu_active(data)) {
 		int i;
 		for (i = 0; i < data->nsfrs; i++) {
-			sysmmu_block(data->sfrbases[i]);
-			__sysmmu_tlb_invalidate_entry(data->sfrbases[i], iova);
-			sysmmu_unblock(data->sfrbases[i]);
+			if (sysmmu_block(data->sfrbases[i])) {
+				__sysmmu_tlb_invalidate_entry(
+						data->sfrbases[i], iova);
+				sysmmu_unblock(data->sfrbases[i]);
+			} else {
+				dev_err(dev,
+					"%s failed due to blocking timeout\n",
+					__func__);
+			}
 		}
 	} else {
 		dev_dbg(data->sysmmu,

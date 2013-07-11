@@ -16,6 +16,24 @@
       "revId": "90b07abb559d87fe5b298c518318817ca5eaa18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcH//57w\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/mali_kbase_debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-11T14:29:21Z",
+      "side": 1,
+      "message": "No.  It should be fine the way it is.  The spaces are now colons \u0027:\u0027  There are 4 cases:\n\n#if TRACE \u003d\u003d 0 \u0026\u0026 FUNCTION \u003d\u003d 0\n  \u003d\u003e \"Mali\u003cASSERT\u003e:  \"\n\n#if TRACE \u003d\u003d 1 \u0026\u0026 FUNCTION \u003d\u003d 0\n  \u003d\u003e \"Mali\u003cASSERT\u003e: thisfile.c:123: \"\n\n#if TRACE \u003d\u003d 0 \u0026\u0026 FUNCTION \u003d\u003d 1\n  \u003d\u003e \"Mali\u003cASSERT\u003e: function_name \"\n\n#if TRACE \u003d\u003d 1 \u0026\u0026 FUNCTION \u003d\u003d 1\n  \u003d\u003e \"Mali\u003cASSERT\u003e: thisfile.c:123:function_name \"\n\nI think it is pretty clear in all cases, and easy to programatically parse.",
+      "parentUuid": "AAAAcH//6GI\u003d",
+      "revId": "90b07abb559d87fe5b298c518318817ca5eaa18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

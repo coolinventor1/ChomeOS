@@ -28,6 +28,7 @@ struct s5p_mfc_hw_ops {
 	void (*release_dev_context_buffer)(struct s5p_mfc_dev *dev);
 	void (*dec_calc_dpb_size)(struct s5p_mfc_ctx *ctx);
 	void (*enc_calc_src_size)(struct s5p_mfc_ctx *ctx);
+	void (*enc_calc_dst_size)(struct s5p_mfc_ctx *ctx);
 	int (*set_dec_stream_buffer)(struct s5p_mfc_ctx *ctx,
 			int buf_addr, unsigned int start_num_byte,
 			unsigned int buf_size);

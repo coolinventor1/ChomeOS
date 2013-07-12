@@ -16,6 +16,24 @@
       "revId": "32966d64bf6135469a7020fc566980fdcd550dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcH//4JA\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-07-12T20:42:17Z",
+      "side": 1,
+      "message": "I think you (as usual) are right. But it sounds like a separate fix/patch to address a related but different problem.\n\nMy concern is fixing last_detect_state issues will be more invasive and riskier than just this fix by itself. But I won\u0027t know until I try. Filed http://crbug.com/259943 to track this.\n\nFor this patch, we just need to quantify how often the issue you raise causes problems for users. e.g. how many crash/feedback reports we get with \"SD card not working after suspend/resume\" in R29. I\u0027m pretty sure it\u0027s going to be significantly fewer than people hitting the mmc_rescan hung task panic (5-10% of crash reports). And I hope the work around is as simple as eject/reinsert the SD card. Might not get that lucky though.\n\nSecondly, even if this is NOT a problem in practice: (1) a separate patch to remove last_detect_state sounds like a good idea. (2) We might decide anyway to not include this patch into next R28 stable release. (3) We need to fix the issue you raise as a separate patch for R30 (ToT) and R29 as well.",
+      "parentUuid": "AAAAcH//49g\u003d",
+      "revId": "32966d64bf6135469a7020fc566980fdcd550dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

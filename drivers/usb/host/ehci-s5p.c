@@ -13,11 +13,15 @@
  */
 
 #include <linux/clk.h>
+#include <linux/io.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_gpio.h>
+#include <mach/regs-pmu.h>
+#include <mach/regs-usb-phy.h>
 #include <plat/ehci.h>
 #include <plat/usb-phy.h>
+#include <plat/regs-usb3-exynos-drd-phy.h>
 
 #define EHCI_INSNREG00(base)			(base + 0x90)
 #define EHCI_INSNREG00_ENA_INCR16		(0x1 << 25)
@@ -34,6 +38,36 @@ struct s5p_ehci_hcd {
 	struct clk *clk;
 	int vbus_gpio;
 };
+
+static int hsic_phy_reset_cnt;
+
+static int s5p_hub_control(
+	struct usb_hcd	*hcd,
+	u16		typeReq,
+	u16		wValue,
+	u16		wIndex,
+	char		*buf,
+	u16		wLength
+)
+{
+	u32 hsic_ctrl;
+	hsic_phy_reset_cnt++;
+	if (typeReq == SetPortFeature && wValue == USB_PORT_FEAT_RESET &&
+	    wIndex == 2 && (hsic_phy_reset_cnt & 0x1)) {
+		hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL1);
+		hsic_ctrl |= HSIC_CTRL_PHYSWRST;
+		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+		udelay(10);
+		hsic_ctrl &= ~(HSIC_CTRL_PHYSWRST);
+		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+		udelay(200);
+		printk(KERN_INFO "%s:%d resetting HSIC phy DONE\n",
+		       __func__, __LINE__);
+	}
+	return ehci_hub_control(hcd, typeReq, wValue, wIndex, buf, wLength);
+}
 
 static const struct hc_driver s5p_ehci_hc_driver = {
 	.description		= hcd_name,
@@ -56,7 +90,7 @@ static const struct hc_driver s5p_ehci_hc_driver = {
 	.endpoint_reset		= ehci_endpoint_reset,
 
 	.hub_status_data	= ehci_hub_status_data,
-	.hub_control		= ehci_hub_control,
+	.hub_control		= s5p_hub_control,
 	.bus_suspend		= ehci_bus_suspend,
 	.bus_resume		= ehci_bus_resume,
 

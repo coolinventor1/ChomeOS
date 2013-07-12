@@ -293,6 +293,14 @@ static void s5p_mfc_dec_calc_dpb_size_v6(struct s5p_mfc_ctx *ctx)
 	}
 }
 
+static void s5p_mfc_enc_calc_dst_size_v6(struct s5p_mfc_ctx *ctx)
+{
+	unsigned int yuv_size;
+	yuv_size = ALIGN((ctx->luma_size + ctx->chroma_size),512);
+	ctx->enc_dst_buf_size = (yuv_size > MAX_CPB_SIZE_V6) ?
+				MAX_CPB_SIZE_V6:yuv_size;
+}
+
 static void s5p_mfc_enc_calc_src_size_v6(struct s5p_mfc_ctx *ctx)
 {
 	unsigned int mb_width, mb_height;
@@ -1885,6 +1893,7 @@ static struct s5p_mfc_hw_ops s5p_mfc_ops_v6 = {
 		s5p_mfc_release_dev_context_buffer_v6,
 	.dec_calc_dpb_size = s5p_mfc_dec_calc_dpb_size_v6,
 	.enc_calc_src_size = s5p_mfc_enc_calc_src_size_v6,
+	.enc_calc_dst_size = s5p_mfc_enc_calc_dst_size_v6,
 	.set_dec_stream_buffer = s5p_mfc_set_dec_stream_buffer_v6,
 	.set_dec_frame_buffer = s5p_mfc_set_dec_frame_buffer_v6,
 	.set_enc_stream_buffer = s5p_mfc_set_enc_stream_buffer_v6,

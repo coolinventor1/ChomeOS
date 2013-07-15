@@ -48,6 +48,13 @@ enum dp_link_bw {
 	BW_NULL = 0x00
 };
 
+enum downstream_type {
+	DOWNSTREAM_UNKNOWN,
+	DOWNSTREAM_DP,
+	DOWNSTREAM_VGA,
+	DOWNSTREAM_HDMI,
+};
+
 struct anx7808_data {
 	int pd_gpio;
 	int reset_gpio;
@@ -65,6 +72,7 @@ struct anx7808_data {
 	struct workqueue_struct *wq;
 	enum dp_link_bw dp_manual_bw;
 	int dp_manual_bw_changed;
+	enum downstream_type ds_type;
 };
 
 static struct i2c_client *anx7808_addr_to_client(struct anx7808_data *anx7808,
@@ -637,6 +645,42 @@ static int anx7808_check_polling_err(struct anx7808_data *anx7808)
 	return 0;
 }
 
+static int anx7808_get_cable_type(struct anx7808_data *anx7808)
+{
+	int err, j;
+	uint8_t ds_present, scratch;
+	uint8_t hdmi_enable = 1;
+
+	err = anx7808_aux_dpcd_read(anx7808, DOWNSTREAMPORT_PRESENT , 1,
+				    &ds_present);
+	if (err)
+		return err;
+
+	for (j = 0; j < 0x0c; j++)
+		anx7808_aux_dpcd_read(anx7808, j, 1, &scratch);
+
+	switch (ds_present & DOWNSTREAMPORT_TYPE) {
+	case DOWNSTREAMPORT_DP:
+		anx7808->ds_type = DOWNSTREAM_DP;
+		break;
+	case DOWNSTREAMPORT_HDMI:
+		anx7808->ds_type = DOWNSTREAM_HDMI;
+		break;
+	case DOWNSTREAMPORT_VGA:
+		anx7808->ds_type = DOWNSTREAM_VGA;
+		break;
+	default:
+		anx7808->ds_type = DOWNSTREAM_UNKNOWN;
+		break;
+	}
+	DRM_INFO("Downstream dongle type: %02x", anx7808->ds_type);
+
+	if (anx7808->ds_type == DOWNSTREAM_HDMI)
+		anx7808_aux_dpcd_write(anx7808, US_COMM_5, 1, &hdmi_enable);
+
+	return 0;
+}
+
 static void anx7808_play_video(struct work_struct *work)
 {
 	struct delayed_work *dw =
@@ -661,6 +705,8 @@ static void anx7808_play_video(struct work_struct *work)
 
 		switch (state) {
 		case STATE_CABLE_DETECTED:
+			if (anx7808_get_cable_type(anx7808))
+				break;
 			if (anx7808_detect_dp_hotplug(anx7808))
 				break;
 			anx7808_set_hpd(anx7808, 1);

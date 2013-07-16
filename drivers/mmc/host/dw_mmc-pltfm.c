@@ -139,12 +139,39 @@ static int dw_mci_pltfm_resume(struct device *dev)
 
 	return 0;
 }
+/**
+ * dw_mci_exynos_resume_noirq - Exynos-specific resume code
+ *
+ * We have seen cases (at least on the exynos5420) where turning off the INT
+ * power rail during suspend will leave the WAKEUP_INT bit in the CLKSEL
+ * register asserted.  This bit is 1 to indicate that it fired and we can
+ * clear it by writing a 1 back.  Clear it to prevent interrupts from going off
+ * constantly.
+ */
+
+static int dw_mci_pltfm_resume_noirq(struct device *dev)
+{
+	u32 clksel;
+	struct dw_mci *host = dev_get_drvdata(dev);
+
+	clksel = mci_readl(host, CLKSEL);
+	if (clksel & SDMMC_CLKSEL_WAKEUP_INT) {
+		mci_writel(host, CLKSEL, clksel);
+		dev_info(dev, "%s:%d WAKEUP_INT set\n", __func__, __LINE__);
+	}
+
+	return 0;
+}
 #else
 #define dw_mci_pltfm_suspend	NULL
 #define dw_mci_pltfm_resume	NULL
 #endif /* CONFIG_PM_SLEEP */
 
-static SIMPLE_DEV_PM_OPS(dw_mci_pltfm_pmops, dw_mci_pltfm_suspend, dw_mci_pltfm_resume);
+static const struct dev_pm_ops dw_mci_pltfm_pmops = {
+	.resume = dw_mci_pltfm_resume,
+	.resume_noirq = dw_mci_pltfm_resume_noirq,
+	.suspend = dw_mci_pltfm_suspend,
+};
 
 static struct platform_driver dw_mci_pltfm_driver = {
 	.remove		= __exit_p(dw_mci_pltfm_remove),

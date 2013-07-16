@@ -158,6 +158,7 @@
 					SDMMC_CLKSEL_CCLK_DIVIDER(z))
 #define SDMMC_CLKSEL_GET_DIVRATIO(x)	((((x) >> 24) & 0x7) + 1)
 #define SDMMC_CLKSEL_GET_SELCLK_DRV(x)	(((x) >> 16) & 0x7)
+#define SDMMC_CLKSEL_WAKEUP_INT BIT(11)
 
 /* Register access macros */
 #define mci_readl(dev, reg)			\

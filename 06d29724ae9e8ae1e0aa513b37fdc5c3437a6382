@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcX//8AA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-07-16T22:52:57Z",
+      "side": 1,
+      "message": "Remnants of testing.  Not necessary.",
+      "parentUuid": "AAAAcX//9eA\u003d",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcX//9Ps\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-07-16T14:13:54Z",
       "side": 1,
       "message": "Probably worth printing a warning here",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//7/8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-07-16T22:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcX//9Ps\u003d",
       "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcX//7/0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-07-16T22:52:57Z",
+      "side": 1,
+      "message": "Okay, that\u0027s cleaner.",
+      "parentUuid": "AAAAcX//9Po\u003d",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcX//9P0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -81,6 +135,24 @@
       "writtenOn": "2013-07-16T14:13:54Z",
       "side": 1,
       "message": "Is this call still needed?",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//7/s\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-07-16T22:52:57Z",
+      "side": 1,
+      "message": "Yes.  Otherwise when the user plugs an HDMI dongle in, but not a monitor, we will issue an HPD to the AP.   AP will then start reading DDC, which will time out.",
+      "parentUuid": "AAAAcX//9P0\u003d",
       "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

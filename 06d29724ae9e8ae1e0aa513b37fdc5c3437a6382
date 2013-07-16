@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcX//9eA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-07-16T04:00:54Z",
+      "side": 1,
+      "message": "Is that needed? The result is ignored. Probably also needs error testing",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//9eE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-07-16T04:00:54Z",
+      "side": 1,
+      "message": "Needs error checking",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

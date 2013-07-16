@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAcX//9Ps\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-16T14:13:54Z",
+      "side": 1,
+      "message": "Probably worth printing a warning here",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcX//9eE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -30,6 +47,40 @@
       "writtenOn": "2013-07-16T04:00:54Z",
       "side": 1,
       "message": "Needs error checking",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//9Po\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-16T14:13:54Z",
+      "side": 1,
+      "message": "Does this really belong here? From the name of the function, I\u0027d expect it to just return the cable type, not write to some register if HDMI. At the very least it should have a comment.",
+      "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//9P0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-16T14:13:54Z",
+      "side": 1,
+      "message": "Is this call still needed?",
       "revId": "06d29724ae9e8ae1e0aa513b37fdc5c3437a6382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "3d3215e16a08230774a7924b764bb84ddfc3b63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//6w8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-07-17T18:47:18Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "AAAAcX//7mQ\u003d",
+      "revId": "3d3215e16a08230774a7924b764bb84ddfc3b63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

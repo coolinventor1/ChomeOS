@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcX//7F4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-17T16:13:39Z",
+      "side": 1,
+      "message": "Ok, let\u0027s file a bug to track this.",
+      "parentUuid": "AAAAcX//7Gc\u003d",
+      "revId": "64997b2755a39fbcc68704b92b63637603067207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcX//7Mg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "HDMI and VGA are different dongles, so they will trigger the check above.  Unplugging one will cause an error reading AUX channel.",
       "parentUuid": "AAAAcX//7Mg\u003d",
+      "revId": "64997b2755a39fbcc68704b92b63637603067207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//7Fs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-17T16:13:39Z",
+      "side": 1,
+      "message": "ok, thanks for the explanation",
+      "parentUuid": "AAAAcX//7MA\u003d",
       "revId": "64997b2755a39fbcc68704b92b63637603067207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

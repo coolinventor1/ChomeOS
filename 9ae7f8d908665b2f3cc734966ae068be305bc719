@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcX//37w\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-07-19T17:41:25Z",
+      "side": 1,
+      "message": "You\u0027re exposing the firmware-specific register value (the *_V6 #defines) here.  That\u0027s bad -- it should be specific to s5p_mfc_opr_v6.c and should not be exposed here in the generic encoder code.",
+      "revId": "9ae7f8d908665b2f3cc734966ae068be305bc719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//38M\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-07-19T17:41:25Z",
+      "side": 1,
+      "message": "(See above)",
+      "revId": "9ae7f8d908665b2f3cc734966ae068be305bc719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//37E\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-07-19T17:41:25Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "9ae7f8d908665b2f3cc734966ae068be305bc719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//36c\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-07-19T17:41:25Z",
+      "side": 1,
+      "message": "All this business is not thread-safe in the kernel.  This function is called eventually from the interrupt handler, and reads p-\u003eruntime_param_change potentially at the same time that the userspace process is calling the ioctl()s that change it.  Please fix.",
+      "revId": "9ae7f8d908665b2f3cc734966ae068be305bc719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

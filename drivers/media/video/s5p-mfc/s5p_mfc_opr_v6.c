@@ -1252,6 +1252,26 @@ static int s5p_mfc_h264_set_aso_slice_order_v6(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
+static void s5p_mfc_set_runtime_params(struct s5p_mfc_ctx *ctx)
+{
+	struct s5p_mfc_dev *dev = ctx->dev;
+	unsigned int reg = 0;
+
+	spin_lock(&dev->ioctllock);
+	if(ctx->force_frame_type){
+		/* I-Frame insertion */
+		reg = READL(S5P_FIMV_E_FRAME_INSERTION_V6);
+		reg &= ~(0x3);
+		reg |= ctx->force_frame_type & 0x3;
+		WRITEL(reg, S5P_FIMV_E_FRAME_INSERTION_V6);
+		if(ctx->force_frame_type > 3)
+			ctx->force_frame_type = 0;
+		else
+			ctx->force_frame_type = 4;
+	}
+	spin_unlock(&dev->ioctllock);
+}
+
 /* Encode a single frame */
 static int s5p_mfc_encode_one_frame_v6(struct s5p_mfc_ctx *ctx)
 {
@@ -1265,6 +1285,7 @@ static int s5p_mfc_encode_one_frame_v6(struct s5p_mfc_ctx *ctx)
 		s5p_mfc_h264_set_aso_slice_order_v6(ctx);
 
 	s5p_mfc_set_slice_mode(ctx);
+	s5p_mfc_set_runtime_params(ctx);
 
 	WRITEL(ctx->inst_no, S5P_FIMV_INSTANCE_ID_V6);
 	s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,

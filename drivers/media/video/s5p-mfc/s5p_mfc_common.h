@@ -271,6 +271,7 @@ struct s5p_mfc_priv_buf {
  * @irqlock:		lock for operations on videobuf2 queues
  * @condlock:		lock for changing/checking if a context is ready to be
  *			processed
+ * @ioctllock:		lock for changing runtime paramters through ioctls
  * @mfc_mutex:		lock for video_device
  * @int_cond:		variable used by the waitqueue
  * @int_type:		type of last interrupt
@@ -312,6 +313,8 @@ struct s5p_mfc_dev {
 	spinlock_t irqlock;	/* lock when operating on videobuf2 queues */
 	spinlock_t condlock;	/* lock when changing/checking if a context is
 					ready to be processed */
+	spinlock_t ioctllock;	/* lock when changing runtime paramters through
+					ioctls */
 	struct mutex mfc_mutex; /* video_device lock */
 	int int_cond;
 	int int_type;

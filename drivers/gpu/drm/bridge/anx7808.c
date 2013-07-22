@@ -233,23 +233,30 @@ static int anx7808_chip_located(struct anx7808_data *anx7808)
 static int anx7808_aux_wait(struct anx7808_data *anx7808)
 {
 	int err;
-	uint8_t status;
+	uint8_t ctrl2, status;
 	unsigned long start = jiffies;
 
 	while ((jiffies - start) <= msecs_to_jiffies(AUX_WAIT_MS)) {
+		usleep_range(100, 200);
+
+		err = anx7808_read_reg(anx7808, SP_TX_AUX_CTRL_REG2, &ctrl2);
+		if (err)
+			return err;
+		if (ctrl2 & AUX_OP_EN)
+			continue;
+
 		err = anx7808_read_reg(anx7808, SP_TX_AUX_STATUS, &status);
 		if (err)
 			return err;
-		if (!(status & AUX_BUSY))
-			break;
-		usleep_range(100, 200);
+		if (status & AUX_BUSY)
+			continue;
+
+		return 0;
 	}
 
-	if (status) {
-		DRM_ERROR("Failed to read AUX channel: 0x%02x\n", status);
-		return -EIO;
-	}
-	return 0;
+	DRM_ERROR("Failed to read AUX channel: ctrl2: 0x%02x status: 0x%02x\n",
+		  ctrl2, status);
+	return -EIO;
 }
 
 static int anx7808_aux_read(struct anx7808_data *anx7808, uint32_t addr,

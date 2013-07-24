@@ -383,6 +383,18 @@ static int exynos5_usb_phy20_init(struct platform_device *pdev)
 	hostphy_ctrl0 &= ~(HOST_CTRL0_COMMONON_N);
 	otgphy_sys |= (OTG_SYS_COMMON_ON);
 
+	/* host PHY fine tuning */
+	if (pdev->dev.of_node) {
+		struct device_node *usbphy;
+		u32 hostphy_tune0;
+
+		usbphy = of_find_compatible_node(pdev->dev.of_node, NULL,
+						 "samsung,exynos-usbphy");
+		if (usbphy &&
+		    !of_property_read_u32(usbphy, "tuning", &hostphy_tune0))
+			writel(hostphy_tune0, EXYNOS5_PHY_HOST_TUNE0);
+	}
+
 	/* otg phy reset */
 	otgphy_sys &= ~(OTG_SYS_FORCE_SUSPEND | OTG_SYS_SIDDQ_UOTG
 						| OTG_SYS_FORCE_SLEEP);

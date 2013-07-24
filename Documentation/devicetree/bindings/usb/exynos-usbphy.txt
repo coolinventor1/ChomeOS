@@ -14,6 +14,7 @@ Optional properties:
     reference clock (which is noisier) when in runtime suspend.
     If this GPIO isn't specified we'll stay with the internal reference clock
     always.
+  - tuning: USB PHY tuning register value (pre-emphasis, levels, ...)
 
 Example (including containing node):
 	xhci {
@@ -25,5 +26,12 @@ Example (including containing node):
 		phy {
 			compatible = "samsung,exynos-usbphy";
 			clock-enable-gpio = <&gpy1 1 1 0 3>;
+		};
+	};
+	ehci {
+		compatible = "samsung,exynos-ehci";
+		phy {
+			compatible = "samsung,exynos-usbphy";
+			tuning = <0x01323373>;
 		};
 	};

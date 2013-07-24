@@ -83,6 +83,13 @@
 		status = "disabled";
 	};
 
+	ehci {
+		phy {
+			compatible = "samsung,exynos-usbphy";
+			tuning = <0x01323373>;
+		};
+	};
+
 	i2c@12C90000 {
 		samsung,i2c-sda-delay = <100>;
 		samsung,i2c-max-bus-freq = <400000>;

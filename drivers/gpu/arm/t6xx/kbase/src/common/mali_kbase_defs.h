@@ -638,6 +638,10 @@ struct kbase_device {
 #ifdef CONFIG_MALI_TRACE_TIMELINE
 	kbase_trace_kbdev_timeline timeline;
 #endif
+	spinlock_t dump_lock;
+	atomic_t contexts_created;
+	atomic_t contexts_destroyed;
+	atomic_t contexts_destroy_inprogress;
 };
 
 struct kbase_context {
@@ -695,6 +699,9 @@ struct kbase_context {
 #ifdef CONFIG_MALI_TRACE_TIMELINE
 	kbase_trace_kctx_timeline timeline;
 #endif
+	/* Debug context creation time*/
+	struct timeval creation_time;
+	atomic_t       termination_in_progress;
 };
 
 typedef enum kbase_reg_access_type {

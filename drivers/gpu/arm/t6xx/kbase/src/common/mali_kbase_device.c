@@ -19,7 +19,7 @@
  * @file mali_kbase_device.c
  * Base kernel device APIs
  */
-
+#include <linux/kernel.h>
 #include <linux/debugfs.h>
 #include <linux/seq_file.h>
 
@@ -167,6 +167,11 @@ mali_error kbase_device_init(kbase_device * const kbdev)
 
 	mutex_init(&kbdev->cacheclean_lock);
 	atomic_set(&kbdev->keep_gpu_powered_count, 0);
+	atomic_set(&kbdev->contexts_created, 0);
+	atomic_set(&kbdev->contexts_destroyed, 0);
+	atomic_set(&kbdev->contexts_destroy_inprogress, 0);
+
+	spin_lock_init(&kbdev->dump_lock);
 
 #ifdef CONFIG_MALI_TRACE_TIMELINE
 	for (i = 0; i < BASE_JM_SUBMIT_SLOTS; ++i)
@@ -267,10 +272,146 @@ void kbase_device_trace_buffer_uninstall(kbase_context *kctx)
 	spin_unlock_irqrestore(&kctx->jctx.tb_lock, flags);
 }
 
+static void kbase_kbdev_dump_state(struct kbase_device *kbdev)
+{
+	int i = 0;
+	pr_err("kbdev dump:\n created %d, destroyed %d, inprogress %d\n",
+			atomic_read(&kbdev->contexts_created),
+			atomic_read(&kbdev->contexts_destroyed),
+			atomic_read(&kbdev->contexts_destroy_inprogress));
+
+	/* Only dumping 3 slots the others are not used */
+	for (i = 0 ; i < 3 ; i++) {
+		int s;
+		pr_err("jm_slot[%d]:\nsubmitted_nr %d, head %d",
+				i, kbdev->jm_slots[i].submitted_nr,
+				kbdev->jm_slots[i].submitted_head);
+
+		for (s = 0; s < BASE_JM_SUBMIT_SLOTS ; s++) {
+			if (kbdev->jm_slots[i].submitted[s]) {
+				pr_err("katom %d: %p, ",
+				s, kbdev->jm_slots[i].submitted[s]);
+			}
+		}
+	}
+	pr_err("osdev:\nreg_start %016llx, reg_size %ull, devname %s",
+	kbdev->osdev.reg_start, kbdev->osdev.reg_size, kbdev->osdev.devname);
+}
+
+static void kbase_kctx_dump_state(struct kbase_context *kctx)
+{
+	unsigned long flags;
+	struct timeval now;
+	kbase_jd_context *jctx = &kctx->jctx;
+	kbasep_js_kctx_info *sched_info = &jctx->sched_info;
+	kbasep_js_policy_cfs_ctx *cfs = &sched_info->runpool.policy_ctx.cfs;
+	void *start = &jctx->atoms[0], *end = &jctx->atoms[255];
+	int i;
+
+	spin_lock_irqsave(&kctx->kbdev->dump_lock, flags);
+
+	do_gettimeofday(&now);
+	pr_err("---------------Begin kbase kctx dump-------------------\n");
+	pr_err("Errored kbase ctx %p state:\n", kctx);
+
+	pr_err("Created %d.%.6d, Now %d.%.6d,\nterm %d",
+	(int)kctx->creation_time.tv_sec, (int)kctx->creation_time.tv_usec,
+	(int)now.tv_sec, (int)now.tv_usec,
+	atomic_read(&kctx->termination_in_progress));
+
+	pr_err("jctx:\{%p-%p}, %d, %p tb %p,tbwo %d\nkatoms:\n",
+	start, end, jctx->job_nr, jctx->job_done_wq, jctx->tb,
+	jctx->tb_wrap_offset);
+
+	for (i = 0; i < BASE_JD_ATOM_COUNT; i++) {
+		struct kbase_jd_atom *katom = &jctx->atoms[i];
+		pr_err("%d,%p,%p,{%p,%p},%x,%d,%x,%d,%d,%d,%016llx,%d,%d,%x,%016llx\n",
+		i, katom, katom->kctx, katom->dep_atom[0], katom->dep_atom[1],
+		katom->core_req, katom->status, katom->event_code,
+		katom->nice_prio, katom->nr_extres, katom->device_nr,
+		katom->affinity,
+#ifdef CONFIG_KDS
+		katom->kds_dep_satisfied,
+#else
+		0,
+#endif
+		katom->slot_nr, katom->atom_flags, katom->jc);
+	}
+
+	pr_err("sched_info:\ninit_status %d, ctx: %d, %d, %x\n",
+	sched_info->init_status, sched_info->ctx.is_dying,
+	sched_info->ctx.is_scheduled, sched_info->ctx.flags);
+
+	pr_err("nr_jobs %d, ctx_attr_ref_count[%d,%d,%d,%d]",
+	sched_info->ctx.nr_jobs,
+	sched_info->ctx.ctx_attr_ref_count[KBASEP_JS_CTX_ATTR_NSS],
+	sched_info->ctx.ctx_attr_ref_count[KBASEP_JS_CTX_ATTR_COMPUTE],
+	sched_info->ctx.ctx_attr_ref_count[KBASEP_JS_CTX_ATTR_NON_COMPUTE],
+	sched_info->ctx.ctx_attr_ref_count[KBASEP_JS_CTX_ATTR_COMPUTE_ALL_CORES]);
+
+	pr_err("cfs:\n%llu, %d, %d, %d, %d, %d\nkbdev info:\n",
+	(unsigned long long)cfs->runtime_us,
+	cfs->process_rt_policy, cfs->process_priority,
+	cfs->bag_priority, cfs->bag_total_priority,
+	cfs->bag_total_nr_atoms);
+
+	kbase_kbdev_dump_state(kctx->kbdev);
+	pr_err("---------------End kbase state dump-------------------\n");
+
+	spin_unlock_irqrestore(&kctx->kbdev->dump_lock, flags);
+}
+
+void kbase_device_context_integrity_check(kbase_context *kctx, const char *msg, ...)
+{
+	unsigned long flags;
+	unsigned long tb;
+	u32 wrap_offset;
+
+	/* early out when no context */
+	if (!kctx)
+		return;
+
+	spin_lock_irqsave(&kctx->jctx.tb_lock, flags);
+	tb = (unsigned long)kctx->jctx.tb;
+	wrap_offset = kctx->jctx.tb_wrap_offset;
+	spin_unlock_irqrestore(&kctx->jctx.tb_lock, flags);
+
+	/* if pointer set and not valid for vmalloc or wrap not set, then
+	 * print msg and BUG. */
+	if (tb && ((tb & (PAGE_SIZE - 1)) || !wrap_offset)) {
+		struct va_format vformat;
+		va_list args;
+
+		va_start(args, msg);
+
+		vformat.fmt = msg;
+		vformat.va = &args;
+
+		pr_err("%pV\n", &vformat);
+
+		va_end(args);
+		kbase_kctx_dump_state(kctx);
+		BUG();
+	}
+}
+
 void kbase_device_trace_register_access(kbase_context *kctx, kbase_reg_access_type type, u16 reg_offset, u32 reg_value)
 {
 	unsigned long flags;
+	unsigned long jctx_tb;
+
 	spin_lock_irqsave(&kctx->jctx.tb_lock, flags);
+
+	/* if pointer set and not valid for vmalloc or wrap not set, then
+	 * print msg and BUG. */
+	jctx_tb = (unsigned long)kctx->jctx.tb;
+	if (kctx->jctx.tb &&
+			(((unsigned long)kctx->jctx.tb & (PAGE_SIZE - 1)) ||
+			!kctx->jctx.tb_wrap_offset)) {
+		pr_err("Invalid trace buffer setup detected on kbase context.\n");
+		BUG();
+	}
+
 	if (kctx->jctx.tb) {
 		u16 wrap_count;
 		u16 write_offset;

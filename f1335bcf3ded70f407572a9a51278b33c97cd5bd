@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcX//wUc\u003d",
+        "filename": "Documentation/devicetree/bindings/usb/exynos-usbphy.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-07-25T17:36:54Z",
+      "side": 1,
+      "message": "In general it\u0027s preferred to describe the settings to use, and craft the register value from there. I\u0027m in a meeting now without the TRM available, I\u0027d need to look at the documentation to give more specific suggestions on bindings.",
+      "revId": "f1335bcf3ded70f407572a9a51278b33c97cd5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

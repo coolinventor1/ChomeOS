@@ -253,4 +253,6 @@ void usbnet_link_change(struct usbnet *dev, bool link, bool need_reset);
 
 extern void usbnet_update_max_qlen(struct usbnet *dev);
 
+extern void usbnet_update_max_qlen(struct usbnet *dev);
+
 #endif /* __LINUX_USB_USBNET_H */

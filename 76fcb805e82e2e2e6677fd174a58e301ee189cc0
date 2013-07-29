@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcX//tfk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\"kbdev dump: created %d, destroyed %d, inprogress %d\\n\"\n\nI\u0027d prefer no \"\\n\" in pr_err here and below.  One pr_err() per line.  Otherwise the kernel log formatting gets messed up, since printk will append \u003c3\u003e markers in the wrong place.",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "If the others are not be used, they should  be full of 0s.   It might be nice to dump them too since they could be corrupted.",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfs\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\"jm_slot[%d]: submitted_nr %d, head %d\\n\"",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfo\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\"jm_slot[%d].katom[%d]: %p\\n\", i, s, kbdev-\u003ejm_slots[i].submitted[s]",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tvg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\"osdev: reg_start %016llx, reg_size %ull, devname %s\\n\"",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "Missing 2 leading tabs... here and throughout this patch.",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\"Created %d.%.06d, now: %d.%.06d, term: %d\\n\"",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "2 leading tabs",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "\\{ ?",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "2 leading tabs",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "Why not just:\n  kbase_device_context_integrity_check()",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tfE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "This one is triggering often.\n\nCan you move the check up earlier in the ioctl, and/or add another check on kbase_ioctl entry?",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//te4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "Let\u0027s add a bit more info to our logs:\n\ndev_info",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//te0\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "dev_info",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//tew\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/mali_kbase_mem_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-07-29T10:19:32Z",
+      "side": 1,
+      "message": "Integrity check this function",
+      "revId": "76fcb805e82e2e2e6677fd174a58e301ee189cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

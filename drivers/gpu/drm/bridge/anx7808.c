@@ -21,6 +21,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of_gpio.h>
+#include <linux/of_i2c.h>
 #include <linux/regulator/consumer.h>
 #include <linux/workqueue.h>
 #include "drmP.h"
@@ -74,6 +75,9 @@ struct anx7808_data {
 	int dp_manual_bw_changed;
 	enum downstream_type ds_type;
 	bool suspended;
+	struct mutex aux_mutex;
+	struct i2c_algorithm i2c_algorithm;
+	struct i2c_adapter ddc_adapter;
 };
 
 static struct i2c_client *anx7808_addr_to_client(struct anx7808_data *anx7808,
@@ -253,8 +257,8 @@ static int anx7808_aux_wait(struct anx7808_data *anx7808)
 	return 0;
 }
 
-static int anx7808_aux_read(struct anx7808_data *anx7808, uint32_t addr,
-			    uint8_t cmd, uint8_t count, uint8_t *buf)
+static int anx7808_aux_read_block(struct anx7808_data *anx7808, uint32_t addr,
+				  uint8_t cmd, uint8_t count, uint8_t *buf)
 {
 	int i;
 	int err = 0;
@@ -289,17 +293,14 @@ static int anx7808_aux_read(struct anx7808_data *anx7808, uint32_t addr,
 	return 0;
 }
 
-static int anx7808_aux_write(struct anx7808_data *anx7808, uint32_t addr,
-			     uint8_t cmd, uint8_t count, uint8_t *buf)
+static int anx7808_aux_write_block(struct anx7808_data *anx7808, uint32_t addr,
+				   uint8_t cmd, uint8_t count, uint8_t *buf)
 {
 	int i;
 	int err = 0;
 	int addrl = (addr >> 0) & 0xFF;
 	int addrm = (addr >> 8) & 0xFF;
 	int addrh = (addr >> 16) & 0x0F;
-
-	if (count > AUX_BUFFER_SIZE)
-		return -EINVAL;
 
 	err |= anx7808_write_reg(anx7808, SP_TX_BUF_DATA_COUNT_REG, BUF_CLR);
 	err |= anx7808_write_reg(anx7808, SP_TX_AUX_CTRL_REG,
@@ -318,6 +319,44 @@ static int anx7808_aux_write(struct anx7808_data *anx7808, uint32_t addr,
 	return anx7808_aux_wait(anx7808);
 }
 
+static int anx7808_aux_read(struct anx7808_data *anx7808, uint32_t addr,
+			    uint8_t cmd, uint8_t count, uint8_t *buf)
+{
+	int ret;
+	int offset, blocksize;
+
+	mutex_lock(&anx7808->aux_mutex);
+	for (offset = 0; offset < count; offset += AUX_BUFFER_SIZE) {
+		blocksize = (count - offset > AUX_BUFFER_SIZE) ?
+			     AUX_BUFFER_SIZE : count - offset;
+		ret = anx7808_aux_read_block(anx7808, addr, cmd, blocksize,
+					     &buf[offset]);
+		if (ret)
+			break;
+	}
+	mutex_unlock(&anx7808->aux_mutex);
+	return ret;
+}
+
+static int anx7808_aux_write(struct anx7808_data *anx7808, uint32_t addr,
+			     uint8_t cmd, uint8_t count, uint8_t *buf)
+{
+	int ret;
+	int offset, blocksize;
+
+	mutex_lock(&anx7808->aux_mutex);
+	for (offset = 0; offset < count; offset += AUX_BUFFER_SIZE) {
+		blocksize = (count - offset > AUX_BUFFER_SIZE) ?
+			     AUX_BUFFER_SIZE : count - offset;
+		ret = anx7808_aux_write_block(anx7808, addr, cmd, blocksize,
+					      &buf[offset]);
+		if (ret)
+			break;
+	}
+	mutex_unlock(&anx7808->aux_mutex);
+	return ret;
+}
+
 static int anx7808_aux_dpcd_read(struct anx7808_data *anx7808, uint32_t addr,
 				 uint8_t count, uint8_t *buf)
 {
@@ -328,6 +367,18 @@ static int anx7808_aux_dpcd_write(struct anx7808_data *anx7808, uint32_t addr,
 				  uint8_t count, uint8_t *buf)
 {
 	return anx7808_aux_write(anx7808, addr, AUX_DPCD, count, buf);
+}
+
+static int anx7808_aux_ddc_read(struct anx7808_data *anx7808, uint32_t addr,
+				uint8_t count, uint8_t *buf)
+{
+	return anx7808_aux_read(anx7808, addr, AUX_DDC, count, buf);
+}
+
+static int anx7808_aux_ddc_write(struct anx7808_data *anx7808, uint32_t addr,
+				 uint8_t count, uint8_t *buf)
+{
+	return anx7808_aux_write(anx7808, addr, AUX_DDC, count, buf);
 }
 
 static void anx7808_set_hpd(struct anx7808_data *anx7808, bool enable)
@@ -846,12 +897,32 @@ static int anx7808_resume(struct device *dev)
 	return 0;
 }
 
+static int anx7808_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
+			       int num)
+{
+	int i;
+	struct i2c_msg *msg;
+	struct anx7808_data *anx7808 = adap->dev.platform_data;
+
+	for (i = 0; i < num; i++) {
+		msg = &msgs[i];
+		if (msg->flags & I2C_M_RD)
+			anx7808_aux_ddc_read(anx7808, msg->addr, msg->len,
+					     msg->buf);
+		else
+			anx7808_aux_ddc_write(anx7808, msg->addr, msg->len,
+					      msg->buf);
+	}
+	return num;
+}
+
 static int anx7808_probe(struct i2c_client *client,
 			const struct i2c_device_id *id)
 {
 	int i, ret = 0;
 	struct device_node *node = client->dev.of_node;
 	struct anx7808_data *anx7808;
+	struct i2c_adapter *adap;
 
 	anx7808 = devm_kzalloc(&client->dev, sizeof(struct anx7808_data),
 			       GFP_KERNEL);
@@ -997,6 +1068,22 @@ static int anx7808_probe(struct i2c_client *client,
 			goto err_sysfs;
 		}
 	}
+
+	mutex_init(&anx7808->aux_mutex);
+
+	anx7808->i2c_algorithm.master_xfer = &anx7808_master_xfer;
+	anx7808->ddc_adapter.algo = &anx7808->i2c_algorithm;
+	adap = &anx7808->ddc_adapter;
+
+	adap->owner = THIS_MODULE;
+	snprintf(adap->name, sizeof(adap->name), "anx7808_ddc");
+	adap->dev.parent = &client->dev;
+	adap->dev.of_node = client->dev.of_node;
+	adap->dev.platform_data = anx7808;
+
+	ret = i2c_add_adapter(adap);
+
+	of_i2c_register_devices(adap);
 
 	DRM_INFO("ANX7808 initialization successful.\n");
 

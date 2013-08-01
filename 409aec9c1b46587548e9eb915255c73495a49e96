@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn///AQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-01T00:11:10Z",
+      "side": 1,
+      "message": "I think you should probably bring back the remove function as the implementation for .destroy()",
+      "revId": "409aec9c1b46587548e9eb915255c73495a49e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

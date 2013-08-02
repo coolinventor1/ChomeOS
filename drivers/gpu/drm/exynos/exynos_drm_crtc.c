@@ -486,6 +486,9 @@ void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_para
 	struct drm_crtc *crtc =  callback_extra_parameter;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 
+	trace_exynos_page_flip_state(exynos_crtc->pipe, DRM_BASE_ID(fb),
+			"wait_apply");
+
 	/*
 	 * Under rare circumstances (modeset followed by flip) it is possible
 	 * to have two fbs ready in time for the same vblank. We don't want to
@@ -505,6 +508,8 @@ void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_para
 		exynos_drm_crtc_update(crtc, fb);
 		exynos_drm_crtc_apply(crtc, overlay);
 		to_exynos_fb(fb)->prepared = true;
+		trace_exynos_page_flip_state(exynos_crtc->pipe, DRM_BASE_ID(fb),
+				"wait_flip");
 	}
 }
 #endif
@@ -523,6 +528,7 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
 #endif
+	struct exynos_drm_flip_desc *cur_descp = &exynos_crtc->scanout_desc;
 	DRM_DEBUG_KMS("[CRTC:%d] [FB:%d]\n", DRM_BASE_ID(crtc),
 			DRM_BASE_ID(fb));
 
@@ -572,6 +578,14 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		BUG_ON(exynos_fb->dma_buf !=  buf);
 
 		/* Waiting for the KDS resource*/
+		if (cur_descp->fb == fb)
+			trace_exynos_page_flip_state(exynos_crtc->pipe,
+					DRM_BASE_ID(fb),
+					"on_screen_gpu_wait_kds");
+		else
+			trace_exynos_page_flip_state(exynos_crtc->pipe,
+					DRM_BASE_ID(fb),
+					"crtc_wait_kds");
 		ret = kds_async_waitall(&flip_desc.kds,
 					&dev_priv->kds_cb, fb, crtc, 1,
 					&shared, &res_list);
@@ -632,9 +646,26 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 		return;
 
 	trace_exynos_flip_complete(crtc_idx);
+	trace_exynos_page_flip_state(crtc_idx, DRM_BASE_ID(next_desc.fb),
+			"on_screen");
 
-	if (cur_descp->fb)
+	if (cur_descp->fb) {
+		/* fb->rendered is set to false when a flip_request
+		 * is called. So if it is true, it means no flip_request
+		 * was called before this vblank, so the state goes to idle.
+		 * Otherwise, it means a flip_request was called when on_screen.
+		 * So this vblank allows crtc to release the kds, which is
+		 * grabbed by gpu, making the crtc to wait for kds again.
+		 */
+		if (to_exynos_fb(cur_descp->fb)->rendered)
+			trace_exynos_page_flip_state(crtc_idx,
+					DRM_BASE_ID(cur_descp->fb), "idle");
+		else
+			trace_exynos_page_flip_state(crtc_idx,
+					DRM_BASE_ID(cur_descp->fb),
+					"crtc_wait_kds");
 		exynos_drm_fb_put(to_exynos_fb(cur_descp->fb));
+	}
 	if (cur_descp->kds)
 		kds_resource_set_release(&cur_descp->kds);
 	*cur_descp = next_desc;
@@ -658,6 +689,9 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 			exynos_drm_crtc_update(crtc, next_desc.fb);
 			exynos_drm_crtc_apply(crtc, overlay);
 			to_exynos_fb(next_desc.fb)->prepared = true;
+			trace_exynos_page_flip_state(crtc_idx,
+					DRM_BASE_ID(next_desc.fb),
+					"wait_flip");
 		}
 	}
 

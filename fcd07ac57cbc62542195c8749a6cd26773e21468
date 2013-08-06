@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//4aM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-06T07:06:15Z",
+      "side": 1,
+      "message": "Please make the code a bit more readable:\n\n  do {\n    u8 bl_status, bl_error;\n\n    ...\n\n    /* Ignore WATCHDOG timeouts and \"Reserved\" Errors */\n    bl_status \u003d status[REG_BL_STATUS] \u0026 ~BL_STATUS_WATCHDOG;\n    /* What is a \"Reserved\" Error, anyway? */\n    bl_error \u003d status[REG_BL_ERROR] \u0026 ~BL_ERROR_RESERVED;\n    ret \u003d (bl_status \u003d\u003d BL_STATUS_RUNNING \u0026\u0026 bl_error \u003d\u003d BL_ERROR_BOOTLOADING) ? 0 : -EIO;",
+      "revId": "fcd07ac57cbc62542195c8749a6cd26773e21468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4Z4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-06T07:06:15Z",
+      "side": 1,
+      "message": "Actually, this loop seems incorrect.\n\nThere are three cases:\n (a) TP BL is still processing command\n (b) TP BL aborted command and is reporting an error\n (c) TP BL is done processing command\n\nFor:\n  (a) keep looping\n  (b) log some error or warning messages (not debug)\n  (c) exit loop\n\nThere doesn\u0027t seem to be much point to continue looping in (b), is there?  Must we still continue to wait for the command to finish if an error is being reported?",
+      "revId": "fcd07ac57cbc62542195c8749a6cd26773e21468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4aE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-06T07:06:15Z",
+      "side": 1,
+      "message": "Also, don\u0027t modify the status[] contents so we can still report the raw values here.\n\nWe should probably rename the first one to \"REG_BL_\" something...  it is logically inconsistent to use the \"operational mode register\" REG_OP_STATUS, even if has the same meaning.",
+      "revId": "fcd07ac57cbc62542195c8749a6cd26773e21468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

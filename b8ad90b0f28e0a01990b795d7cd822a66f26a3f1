@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAcn//4p0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-08-06T03:40:09Z",
+      "side": 1,
+      "message": "uint64_t\n\nnote we have things like do_div() to help avoid the 64bit math ...",
+      "revId": "b8ad90b0f28e0a01990b795d7cd822a66f26a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//5P8\u003d",
         "filename": "drivers/staging/zram/zram_drv.c",
         "patchSetId": 3
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Not for a while.  That would happen with over 2TB RAM, no?",
       "parentUuid": "AAAAcn//5P8\u003d",
+      "revId": "b8ad90b0f28e0a01990b795d7cd822a66f26a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4p4\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-08-06T03:40:09Z",
+      "side": 1,
+      "message": "sure ... just not sure if that\u0027s how we generally approach things though :)",
+      "parentUuid": "AAAAcn//5LY\u003d",
       "revId": "b8ad90b0f28e0a01990b795d7cd822a66f26a3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

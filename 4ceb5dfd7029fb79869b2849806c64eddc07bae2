@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//4Sc\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-06T09:01:44Z",
+      "side": 1,
+      "message": "Do we want to be using the value of H264_I_PERIOD for the dynamic GOP size control?  This one is only used (according to the documentation anyways) when open GOPs are used.  V4L2_CID_MPEG_VIDEO_GOP_SIZE might be a better choice.",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4Sk\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-06T09:01:44Z",
+      "side": 1,
+      "message": "I think MFC_ENC_FRAME_RATE_CHANGE isn\u0027t the bit to be setting here.",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4Sg\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-06T09:01:44Z",
+      "side": 1,
+      "message": "I think MFC_ENC_GOP_CONFIG_CHANGE isn\u0027t the bit to be setting here.",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

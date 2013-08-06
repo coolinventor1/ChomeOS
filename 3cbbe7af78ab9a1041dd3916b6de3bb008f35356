@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//3p8\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-08-06T18:29:39Z",
+      "side": 1,
+      "message": "nit: I would prefer a blank line after declarations.",
+      "revId": "3cbbe7af78ab9a1041dd3916b6de3bb008f35356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

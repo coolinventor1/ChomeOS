@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//3r4\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-08-06T18:22:51Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s convention to have a blank line after variable declarations.",
+      "revId": "2b13a04ce360fd9a57adb6c357c7638affe44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//3rs\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-08-06T18:22:51Z",
+      "side": 1,
+      "message": "Are you sure \"memory Size\" is right here.  It seems like you\u0027re shifting the wrong way, but I could be mistaken.",
+      "revId": "2b13a04ce360fd9a57adb6c357c7638affe44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

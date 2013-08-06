@@ -101,6 +101,7 @@
 #define BL_STATUS_RUNNING    0x10
 #define BL_STATUS_DATA_VALID 0x08
 #define BL_STATUS_CSUM_VALID 0x01
+#define BL_STATUS_WATCHDOG   0x02
 
 /*
  * Bootloader Error Register
@@ -120,6 +121,7 @@
 #define BL_ERROR_CMD_CSUM    0x10
 #define BL_ERROR_FLASH_PROT  0x08
 #define BL_ERROR_FLASH_CSUM  0x04
+#define BL_ERROR_RESERVED    0x03
 
 #define BL_STATUS_SIZE  3  /* length of bootloader status registers */
 #define BLK_HEAD_BYTES 32
@@ -1214,6 +1216,8 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 					" failed, %d\n", ret);
 			return (ret < 0) ? ret : -EIO;
 		}
+		status[1] &= ~BL_STATUS_WATCHDOG;
+		status[2] &= ~BL_ERROR_RESERVED;
 		ret = (status[1] == BL_STATUS_RUNNING &&
 				status[2] == BL_ERROR_BOOTLOADING) ? 0 : -EIO;
 	} while (--tries && ret);

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//4IY\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-08-06T12:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//4Sc\u003d",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//4Sk\u003d",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//4Ig\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-08-06T12:45:33Z",
+      "side": 1,
+      "message": "Done\nThis was overlooked when I changed _V6 #defined in *enc.c to the new enums. Thanks.",
+      "parentUuid": "AAAAcn//4Sk\u003d",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//4Sg\u003d",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2013-08-06T09:01:44Z",
       "side": 1,
       "message": "I think MFC_ENC_GOP_CONFIG_CHANGE isn\u0027t the bit to be setting here.",
+      "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//4Ic\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-08-06T12:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//4Sg\u003d",
       "revId": "4ceb5dfd7029fb79869b2849806c64eddc07bae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

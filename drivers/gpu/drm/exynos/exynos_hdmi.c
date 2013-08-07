@@ -148,6 +148,7 @@ struct hdmi_context {
 	unsigned int			curr_irq;
 	struct timer_list		hotplug_timer;
 
+	struct device_node		*ddc_node;
 	struct i2c_client		*ddc_port;
 	struct i2c_client		*hdmiphy_port;
 	int				hpd_gpio;
@@ -898,8 +899,13 @@ static struct edid *hdmi_get_edid(void *ctx, struct drm_connector *connector)
 	DRM_DEBUG_KMS("[CONNECTOR:%d:%s]\n", DRM_BASE_ID(connector),
 			drm_get_connector_name(connector));
 
-	if (!hdata->ddc_port)
-		return ERR_PTR(-ENODEV);
+	if (!hdata->ddc_port) {
+		hdata->ddc_port = of_find_i2c_device_by_node(hdata->ddc_node);
+		if (!hdata->ddc_port) {
+			DRM_DEBUG("Failed to get ddc i2c client by node\n");
+			return ERR_PTR(-ENODEV);
+		}
+	}
 
 	edid = drm_get_edid(connector, hdata->ddc_port->adapter);
 	if (!edid)
@@ -2291,7 +2297,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	struct hdmi_context *hdata;
 	struct exynos_drm_hdmi_pdata *pdata;
 	struct resource *res;
-	struct device_node *ddc_node, *phy_node;
+	struct device_node *phy_node;
 	int ret;
 	enum of_gpio_flags flags;
 
@@ -2348,15 +2354,9 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	}
 
 	/* DDC i2c driver */
-	ddc_node = of_find_node_by_name(NULL, "exynos_ddc");
-	if (!ddc_node) {
+	hdata->ddc_node = of_find_node_by_name(NULL, "exynos_ddc");
+	if (!hdata->ddc_node) {
 		DRM_ERROR("Failed to find ddc node in device tree\n");
-		ret = -ENODEV;
-		goto err_iomap;
-	}
-	hdata->ddc_port = of_find_i2c_device_by_node(ddc_node);
-	if (!hdata->ddc_port) {
-		DRM_ERROR("Failed to get ddc i2c client by node\n");
 		ret = -ENODEV;
 		goto err_iomap;
 	}

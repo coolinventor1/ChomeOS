@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//2nc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "Is this fixing a particular bug?",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//2lA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "Please don\u0027t hard code magic numbers; define a macro\n\n// Fix in a separate patch",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//2nY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "Hmm, how about something like this...\n\n do {\n    cyapa_i2c_reg_read_block(status);\n    ...\n  } while ((status[REG_BL_STATUS] \u0026 BL_STATUS_BUSY) \u0026\u0026 --tries);\n\n  /* Ignore WATCHDOG status and reserved errors. */\n  bl_status \u003d status[REG_BL_STATUS] \u0026 ~BL_STATUS_WATCHDOG;\n  bl_error \u003d status[REG_BL_ERROR] \u0026 ~BL_ERROR_RESERVED;\n\n  if (bl_status \u0026 BL_STATUS_BUSY) {\n      dev_warn(cyapa, \"write_fw_block timed out\\n\");\n      ret \u003d -ETIMEDOUT;\n  } else if (bl_status !\u003d BL_STATUS_RUNNING || bl_error !\u003d BL_ERROR_BOOTLOADING) {\n    ret \u003d -EIO;\n  } else {\n    ret \u003d 0;\n  }\n\n  if (ret)\n    cyapa-\u003edebug \u003d true;\n\n  cyapa_dbg(cyapa, \"status registers \u003d [ ... ]\", ...);\n\n  return ret;",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//2kY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "This is really awkward.  If a timeout happens, it is because (status[1] \u0026 BL_STATUS_BUSY) was still true after 11 tries.  It this case we hadn\u0027t reassigned ret in the while loop, so it still has \"BL_STATUS_SIZE\" from the reg_read_bloc()...  so, the cyapa_dbg will get printed, but cyapa_write_fw_block() will return BL_STATUS_SIZE.  See above for a fix which returns -ETIMEDOUT for a timeout.\n\n// Fix in a separate patch",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//2kM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "This should probably be pulled out of the if (ret) check; if there was no error, cyapa-\u003edebug would still be false, so it wouldn\u0027t get printed; but once we are in cyapa-\u003edebug \u003dtrue, it would be useful debugging even in successful cases.\n\n// Fix in a separate patch",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//2jo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-07T03:26:14Z",
+      "side": 1,
+      "message": "Do not split debugging strings onto multiple lines.  It makes it harder to grep for them.\n\nThis is an accepted exception to the 80-col kernel format rule\n\n// Fix in a separate patch",
+      "revId": "c0a74db76b81eb010a1547d9821d6bd14e9c6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

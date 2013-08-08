@@ -1085,6 +1085,13 @@ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
 		mfc_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		mfc_buf->flags &= ~MFC_BUF_FLAG_USED;
 		spin_lock_irqsave(&dev->irqlock, flags);
+		/* If we are in FINISHED state, we must've gotten flushed
+		 * (or hit EOS earlier). If the userspace queues more source
+		 * buffers without streamoff/streamon, it wants to resume
+		 * after flush, so we are safe switching to RUNNING.
+		 */
+		if (ctx->state == MFCINST_FINISHED && ctx->src_queue_cnt == 0)
+			ctx->state = MFCINST_RUNNING;
 		list_add_tail(&mfc_buf->list, &ctx->src_queue);
 		ctx->src_queue_cnt++;
 		spin_unlock_irqrestore(&dev->irqlock, flags);

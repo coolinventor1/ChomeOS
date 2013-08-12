@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//vnk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "This patch does a bit more than just add \"trace_exynos_fb_msg\". It also uses it to trace the states that a framebuffer passes through while being flipped on a particular crtc.\n\nIn the commit message, also sketch out those states:\n\nIDLE -\u003e WAIT_KDS -\u003e WAIT_APPLY -\u003e WAIT_FLIP -\u003e ONSCREEN -\u003e ONSCREEN_WAIT_KDS",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vng\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "Please be a little more specific with TEST.  Add the exact commands to make it easier for someone to verify your change:\n # At Chrome OS login screen, start cursor blinking in login box\n # ssh into device\n cd /sys/kernel/debug/tracing\n echo exynos_fb_msg \u003e set_event\n echo 1 \u003e tracing_enabled\n grep  exynos_fb_msg trace\n Should see something like:\n### copy/paste example trace output here.",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "trace_exynos_page_flip_state() might be a more accurate name",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "Tabs only, no spaces, and two tabs on continued line (everywhere in kernel).",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "This is a state name, so:\n  on_screen_gpu_wait_kds",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vm0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "Here would be a good place for a big comment documenting what this trace event is, what it is for, and how it is used.",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "I know we talked about making this very generic, but I think we might want to make it a bit more specific for tracing just page_flip states:\n\nexynos_page_flip_state(pipe, fb_id, state)",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "const char *state",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "const char *\n\n(Note space between char and *)",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "If you do the DRM_BASE_ID(fb_id) here, you can save placing DRM_BASE_ID() at all the call points.",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vnI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-12T01:03:02Z",
+      "side": 1,
+      "message": "are the \u0027,\u0027 required by the .js trace parser?",
+      "revId": "26cd52b1739ff55933c878fd4da299ffb0140260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

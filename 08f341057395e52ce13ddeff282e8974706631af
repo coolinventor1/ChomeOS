@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAcn//ulY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-08-12T22:08:52Z",
+      "side": 1,
+      "message": "Point this to a real bug. I\u0027ll file one for you if you want.",
+      "revId": "08f341057395e52ce13ddeff282e8974706631af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//0Ko\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3

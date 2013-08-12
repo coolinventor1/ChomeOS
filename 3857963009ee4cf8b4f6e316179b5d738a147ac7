@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//vTo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1003149
+      },
+      "writtenOn": "2013-08-12T13:03:48Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "AAAAcn//vU0\u003d",
+      "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//vUw\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-08-12T11:57:06Z",
       "side": 1,
       "message": "Can you add a comment above this describing why we go to idle if rendered is true?\n\nThis is not obvious... it is based on our assumption that rendered will be set to false by a subsequent flip_request on the  currently onscreen fb, and therefore if it is still true, then we must not have had another flip request.",
+      "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vTc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1003149
+      },
+      "writtenOn": "2013-08-12T13:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//vUw\u003d",
       "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//vTQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003149
+      },
+      "writtenOn": "2013-08-12T13:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//vUo\u003d",
+      "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//vUk\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//vTI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003149
+      },
+      "writtenOn": "2013-08-12T13:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//vUk\u003d",
+      "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//vUs\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2013-08-12T11:57:06Z",
       "side": 1,
       "message": "TODO(kao): These trace events describe the typical flipping cases, but does not yet accurately describe the various flips scenarios involving mode sets and dpms requests.",
+      "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//vTM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003149
+      },
+      "writtenOn": "2013-08-12T13:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//vUs\u003d",
       "revId": "3857963009ee4cf8b4f6e316179b5d738a147ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

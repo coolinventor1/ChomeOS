@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//uQE\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-12T23:50:40Z",
+      "side": 1,
+      "message": "Should this be moved down below the test of MWIFIEX_SDIO_WORK_RESET to avoid a burst of these warnings in case several come in while the reset is queued/processed?",
+      "revId": "3c1de7387cbe35a32c100aba0e5122f0ddc4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

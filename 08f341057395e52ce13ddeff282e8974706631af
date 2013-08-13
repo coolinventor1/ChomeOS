@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//t/g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-08-13T01:30:28Z",
+      "side": 1,
+      "message": "Hi Benson,\n\nYes, Please. If it\u0027s required. I think it\u0027s a bug and should be fixed. The issue is seldon to happen, but sure have some units happened in OEM side.\n\nThanks, Dudley",
+      "parentUuid": "AAAAcn//ulY\u003d",
+      "revId": "08f341057395e52ce13ddeff282e8974706631af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//0Ko\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3

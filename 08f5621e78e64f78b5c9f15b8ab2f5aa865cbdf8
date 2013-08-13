@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAcn//siw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-13T23:26:15Z",
+      "side": 1,
+      "message": "s/guranteed/guaranteed/",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sis\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-13T23:26:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure we want the HDMI driver to become an i2c driver, do we?",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sjA\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4

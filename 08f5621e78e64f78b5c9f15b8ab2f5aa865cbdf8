@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//sjA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-13T23:23:40Z",
+      "side": 1,
+      "message": "Needs a very descriptive comment about why we\u0027re doing this here. Probably best to start the comment with TODO.",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sjQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-13T23:23:40Z",
+      "side": 1,
+      "message": "Kaboom :)",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sjI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-13T23:23:40Z",
+      "side": 1,
+      "message": "Probably want to check this too",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

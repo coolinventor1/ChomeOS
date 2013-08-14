@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//rtQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-14T14:57:40Z",
+      "side": 1,
+      "message": "None of the other drm drivers set themselves up as i2c drivers in order to ensure DDC bus is available.\n\nI think the way forward to ensure this isn\u0027t a problem is to convert anx7808 into a bridge such that it initializes synchronously with drm.\n\nIMO, converting the hdmi driver into an i2c driver would be disingenuous since it\u0027s not an i2c driver.\n\nMaybe Olof or Stephane have other reasons?",
+      "parentUuid": "AAAAcn//sXs\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sjA\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "I don\u0027t understand this comment.  I haven\u0027t changed anything that affects when free_irq gets called.  If this line can explode, then it already could, right?",
       "parentUuid": "AAAAcn//sjQ\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//rtM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-14T14:57:40Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I should have been more descriptive.\n\nhdata-\u003eddc_port \u003d\u003d NULL here and you\u0027re dereferencing it",
+      "parentUuid": "AAAAcn//sYk\u003d",
       "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

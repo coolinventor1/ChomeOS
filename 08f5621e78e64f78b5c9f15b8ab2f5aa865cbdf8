@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//rHM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T20:23:27Z",
+      "side": 1,
+      "message": "I mistook the comment to be about the call to free_irq.  (I think there may be a bug in gerrit, as both this and the following comments are 6 lines above where they were probably supposed to be.)\n\nAnyway, already fixed.",
+      "parentUuid": "AAAAcn//rtM\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sWQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -224,6 +242,23 @@
       "side": 1,
       "message": "Again, I haven\u0027t changed this path.  What am I not understanding?",
       "parentUuid": "AAAAcn//sjI\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//rHU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T20:23:27Z",
+      "side": 1,
+      "message": "This is probably where you meant to refer.\n\nIncidentally, this code path is not so easy to test, since manually unloading the hdmi driver will cause the system to crash anyway, with or without this patch.  I suppose that there are other components that are implicitly depending on this module in the same way that this module implicitly depends on the DDC bus.\n\necho exynos5-hdmi \u003e /sys/bus/platform/drivers/exynos5-hdmi/unbind # Will crash the system.\n\nAnyway, fixed now.",
       "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

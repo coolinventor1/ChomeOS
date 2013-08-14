@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//sXo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//siw\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sis\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-08-13T23:26:15Z",
       "side": 1,
       "message": "I\u0027m not sure we want the HDMI driver to become an i2c driver, do we?",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sXs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "According to Olof and Stephane, that\u0027s the right way to ensure that the DDC channel is intitalized before HDMI is probed.",
+      "parentUuid": "AAAAcn//sis\u003d",
       "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//sXY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAcn//sjA\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sjQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -70,6 +124,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//sYk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment.  I haven\u0027t changed anything that affects when free_irq gets called.  If this line can explode, then it already could, right?",
+      "parentUuid": "AAAAcn//sjQ\u003d",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sWQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "This line is now useless, so gone.",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//sjI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -81,6 +170,24 @@
       "writtenOn": "2013-08-13T23:23:40Z",
       "side": 1,
       "message": "Probably want to check this too",
+      "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//sYc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:17Z",
+      "side": 1,
+      "message": "Again, I haven\u0027t changed this path.  What am I not understanding?",
+      "parentUuid": "AAAAcn//sjI\u003d",
       "revId": "08f5621e78e64f78b5c9f15b8ab2f5aa865cbdf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

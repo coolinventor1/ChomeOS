@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAc3///0M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-08-15T18:01:04Z",
+      "side": 1,
+      "message": "I still don\u0027t agree with this resolution. The right way to fix it is to convert anx to a drm_bridge and guarantee order that way.\n\nHDMI is not an i2c device.",
+      "revId": "6b8627d62fcb9ef01981ae4245b3f1a6f17dc5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

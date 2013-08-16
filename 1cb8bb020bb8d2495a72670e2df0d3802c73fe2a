@@ -33,6 +33,41 @@
       "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//+ho\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-16T04:59:40Z",
+      "side": 1,
+      "message": "marcheu: cur_descp-\u003efb is \"the last frame\"... but it is also often \"the next frame\" :)\n\nIf \"next_desc.fb\" is the Nth frame, then at this point, cur_descp-\u003efb is the N-1th frame, and, if we\u0027ve already scheduled it as the next page_flip, then it is also the N+1th frame, and hence, the GPU is waiting for the CRTC to finish scanning it out before it can start rendering into it.",
+      "parentUuid": "AAAAc3//+ls\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//+gQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-16T04:59:40Z",
+      "side": 1,
+      "message": "To be more clear, update cur_descp-\u003efb-\u003estate :\u003d \"crtc_wait_kds\" should probably be here (with the same check of !cur_descp-\u003efb-\u003erendered).\n\nIt is this kds_resource_set_release that is releasing the fb from the DisplayController, such that the GPU can go and render into it... hence the transition from \"gpu_wait_kds\" -\u003e \"cpu_wait_kds\".\n\nHowever, we must first fix the ordering between exynos_drm_fb_put() and kds_resource_set_release(\u0026cur_descp-\u003ekds).  Otherwise, you could have deleted the fb before we had a chance to check whether it is currently waiting to be rendered or not.",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

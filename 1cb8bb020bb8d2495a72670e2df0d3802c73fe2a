@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAc3///BM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-08-16T03:33:58Z",
+      "side": 1,
+      "message": "that should go in the #ifdef above",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//+ls\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-08-16T03:33:58Z",
+      "side": 1,
+      "message": "Why wait_kds here? At this point the frame is being displayed, and it\u0027s not waiting on kds, the next frame is. And that should be visible in the other frame\u0027s trace IMO.",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

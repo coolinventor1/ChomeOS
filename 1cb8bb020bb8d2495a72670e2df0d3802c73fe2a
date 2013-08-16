@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//+CE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-16T17:50:58Z",
+      "side": 1,
+      "message": "This isn\u0027t supposed to be a hack to measure rendering time, this is a marker to indicate a state transition in the life of an exynos_drm framebuffer in the page_flip path.  Specifically, this is the moment when the crtc is no longer scanning it out.\n\nI would also like to see similar trace points in kbase tracking the state transitions of the collection of mali jobs that comprise an entire rendering operation, but that is a separate task.\n\nSo, what exactly would you prefer?\nIn page_flip we always do \"-\u003ewait_kds\" and here always do \"-\u003eidle\" or leave it in \"-\u003ewait_kds\"?\n\nIMHO, the distinction between crtc_wait_kds and gpu_wait_kds is informative.",
+      "parentUuid": "AAAAc3//+Fs\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//+gQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 3

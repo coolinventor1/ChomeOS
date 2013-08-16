@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//+Fs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-08-16T17:23:15Z",
+      "side": 1,
+      "message": "Yes, but my point is that if you want to trace the rendering time (which is the relevant superset of the kds wait time), you should do it when you submit the job, not as a hack in the page flip code. With what\u0027s in right now you\u0027re not sure when the rendering job was started...",
+      "parentUuid": "AAAAc3//+ho\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//+gQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 3

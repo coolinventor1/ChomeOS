@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//9i8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-16T23:20:45Z",
+      "side": 1,
+      "message": "\u003e knowing that the framebuffer isn\u0027t being retired because of a\n\u003e current rendering job is less valuable than knowing when the\n\u003e rendering job starts/stops, and the latter can\u0027t be inferred from\n\u003e the former (although the opposite is true).\n\nThey both give insight.  This patch fixes up the currently broken flip tracking in chrome://tracing, which is a very useful tool for learning how the system works as well as identifying bugs or performance issues.\n\nAre you seriously objecting to it?",
+      "parentUuid": "AAAAc3//94o\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//+gQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 3

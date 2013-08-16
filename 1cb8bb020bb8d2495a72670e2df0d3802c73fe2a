@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//9hk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-08-16T23:24:44Z",
+      "side": 1,
+      "message": "I\u0027m objecting to adding code to a path which is already messy/complicated. These two trace states are not required, nor can I see a situation where they are helpful. And I don\u0027t see how those two trace points fix chrome://tracing...\n\nOn the other hand, you can trace things at the rendering level...",
+      "parentUuid": "AAAAc3//9i8\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//+gQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 3

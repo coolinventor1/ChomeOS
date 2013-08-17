@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//9fU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-17T00:35:11Z",
+      "side": 1,
+      "message": "We are adding code to a messy/complicated path to make it more obvious what said code is doing, especially viz a viz the rest of the system, directly in chrome://tracing\n\nIf by \"these two trace states\" you mean \"gpu_wait_kds\" and \"crtc_wait_kds\", then, yes, they could be combined into a single \"wait_kds\", which is what I suggested two comments ago.  However, then we lose the very helpful tracking of when the kds waiter is changing which, I am resistant to removing.\n\nWhat exactly do you mean by \"at the renderer level...\"?  Inside kbase?",
+      "parentUuid": "AAAAc3//9hk\u003d",
+      "revId": "1cb8bb020bb8d2495a72670e2df0d3802c73fe2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//+gQ\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 3

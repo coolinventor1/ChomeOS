@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAc3//9dU\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-17T00:00:08Z",
+      "side": 1,
+      "message": "This would fail if we REQBUFS(0) before we have a STREAMON.  Which could happen on teardown if we fail device setup somewhere along the way.",
+      "revId": "cf9102e357ab011f247202126484e1521d483a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

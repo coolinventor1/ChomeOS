@@ -178,6 +178,40 @@ static int anx7808_copy_regs(struct anx7808_data *anx7808, uint16_t from,
 	return 0;
 }
 
+static int anx7808_enter_standby(struct anx7808_data *anx7808)
+{
+	int ret;
+
+	ret = anx7808_set_bits(anx7808, SP_POWERD_CTRL_REG,
+			HDCP_PD | AUDIO_PD | VIDEO_PD | LINK_PD);
+	if (ret) {
+		DRM_ERROR("Failed to power down AV elements ret=%d\n", ret);
+		return ret;
+	}
+
+	ret = anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG,
+			REGISTER_PD | TOTAL_PD);
+	if (ret) {
+		DRM_ERROR("Failed to power up standby ret=%d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int anx7808_leave_standby(struct anx7808_data *anx7808)
+{
+	int ret;
+
+	ret = anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG,
+			HDCP_PD | AUDIO_PD | VIDEO_PD | LINK_PD);
+	if (ret) {
+		DRM_ERROR("Failed to power down AV elements ret=%d\n", ret);
+		return ret;
+	}
+	return ret;
+}
+
 static int anx7808_power_on(struct anx7808_data *anx7808)
 {
 	int ret = 0;
@@ -735,13 +769,13 @@ static void anx7808_play_video(struct work_struct *work)
 	struct anx7808_data *anx7808 =
 		container_of(dw, struct anx7808_data, play_video);
 	enum anx7808_state state = STATE_CABLE_DETECTED;
+	int ret;
 
-	if (anx7808_power_on(anx7808))
+	ret = anx7808_leave_standby(anx7808);
+	if (ret) {
+		DRM_ERROR("Failed to leave standby, ret=%d\n", ret);
 		return;
-
-	anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG, REGISTER_PD);
-	anx7808_clear_bits(anx7808, SP_POWERD_CTRL_REG, TOTAL_PD);
-	anx7808_init_pipeline(anx7808);
+	}
 
 	anx7808->dp_manual_bw_changed = 0;
 
@@ -805,7 +839,9 @@ static void anx7808_play_video(struct work_struct *work)
 		msleep(300);
 	}
 
-	anx7808_power_off(anx7808);
+	ret = anx7808_enter_standby(anx7808);
+	if (ret)
+		DRM_ERROR("Failed to enter standby, ret=%d\n", ret);
 }
 
 static void anx7808_cable_det_timer(unsigned long data)
@@ -1076,12 +1112,6 @@ static int anx7808_probe(struct i2c_client *client,
 		goto err_i2c;
 	}
 
-	anx7808_power_on(anx7808);
-	ret = anx7808_chip_located(anx7808);
-	anx7808_power_off(anx7808);
-	if (ret)
-		goto err_i2c;
-
 	anx7808->cable_det_irq = gpio_to_irq(anx7808->cable_det_gpio);
 	if (anx7808->cable_det_irq < 0) {
 		DRM_ERROR("Failed to get irq: %d\n", anx7808->cable_det_irq);
@@ -1120,6 +1150,21 @@ static int anx7808_probe(struct i2c_client *client,
 	if (anx7808_init_ddc_adapter(anx7808, &client->dev))
 		goto err_sysfs;
 
+	ret = anx7808_power_on(anx7808);
+	if (ret)
+		goto err_sysfs;
+
+	ret = anx7808_chip_located(anx7808);
+	if (ret)
+		goto err_sysfs;
+
+	ret = anx7808_enter_standby(anx7808);
+	if (ret) {
+		DRM_ERROR("Failed to enter standby, ret=%d\n", ret);
+		goto err_sysfs;
+	}
+	anx7808_init_pipeline(anx7808);
+
 	DRM_INFO("ANX7808 initialization successful.\n");
 
 	return 0;
@@ -1142,6 +1187,7 @@ static int anx7808_remove(struct i2c_client *client)
 	int i;
 	struct anx7808_data *anx7808 = i2c_get_clientdata(client);
 
+	anx7808_power_off(anx7808);
 	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++)
 		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
 	destroy_workqueue(anx7808->wq);

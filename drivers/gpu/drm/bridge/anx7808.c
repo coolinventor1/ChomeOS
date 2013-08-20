@@ -24,13 +24,13 @@
 #include <linux/of_i2c.h>
 #include <linux/regulator/consumer.h>
 #include <linux/workqueue.h>
+#include <plat/gpio-cfg.h>
 #include "drmP.h"
 #include "anx7808regs.h"
 
 #define ANX7808_DEVICE_ID 0x7808
 #define AUX_WAIT_MS 100
 #define AUX_BUFFER_SIZE 0x10
-#define CABLE_DET_TIME_MS 1000
 
 enum anx7808_state {
 	STATE_CABLE_NOT_DETECTED,
@@ -50,6 +50,7 @@ enum dp_link_bw {
 };
 
 enum downstream_type {
+	DOWNSTREAM_DISCONNECTED = 0,
 	DOWNSTREAM_UNKNOWN,
 	DOWNSTREAM_DP,
 	DOWNSTREAM_VGA,
@@ -60,24 +61,24 @@ struct anx7808_data {
 	int pd_gpio;
 	int reset_gpio;
 	int intp_gpio;
+	int intp_irq;
 	int cable_det_gpio;
-	int cable_det_irq;
-	struct timer_list cable_det_timer;
 	struct regulator *vdd_mydp;
 	struct i2c_client *tx_p0;
 	struct i2c_client *tx_p1;
 	struct i2c_client *tx_p2;
 	struct i2c_client *rx_p0;
 	struct i2c_client *rx_p1;
-	struct delayed_work play_video;
-	struct workqueue_struct *wq;
+	struct work_struct intp_isr_work;
+	struct work_struct play_video_work;
 	enum dp_link_bw dp_manual_bw;
 	int dp_manual_bw_changed;
 	enum downstream_type ds_type;
-	bool suspended;
 	struct mutex aux_mutex;
 	struct i2c_algorithm i2c_algorithm;
 	struct i2c_adapter ddc_adapter;
+	bool powered;
+	bool slimport_present;
 };
 
 static struct i2c_client *anx7808_addr_to_client(struct anx7808_data *anx7808,
@@ -218,6 +219,7 @@ static int anx7808_power_on(struct anx7808_data *anx7808)
 
 	DRM_INFO("Powering on ANX7808.\n");
 
+	anx7808->powered = true;
 	gpio_set_value(anx7808->reset_gpio, 0);
 	usleep_range(1000, 2000);
 	gpio_set_value(anx7808->pd_gpio, 0);
@@ -229,6 +231,7 @@ static int anx7808_power_on(struct anx7808_data *anx7808)
 	}
 	msleep(20);
 	gpio_set_value(anx7808->reset_gpio, 1);
+
 	return 0;
 }
 
@@ -237,6 +240,15 @@ static int anx7808_power_off(struct anx7808_data *anx7808)
 	int ret = 0;
 
 	DRM_INFO("Powering off ANX7808.\n");
+
+	anx7808_write_reg(anx7808, SP_INT_MASK, 0);
+	anx7808->powered = false;
+	flush_work_sync(&anx7808->intp_isr_work);
+	flush_work_sync(&anx7808->play_video_work);
+
+	anx7808_set_bits(anx7808, SP_POWERD_CTRL_REG, REGISTER_PD | TOTAL_PD);
+
+	anx7808->slimport_present = false;
 
 	gpio_set_value(anx7808->reset_gpio, 0);
 	usleep_range(1000, 2000);
@@ -485,8 +497,6 @@ static void anx7808_rx_initialization(struct anx7808_data *anx7808)
 	anx7808_write_reg(anx7808, HDMI_RX_TMDS_CTRL_REG19, 0x00);
 	anx7808_write_reg(anx7808, HDMI_RX_TMDS_CTRL_REG21, 0x04);
 	anx7808_write_reg(anx7808, HDMI_RX_TMDS_CTRL_REG22, 0x38);
-
-	anx7808_set_hpd(anx7808, 0);
 }
 
 static void anx7808_tx_initialization(struct anx7808_data *anx7808)
@@ -520,8 +530,11 @@ static void anx7808_tx_initialization(struct anx7808_data *anx7808)
 	anx7808_write_reg(anx7808, SP_COMMON_INT_MASK2, 0x00);
 	anx7808_write_reg(anx7808, SP_COMMON_INT_MASK3, 0x00);
 	anx7808_write_reg(anx7808, SP_COMMON_INT_MASK4, 0x00);
-	anx7808_write_reg(anx7808, SP_INT_MASK, 0x90);
 	anx7808_write_reg(anx7808, SP_TX_INT_CTRL_REG, 0x01);
+
+	anx7808_write_reg(anx7808, SP_INT_MASK, DPCD_IRQ_REQUEST | POLLING_ERR);
+	anx7808_write_reg(anx7808, SP_TX_INT_STATUS1, DPCD_IRQ_REQUEST |
+					POLLING_ERR);
 
 	anx7808_write_reg(anx7808, SP_TX_LT_CTRL_REG0, 0x19);
 	anx7808_write_reg(anx7808, SP_TX_LT_CTRL_REG4, 0x1B);
@@ -721,27 +734,20 @@ static void anx7808_update_audio(struct anx7808_data *anx7808)
 	return;
 }
 
-static int anx7808_check_polling_err(struct anx7808_data *anx7808)
-{
-	uint8_t tx_int_status;
-	anx7808_read_reg(anx7808, SP_TX_INT_STATUS1, &tx_int_status);
-	anx7808_write_reg(anx7808, SP_TX_INT_STATUS1, tx_int_status);
-	if (tx_int_status & POLLING_ERR) {
-		DRM_INFO("Polling error: %02x", tx_int_status);
-		return -EFAULT;
-	}
-	return 0;
-}
-
 static int anx7808_get_cable_type(struct anx7808_data *anx7808)
 {
 	int err;
 	uint8_t ds_present;
 
-	err = anx7808_aux_dpcd_read(anx7808, DOWNSTREAMPORT_PRESENT , 1,
+	err = anx7808_aux_dpcd_read(anx7808, DOWNSTREAMPORT_PRESENT, 1,
 				    &ds_present);
 	if (err)
 		return err;
+
+	if (!(ds_present & DOWNSTREAMPORT_PRESENT_MASK)) {
+		anx7808->ds_type = DOWNSTREAM_DISCONNECTED;
+		return 0;
+	}
 
 	switch (ds_present & DOWNSTREAMPORT_TYPE) {
 	case DOWNSTREAMPORT_DP:
@@ -762,14 +768,24 @@ static int anx7808_get_cable_type(struct anx7808_data *anx7808)
 	return 0;
 }
 
+static int anx7808_update_downstream_connection(struct anx7808_data *anx7808)
+{
+	int ret;
+
+	ret = anx7808_detect_dp_hotplug(anx7808);
+	if (ret)
+		return ret;
+
+	return anx7808_get_cable_type(anx7808);
+}
+
 static void anx7808_play_video(struct work_struct *work)
 {
-	struct delayed_work *dw =
-		container_of(work, struct delayed_work, work);
-	struct anx7808_data *anx7808 =
-		container_of(dw, struct anx7808_data, play_video);
+	struct anx7808_data *anx7808;
 	enum anx7808_state state = STATE_CABLE_DETECTED;
 	int ret;
+
+	anx7808 = container_of(work, struct anx7808_data, play_video_work);
 
 	ret = anx7808_leave_standby(anx7808);
 	if (ret) {
@@ -779,17 +795,15 @@ static void anx7808_play_video(struct work_struct *work)
 
 	anx7808->dp_manual_bw_changed = 0;
 
-	while (true) {
-		/* Make progress towards playback state. */
-		if (anx7808->suspended)
-			break;
-
+	while (anx7808->powered && anx7808->slimport_present) {
 		if (anx7808->dp_manual_bw_changed)
 			break;
 
 		switch (state) {
 		case STATE_CABLE_DETECTED:
 			if (anx7808_get_cable_type(anx7808))
+				break;
+			if (anx7808->ds_type == DOWNSTREAM_DISCONNECTED)
 				break;
 			if (anx7808_detect_dp_hotplug(anx7808))
 				break;
@@ -822,12 +836,6 @@ static void anx7808_play_video(struct work_struct *work)
 			break;
 		}
 
-		/* Check for failures */
-		if (anx7808_check_polling_err(anx7808)) {
-			DRM_INFO("Cable connection lost.\n");
-			break;
-		}
-
 		if (state > STATE_CABLE_DETECTED) {
 			if (anx7808_detect_dp_hotplug(anx7808)) {
 				DRM_INFO("Hotplug detection lost.\n");
@@ -839,34 +847,57 @@ static void anx7808_play_video(struct work_struct *work)
 		msleep(300);
 	}
 
+	anx7808_set_hpd(anx7808, 0);
+
 	ret = anx7808_enter_standby(anx7808);
 	if (ret)
 		DRM_ERROR("Failed to enter standby, ret=%d\n", ret);
 }
 
-static void anx7808_cable_det_timer(unsigned long data)
+static void anx7808_intp_isr_work(struct work_struct *work)
 {
-	struct anx7808_data *anx7808 = (struct anx7808_data *)data;
-	DRM_DEBUG("anx7808_cable_det_timer called.\n");
-	queue_delayed_work(anx7808->wq, &anx7808->play_video, 0);
-}
+	struct anx7808_data *anx7808;
+	int ret;
+	uint8_t slim_int;
 
-static void anx7808_cable_det(struct anx7808_data *anx7808)
-{
-	if (gpio_get_value(anx7808->cable_det_gpio)) {
-		DRM_DEBUG("Cable detected; Setting cable_det_timer.\n");
-		mod_timer(&anx7808->cable_det_timer,
-			  jiffies + msecs_to_jiffies(CABLE_DET_TIME_MS));
-	} else {
-		DRM_DEBUG("Cable unplugged; Deleting cable_det_timer.\n");
-		del_timer(&anx7808->cable_det_timer);
+	anx7808 = container_of(work, struct anx7808_data, intp_isr_work);
+
+	ret = anx7808_read_reg(anx7808, SP_TX_INT_STATUS1, &slim_int);
+	if (ret) {
+		DRM_ERROR("Read slim int failed %d\n", ret);
+		return;
 	}
+	if (slim_int & POLLING_ERR)
+		anx7808->slimport_present = false;
+
+	if (slim_int & DPCD_IRQ_REQUEST) {
+		if (anx7808->slimport_present)
+			goto out;
+
+		ret = anx7808_update_downstream_connection(anx7808);
+		if (ret) {
+			DRM_ERROR("Update downstream failed %d\n", ret);
+			goto out;
+		}
+
+		if (anx7808->ds_type != DOWNSTREAM_DISCONNECTED) {
+			anx7808->slimport_present = true;
+			schedule_work(&anx7808->play_video_work);
+		}
+	}
+out:
+	ret = anx7808_write_reg(anx7808, SP_TX_INT_STATUS1, slim_int);
+	if (ret < 0)
+		DRM_ERROR("Write slim int failed %d\n", ret);
 }
 
-static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
+static irqreturn_t anx7808_intp_isr(int irq, void *data)
 {
 	struct anx7808_data *anx7808 = data;
-	anx7808_cable_det(anx7808);
+
+	if (anx7808->powered)
+		schedule_work(&anx7808->intp_isr_work);
+
 	return IRQ_HANDLED;
 }
 
@@ -932,17 +963,24 @@ static int anx7808_suspend(struct device *dev)
 {
 	struct anx7808_data *anx7808 = i2c_get_clientdata(to_i2c_client(dev));
 
-	anx7808->suspended = true;
-	flush_delayed_work(&anx7808->play_video);
+	anx7808_power_off(anx7808);
 	return 0;
 }
 
 static int anx7808_resume(struct device *dev)
 {
 	struct anx7808_data *anx7808 = i2c_get_clientdata(to_i2c_client(dev));
+	int ret;
 
-	anx7808_cable_det(anx7808);
-	anx7808->suspended = false;
+	anx7808_power_on(anx7808);
+
+	ret = anx7808_enter_standby(anx7808);
+	if (ret) {
+		DRM_ERROR("Failed to enter standby, ret=%d\n", ret);
+		return ret;
+	}
+	anx7808_init_pipeline(anx7808);
+
 	return 0;
 }
 
@@ -1013,11 +1051,6 @@ static int anx7808_probe(struct i2c_client *client,
 		return -ENOMEM;
 	}
 	i2c_set_clientdata(client, anx7808);
-
-	INIT_DELAYED_WORK(&anx7808->play_video, anx7808_play_video);
-
-	setup_timer(&anx7808->cable_det_timer, anx7808_cable_det_timer,
-		    (unsigned long)anx7808);
 
 	anx7808->vdd_mydp = regulator_get(&client->dev, "vdd_mydp");
 	if (IS_ERR(anx7808->vdd_mydp)) {
@@ -1112,28 +1145,31 @@ static int anx7808_probe(struct i2c_client *client,
 		goto err_i2c;
 	}
 
-	anx7808->cable_det_irq = gpio_to_irq(anx7808->cable_det_gpio);
-	if (anx7808->cable_det_irq < 0) {
-		DRM_ERROR("Failed to get irq: %d\n", anx7808->cable_det_irq);
-		goto err_i2c;
-	}
-
-	anx7808->wq = create_singlethread_workqueue("anx7808_work");
-	if (anx7808->wq == NULL) {
-		DRM_ERROR("Failed to create work queue.\n");
-		ret = -ENOMEM;
-		goto err_i2c;
-	}
-
-	ret = devm_request_irq(&client->dev,
-			       anx7808->cable_det_irq,
-			       anx7808_cable_det_isr,
-			       IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING,
-			       "anx7808_cable_det",
-			       anx7808);
+#ifdef CONFIG_S5P_GPIO_INT
+	ret = s5p_register_gpio_interrupt(anx7808->intp_gpio);
 	if (ret < 0) {
-		DRM_ERROR("Failed to request irq: %d\n", ret);
-		goto err_wq;
+		DRM_ERROR("cannot register/get GPIO irq\n");
+		goto err_i2c;
+	}
+	s3c_gpio_cfgpin(anx7808->intp_gpio, S3C_GPIO_SFN(0xf));
+#endif
+
+	anx7808->intp_irq = gpio_to_irq(anx7808->intp_gpio);
+	if (anx7808->intp_irq < 0) {
+		DRM_ERROR("Failed to get intp irq %d %d\n", anx7808->intp_gpio,
+			anx7808->intp_irq);
+		goto err_i2c;
+	}
+
+	INIT_WORK(&anx7808->play_video_work, anx7808_play_video);
+	INIT_WORK(&anx7808->intp_isr_work, anx7808_intp_isr_work);
+
+	ret = devm_request_irq(&client->dev, anx7808->intp_irq,
+			anx7808_intp_isr, IRQF_TRIGGER_RISING, "anx7808_intp",
+			anx7808);
+	if (ret < 0) {
+		DRM_ERROR("Failed to request intp irq: %d\n", ret);
+		goto err_i2c;
 	}
 
 	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++) {
@@ -1154,10 +1190,6 @@ static int anx7808_probe(struct i2c_client *client,
 	if (ret)
 		goto err_sysfs;
 
-	ret = anx7808_chip_located(anx7808);
-	if (ret)
-		goto err_sysfs;
-
 	ret = anx7808_enter_standby(anx7808);
 	if (ret) {
 		DRM_ERROR("Failed to enter standby, ret=%d\n", ret);
@@ -1165,14 +1197,16 @@ static int anx7808_probe(struct i2c_client *client,
 	}
 	anx7808_init_pipeline(anx7808);
 
+	ret = anx7808_chip_located(anx7808);
+	if (ret)
+		goto err_sysfs;
+
 	DRM_INFO("ANX7808 initialization successful.\n");
 
 	return 0;
 err_sysfs:
 	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++)
 		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
-err_wq:
-	destroy_workqueue(anx7808->wq);
 err_i2c:
 	unregister_i2c_clients(anx7808);
 err_gpio:
@@ -1190,7 +1224,6 @@ static int anx7808_remove(struct i2c_client *client)
 	anx7808_power_off(anx7808);
 	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++)
 		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
-	destroy_workqueue(anx7808->wq);
 	unregister_i2c_clients(anx7808);
 	anx7808_free_gpios(anx7808);
 	regulator_put(anx7808->vdd_mydp);

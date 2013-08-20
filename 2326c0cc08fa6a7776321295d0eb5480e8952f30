@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAc3//7eM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-20T01:57:12Z",
+      "side": 1,
+      "message": "And the TEST\u003d results",
+      "revId": "2326c0cc08fa6a7776321295d0eb5480e8952f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//7ds\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-20T01:57:12Z",
+      "side": 1,
+      "message": "Move this above the -\u003eprepared \u003d true; otherwise you are racing with the vblank interrupt. \n\n  prepared \u003d true; \n  \u003c-- vblank irq\n    exynos_drm_crtc_finish_pageflip() {\n      if (prepared)\n        page_flip_state(\"flipped\");\n    }\n  ---\u003e end vblank irq\n  page_flip_state(\"wait_flip\");",
+      "revId": "2326c0cc08fa6a7776321295d0eb5480e8952f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//7dg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-08-20T01:57:12Z",
+      "side": 1,
+      "message": "Please update based on the new state transitions.",
+      "revId": "2326c0cc08fa6a7776321295d0eb5480e8952f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

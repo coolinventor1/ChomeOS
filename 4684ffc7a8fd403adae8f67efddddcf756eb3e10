@@ -16,6 +16,23 @@
       "revId": "4684ffc7a8fd403adae8f67efddddcf756eb3e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//1xo\u003d",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-08-23T17:36:29Z",
+      "side": 1,
+      "message": "We might want to make this a little bit more general. We may want it to support on 5420 as well, for example.",
+      "revId": "4684ffc7a8fd403adae8f67efddddcf756eb3e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

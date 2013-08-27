@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d4ec857_f1f3c81d",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-27T21:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAc3//0QM\u003d",
+      "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//0PQ\u003d",
         "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-08-24T00:19:49Z",
       "side": 1,
       "message": "Ha, if you put case 3 before 2, you could fallthrough and save on duplication of addr-\u003ecb part",
+      "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd74787d_b56ea032",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-27T21:49:39Z",
+      "side": 1,
+      "message": "Mixed it up a bit.  Done.",
+      "parentUuid": "AAAAc3//0PQ\u003d",
       "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "adc3c4c9_44faeea1",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-27T21:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAc3//0Pg\u003d",
+      "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//0LY\u003d",
         "filename": "drivers/media/video/exynos/gsc/gsc-regs.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2013-08-24T00:19:49Z",
       "side": 1,
       "message": "Naive question, did you test all those formats? :)",
+      "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd74787d_d5631c49",
+        "filename": "drivers/media/video/exynos/gsc/gsc-regs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-27T21:49:39Z",
+      "side": 1,
+      "message": "No, but I went over every format in the table by hand and made sure the depth calculation gives the same result.",
+      "parentUuid": "AAAAc3//0LY\u003d",
       "revId": "7282f7c6196a9d8b587f41595aff528f4e101149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

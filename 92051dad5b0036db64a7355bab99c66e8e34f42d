@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d2c347a_880b3739",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-08-28T01:58:59Z",
+      "side": 1,
+      "message": "Wait, isn\u0027t addr-\u003ecb zero now?",
+      "revId": "92051dad5b0036db64a7355bab99c66e8e34f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1f4444_c4619ed3",
+        "filename": "drivers/media/video/exynos/gsc/gsc-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-08-28T01:58:59Z",
+      "side": 1,
+      "message": "/* fallthrough */\nto indicate intended fallthrough.",
+      "revId": "92051dad5b0036db64a7355bab99c66e8e34f42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

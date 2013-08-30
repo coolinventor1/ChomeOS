@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12da3133_3fd7473c",
+        "filename": "include/media/videobuf2-dma-contig.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-30T21:33:41Z",
+      "side": 1,
+      "message": "How is this happening?  Are we calling this on a vb2_buffer not backed with a plane cookie, or with an out-of-bounds plane_no?\n\nWe\u0027ve survived pretty well so far without this check (and it\u0027s in common V4L2 code), so I\u0027d rather get to the bottom of the underlying problem.  How are we calling this with invalid parameters?",
+      "revId": "e926efc1a744612eef2765d1c32be66714be81f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

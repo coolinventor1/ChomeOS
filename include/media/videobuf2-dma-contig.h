@@ -20,6 +20,8 @@ static inline dma_addr_t
 vb2_dma_contig_plane_dma_addr(struct vb2_buffer *vb, unsigned int plane_no)
 {
 	dma_addr_t *addr = vb2_plane_cookie(vb, plane_no);
+	if (!addr)
+		return 0;
 
 	return *addr;
 }

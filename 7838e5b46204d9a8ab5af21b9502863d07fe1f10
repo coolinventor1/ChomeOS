@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "327c95f0_28e9eb32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-31T19:11:50Z",
+      "side": 1,
+      "message": "Ouch, this is really unfortunate and a real bug that I wish I had found when I reviewed the u-boot code back when it went in. :(",
+      "revId": "7838e5b46204d9a8ab5af21b9502863d07fe1f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

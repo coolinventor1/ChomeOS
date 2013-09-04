@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d2d5f933_b68b4ede",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T01:17:32Z",
+      "side": 1,
+      "message": "For patches that just exist in the chromeos kernel tree, we add \nCHROMIUM: at the beginning of the commit message to mark patches that haven\u0027t been upstreamed yet.",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e24519_12a90c25",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4

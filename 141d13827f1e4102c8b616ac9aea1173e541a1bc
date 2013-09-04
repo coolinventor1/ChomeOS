@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2e24519_12a90c25",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T01:15:04Z",
+      "side": 1,
+      "message": "The comment says bit 3 is reserved, but according to the define below, 0x08 is BL_STATUS_DATA_VALID.  Can you update the comment?",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e24519_92bcdc67",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T01:15:04Z",
+      "side": 1,
+      "message": "Small nit. Put BL_STATUS_WATCHDOG above BL_STATUS_CSUM_VALID to maintain the bit order above.",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d24339e0_006428f2",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T01:15:04Z",
+      "side": 1,
+      "message": "I understand ignoring the watchdog bit here, but what about the other reserved bits in bl_status? Would it make sense to ignore those too, or is it safe to assume they are all 0?",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

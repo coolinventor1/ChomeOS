@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "929541bf_2fc6b18d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-09-06T06:18:55Z",
+      "side": 1,
+      "message": "Got it, Thanks.",
+      "parentUuid": "d2d5f933_b68b4ede",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e24519_12a90c25",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-09-04T01:15:04Z",
       "side": 1,
       "message": "The comment says bit 3 is reserved, but according to the define below, 0x08 is BL_STATUS_DATA_VALID.  Can you update the comment?",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "929541bf_afd1e148",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-09-06T06:18:55Z",
+      "side": 1,
+      "message": "The previously definition of BL_STATUS_DATA_VALID is currently not used any more, it should be always 0.We can remove it. And I suggest to remove this definition. And make it as reserved.",
+      "parentUuid": "b2e24519_12a90c25",
       "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f23cbda4_b7876a0b",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-09-06T06:18:55Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "b2e24519_92bcdc67",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d24339e0_006428f2",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2013-09-04T01:15:04Z",
       "side": 1,
       "message": "I understand ignoring the watchdog bit here, but what about the other reserved bits in bl_status? Would it make sense to ignore those too, or is it safe to assume they are all 0?",
+      "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "929541bf_0fe1f519",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-09-06T06:18:55Z",
+      "side": 1,
+      "message": "Good idea.\nNormally as documented, these reserved bits should be 0, and until now it\u0027s safe to assume they are all 0.\nBut I still suggest to ignore all resereved bits here.\nBecase we cannot 100% make sure this values are 0. E.g.: in EFT or ESD test, it will effect i2c bus commnuication which will cause some bits changed and cause get error data though client sent our correct data.",
+      "parentUuid": "d24339e0_006428f2",
       "revId": "141d13827f1e4102c8b616ac9aea1173e541a1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

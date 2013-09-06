@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7fa3d2f_844d4aa1",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-06T20:39:12Z",
+      "side": 1,
+      "message": "This is looking more logical, but since this is getting kind of long, can you define (~BL_STATUS_WATCHDOG \u0026 ~BL_STATUS_REV_6_5 \u0026 ~BL_STATUS_REV_3_2) as a BL_STATUS_MASK?\nThen this just becomes bl_status \u003d status[1] \u0026 BL_STATUS_MASK;",
+      "revId": "a81c5bca4774c2ece97ed8ddfc46c96eaadaa3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

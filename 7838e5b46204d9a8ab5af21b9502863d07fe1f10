@@ -16,6 +16,24 @@
       "revId": "7838e5b46204d9a8ab5af21b9502863d07fe1f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8776e1c3_b328b8f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-09-10T03:43:22Z",
+      "side": 1,
+      "message": "Right.  I just double-checked this and confirmed my understanding.  The code is a bit on the complex side and doesn\u0027t specifically call this case out in the comments.\n\nRight now U-Boot considers its order to be important, but not the kernel\u0027s.  That is, if we\u0027ve got:\n\nU-Boot:\n snow-rev4, snow, exynos\n\nKernel:\n A: snow-rev5, snow-rev4, snow, smdk5250\n B: snow, smdk5250\n C: smdk5250\n\nU-Boot will pick A) since it found a match for its top priority (snow-rev4).  It doesn\u0027t care that there\u0027s a perfect match in the kernel for \"snow\" or for \"smdk5250\".  That seems reasonable.\n\nI believe the problem we run into is if we actually have an U-Boot with:\n\n smdk5250, exynos\n\nIn this case it will take the first kernel it finds that matches smdk5250.  That\u0027s not so good.  It really should use the order within the kernel as a tiebreaker.",
+      "parentUuid": "327c95f0_28e9eb32",
+      "revId": "7838e5b46204d9a8ab5af21b9502863d07fe1f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1616,6 +1616,16 @@ static int uvc_init_video(struct uvc_streaming *stream, gfp_t gfp_flags)
 				best_psize = psize;
 				best_ep = ep;
 			}
+
+			/*
+			 * This quirk is for cameras that expect their first
+			 * good altsetting to be chosen instead of one that
+			 * fits us best. This involves the camera not
+			 * advertising the true bandwidth on all endpoints
+			 */
+			if (best_ep && (stream->dev->quirks
+					& UVC_QUIRK_USE_FIRST_ALTSETTING))
+				break;
 		}
 
 		if (best_ep == NULL) {

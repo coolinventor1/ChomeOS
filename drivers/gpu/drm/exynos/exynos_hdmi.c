@@ -1683,26 +1683,6 @@ static void hdmiphy_conf_apply(struct hdmi_context *hdata)
 			"recv [0x%02x]\n", i, buffer[i], read_buffer[i]);
 }
 
-static void hdmi_conf_apply(struct hdmi_context *hdata)
-{
-	DRM_DEBUG_KMS("\n");
-
-	hdmiphy_conf_reset(hdata);
-	hdmiphy_conf_apply(hdata);
-
-	hdmi_conf_reset(hdata);
-	hdmi_conf_init(hdata);
-	if (!hdata->is_soc_exynos5)
-		hdmi_audio_init(hdata);
-
-	/* setting core registers */
-	hdmi_timing_apply(hdata);
-	if (!hdata->is_soc_exynos5)
-		hdmi_audio_control(hdata, true);
-
-	hdmi_regs_dump(hdata, "start");
-}
-
 static void hdmi_mode_copy(struct drm_display_mode *dst,
 	struct drm_display_mode *src)
 {
@@ -2017,11 +1997,19 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 
 	hdmiphy_s_power(hdata->hdmiphy_port, 1);
 	hdmiphy_conf_reset(hdata);
+	hdmiphy_conf_apply(hdata);
+
 	hdmi_conf_reset(hdata);
 	hdmi_conf_init(hdata);
 	if (!hdata->is_soc_exynos5)
 		hdmi_audio_init(hdata);
-	hdmi_conf_apply(hdata);
+
+	/* setting core registers */
+	hdmi_timing_apply(hdata);
+	if (!hdata->is_soc_exynos5)
+		hdmi_audio_control(hdata, true);
+
+	hdmi_regs_dump(hdata, "start");
 }
 
 static void hdmi_resource_poweroff(struct hdmi_context *hdata)

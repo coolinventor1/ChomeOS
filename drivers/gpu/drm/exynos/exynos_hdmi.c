@@ -2420,7 +2420,9 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 		DRM_ERROR("request ext interrupt failed.\n");
 		goto err_int_irq;
 	}
-	disable_irq(hdata->external_irq);
+	/* Configure HPD to use the external (GPIO) interrupt initially */
+	hdmi_cfg_hpd(hdata, true);
+	hdata->curr_irq = hdata->external_irq;
 
 	setup_timer(&hdata->hotplug_timer, hdmi_hotplug_timer_func,
 			(unsigned long)hdata);
@@ -2434,15 +2436,10 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 		}
 	}
 
-	hdmi_resource_poweron(hdata);
-
-	if (!hdmi_is_connected(hdata)) {
-		hdmi_resource_poweroff(hdata);
-		DRM_DEBUG_KMS("gpio state is low. powering off!\n");
-	}
-
 	exynos_display_attach_panel(EXYNOS_DRM_DISPLAY_TYPE_MIXER, &hdmi_ops,
 			hdata);
+
+	hdata->hpd_handle = true;
 
 	return 0;
 

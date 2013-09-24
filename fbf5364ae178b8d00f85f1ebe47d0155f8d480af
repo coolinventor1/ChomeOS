@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b947d7_99eddb78",
+        "filename": "sound/soc/samsung/daisy_max98095.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2013-09-24T15:07:59Z",
+      "side": 1,
+      "message": "please remove commented out code",
+      "revId": "fbf5364ae178b8d00f85f1ebe47d0155f8d480af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

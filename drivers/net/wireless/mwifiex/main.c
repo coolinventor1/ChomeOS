@@ -145,11 +145,18 @@ int mwifiex_main_process(struct mwifiex_adapter *adapter)
 
 	/* Check if already processing */
 	if (adapter->mwifiex_processing) {
+		/* Only queue once, ensures the loop is run after the last
+		 * interrupt is received.
+		 */
+		if (!adapter->mwifiex_pending) {
+			adapter->mwifiex_pending = true;
+			queue_work(adapter->workqueue, &adapter->main_work);
+		}
 		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
-		queue_work(adapter->workqueue, &adapter->main_work);
 		goto exit_main_proc;
 	} else {
 		adapter->mwifiex_processing = true;
+		adapter->mwifiex_pending = false;
 		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
 	}
 process_start:
@@ -268,6 +275,7 @@ process_start:
 
 	spin_lock_irqsave(&adapter->main_proc_lock, flags);
 	adapter->mwifiex_processing = false;
+	adapter->mwifiex_pending = false;
 	spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
 
 exit_main_proc:

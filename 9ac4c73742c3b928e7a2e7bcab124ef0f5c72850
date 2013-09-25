@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24a373b4_1359ae3b",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-09-25T04:44:08Z",
+      "side": 1,
+      "message": "We get to this point in the code in bursts of \u003e 2400 times in a given second while streaming high def video.",
+      "revId": "9ac4c73742c3b928e7a2e7bcab124ef0f5c72850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48cfb4a_ae8eb7bb",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-09-25T04:44:08Z",
+      "side": 1,
+      "message": "We get to this point in the code in bursts of \u003e 1000 in a given second while streaming high def video.",
+      "revId": "9ac4c73742c3b928e7a2e7bcab124ef0f5c72850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48cfb4a_ce9b03fd",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-09-25T04:44:08Z",
+      "side": 1,
+      "message": "The expression above evaluates as \"false\" (i.e, adapter-\u003emwifiex_pending \u003d\u003d true and adapter-\u003emwifiex_processing \u003d\u003d true) in bursts of over 650 times in a given second while streaming high def video.",
+      "revId": "9ac4c73742c3b928e7a2e7bcab124ef0f5c72850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

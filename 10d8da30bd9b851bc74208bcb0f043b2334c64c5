@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48cfb4a_2221f666",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-09-25T21:42:06Z",
+      "side": 1,
+      "message": "this is basically fimd_ctx-\u003evblank_completion-\u003edone \u003d 0 without any locking",
+      "revId": "10d8da30bd9b851bc74208bcb0f043b2334c64c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a373b4_a47a5ab6",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-09-25T21:42:06Z",
+      "side": 1,
+      "message": "this is basically incrementing fimd_ctx-\u003evblank_completion-\u003edone with locking, but can race updating -\u003edone with INIT_COMPLETION above",
+      "revId": "10d8da30bd9b851bc74208bcb0f043b2334c64c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

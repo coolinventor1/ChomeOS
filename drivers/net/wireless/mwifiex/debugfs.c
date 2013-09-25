@@ -135,6 +135,24 @@ static struct mwifiex_debug_data items[] = {
 	 adapter_item_addr(tx_pending), 1},
 	{"rx_pending", adapter_item_size(rx_pending),
 	 adapter_item_addr(rx_pending), 1},
+	{"mwifiex_current_pending_count",
+	 adapter_item_size(mwifiex_current_pending_count),
+	 adapter_item_addr(mwifiex_current_pending_count), 1},
+	{"mwifiex_largest_pending_count",
+	 adapter_item_size(mwifiex_largest_pending_count),
+	 adapter_item_addr(mwifiex_largest_pending_count), 1},
+	{"mwifiex_total_pending_count",
+	 adapter_item_size(mwifiex_total_pending_count),
+	 adapter_item_addr(mwifiex_total_pending_count), 1},
+	{"mwifiex_processing_count",
+	 adapter_item_size(mwifiex_processing_count),
+	 adapter_item_addr(mwifiex_processing_count), 1},
+	{"mwifiex_work_count",
+	 adapter_item_size(mwifiex_work_count),
+	 adapter_item_addr(mwifiex_work_count), 1},
+	{"mwifiex_work_irq_count",
+	 adapter_item_size(mwifiex_work_irq_count),
+	 adapter_item_addr(mwifiex_work_irq_count), 1},
 };
 
 static int num_of_items = ARRAY_SIZE(items);
@@ -402,7 +420,7 @@ mwifiex_debug_read(struct file *file, char __user *ubuf,
 
 		size = d[i].size / d[i].num;
 
-		if (i < (num_of_items - 3))
+		if (i < (num_of_items - 9))
 			addr = d[i].addr + (size_t) &info;
 		else /* The last 3 items are struct mwifiex_adapter variables */
 			addr = d[i].addr + (size_t) priv->adapter;

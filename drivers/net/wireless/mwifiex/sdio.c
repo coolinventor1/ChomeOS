@@ -932,6 +932,7 @@ mwifiex_sdio_interrupt(struct sdio_func *func)
 		adapter->ps_state = PS_STATE_AWAKE;
 
 	mwifiex_interrupt_status(adapter);
+	adapter->mwifiex_work_irq_count++;
 	mwifiex_main_process(adapter);
 }
 

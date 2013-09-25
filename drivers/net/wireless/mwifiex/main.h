@@ -597,6 +597,13 @@ struct mwifiex_adapter {
 	spinlock_t main_proc_lock;
 	u32 mwifiex_processing;
 	u32 mwifiex_pending;
+	u32 mwifiex_current_pending_count;
+	u32 mwifiex_current_pending_start;
+	u32 mwifiex_largest_pending_count;
+	u32 mwifiex_total_pending_count;
+	u32 mwifiex_processing_count;
+	u32 mwifiex_work_count;
+	u32 mwifiex_work_irq_count;
 	u16 max_tx_buf_size;
 	u16 tx_buf_size;
 	u16 curr_tx_buf_size;

@@ -142,20 +142,36 @@ int mwifiex_main_process(struct mwifiex_adapter *adapter)
 	unsigned long flags;
 
 	spin_lock_irqsave(&adapter->main_proc_lock, flags);
+	adapter->mwifiex_work_count++;
 
 	/* Check if already processing */
 	if (adapter->mwifiex_processing) {
+		adapter->mwifiex_processing_count++;
 		/* Only queue once, ensures the loop is run after the last
 		 * interrupt is received.
 		 */
 		if (!adapter->mwifiex_pending) {
 			adapter->mwifiex_pending = true;
+			adapter->mwifiex_current_pending_start =
+				adapter->mwifiex_work_count;
 			queue_work(adapter->workqueue, &adapter->main_work);
+		} else {
+			adapter->mwifiex_total_pending_count++;
 		}
 		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
 		goto exit_main_proc;
 	} else {
 		adapter->mwifiex_processing = true;
+		if (adapter->mwifiex_current_pending_start) {
+			adapter->mwifiex_current_pending_count =
+				adapter->mwifiex_work_count -
+				adapter->mwifiex_current_pending_start;
+			if (adapter->mwifiex_largest_pending_count <
+			    adapter->mwifiex_current_pending_count)
+				adapter->mwifiex_largest_pending_count =
+					adapter->mwifiex_current_pending_count;
+			adapter->mwifiex_current_pending_start = 0;
+		}
 		adapter->mwifiex_pending = false;
 		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
 	}

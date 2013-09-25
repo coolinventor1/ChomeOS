@@ -33,6 +33,24 @@
       "revId": "10d8da30bd9b851bc74208bcb0f043b2334c64c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a373b4_3f74b38f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-09-25T21:54:04Z",
+      "side": 1,
+      "message": "I don\u0027t see any race here.  I see two cases, both of which work:\n\n  (1) The main task will clear done.\n  (2) The main task waits for done !\u003d 0\n  (3) irq increments done \n  (4) main task wakes up\n\nor\n\n  (1) The main task will clear done.\n  (3) irq increments done \n  (2) The main task waits for done !\u003d 0, which is already true, so it continues without actually waiting",
+      "parentUuid": "24a373b4_a47a5ab6",
+      "revId": "10d8da30bd9b851bc74208bcb0f043b2334c64c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

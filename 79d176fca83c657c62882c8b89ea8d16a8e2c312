@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04a82f8f_6eecca3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-09-26T17:45:09Z",
+      "side": 1,
+      "message": "It might be nice to spell UPSTREAM more properly?",
+      "revId": "79d176fca83c657c62882c8b89ea8d16a8e2c312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

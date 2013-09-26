@@ -16,6 +16,23 @@
       "revId": "7bf33431846ea0cff74656145d82b75b2d6985de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4d0d73d_5ea30993",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-09-26T20:02:08Z",
+      "side": 1,
+      "message": "hmm, don\u0027t you need to put_device on the ddc_client in the cleanup path and in the remove path? this does a get_device()",
+      "revId": "7bf33431846ea0cff74656145d82b75b2d6985de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

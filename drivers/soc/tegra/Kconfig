@@ -17,3 +17,9 @@ config TEGRA_124_DVFS
 	  specific initialization code to be invoked by probe function
 	  defined in generic Tegra DVFS driver, so while enabled it
 	  needs the config TEGRA_DVFS to be enabled as well.
+
+config TEGRA_DENVER_KNOBS
+	bool "Tegra Denver CPU Knobs"
+	help
+	  Support for NVIDIA Denver CPU Knobs.
+

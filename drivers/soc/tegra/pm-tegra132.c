@@ -22,6 +22,7 @@
 #include <linux/smp.h>
 
 #include <soc/tegra/common.h>
+#include <soc/tegra/denver-knobs.h>
 #include <soc/tegra/flowctrl.h>
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/iomap.h>
@@ -41,37 +42,6 @@
 	FLOW_CTRL_HALT_LIC_FIQ)
 
 #define HALT_REG_CORE1 FLOW_CTRL_WAITEVENT
-
-#define BG_CLR_SHIFT    16
-#define BG_STATUS_SHIFT 32
-
-static bool denver_get_bg_allowed(int cpu)
-{
-	unsigned long regval;
-
-	asm volatile("mrs %0, s3_0_c15_c0_2" : "=r" (regval) : );
-	regval = (regval >> BG_STATUS_SHIFT) & 0xffff;
-
-	return !!(regval & (1 << cpu));
-}
-
-static void denver_set_bg_allowed(int cpu, bool enable)
-{
-	unsigned long regval;
-
-	BUG_ON(cpu >= num_present_cpus());
-
-	regval = 1 << cpu;
-	if (!enable)
-		regval <<= BG_CLR_SHIFT;
-
-	asm volatile("msr s3_0_c15_c0_2, %0" : : "r" (regval));
-
-	/* Flush all background work for disable */
-	if (!enable)
-		while (denver_get_bg_allowed(cpu))
-			;
-}
 
 static void tegra132_enter_sleep(unsigned long pmstate)
 {
@@ -100,10 +70,10 @@ static int cpu_pm_notify(struct notifier_block *self,
 
 	switch (action) {
 	case CPU_CLUSTER_PM_ENTER:
-		denver_set_bg_allowed(cpu, false);
+		tegra_denver_set_bg_allowed(cpu, false);
 		break;
 	case CPU_CLUSTER_PM_EXIT:
-		denver_set_bg_allowed(cpu, true);
+		tegra_denver_set_bg_allowed(cpu, true);
 		break;
 	}
 
@@ -150,10 +120,10 @@ static int cpu_hotplug_notify(struct notifier_block *self,
 
 	switch (action) {
 	case CPU_DOWN_PREPARE:
-		denver_set_bg_allowed(cpu, false);
+		tegra_denver_set_bg_allowed(cpu, false);
 		break;
 	case CPU_ONLINE:
-		denver_set_bg_allowed(cpu, true);
+		tegra_denver_set_bg_allowed(cpu, true);
 		break;
 	}
 

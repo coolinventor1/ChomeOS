@@ -16,6 +16,24 @@
       "revId": "ea2b71c4a9181e6debedde598063d5bff07c2228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44214730_994c3b49",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-09-27T15:10:36Z",
+      "side": 1,
+      "message": "Ah, good call.  Since it was an enable line I just assumed that it existed on both, but that appears to not be the case.  I\u0027ll move to rev4.",
+      "parentUuid": "243d334d_c0f07e14",
+      "revId": "ea2b71c4a9181e6debedde598063d5bff07c2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

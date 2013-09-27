@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "243d334d_c0f07e14",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2013-09-27T01:48:05Z",
+      "side": 1,
+      "message": "How about this ? Don\u0027t we need to move this from snow.dtsi to rev4.dts ?\n\nSorry i may not have complete idea, but isn\u0027t the node (98095) specific to rev4 ?",
+      "revId": "ea2b71c4a9181e6debedde598063d5bff07c2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

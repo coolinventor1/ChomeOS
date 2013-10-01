@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e425db90_89297d68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-01T16:12:50Z",
+      "side": 1,
+      "message": "Prefix should be \"ARM: dts\", not \"DTS\"",
+      "revId": "facfbc64af7a7bd953cf12065b756c1a16d602ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4468340_8f84190c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-01T16:12:50Z",
+      "side": 1,
+      "message": "Please remove \"\u003c\"",
+      "revId": "facfbc64af7a7bd953cf12065b756c1a16d602ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4468340_2f76c544",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-01T16:12:50Z",
+      "side": 1,
+      "message": "nit: please use tabs for indent, not spaces.",
+      "revId": "facfbc64af7a7bd953cf12065b756c1a16d602ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "242c537a_4ba4d9f8",
+        "filename": "arch/arm/boot/dts/exynos5250-snow-rev5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-01T16:12:50Z",
+      "side": 1,
+      "message": "nit: Please use tabs for indent, not spaces.",
+      "revId": "facfbc64af7a7bd953cf12065b756c1a16d602ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e425db90_293b29ad",
+        "filename": "arch/arm/boot/dts/exynos5250-snow.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-01T16:12:50Z",
+      "side": 1,
+      "message": "Do any \"rev5\" snow devices have cyapa?  If not, then this should go into the \"snow-rev4\" dts file, not in the general snow file.",
+      "revId": "facfbc64af7a7bd953cf12065b756c1a16d602ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

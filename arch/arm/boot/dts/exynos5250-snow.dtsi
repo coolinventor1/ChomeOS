@@ -26,6 +26,23 @@
 		};
 	};
 
+	i2c@12C70000 {
+		trackpad-alt {
+			reg=<0x4b>;
+			compatible="atmel,atmel_mxt_tp";
+			interrupts=<10 0>;
+			interrupt-parent=<&wakeup_eint>;
+			wakeup-source;
+		};
+		trackpad-bootloader {
+			reg=<0x25>;
+			compatible="atmel,atmel_mxt_tp";
+			interrupts=<10 0>;
+			interrupt-parent=<&wakeup_eint>;
+			wakeup-source;
+		};
+	};
+
 	i2c@12C90000 {
 		samsung,i2c-sda-delay = <100>;
 		samsung,i2c-max-bus-freq = <66000>;

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "012581ee_6dfaf12a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-04T22:37:07Z",
+      "side": 1,
+      "message": "Are you saying that multiple threads are calling mmc_start_req() at the same time with the same \"host\"?  That sounds a little scary.\n\nIf that were actually true I\u0027d imagine that the second caller ought to be waiting until all previous requests were done.  I don\u0027t think that\u0027s what\u0027s happening with your change is, it?\n\nLet\u0027s look.\n\n* mmc_start_req() is only called from mmc_blk_issue_rw_rq() (other than mmc_test)\n* mmc_blk_issue_rw_rq() is called only from mmc_blk_issue_rq()\n* mmc_blk_issue_rq() is the issue_fn() and that appears to be called only from the mmc_queue_thread().  \n* I would have to believe that this is only one mmc_queue_thread() per host.\n\nThe above implies that there is only one thread calling mmc_start_req() for a given host.  ...so there can\u0027t instance where two calls to mmc_start_req() can race with each other, right?\n\n---\n\n...or is it just that you\u0027re saying that someone not in that callchain is mucking with host-\u003eareq?  From my grepping, I see that host-\u003eareq is mucked with in:\n* mmc_blk_issue_rq()\n* mmc_start_req()\n\n...so basically the same functions, right?  Again we\u0027re always on the same thread so no races are possible, right?\n\n\nCertainly someone else could be holding onto a pointer to the same areq--I haven\u0027t looked at that.  ...but locking specifically access to just host-\u003eareq doesn\u0027t seem like it would help.",
+      "revId": "02623a29b5011fb6e44ddd3094b292ae1b6c746f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "012581ee_ea5b678b",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-10-04T22:37:07Z",
+      "side": 1,
+      "message": "I assume that mmc_blk_issue_rw_rq() is a no-op if passed NULL and card-\u003ehost-\u003eareq is NULL.\n\nOnly needed if someone could make card-\u003ehost-\u003eareq go from NULL to non-NULL while this code is running, right?  Can that happen?  If that can actually happen then can\u0027t it also happen _after_ the call to mmc_blk_issue_rw_rq() returns?  Wouldn\u0027t that break things just as badly?",
+      "revId": "02623a29b5011fb6e44ddd3094b292ae1b6c746f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "21ba85ee_ad6c3536",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2013-10-09T16:25:49Z",
+      "side": 1,
+      "message": "Yes - I asserted there are multiple threads calling mmc_start_req(). I now agree with your analysis of the calling paths since that is exactly what my own notes say. I\u0027m not sure why I thought mmc_start_req() was called by different threads. Maybe I confused mmc_start_req() with mmc_start_request().\n\nIt seems wrong that host-\u003eareq is referenced without acquiring host-\u003elock. That doesn\u0027t appear to matter though.\n\nI also feel like I am missing something because of this code in mmc_blk_issue_rq()\n\n        if (req \u0026\u0026 !mq-\u003emqrq_prev-\u003ereq)\n                /* claim host only for the first request */\n                mmc_claim_host(card-\u003ehost);\n\nwhich implies that this code _can be_ re-entered multiple times. Given mmc_queue_thread calls down(\u0026mq-\u003ethread_sem) while in it\u0027s main processing loop, we should be certain only one thread can touch this mq in this call path. I\u0027m thinking mmc_claim_host() is not placed correctly either.\n\nI will finish tracking down where dw_mci_tasklet_func() is referencing the mq data without holding thread_sema for that mq.",
+      "parentUuid": "012581ee_6dfaf12a",
+      "revId": "02623a29b5011fb6e44ddd3094b292ae1b6c746f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012581ee_ea5b678b",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 1

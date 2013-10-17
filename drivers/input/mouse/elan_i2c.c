@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Cheng Wei Lin) <dusonlin@emc.com.tw>
- * Version: 1.4.4 (2013.09.16)
+ * Version: 1.4.5 (2013.10.03)
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published
@@ -34,7 +34,7 @@
 #define DRIVER_NAME		"elan_i2c"
 #define HID_DESC_LENGTH		30
 #define HID_REPORT_ID_OFFSET	2
-#define ELAN_DRIVER_VERSION	"1.4.4"
+#define ELAN_DRIVER_VERSION	"1.4.5(1017-1)"
 #define ETP_MIN_TAP_PRESSURE	25
 #define ETP_DEF_MAX_X		2690
 #define ETP_DEF_MAX_Y		1628
@@ -42,6 +42,8 @@
 #define	ETP_DEF_RES_Y		0x6
 #define ETP_DEF_TRACENUM_X	21
 #define ETP_DEF_TRACENUM_Y	12
+#define ETP_PRESSURE_SIZE	5
+#define	ETP_2F_DISTANCE		260100
 
 #define ELAN_ADAPTER_FUNC_NONE   0
 #define ELAN_ADAPTER_FUNC_I2C    1
@@ -52,33 +54,49 @@
 #define ETP_INF_LENGTH		2
 #define ETP_MAX_FINGERS		5
 #define ETP_REPORT_DESC_LENGTH	158
-#define ETP_REPORT_LENGTH	34
-#define ETP_FINGER_DATA_OFFSET	4
 #define ETP_FINGER_DATA_LEN	5
 #define ETP_REPORT_ID		0x5D
 #define ETP_EFT_MK_THR		5
 #define ETP_EFT_H_THR		100
 #define ETP_MAX_DROP_PACKET_CNT	7
+#define ETP_MAX_REPORT_LEN	34
+#define ETP_ENABLE_ABS		0x0001
+#define ETP_ENABLE_CALIBRATE	0x0002
+#define ETP_DISABLE_CALIBRATE	0x0000
 
 /* Elan smbus command */
 #define ETP_SMBUS_ENABLE_TP		0x20
 #define ETP_SMBUS_DISABLE_TP		0x21
-#define ETP_SMBUS_RANGE_QUERY		0xa0
-#define ETP_SMBUS_CAPABILITIES_QUERY	0xa3
-#define ETP_SMBUS_RESOLUTION_QUERY	0xa4
-#define ETP_SMBUS_RESET_CMD		0xa7
-#define ETP_SMBUS_GET_REPORT		0xa8
-#define ETP_SMBUS_FW_CHECKSUM		0x00
+#define ETP_SMBUS_IAP_PASSWORD_WRITE	0x29
+#define ETP_SMBUS_IAP_FLASH_PROGRAM	0x2A
+#define ETP_SMBUS_IAP_INITIALIZE	0x2B
+#define ETP_SMBUS_RANGE_REG		0xA0
+#define ETP_SMBUS_FW_VERSION_REG	0xA1
+#define ETP_SMBUS_XY_TRACENUM_REG	0xA2
+#define ETP_SMBUS_SM_VERSION_REG	0xA3
+#define ETP_SMBUS_UNIQUEID_REG		0xA3
+#define ETP_SMBUS_RESOLUTION_REG	0xA4
+#define ETP_SMBUS_HELLOPACKET_CMD	0xA7
+#define ETP_SMBUS_PACKET_QUERY		0xA8
+#define ETP_SMBUS_IAP_VERSION_REG	0xAC
+#define ETP_SMBUS_IAP_CTRL_REG		0xAD
+#define ETP_SMBUS_IAP_CHECKSUM_REG	0xAE
+#define ETP_SMBUS_FW_CHECKSUM_REG	0xAF
+#define ETP_SMBUS_MAX_BASELINE_REG	0x00
+#define ETP_SMBUS_MIN_BASELINE_REG	0x00
+#define ETP_SMBUS_IAP_RESET_REG		0x00
+#define ETP_SMBUS_IAP_REG		0x00
+#define ETP_SMBUS_CALIBRATE_REG		0x00
+#define ETP_SMBUS_CMD_REG		0x00
+#define ETP_SMBUS_WRITE_FW_BLOCK	0x00
+#define ETP_SMBUS_REPORT_LEN		32
+#define ETP_SMBUS_FINGER_DATA_OFFSET	2
+#define ETP_SMBUS_HELLOPACKET_LEN	5
 
 /* Elan i2c command */
 #define ETP_I2C_RESET			0x0100
 #define ETP_I2C_WAKE_UP			0x0800
 #define ETP_I2C_SLEEP			0x0801
-#define ETP_I2C_ENABLE_ABS		0x0001
-#define ETP_I2C_ENABLE_CALIBRATE	0x0002
-#define ETP_I2C_DISABLE_CALIBRATE	0x0000
-#define ETP_I2C_ENABLE_FWUPDATE		0x1EA5
-#define ETP_I2C_IAP_RESET		0xF0F0
 #define ETP_I2C_DESC_REG		0x0001
 #define ETP_I2C_REPORT_DESC_REG		0x0002
 #define ETP_I2C_HID_CMD_REG		0x0005
@@ -96,9 +114,11 @@
 #define ETP_I2C_FW_CHECKSUM_REG		0x030F
 #define ETP_I2C_IAP_CTRL_REG		0x0310
 #define ETP_I2C_IAP_REG			0x0311
-#define ETF_I2C_IAP_RESET_REG		0x0314
+#define ETP_I2C_IAP_RESET_REG		0x0314
 #define ETP_I2C_IAP_CHECKSUM_REG	0x0315
 #define ETP_I2C_CALIBRATE_REG		0x0316
+#define ETP_I2C_REPORT_LEN		34
+#define ETP_I2C_FINGER_DATA_OFFSET	4
 
 /* IAP F/W updater */
 #define ETP_FW_NAME		"elan_i2c.bin"
@@ -106,6 +126,8 @@
 #define ETP_FW_IAP_REG_H	0x06
 #define ETP_IAP_VERSION_ADDR	0x0082
 #define ETP_IAP_START_ADDR	0x0083
+#define ETP_IAP_RESET		0xF0F0
+#define ETP_ENABLE_FWUPDATE	0x1EA5
 #define ETP_FW_IAP_MODE_ON	(1<<9)
 #define ETP_FW_IAP_PAGE_ERR	(1<<5)
 #define ETP_FW_IAP_INTERFACE_ERR (1<<4)
@@ -114,11 +136,36 @@
 #define ETP_FW_SIZE		(ETP_FW_PAGE_SIZE * ETP_FW_PAGE_COUNT)
 
 enum {IAP_MODE = 0, MAIN_MODE};
+enum {TP_UNKNOWN, TP_RIGHT, TP_LEFT, TP_UP, TP_DOWN};
 
 struct dbfs_data {
 	bool	bfetch;
-	u8	buffer[ETP_REPORT_LENGTH - 2];
+	u8	buffer[ETP_MAX_REPORT_LEN];
 };
+
+struct __track_info {
+	int	onefinger_weight;
+	int	twofinger_weight;
+	int	left_weight;
+	int	right_weight;
+	int	up_weight;
+	int	down_weight;
+	int	finger_distance;
+	int	pressure_size;
+	int	last_fcount;
+	int	packet_count;
+	int	last_x[ETP_MAX_FINGERS];
+	int	last_y[ETP_MAX_FINGERS];
+	int	idx[ETP_MAX_FINGERS];
+	u8	last_packet[ETP_MAX_REPORT_LEN];
+	bool 	find_noise;
+	bool	find_twofinger;
+	int	twofinger_lowxpos;
+	int	twofinger_lowypos;
+	int	x_dis[ETP_MAX_REPORT_LEN];
+	int	y_dis[ETP_MAX_REPORT_LEN];
+};
+
 /* The main device structure */
 struct elan_tp_data {
 	struct i2c_client	*client;
@@ -128,7 +175,6 @@ struct elan_tp_data {
 	unsigned int		width_x;
 	unsigned int		width_y;
 	unsigned int		irq;
-	unsigned int		last_fcount;
 	bool			keep_click_event;
 	bool			enable_detail_info;
 
@@ -143,11 +189,15 @@ struct elan_tp_data {
 	/* irq wake is enabled */
 	bool			irq_wake;
 	bool			smbus;
+	bool			debug;
 
 	/* fields required for debug fs */
 	struct mutex		dbfs_mutex;
 	struct dentry		*dbfs_root;
 	struct dbfs_data	dbfs_buffer;
+
+	/* finger tracking information */
+	struct __track_info	trackinfo;
 };
 
 static int elan_i2c_read_block(struct i2c_client *client,
@@ -157,6 +207,8 @@ static int elan_i2c_write_cmd(struct i2c_client *client, u16 reg, u16 cmd);
 static int elan_i2c_reinitialize(struct i2c_client *client);
 static int elan_i2c_enable_calibrate(struct i2c_client *client);
 static int elan_i2c_disable_calibrate(struct i2c_client *client);
+static int elan_smbus_enable_calibrate(struct i2c_client *client);
+static int elan_smbus_disable_calibrate(struct i2c_client *client);
 static int elan_smbus_initialize(struct i2c_client *client);
 
 u8 val[256];
@@ -295,8 +347,9 @@ static int elan_iap_getmode(struct elan_tp_data *data)
 	int retval = 0;
 	struct i2c_client *client = data->client;
 
-	if (data->smbus == true)
-		;
+	if (data->smbus)
+		retval = i2c_smbus_read_block_data(client,
+					ETP_SMBUS_IAP_CTRL_REG, val);
 	else
 		retval = elan_i2c_read_cmd(client,
 					ETP_I2C_IAP_CTRL_REG, val);
@@ -318,8 +371,9 @@ static int elan_iap_checksum(struct elan_tp_data *data)
 	u16 checksum = -1;
 	struct i2c_client *client = data->client;
 
-	if (data->smbus == true)
-		;
+	if (data->smbus)
+		retval = i2c_smbus_read_block_data(client,
+					ETP_SMBUS_IAP_CHECKSUM_REG, val);
 	else
 		retval = elan_i2c_read_cmd(client,
 					ETP_I2C_IAP_CHECKSUM_REG, val);
@@ -336,11 +390,12 @@ static bool elan_iap_reset(struct elan_tp_data *data)
 	int retval = 0;
 	struct i2c_client *client = data->client;
 
-	if (data->smbus == true)
-		;
+	if (data->smbus)
+		retval = i2c_smbus_write_word_data(client, ETP_SMBUS_IAP_RESET_REG,
+						ETP_IAP_RESET);
 	else
-		retval = elan_i2c_write_cmd(client, ETF_I2C_IAP_RESET_REG,
-						ETP_I2C_IAP_RESET);
+		retval = elan_i2c_write_cmd(client, ETP_I2C_IAP_RESET_REG,
+						ETP_IAP_RESET);
 	if (retval < 0) {
 		dev_err(&client->dev, "Could't reset IC, %d\n", retval);
 		return false;
@@ -353,11 +408,12 @@ static bool elan_iap_setflashkey(struct elan_tp_data *data, int mode)
 	int retval = 0;
 	struct i2c_client *client = data->client;
 
-	if (data->smbus == true)
-		;
+	if (data->smbus)
+		retval = i2c_smbus_write_word_data(client, ETP_SMBUS_IAP_REG,
+					ETP_ENABLE_FWUPDATE);
 	else
 		retval = elan_i2c_write_cmd(client, ETP_I2C_IAP_REG,
-					ETP_I2C_ENABLE_FWUPDATE);
+					ETP_ENABLE_FWUPDATE);
 	if (retval < 0) {
 		dev_err(&client->dev, "Could't set flash key, %d\n", retval);
 		return false;
@@ -378,8 +434,8 @@ static bool elan_iap_page_write_ok(struct elan_tp_data *data)
 	int retval = 0;
 	struct i2c_client *client = data->client;
 
-	if (data->smbus == true)
-		;
+	if (data->smbus)
+		retval = i2c_smbus_read_block_data(client, ETP_SMBUS_IAP_CTRL_REG, val);
 	else
 		retval = elan_i2c_read_cmd(client, ETP_I2C_IAP_CTRL_REG, val);
 	if (retval < 0)
@@ -466,12 +522,19 @@ static int elan_prepare_fw_update(struct elan_tp_data *data)
 	}
 
 	/* read back to check we actually enabled successfully. */
-	if (elan_i2c_read_cmd(client, ETP_I2C_IAP_REG, val) < 0) {
-		dev_err(dev, "cannot get iap register\n");
-		return -1;
+	if (data->smbus) {
+		if (i2c_smbus_read_block_data(client, ETP_SMBUS_IAP_REG, val) < 0) {
+			dev_err(dev, "cannot get iap register\n");
+			return -1;
+		}
+	} else {
+		if (elan_i2c_read_cmd(client, ETP_I2C_IAP_REG, val) < 0) {
+			dev_err(dev, "cannot get iap register\n");
+			return -1;
+		}
 	}
 
-	if (le16_to_cpup((__le16 *)val) != ETP_I2C_ENABLE_FWUPDATE) {
+	if (le16_to_cpup((__le16 *)val) != ETP_ENABLE_FWUPDATE) {
 		dev_err(dev, "wrong iap password = 0x%X\n",
 				le16_to_cpup((__le16 *)val));
 		return -1;
@@ -496,8 +559,13 @@ static int elan_write_fw_block(struct elan_tp_data *data,
 	page_store[ETP_FW_PAGE_SIZE+3] = (u8)((checksum >> 8)&0xFF);
 
 	do {
-		ret = i2c_master_send(data->client, page_store,
-					 ETP_FW_PAGE_SIZE + 4);
+		if (data->smbus) {
+			ret = i2c_smbus_write_block_data(data->client,
+			ETP_SMBUS_WRITE_FW_BLOCK, ETP_FW_PAGE_SIZE + 4, page_store);
+		} else {
+			ret = i2c_master_send(data->client, page_store,
+						 ETP_FW_PAGE_SIZE + 4);
+		}
 
 		/* Wait for F/W to update one page ROM data. */
 		msleep(20);
@@ -600,12 +668,15 @@ static unsigned int elan_convert_res(char val)
 static int elan_get_iap_version(struct elan_tp_data *data)
 {
 	int ret;
-	if (data->smbus)
-		;
-	else
-		ret = elan_i2c_read_block(data->client,
+	if (data->smbus) {
+		i2c_smbus_read_block_data(data->client,
+					ETP_SMBUS_IAP_VERSION_REG, val);
+		ret = val[0];		
+	} else {
+		elan_i2c_read_block(data->client,
 				ETP_I2C_IAP_VERSION_REG, val, 3);
-	ret = le16_to_cpup((__le16 *)val);
+		ret = le16_to_cpup((__le16 *)val);
+	}
 	return ret;
 }
 
@@ -614,7 +685,7 @@ static int elan_get_x_max(struct elan_tp_data *data)
 	int ret;
 	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-					ETP_SMBUS_RANGE_QUERY, val);
+					ETP_SMBUS_RANGE_REG, val);
 		ret = (0x0f & val[0]) << 8 | val[1];
 	} else {
 		elan_i2c_read_cmd(data->client,
@@ -629,7 +700,7 @@ static int elan_get_y_max(struct elan_tp_data *data)
 	int ret;
 	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-					ETP_SMBUS_RANGE_QUERY, val);
+					ETP_SMBUS_RANGE_REG, val);
 		ret = (0xf0 & val[0]) << 4 | val[2];
 	} else {
 		elan_i2c_read_cmd(data->client,
@@ -644,7 +715,7 @@ static int elan_get_x_tracenum(struct elan_tp_data *data)
 	int ret;
 	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-				ETP_SMBUS_CAPABILITIES_QUERY, val);
+				ETP_SMBUS_XY_TRACENUM_REG, val);
 		ret = (val[1] - 1);
 	} else {
 		elan_i2c_read_cmd(data->client,
@@ -659,7 +730,7 @@ static int elan_get_y_tracenum(struct elan_tp_data *data)
 	int ret;
 	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-				ETP_SMBUS_CAPABILITIES_QUERY, val);
+				ETP_SMBUS_XY_TRACENUM_REG, val);
 		ret = (val[2] - 1);
 	} else {
 		ret = elan_i2c_read_cmd(data->client,
@@ -672,12 +743,15 @@ static int elan_get_y_tracenum(struct elan_tp_data *data)
 static int elan_get_fw_version(struct elan_tp_data *data)
 {
 	int ret;
-	if (data->smbus)
-		;
-	else
+	if (data->smbus) {
+		i2c_smbus_read_block_data(data->client,
+				ETP_SMBUS_FW_VERSION_REG, val);
+		ret = val[2];
+	} else {
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_FW_VERSION_REG, val);
-	ret = le16_to_cpup((__le16 *)val);
+		ret = le16_to_cpup((__le16 *)val);
+	}
 	return ret;
 }
 
@@ -685,7 +759,8 @@ static int elan_get_sm_version(struct elan_tp_data *data)
 {
 	int ret;
 	if (data->smbus)
-		;
+		i2c_smbus_read_block_data(data->client,
+				ETP_SMBUS_SM_VERSION_REG, val);
 	else
 		elan_i2c_read_block(data->client,
 				ETP_I2C_SM_VERSION_REG, val, 1);
@@ -696,38 +771,45 @@ static int elan_get_sm_version(struct elan_tp_data *data)
 static int elan_get_unique_id(struct elan_tp_data *data)
 {
 	int ret;
-	if (data->smbus)
-		;
-	else
+	if (data->smbus) {
+		i2c_smbus_read_block_data(data->client,
+				ETP_SMBUS_UNIQUEID_REG, val);
+		ret = val[1];
+	} else {
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_UNIQUEID_REG, val);
-	ret = le16_to_cpup((__le16 *)val);
+		ret = le16_to_cpup((__le16 *)val);
+	}
 	return ret;
 }
 
 static int elan_get_x_resolution(struct elan_tp_data *data)
 {
 	int ret;
-	if (data->smbus)
+	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-				ETP_SMBUS_RESOLUTION_QUERY, val);
-	else
+				ETP_SMBUS_RESOLUTION_REG, val);
+		ret = elan_convert_res(val[1] & 0x0F);
+	} else {
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_RESOLUTION_REG, val);
-	ret = elan_convert_res(val[0]);
+		ret = elan_convert_res(val[0]);
+	}
 	return ret;
 }
 
 static int elan_get_y_resolution(struct elan_tp_data *data)
 {
 	int ret;
-	if (data->smbus)
+	if (data->smbus) {
 		i2c_smbus_read_block_data(data->client,
-				ETP_SMBUS_RESOLUTION_QUERY, val);
-	else
+				ETP_SMBUS_RESOLUTION_REG, val);
+		ret = elan_convert_res((val[1] & 0xF0) >> 4);
+	} else {
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_RESOLUTION_REG, val);
-	ret = elan_convert_res(val[1]);
+		ret = elan_convert_res(val[1]);
+	}
 	return ret;
 }
 
@@ -736,7 +818,7 @@ static int elan_get_fw_checksum(struct elan_tp_data *data)
 	int ret;
 	if (data->smbus)
 		i2c_smbus_read_block_data(data->client,
-				ETP_SMBUS_FW_CHECKSUM, val);
+				ETP_SMBUS_FW_CHECKSUM_REG, val);
 	else
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_FW_CHECKSUM_REG, val);
@@ -748,7 +830,8 @@ static int elan_get_max_baseline(struct elan_tp_data *data)
 {
 	int ret;
 	if (data->smbus)
-		;
+		i2c_smbus_read_block_data(data->client,
+				ETP_SMBUS_MAX_BASELINE_REG, val);
 	else
 		elan_i2c_read_cmd(data->client,
 				ETP_I2C_MAX_BASELINE_REG, val);
@@ -760,7 +843,8 @@ static int elan_get_min_baseline(struct elan_tp_data *data)
 {
 	int ret;
 	if (data->smbus)
-		;
+		i2c_smbus_read_block_data(data->client,
+				ETP_SMBUS_MIN_BASELINE_REG, val);
 	else
 		elan_i2c_read_cmd(data->client,
 			ETP_I2C_MIN_BASELINE_REG, val);
@@ -768,93 +852,25 @@ static int elan_get_min_baseline(struct elan_tp_data *data)
 	return ret;
 }
 
-static int elan_check_packet(struct elan_tp_data *data, u8 *packet)
-{
-	u8 report_id = packet[HID_REPORT_ID_OFFSET];
 
-	/* check report id */
-	if (report_id != ETP_REPORT_ID) {
-		dev_info(&data->client->dev, "check package fail! id=%x\n",
-						report_id);
-		return -1;
-	}
-	return 0;
+static int elan_enable_calibrate(struct elan_tp_data *data)
+{
+	int ret;
+	if (data->smbus)
+		ret = elan_smbus_enable_calibrate(data->client);
+	else
+		ret = elan_i2c_enable_calibrate(data->client);
+	return ret;
 }
 
-static void elan_report_absolute(struct elan_tp_data *data, u8 *packet)
+static int elan_disable_calibrate(struct elan_tp_data *data)
 {
-	struct input_dev *input = data->input;
-	u8 *finger_data = &packet[ETP_FINGER_DATA_OFFSET];
-	bool finger_on;
-	int pos_x, pos_y;
-	int pressure, mk_x, mk_y;
-	int i, area_x, area_y, major, minor, new_pressure;
-	int finger_count = 0;
-	int btn_click;
-
-	btn_click = (packet[3] & 0x01);
-	for (i = 0; i < ETP_MAX_FINGERS; i++) {
-		finger_on = (packet[3] >> (3 + i)) & 0x01;
-
-		if (finger_on) {
-			pos_x = ((finger_data[0] & 0xf0) << 4) |
-				finger_data[1];
-			pos_y = ((finger_data[0] & 0x0f) << 8) |
-				finger_data[2];
-			pos_y =  data->max_y - pos_y;
-			mk_x = (finger_data[3] & 0x0f);
-			mk_y = (finger_data[3] >> 4);
-			pressure = finger_data[4];
-
-			area_x = mk_x * (data->width_x - 90);
-			area_y = mk_y * (data->width_y - 90);
-
-			major = max(area_x, area_y);
-			minor = min(area_x, area_y);
-
-			new_pressure = pressure + ETP_MIN_TAP_PRESSURE;
-			if (new_pressure > 255)
-				new_pressure = 255;
-
-			input_mt_slot(input, i);
-			input_mt_report_slot_state(input, MT_TOOL_FINGER,
-									true);
-			input_report_abs(input, ABS_MT_POSITION_X, pos_x);
-			input_report_abs(input, ABS_MT_POSITION_Y, pos_y);
-			input_report_abs(input, ABS_MT_PRESSURE, new_pressure);
-			input_report_abs(input, ABS_TOOL_WIDTH, mk_x);
-			input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
-			input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
-			finger_data += ETP_FINGER_DATA_LEN;
-			finger_count++;
-
-		} else {
-			input_mt_slot(input, i);
-			input_mt_report_slot_state(input,
-						MT_TOOL_FINGER, false);
-		}
-	}
-
-	/*
-	if (data->keep_click_event == true && finger_count != 0) {
-		btn_click = 1;
-		data->keep_click_event = false;
-	} else {
-		if (finger_count == 0 && data->last_fcount == 0) {
-			if(btn_click) {
-				btn_click = 0;
-				data->keep_click_event = true;
-			} else {
-				data->keep_click_event = false;
-			}
-		}
-	}
-	*/
-
-	input_report_key(input, BTN_LEFT, (btn_click == 1));
-	input_mt_report_pointer_emulation(input, true);
-	input_sync(input);
-	data->last_fcount = finger_count;
+	int ret;
+	if (data->smbus)
+		ret = elan_smbus_disable_calibrate(data->client);
+	else
+		ret = elan_i2c_disable_calibrate(data->client);
+	return ret;
 }
 
 /********************************************************************
@@ -929,6 +945,7 @@ static ssize_t elan_read_iap_ver(struct device *dev,
 	return sprintf(buf, "0x%04x\n", data->iap_version);
 }
 
+
 static ssize_t elan_update_fw(struct device *dev,
 				  struct device_attribute *attr,
 				  const char *buf, size_t count)
@@ -953,20 +970,20 @@ static ssize_t elan_do_calibrate(struct device *dev,
 	int ret = 0;
 	val[0] = 0;
 
-	if (data->smbus) {
-		;
-	} else {
-		disable_irq(data->irq);
-		elan_i2c_enable_calibrate(data->client);
+	disable_irq(data->irq);
+	elan_enable_calibrate(data);
+	if (data->smbus)
+		i2c_smbus_write_byte_data(data->client, ETP_SMBUS_CALIBRATE_REG, 1);
+	else
 		elan_i2c_write_cmd(data->client, ETP_I2C_CALIBRATE_REG, 1);
-	}
-
+	
 	do {
 		/* wait 250ms and check finish or not */
 		msleep(250);
 
 		if (data->smbus)
-			;
+			i2c_smbus_read_block_data(data->client,
+					ETP_SMBUS_CALIBRATE_REG, val);
 		else
 			elan_i2c_read_block(data->client,
 					ETP_I2C_CALIBRATE_REG, val, 1);
@@ -976,12 +993,8 @@ static ssize_t elan_do_calibrate(struct device *dev,
 			break;
 	} while (--tries);
 
-	if (data->smbus) {
-		;
-	} else {
-		elan_i2c_disable_calibrate(data->client);
-		enable_irq(data->irq);
-	}
+	elan_disable_calibrate(data);
+	enable_irq(data->irq);
 
 	if (tries == 0) {
 		dev_info(dev, "Failed to calibrate. Timeout.\n");
@@ -1002,11 +1015,11 @@ static ssize_t elan_read_baseline(struct device *dev,
 	int max_baseline, min_baseline;
 
 	disable_irq(data->irq);
-	elan_i2c_enable_calibrate(data->client);
+	elan_enable_calibrate(data);
 	msleep(250);
 	max_baseline = elan_get_max_baseline(data);
 	min_baseline = elan_get_min_baseline(data);
-	elan_i2c_disable_calibrate(data->client);
+	elan_disable_calibrate(data);
 	enable_irq(data->irq);
 	return sprintf(buf, "max:%d min:%d\n", max_baseline, min_baseline);
 }
@@ -1032,6 +1045,24 @@ static ssize_t elan_do_reinitialize(struct device *dev,
 	return sprintf(buf, "reinitialize success\n");
 }
 
+static ssize_t elan_enable_debug(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct elan_tp_data *data = dev_get_drvdata(dev);
+	data->debug = true;
+	return sprintf(buf, "enable debug mode\n");
+}
+
+static ssize_t elan_disable_debug(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct elan_tp_data *data = dev_get_drvdata(dev);
+	data->debug = false;
+	return sprintf(buf, "disable debug mode\n");
+}
+
 static DEVICE_ATTR(unique_id, S_IRUGO, elan_read_unique_id, NULL);
 static DEVICE_ATTR(firmware_version, S_IRUGO, elan_read_fw_ver, NULL);
 static DEVICE_ATTR(sample_version, S_IRUGO, elan_read_sm_ver, NULL);
@@ -1043,6 +1074,8 @@ static DEVICE_ATTR(baseline, S_IRUGO, elan_read_baseline, NULL);
 static DEVICE_ATTR(reinitialize, S_IRUGO, elan_do_reinitialize, NULL);
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, elan_do_calibrate);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, elan_update_fw);
+static DEVICE_ATTR(debugon, S_IRUGO, elan_enable_debug, NULL);
+static DEVICE_ATTR(debugoff, S_IRUGO, elan_disable_debug, NULL);
 
 static struct attribute *elan_sysfs_entries[] = {
 	&dev_attr_unique_id.attr,
@@ -1056,6 +1089,8 @@ static struct attribute *elan_sysfs_entries[] = {
 	&dev_attr_reinitialize.attr,
 	&dev_attr_calibrate.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_debugon.attr,
+	&dev_attr_debugoff.attr,
 	NULL,
 };
 
@@ -1067,62 +1102,37 @@ static const struct attribute_group elan_sysfs_group = {
 * Elan smbus interface
 *******************************************************************
 */
-static int elan_smbus_open(struct input_dev *input)
-{
-	struct elan_tp_data *data = input_get_drvdata(input);
-
-	return i2c_smbus_write_byte(data->client, ETP_SMBUS_ENABLE_TP);
-}
-
-static void elan_smbus_close(struct input_dev *input)
-{
-	struct elan_tp_data *data = input_get_drvdata(input);
-
-	i2c_smbus_write_byte(data->client, ETP_SMBUS_DISABLE_TP);
-}
-
-static void elan_smbus_alert(struct i2c_client *client,
-			     unsigned int __data)
-{
-	struct elan_tp_data *data = i2c_get_clientdata(client);
-	u8 packet[ETP_REPORT_LENGTH];
-	int retval;
-
-	retval = mutex_lock_interruptible(&data->dbfs_mutex);
-	if (retval)
-		return;
-
-	retval = i2c_smbus_read_block_data(data->client,
-					ETP_SMBUS_GET_REPORT, packet);
-
-	if (retval != ETP_REPORT_LENGTH ||
-		      elan_check_packet(data, packet)) {
-		dev_err(&data->client->dev, "wrong packet data.");
-		goto elan_alert_end;
-	}
-
-	elan_report_absolute(data, packet);
-	data->dbfs_buffer.bfetch = false;
-	memcpy(data->dbfs_buffer.buffer, (packet + 2),
-				(ETP_REPORT_LENGTH - 2));
-elan_alert_end:
-	mutex_unlock(&data->dbfs_mutex);
-}
-
 static int elan_smbus_initialize(struct i2c_client *client)
 {
-	u8 check[] = { 0x55, 0x55, 0x55, 0x55, 0x55 };
-	u8 values[5];
+	u8 check[ETP_SMBUS_HELLOPACKET_LEN] = { 0x55, 0x55, 0x55, 0x55, 0x55 };
+	u8 values[ETP_SMBUS_HELLOPACKET_LEN] = { 0, 0, 0, 0, 0 };
 	int ret;
 
-	ret = i2c_smbus_read_block_data(client, ETP_SMBUS_RESET_CMD, values);
-	if (ret != 5)
+	ret = i2c_smbus_read_block_data(client, ETP_SMBUS_HELLOPACKET_CMD, values);
+	if (ret != ETP_SMBUS_HELLOPACKET_LEN) {
+		dev_info(&client->dev, "hello packet length incorrect [%d]\n", ret);
 		return -1;
+	}
 
-	if (memcmp(values, check, 5))
+	if (memcmp(values, check, ETP_SMBUS_HELLOPACKET_LEN)) {
+		dev_info(&client->dev, "hello packet fail [%x %x %x %x %x]\n",
+			values[0], values[1], values[2], values[3], values[4]);
 		return -1;
+	}
 
 	return 0;
+}
+
+static int elan_smbus_enable_calibrate(struct i2c_client *client)
+{
+	return i2c_smbus_write_byte_data(client, ETP_SMBUS_CMD_REG,
+			ETP_ENABLE_ABS|ETP_ENABLE_CALIBRATE);
+}
+
+static int elan_smbus_disable_calibrate(struct i2c_client *client)
+{
+	return i2c_smbus_write_byte_data(client, ETP_SMBUS_CMD_REG,
+			ETP_ENABLE_ABS|ETP_DISABLE_CALIBRATE);
 }
 
 /*****************************************************************
@@ -1216,19 +1226,19 @@ static int elan_i2c_sleep(struct i2c_client *client)
 static int elan_i2c_enable_absolute_mode(struct i2c_client *client)
 {
 	return elan_i2c_write_cmd(client, ETP_I2C_CMD_REG,
-						ETP_I2C_ENABLE_ABS);
+						ETP_ENABLE_ABS);
 }
 
 static int elan_i2c_enable_calibrate(struct i2c_client *client)
 {
 	return elan_i2c_write_cmd(client, ETP_I2C_CMD_REG,
-			ETP_I2C_ENABLE_ABS|ETP_I2C_ENABLE_CALIBRATE);
+			ETP_ENABLE_ABS|ETP_ENABLE_CALIBRATE);
 }
 
 static int elan_i2c_disable_calibrate(struct i2c_client *client)
 {
 	return elan_i2c_write_cmd(client, ETP_I2C_CMD_REG,
-			ETP_I2C_ENABLE_ABS|ETP_I2C_DISABLE_CALIBRATE);
+			ETP_ENABLE_ABS|ETP_DISABLE_CALIBRATE);
 }
 
 static int elan_i2c_get_desc(struct i2c_client *client, u8 *val)
@@ -1301,43 +1311,197 @@ err_i2c_reinitialize:
 	return ret;
 }
 
-static irqreturn_t elan_i2c_isr(int irq, void *dev_id)
+/*****************************************************************
+* Elan isr functions
+******************************************************************
+*/
+
+static void elan_clear_trackinfo(struct elan_tp_data *data)
+{
+	int i;
+
+	data->trackinfo.onefinger_weight = 0;
+	data->trackinfo.twofinger_weight = 0;
+	data->trackinfo.left_weight = 0;
+	data->trackinfo.right_weight = 0;
+	data->trackinfo.up_weight = 0;
+	data->trackinfo.down_weight = 0;
+	data->trackinfo.finger_distance = 0;
+	data->trackinfo.pressure_size = 0;
+	data->trackinfo.last_fcount = 0;
+	data->trackinfo.packet_count = 0;
+	data->trackinfo.find_noise = false;
+	data->trackinfo.find_twofinger = false;
+	data->trackinfo.twofinger_lowxpos = 0;
+	data->trackinfo.twofinger_lowypos = 0;
+	for (i = 0; i < ETP_MAX_FINGERS; i++) {
+		data->trackinfo.x_dis[i] = 0;
+		data->trackinfo.y_dis[i] = 0;
+		data->trackinfo.last_x[i] = 0;
+		data->trackinfo.last_y[i] = 0;
+		data->trackinfo.idx[i] = 0;
+	}
+}
+
+static int elan_check_packet(struct elan_tp_data *data, u8 *packet)
+{
+	u8 report_id;
+
+	if (data->smbus)
+		report_id = packet[0];
+	else
+		report_id = packet[HID_REPORT_ID_OFFSET];
+
+	/* check report id */
+	if (report_id != ETP_REPORT_ID) {
+		dev_info(&data->client->dev, "check package fail! id=%x\n",
+						report_id);
+		return -1;
+	}
+	return 0;
+}
+
+static void elan_report_absolute(struct elan_tp_data *data, u8 *packet)
+{
+	struct input_dev *input = data->input;
+	u8 *finger_data;
+	bool finger_on;
+	int pos_x, pos_y;
+	int pressure, mk_x, mk_y;
+	int i, area_x, area_y, major, minor, new_pressure;
+	int finger_count = 0;
+	int btn_click;
+	u8  tp_info;
+
+	if (data->smbus) {
+		finger_data = &packet[ETP_SMBUS_FINGER_DATA_OFFSET];
+		tp_info = packet[1];
+	} else {
+		finger_data = &packet[ETP_I2C_FINGER_DATA_OFFSET];
+		tp_info = packet[3];
+	}
+if (data->debug) {
+	dev_info(&data->client->dev, "Report data from driver to OS:");
+}
+	btn_click = (tp_info & 0x01);
+	for (i = 0 ; i < ETP_MAX_FINGERS ; i++) {
+		finger_on = (tp_info >> (3 + i)) & 0x01;
+
+		if (finger_on) {
+			pos_x = ((finger_data[0] & 0xf0) << 4) |
+				finger_data[1];
+			pos_y = ((finger_data[0] & 0x0f) << 8) |
+				finger_data[2];
+			pos_y =  data->max_y - pos_y;
+			mk_x = (finger_data[3] & 0x0f);
+			mk_y = (finger_data[3] >> 4);
+			pressure = finger_data[4];
+
+			area_x = mk_x * (data->width_x - 90);
+			area_y = mk_y * (data->width_y - 90);
+
+			major = max(area_x, area_y);
+			minor = min(area_x, area_y);
+
+			new_pressure = pressure + ETP_MIN_TAP_PRESSURE;
+			if (new_pressure > 255)
+				new_pressure = 255;
+
+			input_mt_slot(input, i);
+			input_mt_report_slot_state(input, MT_TOOL_FINGER,
+									true);
+			input_report_abs(input, ABS_MT_POSITION_X, pos_x);
+			input_report_abs(input, ABS_MT_POSITION_Y, pos_y);
+			input_report_abs(input, ABS_MT_PRESSURE, new_pressure);
+			input_report_abs(input, ABS_TOOL_WIDTH, mk_x);
+			input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
+			input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
+			finger_data += ETP_FINGER_DATA_LEN;
+			finger_count++;
+
+if (data->debug) {
+dev_info(&data->client->dev, "[%d] x=%d y=%d pressure=%d width=%d major=%d minor=%d",
+				i, pos_x,pos_y, new_pressure,mk_x,major,minor);
+}
+
+		} else {
+			input_mt_slot(input, i);
+			input_mt_report_slot_state(input,
+						MT_TOOL_FINGER, false);
+		}
+	}
+if (data->debug && finger_count == 0)
+dev_info(&data->client->dev, "all finger up.");
+	input_report_key(input, BTN_LEFT, (btn_click == 1));
+	input_mt_report_pointer_emulation(input, true);
+	input_sync(input);
+
+}
+
+static irqreturn_t elan_isr(int irq, void *dev_id)
 {
 	struct elan_tp_data *data = dev_id;
-	u8 packet[ETP_REPORT_LENGTH];
+	u8 raw[ETP_MAX_REPORT_LEN];
 	int retval;
+	int report_len;
 
 	retval = mutex_lock_interruptible(&data->dbfs_mutex);
 	if (retval)
 		return IRQ_HANDLED;
 
 	if (data->updated_fw) {
-		retval = i2c_master_recv(data->client, packet, ETP_INF_LENGTH);
 
-		if (retval == 2 && !le16_to_cpup((__le16 *)packet)) {
-			dev_info(&data->client->dev,
-				"reinitializing after F/W update...");
-			elan_i2c_reinitialize(data->client);
-		}
-		data->updated_fw = false;
-		goto elan_isr_end;
-	}
-
-	retval = i2c_master_recv(data->client, packet, ETP_REPORT_LENGTH);
-	if (retval == ETP_REPORT_LENGTH) {
-		if (elan_check_packet(data, packet) < 0) {
-			dev_err(&data->client->dev, "wrong packet data.");
+		if (data->smbus) {
+			data->updated_fw = false;
+			goto elan_isr_end;
+		} else {
+			retval = i2c_master_recv(data->client, raw, ETP_INF_LENGTH);
+			if (retval == 2 && !le16_to_cpup((__le16 *)raw)) {
+				dev_info(&data->client->dev,
+					"reinitializing after F/W update...");
+				elan_i2c_reinitialize(data->client);
+			}
+			data->updated_fw = false;
 			goto elan_isr_end;
 		}
+	}
+
+	if (data->smbus) {
+		report_len = ETP_SMBUS_REPORT_LEN;
+		retval = i2c_smbus_read_block_data(data->client, ETP_SMBUS_PACKET_QUERY, raw);
 	} else {
-		dev_err(&data->client->dev, "wrong packet data.");
+		report_len = ETP_I2C_REPORT_LEN;
+		retval = i2c_master_recv(data->client, raw, report_len);
+	}
+
+	if (retval != report_len) {
+		dev_err(&data->client->dev, "packet len wrong (%d)", retval);
 		goto elan_isr_end;
 	}
 
-	elan_report_absolute(data, packet);
+	if (elan_check_packet(data, raw) < 0) {
+		dev_err(&data->client->dev, "wrong packet format.");
+		goto elan_isr_end;
+	}
+if (data->debug) {
+dev_info(&data->client->dev, "Get data from firmware to driver:");
+dev_info(&data->client->dev, "%04x %04x %04x %04x %04x %04x %04x %04x",
+	raw[0],raw[1],raw[2],raw[3],raw[4],raw[5],raw[6],raw[7]);
+dev_info(&data->client->dev, "%04x %04x %04x %04x %04x %04x %04x %04x",
+	raw[8],raw[9],raw[10],raw[11],raw[12],raw[13],raw[14],raw[15]);
+dev_info(&data->client->dev, "%04x %04x %04x %04x %04x %04x %04x %04x",
+	raw[16],raw[17],raw[18],raw[19],raw[20],raw[21],raw[22],raw[23]);
+dev_info(&data->client->dev, "%04x %04x %04x %04x %04x %04x %04x %04x",
+	raw[24],raw[25],raw[26],raw[27],raw[28],raw[29],raw[30],raw[31]);
+dev_info(&data->client->dev, "%04x %04x",raw[32],raw[33]);
+}
+	elan_report_absolute(data, raw);
+if (data->debug) {
+dev_info(&data->client->dev, "\n");
+}
 	data->dbfs_buffer.bfetch = false;
-	memcpy(data->dbfs_buffer.buffer, (packet + 2),
-				(ETP_REPORT_LENGTH - 2));
+	memcpy(data->dbfs_buffer.buffer, raw, report_len);
+
 elan_isr_end:
 	mutex_unlock(&data->dbfs_mutex);
 	return IRQ_HANDLED;
@@ -1354,10 +1518,6 @@ static int elan_input_dev_create(struct elan_tp_data *data)
 	data->input = input = input_allocate_device();
 	if (!input)
 		return -ENOMEM;
-	if (data->smbus) {
-		input->open = elan_smbus_open;
-		input->close = elan_smbus_close;
-	}
 	input->name = "Elan Touchpad";
 	input->id.bustype = BUS_I2C;
 	input->dev.parent = &data->client->dev;
@@ -1406,12 +1566,14 @@ static int elan_input_dev_create(struct elan_tp_data *data)
 		"Elan Touchpad Information:\n"
 		"    Module unique ID:  0x%04x\n"
 		"    Firmware Version:  0x%04x\n"
+		"    Sample Version:  0x%04x\n"
 		"    IAP Version:  0x%04x\n"
 		"    Max ABS X,Y:   %d,%d\n"
 		"    Width X,Y:   %d,%d\n"
 		"    Resolution X,Y:   %d,%d (dots/mm)\n",
 		data->unique_id,
 		data->fw_version,
+		data->sm_version,
 		data->iap_version,
 		data->max_x, data->max_y,
 		data->width_x, data->width_y,
@@ -1472,6 +1634,8 @@ static int elan_probe(struct i2c_client *client,
 	union i2c_smbus_data dummy;
 	struct device *dev = &client->dev;
 
+	dev_info(dev, "elan driver probe start\n");
+
 	adapter_func = elan_check_adapter_functionality(client);
 	if (adapter_func == ELAN_ADAPTER_FUNC_NONE) {
 		dev_err(dev, "not a supported I2C/SMBus adapter\n");
@@ -1491,17 +1655,15 @@ static int elan_probe(struct i2c_client *client,
 	data->updated_fw = false;
 	data->enable_detail_info = false;
 	data->adapter_func = adapter_func;
-	data->last_fcount = 0;
 	data->keep_click_event = false;
+	data->debug = false;
+	data->irq = client->irq;
+	elan_clear_trackinfo(data);
+
 	/* i2c isn't supported, set smbus */
-	if (data->adapter_func == ELAN_ADAPTER_FUNC_SMBUS)
+	if (data->adapter_func == ELAN_ADAPTER_FUNC_SMBUS) {
+		dev_info(&client->dev, "elan smbus interface tp.\n");
 		data->smbus = true;
-	else
-		data->smbus = false;
-	i2c_set_clientdata(client, data);
-
-	if (data->smbus) {
-
 		ret = elan_smbus_initialize(client);
 		if (ret < 0)
 			goto err_init;
@@ -1514,9 +1676,17 @@ static int elan_probe(struct i2c_client *client,
 			dev_info(&client->dev, "error create elan debugfs.\n");
 			goto err_input_dev;
 		}
-
+		ret = request_threaded_irq(client->irq, NULL, elan_isr,
+					   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+					   client->name, data);
+		if (ret < 0) {
+			dev_info(&client->dev, "Could not register irq=%d\n",
+								 client->irq);
+			goto err_irq;
+		}
 	} else {
-		data->irq = client->irq;
+		dev_info(&client->dev, "elan i2c interface tp.\n");		
+		data->smbus = false;
 		ret = elan_i2c_initialize(client);
 		if (ret < 0)
 			goto err_init;
@@ -1531,7 +1701,7 @@ static int elan_probe(struct i2c_client *client,
 			goto err_input_dev;
 		}
 
-		ret = request_threaded_irq(client->irq, NULL, elan_i2c_isr,
+		ret = request_threaded_irq(client->irq, NULL, elan_isr,
 					   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 					   client->name, data);
 		if (ret < 0) {
@@ -1550,22 +1720,20 @@ static int elan_probe(struct i2c_client *client,
 			dev_err(&client->dev, "device wake up failed.\n");
 			goto err_switch_mode;
 		}
-		device_init_wakeup(&client->dev, 1);
 	}
-
+	device_init_wakeup(&client->dev, 1);
 	ret = sysfs_create_group(&client->dev.kobj, &elan_sysfs_group);
 	if (ret < 0) {
 		dev_err(&client->dev, "Cannot register dev attribute %d", ret);
 		goto err_switch_mode;
 	}
-
-	dev_info(&client->dev, "Elan I2C Trackpad probe success.\n");
+	i2c_set_clientdata(client, data);
+	dev_info(&client->dev, "Elan Trackpad probe success.\n");
 
 	return 0;
 
 err_switch_mode:
-	if (data->smbus == false)
-		free_irq(data->irq, data);
+	free_irq(data->irq, data);
 err_irq:
 	input_free_device(data->input);
 	debugfs_remove_recursive(data->dbfs_root);
@@ -1573,7 +1741,7 @@ err_irq:
 err_input_dev:
 	kfree(data);
 err_init:
-	dev_err(&client->dev, "Elan I2C Trackpad probe fail!\n");
+	dev_err(&client->dev, "Elan Trackpad probe fail!\n");
 	return ret;
 }
 
@@ -1581,9 +1749,7 @@ static int elan_remove(struct i2c_client *client)
 {
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 
-	if (data->smbus == false)
-		free_irq(data->irq, data);
-
+	free_irq(data->irq, data);
 	debugfs_remove_recursive(data->dbfs_root);
 	mutex_destroy(&data->dbfs_mutex);
 
@@ -1600,16 +1766,17 @@ static int elan_suspend(struct device *dev)
 	int ret;
 	struct elan_tp_data *data = dev_get_drvdata(dev);
 
-	if (data->smbus) {
-		i2c_smbus_write_byte(data->client, ETP_SMBUS_DISABLE_TP);
-		dev_info(dev, "Elan tp going to suspend!\n");
-	} else {
-		disable_irq(data->irq);
+	disable_irq(data->irq);
+	if (data->smbus)
+		ret = i2c_smbus_write_byte(data->client, ETP_SMBUS_DISABLE_TP);
+	else
 		ret = elan_i2c_sleep(data->client);
-		if (ret < 0)
-			dev_err(dev, "suspend mode failed, %d\n", ret);
-		else
-			dev_info(dev, "Elan tp going to suspend!\n");
+
+	if (ret < 0) {
+		dev_err(dev, "suspend mode failed, %d\n", ret);
+	} else {
+		dev_info(dev, "Elan tp going to suspend!\n");
+	
 		if (device_may_wakeup(dev)) {
 			data->irq_wake = (enable_irq_wake(data->irq) == 0);
 			dev_info(dev, "Elan TP enable irq wakeup\n");
@@ -1623,21 +1790,22 @@ static int elan_resume(struct device *dev)
 	int ret = 0;
 	struct elan_tp_data *data = dev_get_drvdata(dev);
 
-	if (data->smbus) {
-		ret = elan_smbus_initialize(data->client);
-	} else {
-		if (device_may_wakeup(dev) && data->irq_wake) {
-			disable_irq_wake(data->irq);
-			dev_info(dev, "Elan TP disable irq wakeup\n");
-		}
-		ret = elan_i2c_reinitialize(data->client);
-		enable_irq(data->irq);
+	if (device_may_wakeup(dev) && data->irq_wake) {
+		disable_irq_wake(data->irq);
+		dev_info(dev, "Elan TP disable irq wakeup\n");
 	}
-	if (ret < 0)
-		dev_info(dev, "resume active power failed, %d\n", ret);
-	else
-		dev_info(dev, "Elan tp wakeup.\n");
 
+	if (data->smbus)
+		ret = i2c_smbus_write_byte(data->client, ETP_SMBUS_ENABLE_TP);
+	else
+		ret = elan_i2c_reinitialize(data->client);
+
+	if (ret < 0) {
+		dev_info(dev, "resume active power failed, %d\n", ret);
+	} else {
+		dev_info(dev, "Elan tp wakeup.\n");
+	}
+	enable_irq(data->irq);
 	return 0;
 }
 #endif
@@ -1657,8 +1825,7 @@ static struct i2c_driver elan_driver = {
 		.pm	= &elan_pm_ops,
 	},
 	.probe		= elan_probe,
-	.remove		= __devexit_p(elan_remove),
-	.alert		= elan_smbus_alert,
+	.remove		= elan_remove,
 	.id_table	= elan_id,
 };
 

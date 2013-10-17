@@ -34,6 +34,7 @@
 #define CYAPA_TP_I2C_ADDR	0x67
 #define ISL_ALS_I2C_ADDR	0x44
 #define TAOS_ALS_I2C_ADDR	0x29
+#define ELAN_TP_I2C_ADDR	0x15
 
 static struct i2c_client *als;
 static struct i2c_client *tp;
@@ -54,6 +55,12 @@ enum i2c_adapter_type {
 
 static struct i2c_board_info __initdata cyapa_device = {
 	I2C_BOARD_INFO("cyapa", CYAPA_TP_I2C_ADDR),
+	.flags		= I2C_CLIENT_WAKE,
+};
+
+
+static struct i2c_board_info __initdata elan_device = {
+	I2C_BOARD_INFO("elan_i2c", ELAN_TP_I2C_ADDR),
 	.flags		= I2C_CLIENT_WAKE,
 };
 
@@ -288,6 +295,13 @@ static int __init setup_cyapa_smbus_tp(const struct dmi_system_id *id)
 	return 0;
 }
 
+static int __init setup_elan_smbus_tp(const struct dmi_system_id *id)
+{
+	/* add cyapa touchpad */
+	tp = add_smbus_device("trackpad", &elan_device);
+	return 0;
+}
+
 static int __init setup_atmel_224s_tp(const struct dmi_system_id *id)
 {
 	const unsigned short atmel_addr_list[] = { ATMEL_TP_I2C_BL_ADDR,
@@ -305,7 +319,8 @@ static int __init setup_atmel_224s_tp(const struct dmi_system_id *id)
 static int __init setup_lumpy_tp(const struct dmi_system_id *id)
 {
 	/* first try cyapa touchpad on smbus */
-	setup_cyapa_smbus_tp(id);
+	/* setup_cyapa_smbus_tp(id); */
+	setup_elan_smbus_tp(id);
 	if (tp)
 		return 0;
 
@@ -401,7 +416,7 @@ static const struct __initdata dmi_system_id chromeos_laptop_dmi_table[] = {
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Parrot"),
 		},
-		.callback = setup_cyapa_smbus_tp,
+		.callback = setup_elan_smbus_tp,//setup_cyapa_smbus_tp,
 	},
 	{
 		.ident = "Butterfy - Touchpad",

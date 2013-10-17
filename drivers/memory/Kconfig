@@ -50,4 +50,13 @@ config TEGRA30_MC
 	  analysis, especially for IOMMU/SMMU(System Memory Management
 	  Unit) module.
 
+config TEGRA124_EMC
+	bool "Tegra124 External Memory Controller(EMC) driver"
+	default y
+	depends on TEGRA124_MC
+	help
+	  This driver is for the External Memory Controller(EMC) module
+	  available in Tegra124 SoCs.
+
+
 endif

@@ -423,26 +423,16 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 		&& !list_empty(&ctx->src_queue)) {
 		src_buf = list_entry(ctx->src_queue.next, struct s5p_mfc_buf,
 								list);
-		ctx->consumed_stream += s5p_mfc_hw_call(dev->mfc_ops,
-						get_consumed_stream, dev);
-		if (ctx->codec_mode != S5P_MFC_CODEC_H264_DEC &&
-			ctx->consumed_stream + STUFF_BYTE <
-			src_buf->b->v4l2_planes[0].bytesused) {
-			/* Run MFC again on the same buffer */
-			mfc_debug(2, "Running again the same buffer\n");
-			ctx->after_packed_pb = 1;
-		} else {
-			mfc_debug(2, "MFC needs next buffer\n");
-			ctx->consumed_stream = 0;
-			if (src_buf->flags & MFC_BUF_FLAG_EOS)
-				ctx->state = MFCINST_FINISHING;
-			list_del(&src_buf->list);
-			ctx->src_queue_cnt--;
-			if (s5p_mfc_hw_call(dev->mfc_ops, err_dec, err) > 0)
-				vb2_buffer_done(src_buf->b, VB2_BUF_STATE_ERROR);
-			else
-				vb2_buffer_done(src_buf->b, VB2_BUF_STATE_DONE);
-		}
+		mfc_debug(2, "MFC needs next buffer\n");
+		ctx->consumed_stream = 0;
+		if (src_buf->flags & MFC_BUF_FLAG_EOS)
+			ctx->state = MFCINST_FINISHING;
+		list_del(&src_buf->list);
+		ctx->src_queue_cnt--;
+		if (s5p_mfc_hw_call(dev->mfc_ops, err_dec, err) > 0)
+			vb2_buffer_done(src_buf->b, VB2_BUF_STATE_ERROR);
+		else
+			vb2_buffer_done(src_buf->b, VB2_BUF_STATE_DONE);
 	}
 leave_handle_frame:
 	spin_unlock_irqrestore(&dev->irqlock, flags);

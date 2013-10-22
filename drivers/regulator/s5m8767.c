@@ -28,6 +28,10 @@
 #define S5M8767_OPMODE_MASK	0x3
 #define S5M8767_OPMODE_SHIFT	6
 #define S5M8767_OPMODE_SM       (S5M8767_OPMODE_MASK << S5M8767_OPMODE_SHIFT)
+#define S5M8767_PMUMODE_MASK	0x3
+#define S5M8767_PMUMODE_SHIFT	2
+#define S5M8767_PMUMODE_SM      (S5M8767_PMUMODE_MASK << S5M8767_PMUMODE_SHIFT)
+#define S5M8767_PMUMODE_DEFAULT 0x2
 
 struct s5m8767_info {
 	struct device *dev;
@@ -157,6 +161,8 @@ static int s5m8767_get_register(struct regulator_dev *rdev,
 	struct s5m8767_info *s5m8767 = rdev_get_drvdata(rdev);
 	int i;
 	int op_mode = 0x3;
+	int pmu_mode = S5M8767_PMUMODE_DEFAULT;
+
 	for (i = 0; i < s5m8767->iodev->pdata->num_regulators; i++)
 		if (reg_id == s5m8767->iodev->pdata->regulators[i].id)
 			break;
@@ -167,6 +173,7 @@ static int s5m8767_get_register(struct regulator_dev *rdev,
 	}
 #ifdef CONFIG_OF
 	op_mode = s5m8767->iodev->pdata->regulators[i].reg_op_mode;
+	pmu_mode = s5m8767->iodev->pdata->regulators[i].pmu_mode;
 #endif
 	*pattern = op_mode << S5M8767_OPMODE_SHIFT;
 	*mask = S5M8767_OPMODE_SM;
@@ -197,6 +204,15 @@ static int s5m8767_get_register(struct regulator_dev *rdev,
 		break;
 	default:
 		return -EINVAL;
+	}
+	switch (reg_id) {
+	case S5M8767_BUCK1:
+	case S5M8767_BUCK2 ... S5M8767_BUCK4:
+	case S5M8767_BUCK5:
+	case S5M8767_BUCK6 ... S5M8767_BUCK9:
+		*pattern |= pmu_mode << S5M8767_PMUMODE_SHIFT;
+		*mask |= S5M8767_PMUMODE_SM;
+		break;
 	}
 
 	return 0;
@@ -631,6 +647,12 @@ static int s5m8767_pmic_dt_parse_pdata(struct s5m87xx_dev *iodev,
 			 * it.
 			 */
 			rdata->reg_op_mode = S5M8767_OPMODE_MASK;
+		}
+		if (of_property_read_u32(reg_np, "pmu_mode",
+				&rdata->pmu_mode)) {
+			dev_warn(iodev->dev, "no pmu_mode property property at %s\n",
+				reg_np->full_name);
+			rdata->pmu_mode = S5M8767_PMUMODE_DEFAULT;
 		}
 		rdata++;
 	}

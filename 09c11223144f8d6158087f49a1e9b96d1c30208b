@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed9ec3e_05c07638",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-10-22T14:31:49Z",
+      "side": 1,
+      "message": "When cherry-picking patches, you should try to keep the original author and Signed-off-by in tact.\n\nDon\u0027t worry about re-spinning this patch, it\u0027s not worth the time, but something to remember for next time.",
+      "revId": "09c11223144f8d6158087f49a1e9b96d1c30208b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -63,7 +63,6 @@ static inline dma_addr_t s5p_mfc_mem_cookie(void *a, void *b)
 #define MFC_NO_INSTANCE_SET	-1
 #define MFC_ENC_CAP_PLANE_COUNT	1
 #define MFC_ENC_OUT_PLANE_COUNT	2
-#define STUFF_BYTE		4
 #define MFC_MAX_CTRLS		70
 
 #define S5P_MFC_CODEC_NONE		-1

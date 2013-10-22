@@ -425,8 +425,8 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 								list);
 		ctx->consumed_stream += s5p_mfc_hw_call(dev->mfc_ops,
 						get_consumed_stream, dev);
-		if (ctx->codec_mode != S5P_MFC_CODEC_H264_DEC &&
-			ctx->consumed_stream + STUFF_BYTE <
+		if (ctx->codec_mode == S5P_MFC_CODEC_MPEG4_DEC &&
+			ctx->consumed_stream <
 			src_buf->b->v4l2_planes[0].bytesused) {
 			/* Run MFC again on the same buffer */
 			mfc_debug(2, "Running again the same buffer\n");

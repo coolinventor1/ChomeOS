@@ -975,6 +975,9 @@ static void exynos_dp_train_link(struct exynos_dp_device *dp)
 	exynos_dp_set_link_bandwidth(dp, dp->video_info->link_rate);
 
 	exynos_dp_init_video(dp);
+
+	queue_delayed_work(system_wq, &dp->dpcd_reader,
+				msecs_to_jiffies(5000));
 }
 
 static int exynos_dp_power_off(struct exynos_dp_device *dp)
@@ -1090,6 +1093,23 @@ static struct exynos_panel_ops dp_panel_ops = {
 	.dpms = exynos_dp_dpms,
 };
 
+static void dpcd_reader_func(struct work_struct *work)
+{
+	struct exynos_dp_device *dp;
+	int i;
+	u8 val;
+
+	dp = container_of(work, struct exynos_dp_device, dpcd_reader.work);
+
+	for (i = 0x210; i <= 0x211; i++) {
+		exynos_dp_read_byte_from_dpcd(dp, i, &val);
+		DRM_ERROR("DPCD[%x]=%x\n", i, val);
+	}
+
+	queue_delayed_work(system_wq, &dp->dpcd_reader,
+				msecs_to_jiffies(5000));
+}
+
 static int __devinit exynos_dp_probe(struct platform_device *pdev)
 {
 	struct resource *res;
@@ -1177,6 +1197,7 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 	if (pdata->phy_exit)
 		dp->phy_ops.phy_exit = pdata->phy_exit;
 
+	INIT_DELAYED_WORK(&dp->dpcd_reader, dpcd_reader_func);
 	INIT_WORK(&dp->hotplug_work, exynos_dp_hotplug);
 
 	platform_set_drvdata(pdev, dp);

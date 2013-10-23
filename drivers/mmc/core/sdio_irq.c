@@ -54,7 +54,8 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 	}
 
 	if (pending && mmc_card_broken_irq_polling(card) &&
-	    !(host->caps & MMC_CAP_SDIO_IRQ)) {
+	    (!(host->caps & MMC_CAP_SDIO_IRQ) ||
+	      (host->caps2 & MMC_CAP2_EDGE_TRIG_IRQ))) {
 		unsigned char dummy;
 
 		/* A fake interrupt could be created when we poll SDIO_CCCR_INTx

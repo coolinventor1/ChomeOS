@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "def26816_92526c88",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-24T17:23:54Z",
+      "side": 1,
+      "message": "you can use s5m8767-\u003eiodev if you push those lines below",
+      "revId": "cbe98ea7b1c65cd4639895d38ba0b776f64f2214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ee9602b_a9ae252d",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-24T17:23:54Z",
+      "side": 1,
+      "message": "you might want to comment here that you are simply putting back all regulators in auto mode in the unlikely case they are in force PWM mode.",
+      "revId": "cbe98ea7b1c65cd4639895d38ba0b776f64f2214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

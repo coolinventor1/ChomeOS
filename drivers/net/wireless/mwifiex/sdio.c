@@ -708,6 +708,7 @@ static int mwifiex_prog_fw_w_helper(struct mwifiex_adapter *adapter,
 	u16 len = 0;
 	u32 txlen, tx_blocks = 0, tries;
 	u32 i = 0;
+	struct sdio_mmc_card *card = adapter->card;
 
 	if (!firmware_len) {
 		dev_err(adapter->dev,
@@ -727,6 +728,7 @@ static int mwifiex_prog_fw_w_helper(struct mwifiex_adapter *adapter,
 	}
 
 	/* Perform firmware data transfer */
+	sdio_claim_host(card->func);
 	do {
 		/* The host polls for the DN_LD_CARD_RDY and CARD_IO_READY
 		   bits */
@@ -832,6 +834,7 @@ static int mwifiex_prog_fw_w_helper(struct mwifiex_adapter *adapter,
 
 	ret = 0;
 done:
+	sdio_release_host(card->func);
 	kfree(fwbuf);
 	return ret;
 }

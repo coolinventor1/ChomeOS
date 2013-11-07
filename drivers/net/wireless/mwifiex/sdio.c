@@ -651,6 +651,7 @@ static int mwifiex_sdio_enable_host_int(struct mwifiex_adapter *adapter)
 		dev_err(adapter->dev, "enable host interrupt failed\n");
 		return -1;
 	}
+	adapter->int_enabled = true;
 	return 0;
 }
 
@@ -924,6 +925,9 @@ mwifiex_sdio_interrupt(struct sdio_func *func)
 		return;
 	}
 	adapter = card->adapter;
+
+	if (!adapter->int_enabled)
+		return;
 
 	if (adapter->surprise_removed)
 		return;
@@ -1565,6 +1569,7 @@ mwifiex_unregister_dev(struct mwifiex_adapter *adapter)
 		sdio_disable_func(card->func);
 		sdio_release_host(card->func);
 		sdio_set_drvdata(card->func, NULL);
+		adapter->int_enabled = false;
 	}
 }
 

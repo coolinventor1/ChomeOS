@@ -1086,6 +1086,14 @@ static void __init exynos5250_dt_machine_init(void)
 				 "lcd_bl_en");
 
 		samsung_bl_set(&smdk5250_bl_gpio_info, &smdk5250_bl_data);
+
+		/* trun off the backlight for snow */
+		if (of_find_compatible_node(NULL, NULL, "nxp,ptn3460")) {
+			if (of_machine_is_compatible("google,snow-any")) {
+				printk(KERN_ERR "Trun off backlight in DT initialize\n");
+				smdk5250_bl_notify(NULL, 0);
+			}
+		}
 	}
 
 	/*

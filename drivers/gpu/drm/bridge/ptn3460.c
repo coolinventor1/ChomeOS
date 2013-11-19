@@ -104,6 +104,17 @@ static void ptn3460_power_up(struct ptn3460_bridge *bridge)
 	if (ret)
 		DRM_ERROR("Select edid failed ret=%d\n", ret);
 
+	/*
+	 * Turn on the backlight enable. We need to use gpio reqest
+	 * But we already reqeuset qpio in arch/arm/mach-exynos/mach-exynos5-dt.c.
+	 * So, need to change gpio value only.
+	 */
+	if (of_find_compatible_node(NULL, NULL, "nxp,ptn3460")) {
+		if (of_machine_is_compatible("google,snow-any")) {
+			gpio_set_value(EXYNOS5_GPX3(0), 1);
+		}
+	}
+
 	bridge->enabled = true;
 }
 

@@ -21,6 +21,7 @@
 #include <linux/pwm.h>
 #include <linux/pwm_backlight.h>
 #include <linux/slab.h>
+#include <linux/gpio.h>
 
 struct pwm_bl_data {
 	struct pwm_device	*pwm;
@@ -143,6 +144,17 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	backlight_update_status(bl);
 
 	platform_set_drvdata(pdev, bl);
+	/*
+	 * Turn off backlight for snow
+	 * Do not change brightness value
+	 * Just disable backlight
+	 */
+	if (of_find_compatible_node(NULL, NULL, "nxp,ptn3460")) {
+		if (of_machine_is_compatible("google,snow-any")) {
+			gpio_set_value(EXYNOS5_GPX3(0), 0);
+		}
+	}
+
 	return 0;
 
 err_bl:

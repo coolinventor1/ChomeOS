@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9edf117f_16000c17",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2013-11-20T00:34:13Z",
+      "side": 1,
+      "message": "The issue here is that we don\u0027t have the knowledge of the underlaying SDIO driver\u0027s handling for polling interrupt.This quirk becomes redundant if the polling doesn\u0027t exist.\r\nAnother point is that the newer chipsets won\u0027t need this quirk at all even if the SDIO driver polls for interrupt.",
+      "revId": "8ec7020efe06584488daae48e65c9b1edba4a548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

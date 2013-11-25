@@ -28,6 +28,9 @@
 #include <linux/io.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
+#include <linux/of_gpio.h>
+#include <linux/gpio.h>
+#include <linux/delay.h>
 #include <linux/platform_device.h>
 #include <linux/reboot.h>
 #include <linux/reset.h>
@@ -108,6 +111,8 @@ struct tegra_pmc_soc {
  * @cpu_pwr_good_en: CPU power good signal is enabled
  * @lp0_vec_phys: physical base address of the LP0 warm boot code
  * @lp0_vec_size: size of the LP0 warm boot code
+ * @reset_gpio: GPIO to assert to reset the system
+ * @reset_active_low: Reset GPIO is active-low
  * @powergates_lock: mutex for power gate register access
  */
 struct tegra_pmc {
@@ -130,6 +135,8 @@ struct tegra_pmc {
 	bool cpu_pwr_good_en;
 	u32 lp0_vec_phys;
 	u32 lp0_vec_size;
+	int reset_gpio;
+	bool reset_active_low;
 
 	struct mutex powergates_lock;
 };
@@ -137,6 +144,7 @@ struct tegra_pmc {
 static struct tegra_pmc *pmc = &(struct tegra_pmc) {
 	.base = NULL,
 	.suspend_mode = TEGRA_SUSPEND_NONE,
+	.reset_gpio = -1,
 };
 
 static u32 tegra_pmc_readl(unsigned long offset)
@@ -366,6 +374,17 @@ int tegra_pmc_cpu_remove_clamping(int cpuid)
 static void tegra_pmc_restart(enum reboot_mode mode, const char *cmd)
 {
 	u32 value;
+
+	/*
+	 * If there's a reset GPIO, attempt to use that first and then fall
+	 * back to PMC reset if that fails.
+	 */
+	if (gpio_is_valid(pmc->reset_gpio)) {
+		value = pmc->reset_active_low ? 0 : 1;
+		gpio_direction_output(pmc->reset_gpio, value);
+		udelay(100);
+		pr_err("GPIO reset failed; using PMC reset...\n");
+	}
 
 	value = tegra_pmc_readl(PMC_SCRATCH0);
 	value &= ~PMC_SCRATCH0_MODE_MASK;
@@ -958,3 +977,31 @@ static int __init tegra_pmc_early_init(void)
 	return 0;
 }
 early_initcall(tegra_pmc_early_init);
+
+static int __init tegra_pmc_init_late(void)
+{
+	struct device_node *np;
+	enum of_gpio_flags flags;
+	int ret;
+
+	np = of_find_matching_node(NULL, tegra_pmc_match);
+	if (!np)
+		return 0;
+
+	pmc->reset_gpio = of_get_named_gpio_flags(np,
+			"nvidia,reset-gpio", 0, &flags);
+	if (gpio_is_valid(pmc->reset_gpio)) {
+		ret = gpio_request_one(pmc->reset_gpio,
+				GPIOF_OUT_INIT_HIGH, "soc-warm-reset");
+		if (ret) {
+			pr_err("Failed to request reset GPIO: %d\n", ret);
+			pmc->reset_gpio = -1;
+		}
+		if (flags & OF_GPIO_ACTIVE_LOW)
+			pmc->reset_active_low = true;
+	}
+
+	return 0;
+}
+late_initcall(tegra_pmc_init_late);
+

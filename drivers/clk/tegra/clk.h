@@ -524,6 +524,8 @@ struct tegra_clk_emc {
 
 	const struct clk_ops		*periph_ops;
 	const struct emc_clk_ops	*emc_ops;
+	int				num_parents;
+	const char			**parents;
 };
 
 #define to_clk_emc(_hw) container_of(_hw, struct tegra_clk_emc, hw)
@@ -717,4 +719,7 @@ void tegra114_clock_deassert_dfll_dvco_reset(void);
 typedef void (*tegra_clk_apply_init_table_func)(void);
 extern tegra_clk_apply_init_table_func tegra_clk_apply_init_table;
 
+#ifdef CONFIG_PM_SLEEP
+void tegra_clk_emc_resume(struct clk *clk);
+#endif
 #endif /* TEGRA_CLK_H */

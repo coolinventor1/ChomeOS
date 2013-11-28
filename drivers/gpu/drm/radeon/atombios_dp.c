@@ -172,7 +172,11 @@ static int radeon_dp_aux_native_write(struct radeon_connector *radeon_connector,
 		if ((ack & DP_AUX_NATIVE_REPLY_MASK) == DP_AUX_NATIVE_REPLY_ACK)
 			return send_bytes;
 		else if ((ack & DP_AUX_NATIVE_REPLY_MASK) == DP_AUX_NATIVE_REPLY_DEFER)
+<<<<<<< HEAD
 			usleep_range(400, 500);
+=======
+			udelay(400);
+>>>>>>> 2f8aa6d... BACKPORT: drm/dp: Add AUX channel infrastructure
 		else
 			return -EIO;
 	}
@@ -206,7 +210,11 @@ static int radeon_dp_aux_native_read(struct radeon_connector *radeon_connector,
 		if ((ack & DP_AUX_NATIVE_REPLY_MASK) == DP_AUX_NATIVE_REPLY_ACK)
 			return ret;
 		else if ((ack & DP_AUX_NATIVE_REPLY_MASK) == DP_AUX_NATIVE_REPLY_DEFER)
+<<<<<<< HEAD
 			usleep_range(400, 500);
+=======
+			udelay(400);
+>>>>>>> 2f8aa6d... BACKPORT: drm/dp: Add AUX channel infrastructure
 		else if (ret == 0)
 			return -EPROTO;
 		else

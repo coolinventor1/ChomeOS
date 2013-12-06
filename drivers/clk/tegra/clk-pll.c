@@ -21,6 +21,7 @@
 #include <linux/clk-provider.h>
 #include <linux/clk.h>
 #include <linux/clk/tegra.h>
+#include <soc/tegra/tegra-dvfs.h>
 
 #include "clk.h"
 
@@ -1006,6 +1007,33 @@ static unsigned long clk_plle_recalc_rate(struct clk_hw *hw,
 	return rate;
 }
 
+static int clk_pll_prepare(struct clk_hw *hw)
+{
+	struct tegra_clk_pll *pll = to_clk_pll(hw);
+
+	pll->prepared = true;
+	return tegra_dvfs_set_rate(hw->clk, clk_get_rate(hw->clk));
+}
+
+static void clk_pll_unprepare(struct clk_hw *hw)
+{
+	struct tegra_clk_pll *pll = to_clk_pll(hw);
+
+	tegra_dvfs_set_rate(hw->clk, 0);
+	pll->prepared = false;
+}
+
+static int clk_pll_is_prepared(struct clk_hw *hw)
+{
+	struct tegra_clk_pll *pll = to_clk_pll(hw);
+
+	if (pll->prepared)
+		return true;
+
+	/* In case the clock is used to determine the required voltage */
+	return tegra_dvfs_get_rate(hw->clk) != 0;
+}
+
 const struct clk_ops tegra_clk_pll_ops = {
 	.is_enabled = clk_pll_is_enabled,
 	.enable = clk_pll_enable,
@@ -1013,6 +1041,8 @@ const struct clk_ops tegra_clk_pll_ops = {
 	.recalc_rate = clk_pll_recalc_rate,
 	.round_rate = clk_pll_round_rate,
 	.set_rate = clk_pll_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 const struct clk_ops tegra_clk_plle_ops = {
@@ -1020,6 +1050,8 @@ const struct clk_ops tegra_clk_plle_ops = {
 	.is_enabled = clk_pll_is_enabled,
 	.disable = clk_pll_disable,
 	.enable = clk_plle_enable,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 #if defined(CONFIG_ARCH_TEGRA_114_SOC) ||	\
@@ -1700,45 +1732,60 @@ struct clk *tegra_clk_register_plle(const char *name, const char *parent_name,
 
 static const struct clk_ops tegra_clk_pllxc_ops = {
 	.is_enabled = clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_pll_enable,
 	.disable = clk_pll_disable,
 	.recalc_rate = clk_pll_recalc_rate,
 	.round_rate = clk_pll_ramp_round_rate,
 	.set_rate = clk_pllxc_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 static const struct clk_ops tegra_clk_pllm_ops = {
 	.is_enabled = clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_pll_enable,
 	.disable = clk_pll_disable,
 	.recalc_rate = clk_pll_recalc_rate,
 	.round_rate = clk_pll_ramp_round_rate,
 	.set_rate = clk_pllm_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 static const struct clk_ops tegra_clk_pllc_ops = {
 	.is_enabled = clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_pllc_enable,
 	.disable = clk_pllc_disable,
 	.recalc_rate = clk_pll_recalc_rate,
 	.round_rate = clk_pll_ramp_round_rate,
 	.set_rate = clk_pllc_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 static const struct clk_ops tegra_clk_pllre_ops = {
 	.is_enabled = clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_pll_enable,
 	.disable = clk_pll_disable,
 	.recalc_rate = clk_pllre_recalc_rate,
 	.round_rate = clk_pllre_round_rate,
 	.set_rate = clk_pllre_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 static const struct clk_ops tegra_clk_plle_tegra114_ops = {
 	.is_enabled =  clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_plle_tegra114_enable,
 	.disable = clk_plle_tegra114_disable,
 	.recalc_rate = clk_pll_recalc_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 
@@ -2016,11 +2063,14 @@ struct clk *tegra_clk_register_plle_tegra114(const char *name,
 
 static const struct clk_ops tegra_clk_pllss_ops = {
 	.is_enabled = clk_pll_is_enabled,
+	.is_prepared = clk_pll_is_prepared,
 	.enable = clk_pll_enable,
 	.disable = clk_pll_disable,
 	.recalc_rate = clk_pll_recalc_rate,
 	.round_rate = clk_pll_ramp_round_rate,
 	.set_rate = clk_pllxc_set_rate,
+	.prepare = clk_pll_prepare,
+	.unprepare = clk_pll_unprepare,
 };
 
 struct clk *tegra_clk_register_pllss(const char *name, const char *parent_name,

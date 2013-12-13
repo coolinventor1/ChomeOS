@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8cbbb64_c273e273",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-13T15:01:47Z",
+      "side": 1,
+      "message": "Fix typos and make sure proper syntax: BUG\u003dchrome-os-partner:21370, chrome-os-partner:24306\n\nShouldn\u0027t the pre-upload hooks have caught this?",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

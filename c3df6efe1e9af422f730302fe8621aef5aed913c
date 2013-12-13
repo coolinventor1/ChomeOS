@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "28c8ab74_59d50727",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-12-13T21:21:23Z",
+      "side": 1,
+      "message": "Looks like the ACP is present and wired up on 5250 but is only used with the security processor.  I\u0027m not sure if we actually clock and enable all of that, maybe Doug would know?",
+      "parentUuid": "e8969357_cc114f69",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0817678c_c5de5af0",
         "filename": "arch/arm/mm/proc-v7.S",
         "patchSetId": 1

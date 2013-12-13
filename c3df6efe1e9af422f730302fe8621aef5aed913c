@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "e8969357_cc114f69",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2013-12-13T20:00:31Z",
+      "side": 1,
+      "message": "The description from the KConfig makes me wonder if this is really the right erratum.  I don\u0027t know if the ACP is in use on 5250.  I\u0027ll try to double check that.",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0817678c_c5de5af0",
         "filename": "arch/arm/mm/proc-v7.S",
         "patchSetId": 1

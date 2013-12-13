@@ -16,6 +16,57 @@
       "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e813f39e_84ef469c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-13T15:19:24Z",
+      "side": 1,
+      "message": "s/Suspend_strese_test/suspend_stress_test",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8cbbb64_226ace79",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-13T15:19:24Z",
+      "side": 1,
+      "message": "nit: sort in numerical order.",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0817678c_c5de5af0",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-13T15:19:24Z",
+      "side": 1,
+      "message": "On kernel 3.4 this might be OK, but such a simple approach won\u0027t work for 3.8 and for upstream.\n\nSpecifically remember that we use a single CONFIG for all exynos products.  That means you have to make sure you only apply this workaround for exynos5250.\n\nHave you double-checked that the L2 Cache is off at the time you execute this?  The ARM TRM says:\n\n This register can only be written when the L2 memory system \n is idle. ARM recommends that you write to this register after a \n powerup reset before the MMU is enabled and before any ACE or \n ACP traffic has begun. \n\nI don\u0027t recall offhand exactly what state the system is in when we run this code...",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

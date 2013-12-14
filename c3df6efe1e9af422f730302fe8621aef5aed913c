@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c86c6f4a_89f2dd80",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-14T01:20:02Z",
+      "side": 1,
+      "message": "Well, CLK_GATE_BLOCK shows 0xffffff7f.  That means that CLK_ACP is masked on my system.  ...but I don\u0027t know if that means we can\u0027t trip the referenced errata or not...\n\n...but the fact remains: so far it seems as if this errata isn\u0027t actually what\u0027s tripping us.  That\u0027s not to say that we shouldn\u0027t do it, but just that it doesn\u0027t appear that the stated explanation is correct.",
+      "parentUuid": "28c8ab74_59d50727",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0817678c_c5de5af0",
         "filename": "arch/arm/mm/proc-v7.S",
         "patchSetId": 1

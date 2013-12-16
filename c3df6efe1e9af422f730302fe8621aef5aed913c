@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "28ab4b9f_e7d8100c",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-12-16T17:08:22Z",
+      "side": 1,
+      "message": "Sonny: from my reading of the errata it sounds like if we\u0027re using ACP at all with the A15 then we\u0027re SOL.  ...but if we\u0027re not using ACP we still need to set the data RAM latency low.\n\nAt least it appears that we\u0027re not using a data RAM slice, since it appears that errata 773769 can\u0027t be worked around then.",
+      "parentUuid": "28c8ab74_59d50727",
+      "revId": "c3df6efe1e9af422f730302fe8621aef5aed913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0817678c_c5de5af0",
         "filename": "arch/arm/mm/proc-v7.S",
         "patchSetId": 1

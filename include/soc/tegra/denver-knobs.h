@@ -20,4 +20,10 @@
 bool tegra_denver_get_bg_allowed(int cpu);
 void tegra_denver_set_bg_allowed(int cpu, bool enable);
 
+u64 tegra_denver_nvmstats_get_pg(void);
+u64 tegra_denver_nvmstats_get_total(void);
+u64 tegra_denver_nvmstats_get_bg(void);
+u64 tegra_denver_nvmstats_get_fg(void);
+void tegra_denver_nvmstats_get(u32 *pg, u32 *total, u32 *bg, u32 *fg, bool agg);
+
 #endif /* _SOC_TEGRA_DENVER_KNOBS_H_ */

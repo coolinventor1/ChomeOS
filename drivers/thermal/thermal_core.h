@@ -123,4 +123,12 @@ of_thermal_get_trip_points(struct thermal_zone_device *tz)
 }
 #endif
 
+#ifdef CONFIG_THERMAL_GOV_PD
+int thermal_gov_pd_register(void);
+void thermal_gov_pd_unregister(void);
+#else
+static inline int thermal_gov_pd_register(void) { return 0; }
+static inline void thermal_gov_pd_unregister(void) {}
+#endif /* CONFIG_THERMAL_GOV_PD */
+
 #endif /* __THERMAL_CORE_H__ */

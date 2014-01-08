@@ -211,17 +211,6 @@ struct nvhost_device_data {
 	/* address space operations */
 	const struct nvhost_as_moduleops *as_ops;
 
-	/* module debugger */
-	struct device *dbg_node;
-	struct cdev dbg_cdev;
-	const struct file_operations *dbg_ops;
-
-	/* module profiler */
-	struct device *prof_node;
-	struct cdev prof_cdev;
-	const struct file_operations *prof_ops;
-
-	/* kobject to hold power sysfs entries */
 	struct kobject *power_kobj;
 	struct nvhost_device_power_attr *power_attrib;	/* sysfs attributes */
 	struct dentry *debugfs;		/* debugfs directory */

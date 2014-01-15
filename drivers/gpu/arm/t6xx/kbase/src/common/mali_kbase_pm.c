@@ -213,7 +213,7 @@ mali_error kbase_pm_powerup(kbase_device *kbdev)
 	atomic_set(&kbdev->pm.work_active, KBASE_PM_WORK_ACTIVE_STATE_INACTIVE);
 
 	kbdev->pm.new_policy = NULL;
-	kbdev->pm.current_policy = policy_list[0];
+	kbdev->pm.current_policy = policy_list[2];
 	KBASE_TRACE_ADD(kbdev, PM_CURRENT_POLICY_INIT, NULL, NULL, 0u, kbdev->pm.current_policy->id);
 
 	/* We are ready to receive IRQ's now as power policy is set up, so enable them now. */

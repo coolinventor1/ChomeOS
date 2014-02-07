@@ -34,6 +34,24 @@
       "revId": "0ed4b379ffd8b728217d9b41f00d265bd8160a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "323d7e9f_7d7163b0",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000071
+      },
+      "writtenOn": "2014-02-07T22:17:35Z",
+      "side": 1,
+      "message": "Will post separate CL that normalizes the configs.",
+      "parentUuid": "f2468641_a0cc82ab",
+      "revId": "0ed4b379ffd8b728217d9b41f00d265bd8160a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

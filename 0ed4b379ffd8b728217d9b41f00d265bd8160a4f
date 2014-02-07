@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "323d7e9f_c2b51264",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000071
+      },
+      "writtenOn": "2014-02-07T22:05:09Z",
+      "side": 1,
+      "message": "I am not sure why this and the option below is getting enabled (see other files).\n\nUsing chromeos/scripts/kernelconfig editconfig",
+      "revId": "0ed4b379ffd8b728217d9b41f00d265bd8160a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "0ed4b379ffd8b728217d9b41f00d265bd8160a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2468641_a0cc82ab",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000071
+      },
+      "writtenOn": "2014-02-07T22:06:12Z",
+      "side": 1,
+      "message": "I suspect because someone added these to the kernel sources and we never re-generated the configs?",
+      "parentUuid": "323d7e9f_c2b51264",
+      "revId": "0ed4b379ffd8b728217d9b41f00d265bd8160a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

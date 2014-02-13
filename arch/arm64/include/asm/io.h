@@ -212,6 +212,20 @@ static inline void outsl(unsigned long addr, const void *buffer, int count)
 #define outsw_p(port,from,len)	outsw(port,from,len)
 #define outsl_p(port,from,len)	outsl(port,from,len)
 
+#define readsb(p, dst, count) \
+	insb((unsigned long) (p), (dst), (count))
+#define readsw(p, dst, count) \
+	insw((unsigned long) (p), (dst), (count))
+#define readsl(p, dst, count) \
+	insl((unsigned long) (p), (dst), (count))
+
+#define writesb(p, src, count) \
+	outsb((unsigned long) (p), (src), (count))
+#define writesw(p, src, count) \
+	outsw((unsigned long) (p), (src), (count))
+#define writesl(p, src, count) \
+	outsl((unsigned long) (p), (src), (count))
+
 /*
  * String version of I/O memory access operations.
  */

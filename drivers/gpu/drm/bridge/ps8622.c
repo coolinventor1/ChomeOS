@@ -171,8 +171,6 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 
 	if (bridge->v12)
 		regulator_enable(bridge->v12);
-	if (bridge->bck_fet)
-		regulator_enable(bridge->bck_fet);
 	if (bridge->lcd_fet)
 		regulator_enable(bridge->lcd_fet);
 
@@ -189,6 +187,10 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 	if (ret)
 		DRM_ERROR("Failed to send config to bridge (%d)\n", ret);
 
+	mdelay(300);
+	/* T5 Timing correction */
+	if (bridge->bck_fet)
+		regulator_enable(bridge->bck_fet);
 	bridge->enabled = true;
 }
 
@@ -199,18 +201,22 @@ static void ps8622_power_down(struct ps8622_bridge *bridge)
 
 	bridge->enabled = false;
 
-	if (gpio_is_valid(bridge->gpio_rst_n))
-		gpio_set_value(bridge->gpio_rst_n, 1);
+	if (bridge->bck_fet)
+		regulator_disable(bridge->bck_fet);
+	/* T6 Timing correction*/
+	mdelay(300);
 
 	if (gpio_is_valid(bridge->gpio_slp_n))
 		gpio_set_value(bridge->gpio_slp_n, 0);
 
 	if (bridge->lcd_fet)
 		regulator_disable(bridge->lcd_fet);
-	if (bridge->bck_fet)
-		regulator_disable(bridge->bck_fet);
+
 	if (bridge->v12)
 		regulator_disable(bridge->v12);
+
+	if (gpio_is_valid(bridge->gpio_rst_n))
+		gpio_set_value(bridge->gpio_rst_n, 1);
 }
 
 static int ps8622_backlight_update(struct backlight_device *bl)

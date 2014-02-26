@@ -13,6 +13,8 @@
 #include <asm/cputime.h>
 #include <asm/uaccess.h>
 
+static const unsigned long rodata = 0xAA55AA55;
+
 #define MAX_BREAKME_WRITE 64
 static ssize_t write_breakme(struct file *file, const char __user *buf,
 				   size_t count, loff_t *ppos)
@@ -61,6 +63,13 @@ static ssize_t write_breakme(struct file *file, const char __user *buf,
 			spin_lock_irq(&lock_me_up);
 			while (1)
 				;
+		}
+		/* blow up writing to RO memory */
+		else if (!strcmp(kbuf, "write_ro")) {
+			unsigned long *ptr;
+
+			ptr = (unsigned long *)&rodata;
+			*ptr ^= 0xabcd1234;
 		}
 	}
 	return count;

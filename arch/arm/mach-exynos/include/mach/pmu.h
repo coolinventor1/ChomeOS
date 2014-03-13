@@ -28,6 +28,7 @@ struct exynos_pmu_conf {
 	unsigned int val[NUM_SYS_POWERDOWN];
 };
 
+extern unsigned long s5p_resume_cpu_id;
 extern unsigned long s5p_a15_l2ctlr;
 extern unsigned long s5p_a15_l2actlr;
 extern unsigned long s5p_a15_actlr;

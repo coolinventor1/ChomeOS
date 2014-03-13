@@ -437,6 +437,9 @@ void __init exynos_init_io(struct map_desc *mach_desc, int size)
 	/* TO support Watch dog reset */
 	wdt_reset_init();
 
+	/* Setup platform-specific resume code */
+	s5p_resume_cpu_id = samsung_cpu_id;
+
 	/* Save some bits that need to be restored early on CPU bringup */
 	asm("mrc p15, 0, %0, c1, c0, 1" : "=r" (s5p_a15_actlr));
 	asm("mrc p15, 1, %0, c15, c0, 0" : "=r" (s5p_a15_l2actlr));

@@ -929,8 +929,6 @@ struct intel_gen6_power_mgmt {
 	u32 cz_freq;
 	u32 ei_interrupt_count;
 
-	bool use_RC0_residency_for_turbo;
-
 	int last_adj;
 	enum { LOW_POWER, BETWEEN, HIGH_POWER } power;
 
@@ -1405,6 +1403,7 @@ typedef struct drm_i915_private {
 	};
 	u32 gt_irq_mask;
 	u32 pm_irq_mask;
+	u32 pm_rps_events;
 
 	struct work_struct hotplug_work;
 	bool enable_hotplug_processing;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cbf69de_e07fd3ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-03-15T22:41:29Z",
+      "side": 1,
+      "message": "BACKPORT implies that the patch can\u0027t be cherry-picked cleanly. Is that that case?\n\nIf not, I think our convention is to tag it as UPSTREAM",
+      "revId": "bbc7d1cdae50c96a88de3459adf6906a847c8773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

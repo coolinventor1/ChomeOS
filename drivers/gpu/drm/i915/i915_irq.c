@@ -983,7 +983,7 @@ void gen6_set_pm_mask(struct drm_i915_private *dev_priv,
 			     u32 pm_iir, int new_delay)
 {
 	if (pm_iir & GEN6_PM_RP_UP_THRESHOLD) {
-		if (new_delay >= dev_priv->rps.max_delay) {
+		if (new_delay >= dev_priv->rps.max_freq_softlimit) {
 			/* Mask UP THRESHOLD Interrupts */
 			I915_WRITE(GEN6_PMINTRMSK,
 				   I915_READ(GEN6_PMINTRMSK) |
@@ -998,7 +998,7 @@ void gen6_set_pm_mask(struct drm_i915_private *dev_priv,
 			dev_priv->rps.rp_down_masked = false;
 		}
 	} else if (pm_iir & GEN6_PM_RP_DOWN_THRESHOLD) {
-		if (new_delay <= dev_priv->rps.min_delay) {
+		if (new_delay <= dev_priv->rps.min_freq_softlimit) {
 			/* Mask DOWN THRESHOLD Interrupts */
 			I915_WRITE(GEN6_PMINTRMSK,
 				   I915_READ(GEN6_PMINTRMSK) |
@@ -1035,7 +1035,7 @@ static u32 vlv_c0_residency(struct drm_i915_private *dev_priv,
 		rps_ei->render_ei_c0 = render_count;
 		rps_ei->media_ei_c0 = media_count;
 
-		return dev_priv->rps.cur_delay;
+		return dev_priv->rps.cur_freq;
 	}
 
 	elapsed_time = cz_ts - rps_ei->cz_ts_ei;
@@ -1084,7 +1084,7 @@ static u32 vlv_calc_delay_from_C0_counters(struct drm_i915_private *dev_priv)
 	if (dev_priv->rps_up_ei.cz_ts_ei == 0) {
 		vlv_c0_residency(dev_priv, &dev_priv->rps_up_ei);
 		vlv_c0_residency(dev_priv, &dev_priv->rps_down_ei);
-		return dev_priv->rps.cur_delay;
+		return dev_priv->rps.cur_freq;
 	}
 
 
@@ -1103,28 +1103,28 @@ static u32 vlv_calc_delay_from_C0_counters(struct drm_i915_private *dev_priv)
 						&dev_priv->rps_up_ei);
 	}
 
-	new_delay = dev_priv->rps.cur_delay;
+	new_delay = dev_priv->rps.cur_freq;
 
 	/* C0 residency is greater than UP threshold. Increase Frequency */
 	if (residency_C0_up >= VLV_RP_UP_EI_THRESHOLD) {
 
-		if (dev_priv->rps.cur_delay < dev_priv->rps.max_delay)
-			new_delay = dev_priv->rps.cur_delay + 1;
+		if (dev_priv->rps.cur_freq < dev_priv->rps.max_freq_softlimit)
+			new_delay = dev_priv->rps.cur_freq + 1;
 
 		/*
 		 * For better performance, jump directly
 		 * to RPe if we're below it.
 		 */
-		if (new_delay < dev_priv->rps.rpe_delay)
-			new_delay = dev_priv->rps.rpe_delay;
+		if (new_delay < dev_priv->rps.efficient_freq)
+			new_delay = dev_priv->rps.efficient_freq;
 
 	} else if (!dev_priv->rps.ei_interrupt_count &&
 			(residency_C0_down < VLV_RP_DOWN_EI_THRESHOLD)) {
 		/* This means, C0 residency is less than down threshold over
 		* a period of VLV_INT_COUNT_FOR_DOWN_EI. So, reduce the freq
 		*/
-		if (dev_priv->rps.cur_delay > dev_priv->rps.min_delay)
-			new_delay = dev_priv->rps.cur_delay - 1;
+		if (dev_priv->rps.cur_freq > dev_priv->rps.min_freq_softlimit)
+			new_delay = dev_priv->rps.cur_freq - 1;
 	}
 
 	return new_delay;
@@ -1158,19 +1158,19 @@ static void gen6_pm_rps_work(struct work_struct *work)
 			adj *= 2;
 		else
 			adj = 1;
-		new_delay = dev_priv->rps.cur_delay + adj;
+		new_delay = dev_priv->rps.cur_freq + adj;
 
 		/*
 		 * For better performance, jump directly
 		 * to RPe if we're below it.
 		 */
-		if (new_delay < dev_priv->rps.rpe_delay)
-			new_delay = dev_priv->rps.rpe_delay;
+		if (new_delay < dev_priv->rps.efficient_freq)
+			new_delay = dev_priv->rps.efficient_freq;
 	} else if (pm_iir & GEN6_PM_RP_DOWN_TIMEOUT) {
-		if (dev_priv->rps.cur_delay > dev_priv->rps.rpe_delay)
-			new_delay = dev_priv->rps.rpe_delay;
+		if (dev_priv->rps.cur_freq > dev_priv->rps.efficient_freq)
+			new_delay = dev_priv->rps.efficient_freq;
 		else
-			new_delay = dev_priv->rps.min_delay;
+			new_delay = dev_priv->rps.min_freq_softlimit;
 		adj = 0;
 	} else if (pm_iir & GEN6_PM_RP_UP_EI_EXPIRED) {
 		new_delay = vlv_calc_delay_from_C0_counters(dev_priv);
@@ -1179,19 +1179,20 @@ static void gen6_pm_rps_work(struct work_struct *work)
 			adj *= 2;
 		else
 			adj = -1;
-		new_delay = dev_priv->rps.cur_delay + adj;
+		new_delay = dev_priv->rps.cur_freq + adj;
 	} else { /* unknown event */
-		new_delay = dev_priv->rps.cur_delay;
+		new_delay = dev_priv->rps.cur_freq;
 	}
 
 	/* sysfs frequency interfaces may have snuck in while servicing the
 	 * interrupt
 	 */
 	new_delay = clamp_t(int, new_delay,
-			    dev_priv->rps.min_delay, dev_priv->rps.max_delay);
+			    dev_priv->rps.min_freq_softlimit,
+			    dev_priv->rps.max_freq_softlimit);
 
 	gen6_set_pm_mask(dev_priv, pm_iir, new_delay);
-	dev_priv->rps.last_adj = new_delay - dev_priv->rps.cur_delay;
+	dev_priv->rps.last_adj = new_delay - dev_priv->rps.cur_freq;
 
 	if (IS_VALLEYVIEW(dev_priv->dev))
 		valleyview_set_rps(dev_priv->dev, new_delay);

@@ -1014,7 +1014,8 @@ static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 	regs = mci_readl(slot->host, UHS_REG);
 
 	/* DDR mode set */
-	if (ios->timing == MMC_TIMING_UHS_DDR50)
+	if (ios->timing == MMC_TIMING_UHS_DDR50 ||
+	    ios->timing == MMC_TIMING_MMC_HS400)
 		regs |= (SDMMC_UHS_DDR_MODE << slot->id);
 	else
 		regs &= ~(SDMMC_UHS_DDR_MODE << slot->id);

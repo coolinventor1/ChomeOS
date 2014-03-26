@@ -50,6 +50,25 @@
 	 */
 
 ENTRY(s3c_cpu_resume)
+
+	/* Skip a bunch of stuff if we're not on an A15 */
+	mrc	p15, 0, r0, c0, c0, 0
+	ubfx	r0, r0, #4, #12
+	ldr	r1, =0x00000c0f
+	teq	r0, r1
+	bne	resume_after_a15
+
+	/* Restore various A15 registers */
+	ldr	r0, s5p_a15_l2ctlr
+	mcr	p15, 1, r0, c9, c0, 2
+	ldr	r0, s5p_a15_l2actlr
+	mcr	p15, 1, r0, c15, c0, 0
+	ldr	r0, s5p_a15_actlr
+	mcr	p15, 0, r0, c1, c0, 1
+	dsb
+	isb
+resume_after_a15:
+
 #ifdef CONFIG_CACHE_L2X0
 	adr	r0, l2x0_regs_phys
 	ldr	r0, [r0]
@@ -78,3 +97,13 @@ ENDPROC(s3c_cpu_resume)
 l2x0_regs_phys:
 	.long	0
 #endif
+
+	.globl s5p_a15_l2ctlr
+s5p_a15_l2ctlr:
+	.long	0
+	.globl s5p_a15_l2actlr
+s5p_a15_l2actlr:
+	.long	0
+	.globl s5p_a15_actlr
+s5p_a15_actlr:
+	.long	0

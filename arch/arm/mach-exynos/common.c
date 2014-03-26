@@ -436,6 +436,13 @@ void __init exynos_init_io(struct map_desc *mach_desc, int size)
 
 	/* TO support Watch dog reset */
 	wdt_reset_init();
+
+	/* Save some bits that need to be restored early on CPU bringup */
+	asm("mrc p15, 0, %0, c1, c0, 1" : "=r" (s5p_a15_actlr));
+	asm("mrc p15, 1, %0, c15, c0, 0" : "=r" (s5p_a15_l2actlr));
+	asm("mrc p15, 1, %0, c9, c0, 2" : "=r" (s5p_a15_l2ctlr));
+
+	plat_cpu_resume = s3c_cpu_resume;
 }
 
 static void __init exynos4_map_io(void)

@@ -104,5 +104,6 @@ struct zram {
 	int max_comp_streams;
 	atomic_t nr_opens;	/* number of active file handles */
 	struct zram_stats stats;
+	char compressor[10];
 };
 #endif

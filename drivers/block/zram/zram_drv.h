@@ -101,7 +101,7 @@ struct zram {
 	 * we can store in a disk.
 	 */
 	u64 disksize;	/* bytes */
-
+	int max_comp_streams;
 	atomic_t nr_opens;	/* number of active file handles */
 	struct zram_stats stats;
 };

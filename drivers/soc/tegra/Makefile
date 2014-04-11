@@ -13,3 +13,5 @@ obj-$(CONFIG_TEGRA_CPU_EDP)	+= tegra_cpu_edp.o
 obj-$(CONFIG_TEGRA_DVFS)       += tegra-dvfs.o
 obj-$(CONFIG_TEGRA_124_DVFS)   += tegra124-dvfs.o
 obj-$(CONFIG_TEGRA_210_DVFS)   += tegra210-dvfs.o
+
+obj-$(CONFIG_TEGRA_MC_DOMAINS)	+= pm_domains.o

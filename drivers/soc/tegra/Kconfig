@@ -59,4 +59,11 @@ config TEGRA_210_DVFS
 	  defined in generic Tegra DVFS driver, so while enabled it
 	  needs the config TEGRA_DVFS to be enabled as well.
 
+config TEGRA_MC_DOMAINS
+	bool "Enable Tegra MC PM domain"
+	depends on PM_GENERIC_DOMAINS
+	default n
+	help
+	  When enabled, clock gates MC when it's not needed.
+
 source "drivers/soc/tegra/sysedp/Kconfig"

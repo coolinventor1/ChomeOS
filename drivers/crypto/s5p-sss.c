@@ -179,6 +179,7 @@ struct s5p_aes_ctx {
 struct s5p_aes_dev {
 	struct device              *dev;
 	struct clk                 *clk;
+	struct clk                 *bus_clk;
 	void __iomem               *ioaddr;
 	void __iomem               *aes_ioaddr;
 	int                         irq_hash;
@@ -370,6 +371,10 @@ static irqreturn_t s5p_aes_interrupt(int irq, void *dev_id)
 
 	spin_unlock_irqrestore(&dev->lock, flags);
 
+	clk_disable(dev->clk);
+	if (dev->bus_clk)
+		clk_disable(dev->bus_clk);
+
 	return IRQ_HANDLED;
 }
 
@@ -422,6 +427,10 @@ static void s5p_aes_crypt_start(struct s5p_aes_dev *dev, unsigned long mode)
 		    |  SSS_AES_BYTESWAP_KEY
 		    |  SSS_AES_BYTESWAP_CNT;
 
+	if (dev->bus_clk)
+		clk_enable(dev->bus_clk);
+	clk_enable(dev->clk);
+
 	spin_lock_irqsave(&dev->lock, flags);
 
 	SSS_WRITE(dev, FCINTENCLR,
@@ -455,6 +464,9 @@ static void s5p_aes_crypt_start(struct s5p_aes_dev *dev, unsigned long mode)
  indata_error:
 	s5p_aes_complete(dev, err);
 	spin_unlock_irqrestore(&dev->lock, flags);
+	clk_disable(dev->clk);
+	if (dev->bus_clk)
+		clk_disable(dev->bus_clk);
 }
 
 static void s5p_tasklet_cb(unsigned long data)
@@ -648,11 +660,15 @@ static int s5p_aes_probe(struct platform_device *pdev)
 		return -ENOENT;
 	}
 
-	err = clk_prepare_enable(pdata->clk);
-	if (err < 0) {
-		dev_err(dev, "Enabling SSS clk failed, err %d\n", err);
-		return err;
+	pdata->bus_clk = devm_clk_get(dev, "bus_clk");
+	if (IS_ERR(pdata->bus_clk)) {
+		dev_dbg(dev, "failed to find bus clock source\n");
+		pdata->bus_clk = NULL;
 	}
+
+	clk_prepare(pdata->clk);
+	if (pdata->bus_clk)
+		clk_prepare(pdata->bus_clk);
 
 	spin_lock_init(&pdata->lock);
 	pdata->ioaddr = devm_ioremap(dev, res->start,
@@ -716,7 +732,9 @@ static int s5p_aes_probe(struct platform_device *pdev)
 	tasklet_kill(&pdata->tasklet);
 
  err_irq:
-	clk_disable_unprepare(pdata->clk);
+	if (pdata->bus_clk)
+		clk_unprepare(pdata->bus_clk);
+	clk_unprepare(pdata->clk);
 
 	s5p_dev = NULL;
 

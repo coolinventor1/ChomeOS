@@ -31,5 +31,6 @@ Required properties:
 - clocks : list of clock phandle and specifier pairs for all clocks  listed in
 		clock-names property.
 - clock-names : list of device clock input names; should contain one entry
-		"secss".
+		"secss" and one optional entry "bus_clk" which can be used to
+		gate the internal bus clock of the crypto module.
 

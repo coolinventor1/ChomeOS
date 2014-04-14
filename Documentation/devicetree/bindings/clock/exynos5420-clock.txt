@@ -182,9 +182,8 @@ clock which they consume.
 
   aclk266		440
   aclk_rotator		441
-  aclk_mdma1		442
+  aclk_mdma		442
   smmu_rotator		443
-  smmu_mdma1		444
 
   aclk300_jpeg		450
   aclk_jpeg		451
@@ -203,7 +202,6 @@ clock which they consume.
   aclk266_g2d		470
   aclk_sss		471
   aclk_slim_sss		472
-  aclk_mdma0		473
 
   aclk333_g2d		480
   aclk_g2d		481
@@ -226,12 +224,12 @@ clock which they consume.
   smmu_rtic		508
   pclk_g2d		509
   aclk_smmu_g2d		510
-  smmu_g2d		511
-  aclk_smmu_mdma0	512
-  smmu_mdma0		513
+  pclk_smmu_g2d		511
+  aclk_smmu_mdma	512
+  pclk_smmu_mdma	513
   aclk_smmu_sss		514
-  smmu_sss		515
-  smmu_slim_sss		516
+  pclk_smmu_sss		515
+  pclk_smmu_slim_sss	516
   aclk_smmu_slim_sss	517
   aclk266_isp		518
   aclk400_isp		519
@@ -251,6 +249,17 @@ clock which they consume.
   pclk_mscl1		533
   pclk_mscl2		534
   pclk_mfc		535
+  aclk_bts_mdma		536
+  aclk_bts_sss		537
+  aclk_bts_g2d		538
+  aclk_bts_slim_sss	539
+  pclk_noc_g2d		540
+  aclk_xiu_acpx		541
+  pclk_xiu_acpx		542
+  pclk_bts_mdma		543
+  pclk_bts_sss		544
+  pclk_bts_slim_sss	545
+  pclk_bts_g2d		546
 
   Mux			ID
   ----------------------------

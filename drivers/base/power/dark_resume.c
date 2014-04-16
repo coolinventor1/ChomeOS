@@ -73,21 +73,21 @@ int dev_dark_resume_set_source(struct device *dev, bool is_source)
 EXPORT_SYMBOL_GPL(dev_dark_resume_set_source);
 
 /**
- * dev_dark_resume_set_active - This sets up the device to check the dark resume
- * state during resume.
+ * dev_dark_resume_set_consumer - This sets up the device to check the dark
+ * resume state during resume.
  * @dev: device to set querying of the dark resume state to active or inactive
- * @is_active: true for the device to query the dark resume state, false to not
- * query the dark resume state.
+ * @is_consumer: true for the device to query the dark resume state, false to
+ * not query the dark resume state.
  *
  * Part of dark resume is that devices may resume differently (such as the
  * backlight coming on). This enables a driver to do something different in the
  * resume path by calling dev_dark_resume_active.
  */
-void dev_dark_resume_set_active(struct device *dev, bool is_active)
+void dev_dark_resume_set_consumer(struct device *dev, bool is_consumer)
 {
-	dev->power.use_dark_resume = is_active;
+	dev->power.use_dark_resume = is_consumer;
 }
-EXPORT_SYMBOL_GPL(dev_dark_resume_set_active);
+EXPORT_SYMBOL_GPL(dev_dark_resume_set_consumer);
 
 /**
  * dev_dark_resume_init - Initialize the dev_dark_resume struct.
@@ -113,7 +113,7 @@ int dev_dark_resume_init(struct device *dev,
 		return -EINVAL;
 
 	dev->power.dark_resume = dark_resume;
-	dev_dark_resume_set_active(dev, false);
+	dev_dark_resume_set_consumer(dev, false);
 	/* Happens for devices that cannot be a dark resume source. */
 	if (!dark_resume)
 		return dark_resume_sysfs_add(dev);

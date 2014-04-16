@@ -494,28 +494,28 @@ static DEVICE_ATTR(wakeup_prevent_sleep_time_ms, 0444,
 		   wakeup_prevent_sleep_time_show, NULL);
 #endif /* CONFIG_PM_AUTOSLEEP */
 
-static ssize_t dark_resume_active_show(struct device *dev,
+static ssize_t dark_resume_consumer_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
 {
 	return dev->power.use_dark_resume ? sprintf(buf, "%s\n", enabled) :
 			sprintf(buf, "%s\n", disabled);
 }
 
-static ssize_t dark_resume_active_store(struct device *dev,
+static ssize_t dark_resume_consumer_store(struct device *dev,
 				struct device_attribute *attr,
 				const char *buf, size_t n)
 {
 	if (sysfs_streq(enabled, buf))
-		dev_dark_resume_set_active(dev, true);
+		dev_dark_resume_set_consumer(dev, true);
 	else if (sysfs_streq(disabled, buf))
-		dev_dark_resume_set_active(dev, false);
+		dev_dark_resume_set_consumer(dev, false);
 	else
 		return -EINVAL;
 	return n;
 }
 
-static DEVICE_ATTR(dark_resume_active, 0644,
-		   dark_resume_active_show, dark_resume_active_store);
+static DEVICE_ATTR(dark_resume_consumer, 0644,
+		   dark_resume_consumer_show, dark_resume_consumer_store);
 
 static ssize_t dark_resume_source_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
@@ -652,7 +652,7 @@ static struct attribute_group pm_wakeup_attr_group = {
 
 static struct attribute *dark_resume_attrs[] = {
 #ifdef CONFIG_PM_SLEEP
-	&dev_attr_dark_resume_active.attr,
+	&dev_attr_dark_resume_consumer.attr,
 	&dev_attr_dark_resume_source.attr,
 #endif
 	NULL,

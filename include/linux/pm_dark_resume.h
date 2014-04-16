@@ -38,7 +38,7 @@ struct pm_dark_resume_ops {
 
 #ifdef CONFIG_PM_SLEEP
 extern int dev_dark_resume_set_source(struct device *dev, bool is_source);
-extern void dev_dark_resume_set_active(struct device *dev, bool is_active);
+extern void dev_dark_resume_set_consumer(struct device *dev, bool is_consumer);
 extern int dev_dark_resume_init(struct device *dev,
 				struct dev_dark_resume *dark_resume,
 				int irq,
@@ -74,8 +74,8 @@ static inline int dev_dark_resume_set_source(struct device *dev, bool is_source)
 	return -EINVAL;
 }
 
-static inline void dev_dark_resume_set_active(struct device *dev,
-					      bool is_active) { }
+static inline void dev_dark_resume_set_consumer(struct device *dev,
+					      bool is_consumer) { }
 
 static inline int dev_dark_resume_init(struct device *dev,
 		struct dev_dark_resume *dark_resume,

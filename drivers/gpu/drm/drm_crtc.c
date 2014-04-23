@@ -2150,6 +2150,7 @@ static int setplane_internal(struct drm_crtc *crtc,
 	if (!fb) {
 		drm_modeset_lock_all(dev);
 		old_fb = plane->fb;
+		plane->crtc = crtc;
 		ret = plane->funcs->disable_plane(plane);
 		if (!ret) {
 			plane->crtc = NULL;

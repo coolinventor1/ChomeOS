@@ -125,6 +125,10 @@ source "kernel/Kconfig.freezer"
 
 menu "Platform selection"
 
+config ARCH_TEGRA_124_SOC
+	bool
+	default ARCH_TEGRA
+
 config ARCH_TEGRA
 	bool "NVIDIA Tegra"
 	select CLKDEV_LOOKUP

@@ -72,6 +72,10 @@ struct exynos_drm_gem_obj {
 	struct vm_area_struct		*vma;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct kds_resource_set         *resource_set;
+#else
+	struct fence			*acquire_fence;
+	atomic_t			acquire_shared_count;
+	bool				acquire_exclusive;
 #endif
 	unsigned int			flags;
 };

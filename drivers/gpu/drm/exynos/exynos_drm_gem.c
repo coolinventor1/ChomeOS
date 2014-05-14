@@ -13,7 +13,12 @@
 
 #include <linux/completion.h>
 #include <linux/dma-buf.h>
+#include <linux/reservation.h>
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 #include <linux/kds.h>
+#else
+#include <drm/exynos_drm_fence.h>
+#endif
 #include <linux/shmem_fs.h>
 #include <drm/exynos_drm.h>
 
@@ -168,11 +173,16 @@ void exynos_drm_gem_destroy(struct exynos_drm_gem_obj *exynos_gem_obj)
 
 	DRM_DEBUG_KMS("handle count = %d\n", atomic_read(&obj->handle_count));
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (exynos_gem_obj->resource_set != NULL) {
 		/* kds_resource_set_release NULLs the pointer */
 		kds_resource_set_release(&exynos_gem_obj->resource_set);
 	}
-
+#else
+	if (exynos_gem_obj->acquire_fence != NULL) {
+		fence_signal_and_put(&exynos_gem_obj->acquire_fence);
+	}
+#endif
 	/*
 	 * do not release memory region from exporter.
 	 *
@@ -656,11 +666,13 @@ void exynos_gem_unmap_sgt_from_dma(struct drm_device *drm_dev,
 	dma_unmap_sg(drm_dev->dev, sgt->sgl, sgt->nents, dir);
 }
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 static void cpu_acquire_kds_cb_fn(void *param1, void *param2)
 {
 	struct completion* completion = (struct completion *)param1;
 	complete(completion);
 }
+#endif
 
 int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 				struct drm_file *file)
@@ -675,6 +687,8 @@ int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 	unsigned long exclusive;
 	struct kds_callback callback;
 	DECLARE_COMPLETION_ONSTACK(completion);
+#else
+	struct exynos_drm_private *dev_priv = dev->dev_private;
 #endif
 	struct exynos_drm_gem_obj_node *gem_node;
 	int ret = 0;
@@ -698,7 +712,7 @@ int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 
 	exynos_gem_obj = to_exynos_gem_obj(obj);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+
 	if (exynos_gem_obj->base.dma_buf == NULL) {
 		/* If there is no dmabuf present, there is no cross-process/
 		 * cross-device sharing and sync is unnecessary.
@@ -707,6 +721,7 @@ int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 		goto unref_obj;
 	}
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	exclusive = 0;
 	if ((args->flags & DRM_EXYNOS_GEM_CPU_ACQUIRE_EXCLUSIVE) != 0)
 		exclusive = 1;
@@ -723,11 +738,70 @@ int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 	mutex_lock(&dev->struct_mutex);
 	if (IS_ERR_VALUE(ret))
 		goto release_rset;
+#else
+	if (exynos_gem_obj->base.dma_buf == NULL) {
+		/* If there is no dmabuf present, there is no cross-process/
+		 * cross-device sharing and sync is unnecessary.
+		 */
+		ret = 0;
+		goto unref_obj;
+	}
+
+	smp_mb();
+	if (!(args->flags & DRM_EXYNOS_GEM_CPU_ACQUIRE_EXCLUSIVE) &&
+	    !exynos_gem_obj->acquire_exclusive &&
+	    exynos_gem_obj->acquire_fence) {
+		atomic_inc(&exynos_gem_obj->acquire_shared_count);
+	} else {
+		struct reservation_cb rcb;
+		ret = exynos_fence_new(dev_priv->cpu_fence_context, atomic_add_return(1, &dev_priv->cpu_fence_seqno), &exynos_gem_obj->acquire_fence);
+		if (ret) {
+			DRM_ERROR("Failed to create acquire fence.\n");
+			goto unref_obj;
+		}
+		ww_mutex_lock(&exynos_gem_obj->base.dma_buf->resv->lock, NULL);
+		if (!exynos_gem_obj->acquire_exclusive) {
+			ret = reservation_object_reserve_shared(exynos_gem_obj->base.dma_buf->resv);
+			if (ret < 0) {
+				DRM_ERROR("Failed to reserve space for shared fence.\n");
+				ww_mutex_unlock(&exynos_gem_obj->base.dma_buf->resv->lock);
+				goto free_fence;
+			}
+		}
+		reservation_cb_init(&rcb, NULL, NULL);
+		ret = reservation_cb_add(&rcb, exynos_gem_obj->base.dma_buf->resv, args->flags & DRM_EXYNOS_GEM_CPU_ACQUIRE_EXCLUSIVE);
+		if (ret < 0) {
+			DRM_ERROR("Failed to add reservation to callback.\n");
+			ww_mutex_unlock(&exynos_gem_obj->base.dma_buf->resv->lock);
+			goto free_fence;
+		}
+		reservation_cb_done(&rcb);
+		if ((args->flags & DRM_EXYNOS_GEM_CPU_ACQUIRE_EXCLUSIVE)) {
+			reservation_object_add_excl_fence(exynos_gem_obj->base.dma_buf->resv,
+							  exynos_gem_obj->acquire_fence);
+		} else {
+			reservation_object_add_shared_fence(exynos_gem_obj->base.dma_buf->resv,
+							    exynos_gem_obj->acquire_fence);
+		}
+		ww_mutex_unlock(&exynos_gem_obj->base.dma_buf->resv->lock);
+		mutex_unlock(&dev->struct_mutex);
+		ret = reservation_cb_wait(&rcb, false);
+		mutex_lock(&dev->struct_mutex);
+		if (ret < 0) {
+			DRM_ERROR("Failed wait for reservation callback.\n");
+			reservation_cb_fini(&rcb);
+			/* somebody else may be already waiting on it */
+			fence_signal_and_put(&exynos_gem_obj->acquire_fence);
+			goto unref_obj;
+		}
+		exynos_gem_obj->acquire_exclusive = !!(args->flags & DRM_EXYNOS_GEM_CPU_ACQUIRE_EXCLUSIVE);
+		atomic_set(&exynos_gem_obj->acquire_shared_count, 1);
+	}
 #endif
 
 	gem_node = kzalloc(sizeof(*gem_node), GFP_KERNEL);
 	if (!gem_node) {
-		DRM_ERROR("failed to allocate eyxnos_drm_gem_obj_node.\n");
+		DRM_ERROR("Failed to allocate eyxnos_drm_gem_obj_node.\n");
 		ret = -ENOMEM;
 		goto release_rset;
 	}
@@ -747,7 +821,12 @@ release_rset:
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	kds_resource_set_release_sync(&rset);
 #endif
-
+#ifndef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	fence_signal(exynos_gem_obj->acquire_fence);
+free_fence:
+	fence_put(exynos_gem_obj->acquire_fence);
+	exynos_gem_obj->acquire_fence = NULL;
+#endif
 unref_obj:
 	drm_gem_object_unreference(obj);
 
@@ -785,7 +864,6 @@ int exynos_drm_gem_cpu_release_ioctl(struct drm_device *dev, void* data,
 
 	exynos_gem_obj = to_exynos_gem_obj(obj);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (exynos_gem_obj->base.dma_buf == NULL) {
 		/* If there is no dmabuf present, there is no cross-process/
 		 * cross-device sharing and sync is unnecessary.
@@ -793,7 +871,6 @@ int exynos_drm_gem_cpu_release_ioctl(struct drm_device *dev, void* data,
 		ret = 0;
 		goto unref_obj;
 	}
-#endif
 
 	list_for_each(cur, &file_priv->gem_cpu_acquire_list) {
 		struct exynos_drm_gem_obj_node *node = list_entry(
@@ -811,6 +888,16 @@ int exynos_drm_gem_cpu_release_ioctl(struct drm_device *dev, void* data,
 	/* kds_resource_set_release NULLs the pointer */
 	WARN_ON(exynos_gem_obj->resource_set == NULL);
 	kds_resource_set_release(&exynos_gem_obj->resource_set);
+#else
+
+	BUG_ON(!exynos_gem_obj->acquire_fence);
+	if (exynos_gem_obj->acquire_exclusive) {
+		fence_signal_and_put(&exynos_gem_obj->acquire_fence);
+	} else {
+		if (atomic_sub_and_test(1, &exynos_gem_obj->acquire_shared_count)) {
+			fence_signal_and_put(&exynos_gem_obj->acquire_fence);
+		}
+	}
 #endif
 
 	list_del(cur);

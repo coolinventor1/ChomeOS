@@ -39,6 +39,9 @@
 
 #ifdef CONFIG_KDS
 #include <linux/kds.h>
+#else
+#include <linux/reservation.h>
+#include <drm/exynos_drm_fence.h>
 #endif				/* CONFIG_KDS */
 
 #ifdef CONFIG_SYNC
@@ -241,10 +244,13 @@ struct kbase_jd_atom {
 	u64 affinity;
 	u64 jc;
 	kbase_atom_coreref_state coreref_state;
-#ifdef CONFIG_KDS
 	struct list_head node;
+	mali_bool dep_satisfied;
+#ifdef CONFIG_KDS
 	struct kds_resource_set *kds_rset;
-	mali_bool kds_dep_satisfied;
+#else
+	struct reservation_cb rcb;
+	struct fence *rendered_fence;
 #endif				/* CONFIG_KDS */
 #ifdef CONFIG_SYNC
 	struct sync_fence *fence;
@@ -331,6 +337,9 @@ typedef struct kbase_jd_context {
 
 #ifdef CONFIG_KDS
 	struct kds_callback kds_cb;
+#else
+	unsigned fence_context;
+	atomic_t fence_seqno;
 #endif				/* CONFIG_KDS */
 #ifdef CONFIG_GPU_TRACEPOINTS
 	atomic_t work_id;
@@ -806,9 +815,8 @@ struct kbase_context {
 	kbase_mem_allocator * pgd_allocator;
 
 	struct list_head waiting_soft_jobs;
-#ifdef CONFIG_KDS
-	struct list_head waiting_kds_resource;
-#endif
+	struct list_head waiting_resource;
+
 	/** This is effectively part of the Run Pool, because it only has a valid
 	 * setting (!=KBASEP_AS_NR_INVALID) whilst the context is scheduled in
 	 *

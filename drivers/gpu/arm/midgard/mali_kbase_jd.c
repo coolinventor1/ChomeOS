@@ -102,20 +102,18 @@ static int jd_run_atom(kbase_jd_atom *katom)
 	return kbasep_js_add_job(kctx, katom);
 }
 
-#ifdef CONFIG_KDS
-
 /* Add the katom to the kds waiting list.
  * Atoms must be added to the waiting list after a successful call to kds_async_waitall.
  * The caller must hold the kbase_jd_context.lock */
 
-static void kbase_jd_kds_waiters_add(kbase_jd_atom *katom)
+static void kbase_jd_resource_waiters_add(kbase_jd_atom *katom)
 {
 	kbase_context *kctx;
 	KBASE_DEBUG_ASSERT(katom);
 
 	kctx = katom->kctx;
 
-	list_add_tail(&katom->node, &kctx->waiting_kds_resource);
+	list_add_tail(&katom->node, &kctx->waiting_resource);
 }
 
 /* Remove the katom from the kds waiting list.
@@ -123,13 +121,17 @@ static void kbase_jd_kds_waiters_add(kbase_jd_atom *katom)
  * The supplied katom must first have been added to the list with a call to kbase_jd_kds_waiters_add.
  * The caller must hold the kbase_jd_context.lock */
 
-static void kbase_jd_kds_waiters_remove(kbase_jd_atom *katom)
+static void kbase_jd_resource_waiters_remove(kbase_jd_atom *katom)
 {
 	KBASE_DEBUG_ASSERT(katom);
 	list_del(&katom->node);
 }
 
+#ifdef CONFIG_KDS
 static void kds_dep_clear(void *callback_parameter, void *callback_extra_parameter)
+#else
+static void resource_dep_clear(struct reservation_cb *rcb, void *callback_parameter)
+#endif
 {
 	kbase_jd_atom *katom;
 	kbase_jd_context *ctx;
@@ -144,11 +146,11 @@ static void kds_dep_clear(void *callback_parameter, void *callback_extra_paramet
 	mutex_lock(&ctx->lock);
 
 	/* KDS resource has already been satisfied (e.g. due to zapping) */
-	if (katom->kds_dep_satisfied)
+	if (katom->dep_satisfied)
 		goto out;
 
 	/* This atom's KDS dependency has now been met */
-	katom->kds_dep_satisfied = MALI_TRUE;
+	katom->dep_satisfied = MALI_TRUE;
 
 	/* Check whether the atom's other dependencies were already met */
 	if (!katom->dep_atom[0] && !katom->dep_atom[1]) {
@@ -168,7 +170,7 @@ static void kds_dep_clear(void *callback_parameter, void *callback_extra_paramet
 	mutex_unlock(&ctx->lock);
 }
 
-void kbase_cancel_kds_wait_job(kbase_jd_atom *katom)
+void kbase_cancel_resource_wait_job(kbase_jd_atom *katom)
 {
 	KBASE_DEBUG_ASSERT(katom);
 
@@ -183,7 +185,6 @@ void kbase_cancel_kds_wait_job(kbase_jd_atom *katom)
 		}
 	}
 }
-#endif				/* CONFIG_KDS */
 
 #ifdef CONFIG_DMA_SHARED_BUFFER
 static mali_error kbase_jd_umm_map(kbase_context *kctx, struct kbase_va_region *reg)
@@ -262,6 +263,75 @@ static void kbase_jd_umm_unmap(kbase_context *kctx, struct kbase_va_region *reg,
 }
 #endif				/* CONFIG_DMA_SHARED_BUFFER */
 
+#ifndef CONFIG_KDS
+
+static void add_reservation(struct reservation_object *resv, struct reservation_object **reservations, unsigned long *exclusive_reservations_bitmap, unsigned int *num_reservations, bool exclusive)
+{
+	unsigned int r;
+
+	for (r = 0; r < *num_reservations; r++) {
+		if (reservations[r] == resv) {
+			return;
+		}
+	}
+	reservations[*num_reservations] = resv;
+	if (exclusive) {
+		set_bit(*num_reservations, exclusive_reservations_bitmap);
+	}
+	(*num_reservations)++;
+}
+
+static int lock_reservations(struct reservation_object **reservations, unsigned int num_reservations, struct ww_acquire_ctx *ctx)
+{
+	unsigned int r;
+	struct reservation_object *slow_res = NULL;
+
+	ww_acquire_init(ctx, &reservation_ww_class);
+
+retry:
+	for (r = 0; r < num_reservations; r++) {
+		int ret;
+		/* skip the resv we locked with slow lock */
+		if (reservations[r] == slow_res) {
+			slow_res = NULL;
+			continue;
+		}
+		ret = ww_mutex_lock(&reservations[r]->lock, ctx);
+		if (ret < 0) {
+			/* undo all the locks we already done, in reverse order */
+			while (r > 0) {
+				r--;
+				ww_mutex_unlock(&reservations[r]->lock);
+			}
+			if (slow_res) {
+				ww_mutex_unlock(&slow_res->lock);
+			}
+			if (ret == -EDEADLK) {
+				slow_res = reservations[r];
+				ww_mutex_lock_slow(&slow_res->lock, ctx);
+				goto retry;
+			}
+			ww_acquire_fini(ctx);
+			return ret;
+		}
+	}
+
+	ww_acquire_done(ctx);
+	return 0;
+}
+
+static void unlock_reservations(struct reservation_object **reservations, unsigned int num_reservations, struct ww_acquire_ctx *ctx)
+{
+	unsigned int r;
+
+	for (r = 0; r < num_reservations; r++) {
+		ww_mutex_unlock(&reservations[r]->lock);
+	}
+
+	ww_acquire_fini(ctx);
+}
+#endif /* !CONFIG_KDS */
+
 void kbase_jd_free_external_resources(kbase_jd_atom *katom)
 {
 #ifdef CONFIG_KDS
@@ -274,11 +344,21 @@ void kbase_jd_free_external_resources(kbase_jd_atom *katom)
 		 */
 
 		mutex_lock(&jctx->lock);
-		kbase_jd_kds_waiters_remove( katom );
+		kbase_jd_resource_waiters_remove( katom );
 		mutex_unlock(&jctx->lock);
 
 		/* Release the kds resource or cancel if zapping */
 		kds_resource_set_release_sync(&katom->kds_rset);
+	}
+#else
+	if (katom->rendered_fence) {
+		kbase_jd_context * jctx = &katom->kctx->jctx;
+
+		mutex_lock(&jctx->lock);
+		kbase_jd_resource_waiters_remove(katom);
+		mutex_unlock(&jctx->lock);
+
+		fence_signal_and_put(&katom->rendered_fence);
 	}
 #endif				/* CONFIG_KDS */
 }
@@ -291,8 +371,10 @@ static void kbase_jd_post_external_resources(kbase_jd_atom *katom)
 #ifdef CONFIG_KDS
 	/* Prevent the KDS resource from triggering the atom in case of zapping */
 	if (katom->kds_rset)
-		katom->kds_dep_satisfied = MALI_TRUE;
+#else
+	if (katom->rendered_fence)
 #endif				/* CONFIG_KDS */
+		katom->dep_satisfied = MALI_TRUE;
 
 #if defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG)
 	/* Lock also used in debug mode just for lock order checking */
@@ -357,6 +439,12 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 	u32 kds_res_count = 0;
 	struct kds_resource **kds_resources = NULL;
 	unsigned long *kds_access_bitmap = NULL;
+#else
+	struct ww_acquire_ctx ww_ctx;
+	struct reservation_object **reservations;
+	unsigned int num_reservations = 0;
+	unsigned long *exclusive_reservations_bitmap;
+
 #endif				/* CONFIG_KDS */
 	struct base_external_resource * input_extres;
 
@@ -400,6 +488,18 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 		err_ret_val = MALI_ERROR_OUT_OF_MEMORY;
 		goto early_err_out;
 	}
+#else
+	reservations = kmalloc(sizeof(struct reservation_object *) * katom->nr_extres, GFP_KERNEL);
+	if (NULL == reservations) {
+		err_ret_val = MALI_ERROR_OUT_OF_MEMORY;
+		goto early_err_out;
+	}
+	exclusive_reservations_bitmap = kzalloc(sizeof(unsigned long) * ((katom->nr_extres + BITS_PER_LONG - 1) / BITS_PER_LONG), GFP_KERNEL);
+
+	if (NULL == exclusive_reservations_bitmap) {
+		err_ret_val = MALI_ERROR_OUT_OF_MEMORY;
+		goto early_err_out;
+	}
 #endif				/* CONFIG_KDS */
 
 #if defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG)
@@ -440,6 +540,12 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 				kds_res = get_dma_buf_kds_resource(reg->alloc->imported.umm.dma_buf);
 				if (kds_res)
 					add_kds_resource(kds_res, kds_resources, &kds_res_count, kds_access_bitmap, res->ext_resource & BASE_EXT_RES_ACCESS_EXCLUSIVE);
+#else
+#ifndef CONFIG_KDS
+				if (reg->alloc->imported.umm.dma_buf->resv) {
+					add_reservation(reg->alloc->imported.umm.dma_buf->resv, reservations, exclusive_reservations_bitmap, &num_reservations, res->ext_resource & BASE_EXT_RES_ACCESS_EXCLUSIVE);
+				}
+#endif
 #endif
 				reg->alloc->imported.umm.current_mapping_usage_count++;
 				if (1 == reg->alloc->imported.umm.current_mapping_usage_count) {
@@ -478,11 +584,12 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 	kbase_gpu_vm_unlock(katom->kctx);
 #endif				/* defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG) */
 
+
 #ifdef CONFIG_KDS
 	if (kds_res_count) {
 		int wait_failed;
 		/* We have resources to wait for with kds */
-		katom->kds_dep_satisfied = MALI_FALSE;
+		katom->dep_satisfied = MALI_FALSE;
 
 		wait_failed = kds_async_waitall(&katom->kds_rset,
 										&katom->kctx->jctx.kds_cb,
@@ -494,14 +601,67 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 		if (wait_failed) {
 			goto failed_kds_setup;
 		} else {
-			kbase_jd_kds_waiters_add( katom );
+			kbase_jd_resource_waiters_add( katom );
 		}
 	} else {
 		/* Nothing to wait for, so kds dep met */
-		katom->kds_dep_satisfied = MALI_TRUE;
+		katom->dep_satisfied = MALI_TRUE;
 	}
 	kfree(kds_resources);
 	kfree(kds_access_bitmap);
+#else
+	if (num_reservations) {
+		unsigned int r;
+		int ret;
+
+		katom->dep_satisfied = MALI_FALSE;
+		ret = exynos_fence_new(katom->kctx->jctx.fence_context, atomic_inc_return(&katom->kctx->jctx.fence_seqno), &katom->rendered_fence);
+		if (ret < 0) {
+			dev_err(katom->kctx->kbdev->dev, "Error creating fence.\n");
+			goto failed_resv_setup;
+		}
+		/* TODO add a timeout for the lock? */
+		ret = lock_reservations(reservations, num_reservations, &ww_ctx);
+		if (ret < 0) {
+			dev_err(katom->kctx->kbdev->dev, "Error locking reservations.\n");
+			goto failed_resv_setup;
+		}
+
+		reservation_cb_init(&katom->rcb, resource_dep_clear, katom);
+		for (r = 0; r < num_reservations; r++) {
+			ret = reservation_cb_add(&katom->rcb, reservations[r], test_bit(r, exclusive_reservations_bitmap));
+			if (ret < 0) {
+				unlock_reservations(reservations, num_reservations, &ww_ctx);
+				dev_err(katom->kctx->kbdev->dev, "Error adding reservation to callback.\n");
+				goto failed_resv_setup;
+			}
+		}
+		reservation_cb_done(&katom->rcb);
+		for (r = 0; r < num_reservations; r++) {
+			if (!test_bit(r, exclusive_reservations_bitmap)) {
+				ret = reservation_object_reserve_shared(reservations[r]);
+				if (ret < 0) {
+					/* TODO cancel reservation callback here? */
+					unlock_reservations(reservations, num_reservations, &ww_ctx);
+					dev_err(katom->kctx->kbdev->dev, "Error reserving space for shared fence.\n");
+					goto failed_resv_setup;
+				}
+			}
+		}
+		for (r = 0; r < num_reservations; r++) {
+			if (test_bit(r, exclusive_reservations_bitmap)) {
+				reservation_object_add_excl_fence(reservations[r], katom->rendered_fence);
+			} else {
+				reservation_object_add_shared_fence(reservations[r], katom->rendered_fence);
+			}
+		}
+		unlock_reservations(reservations, num_reservations, &ww_ctx);
+		kbase_jd_resource_waiters_add(katom);
+		kfree(reservations);
+		kfree(exclusive_reservations_bitmap);
+	} else {
+		katom->dep_satisfied = MALI_TRUE;
+	}
 #endif				/* CONFIG_KDS */
 
 	/* all done OK */
@@ -511,13 +671,14 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 
 #ifdef CONFIG_KDS
  failed_kds_setup:
-
+#else
+ failed_resv_setup:
+#endif
 #if defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG)
 	/* lock before we unmap */
 	/* Lock also used in debug mode just for lock order checking */
 	kbase_gpu_vm_lock(katom->kctx);
 #endif				/* defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG) */
-#endif				/* CONFIG_KDS */
 
  failed_loop:
 	/* undo the loop work */
@@ -547,6 +708,15 @@ static mali_error kbase_jd_pre_external_resources(kbase_jd_atom *katom, const ba
 #ifdef CONFIG_KDS
 	kfree(kds_resources);
 	kfree(kds_access_bitmap);
+#else
+	if (katom->rendered_fence) {
+		printk("DDD abandoning rendered fence %p\n", katom->rendered_fence);
+		/* TODO should we signal it here? could anyone be waiting on it? */
+		fence_put(katom->rendered_fence);
+		katom->rendered_fence = NULL;
+	}
+	kfree(reservations);
+	kfree(exclusive_reservations_bitmap);
 #endif				/* CONFIG_KDS */
 	return err_ret_val;
 }
@@ -566,14 +736,13 @@ STATIC INLINE void jd_resolve_dep(struct list_head *out_list, kbase_jd_atom *kat
 				list_del(&dep_atom->dep_item[other_d]);
 				dep_atom->dep_atom[other_d] = NULL;
 			}
-#ifdef CONFIG_KDS
-			if (!dep_atom->kds_dep_satisfied) {
+
+			if (!dep_atom->dep_satisfied) {
 				/* Just set kds_dep_satisfied to true. If the callback happens after this then it will early out and
 				 * do nothing. If the callback doesn't happen then kbase_jd_post_external_resources will clean up
 				 */
-				dep_atom->kds_dep_satisfied = MALI_TRUE;
+				dep_atom->dep_satisfied = MALI_TRUE;
 			}
-#endif
 
 			dep_atom->event_code = katom->event_code;
 			KBASE_DEBUG_ASSERT(dep_atom->status != KBASE_JD_ATOM_STATE_UNUSED);
@@ -581,9 +750,7 @@ STATIC INLINE void jd_resolve_dep(struct list_head *out_list, kbase_jd_atom *kat
 
 			list_add_tail(&dep_atom->dep_item[0], out_list);
 		} else if (!dep_atom->dep_atom[other_d]) {
-#ifdef CONFIG_KDS
-			if (dep_atom->kds_dep_satisfied)
-#endif
+			if (dep_atom->dep_satisfied)
 				list_add_tail(&dep_atom->dep_item[0], out_list);
 		}
 	}
@@ -841,10 +1008,10 @@ mali_bool jd_submit_atom(kbase_context *kctx,
 	katom->nice_prio = user_atom->prio;
 	katom->atom_flags = 0;
 	katom->retry_count = 0;
-#ifdef CONFIG_KDS
-	/* Start by assuming that the KDS dependencies are satisfied,
+	/* Start by assuming that the resource dependencies are satisfied,
 	 * kbase_jd_pre_external_resources will correct this if there are dependencies */
-	katom->kds_dep_satisfied = MALI_TRUE;
+	katom->dep_satisfied = MALI_TRUE;
+#ifdef CONFIG_KDS
 	katom->kds_rset = NULL;
 #endif				/* CONFIG_KDS */
 
@@ -878,7 +1045,7 @@ mali_bool jd_submit_atom(kbase_context *kctx,
 						  MALI_REPLAY_FLAG_JS_RESCHED);
 							goto out;
 						}
-					}					
+					}
 					ret = jd_done_nolock(katom);
 					goto out;
 				}
@@ -969,13 +1136,11 @@ mali_bool jd_submit_atom(kbase_context *kctx,
 		ret = MALI_FALSE;
 		goto out;
 	}
-#ifdef CONFIG_KDS
-	if (!katom->kds_dep_satisfied) {
-		/* Queue atom due to KDS dependency */
+	if (!katom->dep_satisfied) {
+		/* Queue atom due to resource dependency */
 		ret = MALI_FALSE;
 		goto out;
 	}
-#endif				/* CONFIG_KDS */
 
 	if ((katom->core_req & BASEP_JD_REQ_ATOM_TYPE)
 						  == BASE_JD_REQ_SOFT_REPLAY) {
@@ -1465,9 +1630,7 @@ void kbase_jd_zap_context(kbase_context *kctx)
 	}
 	/* kctx->waiting_soft_jobs is not valid after this point */
 
-#ifdef CONFIG_KDS
-
-	/* For each job waiting on a kds resource, cancel the wait and force the job to
+	/* For each job waiting on a resource, cancel the wait and force the job to
 	 * complete early, this is done so that we don't leave jobs outstanding waiting
 	 * on kds resources which may never be released when contexts are zapped, resulting
 	 * in a hang.
@@ -1476,12 +1639,11 @@ void kbase_jd_zap_context(kbase_context *kctx)
 	 * this prevents items being removed when calling job_done_nolock in kbase_cancel_kds_wait_job.
 	 */
 
-	list_for_each( entry, &kctx->waiting_kds_resource) {
+	list_for_each( entry, &kctx->waiting_resource) {
 		katom = list_entry(entry, kbase_jd_atom, node);
 
-		kbase_cancel_kds_wait_job(katom);
+		kbase_cancel_resource_wait_job(katom);
 	}
-#endif
 
 	mutex_unlock(&kctx->jctx.lock);
 
@@ -1568,8 +1730,10 @@ mali_error kbase_jd_init(kbase_context *kctx)
 		mali_err = MALI_ERROR_FUNCTION_FAILED;
 		goto out2;
 	}
+#else
+	kctx->jctx.fence_context = fence_context_alloc(1);
+	atomic_set(&kctx->jctx.fence_seqno, 0);
 #endif				/* CONFIG_KDS */
-
 	kctx->jctx.job_nr = 0;
 
 	return MALI_ERROR_NONE;

@@ -19,6 +19,10 @@
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 #include <linux/kds.h>
+#else
+#include <linux/fence.h>
+#include <linux/reservation.h>
+#include <drm/exynos_drm_fence.h>
 #endif
 
 #include "exynos_drm_debugfs.h"
@@ -75,6 +79,9 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 		DRM_ERROR("kds callback init failed: %d\n", ret);
 		goto err_freepriv;
 	}
+#else
+	private->cpu_fence_context = fence_context_alloc(1);
+	atomic_set(&private->cpu_fence_seqno, 0);
 #endif
 
 	/*
@@ -155,8 +162,8 @@ err_mode_config_cleanup:
 err_kds:
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	kds_callback_term(&private->kds_cb);
-#endif
 err_freepriv:
+#endif
 	kfree(private);
 
 	return ret;
@@ -282,6 +289,9 @@ static void exynos_drm_preclose(struct drm_device *dev,
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 		BUG_ON(cur->exynos_gem_obj->resource_set == NULL);
 		kds_resource_set_release(&cur->exynos_gem_obj->resource_set);
+#else
+		BUG_ON(!cur->exynos_gem_obj->acquire_fence);
+		fence_signal_and_put(&cur->exynos_gem_obj->acquire_fence);
 #endif
 		drm_gem_object_unreference(&cur->exynos_gem_obj->base);
 		kfree(cur);

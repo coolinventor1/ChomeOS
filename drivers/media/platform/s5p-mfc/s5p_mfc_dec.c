@@ -490,10 +490,21 @@ static int s5p_mfc_handle_seq_done(struct s5p_mfc_ctx *ctx)
 
 	ctx->dpb_count = s5p_mfc_hw_call(dev->mfc_ops, get_dpb_count, dev);
 	ctx->mv_count = s5p_mfc_hw_call(dev->mfc_ops, get_mv_count, dev);
-	if (ctx->img_width == 0 || ctx->img_height == 0)
+	if (ctx->img_width == 0 || ctx->img_height == 0) {
 		ctx->state = MFCINST_ERROR;
-	else
+	} else {
+		if (ctx->state == MFCINST_RES_CHANGE_END) {
+			static const struct v4l2_event ev_src_ch = {
+				.type = V4L2_EVENT_SOURCE_CHANGE,
+				.u.src_change.changes =
+					V4L2_EVENT_SRC_CH_RESOLUTION,
+			};
+
+			ctx->capture_state = QUEUE_FREE;
+			v4l2_event_queue_fh(&ctx->fh, &ev_src_ch);
+		}
 		ctx->state = MFCINST_HEAD_PARSED;
+	}
 
 	if ((ctx->codec_mode == S5P_MFC_CODEC_H264_DEC ||
 		ctx->codec_mode == S5P_MFC_CODEC_H264_MVC_DEC ||
@@ -1312,6 +1323,8 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
 		return v4l2_event_subscribe(fh, sub, 2, NULL);
+	case V4L2_EVENT_SOURCE_CHANGE:
+		return v4l2_src_change_event_subscribe(fh, sub);
 	default:
 		return -EINVAL;
 	}

@@ -44,6 +44,7 @@
 					drive-strength = <10>;
 					bias-none;
 				};
+
 				cs {
 					pins = "gpio20";
 					drive-strength = <12>;

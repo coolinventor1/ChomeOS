@@ -694,11 +694,15 @@ int exynos_drm_crtc_create(struct exynos_drm_manager *manager)
 
 int exynos_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 {
+	/* TODO: Fix this */
+	return 0;
+#if 0
 	struct exynos_drm_private *private = dev->dev_private;
 	struct drm_crtc *crtc = private->crtc[pipe];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct exynos_drm_manager *manager = exynos_crtc->manager;
 	int ret = 0;
+
 
 	DRM_DEBUG_KMS("[CRTC:%d] pipe: %d\n", DRM_BASE_ID(crtc), pipe);
 
@@ -708,10 +712,14 @@ int exynos_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 	DRM_DEBUG_KMS("enable_vblank(pipe: %d) = %d\n", pipe, ret);
 
 	return ret;
+#endif
 }
 
 void exynos_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 {
+	/* TODO: Fix this */
+	return;
+#if 0
 	struct exynos_drm_private *private = dev->dev_private;
 	struct drm_crtc *crtc = private->crtc[pipe];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
@@ -721,6 +729,7 @@ void exynos_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 
 	if (manager->ops->disable_vblank)
 		manager->ops->disable_vblank(manager->ctx);
+#endif
 }
 
 void exynos_drm_crtc_finish_pageflip(struct drm_device *dev, int pipe)

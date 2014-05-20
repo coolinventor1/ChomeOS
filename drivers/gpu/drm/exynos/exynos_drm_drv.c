@@ -312,10 +312,21 @@ static void exynos_drm_lastclose(struct drm_device *dev)
 
 static u32 exynos_drm_get_vblank_counter(struct drm_device *dev, int pipe)
 {
-	struct exynos_drm_private *private = dev->dev_private;
-	struct drm_crtc *crtc = private->crtc[pipe];
+	struct drm_crtc *c, *crtc;
+	int i;
 	u32 cur_vblank;
 	struct timeval last_timestamp;
+
+	i = 0;
+	crtc = NULL;
+	list_for_each_entry(c, &dev->mode_config.crtc_list, head) {
+		if (i++ == pipe) {
+			crtc = c;
+			break;
+		}
+	}
+	if (!crtc)
+		return 0;
 
 	cur_vblank = drm_vblank_count_and_time(dev, pipe, &last_timestamp);
 	if (crtc->enabled && !dev->vblank_enabled[pipe] && crtc->framedur_ns) {

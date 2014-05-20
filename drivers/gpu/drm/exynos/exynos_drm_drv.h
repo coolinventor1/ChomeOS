@@ -92,6 +92,14 @@ struct exynos_drm_plane {
 	uint32_t src_y;
 	uint32_t src_w;
 	uint32_t src_h;
+
+	struct mutex pending_lock;
+	struct drm_framebuffer *fb;
+	struct drm_framebuffer *pending_fb;
+	struct drm_pending_vblank_event *pending_event;
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	struct kds_resource_set *kds;
+#endif
 };
 #define to_exynos_plane(x) container_of(x, struct exynos_drm_plane, base)
 

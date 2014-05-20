@@ -30,6 +30,7 @@ struct tegra_dc_soc_info {
 	unsigned int pitch_align;
 	bool has_powergate;
 	bool has_v2_blend;
+	unsigned int bytes_per_emc_clock;
 };
 
 struct tegra_plane {
@@ -423,6 +424,53 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	spin_unlock_irqrestore(&dc->lock, flags);
 }
 
+#define EMC_FREQ_CUTOFF_USE_130_PERCENT 100000000UL
+#define EMC_FREQ_CUTOFF_USE_140_PERCENT 50000000UL
+
+static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
+				      struct drm_plane_state *state)
+{
+	struct drm_framebuffer *fb = state->fb;
+	struct drm_crtc_state *crtc_state;
+	unsigned long bandwidth, freq, old_freq;
+	struct clk *emc_master;
+
+	if (!dc->emc_clk)
+		return 0;
+
+	crtc_state = drm_atomic_get_crtc_state(state->state, state->crtc);
+	if (IS_ERR(crtc_state))
+		return PTR_ERR(crtc_state);
+
+	bandwidth = 2 * (crtc_state->mode.clock * fb->bits_per_pixel / 8);
+
+	emc_master = clk_get_parent(dc->emc_clk);
+	freq = DIV_ROUND_UP(bandwidth, dc->soc->bytes_per_emc_clock) * 1000;
+	freq = clk_round_rate(emc_master, freq);
+
+	if (freq < EMC_FREQ_CUTOFF_USE_140_PERCENT)
+		bandwidth += 4 * bandwidth / 10;
+	else if (freq < EMC_FREQ_CUTOFF_USE_130_PERCENT)
+		bandwidth += 3 * bandwidth / 10;
+	else
+		bandwidth += bandwidth / 10;
+
+	freq = DIV_ROUND_UP(bandwidth, dc->soc->bytes_per_emc_clock) * 1000;
+
+	/*
+	 * Request at least twice the minimum bandwidth to ensure the FIFOs
+	 * are still fed even in high-latency situations (e.g. DVFS changes).
+	 */
+	while ((freq / 1000 * dc->soc->bytes_per_emc_clock) < (2 * bandwidth)) {
+		old_freq = freq;
+		freq = clk_round_rate(emc_master, freq + 1);
+		if (old_freq == freq)
+			break;
+	}
+
+	return clk_set_rate(dc->emc_clk, freq);
+}
+
 static void tegra_plane_destroy(struct drm_plane *plane)
 {
 	struct tegra_plane *p = to_tegra_plane(plane);
@@ -565,6 +613,10 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 	}
 
 	err = tegra_plane_state_add(tegra, state);
+	if (err < 0)
+		return err;
+
+	err = tegra_dc_program_bandwidth(dc, state);
 	if (err < 0)
 		return err;
 
@@ -1269,6 +1321,9 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 
 	tegra_dc_commit_state(dc, state);
 
+	dev_info(dc->dev, "mode_set: clk: %d, h: %d, v: %d\n", mode->clock,
+		 mode->hdisplay, mode->vdisplay);
+
 	/* program display mode */
 	tegra_dc_set_timings(dc, mode);
 
@@ -1828,6 +1883,7 @@ static const struct tegra_dc_soc_info tegra20_dc_soc_info = {
 	.pitch_align = 8,
 	.has_powergate = false,
 	.has_v2_blend = false,
+	.bytes_per_emc_clock = 8,
 };
 
 static const struct tegra_dc_soc_info tegra30_dc_soc_info = {
@@ -1838,6 +1894,7 @@ static const struct tegra_dc_soc_info tegra30_dc_soc_info = {
 	.pitch_align = 8,
 	.has_powergate = false,
 	.has_v2_blend = false,
+	.bytes_per_emc_clock = 8,
 };
 
 static const struct tegra_dc_soc_info tegra114_dc_soc_info = {
@@ -1848,6 +1905,7 @@ static const struct tegra_dc_soc_info tegra114_dc_soc_info = {
 	.pitch_align = 64,
 	.has_powergate = true,
 	.has_v2_blend = false,
+	.bytes_per_emc_clock = 8,
 };
 
 static const struct tegra_dc_soc_info tegra124_dc_soc_info = {
@@ -1858,6 +1916,7 @@ static const struct tegra_dc_soc_info tegra124_dc_soc_info = {
 	.pitch_align = 64,
 	.has_powergate = true,
 	.has_v2_blend = true,
+	.bytes_per_emc_clock = 16,
 };
 
 static const struct tegra_dc_soc_info tegra210_dc_soc_info = {
@@ -1867,6 +1926,7 @@ static const struct tegra_dc_soc_info tegra210_dc_soc_info = {
 	.supports_block_linear = true,
 	.pitch_align = 64,
 	.has_powergate = true,
+	.bytes_per_emc_clock = 16,
 };
 
 static const struct of_device_id tegra_dc_of_match[] = {
@@ -1992,6 +2052,11 @@ static int tegra_dc_probe(struct platform_device *pdev)
 		}
 	}
 
+	dc->emc_clk = devm_clk_get(&pdev->dev, "emc");
+	if (IS_ERR(dc->emc_clk))
+		dc->emc_clk = NULL;
+	clk_prepare_enable(dc->emc_clk);
+
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dc->regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(dc->regs))
@@ -2055,6 +2120,7 @@ static int tegra_dc_remove(struct platform_device *pdev)
 		tegra_powergate_power_off(dc->powergate);
 
 	clk_disable_unprepare(dc->clk);
+	clk_disable_unprepare(dc->emc_clk);
 
 	return 0;
 }

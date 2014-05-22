@@ -16,7 +16,7 @@
 		reg = <0x0 0x80000000 0x80000000>;
 	};
 
-	pinmux {
+	pinmux@70000868 {
 		pinctrl-names = "default";
 		pinctrl-0 = <&state_default>;
 

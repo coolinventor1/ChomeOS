@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f3f0cb7_4b363609",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-05-22T18:15:48Z",
+      "side": 1,
+      "message": "i think you\u0027ll want to go through your current mips config options until the delta on base.config is as small as possible",
+      "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

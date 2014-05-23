@@ -16,6 +16,24 @@
       "revId": "03af7ef40241237d0446e394719a092ab2b847da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffad7469_26feb689",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-05-23T19:24:08Z",
+      "side": 1,
+      "message": "That was the first board target I found that would build the tree. (And since it\u0027s been tested on all the other kernel versions, it seemed like a sufficient test.)",
+      "parentUuid": "5fd680dc_74c466d7",
+      "revId": "03af7ef40241237d0446e394719a092ab2b847da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

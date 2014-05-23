@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fd680dc_74c466d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-05-23T18:40:29Z",
+      "side": 1,
+      "message": "does generic build use kernel-3_14?",
+      "revId": "03af7ef40241237d0446e394719a092ab2b847da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

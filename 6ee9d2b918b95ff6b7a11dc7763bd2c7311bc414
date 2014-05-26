@@ -16,6 +16,24 @@
       "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffd0472_7231380f",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000071
+      },
+      "writtenOn": "2014-05-26T18:22:53Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s pretty messy. Is the only way to go through each option and then have each of its dependent options be enabled?\n\nSome of these options are (perhaps conservatively) tied to specific CPUs.\n\nFor example, CPU_SUPPORTS_CPUFREQ which controls other CPUFREQ option is only enabled by LOONGSON2F CPU.\n\nGPIOLIB support is only enabled for BCM47XX.\n\nCONFIG_CHROMEOS is tied to ARM/X86 arch.\n\nThese are just the few ones I looked.",
+      "parentUuid": "3f3f0cb7_4b363609",
+      "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

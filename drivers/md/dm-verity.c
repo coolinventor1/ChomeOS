@@ -21,8 +21,25 @@
 #include <linux/delay.h>
 #include <linux/device-mapper.h>
 #include <linux/mount.h>
+#include <linux/debugfs.h>
 #include <crypto/hash.h>
 #include "dm-verity.h"
+
+
+/* bit array implementation */
+typedef unsigned long bitarray;
+#define bita_word_size (8*sizeof(bitarray))
+
+#define _bita_word_size_mask (bita_word_size-1)
+#define bita_length(n) (((u64)(n) + bita_word_size-1) / bita_word_size)
+#define bita_set(ba, pos)   (ba[(u64)(pos) / bita_word_size] |=  (1ULL << ((u64)(pos) % bita_word_size)))
+static u64 bita_count(bitarray* ba, u64 n) {
+	u64 length, res = 0;
+	for (length = bita_length(n); length; length--, ba++)
+		res += hweight_long(*ba);
+	return res;
+}
+
 
 #define DM_MSG_PREFIX			"verity"
 
@@ -65,6 +82,13 @@ struct dm_verity {
 
 	struct workqueue_struct *verify_wq;
 
+	/* accessmap */
+	bitarray *rd_map;
+	/* debugfs entries */
+	struct dentry *file_root;
+	struct dentry *file_rd_map;
+	char name[16];
+
 	/* starting blocks for each tree level. 0 is the lowest level. */
 	sector_t hash_level_block[DM_VERITY_MAX_LEVELS];
 };
@@ -105,6 +129,62 @@ struct dm_verity_prefetch_work {
 	sector_t block;
 	unsigned n_blocks;
 };
+
+
+/* Access map RAW data */
+static int amraw_seq_show(struct seq_file *seq, void *v)
+{
+	const struct dm_verity *am = (struct dm_verity *)seq->private;
+	const u64 file_len = bita_length(am->data_blocks) * sizeof(bitarray);
+
+	seq_write(seq, am->rd_map, file_len);
+	return 0;
+}
+
+static int amraw_single_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, &amraw_seq_show, inode->i_private);
+}
+
+static const struct file_operations amraw_seq_fops = {
+	.owner		= THIS_MODULE,
+	.open		= amraw_single_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
+
+/* accessmap_create_debug - create debugfs entries to the RAW map */
+static void accessmap_create_debug(struct dm_verity *am)
+{
+	struct dentry *root = NULL;
+
+	root = debugfs_create_dir(am->name, NULL);
+	am->file_root = root;
+
+	if (IS_ERR(root)) {
+		printk(KERN_INFO "cannot create debug root for %s\n",
+			am->name);
+		return;
+	}
+
+	am->file_rd_map = debugfs_create_file("rd_map", 0444, root,
+						am, &amraw_seq_fops);
+
+	if (IS_ERR(am->file_rd_map))
+		printk(KERN_INFO "%s: failed to create rd_map for %s\n",
+			__func__, am->name);
+}
+
+/* accessmap_delete_debug - cleanup debugfs entries */
+static void accessmap_delete_debug(struct dm_verity *am)
+{
+	debugfs_remove(am->file_rd_map);
+	debugfs_remove(am->file_root);
+}
+
+
 
 /* Provide a lightweight means of specifying the global default for
  * error behavior: eio, reboot, or none
@@ -610,6 +690,7 @@ static int verity_map(struct dm_target *ti, struct bio *bio)
 {
 	struct dm_verity *v = ti->private;
 	struct dm_verity_io *io;
+	unsigned long block_st, block_ed, i;
 
 	bio->bi_bdev = v->data_dev->bdev;
 	bio->bi_sector = verity_map_sector(v, bio->bi_sector);
@@ -628,6 +709,22 @@ static int verity_map(struct dm_target *ti, struct bio *bio)
 
 	if (bio_data_dir(bio) == WRITE) {
 		return -EIO;
+	}
+
+	if (bio_data_dir(bio) == READ && bio_sectors(bio) > 0) {
+		block_st = bio->bi_sector >> (v->data_dev_block_bits - SECTOR_SHIFT);
+		block_ed = (bio->bi_sector + bio_sectors(bio) +
+			(1UL << (v->data_dev_block_bits - SECTOR_SHIFT)) - 1) >>
+			(v->data_dev_block_bits - SECTOR_SHIFT);
+
+		if (block_ed >= v->data_blocks)
+			block_ed = v->data_blocks - 1;
+
+		printk(KERN_INFO "accessmap_map_bio bi_sector=%lu, bio_sectors=%lu  block_st=%lu, block_ed=%lu\n",
+			(unsigned long)bio->bi_sector, (unsigned long)bio_sectors(bio), block_st, block_ed);
+
+		for (i = block_st; i < block_ed; ++i)
+			bita_set(v->rd_map, i);
 	}
 
 	io = dm_per_bio_data(bio, ti->per_bio_data_size);
@@ -663,13 +760,15 @@ static void verity_status(struct dm_target *ti, status_type_t type,
 	struct dm_verity *v = ti->private;
 	unsigned sz = 0;
 	unsigned x;
+	u64 usage;
 
 	switch (type) {
 	case STATUSTYPE_INFO:
 		DMEMIT("%c", v->hash_failed ? 'C' : 'V');
 		break;
 	case STATUSTYPE_TABLE:
-		DMEMIT("%u %s %s %u %u %llu %llu %s ",
+		usage = bita_count(v->rd_map, v->data_blocks);
+		DMEMIT("%u %s %s %u %u %llu %llu %s | %llu / %llu = %llu%% | ",
 			v->version,
 			v->data_dev->name,
 			v->hash_dev->name,
@@ -677,7 +776,10 @@ static void verity_status(struct dm_target *ti, status_type_t type,
 			1 << v->hash_dev_block_bits,
 			(unsigned long long)v->data_blocks,
 			(unsigned long long)v->hash_start,
-			v->alg_name
+			v->alg_name,
+			(unsigned long long)usage,
+			(unsigned long long)v->data_blocks,
+			(unsigned long long)((unsigned long)(usage * 100ULL) / (unsigned long)v->data_blocks)
 			);
 		for (x = 0; x < v->digest_size; x++)
 			DMEMIT("%02x", v->root_digest[x]);
@@ -745,6 +847,8 @@ static void verity_dtr(struct dm_target *ti)
 {
 	struct dm_verity *v = ti->private;
 
+	accessmap_delete_debug(v);
+
 	if (v->verify_wq)
 		destroy_workqueue(v->verify_wq);
 
@@ -756,6 +860,8 @@ static void verity_dtr(struct dm_target *ti)
 
 	kfree(v->salt);
 	kfree(v->root_digest);
+
+	kfree(v->rd_map);
 
 	if (v->tfm)
 		crypto_free_shash(v->tfm);
@@ -993,6 +1099,8 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 	ti->private = v;
 	v->ti = ti;
 
+	strncpy(v->name, "rootfs", sizeof(v->name));
+
 	v->version = args.version;
 
 	r = verity_get_device(ti, args.data_device, &v->data_dev);
@@ -1031,6 +1139,13 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 	}
 
 	v->hash_start = args.hash_start_block;
+
+	v->rd_map = kzalloc(sizeof(bitarray) * bita_length(v->data_blocks), GFP_KERNEL);
+	if (!v->rd_map) {
+		ti->error = "Cannot allocate accessmap bitmap";
+		r = -EINVAL;
+		goto bad;
+	}
 
 	v->alg_name = kstrdup(args.algorithm, GFP_KERNEL);
 	if (!v->alg_name) {
@@ -1159,6 +1274,8 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 		r = -EINVAL;
 		goto bad;
 	}
+
+	accessmap_create_debug(v);
 
 	return 0;
 

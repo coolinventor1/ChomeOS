@@ -34,6 +34,24 @@
       "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff42d47b_47f7046f",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-05-27T19:31:01Z",
+      "side": 1,
+      "message": "gpiolib is supposed to be arch independent.  i think once that\u0027s fixed, a lot of options will cascade back.\n\nin order for the firmware tools to work, i think you need CONFIG_CHROMEOS.  not entirely sure.\n\nthe cpufreq stuff probably will be messy.",
+      "parentUuid": "7ffd0472_7231380f",
+      "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

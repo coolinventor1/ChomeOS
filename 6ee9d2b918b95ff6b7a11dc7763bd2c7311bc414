@@ -52,6 +52,24 @@
       "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd54c00_cf38695c",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-05-28T20:58:55Z",
+      "side": 1,
+      "message": "Can\u0027t even enable CONFIG_CHROMEOS today:\n\nconfig CHROMEOS\n        bool\n        depends on ARM_CHROMEOS_FIRMWARE || (NVRAM \u0026\u0026 ACPI_CHROMEOS)\n\nSo, there\u0027s work to be done here. It is unfortunate to have all these shared configs bounce out of the common files due to it though, but it might not be worth fixing right now.",
+      "parentUuid": "ff42d47b_47f7046f",
+      "revId": "6ee9d2b918b95ff6b7a11dc7763bd2c7311bc414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

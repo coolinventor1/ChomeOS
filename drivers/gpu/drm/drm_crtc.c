@@ -2003,21 +2003,6 @@ int drm_mode_setplane(struct drm_device *dev, void *data,
 		return -ENOENT;
 	}
 
-	/* No fb means shut it down */
-	if (!plane_req->fb_id) {
-		drm_modeset_lock_all(dev);
-		old_fb = plane->fb;
-		ret = plane->funcs->disable_plane(plane);
-		if (!ret) {
-			plane->crtc = NULL;
-			plane->fb = NULL;
-		} else {
-			old_fb = NULL;
-		}
-		drm_modeset_unlock_all(dev);
-		goto out;
-	}
-
 	crtc = drm_crtc_find(dev, plane_req->crtc_id);
 	if (!crtc) {
 		DRM_DEBUG_KMS("Unknown crtc ID %d\n",
@@ -2039,6 +2024,13 @@ int drm_mode_setplane(struct drm_device *dev, void *data,
 			old_fb = NULL;
 		}
 		drm_modeset_unlock_all(dev);
+		goto out;
+	}
+
+	/* Check whether this plane is usable on this CRTC */
+	if (!(plane->possible_crtcs & drm_crtc_mask(crtc))) {
+		DRM_DEBUG_KMS("Invalid crtc for plane\n");
+		ret = -EINVAL;
 		goto out;
 	}
 

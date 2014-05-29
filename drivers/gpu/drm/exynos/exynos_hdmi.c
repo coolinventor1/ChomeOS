@@ -790,6 +790,8 @@ static int hdmi_check_mode(void *ctx, struct drm_display_mode *mode)
 	ret = hdmi_find_phy_conf(hdata, mode->clock * 1000);
 	if (ret < 0)
 		return ret;
+	}
+
 	return 0;
 }
 

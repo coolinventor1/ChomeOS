@@ -45,7 +45,6 @@ EXPORT_SYMBOL(drm_debug);
 
 /* 1 to allow user space to request universal planes (experimental) */
 unsigned int drm_universal_planes = 0;
-EXPORT_SYMBOL(drm_universal_planes);
 
 unsigned int drm_vblank_offdelay = 50;    /* Default to 50 msecs. */
 

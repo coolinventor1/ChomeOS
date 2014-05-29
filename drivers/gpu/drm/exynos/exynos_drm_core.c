@@ -27,16 +27,25 @@ static int exynos_drm_create_enc_conn(struct drm_device *dev,
 {
 	struct drm_encoder *encoder;
 	struct exynos_drm_manager *manager;
-	int ret;
+	int ret, num_mgrs;
 	unsigned long possible_crtcs = 0;
 
 	DRM_DEBUG_KMS("[DISPLAY:%s]\n",
 			exynos_drm_output_type_name(display->type));
 
 	/* Find possible crtcs for this display */
-	list_for_each_entry(manager, &exynos_drm_manager_list, list)
+	num_mgrs = 0;
+	list_for_each_entry(manager, &exynos_drm_manager_list, list) {
 		if (manager->type == display->type)
 			possible_crtcs |= 1 << manager->pipe;
+		num_mgrs++;
+	}
+
+	/* TODO: This is a hack to compensate for fimd being excluded from
+	 *	 the managers list.
+	 */
+	if (!possible_crtcs)
+		possible_crtcs = 1 << num_mgrs;
 
 	/* create and initialize a encoder for this sub driver. */
 	encoder = exynos_drm_encoder_create(dev, display, possible_crtcs);

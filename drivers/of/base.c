@@ -1244,6 +1244,56 @@ void of_print_phandle_args(const char *msg, const struct of_phandle_args *args)
 	printk("\n");
 }
 
+void of_phandle_iter_next(struct of_phandle_iter *iter)
+{
+	struct device_node *dn;
+	int i, count;
+
+	if (!iter->cur || (iter->cur >= iter->end))
+		goto err_out;
+
+	dn = of_find_node_by_phandle(be32_to_cpup(iter->cur++));
+	if (!dn)
+		goto err_out;
+
+	if (iter->cells_name) {
+		if (of_property_read_u32(dn, iter->cells_name, &count))
+			goto err_out;
+	} else {
+		count =  iter->cell_count;
+	}
+
+	iter->out_args.np = dn;
+	iter->out_args.args_count = count;
+	for (i = 0; i < count; i++)
+		iter->out_args.args[i] = be32_to_cpup(iter->cur++);
+
+	return;
+
+err_out:
+	iter->cur = NULL;
+}
+EXPORT_SYMBOL_GPL(of_phandle_iter_next);
+
+void of_phandle_iter_start(struct of_phandle_iter *iter,
+			   const struct device_node *np,
+			   const char *list_name, const char *cells_name,
+			   int cell_count)
+{
+	int bytes;
+
+	iter->cur = of_get_property(np, list_name, &bytes);
+	if (!iter->cur)
+		return;
+	iter->end = iter->cur;
+	if (bytes)
+		iter->end += bytes / sizeof(*iter->cur);
+	iter->cells_name = cells_name;
+	iter->cell_count = cell_count;
+	of_phandle_iter_next(iter);
+}
+EXPORT_SYMBOL_GPL(of_phandle_iter_start);
+
 static int __of_parse_phandle_with_args(const struct device_node *np,
 					const char *list_name,
 					const char *cells_name,
@@ -1385,52 +1435,6 @@ struct device_node *of_parse_phandle(const struct device_node *np,
 	return args.np;
 }
 EXPORT_SYMBOL(of_parse_phandle);
-
-const __be32 *of_phandle_iter_next(const char *cells_name, int cell_count,
-				   const __be32 *cur, const __be32 *end,
-				   struct of_phandle_args *out_args)
-{
-	struct device_node *dn;
-	int i;
-
-	if (!cells_name && !cell_count)
-		return NULL;
-
-	if (!cur || (cur >= end))
-		return NULL;
-
-	dn = of_find_node_by_phandle(be32_to_cpup(cur++));
-	if (!dn)
-		return NULL;
-
-	if (cells_name)
-		if (of_property_read_u32(dn, cells_name, &cell_count))
-			return NULL;
-
-	out_args->np = dn;
-	out_args->args_count = cell_count;
-	for (i = 0; i < cell_count; i++)
-		out_args->args[i] = be32_to_cpup(cur++);
-
-	return cur;
-}
-EXPORT_SYMBOL_GPL(of_phandle_iter_next);
-
-const __be32 *of_phandle_iter_init(const struct device_node *np,
-				   const char *list_name,
-				   const __be32 **end)
-{
-	size_t bytes;
-	const __be32 *cur;
-
-	cur = of_get_property(np, list_name, &bytes);
-	*end = cur;
-	if (bytes)
-		*end += bytes / sizeof(*cur);
-
-	return cur;
-}
-EXPORT_SYMBOL_GPL(of_phandle_iter_init);
 
 /**
  * of_parse_phandle_with_args() - Find a node pointed by phandle in a list

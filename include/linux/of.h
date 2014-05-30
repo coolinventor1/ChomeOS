@@ -74,6 +74,18 @@ struct of_phandle_args {
 	uint32_t args[MAX_PHANDLE_ARGS];
 };
 
+/*
+ * keep the state at iterating a list of phandles with variable number
+ * of args
+ */
+struct of_phandle_iter {
+	const __be32 *cur; /* current phandle */
+	const __be32 *end; /* end of the last phandle */
+	const char *cells_name;
+	int cell_count;
+	struct of_phandle_args out_args;
+};
+
 #ifdef CONFIG_OF_DYNAMIC
 extern struct device_node *of_node_get(struct device_node *node);
 extern void of_node_put(struct device_node *node);
@@ -251,13 +263,11 @@ extern int of_parse_phandle_with_fixed_args(const struct device_node *np,
 extern int of_count_phandle_with_args(const struct device_node *np,
 	const char *list_name, const char *cells_name);
 
-extern const __be32 *of_phandle_iter_init(const struct device_node *np,
-					  const char *list_name,
-					  const __be32 **end);
-extern const __be32 *of_phandle_iter_next(const char *cells_name,
-					  int cell_count,
-					  const __be32 *cur, const __be32 *end,
-					  struct of_phandle_args *out_args);
+extern void of_phandle_iter_start(struct of_phandle_iter *iter,
+				  const struct device_node *np,
+				  const char *list_name,
+				  const char *cells_name, int cell_count);
+extern void of_phandle_iter_next(struct of_phandle_iter *iter);
 
 extern void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align));
 extern int of_alias_get_id(struct device_node *np, const char *stem);
@@ -499,20 +509,16 @@ static inline int of_count_phandle_with_args(struct device_node *np,
 	return -ENOSYS;
 }
 
-static inline const __be32 *of_phandle_iter_init(const struct device_node *np,
-						 const char *list_name,
-						 const __be32 **end)
+static inline void of_phandle_iter_start(struct of_phandle_iter *iter,
+					 const struct device_node *np,
+					 const char *list_name,
+					 const char *cells_name,
+					 int cell_count)
 {
-	return NULL;
 }
 
-static inline const __be32 *of_phandle_iter_next(const char *cells_name,
-						 int cell_count,
-						 const __be32 *cur,
-						 const __be32 *end,
-						 struct of_phandle_args *out_args)
+static inline void of_phandle_iter_next(struct of_phandle_iter *iter)
 {
-	return NULL;
 }
 
 static inline int of_alias_get_id(struct device_node *np, const char *stem)
@@ -635,6 +641,12 @@ static inline int of_property_read_u32(const struct device_node *np,
 	for (dn = of_find_node_with_property(NULL, prop_name); dn; \
 	     dn = of_find_node_with_property(dn, prop_name))
 
+#define of_property_for_each_phandle_with_args(iter, np, list_name,	\
+					       cells_name, cell_count)	\
+	for (of_phandle_iter_start(&iter, np, list_name,		\
+				   cells_name, cell_count);		\
+	     iter.cur; of_phandle_iter_next(&iter))
+
 static inline int of_get_child_count(const struct device_node *np)
 {
 	struct device_node *child;
@@ -656,14 +668,6 @@ static inline int of_get_available_child_count(const struct device_node *np)
 
 	return num;
 }
-
-#define of_property_for_each_phandle_with_args(node, list_name, cells_name, \
-					       cell_count, out_args, cur, end) \
-	for (cur = of_phandle_iter_init(node, list_name, &end),		\
-		     cur = of_phandle_iter_next(cells_name, cell_count, \
-						cur, end, &out_args);	\
-	     cur;							\
-	     cur = of_phandle_iter_next(cells_name, cell_count, cur, end, &out_args))
 
 #if defined(CONFIG_PROC_FS) && defined(CONFIG_PROC_DEVICETREE)
 extern void proc_device_tree_add_node(struct device_node *, struct proc_dir_entry *);

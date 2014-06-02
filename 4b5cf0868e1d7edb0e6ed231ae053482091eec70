@@ -16,6 +16,24 @@
       "revId": "4b5cf0868e1d7edb0e6ed231ae053482091eec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fea00f0_5a33292e",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/mvm/fw-api-coex.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2014-06-02T16:20:18Z",
+      "side": 1,
+      "message": "yep - I apparently forgot to update it when I cherry-picked.\n\nIt will be fixed when we will do a mass update.",
+      "parentUuid": "dffef0bb_71b4c30c",
+      "revId": "4b5cf0868e1d7edb0e6ed231ae053482091eec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

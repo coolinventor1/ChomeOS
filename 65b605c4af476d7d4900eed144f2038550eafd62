@@ -16,6 +16,24 @@
       "revId": "65b605c4af476d7d4900eed144f2038550eafd62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dffef0bb_b310fa6e",
+        "filename": "drivers/char/tpm/tpm_tis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2014-06-03T17:18:41Z",
+      "side": 1,
+      "message": "Darren, do you have more info as to why ST thinks the driver is at fault here?  (According to your comment 56 on the bug.)",
+      "parentUuid": "bfcdbca8_c66ce4da",
+      "revId": "65b605c4af476d7d4900eed144f2038550eafd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

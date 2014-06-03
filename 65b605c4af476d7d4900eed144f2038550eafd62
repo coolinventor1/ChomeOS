@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfcdbca8_c66ce4da",
+        "filename": "drivers/char/tpm/tpm_tis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2014-06-03T17:13:33Z",
+      "side": 1,
+      "message": "My only concern is that these constants are given in the TIS spec (as 750 and 2000, respectively).  Is there a way we can tweak this only when we know we\u0027ll need to?\n\nDo you plan to upstream this change?",
+      "revId": "65b605c4af476d7d4900eed144f2038550eafd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

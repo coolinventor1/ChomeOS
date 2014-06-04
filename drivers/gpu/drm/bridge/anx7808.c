@@ -29,6 +29,7 @@
 #include "drm_crtc.h"
 #include "drm_crtc_helper.h"
 #include "anx7808regs.h"
+#include "drm_atomic.h"
 
 /*
  * _wait_for - magic (register) wait macro
@@ -1902,8 +1903,8 @@ out:
 	return status;
 }
 
-int anx7808_set_property(struct drm_connector *connector,
-		struct drm_property *property, uint64_t val)
+int anx7808_set_property(struct drm_connector *connector, struct drm_atomic_state *a_state,
+		struct drm_property *property, uint64_t val, void *blob_data)
 {
 	struct anx7808_data *anx7808;
 	struct drm_mode_config *mode_config = &connector->dev->mode_config;

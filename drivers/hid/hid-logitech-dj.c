@@ -242,7 +242,7 @@ static const char media_descriptor[] = {
 };				/*                                     */
 
 /* Maximum size of all defined hid reports in bytes (including report id) */
-#define MAX_REPORT_SIZE 8
+#define MAX_REPORT_SIZE 9
 
 /* Make sure all descriptors are present here */
 #define MAX_RDESC_SIZE				\
@@ -266,13 +266,12 @@ static const char media_descriptor[] = {
  */
 #define NUMBER_OF_HID_REPORTS 32
 static const u8 hid_reportid_size_map[NUMBER_OF_HID_REPORTS] = {
-	[1] = 8,		/* Standard keyboard */
+	[1] = 9,		/* Standard keyboard */
 	[2] = 8,		/* Standard mouse */
 	[3] = 5,		/* Consumer control */
 	[4] = 2,		/* System control */
 	[8] = 2,		/* Media Center */
 };
-
 
 #define LOGITECH_DJ_INTERFACE_NUMBER 0x02
 
@@ -1117,6 +1116,8 @@ static void logi_dj_remove(struct hid_device *hdev)
 static const u16 dj_have_special_driver[] = {
 	UNIFYING_DEVICE_ID_WIRELESS_TOUCHPAD,
 	UNIFYING_DEVICE_ID_WIRELESS_TOUCHPAD_T650,
+    UNIFYING_DEVICE_ID_ALLINONE_KBD_TK820,
+    UNIFYING_DEVICE_ID_WIRELESS_KBD_K830,
 	UNIFYING_DEVICE_ID_ZONE_MOUSE_T400,
 	UNIFYING_DEVICE_ID_TOUCH_MOUSE_T620
 };

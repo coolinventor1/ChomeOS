@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfd0b03d_0f4e7981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-06-06T12:41:28Z",
+      "side": 1,
+      "message": "BACKPORT: ?",
+      "revId": "ceae173a33b9ac6275b03582d80f091c0de32f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfd0b03d_ef521d21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-06-06T12:41:28Z",
+      "side": 1,
+      "message": "[marcheu: how do you usually handle conflict lines in commit messags for backports?]",
+      "revId": "ceae173a33b9ac6275b03582d80f091c0de32f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

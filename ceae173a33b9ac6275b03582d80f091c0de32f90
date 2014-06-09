@@ -33,6 +33,24 @@
       "revId": "ceae173a33b9ac6275b03582d80f091c0de32f90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fff2d415_1e9b0d94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-09T20:06:43Z",
+      "side": 1,
+      "message": "I like leaving them, it points out that the reviewer should pay closer attention",
+      "parentUuid": "dfd0b03d_ef521d21",
+      "revId": "ceae173a33b9ac6275b03582d80f091c0de32f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

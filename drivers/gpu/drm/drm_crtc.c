@@ -2351,7 +2351,9 @@ out:
 	}
 	dev->driver->atomic_end(dev, state);
 	return ret;
+
 }
+
 
 /**
  * drm_mode_setplane - configure a plane's configuration

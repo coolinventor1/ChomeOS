@@ -442,6 +442,48 @@ void __init exynos_init_io(struct map_desc *mach_desc, int size)
 	plat_cpu_resume = s3c_cpu_resume;
 }
 
+
+#include <linux/debugfs.h>
+static ssize_t cp15_test_read(struct file *file, char __user *buf,
+				size_t len, loff_t *pos)
+{
+	size_t count = 0;
+	char info[500];
+	unsigned int val;
+	unsigned int midr;
+
+	asm("mrc p15, 0, %0, c0, c0, 0" : "=r" (midr));
+	count += sprintf(&info[count], "MIDR    =%#010x\n", (int)midr);
+
+	asm("mrc p15, 0, %0, c1, c0, 1" : "=r" (val));
+	count += sprintf(&info[count], "ACTLR   =%#010x\n", (int)val);
+	asm("mrc p15, 1, %0, c9, c0, 2" : "=r" (val));
+	count += sprintf(&info[count], "L2_CTLR =%#010x\n", (int)val);
+
+	/* A15 only */
+	if (((midr >> 4) & 0xfff) == 0xC0F) {
+		asm("mrc p15, 1, %0, c15, c0, 0" : "=r" (val));
+		count += sprintf(&info[count], "L2_ACTLR=%#010x\n", (int)val);
+	}
+
+	return simple_read_from_buffer(buf, len, pos, info, count);
+}
+
+static const struct file_operations cp15_test_debugfs_ops = {
+	.read = cp15_test_read,
+};
+
+static int __init cp15_test_init(void)
+{
+	debugfs_create_file("cp15_test", S_IRUGO, NULL, NULL,
+			    &cp15_test_debugfs_ops);
+
+	return 0;
+}
+
+subsys_initcall(cp15_test_init);
+
+
 static void __init exynos4_map_io(void)
 {
 	iotable_init(exynos4_iodesc, ARRAY_SIZE(exynos4_iodesc));

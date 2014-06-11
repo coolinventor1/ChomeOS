@@ -203,7 +203,7 @@ void exynos_drm_crtc_send_event(struct drm_plane *plane, struct drm_crtc *crtc)
 }
 
 void exynos_plane_helper_finish_update(struct drm_plane *plane,
-		struct drm_crtc *crtc)
+		struct drm_crtc *crtc, bool update_fb)
 {
 	struct exynos_drm_plane *exynos_plane = to_exynos_plane(plane);
 	struct drm_framebuffer *old_fb;
@@ -225,7 +225,9 @@ void exynos_plane_helper_finish_update(struct drm_plane *plane,
 		kds_callback_term(&exynos_plane->kds_cb);
 #endif
 
-	exynos_plane->fb = exynos_plane->pending_fb;
+	if (update_fb)
+		exynos_plane->fb = exynos_plane->pending_fb;
+
 	exynos_plane->pending_fb = NULL;
 
 	if (crtc)
@@ -257,7 +259,8 @@ static void exynos_plane_helper_commit_cb(void *cookie, void *unused)
 	 * driver to put it on the screen and call finish_update
 	 */
 	if (exynos_plane->fb == fb)
-		exynos_plane_helper_finish_update(&exynos_plane->base, crtc);
+		exynos_plane_helper_finish_update(&exynos_plane->base, crtc,
+			false);
 	else
 		exynos_plane->pending_fb = fb;
 
@@ -357,7 +360,7 @@ int exynos_plane_helper_disable_plane(struct drm_plane *plane)
 
 out:
 	/* Finish any updates that were unfinished and clean up references */
-	exynos_plane_helper_finish_update(plane, NULL);
+	exynos_plane_helper_finish_update(plane, NULL, true);
 
 	return 0;
 }

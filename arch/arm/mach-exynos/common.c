@@ -414,6 +414,7 @@ void __init exynos_init_io(struct map_desc *mach_desc, int size)
 	int iodesc_sz = ARRAY_SIZE(exynos_iodesc);
 #if defined(CONFIG_OF) && defined(CONFIG_ARCH_EXYNOS5)
 	unsigned long root = of_get_flat_dt_root();
+	unsigned int val;
 
 	/* initialize the io descriptors we need for initialization */
 	if (of_flat_dt_is_compatible(root, "samsung,exynos5440")) {
@@ -446,6 +447,13 @@ void __init exynos_init_io(struct map_desc *mach_desc, int size)
 	asm("mrc p15, 1, %0, c9, c0, 2" : "=r" (s5p_a15_l2ctlr));
 
 	plat_cpu_resume = s3c_cpu_resume;
+
+	asm("mrc p15, 0, %0, c1, c0, 1" : "=r" (val));
+	pr_info("DOUG: ACTLR   =%#010x\n", (int)val);
+	asm("mrc p15, 1, %0, c9, c0, 2" : "=r" (val));
+	pr_info("DOUG: L2_CTLR =%#010x\n", (int)val);
+	asm("mrc p15, 1, %0, c15, c0, 0" : "=r" (val));
+	pr_info("DOUG: L2_ACTLR=%#010x\n", (int)val);
 }
 
 

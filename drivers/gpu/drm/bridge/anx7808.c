@@ -99,6 +99,7 @@ struct anx7808_data {
 	struct drm_connector connector;
 	struct drm_device *dev;
 	struct drm_encoder *encoder;
+	struct edid *edid;
 	int pd_gpio;
 	int reset_gpio;
 	int intp_gpio;
@@ -440,6 +441,9 @@ static int anx7808_power_off(struct anx7808_data *anx7808, bool cancel_intp,
 	 * exceed 10ms. Double that and add a half to be safe.
 	 */
 	msleep(25);
+
+	kfree(anx7808->edid);
+	anx7808->edid = NULL;
 
 out:
 	if (cancel_intp)
@@ -1725,11 +1729,14 @@ int anx7808_get_modes(struct drm_connector *connector)
 	struct anx7808_data *anx7808;
 	u8 *edid;
 	int ret, num_modes;
-	bool power_cycle;
+	bool power_cycle = false;
 
 	anx7808 = container_of(connector, struct anx7808_data, connector);
 
 	mutex_lock(&anx7808->big_lock);
+
+	if (anx7808->edid)
+		goto out;
 
 	power_cycle = !anx7808->powered;
 
@@ -1737,7 +1744,6 @@ int anx7808_get_modes(struct drm_connector *connector)
 		ret = anx7808_power_on(anx7808);
 		if (ret) {
 			DRM_ERROR("Failed to power on anx7808, ret=%d\n", ret);
-			num_modes = 0;
 			goto out;
 		}
 	}
@@ -1745,34 +1751,34 @@ int anx7808_get_modes(struct drm_connector *connector)
 	ret = anx7808_get_downstream_info(anx7808);
 	if (ret) {
 		DRM_ERROR("Failed to get downstream info, ret=%d\n", ret);
-		num_modes = 0;
 		goto out;
 	}
 
 	if (anx7808->ds_type == DOWNSTREAM_DISCONNECTED) {
 		DRM_ERROR("Downstream disconnected, no modes\n");
-		num_modes = 0;
 		goto out;
 	}
 
 	edid = (u8 *)drm_get_edid(connector, &anx7808->ddc_adapter);
 	if (!edid) {
 		DRM_ERROR("Failed to read edid\n");
-		num_modes = 0;
 		goto out;
 	}
+	anx7808->edid = (struct edid *)edid;
 
-	drm_mode_connector_update_edid_property(connector, (struct edid *)edid);
+	drm_mode_connector_update_edid_property(connector, anx7808->edid);
 
-	num_modes = drm_add_edid_modes(connector, (struct edid *)edid);
-
-	kfree(edid);
 out:
 	if (power_cycle) {
 		ret = anx7808_power_off(anx7808, true, false);
 		if (ret)
 			DRM_ERROR("Failed to power off anx7808, ret=%d\n", ret);
 	}
+
+	if (anx7808->edid)
+		num_modes = drm_add_edid_modes(connector, anx7808->edid);
+	else
+		num_modes = 0;
 
 	mutex_unlock(&anx7808->big_lock);
 

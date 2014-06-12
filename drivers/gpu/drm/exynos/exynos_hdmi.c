@@ -225,6 +225,7 @@ struct hdmi_context {
 	struct drm_device		*drm_dev;
 	struct drm_connector		connector;
 	struct drm_encoder		*encoder;
+	struct edid			*edid;
 	bool				hpd;
 	bool				powered;
 	bool				dvi_mode;
@@ -1688,8 +1689,6 @@ static struct drm_connector_funcs hdmi_connector_funcs = {
 static int hdmi_get_modes(struct drm_connector *connector)
 {
 	struct hdmi_context *hdata = ctx_from_connector(connector);
-	struct edid *edid;
-	int count;
 
 	if (!hdata->ddc_port)
 		return 0;
@@ -1697,23 +1696,22 @@ static int hdmi_get_modes(struct drm_connector *connector)
 	DRM_DEBUG_KMS("[CONNECTOR:%d:%s]\n", DRM_BASE_ID(connector),
 			drm_get_connector_name(connector));
 
-	edid = drm_get_edid(connector, hdata->ddc_port->adapter);
-	if (!edid)
+	if (hdata->edid)
+		goto out;
+
+	hdata->edid = drm_get_edid(connector, hdata->ddc_port->adapter);
+	if (!hdata->edid)
 		return 0;
 
-	hdata->dvi_mode = !drm_detect_hdmi_monitor(edid);
+	hdata->dvi_mode = !drm_detect_hdmi_monitor(hdata->edid);
 	DRM_DEBUG_KMS("%s : width[%d] x height[%d]\n",
 		(hdata->dvi_mode ? "dvi monitor" : "hdmi monitor"),
-		edid->width_cm, edid->height_cm);
+		hdata->edid->width_cm, hdata->edid->height_cm);
 
-	count = drm_add_edid_modes(connector, edid);
-	if (!count)
-		DRM_ERROR("Add edid modes failed %d\n", count);
-	else
-		drm_mode_connector_update_edid_property(connector, edid);
+	drm_mode_connector_update_edid_property(connector, hdata->edid);
 
-	kfree(edid);
-	return count;
+out:
+	return drm_add_edid_modes(connector, hdata->edid);
 }
 
 static int hdmi_find_phy_conf(struct hdmi_context *hdata, u32 pixel_clock)
@@ -2818,6 +2816,9 @@ static void hdmi_poweroff(struct hdmi_context *hdata)
 
 	regulator_bulk_disable(res->regul_count, res->regul_bulk);
 	hdata->powered = false;
+
+	kfree(hdata->edid);
+	hdata->edid = NULL;
 }
 
 static void hdmi_dpms(void *ctx, int mode)

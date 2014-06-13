@@ -77,8 +77,8 @@
 
 struct rk_iommu_domain {
 	struct list_head iommus;
-	u32 *dt; /* page directory table */
 	spinlock_t iommus_lock; /* lock for iommus list */
+	u32 *dt; /* page directory table */
 	spinlock_t dt_lock; /* lock for modifying page directory table */
 };
 
@@ -682,11 +682,11 @@ static size_t rk_iommu_unmap(struct iommu_domain *domain, unsigned long _iova,
 	spin_lock_irqsave(&rk_domain->dt_lock, flags);
 
 	/*
-	 * pgsize_bitmap specifies iova sizes that fit in one page table
-	 * (1024 4-KiB pages = 4 MiB).
-	 * So, size will always be 4096 <= size <= 4194304.
-	 * Since iommu_unmap() guarantees that both iova and size will be
-	 * aligned, we will always only be unmapping from a single dte here.
+	 * We advertise support for iova regions up to the size that will fit
+	 * in one page table (1024 4-KiB pages = 4 MiB).
+	 * So, size will always be 1024 <= size <= 4194304.
+	 * iommu core guarantees that both iova and size will be aligned.
+	 * So, we will only ever be unmapping from a single dte.
 	 */
 	dte = rk_domain->dt[rk_iova_dte_index(iova)];
 	/* Just return 0 if iova is unmapped */

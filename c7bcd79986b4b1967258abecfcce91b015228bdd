@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc3fcc9_d99ebf53",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "I\u0027m a bit irked by the difference in how i is incremented in this loop versus in pipe_from_crtc :)\n\nAlso useless braces if you keep it that way.",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f6424c8_efccc1a0",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "hmm that\u0027s the one place where the manager_ops was a good idea :p",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc3fcc9_19fe9716",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "pm_runtime_put_sync",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f538cfe_f0e3c03f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "we should probably lock this correctly anyways, one line of comment to avoid locking versus two lines for proper locking doesn\u0027t sound like a big win",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc3fcc9_b9be6351",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "you should probably do the drm_vblank_get somewhere in there instead of enabling it when any plane is enabled",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f6424c8_ef6be171",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_vidi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-14T00:00:32Z",
+      "side": 1,
+      "message": "let\u0027s return twice, in case the first return doesn\u0027t work!",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

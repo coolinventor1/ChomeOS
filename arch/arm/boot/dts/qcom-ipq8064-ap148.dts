@@ -50,6 +50,7 @@
 					drive-strength = <12>;
 				};
 			};
+
 			nand_pins: nand_pins {
 				mux {
 					pins = "gpio34", "gpio35", "gpio36",
@@ -72,7 +73,6 @@
 					bias-bus-hold;
 				};
 			};
-
 		};
 
 		gsbi@16300000 {

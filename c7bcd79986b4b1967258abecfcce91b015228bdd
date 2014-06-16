@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f588819_af463985",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "Fair enough, will change. We can get rid of this counter entirely once we have crtc-\u003eid",
+      "parentUuid": "bfc3fcc9_d99ebf53",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f6424c8_efccc1a0",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2014-06-14T00:00:32Z",
       "side": 1,
       "message": "hmm that\u0027s the one place where the manager_ops was a good idea :p",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd0ec87_9a2d4bcc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "Yep.\n\nMy long-term plane for this code is to merge crtc-\u003eid from Rob\u0027s patchset and store pointers to fimd/mixer/vidi crtcs in drm driver_private. Then we can just do:\n\n  if (pipe \u003d\u003d priv-\u003efimd_crtc-\u003eid)\n      return fimd_enable_vblank(priv-\u003efimd_crtc);\n  else if (pipe \u003d\u003d priv-\u003emixer_crtc-\u003eid)\n      return mixer_enable_vblank(priv-\u003emixercrtc);\n  else if (pipe \u003d\u003d priv-\u003evidi_crtc-\u003eid)\n      return vidi_enable_vblank(priv-\u003evidi_crtc);",
+      "parentUuid": "7f6424c8_efccc1a0",
       "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3fd0ec87_ddd97d8f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "copypasta, will fix.",
+      "parentUuid": "bfc3fcc9_19fe9716",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f538cfe_f0e3c03f",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2014-06-14T00:00:32Z",
       "side": 1,
       "message": "we should probably lock this correctly anyways, one line of comment to avoid locking versus two lines for proper locking doesn\u0027t sound like a big win",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f588819_cf3b7d08",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "copypasta, will fix.",
+      "parentUuid": "3f538cfe_f0e3c03f",
       "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,42 @@
     },
     {
       "key": {
+        "uuid": "9f6e38af_1cce94f6",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "Let\u0027s chat about this today when you have a spare minute.",
+      "parentUuid": "bfc3fcc9_b9be6351",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6e38af_fcc8f8ec",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "Let\u0027s chat about this today when you have a spare minute.",
+      "parentUuid": "bfc3fcc9_b9be6351",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f6424c8_ef6be171",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_vidi.c",
         "patchSetId": 4
@@ -98,6 +206,47 @@
       "writtenOn": "2014-06-14T00:00:32Z",
       "side": 1,
       "message": "let\u0027s return twice, in case the first return doesn\u0027t work!",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd0ec87_5de62d50",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_vidi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "it\u0027s good to be redundant!",
+      "parentUuid": "7f6424c8_ef6be171",
+      "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd0ec87_9df0a500",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_vidi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T16:21:39Z",
+      "side": 1,
+      "message": "it\u0027s good to be redundant!",
+      "range": {
+        "startLine": 689,
+        "startChar": 1,
+        "endLine": 689,
+        "endChar": 7
+      },
       "revId": "c7bcd79986b4b1967258abecfcce91b015228bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

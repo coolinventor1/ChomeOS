@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0452fd22_8ca20b21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-06-17T17:50:00Z",
+      "side": 1,
+      "message": "git commit --author is useful here, but it doesn\u0027t matter.\n\nThanks for posting this.",
+      "revId": "fe86f13e562d11d9a98af2f7d688ea2244b66a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

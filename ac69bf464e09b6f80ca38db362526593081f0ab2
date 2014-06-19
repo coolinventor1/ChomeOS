@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d18de4_58c2b56e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-06-19T09:51:25Z",
+      "side": 1,
+      "message": "From which kernel?  This SHA doesn\u0027t exist in the cros 3.8 kernel, nor linus\u0027 nor drm-next.\n\nIf this was a patch that is still under review, please provide a URL.  It this was part of a series please include the patch version in the commit message subject line.  The original commit message would help, too.",
+      "revId": "ac69bf464e09b6f80ca38db362526593081f0ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

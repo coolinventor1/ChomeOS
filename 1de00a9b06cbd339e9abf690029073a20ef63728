@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4db2937_5202422d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-21T02:50:20Z",
+      "side": 1,
+      "message": "s/fimd_disable_vblank/disable_irq/",
+      "revId": "1de00a9b06cbd339e9abf690029073a20ef63728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

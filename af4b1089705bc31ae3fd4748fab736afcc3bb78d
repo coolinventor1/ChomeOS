@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44ba35ef_213a74e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-06-25T20:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4db2937_5197a4f2",
+      "revId": "af4b1089705bc31ae3fd4748fab736afcc3bb78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04df5d24_8d4e6d7c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "44ba35ef_e1c6bc7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-06-25T20:52:04Z",
+      "side": 1,
+      "message": "Fair enough.  But if this user had requested this the official way, I don\u0027t think I would have ever seen it.  I don\u0027t have a solution but I feel like there needs to be an easier way for simple requests like this to make their way to us.",
+      "parentUuid": "04df5d24_8d4e6d7c",
+      "revId": "af4b1089705bc31ae3fd4748fab736afcc3bb78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "442075de_c53c8d50",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2014-06-20T23:49:52Z",
       "side": 1,
       "message": "I\u0027d be more interested in a testcase that makes sure that we don\u0027t accidentally disable this feature in a future kernel.",
+      "revId": "af4b1089705bc31ae3fd4748fab736afcc3bb78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ba35ef_a157a4ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-06-25T20:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442075de_c53c8d50",
       "revId": "af4b1089705bc31ae3fd4748fab736afcc3bb78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

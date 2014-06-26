@@ -73,28 +73,6 @@
 					bias-bus-hold;
 				};
 			};
-			nand_pins: nand_pins {
-				mux {
-					pins = "gpio34", "gpio35", "gpio36",
-						"gpio37", "gpio38", "gpio39",
-						"gpio40", "gpio41", "gpio42",
-						"gpio43", "gpio44", "gpio45",
-						"gpio46", "gpio47";
-					function = "nand";
-					drive-strength = <10>;
-					bias-disable;
-				};
-				pullups {
-					pins = "gpio39";
-					bias-pull-up;
-				};
-				hold {
-					pins = "gpio40", "gpio41", "gpio42",
-						"gpio43", "gpio44", "gpio45",
-						"gpio46", "gpio47";
-					bias-bus-hold;
-				};
-			};
 
 		};
 
@@ -173,7 +151,9 @@
 			ranges = <0x00000000 0 0x00000000 0x31f00000 0 0x00100000   /* configuration space */
 				  0x81000000 0 0	  0x31e00000 0 0x00100000   /* downstream I/O */
 				  0x82000000 0 0x00000000 0x2e000000 0 0x03e00000>; /* non-prefetchable memory */
+
 		};
+
 
 		sata-phy@1b400000 {
 			status = "ok";

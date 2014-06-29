@@ -154,6 +154,7 @@
 #define IRQCHIP_OF_MATCH_TABLE() OF_TABLE(CONFIG_IRQCHIP, irqchip)
 #define CLK_OF_TABLES()		OF_TABLE(CONFIG_COMMON_CLK, clk)
 #define CPU_METHOD_OF_TABLES()	OF_TABLE(CONFIG_SMP, cpu_method)
+#define EARLY_OF_TABLES()	OF_TABLE(CONFIG_OF, early)
 
 #define KERNEL_DTB()							\
 	STRUCT_ALIGN();							\
@@ -486,7 +487,8 @@
 	CLKSRC_OF_TABLES()						\
 	CPU_METHOD_OF_TABLES()						\
 	KERNEL_DTB()							\
-	IRQCHIP_OF_MATCH_TABLE()
+	IRQCHIP_OF_MATCH_TABLE()					\
+	EARLY_OF_TABLES()
 
 #define INIT_TEXT							\
 	*(.init.text)							\

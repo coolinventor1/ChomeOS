@@ -2174,3 +2174,22 @@ struct device_node *of_graph_get_remote_port(const struct device_node *node)
 	return of_get_next_parent(np);
 }
 EXPORT_SYMBOL(of_graph_get_remote_port);
+
+static const struct of_device_id __early_of_table_sentinel
+		__used __section(__early_of_table_end);
+extern const struct of_device_id __early_of_table[];
+
+void of_early_init(const struct of_device_id *matches)
+{
+	const struct of_device_id *match;
+	struct device_node *np;
+
+	if (!matches)
+		matches = __early_of_table;
+
+	for_each_matching_node_and_match(np, matches, &match) {
+		of_init_fn_1 init = match->data;
+
+		init(np);
+	}
+}

@@ -697,4 +697,15 @@ typedef void (*of_init_fn_1)(struct device_node *);
 #define OF_DECLARE_2(table, name, compat, fn) \
 		_OF_DECLARE(table, name, compat, fn, of_init_fn_2)
 
+#define EARLY_OF_DECLARE(name, compat, fn) \
+	OF_DECLARE_1(early, name, compat, fn)
+
+#ifdef CONFIG_OF
+void of_early_init(const struct of_device_id *matches);
+#else
+static inline void of_early_init(const struct of_device_id *matches)
+{
+}
+#endif
+
 #endif /* _LINUX_OF_H */

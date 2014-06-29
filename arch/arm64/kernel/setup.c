@@ -403,6 +403,8 @@ void __init setup_arch(char **cmdline_p)
 	conswitchp = &dummy_con;
 #endif
 #endif
+
+	of_early_init(NULL);
 }
 
 static int __init arm64_device_init(void)

@@ -947,6 +947,8 @@ void __init setup_arch(char **cmdline_p)
 #endif
 #endif
 
+	of_early_init(NULL);
+
 	if (mdesc->init_early)
 		mdesc->init_early();
 }

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "c47e2525_4f4ef1a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-06-30T17:48:08Z",
+      "side": 1,
+      "message": "Agreed. First step should still be to file a crbug.com though. If they want to surface it by asking/discussing it on a forum, that\u0027s fine. :)",
+      "parentUuid": "44ba35ef_e1c6bc7f",
+      "revId": "af4b1089705bc31ae3fd4748fab736afcc3bb78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "442075de_c53c8d50",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

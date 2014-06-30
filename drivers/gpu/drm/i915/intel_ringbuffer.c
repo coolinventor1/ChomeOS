@@ -1922,31 +1922,46 @@ int intel_init_render_ring_buffer(struct drm_device *dev)
 	ring->id = RCS;
 	ring->mmio_base = RENDER_RING_BASE;
 
-	if (INTEL_INFO(dev)->gen >= 6) {
+	if (INTEL_INFO(dev)->gen >= 8) {
+		ring->add_request = gen6_add_request;
+		ring->flush = gen8_render_ring_flush;
+		ring->irq_get = gen8_ring_get_irq;
+		ring->irq_put = gen8_ring_put_irq;
+		ring->irq_enable_mask = GT_RENDER_USER_INTERRUPT;
+		ring->get_seqno = gen6_ring_get_seqno;
+		ring->set_seqno = ring_set_seqno;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->signal_mbox[RCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VCS] = GEN6_NOSYNC;
+			ring->signal_mbox[BCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VECS] = GEN6_NOSYNC;
+		}
+	} else if (INTEL_INFO(dev)->gen >= 6) {
 		ring->add_request = gen6_add_request;
 		ring->flush = gen7_render_ring_flush;
 		if (INTEL_INFO(dev)->gen == 6)
 			ring->flush = gen6_render_ring_flush;
-		if (INTEL_INFO(dev)->gen >= 8) {
-			ring->flush = gen8_render_ring_flush;
-			ring->irq_get = gen8_ring_get_irq;
-			ring->irq_put = gen8_ring_put_irq;
-		} else {
-			ring->irq_get = gen6_ring_get_irq;
-			ring->irq_put = gen6_ring_put_irq;
-		}
+		ring->irq_get = gen6_ring_get_irq;
+		ring->irq_put = gen6_ring_put_irq;
 		ring->irq_enable_mask = GT_RENDER_USER_INTERRUPT;
 		ring->get_seqno = gen6_ring_get_seqno;
 		ring->set_seqno = ring_set_seqno;
-		ring->sync_to = gen6_ring_sync;
-		ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
-		ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_RV;
-		ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_RB;
-		ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_RVE;
-		ring->signal_mbox[RCS] = GEN6_NOSYNC;
-		ring->signal_mbox[VCS] = GEN6_VRSYNC;
-		ring->signal_mbox[BCS] = GEN6_BRSYNC;
-		ring->signal_mbox[VECS] = GEN6_VERSYNC;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_RV;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_RB;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_RVE;
+			ring->signal_mbox[RCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VCS] = GEN6_VRSYNC;
+			ring->signal_mbox[BCS] = GEN6_BRSYNC;
+			ring->signal_mbox[VECS] = GEN6_VERSYNC;
+		}
 	} else if (IS_GEN5(dev)) {
 		ring->add_request = pc_render_add_request;
 		ring->flush = gen4_render_ring_flush;
@@ -1974,6 +1989,7 @@ int intel_init_render_ring_buffer(struct drm_device *dev)
 		ring->irq_enable_mask = I915_USER_INTERRUPT;
 	}
 	ring->write_tail = ring_write_tail;
+
 	if (IS_HASWELL(dev))
 		ring->dispatch_execbuffer = hsw_ring_dispatch_execbuffer;
 	else if (IS_GEN8(dev))
@@ -2107,22 +2123,35 @@ int intel_init_bsd_ring_buffer(struct drm_device *dev)
 			ring->irq_put = gen8_ring_put_irq;
 			ring->dispatch_execbuffer =
 				gen8_ring_dispatch_execbuffer;
+			if (i915_semaphore_is_enabled(dev)) {
+				ring->sync_to = gen6_ring_sync;
+				ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
+				ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
+				ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
+				ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
+				ring->signal_mbox[RCS] = GEN6_NOSYNC;
+				ring->signal_mbox[VCS] = GEN6_NOSYNC;
+				ring->signal_mbox[BCS] = GEN6_NOSYNC;
+				ring->signal_mbox[VECS] = GEN6_NOSYNC;
+			}
 		} else {
 			ring->irq_enable_mask = GT_BSD_USER_INTERRUPT;
 			ring->irq_get = gen6_ring_get_irq;
 			ring->irq_put = gen6_ring_put_irq;
 			ring->dispatch_execbuffer =
 				gen6_ring_dispatch_execbuffer;
+			if (i915_semaphore_is_enabled(dev)) {
+				ring->sync_to = gen6_ring_sync;
+				ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_VR;
+				ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
+				ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_VB;
+				ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_VVE;
+				ring->signal_mbox[RCS] = GEN6_RVSYNC;
+				ring->signal_mbox[VCS] = GEN6_NOSYNC;
+				ring->signal_mbox[BCS] = GEN6_BVSYNC;
+				ring->signal_mbox[VECS] = GEN6_VEVSYNC;
+			}
 		}
-		ring->sync_to = gen6_ring_sync;
-		ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_VR;
-		ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
-		ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_VB;
-		ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_VVE;
-		ring->signal_mbox[RCS] = GEN6_RVSYNC;
-		ring->signal_mbox[VCS] = GEN6_NOSYNC;
-		ring->signal_mbox[BCS] = GEN6_BVSYNC;
-		ring->signal_mbox[VECS] = GEN6_VEVSYNC;
 	} else {
 		ring->mmio_base = BSD_RING_BASE;
 		ring->flush = bsd_ring_flush;
@@ -2165,21 +2194,34 @@ int intel_init_blt_ring_buffer(struct drm_device *dev)
 		ring->irq_get = gen8_ring_get_irq;
 		ring->irq_put = gen8_ring_put_irq;
 		ring->dispatch_execbuffer = gen8_ring_dispatch_execbuffer;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->signal_mbox[RCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VCS] = GEN6_NOSYNC;
+			ring->signal_mbox[BCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VECS] = GEN6_NOSYNC;
+		}
 	} else {
 		ring->irq_enable_mask = GT_BLT_USER_INTERRUPT;
 		ring->irq_get = gen6_ring_get_irq;
 		ring->irq_put = gen6_ring_put_irq;
 		ring->dispatch_execbuffer = gen6_ring_dispatch_execbuffer;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_BR;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_BV;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_BVE;
+			ring->signal_mbox[RCS] = GEN6_RBSYNC;
+			ring->signal_mbox[VCS] = GEN6_VBSYNC;
+			ring->signal_mbox[BCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VECS] = GEN6_VEBSYNC;
+		}
 	}
-	ring->sync_to = gen6_ring_sync;
-	ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_BR;
-	ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_BV;
-	ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
-	ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_BVE;
-	ring->signal_mbox[RCS] = GEN6_RBSYNC;
-	ring->signal_mbox[VCS] = GEN6_VBSYNC;
-	ring->signal_mbox[BCS] = GEN6_NOSYNC;
-	ring->signal_mbox[VECS] = GEN6_VEBSYNC;
 	ring->init = init_ring_common;
 
 	return intel_init_ring_buffer(dev, ring);
@@ -2206,21 +2248,34 @@ int intel_init_vebox_ring_buffer(struct drm_device *dev)
 		ring->irq_get = gen8_ring_get_irq;
 		ring->irq_put = gen8_ring_put_irq;
 		ring->dispatch_execbuffer = gen8_ring_dispatch_execbuffer;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->signal_mbox[RCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VCS] = GEN6_NOSYNC;
+			ring->signal_mbox[BCS] = GEN6_NOSYNC;
+			ring->signal_mbox[VECS] = GEN6_NOSYNC;
+		}
 	} else {
 		ring->irq_enable_mask = PM_VEBOX_USER_INTERRUPT;
 		ring->irq_get = hsw_vebox_get_irq;
 		ring->irq_put = hsw_vebox_put_irq;
 		ring->dispatch_execbuffer = gen6_ring_dispatch_execbuffer;
+		if (i915_semaphore_is_enabled(dev)) {
+			ring->sync_to = gen6_ring_sync;
+			ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_VER;
+			ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_VEV;
+			ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_VEB;
+			ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
+			ring->signal_mbox[RCS] = GEN6_RVESYNC;
+			ring->signal_mbox[VCS] = GEN6_VVESYNC;
+			ring->signal_mbox[BCS] = GEN6_BVESYNC;
+			ring->signal_mbox[VECS] = GEN6_NOSYNC;
+		}
 	}
-	ring->sync_to = gen6_ring_sync;
-	ring->semaphore_register[RCS] = MI_SEMAPHORE_SYNC_VER;
-	ring->semaphore_register[VCS] = MI_SEMAPHORE_SYNC_VEV;
-	ring->semaphore_register[BCS] = MI_SEMAPHORE_SYNC_VEB;
-	ring->semaphore_register[VECS] = MI_SEMAPHORE_SYNC_INVALID;
-	ring->signal_mbox[RCS] = GEN6_RVESYNC;
-	ring->signal_mbox[VCS] = GEN6_VVESYNC;
-	ring->signal_mbox[BCS] = GEN6_BVESYNC;
-	ring->signal_mbox[VECS] = GEN6_NOSYNC;
 	ring->init = init_ring_common;
 
 	return intel_init_ring_buffer(dev, ring);

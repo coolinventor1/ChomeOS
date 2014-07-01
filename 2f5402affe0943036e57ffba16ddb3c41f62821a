@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f3dd1b_58b5a5d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-01T23:16:35Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24ee2135_aef0e746",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-01T23:16:35Z",
+      "side": 1,
+      "message": "seems like one of the two is redundant - or would this make code more complicated?",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4efa930_f2348e01",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-01T23:16:35Z",
+      "side": 1,
+      "message": "do we want to keep both or can one suffice? if no, maybe make it a struct?",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

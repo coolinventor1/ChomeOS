@@ -160,6 +160,19 @@ struct cyapa;
 typedef bool (*cb_sort)(struct cyapa *, u8 *, int);
 
 struct cyapa_dev_ops {
+	int (*cyapa_check_fw)(struct cyapa *, const struct firmware *);
+	int (*cyapa_bl_enter)(struct cyapa *);
+	int (*cyapa_bl_activate)(struct cyapa *);
+	int (*cyapa_bl_initiate)(struct cyapa *, const struct firmware *);
+	int (*cyapa_update_fw)(struct cyapa *, const struct firmware *);
+	int (*cyapa_bl_verify_app_integrity)(struct cyapa *);
+	int (*cyapa_bl_deactivate)(struct cyapa *);
+
+	ssize_t (*cyapa_show_baseline)(struct device *,
+			struct device_attribute *, char *);
+	ssize_t (*cyapa_calibrate_store)(struct device *,
+			struct device_attribute *, const char *, size_t);
+
 	size_t (*cyapa_get_private_size)(void);
 	int (*cyapa_private_init)(struct cyapa *cyapa, void *private_mem);
 

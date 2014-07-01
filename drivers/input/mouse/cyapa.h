@@ -219,6 +219,7 @@ struct cyapa {
 	u8 runtime_suspend_power_mode;
 	u16 runtime_suspend_sleep_time;
 #endif /* CONFIG_PM_RUNTIME */
+	bool suspended;
 
 	/* read from query data region. */
 	char product_id[16];
@@ -259,6 +260,9 @@ struct cyapa {
 	size_t tp_raw_data_size;
 
 	const struct cyapa_dev_ops *ops;
+
+	bool lid_handler_registered;
+	struct input_handler lid_handler;
 };
 
 

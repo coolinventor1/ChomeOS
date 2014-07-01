@@ -191,6 +191,8 @@ void cyapa_default_irq_handler(struct cyapa *cyapa)
 	cont = true;
 	if (cyapa_gen3_ops.cyapa_irq_cmd_handler)
 		cont = cyapa_gen3_ops.cyapa_irq_cmd_handler(cyapa);
+	if (cont && cyapa_gen5_ops.cyapa_irq_cmd_handler)
+		cont = cyapa_gen5_ops.cyapa_irq_cmd_handler(cyapa);
 	if (!cont)
 		return;
 
@@ -354,6 +356,9 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 		return ret;
 
 	switch (cyapa->gen) {
+	case CYAPA_GEN5:
+		cyapa->ops = &cyapa_gen5_ops;
+		break;
 	case CYAPA_GEN3:
 		cyapa->ops = &cyapa_gen3_ops;
 		break;
@@ -465,6 +470,14 @@ static int cyapa_get_state(struct cyapa *cyapa)
 		if (cyapa->gen == CYAPA_GEN_UNKNOWN ||
 				cyapa->gen == CYAPA_GEN3) {
 			ret = cyapa_gen3_ops.cyapa_state_parse(cyapa,
+					status, BL_STATUS_SIZE);
+			if (ret == 0)
+				goto out_detected;
+		}
+		if ((cyapa->gen == CYAPA_GEN_UNKNOWN ||
+				cyapa->gen == CYAPA_GEN5) &&
+			!smbus && even_addr) {
+			ret = cyapa_gen5_ops.cyapa_state_parse(cyapa,
 					status, BL_STATUS_SIZE);
 			if (ret == 0)
 				goto out_detected;
@@ -1201,6 +1214,8 @@ static int cyapa_probe(struct i2c_client *client,
 	private_size = 0;
 	if (cyapa_gen3_ops.cyapa_get_private_size)
 		private_size += cyapa_gen3_ops.cyapa_get_private_size();
+	if (cyapa_gen5_ops.cyapa_get_private_size)
+		private_size += cyapa_gen5_ops.cyapa_get_private_size();
 	cyapa = kzalloc(sizeof(struct cyapa) + private_size, GFP_KERNEL);
 	if (!cyapa) {
 		dev_err(dev, "allocate memory for cyapa failed\n");
@@ -1216,6 +1231,11 @@ static int cyapa_probe(struct i2c_client *client,
 	ret = 0;
 	if (cyapa_gen3_ops.cyapa_private_init)
 		ret = cyapa_gen3_ops.cyapa_private_init(cyapa, private_mem);
+	if (!ret && cyapa_gen5_ops.cyapa_private_init) {
+		if (cyapa_gen3_ops.cyapa_get_private_size)
+			private_mem += cyapa_gen3_ops.cyapa_get_private_size();
+		ret = cyapa_gen5_ops.cyapa_private_init(cyapa, private_mem);
+	}
 	if (ret)
 		goto err_unregister_device;
 

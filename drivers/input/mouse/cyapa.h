@@ -173,6 +173,9 @@ struct cyapa_dev_ops {
 	ssize_t (*cyapa_calibrate_store)(struct device *,
 			struct device_attribute *, const char *, size_t);
 
+	int (*cyapa_read_fw)(struct cyapa *);
+	int (*cyapa_read_raw_data)(struct cyapa *);
+
 	size_t (*cyapa_get_private_size)(void);
 	int (*cyapa_private_init)(struct cyapa *cyapa, void *private_mem);
 
@@ -243,6 +246,17 @@ struct cyapa {
 	struct mutex irq_state_lock;
 	bool irq_enabled;
 	bool prev_irq_enabled;
+
+	/* per-instance debugfs root */
+	struct dentry *dentry_dev;
+
+	/* Buffer to store firmware read using debugfs */
+	struct mutex debugfs_mutex;
+	u8 *read_fw_image;
+	size_t read_fw_image_size;
+	/* Buffer to store sensors' raw data */
+	u8 *tp_raw_data;
+	size_t tp_raw_data_size;
 
 	const struct cyapa_dev_ops *ops;
 };

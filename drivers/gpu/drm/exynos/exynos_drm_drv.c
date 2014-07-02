@@ -633,6 +633,10 @@ static int __init exynos_drm_init(void)
 	ret = platform_driver_register(&gsc_driver);
 	if (ret < 0)
 		goto out_gsc;
+
+	ret = platform_driver_register(&gsc_master_driver);
+	if (ret < 0)
+		goto out_gsc_master;
 #endif
 
 #ifdef CONFIG_DRM_EXYNOS_IPP
@@ -664,6 +668,8 @@ out_ipp:
 #endif
 
 #ifdef CONFIG_DRM_EXYNOS_GSC
+	platform_driver_unregister(&gsc_master_driver);
+out_gsc_master:
 	platform_driver_unregister(&gsc_driver);
 out_gsc:
 #endif
@@ -721,6 +727,7 @@ static void __exit exynos_drm_exit(void)
 #endif
 
 #ifdef CONFIG_DRM_EXYNOS_GSC
+	platform_driver_unregister(&gsc_master_driver);
 	platform_driver_unregister(&gsc_driver);
 #endif
 

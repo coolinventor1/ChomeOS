@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "84d6ed80_44cca26b",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-02T18:04:20Z",
+      "side": 1,
+      "message": "Slight misunderstanding, see the comment in cyapa.h.",
+      "parentUuid": "84d6ed80_537c6ec2",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4efa930_f2348e01",
         "filename": "drivers/input/mouse/cyapa.h",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Need to keep both, there are set with differnt values.\nThe suspend_* used in system suspend scenario.\nThe runtime_* used in runtime power management scenario.",
       "parentUuid": "e4efa930_f2348e01",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64dbb9ad_4facc18c",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-02T18:04:20Z",
+      "side": 1,
+      "message": "I meant, do we need both _power_mode and _sleep_time since one is dependent on the other.",
+      "parentUuid": "84d6ed80_b3596a70",
       "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

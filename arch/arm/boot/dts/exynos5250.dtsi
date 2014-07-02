@@ -30,9 +30,9 @@
 		spi0 = &spi_0;
 		spi1 = &spi_1;
 		spi2 = &spi_2;
-		gsc0 = &gsc_0;
+/*		gsc0 = &gsc_0;
 		gsc1 = &gsc_1;
-		gsc2 = &gsc_2;
+		gsc2 = &gsc_2;*/
 		gsc3 = &gsc_3;
 		mshc0 = &dwmmc_0;
 		mshc1 = &dwmmc_1;
@@ -721,7 +721,34 @@
 		clock-names = "oscclk", "pclk0", "clk0";
 	};
 
-	gsc_0:  gsc@0x13e00000 {
+	drm_gsc_0: gsc@0x13e30000 {
+		compatible = "samsung,exynos-drm-gsc";
+		reg = <0x13e00000 0x1000>;
+		interrupts = <0 88 0>;
+		samsung,power-domain = <&gsc_pd>;
+		clocks = <&clock 256>;
+		clock-names = "gscl";
+	};
+
+	drm_gsc_1: gsc@0x13e30000 {
+		compatible = "samsung,exynos-drm-gsc";
+		reg = <0x13e10000 0x1000>;
+		interrupts = <0 88 0>;
+		samsung,power-domain = <&gsc_pd>;
+		clocks = <&clock 257>;
+		clock-names = "gscl";
+	};
+
+	drm_gsc_2: gsc@0x13e30000 {
+		compatible = "samsung,exynos-drm-gsc";
+		reg = <0x13e20000 0x1000>;
+		interrupts = <0 88 0>;
+		samsung,power-domain = <&gsc_pd>;
+		clocks = <&clock 258>;
+		clock-names = "gscl";
+	};
+
+/*	gsc_0:  gsc@0x13e00000 {
 		compatible = "samsung,exynos5-gsc";
 		reg = <0x13e00000 0x1000>;
 		interrupts = <0 85 0>;
@@ -746,7 +773,7 @@
 		samsung,power-domain = <&gsc_pd>;
 		clocks = <&clock 258>;
 		clock-names = "gscl";
-	};
+	};*/
 
 	gsc_3:  gsc@0x13e30000 {
 		compatible = "samsung,exynos5-gsc";
@@ -755,6 +782,11 @@
 		samsung,power-domain = <&gsc_pd>;
 		clocks = <&clock 259>;
 		clock-names = "gscl";
+	};
+
+	gsc_master: gsc_master@0x10050220 {
+		compatible = "samsung,exynos-drm-gsc-master";
+		reg = <0x10050220 0x8>;
 	};
 
 	hdmi {
@@ -828,7 +860,7 @@
 		clock-names = "sysmmu";
 	};
 
-	sysmmu-gsc0 {
+/*	sysmmu-gsc0 {
 		mmuname = "gsc0";
 		reg = <0x13E80000 0x1000>;
 		compatible = "samsung,exynos-sysmmu";
@@ -862,7 +894,7 @@
 		clocks = <&clock 264>, <&clock 258>;
 		clock-names = "sysmmu", "master";
 		samsung,power-domain = <&gsc_pd>;
-	};
+	};*/
 
 	sysmmu-gsc3 {
 		mmuname = "gsc3";

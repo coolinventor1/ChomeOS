@@ -16,6 +16,24 @@
       "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a77122_54346263",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-02T06:35:40Z",
+      "side": 1,
+      "message": "yes. It seems duplicated.\nI will remove it in next update.",
+      "parentUuid": "84d6ed80_4defad21",
+      "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

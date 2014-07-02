@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "84498d4f_d8ad0577",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-02T23:52:23Z",
+      "side": 1,
+      "message": "Why do we need all these irq-related helper functions?\n\nThis seems misguided to me. I\u0027ve seen code for gen5 that does different things depending on whether the interrupt is enabled or not. What is this used for? Can we clean this up and make things simpler?",
+      "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84498d4f_b5204a91",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-02T23:52:23Z",
+      "side": 1,
+      "message": "Is there a reason why we have a REV_MASK here? Let\u0027s define the positive mask and invert it when needed.",
+      "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d6ed80_4defad21",
         "filename": "drivers/input/mouse/cyapa.h",
         "patchSetId": 1

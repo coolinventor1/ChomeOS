@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4c6c9d8_ba72d565",
+        "filename": "drivers/input/mouse/cyapa_gen5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_55bf3697",
+      "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84498d4f_18db0dac",
         "filename": "drivers/input/mouse/cyapa_gen5.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-07-03T00:31:40Z",
       "side": 1,
       "message": "where is this done?",
+      "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c6c9d8_3a6705a7",
+        "filename": "drivers/input/mouse/cyapa_gen5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T06:43:16Z",
+      "side": 1,
+      "message": "The report descriptor is not read/used in this trackpad device driver. Test purpose, it can read manually for test.",
+      "parentUuid": "84498d4f_18db0dac",
       "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_50900cf5",
+        "filename": "drivers/input/mouse/cyapa_gen5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T06:43:16Z",
+      "side": 1,
+      "message": "Will split into little functions in next update.",
+      "parentUuid": "84498d4f_9887fd94",
+      "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84498d4f_b88cc1b7",
         "filename": "drivers/input/mouse/cyapa_gen5.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_d025dc9f",
+        "filename": "drivers/input/mouse/cyapa_gen5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84498d4f_b88cc1b7",
+      "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_b57aeafc",
         "filename": "drivers/input/mouse/cyapa_gen5.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2014-07-03T00:31:40Z",
       "side": 1,
       "message": "maybe split off loop body as a separate function?",
+      "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c6c9d8_9afa7954",
+        "filename": "drivers/input/mouse/cyapa_gen5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T06:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_b57aeafc",
       "revId": "552af4bd02c4dcfa08f27b148746bcd548de6b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

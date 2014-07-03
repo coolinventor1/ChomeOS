@@ -16,6 +16,24 @@
       "revId": "939e9cf289fb4e6fd0dad888e31eebaa4b49044a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c6c9d8_d1aa17a8",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2014-07-03T22:11:44Z",
+      "side": 1,
+      "message": "fixed in 3rd patch set",
+      "parentUuid": "04cafddd_a0c6267e",
+      "revId": "939e9cf289fb4e6fd0dad888e31eebaa4b49044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

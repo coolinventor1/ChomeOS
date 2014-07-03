@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_907a74fd",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T07:00:52Z",
+      "side": 1,
+      "message": "To keep compatilble with gen3 trackpad device, the trackpad states detecting is done in polling mode witt interrput disabled. But gen5 trakcpad device does commands in interrupt mode. Trackpad notifies host throug interrupt. So in order to use this interrupt mode, when do gen5 trackpad detecting, the interrupt will be enabled at the gen5 command is executed, and disabled again after get the response data. So we need to record the interrupt states in driver, and restore it the command.\nAnd since, we don\u0027t know the interrupt state (may disable on first startup or has been enabled in recovery detecting) before the detecting, so to avoid the interrupt disable/enable mismatch warnning, we add these irq helper functions to solve this issue.",
+      "parentUuid": "84498d4f_d8ad0577",
+      "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84498d4f_b5204a91",
         "filename": "drivers/input/mouse/cyapa.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-07-02T23:52:23Z",
       "side": 1,
       "message": "Is there a reason why we have a REV_MASK here? Let\u0027s define the positive mask and invert it when needed.",
+      "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_b07f78ec",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T07:00:52Z",
+      "side": 1,
+      "message": "This bits are reserved and meaningless to trakcpad device, and they are values are not constant, so need to igore them.",
+      "parentUuid": "84498d4f_b5204a91",
       "revId": "ee9e1ed5fb9cb2be1732a384a591aba6f0a2c677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -140,6 +140,24 @@
       "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_b0ebf842",
+        "filename": "drivers/input/mouse/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:37:29Z",
+      "side": 1,
+      "message": "The _power_mode is used to store the power mode such as power off, button only, idle and so on. And at this time the sleep time should not be lost, so the _sleep_time is used to store the the interval time in idle/ready power mode.",
+      "parentUuid": "64dbb9ad_4facc18c",
+      "revId": "2f5402affe0943036e57ffba16ddb3c41f62821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

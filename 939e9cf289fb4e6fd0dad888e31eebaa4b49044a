@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04cafddd_a0c6267e",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-03T01:11:51Z",
+      "side": 1,
+      "message": "this isn\u0027t added by the original patch",
+      "revId": "939e9cf289fb4e6fd0dad888e31eebaa4b49044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

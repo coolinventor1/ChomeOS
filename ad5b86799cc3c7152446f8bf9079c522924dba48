@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4c6c9d8_8ef23a08",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:23:56Z",
+      "side": 1,
+      "message": "yes, will update in next time. done.",
+      "parentUuid": "e4c6c9d8_79c06f5f",
+      "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c6c9d8_19085bf6",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-07-02T22:32:46Z",
       "side": 1,
       "message": "constants/structs for registers instead of constant index",
+      "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cafddd_00645a29",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_19085bf6",
       "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04cafddd_a05e2653",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:23:56Z",
+      "side": 1,
+      "message": "yes,done.",
+      "parentUuid": "e4c6c9d8_79050fde",
+      "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_8f47dd83",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-07-02T22:32:46Z",
       "side": 1,
       "message": "Those two for loops duplicate code, maybe make a function out of it.",
+      "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_5023ac0f",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:23:56Z",
+      "side": 1,
+      "message": "Done, will change in next update.",
+      "parentUuid": "04cafddd_8f47dd83",
       "revId": "ad5b86799cc3c7152446f8bf9079c522924dba48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

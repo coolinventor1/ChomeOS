@@ -16,6 +16,24 @@
       "revId": "7786c78d6d5a99bdfb9cc3a4062e13c646ed8df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84326dd1_f493a543",
+        "filename": "drivers/gpio/nm10_gpio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000752
+      },
+      "writtenOn": "2014-07-08T17:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84326dd1_b444cd31",
+      "revId": "7786c78d6d5a99bdfb9cc3a4062e13c646ed8df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

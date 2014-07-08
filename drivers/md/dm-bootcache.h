@@ -38,8 +38,6 @@ struct bootcache_hdr {
 	__u32	max_sectors;	/* Max sectors that can to read */
 	__u32	max_hw_sectors;	/* Max hardware sectore that can be read */
 	__u32	alignment;	/* Alignement on disk */
-	char	date[12];	/* Date and time dm-bootcache was compiled */
-	char	time[12];
 	char	signature[MAX_SIGNATURE];
 };
 

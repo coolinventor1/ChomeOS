@@ -35,6 +35,9 @@
 #include <linux/jiffies.h>
 #include <linux/workqueue.h>
 
+#include <linux/sched.h>
+#include <linux/ctype.h>
+
 #include "internal.h"
 
 /*
@@ -127,6 +130,40 @@ bool pstore_cannot_block_path(enum kmsg_dump_reason reason)
 }
 EXPORT_SYMBOL_GPL(pstore_cannot_block_path);
 
+#define debug_dump(data,size) debug_dump_impl(data,size,__func__,#data)
+static void debug_dump_impl(const void *data, u64 size, const char *function_name, const char *pointer_name)
+{
+	static char buf[1024];
+	char *p;
+	u64 i;
+	u64 bytes_per_row = 16;
+
+	printk(KERN_INFO "\x1b[33m[%d:%s:%s]DUMP %s (%p, %llu bytes):\x1b[0m\n", current->pid, current->comm, function_name,
+			pointer_name, data, size);
+
+	p = buf;
+	for (i = 0; i < size; i++) {
+		p += sprintf(p, "%02X ", (u32)((const u8*)data)[i]);
+		if (i%bytes_per_row == bytes_per_row-1 || i == size-1) {
+			printk(KERN_INFO "\x1b[33m%s\x1b[0m\n", buf);
+			p = buf;
+		}
+	}
+
+	p = buf;
+	for (i = 0; i < size; i++) {
+		*p = ((const u8*)data)[i];
+		if (!isprint(*p))
+			*p = '.';
+		p++;
+		if (i%bytes_per_row == bytes_per_row-1  || i == size-1) {
+			*p = 0;
+			printk(KERN_INFO "\x1b[33m%s\x1b[0m\n", buf);
+			p = buf;
+		}
+	}
+}
+
 /* Derived from logfs_compress() */
 static int pstore_compress(const void *in, void *out, size_t inlen,
 							size_t outlen)
@@ -157,6 +194,10 @@ static int pstore_compress(const void *in, void *out, size_t inlen,
 	if (stream.total_out >= stream.total_in)
 		goto error;
 
+	//*(u8*)0 = 0;
+	//dump_stack();
+	//debug_dump(out, min(stream.total_out,64UL));
+
 	ret = stream.total_out;
 error:
 	return ret;
@@ -166,9 +207,14 @@ error:
 static int pstore_decompress(void *in, void *out, size_t inlen, size_t outlen)
 {
 	int err, ret;
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]in=%p, out=%p, inlen=%lu, outlen=%lu\x1b[0m\n", current->pid, current->comm, __func__,
+			in,out,inlen,outlen);
+
+	debug_dump(in, min(inlen,64UL));
 
 	ret = -EIO;
 	err = zlib_inflateInit2(&stream, WINDOW_BITS);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]zlib_inflateInit2()=%d\x1b[0m\n", current->pid, current->comm, __func__,err);
 	if (err != Z_OK)
 		goto error;
 
@@ -180,10 +226,15 @@ static int pstore_decompress(void *in, void *out, size_t inlen, size_t outlen)
 	stream.total_out = 0;
 
 	err = zlib_inflate(&stream, Z_FINISH);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]zlib_inflate()=%d\x1b[0m\n", current->pid, current->comm, __func__,err);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]stream.msg=%s\x1b[0m\n", current->pid, current->comm, __func__,stream.msg);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]next_in=%p, avail_in=%u, total_in=%lu\x1b[0m\n", current->pid, current->comm, __func__,stream.next_in,stream.avail_in,stream.total_in);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]next_out=%p, avail_out=%u, total_out=%lu\x1b[0m\n", current->pid, current->comm, __func__,stream.next_out,stream.avail_out,stream.total_out);
 	if (err != Z_STREAM_END)
 		goto error;
 
 	err = zlib_inflateEnd(&stream);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]zlib_inflateEnd()=%d\x1b[0m\n", current->pid, current->comm, __func__,err);
 	if (err != Z_OK)
 		goto error;
 

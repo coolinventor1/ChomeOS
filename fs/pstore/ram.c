@@ -36,6 +36,9 @@
 #include <linux/pstore_ram.h>
 #include <linux/of_address.h>
 
+#include <linux/sched.h>
+#include <linux/ctype.h>
+
 #define RAMOOPS_KERNMSG_HDR "===="
 #define MIN_MEM_SIZE 4096UL
 
@@ -132,25 +135,27 @@ ramoops_get_next_prz(struct persistent_ram_zone *przs[], uint *c, uint max,
 	return prz;
 }
 
-static void ramoops_read_kmsg_hdr(char *buffer, struct timespec *time,
+static int ramoops_read_kmsg_hdr(char *buffer, struct timespec *time,
 				  bool *compressed)
 {
 	char data_type;
+	int header_length = 0;
 
-	if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lu.%lu-%c\n",
-			&time->tv_sec, &time->tv_nsec, &data_type) == 3) {
+	if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lu.%lu-%c\n%n",
+			&time->tv_sec, &time->tv_nsec, &data_type, &header_length) == 3) {
 		if (data_type == 'C')
 			*compressed = true;
 		else
 			*compressed = false;
-	} else if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lu.%lu\n",
-			&time->tv_sec, &time->tv_nsec) == 2) {
+	} else if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lu.%lu\n%n",
+			&time->tv_sec, &time->tv_nsec, &header_length) == 2) {
 			*compressed = false;
 	} else {
 		time->tv_sec = 0;
 		time->tv_nsec = 0;
 		*compressed = false;
 	}
+	return header_length;
 }
 
 static ssize_t ramoops_pstore_read(u64 *id, enum pstore_type_id *type,
@@ -162,20 +167,40 @@ static ssize_t ramoops_pstore_read(u64 *id, enum pstore_type_id *type,
 	ssize_t ecc_notice_size;
 	struct ramoops_context *cxt = psi->data;
 	struct persistent_ram_zone *prz;
+	int header_length;
 
 	prz = ramoops_get_next_prz(cxt->przs, &cxt->dump_read_cnt,
 				   cxt->max_dump_cnt, id, type,
 				   PSTORE_TYPE_DMESG, 1);
-	if (!prz)
+	if (prz)
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]DMESG, cnt=%u\x1b[0m\n", current->pid, current->comm, __func__, cxt->dump_read_cnt-1);
+
+	if (!prz) {
 		prz = ramoops_get_next_prz(&cxt->cprz, &cxt->console_read_cnt,
 					   1, id, type, PSTORE_TYPE_CONSOLE, 0);
-	if (!prz)
+		if (prz)
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]CONSOLE, cnt=%u\x1b[0m\n", current->pid, current->comm, __func__, cxt->console_read_cnt-1);
+	}
+	if (!prz) {
 		prz = ramoops_get_next_prz(&cxt->fprz, &cxt->ftrace_read_cnt,
 					   1, id, type, PSTORE_TYPE_FTRACE, 0);
+		if (prz)
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]FTRACE, cnt=%u\x1b[0m\n", current->pid, current->comm, __func__, cxt->ftrace_read_cnt-1);
+	}
 	if (!prz)
 		return 0;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]old_log=%p, old_log_size=%lu\x1b[0m\n", current->pid, current->comm, __func__,
+			persistent_ram_old(prz),
+			persistent_ram_old_size(prz));
+
+	if (!persistent_ram_old(prz))
+		return 0;
+
 	size = persistent_ram_old_size(prz);
+	header_length = ramoops_read_kmsg_hdr(persistent_ram_old(prz), time, compressed);
+	size -= header_length;
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]header_length=%d\x1b[0m\n", current->pid, current->comm, __func__, header_length);
 
 	/* ECC correction notice */
 	ecc_notice_size = persistent_ram_ecc_string(prz, NULL, 0);
@@ -184,8 +209,7 @@ static ssize_t ramoops_pstore_read(u64 *id, enum pstore_type_id *type,
 	if (*buf == NULL)
 		return -ENOMEM;
 
-	memcpy(*buf, persistent_ram_old(prz), size);
-	ramoops_read_kmsg_hdr(*buf, time, compressed);
+	memcpy(*buf, (char *)persistent_ram_old(prz) + header_length, size);
 	persistent_ram_ecc_string(prz, *buf + size, ecc_notice_size + 1);
 
 	return size + ecc_notice_size;

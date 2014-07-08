@@ -27,6 +27,9 @@
 #include <linux/spinlock.h>
 #include <asm/page.h>
 
+#include <linux/sched.h>
+#include <linux/ctype.h>
+
 struct persistent_ram_buffer {
 	uint32_t sig;
 	size_t start;
@@ -250,8 +253,10 @@ ssize_t persistent_ram_ecc_string(struct persistent_ram_zone *prz,
 {
 	ssize_t ret;
 
-	if (!prz->ecc_info.ecc_size)
+	if (!prz->ecc_info.ecc_size) {
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]ret=0, prz->ecc_info.ecc_size=%d\x1b[0m\n", current->pid, current->comm, __func__, prz->ecc_info.ecc_size);
 		return 0;
+	}
 
 	if (prz->corrected_bytes || prz->bad_blocks)
 		ret = snprintf(str, len, ""
@@ -260,6 +265,7 @@ ssize_t persistent_ram_ecc_string(struct persistent_ram_zone *prz,
 	else
 		ret = snprintf(str, len, "\nNo errors detected\n");
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]str=%s, prz->ecc_info.ecc_size=%d\x1b[0m\n", current->pid, current->comm, __func__, str, prz->ecc_info.ecc_size);
 	return ret;
 }
 

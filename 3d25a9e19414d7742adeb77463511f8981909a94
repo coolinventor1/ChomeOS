@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643739c4_c6fc33dc",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-08T17:27:58Z",
+      "side": 1,
+      "message": "I would really like to see this irq-state-remembering logic gone.\nAs far as I can see, the only time cyapa_get_state is used is from within cyapa_detect. Why would we sometimes want to leave cyapa_detect with the interrupt enabled, and sometimes with the interrupt disabled? Please explain.",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643739c4_6b7fd0b8",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-08T17:27:58Z",
+      "side": 1,
+      "message": "eliminate these two functions and use mutex_trylock/unlock instead",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

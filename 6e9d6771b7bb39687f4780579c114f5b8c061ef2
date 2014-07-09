@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9045004_2bfac522",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-07-09T23:06:10Z",
+      "side": 1,
+      "message": "A lot of this can be removed, I believe. You can keep:\n\n\"console\u003dttyS0,115200 initcall_debug\u003d1 loglevel\u003d7 clk_ignore_unused\u003d1  mem\u003d1734M@2048M earlyprintk\u003duart8250-32bit,0x70006000 root\u003d/dev/sda3 ro rootwait gpt\"",
+      "revId": "6e9d6771b7bb39687f4780579c114f5b8c061ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

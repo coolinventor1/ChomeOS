@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9045004_85fae8db",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "This is also racy: once you leave this function the state can change because you are dropping the mutex.",
+      "parentUuid": "643739c4_c6fc33dc",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643739c4_6b7fd0b8",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -30,6 +48,125 @@
       "writtenOn": "2014-07-08T17:27:58Z",
       "side": 1,
       "message": "eliminate these two functions and use mutex_trylock/unlock instead",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f75445_f1b610db",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "Do you really care about returning len on success? Especially since write returns 0 in this case?",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9015cf5_24df98a0",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "\"number of bytes to write\" ?",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f75445_915eac24",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "This sentence does not make sense.",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f75445_11a05cbc",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "Just \"buf \u003d data;\". Also have the fucntion take \"const void *data\" as argument - less casting down the road.",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9045004_25479465",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "Please use the follwing format for multi-line comments:\n\n/*\n * This is a multi-\n * line comment.\n */\n\nAlso, in which cases would this be beneficial? You already force detect when you probe device and when you resume, why do it here as well?",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f75445_b13528c7",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "Comment style please. Sentences should start with a capital letter. s/vertial/vertical/",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9045004_255d5426",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T20:24:55Z",
+      "side": 1,
+      "message": "s/synchnized/synchronized/\n\nAlso not sure what you are trying to say here.",
       "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

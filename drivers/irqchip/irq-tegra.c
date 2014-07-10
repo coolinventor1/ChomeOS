@@ -19,6 +19,7 @@
 
 #include <linux/cpu_pm.h>
 #include <linux/interrupt.h>
+#include <linux/init.h>
 #include <linux/io.h>
 #include <linux/irqchip/arm-gic.h>
 #include <linux/irq.h>
@@ -26,7 +27,10 @@
 #include <linux/of_address.h>
 #include <linux/of.h>
 #include <linux/syscore_ops.h>
-#include <linux/tegra-soc.h>
+
+#include <soc/tegra/fuse.h>
+
+#include "irqchip.h"
 
 #define ICTLR_CPU_IEP_VFIQ	0x08
 #define ICTLR_CPU_IEP_FIR	0x14
@@ -280,16 +284,19 @@ static const struct of_device_id gic_matches[] = {
 	{ }
 };
 
-void __init tegra_init_irq(void)
+static int __init tegra_irq_init(struct device_node *np, struct device_node *parent)
 {
-	unsigned int max_ictlrs = ARRAY_SIZE(ictlr_regs), i;
 	const struct of_device_id *match;
-	struct device_node *np;
 	struct resource res;
+	struct device_node *gic;
+	unsigned int max_ictlrs = ARRAY_SIZE(ictlr_regs), i;
 
-	np = of_find_matching_node_and_match(NULL, ictlr_matches, &match);
 	if (np) {
-		const struct tegra_ictlr_soc *soc = match->data;
+		const struct tegra_ictlr_soc *soc;
+
+		match = of_match_node(ictlr_matches, np);
+
+		soc = match->data;
 
 		for (i = 0; i < soc->num_ictlrs; i++) {
 			if (of_address_to_resource(np, i, &res) < 0)
@@ -302,9 +309,8 @@ void __init tegra_init_irq(void)
 		     "Found %u interrupt controllers in DT; expected %u.\n",
 		     i, soc->num_ictlrs);
 
-		max_ictlrs = soc->num_ictlrs;
-		of_node_put(np);
 	} else {
+		u32 chip_id = tegra_read_chipid();
 		/*
 		 * If no matching device node was found, fall back to using
 		 * the chip ID.
@@ -314,18 +320,18 @@ void __init tegra_init_irq(void)
 		max_ictlrs = ARRAY_SIZE(ictlr_regs);
 
 		/* ..., but Tegra20 only has four. */
-		if (tegra_chip_id <= TEGRA20)
+		if (chip_id <= TEGRA20)
 			max_ictlrs--;
 	}
 
-	np = of_find_matching_node(NULL, gic_matches);
-	if (np) {
-		if (of_address_to_resource(np, 0, &res) < 0) {
+	gic = of_find_matching_node(NULL, gic_matches);
+	if (gic) {
+		if (of_address_to_resource(gic, 0, &res) < 0) {
 			WARN(1, "GIC registers are missing from DT\n");
 			res.start = res.end = 0;
 		}
 
-		of_node_put(np);
+		of_node_put(gic);
 	}
 
 	if (res.start == 0 || res.end == 0) {
@@ -371,4 +377,29 @@ void __init tegra_init_irq(void)
 	}
 
 	tegra114_gic_cpu_pm_registration();
+
+	return 0;
 }
+#ifdef CONFIG_ARCH_TEGRA_132_SOC
+IRQCHIP_DECLARE(tegra30_irq_chip, "nvidia,tegra30-ictlr", tegra_irq_init);
+IRQCHIP_DECLARE(tegra20_irq_chip, "nvidia,tegra20-ictlr", tegra_irq_init);
+#else
+void __init tegra_init_irq(void)
+{
+	const struct of_device_id *match;
+	struct device_node *np, *parent;
+
+	np = of_find_matching_node_and_match(NULL, ictlr_matches, &match);
+	if (np) {
+		of_node_put(np);
+	}
+
+	parent = of_get_parent(np);
+	if (!parent) {
+		pr_err("Can't get ictrl parent\n");
+		return;
+	};
+
+	tegra_irq_init(np, parent);
+}
+#endif

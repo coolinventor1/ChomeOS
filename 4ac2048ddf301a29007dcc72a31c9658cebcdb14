@@ -16,6 +16,24 @@
       "revId": "4ac2048ddf301a29007dcc72a31c9658cebcdb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f97cb4a5_bb02cf95",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-07-10T23:03:08Z",
+      "side": 1,
+      "message": "I implemented things this way but tegra_clocks_apply_init_table() is normally called from arch/arm/mach-tegra/tegra.c which isn\u0027t being called.  I\u0027m guessing that the existing init table would work already because this clock is a parent for a bunch of others in that table.",
+      "parentUuid": "598dc0f1_20cf6a97",
+      "revId": "4ac2048ddf301a29007dcc72a31c9658cebcdb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

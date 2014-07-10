@@ -21,6 +21,7 @@
 #include <linux/pm_domain.h>
 
 #include <soc/tegra/pm_domains.h>
+#include <soc/tegra/bpmp.h>
 
 #ifdef CONFIG_TEGRA_MC_DOMAINS
 #define TEGRA_PD_DEV_CALLBACK(callback, dev)			\
@@ -152,10 +153,7 @@ static int tegra_mc_clk_power_off(struct generic_pm_domain *genpd)
 	if (!pd)
 		return -EINVAL;
 
-	if (IS_ERR_OR_NULL(pd->clk))
-		return 0;
-
-	clk_disable_unprepare(pd->clk);
+	tegra_bpmp_scx_enable(true);
 
 	return 0;
 }
@@ -167,17 +165,10 @@ static int tegra_mc_clk_power_on(struct generic_pm_domain *genpd)
 	if (!pd)
 		return -EINVAL;
 
-	if (IS_ERR_OR_NULL(pd->clk))
-		return 0;
-
-	clk_prepare_enable(pd->clk);
+	tegra_bpmp_scx_enable(false);
 
 	return 0;
 }
-
-static struct tegra_pm_domain tegra_nvavp = {
-	.gpd.name = "tegra_nvavp",
-};
 
 static voi suspend_devices_in_domain(struct generic_pm_domain *genpd)
 {
@@ -261,8 +252,6 @@ static struct domain_client client_list[] = {
 	{ .name = "tegra-ehci", .domain = &tegra_mc_clk.gpd },
 	{ .name = "tegra-xhci", .domain = &tegra_mc_clk.gpd },
 	{ .name = "tegra-host1x", .domain = &tegra_mc_clk.gpd },
-	{ .name = "tegra_nvavp", .domain = &tegra_mc_clk.gpd },
-	{ .name = "nvavp", .domain = &tegra_nvavp.gpd },
 	{ .name = "sdhci-tegra.3", .domain = &tegra_sdhci3.gpd },
 	{ .name = "sdhci-tegra.2", .domain = &tegra_sdhci2.gpd },
 	{ .name = "sdhci-tegra", .domain = &tegra_mc_clk.gpd },
@@ -277,9 +266,6 @@ static struct domain_client client_list[] = {
 static int __init tegra_init_pm_domain(void)
 {
 	pm_genpd_init(&tegra_mc_clk.gpd, &simple_qos_governor, false);
-
-	pm_genpd_init(&tegra_nvavp.gpd, &simple_qos_governor, false);
-	tegra_pd_add_sd(&tegra_nvavp.gpd);
 
 	/*
 	 * Below Autosuspend delay can be increased/decreased based on

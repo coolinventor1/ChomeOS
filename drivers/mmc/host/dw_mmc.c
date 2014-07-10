@@ -815,7 +815,8 @@ static void dw_mci_setup_bus(struct dw_mci_slot *slot, bool force_clkinit)
 			     SDMMC_CMD_UPD_CLK | SDMMC_CMD_PRV_DAT_WAIT, 0);
 
 		/* set clock to desired speed */
-		mci_writel(host, CLKDIV, div);
+		clk_set_rate(host->ciu_clk, clock * 2);
+		mci_writel(host, CLKDIV, 0);
 
 		/* inform CIU */
 		mci_send_cmd(slot,

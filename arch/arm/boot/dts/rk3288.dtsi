@@ -81,6 +81,20 @@
 			fifo-depth = <0x100>;
 		};
 
+		dwmmc@ff0f0000 {
+			compatible = "rockchip,rk2928-dw-emmc";
+			reg = <0xff0f0000 0x4000>;
+			interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			clocks = <&cru HCLK_EMMC>, <&cru SCLK_EMMC>;
+			clock-names = "biu", "ciu";
+
+			//FIXME: necessary?
+			fifo-depth = <0x100>;
+		};
+
 		gic: interrupt-controller@ffc01000 {
 			compatible = "arm,cortex-a15-gic";
 			interrupt-controller;
@@ -381,6 +395,39 @@
 				i2c5_xfer: i2c5-xfer {
 					rockchip,pins = <7 19 RK_FUNC_1 &pcfg_pull_none>,
 							<7 20 RK_FUNC_1 &pcfg_pull_none>;
+				};
+			};
+
+			emmc {
+				emmc_clk: emmc-clk {
+					rockchip,pins = <RK_GPIO3 18 RK_FUNC_2 &pcfg_pull_up>;
+				};
+
+				emmc_cmd: emmc-cmd {
+					rockchip,pins = <RK_GPIO3 16 RK_FUNC_2 &pcfg_pull_up>;
+				};
+
+				emmc_pwr: emmc-pwr{
+					rockchip,pins = <RK_GPIO3 9 RK_FUNC_2 &pcfg_pull_up>;
+				};
+
+				emmc_rst: emmc-rst{
+					rockchip,pins = <RK_GPIO3 17 RK_FUNC_2 &pcfg_pull_up>;
+				};
+
+				emmc_bus1: emmc-bus1 {
+					rockchip,pins = <RK_GPIO3 0 RK_FUNC_2 &pcfg_pull_up>;
+				};
+
+				emmc_bus8: emmc-bus8 {
+					rockchip,pins = <RK_GPIO3 0 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 1 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 2 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 3 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 4 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 5 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 6 RK_FUNC_2 &pcfg_pull_up>,
+							<RK_GPIO3 7 RK_FUNC_2 &pcfg_pull_up>;
 				};
 			};
 

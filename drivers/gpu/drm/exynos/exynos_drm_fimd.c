@@ -278,7 +278,7 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 	uint32_t offset, line_size;
 
 	if (ctx->suspended)
-		return -ENODEV;
+		return 0;
 
 	DRM_DEBUG_KMS("[WIN:%d]\n", win);
 
@@ -454,9 +454,9 @@ int fimd_plane_helper_update_plane(struct drm_plane *plane,
 	struct exynos_drm_plane *exynos_plane = to_exynos_plane(plane);
 	struct fimd_context *ctx = exynos_plane->ctx;
 
-	if (ctx->suspended)
-		return -EINVAL;
-
+	if (ctx->suspended) {
+		return 0;
+	}
 	return exynos_plane_helper_update_plane(plane, crtc, fb, crtc_x, crtc_y,
 		crtc_w, crtc_h, src_x, src_y, src_w, src_h);
 }
@@ -877,12 +877,8 @@ static int fimd_crtc_mode_set(struct drm_crtc *crtc,
 static int fimd_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 		struct drm_framebuffer *old_fb)
 {
-	struct fimd_context *ctx = to_fimd_ctx(crtc);
 	struct drm_plane *plane = crtc->primary;
 	unsigned int crtc_w, crtc_h;
-
-	if (ctx->suspended)
-		return -ENODEV;
 
 	crtc_w = plane->fb->width - x;
 	crtc_h = plane->fb->height - y;

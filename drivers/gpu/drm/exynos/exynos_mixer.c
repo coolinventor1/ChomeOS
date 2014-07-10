@@ -650,6 +650,9 @@ static void mixer_vp_plane_update(struct drm_plane *plane,
 	bool tiled_mode = false;
 	u32 val;
 
+	if (!ctx->powered)
+		return;
+
 	/* TODO: single buffer format NV12, NV21 */
 	if (fb->pixel_format == DRM_FORMAT_NV12MT) {
 		tiled_mode = true;
@@ -781,6 +784,8 @@ static void mixer_graph_plane_update(struct drm_plane *plane,
 	u32 val, fmt;
 
 	DRM_DEBUG_KMS("[WIN:%d]\n", win);
+	if (!ctx->powered)
+		return;
 
 	/* setup format */
 	if (fb->bits_per_pixel == 16)
@@ -952,9 +957,6 @@ static int mixer_plane_helper_commit(struct drm_plane *plane,
 	struct mixer_context *mixer_ctx = exynos_plane->ctx;
 	int win = exynos_plane_to_win_idx(mixer_ctx, exynos_plane);
 
-	if (!mixer_ctx->powered)
-		return -ENODEV;
-
 	if (mixer_is_win_vp_plane(mixer_ctx, win))
 		mixer_vp_plane_update(plane, crtc, fb);
 	else
@@ -968,12 +970,6 @@ static int mixer_plane_update_plane(struct drm_plane *plane,
 		int crtc_y, unsigned int crtc_w, unsigned int crtc_h,
 		uint32_t src_x, uint32_t src_y, uint32_t src_w, uint32_t src_h)
 {
-	struct exynos_drm_plane *exynos_plane = to_exynos_plane(plane);
-	struct mixer_context *mixer_ctx = exynos_plane->ctx;
-
-	if (!mixer_ctx->powered)
-		return -EINVAL;
-
 	if (mixer_validate_plane(plane, fb))
 		return -EINVAL;
 
@@ -1272,12 +1268,8 @@ static int mixer_crtc_mode_set(struct drm_crtc *crtc,
 static int mixer_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 		struct drm_framebuffer *old_fb)
 {
-	struct mixer_context *ctx = to_mixer_ctx(crtc);
 	struct drm_plane *plane = crtc->primary;
 	unsigned int crtc_w, crtc_h;
-
-	if (!ctx->powered)
-		return -ENODEV;
 
 	crtc_w = plane->fb->width - x;
 	crtc_h = plane->fb->height - y;

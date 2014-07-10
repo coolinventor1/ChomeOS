@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "598dc0f1_20cf6a97",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-07-10T17:49:05Z",
+      "side": 1,
+      "message": "This should be added to the init_table instead, that\u0027s really the non-hacky way of doing this.\n\nIt\u0027s probably also worth looking at if anything from 124 can/should be taken out of the same table on for 132.",
+      "revId": "4ac2048ddf301a29007dcc72a31c9658cebcdb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

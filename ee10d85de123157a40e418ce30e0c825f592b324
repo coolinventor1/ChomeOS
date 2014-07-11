@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d979b0b6_da50e545",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-07-11T20:23:33Z",
+      "side": 1,
+      "message": "Please change the prefix to something like \"CHROMIUM: drm/i915:\".",
+      "revId": "ee10d85de123157a40e418ce30e0c825f592b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b976bcc3_19c42b1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-07-11T20:23:33Z",
+      "side": 1,
+      "message": "Please upstream the patch.  Also add a bit more details on around the issue you were seeing in the patch description.  That will help in getting the patch accepted upstream.",
+      "revId": "ee10d85de123157a40e418ce30e0c825f592b324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39e00caf_2f00c999",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-11T00:04:44Z",
+      "side": 1,
+      "message": "This removes a workaround for another issue... I know this workaround still hasn\u0027t landed upstream, but please rebase on top of \"drm/i915/vlv: WA for Turbo and RC6 to work together.\".",
+      "revId": "b7c5d3784fe06dc6a8098e7eee4c8b50b3a55300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

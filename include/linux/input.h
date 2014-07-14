@@ -1331,6 +1331,11 @@ struct input_dev {
 
 	struct list_head	h_list;
 	struct list_head	node;
+
+	void (*inhibit)(struct input_dev *dev);
+	void (*uninhibit)(struct input_dev *dev);
+
+	bool inhibited;
 };
 #define to_input_dev(d) container_of(d, struct input_dev, dev)
 

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_8b1d2402",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "The cyapa_get_state is called in cyapa_detect, the cyapa_detect can be run in any situation in a thread. On driver loaded first time, on error recovery when error detected. So when the cyapa_detect is called, we don\u0027t know the state of the interrupt line is enabled or disabled. If also do enable_irq after cyapa_create_input_dev, it will cause enable_irq and disable_irq number not match, and cause system warning.\n\nOn driver loading, the interrupt must be disabled, because gen3 will continually generate interrupts in every 20ms when bootloader stays in idle mode (maybe failed to boot into application mode), so to avoid these interrupts affect system performance and functions, the interrupt is disabled and will be enabled until it\u0027s sure detected.\n\nBut gen5 trackpad device running based on interrupts, command responses are notified through interrupts, so when do command with gen5 trackpad device, the interrupt should be enabled.\n\nSo in order to avoid the enable_irq/disable_irq number called not match issue, these help functions are used.\n\nAnd since in this driver, all the operations to the irq are done through these help functions, so to avoid race issue.",
+      "parentUuid": "643739c4_c6fc33dc",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643739c4_6b7fd0b8",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2014-07-08T17:27:58Z",
       "side": 1,
       "message": "eliminate these two functions and use mutex_trylock/unlock instead",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79bfe48c_66e26739",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643739c4_6b7fd0b8",
       "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_cb579c38",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "No, Just care the read operation is done successfully or failed.\nThe return will be simplify to \"return ret \u003c 0 ? ret : len;\"",
+      "parentUuid": "f9f75445_f1b610db",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9015cf5_24df98a0",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2014-07-09T20:24:55Z",
       "side": 1,
       "message": "\"number of bytes to write\" ?",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79bfe48c_6b4790df",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9015cf5_24df98a0",
       "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_2b519899",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f75445_915eac24",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9f75445_11a05cbc",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -116,6 +206,24 @@
       "writtenOn": "2014-07-09T20:24:55Z",
       "side": 1,
       "message": "Just \"buf \u003d data;\". Also have the fucntion take \"const void *data\" as argument - less casting down the road.",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1980a8c3_e4941880",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f75445_11a05cbc",
       "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -139,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_2b3e78f8",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Normally, this case should not happen.\n\nI think it may help when the trackpad device state has been detected, but an interrupt is received by this driver. e.g.: in probe before force detecting, the interrupt service is registered, and an interrupt is asserted before disabled.",
+      "parentUuid": "d9045004_25479465",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9f75445_b13528c7",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -150,6 +276,24 @@
       "writtenOn": "2014-07-09T20:24:55Z",
       "side": 1,
       "message": "Comment style please. Sentences should start with a capital letter. s/vertial/vertical/",
+      "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9a7f088_98fd8581",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f75445_b13528c7",
       "revId": "3d25a9e19414d7742adeb77463511f8981909a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

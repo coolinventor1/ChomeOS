@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9683404_a4fb6c23",
+        "filename": "drivers/acpi/acpi_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2014-07-14T23:30:51Z",
+      "side": 1,
+      "message": "Note that this requirement (of listing platform ACPI IDs in this file) is going away upstream so we should hopefully not need to carry these forward with the next rebase.",
+      "revId": "09ec33190587d9a60634d724e74a472c06349f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

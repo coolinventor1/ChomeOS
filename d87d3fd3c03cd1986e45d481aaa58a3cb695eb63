@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e8d0cd_5f0a4ff6",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-07-15T02:56:20Z",
+      "side": 1,
+      "message": "s/wasnt/wasn\u0027t/",
+      "revId": "d87d3fd3c03cd1986e45d481aaa58a3cb695eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9e8d0cd_7f0f0b05",
+        "filename": "drivers/gpu/drm/drm_sync_helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-07-15T02:56:20Z",
+      "side": 1,
+      "message": "This comment needs updating -- should be \"clean up everything and signal completion\", right?",
+      "revId": "d87d3fd3c03cd1986e45d481aaa58a3cb695eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d0c40f_67286609",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-15T03:50:51Z",
+      "side": 1,
+      "message": "need pinmux for gpio0_a4 and gpio0_a0.",
+      "revId": "76ba6f7d78078a3f14f0d9d90342c6211bb9047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99cbb865_28770fae",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-15T03:50:51Z",
+      "side": 1,
+      "message": "I\u0027m no expert, but why do we need the extra levels of indirection here?  In all previous device trees the \"fixed-regulator\" nodes are at the top level and there\u0027s no bogus addresses...\n\nLooking upstream I see some of one and some of the other.\n\nI think the answer is: this is not suggested.  \u003chttp://patchwork.ozlabs.org/patch/323194/\u003e.",
+      "revId": "76ba6f7d78078a3f14f0d9d90342c6211bb9047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d0c40f_c7e132a2",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-15T03:50:51Z",
+      "side": 1,
+      "message": "Need pinmux for gpio7_11 probably",
+      "revId": "76ba6f7d78078a3f14f0d9d90342c6211bb9047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d0c40f_474c4202",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-15T03:50:51Z",
+      "side": 1,
+      "message": "Should remove the soc { grouping, too.",
+      "revId": "76ba6f7d78078a3f14f0d9d90342c6211bb9047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9683404_445d3860",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-15T03:50:51Z",
+      "side": 1,
+      "message": "We probably need pinmux for this?",
+      "revId": "76ba6f7d78078a3f14f0d9d90342c6211bb9047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

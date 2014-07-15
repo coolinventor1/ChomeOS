@@ -124,6 +124,18 @@
 	status = "okay";
 };
 
+&usb_otg {
+	status = "okay";
+};
+
+&usb_host1 {
+	status = "okay";
+};
+
+&usb_host0_ehci {
+	status = "okay";
+};
+
 &watchdog {
 	status = "okay";
 };

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19d4282d_b6f36806",
+        "filename": "drivers/gpu/drm/radeon/atombios_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-07-16T20:22:30Z",
+      "side": 1,
+      "message": "Unmerged?",
+      "revId": "d98bf837a97b96900edbc4b0789f5cbf0a798b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39a80c90_3e63d5e6",
+        "filename": "drivers/gpu/drm/radeon/atombios_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-07-16T20:22:30Z",
+      "side": 1,
+      "message": "Unmerged?",
+      "revId": "d98bf837a97b96900edbc4b0789f5cbf0a798b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

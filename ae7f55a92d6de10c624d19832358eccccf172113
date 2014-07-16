@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c1b053_284713e0",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-07-16T00:58:26Z",
+      "side": 1,
+      "message": "It would be great if we could specify a VBUS GPIO (or regulator) here. Not sure about the eval board, but Veyron uses GPIO0 B3 and B4 for that according to the schematics. Looks like the driver doesn\u0027t have a provision for that yet, but maybe we could try to add that upstream...\n\nAlternatively, we could switch the board layout to use the \"real\" VBUS pins from the USB controller. We shied away from that on Exynos since we couldn\u0027t control them properly in S3, I have a hunch that we might face similar problems here...",
+      "revId": "ae7f55a92d6de10c624d19832358eccccf172113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

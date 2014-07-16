@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c8a874_e057eb89",
+        "filename": "arch/mips/kernel/ptrace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-07-16T17:39:35Z",
+      "side": 1,
+      "message": "Both secure_computing and tracehook_report_syscall_entry can change the system call, so using the \"syscall\" variable here may accidentally disable the syscall-changing abilities of both seccomp-bpf and ptrace.\n\nI\u0027d recommend either using regs-\u003eregs[2] everywhere, or setting sycall \u003d regs-\u003eregs[2] after tracehook_report_syscall_entry. For example:\nhttp://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/arch/arm/kernel/ptrace.c?id\u003d42309ab450b608ddcfafa90e4cfa93a5001ecfba",
+      "revId": "70c36d5558036d8b4730f07034c085583d096c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

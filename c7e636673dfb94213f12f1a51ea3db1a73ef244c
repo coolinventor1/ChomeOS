@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79c52478_a87423dd",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-16T22:13:31Z",
+      "side": 1,
+      "message": "See Julius\u0027s comments in patch set #1.",
+      "revId": "c7e636673dfb94213f12f1a51ea3db1a73ef244c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

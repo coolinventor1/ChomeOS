@@ -1,13 +1,195 @@
 #include <dt-bindings/clock/tegra124-car.h>
 #include <dt-bindings/gpio/tegra-gpio.h>
-#include <dt-bindings/pinctrl/pinctrl-tegra.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/memory/tegra-swgroup.h>
+#include <dt-bindings/pinctrl/pinctrl-tegra.h>
 
 #include "skeleton.dtsi"
 
 / {
 	compatible = "nvidia,tegra132", "nvidia,tegra124";
 	interrupt-parent = <&gic>;
+
+	host1x@50000000 {
+		compatible = "nvidia,tegra124-host1x", "simple-bus";
+		reg = <0x0 0x50000000 0x00034000>;
+		interrupts = <GIC_SPI 65 IRQ_TYPE_LEVEL_HIGH>,	/* mpcore syncpt */
+			     <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>;	/* mpcore general */
+		clocks = <&tegra_car TEGRA124_CLK_HOST1X>,
+			 <&tegra_car TEGRA124_CLK_ACTMON>;
+		clock-names = "host1x", "actmon";
+		iommus = <&smmu
+			TEGRA_SWGROUP_MULT_CELLS(TEGRA_SWGROUP_BIT(EPP) |
+				TEGRA_SWGROUP_BIT(HC))>;
+
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		ranges = <0x54000000 0x0 0x54000000 0x0c000000>;
+
+		dc@54200000 {
+			compatible = "nvidia,tegra124-dc";
+			reg = <0x54200000 0x00040000>,
+			      <0x54540000 0x00040000>,
+			      <0x545c0000 0x00040000>;
+			reg-names = "dc", "sor", "dpaux";
+			interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "dc", "dp";
+			clocks = <&tegra_car TEGRA124_CLK_DISP1>,
+				 <&tegra_car TEGRA124_CLK_PLL_P>,
+				 <&tegra_car TEGRA124_CLK_DISP1_EMC>,
+				 <&tegra_car TEGRA124_CLK_SOR0>,
+				 <&tegra_car TEGRA124_CLK_CLK_M>,
+				 <&tegra_car TEGRA124_CLK_PLL_DP>,
+				 <&tegra_car TEGRA124_CLK_DPAUX>;
+			clock-names = "dc", "parent", "emc", "sor0", "clk_m", "pll_dp", "dpaux";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(DC)>;
+			resets = <&tegra_car TEGRA124_CLK_DISP1>;
+			reset-names = "dc";
+			nvidia,head = <0>;
+		};
+
+		dc@54240000 {
+			compatible = "nvidia,tegra124-dc";
+			reg = <0x54240000 0x00040000>,
+			      <0x54280000 0x00040000>;
+			reg-names = "dc", "hdmi";
+			interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "dc";
+			clocks = <&tegra_car TEGRA124_CLK_DISP2>,
+				 <&tegra_car TEGRA124_CLK_PLL_P>,
+				 <&tegra_car TEGRA124_CLK_DISP2_EMC>,
+				 <&tegra_car TEGRA124_CLK_HDMI>;
+			clock-names = "dc", "parent", "emc", "hdmi";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(DCB)>;
+			resets = <&tegra_car TEGRA124_CLK_DISP2>;
+			reset-names = "dc";
+			nvidia,head = <1>;
+		};
+
+		sor@54540000 {
+			compatible = "nvidia,tegra124-sor";
+			reg = <0x54540000 0x00040000>;
+			interrupts = <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_SOR0>,
+				 <&tegra_car TEGRA124_CLK_PLL_D_OUT0>,
+				 <&tegra_car TEGRA124_CLK_PLL_DP>,
+				 <&tegra_car TEGRA124_CLK_CLK_M>;
+			clock-names = "sor", "parent", "dp", "safe";
+			resets = <&tegra_car TEGRA124_CLK_SOR0>;
+			reset-names = "sor";
+			status = "disabled";
+		};
+
+		hdmi@54280000 {
+			compatible = "nvidia,tegra114-hdmi";
+			reg = <0x54280000 0x00040000>;
+			interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_HDMI>,
+			       <&tegra_car TEGRA124_CLK_PLL_D2_OUT0>;
+			clock-names = "hdmi", "parent";
+			resets = <&tegra_car TEGRA124_CLK_HDMI>;
+			reset-names = "hdmi";
+			nvidia,hpd-gpio =
+				<&gpio TEGRA_GPIO(N, 7) GPIO_ACTIVE_HIGH>;
+		};
+
+		dpaux@545c0000 {
+			compatible = "nvidia,tegra124-dpaux";
+			reg = <0x545c0000 0x00040000>;
+			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_DPAUX>,
+			       <&tegra_car TEGRA124_CLK_PLL_DP>;
+			clock-names = "dpaux", "parent";
+			resets = <&tegra_car TEGRA124_CLK_DPAUX>;
+			reset-names = "dpaux";
+			status = "disabled";
+		};
+
+		vic@54340000 {
+			compatible = "nvidia,tegra124-vic";
+			reg = <0x54340000 0x00040000>;
+			clocks = <&tegra_car TEGRA124_CLK_VIC03>,
+				 <&tegra_car TEGRA124_CLK_VIC03_EMC>,
+				 <&tegra_car TEGRA124_CLK_VIC03_CBUS>;
+			clock-names = "vic03", "emc", "cbus";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(VIC)>;
+		};
+
+		msenc@544c0000 {
+			compatible = "nvidia,tegra124-msenc";
+			reg = <0x544c0000 0x00040000>;
+			interrupts = <GIC_SPI 68 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_MSENC>,
+				 <&tegra_car TEGRA124_CLK_MSENC_EMC>,
+				 <&tegra_car TEGRA124_CLK_MSENC_CBUS>;
+			clock-names = "msenc", "emc", "cbus";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(MSENC)>;
+		};
+
+		tsec@54500000 {
+			compatible = "nvidia,tegra124-tsec";
+			reg = <0x54500000 0x00040000>;
+			interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_TSEC>,
+				 <&tegra_car TEGRA124_CLK_TSEC_EMC>,
+				 <&tegra_car TEGRA124_CLK_TSEC_CBUS>;
+			clock-names = "tsec", "emc", "cbus";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(TSEC)>;
+		};
+
+		/*
+		 * Host1x driver registers ispb device, so we don't
+		 * define ispb here.
+		 */
+		isp@54600000 {
+			compatible = "nvidia,tegra124-isp";
+			reg = <0x54600000 0x00040000>;
+			interrupts = <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_ISP>,
+				 <&tegra_car TEGRA124_CLK_ISPA_EMC>;
+			clock-names = "isp", "emc";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(ISP)
+					TEGRA_SWGROUP_CELLS(ISP2B)>;
+		};
+
+		gk20a@57000000 {
+			compatible = "nvidia,tegra124-gk20a";
+			reg = <0x57000000 0x01000000	/* BAR0 */
+			       0x58000000 0x01000000>;	/* BAR1 */
+			interrupts = <GIC_SPI 125 IRQ_TYPE_LEVEL_HIGH>,	/* INT_GPU */
+				     <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;	/* INT_GPU_NONSTALL */
+			clocks = <&tegra_car TEGRA124_CLK_GPU>,
+				 <&tegra_car TEGRA124_CLK_PLL_P_OUT5>,
+				 <&tegra_car TEGRA124_CLK_GK20A_EMC>;
+			clock-names = "gpu", "pwr", "emc";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(GPUB)>;
+		};
+
+		nvavp {
+			compatible = "nvidia,tegra124-nvavp";
+			interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&tegra_car TEGRA124_CLK_VDE>,
+				   <&tegra_car TEGRA124_CLK_AVP_SCLK>,
+				   <&tegra_car TEGRA124_CLK_BSEV>,
+				   <&tegra_car TEGRA124_CLK_AVP_EMC>,
+				   <&tegra_car TEGRA124_CLK_COP>,
+				   <&tegra_car TEGRA124_CLK_BSEA>,
+				   <&tegra_car TEGRA124_CLK_VCP>;
+			clock-names = "vde", "avp.sclk", "bsev", "avp.emc",
+					"cop", "bsea", "vcp";
+			nvidia,use-smmu;
+			nvidia,use-nvavp-audio;
+			iommus = <&smmu TEGRA_SWGROUP_MULT_CELLS(TEGRA_SWGROUP_BIT(AVPC) |
+					TEGRA_SWGROUP_BIT(A9AVP) | TEGRA_SWGROUP_BIT(VDE))>;
+		};
+
+		nvmap {
+			compatible = "nvidia,tegra124-nvmap";
+			iommus = <&smmu TEGRA_SWGROUP_CELLS(HC)>;
+		};
+	};
 
 	gic: interrupt-controller@50041000 {
 		compatible = "arm,cortex-a15-gic";

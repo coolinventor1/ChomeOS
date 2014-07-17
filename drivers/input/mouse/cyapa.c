@@ -119,6 +119,8 @@ void cyapa_default_irq_handler(struct cyapa *cyapa)
 	cont = true;
 	if (cyapa_gen3_ops.irq_cmd_handler)
 		cont = cyapa_gen3_ops.irq_cmd_handler(cyapa);
+	if (cont && cyapa_gen5_ops.irq_cmd_handler)
+		cont = cyapa_gen5_ops.irq_cmd_handler(cyapa);
 	if (!cont)
 		return;
 
@@ -261,6 +263,9 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 		return ret;
 
 	switch (cyapa->gen) {
+	case CYAPA_GEN5:
+		cyapa->ops = &cyapa_gen5_ops;
+		break;
 	case CYAPA_GEN3:
 		cyapa->ops = &cyapa_gen3_ops;
 		break;
@@ -370,6 +375,14 @@ static int cyapa_get_state(struct cyapa *cyapa)
 		if (cyapa->gen == CYAPA_GEN_UNKNOWN ||
 				cyapa->gen == CYAPA_GEN3) {
 			ret = cyapa_gen3_ops.state_parse(cyapa,
+					status, BL_STATUS_SIZE);
+			if (ret == 0)
+				goto out_detected;
+		}
+		if ((cyapa->gen == CYAPA_GEN_UNKNOWN ||
+				cyapa->gen == CYAPA_GEN5) &&
+			!smbus && even_addr) {
+			ret = cyapa_gen5_ops.state_parse(cyapa,
 					status, BL_STATUS_SIZE);
 			if (ret == 0)
 				goto out_detected;
@@ -1082,18 +1095,26 @@ static void cyapa_detect_and_start(void *data, async_cookie_t cookie)
 
 static int cyapa_tp_modules_init(struct cyapa *cyapa)
 {
-	if (cyapa_gen3_ops.initialize)
-		return cyapa_gen3_ops.initialize(cyapa);
+	int ret = 0;
 
-	return 0;
+	if (cyapa_gen3_ops.initialize)
+		ret = cyapa_gen3_ops.initialize(cyapa);
+	if (!ret && cyapa_gen5_ops.initialize)
+		ret = cyapa_gen5_ops.initialize(cyapa);
+
+	return ret;
 }
 
 static int cyapa_tp_modules_uninit(struct cyapa *cyapa)
 {
-	if (cyapa_gen3_ops.uninitialize)
-		return cyapa_gen3_ops.uninitialize(cyapa);
+	int ret = 0;
 
-	return 0;
+	if (cyapa_gen3_ops.uninitialize)
+		ret = cyapa_gen3_ops.uninitialize(cyapa);
+	if (!ret && cyapa_gen5_ops.uninitialize)
+		ret = cyapa_gen5_ops.uninitialize(cyapa);
+
+	return ret;
 }
 
 static int cyapa_probe(struct i2c_client *client,

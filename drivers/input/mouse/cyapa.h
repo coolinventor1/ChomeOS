@@ -271,8 +271,10 @@ struct cyapa {
 	size_t tp_raw_data_size;
 
 	const struct cyapa_dev_ops *ops;
-};
 
+	bool lid_handler_registered;
+	struct input_handler lid_handler;
+};
 
 
 ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,

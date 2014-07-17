@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1930a87d_d6e844cd",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-17T15:29:03Z",
+      "side": 1,
+      "message": "We should also be checking for connection_mutex here. I\u0027ve sent a patch upstream for this, and will backport once it\u0027s merged.",
+      "revId": "27e5082098c294049539529d67dfff3ca0df62a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "391bac08_37fbb88c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6645,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-17T15:29:03Z",
+      "side": 1,
+      "message": "We should probably pick up 67c964000236497e00c646472cd6b70b5c5109c8 before this patch.",
+      "revId": "27e5082098c294049539529d67dfff3ca0df62a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

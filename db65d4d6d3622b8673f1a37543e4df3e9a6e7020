@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3969ec74_4a4253c4",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T17:20:21Z",
+      "side": 1,
+      "message": "AFAICT, drm_object_property_set_value will dereference this NULL pointer and make us sad :(\n\nI think you want to pass in anx7808-\u003econnector.propvals here instead.",
+      "range": {
+        "startLine": 825,
+        "startChar": 57,
+        "endLine": 825,
+        "endChar": 61
+      },
+      "revId": "db65d4d6d3622b8673f1a37543e4df3e9a6e7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3969ec74_6a3f1741",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T17:20:21Z",
+      "side": 1,
+      "message": "We should also set encoder-\u003ebase.propvals to encoder-\u003epropvals here",
+      "range": {
+        "startLine": 938,
+        "startChar": 15,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "db65d4d6d3622b8673f1a37543e4df3e9a6e7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3969ec74_4a26d31b",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T17:20:21Z",
+      "side": 1,
+      "message": "should be hdata-\u003ehdcp_object.propvals",
+      "range": {
+        "startLine": 1424,
+        "startChar": 58,
+        "endLine": 1424,
+        "endChar": 62
+      },
+      "revId": "db65d4d6d3622b8673f1a37543e4df3e9a6e7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3969ec74_6a23970a",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T17:20:21Z",
+      "side": 1,
+      "message": "Should be connector-\u003epropvals.\n\nAlso, extra space on the end",
+      "range": {
+        "startLine": 1669,
+        "startChar": 56,
+        "endLine": 1669,
+        "endChar": 60
+      },
+      "revId": "db65d4d6d3622b8673f1a37543e4df3e9a6e7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996ad864_b0dee0a0",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T17:20:21Z",
+      "side": 1,
+      "message": "Should have a propvals entry like connector and crtc",
+      "range": {
+        "startLine": 564,
+        "startChar": 30,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "db65d4d6d3622b8673f1a37543e4df3e9a6e7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

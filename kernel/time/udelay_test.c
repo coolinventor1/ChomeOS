@@ -36,8 +36,8 @@ static int udelay_test_iterations = DEFAULT_ITERATIONS;
 static int udelay_test_single(struct seq_file *s, int usecs, int iters)
 {
 	int min, max, fail_count = 0;
-	long long sum = 0;
-	long long avg;
+	unsigned long long sum = 0;
+	unsigned long long avg;
 	int i;
 
 	if (iters <= 0)
@@ -63,7 +63,7 @@ static int udelay_test_single(struct seq_file *s, int usecs, int iters)
 
 	avg = sum;
 	do_div(avg, iters);
-	seq_printf(s, "%d usecs x %d: exp=%d min=%d avg=%lld max=%d", usecs,
+	seq_printf(s, "%d usecs x %d: exp=%d min=%d avg=%llu max=%d", usecs,
 			iters, usecs * 1000, min, avg, max);
 	if (fail_count)
 		seq_printf(s, " FAIL=%d", fail_count);

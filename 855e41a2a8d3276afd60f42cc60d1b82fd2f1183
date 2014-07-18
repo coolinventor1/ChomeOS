@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99df387f_ab329979",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-18T19:52:04Z",
+      "side": 1,
+      "message": "If there\u0027s a conflict, I will typically label something as \"BACKPORT:\" rather than \"UPSTREAM: \"",
+      "revId": "855e41a2a8d3276afd60f42cc60d1b82fd2f1183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

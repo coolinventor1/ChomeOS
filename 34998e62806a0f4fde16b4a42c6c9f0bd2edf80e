@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3969ec74_4a8a5395",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T18:00:37Z",
+      "side": 1,
+      "message": "I think you can just use the atomic helper for this:\n\n.set_property \u003d drm_atomic_crtc_set_property",
+      "range": {
+        "startLine": 987,
+        "startChar": 19,
+        "endLine": 987,
+        "endChar": 41
+      },
+      "revId": "34998e62806a0f4fde16b4a42c6c9f0bd2edf80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3969ec74_6a87178a",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-18T18:00:37Z",
+      "side": 1,
+      "message": "ditto to the helper",
+      "revId": "34998e62806a0f4fde16b4a42c6c9f0bd2edf80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

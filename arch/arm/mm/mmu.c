@@ -825,6 +825,9 @@ static void __init create_mapping(struct map_desc *md)
 	const struct mem_type *type;
 	pgd_t *pgd;
 
+printk(KERN_WARNING "create_mapping type %d  0x%lx  0x%lx  0x%lx\n",
+		md->type, md->pfn, md->virtual, md->length);
+
 	if (md->virtual != vectors_base() && md->virtual < TASK_SIZE) {
 		printk(KERN_WARNING "BUG: not creating mapping for 0x%08llx"
 		       " at 0x%08lx in user region\n",
@@ -1364,6 +1367,11 @@ static void __init map_lowmem(void)
 		phys_addr_t end = start + reg->size;
 		struct map_desc map;
 
+printk(KERN_WARNING "map_lowmem() [0x%lx, 0x%lx] 0x%lx\n",
+	(unsigned long) start,
+	(unsigned long) end,
+	(unsigned long) reg->size);
+
 		if (end > arm_lowmem_limit)
 			end = arm_lowmem_limit;
 		if (start >= end)
@@ -1385,7 +1393,6 @@ static void __init map_lowmem(void)
 #else
 			map.type = MT_MEMORY_RWX;
 #endif
-
 			create_mapping(&map);
 		} else {
 			/* This better cover the entire kernel */
@@ -1521,5 +1528,6 @@ void __init paging_init(const struct machine_desc *mdesc)
 	bootmem_init();
 
 	empty_zero_page = virt_to_page(zero_page);
+
 	__flush_dcache_page(NULL, empty_zero_page);
 }

@@ -634,6 +634,9 @@ int __init arm_add_memory(u64 start, u64 size)
 		return -EINVAL;
 	}
 
+printk(KERN_WARNING "arm_add_memory(0x%llx, 0x%llx) -> nr_banks %d  PHYS_OFFSET 0x%llx\n",
+		start, size, meminfo.nr_banks, (unsigned long long) PHYS_OFFSET);
+
 	/*
 	 * Ensure that start/size are aligned to a page boundary.
 	 * Size is appropriately rounded down, start is rounded up.
@@ -662,8 +665,8 @@ int __init arm_add_memory(u64 start, u64 size)
 
 	if (aligned_start < PHYS_OFFSET) {
 		if (aligned_start + size <= PHYS_OFFSET) {
-			pr_info("Ignoring memory below PHYS_OFFSET: 0x%08llx-0x%08llx\n",
-				aligned_start, aligned_start + size);
+			pr_info("Ignoring memory below 0x%lx (PHYS_OFFSET): 0x%08llx-0x%08llx\n",
+				(unsigned long) PHYS_OFFSET, aligned_start, aligned_start + size);
 			return -EINVAL;
 		}
 
@@ -906,6 +909,9 @@ void __init setup_arch(char **cmdline_p)
 	setup_dma_zone(mdesc);
 	sanity_check_meminfo();
 	arm_memblock_init(&meminfo, mdesc);
+
+printk(KERN_WARNING "setup_arch() code [%lx, %lx] data end %lx%d\n",
+		init_mm.start_code, init_mm.end_code, init_mm.end_data);
 
 	paging_init(mdesc);
 	request_standard_resources(mdesc);

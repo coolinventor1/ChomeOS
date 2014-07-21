@@ -81,8 +81,7 @@ struct reset_control;
 #define TEGRA_IO_RAIL_LVDS	57
 #define TEGRA_IO_RAIL_SYS_DDC	58
 
-/*#ifdef CONFIG_ARCH_TEGRA*/
-#if 0
+#if defined(CONFIG_ARCH_TEGRA) && !defined(CONFIG_ARM64)
 int tegra_powergate_is_powered(int id);
 int tegra_powergate_power_on(int id);
 int tegra_powergate_power_off(int id);

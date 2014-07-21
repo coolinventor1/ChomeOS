@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5964e099_77013ad4",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-21T18:28:28Z",
+      "side": 1,
+      "message": "My patch has been merged upstream, can you pull it down as part of your next set?\n\nPointer:\n\nhttp://cgit.freedesktop.org/~airlied/linux/commit/?h\u003ddrm-next\u0026id\u003d008f40451d0e59f220a4fa13aaf75d04303a01a1",
+      "parentUuid": "1930a87d_d6e844cd",
+      "revId": "27e5082098c294049539529d67dfff3ca0df62a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "391bac08_37fbb88c",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 1

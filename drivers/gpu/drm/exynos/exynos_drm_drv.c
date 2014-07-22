@@ -324,6 +324,38 @@ int exynos_drm_pipe_from_crtc(struct drm_crtc *crtc)
 	return -EINVAL;
 }
 
+static void exynos_crtc_update_cursor(struct drm_crtc *crtc)
+{
+	/* FIXME */
+}
+
+int exynos_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	if (!handle) {
+		DRM_DEBUG_KMS("cursor off\n");
+		goto finish;
+	}
+
+	/* Currently we only support 64x64 cursors */
+	if (width != 64 || height != 64) {
+		DRM_ERROR("we currently only support 64x64 cursors\n");
+		return -EINVAL;
+	}
+
+finish:
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+
+int exynos_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+
 static struct drm_crtc *exynos_drm_crtc_from_pipe(struct drm_device *dev,
 				int pipe)
 {

@@ -16,6 +16,24 @@
       "revId": "ca737c01380c8b01e73c34884cc858456b695fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3969ec74_7c091dbd",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-22T18:35:53Z",
+      "side": 1,
+      "message": "Yeah, I was on the fence about this. It was intentionally useless, I guess. I was trying to future-proof this code by proactively inserting the label such that it would be obvious the failure path needed to go through the unmask.\n\nMaybe I\u0027m overthinking this :)",
+      "parentUuid": "79e44451_c046d338",
+      "revId": "ca737c01380c8b01e73c34884cc858456b695fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

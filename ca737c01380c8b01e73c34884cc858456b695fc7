@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79e44451_c046d338",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-22T18:28:32Z",
+      "side": 1,
+      "message": "nit: I claim this goto is not very useful :)",
+      "revId": "ca737c01380c8b01e73c34884cc858456b695fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

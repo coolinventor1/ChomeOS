@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "198fc8ae_81623c62",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:34:45Z",
+      "side": 1,
+      "message": "display-timings only makes sense when using a panel with a set of fixed modes.  For HDMI, you would read an EDID at runtime to determine the attached monitor\u0027s supported modes.\n\nI would think the display-timings would actually be associated with the display-pipe to which this \"lcd controller\" (actually a CRTC) is connected to.  The lcdc itself just needs a property that points to the node for the dp.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "d9abe61e18862bcd4f3a29d57c09bbe7935aed22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_80cb16dc",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:34:45Z",
+      "side": 1,
+      "message": "inconsistent tab/space indent",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "d9abe61e18862bcd4f3a29d57c09bbe7935aed22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_5f32cb27",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:34:45Z",
+      "side": 1,
+      "message": "R and G",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "d9abe61e18862bcd4f3a29d57c09bbe7935aed22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_01562c91",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:34:45Z",
+      "side": 1,
+      "message": "B and G",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "d9abe61e18862bcd4f3a29d57c09bbe7935aed22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_415834bc",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:34:45Z",
+      "side": 1,
+      "message": "should this be a phandle to the corresponding dp node?",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "d9abe61e18862bcd4f3a29d57c09bbe7935aed22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

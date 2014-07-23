@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "398acc9d_7f36afd2",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Perhaps this should just say:\n\nRockchip RK3288 LVDS interface",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_410914bd",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "This whole line can be deleted.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 67
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_40d10e8e",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Just...\n\nRequired properties:",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_80923690",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "add one space before \"compatible\"",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_40882e62",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Do not use wildcards for the compatible field.\nAlways use the exact part number.  See:\nhttp://www.devicetree.org/Device_Tree_Usage#Understanding_the_compatible_Property\n\nSo, the line should be:\n\n  - compatible: \"rockchip,rk3288-lvds\";",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_3f6fc7c7",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Please use 1-tab indent here and elsewhere.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_60fe127d",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Since LVDS is driving a display, should we also include a phandle to a display node?\n\ndisplay: Phandle to a display node as described in\n\tDocumentation/devicetree/bindings/video/display-timing.txt\n\n  lvds: lvds@ff96c000 {    \n    ...\n    display \u003d \u003c\u0026display0\u003e;\n    ...\n  }\n\nThe display node itself would have a display-timings node, like the following (copied from fsl,imx-fb.txt):\n\n\n\tdisplay0: display0 {\n\t\tmodel \u003d \"Primeview-PD050VL1\";\n\t\tnative-mode \u003d \u003c\u0026timing_disp0\u003e;\n\t\tbits-per-pixel \u003d \u003c16\u003e;\n\t\tfsl,pcr \u003d \u003c0xf0c88080\u003e;\t/* non-standard but required */\n\t\tdisplay-timings {\n\t\t\ttiming_disp0: 640x480 {\n\t\t\t\thactive \u003d \u003c640\u003e;\n\t\t\t\tvactive \u003d \u003c480\u003e;\n\t\t\t\thback-porch \u003d \u003c112\u003e;\n\t\t\t\thfront-porch \u003d \u003c36\u003e;\n\t\t\t\thsync-len \u003d \u003c32\u003e;\n\t\t\t\tvback-porch \u003d \u003c33\u003e;\n\t\t\t\tvfront-porch \u003d \u003c33\u003e;\n\t\t\t\tvsync-len \u003d \u003c2\u003e;\n\t\t\t\tclock-frequency \u003d \u003c25000000\u003e;\n\t\t\t};\n\t\t};\n\t};",
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_feb1e1cd",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lvds.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T11:23:30Z",
+      "side": 1,
+      "message": "Example would be easier to follow if the lines were in the same order as their descriptions above",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "8ad1aaa2ce95d8a1467aee46d12c75813b448a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

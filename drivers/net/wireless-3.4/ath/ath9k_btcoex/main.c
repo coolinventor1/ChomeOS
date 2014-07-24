@@ -368,7 +368,6 @@ static int ath_reset_internal(struct ath_softc *sc, struct ath9k_channel *hchan,
 	if (r) {
 		ath_err(common,
 			"Unable to reset channel, reset status %d\n", r);
-		goto out;
 	}
 
 	if (!ath_complete_reset(sc, true))

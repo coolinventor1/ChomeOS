@@ -411,6 +411,12 @@ struct drm_crtc {
 	struct drm_object_properties properties;
 
 	struct drm_crtc_state *state;
+
+	/*
+	 * For legacy crtc ioctls so that atomic drivers can get at the locking
+	 * acquire context.
+	 */
+	struct drm_modeset_acquire_ctx *acquire_ctx;
 };
 
 /**

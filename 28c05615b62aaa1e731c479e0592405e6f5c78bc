@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91ff043_7358aa6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-25T05:00:45Z",
+      "side": 1,
+      "message": "Please add detail to this series about where these are UPSTREAM.  In this case the commit is in \"git.kernel.org broonie/sound.git for-next\"",
+      "revId": "28c05615b62aaa1e731c479e0592405e6f5c78bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

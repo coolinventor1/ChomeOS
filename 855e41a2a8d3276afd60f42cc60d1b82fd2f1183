@@ -16,6 +16,24 @@
       "revId": "855e41a2a8d3276afd60f42cc60d1b82fd2f1183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96e70794_6b18d1de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-25T04:17:59Z",
+      "side": 1,
+      "message": "I personally would call it UPSTREAM still as long as it was something trivial like a Makefile change like this.  The vast majority of this change is straight UPSTREAM.  ...but I wouldn\u0027t object to calling this BACKPORT too...",
+      "parentUuid": "99df387f_ab329979",
+      "revId": "855e41a2a8d3276afd60f42cc60d1b82fd2f1183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

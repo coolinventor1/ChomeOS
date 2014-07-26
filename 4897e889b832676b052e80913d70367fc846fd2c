@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fb1735_e12ac064",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-26T04:49:26Z",
+      "side": 1,
+      "message": "David: you probably want to add a change atop this to reenable with the new config name.",
+      "revId": "4897e889b832676b052e80913d70367fc846fd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

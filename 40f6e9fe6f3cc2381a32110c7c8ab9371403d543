@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fb1735_61c91090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-26T04:10:09Z",
+      "side": 1,
+      "message": "nit: no period at the end of the summary line.",
+      "revId": "40f6e9fe6f3cc2381a32110c7c8ab9371403d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36f65b4a_4e599b38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-26T04:10:09Z",
+      "side": 1,
+      "message": "There\u0027s too much stuff in this change.  Submit a normalizatoin of configs separate from your actual change.",
+      "revId": "40f6e9fe6f3cc2381a32110c7c8ab9371403d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91ff043_95aa63f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-26T04:10:09Z",
+      "side": 1,
+      "message": "Have you actually tested the PWM with this change?  If you have you could include how you tested this...",
+      "revId": "40f6e9fe6f3cc2381a32110c7c8ab9371403d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

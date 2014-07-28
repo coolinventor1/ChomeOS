@@ -16,6 +16,24 @@
       "revId": "8484d52ff926f16a4ed3bf9f1076ad16c064b4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36f65b4a_cde248e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2014-07-28T23:14:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure what changed, but I can repro this not being needed on 3.10",
+      "parentUuid": "d6041f04_f084c8bf",
+      "revId": "8484d52ff926f16a4ed3bf9f1076ad16c064b4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

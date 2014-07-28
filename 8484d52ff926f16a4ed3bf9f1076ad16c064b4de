@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6041f04_f084c8bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-28T22:58:38Z",
+      "side": 1,
+      "message": "I think this behavior was there from the beginning.",
+      "revId": "8484d52ff926f16a4ed3bf9f1076ad16c064b4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

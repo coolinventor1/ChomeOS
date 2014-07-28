@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7615332e_a860235c",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-lcdc.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-28T23:07:28Z",
+      "side": 1,
+      "message": "This info should come from drm_panel or from the EDID and we shouldn\u0027t hardcode it on the controller.",
+      "revId": "1a1c0c77189afd632eaa98cfe1245047a82e8c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

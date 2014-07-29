@@ -44,6 +44,7 @@ static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 {
 	int ret;
 	unsigned int cclkin;
+	u32 bus_hz;
 
 	/*
 	 * cclkin: source clock of mmc controller.
@@ -65,7 +66,11 @@ static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 	if (ret)
 		dev_warn(host->dev, "failed to set rate %uHz\n", ios->clock);
 
-	host->bus_hz = clk_get_rate(host->ciu_clk) / RK3288_CLKGEN_DIV;
+	bus_hz = clk_get_rate(host->ciu_clk) / RK3288_CLKGEN_DIV;
+	if (bus_hz != host->bus_hz) {
+		host->bus_hz = bus_hz;
+		host->current_speed = 0;	/* force dw_mci_setup_bus() */
+	}
 }
 
 static const struct dw_mci_drv_data rk2928_drv_data = {

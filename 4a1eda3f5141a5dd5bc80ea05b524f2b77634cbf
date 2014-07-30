@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "763a93c6_544b82e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2014-07-30T20:51:53Z",
+      "side": 1,
+      "message": "Please mention that this ports CL:209840 to the 3.4 kernel.",
+      "revId": "4a1eda3f5141a5dd5bc80ea05b524f2b77634cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

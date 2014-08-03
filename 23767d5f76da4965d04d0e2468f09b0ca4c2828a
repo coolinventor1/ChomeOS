@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "198fc8ae_6162908e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "This adds more than just LVDS, it also adds the \"dp\" (Display Pipe?) abstraction layer.\n\nEither separate into two patches, or at least mention this in the commit message.\n\nActually, this patch could use a much longer commit message body that describes more about this patch and the LVDS interface that it adds.",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_5f848b83",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Why is this a CONFIG option?  When would someone want to include DRM_ROCKCHIP, but *NOT* the LCDC?",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_40aaee07",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Similarly, why is this a CONFIG option?\n\nWhen would someone want to include DRM_ROCKCHIP_LCDC, but not DRM_ROCKCHIP_DP?",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_7ffb0f8b",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "\"ROCKCHIP\" is more consistent than just \"RK\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_5ffe4b7c",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Why is DISPLAY capitalized?\n\nAre there other displays besides the \"Primary\" display?\n\nWhy is this a CONFIG option?  When would someone want to build DRM_ROCKCHIP, but not include DRM_ROCKCHIP_DP?",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_00ce2668",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "extra space after edp.  Also, properly capitalize acronyms:\n  LCD plane, LVDS, eDP, MIPI, etc.",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_60b7f26e",
+        "filename": "drivers/gpu/drm/rockchip/dp/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Perhaps:\n\nChoose this option to enable the RK3288 LVDS transmitter driver.  The RK3288 LVDS transmitter drives a LVDS dispay panels using either TTL RGB, single-lane LVDS or dual-lane LVDS modes.",
+      "range": {
+        "startLine": 5,
+        "startChar": 22,
+        "endLine": 5,
+        "endChar": 59
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_bfc3d740",
+        "filename": "drivers/gpu/drm/rockchip/dp/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "It took me a while to realize \"dp\" means \"display pipe\", not \"displayPort\".  Perhaps:\n\nMakefile for display pipe drivers: LVDS, eDP, HDMI or MIPI.",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_20adea1e",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Linux kernel source files generally don\u0027t include their filename.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_e1c30017",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Please alphabetize headers",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_9f5c5366",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "no need for inline here.  Let the compiler do its job.",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_81d5dcca",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "This function could really use a comment explaining why you have to write each register twice...",
+      "range": {
+        "startLine": 58,
+        "startChar": 48,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_80b4f669",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "no need for inline here.  Let the compiler do its job.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_01c9cc37",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Return an enum, not an int.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_ff6b9ff2",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Elsewhere you use JEIDA as the default.  If s is NULL, or the string doesn\u0027t match \"vesa\", return LVDS_FORMAT_JEIDA, not 0.\n\nIt is also probably wise to print a warning in these cases, since this means the devicetree entry is wrong.",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_a1f01875",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "no need to 0 init, here and everywhere.  In general, initializing ret to 0 may actually hide bugs where you exit without setting an error value that the compiler can otherwise find for you.",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 10
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_c0e43e6f",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "space after /* and before */ in comments.",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_3f4ee7a6",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "Please no magic numbers, define constants for these register values.",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_1f512348",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "This can fail, so should return an error value.",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 11
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_df3dfbfb",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "lcdc_id is hard coded to 1, so this is adding dead code to the driver.\n\nLet\u0027s defer adding support for LCDC selection to a later patch, once the implementation is complete.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_00df069f",
+        "filename": "drivers/gpu/drm/rockchip/dp/rk32xx_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-03T09:04:27Z",
+      "side": 1,
+      "message": "This could return NULL, which would result in a panic in the next line.",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 22
+      },
+      "revId": "23767d5f76da4965d04d0e2468f09b0ca4c2828a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

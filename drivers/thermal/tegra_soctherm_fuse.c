@@ -116,8 +116,8 @@ int tegra_soctherm_calculate_tsensor_calibration(
 	delta_sens = actual_tsensor_ft - actual_tsensor_cp;
 	delta_temp = shared.actual_temp_ft - shared.actual_temp_cp;
 
-	mult = sensor->config->pdiv * sensor->config->tsample_ate;
-	div = sensor->config->tsample * sensor->config->pdiv_ate;
+	mult = sensor_group->pdiv * sensor->config->tsample_ate;
+	div = sensor->config->tsample * sensor_group->pdiv_ate;
 
 	therma = div_s64((s64)delta_temp * (1LL << 13) * mult,
 			 (s64)delta_sens * div);

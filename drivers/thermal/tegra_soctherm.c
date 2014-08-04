@@ -127,8 +127,9 @@ static int enable_tsensor(struct tegra_soctherm *tegra,
 	u32 calib;
 	int err;
 
-	err = tegra_soctherm_calculate_tsensor_calibration(sensor, shared,
-							   &calib);
+	err = tegra_soctherm_calculate_tsensor_calibration(sensor,
+							   sensor->group,
+							   shared, &calib);
 	if (err)
 		return err;
 
@@ -227,15 +228,16 @@ int tegra_soctherm_probe(struct platform_device *pdev,
 		struct tegra_tsensor_configuration *tegra_tsensor_configs,
 		struct tegra_tsensor *tsensors,
 		struct tegra_tsensor_group **tegra_tsensor_groups,
-		u32 sensor_pdiv, u32 sensor_hotspot_offset,
 		u8 nominal_calib_cp, u8 nominal_calib_ft)
 {
 	struct tegra_soctherm *tegra;
 	struct thermal_zone_device *tz;
+	struct tegra_tsensor_group *ttg;
 	struct tsensor_shared_calibration shared_calib;
 	int i;
 	int err = 0;
 	int irq;
+	u32 v;
 
 	tegra = devm_kzalloc(&pdev->dev, sizeof(*tegra), GFP_KERNEL);
 	if (!tegra)
@@ -305,9 +307,6 @@ int tegra_soctherm_probe(struct platform_device *pdev,
 			goto disable_clocks;
 	}
 
-	soctherm_writel(tegra, sensor_pdiv, SENSOR_PDIV);
-	soctherm_writel(tegra, sensor_hotspot_offset, SENSOR_HOTSPOT_OFF);
-
 	/* Wait for sensor data to be ready */
 	usleep_range(1000, 5000);
 
@@ -320,6 +319,19 @@ int tegra_soctherm_probe(struct platform_device *pdev,
 			err = -ENOMEM;
 			goto unregister_tzs;
 		}
+
+		ttg = tegra_tsensor_groups[i];
+
+		v = soctherm_readl(tegra, SENSOR_PDIV);
+		v &= ~ttg->pdiv_mask;
+		v |= ttg->pdiv << (ffs(ttg->pdiv_mask) - 1);
+		soctherm_writel(tegra, v, SENSOR_PDIV);
+
+		v = soctherm_readl(tegra, SENSOR_HOTSPOT_OFF);
+		v &= ~ttg->pllx_hotspot_mask;
+		v |= (ttg->pllx_hotspot_diff / 1000) <<
+			(ffs(ttg->pllx_hotspot_mask) - 1);
+		soctherm_writel(tegra, v, SENSOR_HOTSPOT_OFF);
 
 		zone->sensor_group = tegra_tsensor_groups[i];
 		zone->tegra = tegra;

@@ -577,6 +577,10 @@ ssize_t mipi_dsi_dcs_write(struct mipi_dsi_device *dsi, u8 cmd,
 		break;
 	}
 
+	/* devices don't usually ACK reset commands */
+	if (cmd != MIPI_DCS_SOFT_RESET)
+		msg.flags |= MIPI_DSI_MSG_REQ_ACK;
+
 	err = dsi->host->ops->transfer(dsi->host, &msg);
 
 	if (len > 0)

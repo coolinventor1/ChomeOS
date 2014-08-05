@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16431782_d2fd9419",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-05T18:25:28Z",
+      "side": 1,
+      "message": "Where\u0027s the link to patchwork for this CL?  That would help me validate that this was actually picked from the newest version.\n\nAlso: this should be a proper pick from patchwork.  AKA email addresses shouldn\u0027t be @xxxxxxxx",
+      "revId": "01b8f01e815967df9fd75fd1283a203c1d919ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

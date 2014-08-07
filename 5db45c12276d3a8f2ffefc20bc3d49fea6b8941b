@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56202fde_fdbfab94",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-08-07T22:48:03Z",
+      "side": 1,
+      "message": "ftrace.c:261:31: error: \u0027struct ftrace_ops\u0027 has no member named \u0027private\u0027",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "360c9b77_d159f7c0",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-08-07T22:48:03Z",
+      "side": 1,
+      "message": "ftrace.c:279:12: error: \u0027struct ftrace_ops\u0027 has no member named \u0027private\u0027",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

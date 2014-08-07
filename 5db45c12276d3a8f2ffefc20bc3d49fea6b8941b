@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "360c9b77_ac297a0d",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-08-07T23:35:58Z",
+      "side": 1,
+      "message": "(Also, it\u0027d be a bad idea for me to remove the Verified-1 now, before CQ-DEPEND is added. Otherwise CQ might pick up the wrong set of CLs immediately, since it\u0027s marked as approved, ready and verified now.)",
+      "parentUuid": "56202fde_6f18220d",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360c9b77_d159f7c0",
         "filename": "kernel/trace/ftrace.c",
         "patchSetId": 2

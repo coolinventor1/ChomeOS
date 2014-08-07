@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6dbe336_ec845387",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002279
+      },
+      "writtenOn": "2014-08-07T23:15:01Z",
+      "side": 1,
+      "message": "It has the member, it was added in a different CL that the CQ didn\u0027t pick up. Please remove the Verified-1",
+      "parentUuid": "56202fde_fdbfab94",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360c9b77_d159f7c0",
         "filename": "kernel/trace/ftrace.c",
         "patchSetId": 2

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "56202fde_6f18220d",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-08-07T23:33:44Z",
+      "side": 1,
+      "message": "In order to make the CQ pick it up, you\u0027ll need to add a \u0027CQ-DEPEND\u0027 line on the CL you need. That\u0027ll remove my Verified-1 automatically",
+      "parentUuid": "f6dbe336_ec845387",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360c9b77_d159f7c0",
         "filename": "kernel/trace/ftrace.c",
         "patchSetId": 2

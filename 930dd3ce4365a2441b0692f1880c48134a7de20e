@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b467df_9adeadef",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-07T20:24:57Z",
+      "side": 1,
+      "message": "nit: Extra whitespace at the end of the line",
+      "range": {
+        "startLine": 1638,
+        "startChar": 31,
+        "endLine": 1638,
+        "endChar": 32
+      },
+      "revId": "930dd3ce4365a2441b0692f1880c48134a7de20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_3c4af18d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-07T20:24:57Z",
+      "side": 1,
+      "message": "nit: Extra whitespace at the end of the line",
+      "range": {
+        "startLine": 1687,
+        "startChar": 31,
+        "endLine": 1687,
+        "endChar": 32
+      },
+      "revId": "930dd3ce4365a2441b0692f1880c48134a7de20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

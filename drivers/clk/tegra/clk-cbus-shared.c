@@ -21,7 +21,7 @@
 #include <linux/clk-provider.h>
 #include <linux/clk.h>
 #include <linux/tegra-soc.h>
-#include <linux/tegra-dvfs.h>
+//XXX: #include <linux/tegra-dvfs.h>
 
 #include "clk.h"
 
@@ -157,7 +157,11 @@ static long clk_cbus_round_rate(struct clk_hw *hw, unsigned long rate,
 	unsigned long *freqs;
 	int ret, i, num_freqs = 0;
 
+#if 0
 	ret = tegra_dvfs_get_freqs(hw->clk, &freqs, &num_freqs);
+#else
+	ret = 0;
+#endif
 	if (ret < 0 || !num_freqs) {
 		struct clk *parent;
 		long new_rate;

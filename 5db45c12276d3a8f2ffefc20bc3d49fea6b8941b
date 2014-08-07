@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "56202fde_b2e27d34",
+        "filename": "kernel/trace/ftrace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-07T23:48:57Z",
+      "side": 1,
+      "message": "I reordered the set of changes (they were previously in an incorrect order) to correct this, and manually built through them one by one.  Isn\u0027t that sufficient, or is a separate CQ-DEPEND required?",
+      "parentUuid": "360c9b77_ac297a0d",
+      "revId": "5db45c12276d3a8f2ffefc20bc3d49fea6b8941b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360c9b77_d159f7c0",
         "filename": "kernel/trace/ftrace.c",
         "patchSetId": 2

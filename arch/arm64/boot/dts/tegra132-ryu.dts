@@ -26,6 +26,43 @@
 		nvidia,pmc-wakeup = <&pmc 1 16 4>;
 	};
 
+	apb_mipi@70000800 {
+		compatible = "nvidia,tegra114-apb-mipi";
+
+		reg = <0x0 0x70000800 0x40>;
+	};
+
+	host1x@50000000 {
+		dsi@54300000 {
+			status = "okay";
+
+			panel: panel@0 {
+				compatible = "jdi,lpm102a188a";
+
+				reg = <0 0>;
+
+				power-supply = <&pplcd_vdd>;
+				ddi-supply = <&pp1800_lcdio>;
+
+				enable-gpio = <&gpio TEGRA_GPIO(H, 5) GPIO_ACTIVE_HIGH>;
+				reset-gpio = <&gpio TEGRA_GPIO(H, 3) GPIO_ACTIVE_LOW>;
+				backlight = <&backlight>;
+			};
+		};
+
+		dsi@54400000 {
+			status = "okay";
+
+			panel@0 {
+				compatible = "jdi,lpm102a188a";
+
+				reg = <0 0>;
+
+				master = <&panel>;
+			};
+		};
+	};
+
 	// I2C1 (GEN1_I2C)
 	i2c@7000c000 {
 		status = "okay";
@@ -286,6 +323,20 @@
 		status = "okay";
 		clock-frequency = <400000>;
 
+		backlight: lp8557-backlight@2c {
+			compatible = "ti,lp8557-jdi";
+			reg = <0x2c>;
+
+			brightness-mode = <0x0>;
+			current = <5>;
+			pwm-frequency = <1>;
+			boost-frequency = <1>;
+			boost-bcomp = <1>;
+			led-enable = <1 1 1 1 1 1>;
+			step-ramp = <0>;
+			step-smoothing = <0>;
+		};
+
 		tmp451: temperature-sensor@4c {
 			compatible = "ti,tmp451";
 			reg = <0x4c>;
@@ -466,6 +517,26 @@
 			regulator-always-on;
 			regulator-boot-on;
 			vin-supply = <&vdd_5v0_sys>;
+		};
+
+		pplcd_vdd: fixed-regulator@5 {
+			compatible = "regulator-fixed";
+			reg = <5>;
+			regulator-name = "pplcd-vdd";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3000000>;
+			enable-active-high;
+			gpio = <&palmas_gpio 6 0>;
+		};
+
+		pp1800_lcdio: fixed-regulator@6 {
+			compatible = "regulator-fixed";
+			reg = <6>;
+			regulator-name = "pp1800-lcdio";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			enable-active-high;
+			gpio = <&gpio TEGRA_GPIO(X, 0) GPIO_ACTIVE_HIGH>;
 		};
 
 	};

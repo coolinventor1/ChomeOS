@@ -90,6 +90,16 @@ static const struct regmap_irq rk808_irqs[] = {
 		.mask = RK808_IRQ_VB_LO_MSK,
 		.reg_offset = 0,
 	},
+
+	[RK808_IRQ_PWRON] = {
+		.mask = RK808_IRQ_PWRON_MSK,
+		.reg_offset = 0,
+	},
+	[RK808_IRQ_PWRON_LP] = {
+		.mask = RK808_IRQ_PWRON_LP_MSK,
+		.reg_offset = 0,
+	},
+
 	[RK808_IRQ_HOTDIE] = {
 		.mask = RK808_IRQ_HOTDIE_MSK,
 		.reg_offset = 0,
@@ -145,9 +155,45 @@ static int rk808_irq_init(struct rk808 *rk808)
 		&rk808_irq_chip, &rk808->irq_data);
 	if (ret < 0)
 		dev_err(rk808->dev, "Failed to add irq_chip %d\n", ret);
+
 	return ret;
 }
 
+static irqreturn_t rk808_pwron_irq(int irq, void *data)
+{
+	/* TODO: handle??? */
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t rk808_pwron_lp_irq(int irq, void *data)
+{
+	/* TODO: handle??? */
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	return IRQ_HANDLED;
+}
+
+static int rk808_register_pwron_irqs(struct rk808 *rk808)
+{
+	int ret;
+	int irq;
+
+	irq = regmap_irq_get_virq(rk808->irq_data, RK808_IRQ_PWRON);
+	ret = devm_request_threaded_irq(rk808->dev, irq, NULL, rk808_pwron_irq,
+					0, "PWRON", rk808);
+	if (ret) {
+		dev_warn(rk808->dev, "Couldn't request RK808_IRQ_PWRON\n");
+		return ret;
+	}
+
+	irq = regmap_irq_get_virq(rk808->irq_data, RK808_IRQ_PWRON_LP);
+	ret = devm_request_threaded_irq(rk808->dev, irq, NULL,
+					rk808_pwron_lp_irq, 0, "PWRON_LP",
+					rk808);
+	if (ret)
+		dev_warn(rk808->dev, "Couldn't request RK808_IRQ_PWRON_LP\n");
+	return ret;
+}
 static int rk808_irq_exit(struct rk808 *rk808)
 {
 	struct rk808_board *pdata = rk808->pdata;
@@ -297,12 +343,16 @@ static int rk808_probe(struct i2c_client *client,
 	if (ret < 0)
 		return ret;
 
+	ret = rk808_register_pwron_irqs(rk808);
+	if (ret)
+		goto err_irq_init_done;
+
 	ret = mfd_add_devices(rk808->dev, -1,
 			      rk808s, ARRAY_SIZE(rk808s),
 			      NULL, 0, regmap_irq_get_domain(rk808->irq_data));
 	if (ret < 0) {
 		dev_err(rk808->dev, "failed to add MFD devices %d\n", ret);
-		return ret;
+		goto err_irq_init_done;
 	}
 
 	g_rk808 = rk808;
@@ -310,6 +360,11 @@ static int rk808_probe(struct i2c_client *client,
 		pm_power_off = rk808_device_shutdown;
 
 	return 0;
+
+err_irq_init_done:
+	regmap_del_irq_chip(pdata->irq, rk808->irq_data);
+
+	return ret;
 }
 
 static int rk808_remove(struct i2c_client *i2c)

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9699c785_52509496",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-08-08T20:38:12Z",
+      "side": 1,
+      "message": "s/scalingl/scaling.",
+      "revId": "09c3500fab82dbd8ab4ef7a68c24741e4cffffb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_4aa7eb92",
+        "filename": "include/dt-bindings/clock/tegra124-car.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-08-08T20:38:12Z",
+      "side": 1,
+      "message": "So from talking with Peter, I think we should just bump PLL_M_UD to 312. That way we don\u0027t have overlap and we use the SOR0_LVDS # from upstream.",
+      "revId": "09c3500fab82dbd8ab4ef7a68c24741e4cffffb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

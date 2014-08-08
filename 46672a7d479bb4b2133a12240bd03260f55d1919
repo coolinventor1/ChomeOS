@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16c87774_cbb215d0",
+        "filename": "Documentation/devicetree/bindings/mips/gic.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-08T22:46:28Z",
+      "side": 1,
+      "message": "Perhaps this is not worded particularly well, but what I mean here by \u0027core interrupt pin\u0027 is the CPU interrupt vector to which the GIC maps the external interrupt.  An external interrupt can only be mapped to a single CPU interrupt vector.\n\nThe GIC does also handle routing of external interrupts to individual cores (VPEs), with each external interrupt routed to at most one VPE.  I didn\u0027t make that DT configurable since it can be set in software with irq_set_affinity().  Interrupts default to being routed to VPE 0.",
+      "parentUuid": "16c87774_2bd2a971",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "46672a7d479bb4b2133a12240bd03260f55d1919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16c87774_b038e808",
         "filename": "Documentation/devicetree/bindings/mips/gic.txt",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2014-08-08T22:15:29Z",
       "side": 1,
       "message": "This should probably use one of the defined flags instead of an integer.",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "46672a7d479bb4b2133a12240bd03260f55d1919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6c4c362_e4c1c465",
+        "filename": "Documentation/devicetree/bindings/mips/gic.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-08T22:46:28Z",
+      "side": 1,
+      "message": "Yes, will do.",
+      "parentUuid": "16c87774_b038e808",
       "range": {
         "startLine": 48,
         "startChar": 19,

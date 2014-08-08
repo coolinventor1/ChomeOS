@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c87774_2bd2a971",
+        "filename": "Documentation/devicetree/bindings/mips/gic.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-08T22:15:29Z",
+      "side": 1,
+      "message": "Can more than one core be specified here, and the interrupt goes to the first available one (or round robin, etc)? I.e. should it be a bitmask instead?",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "46672a7d479bb4b2133a12240bd03260f55d1919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16c87774_b038e808",
+        "filename": "Documentation/devicetree/bindings/mips/gic.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-08T22:15:29Z",
+      "side": 1,
+      "message": "This should probably use one of the defined flags instead of an integer.",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "46672a7d479bb4b2133a12240bd03260f55d1919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

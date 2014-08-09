@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7687f329_acdb2bfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-08-09T14:07:00Z",
+      "side": 1,
+      "message": "BUG\u003dchromium:401776",
+      "revId": "d6aca9fd6f28f52cbc0dccbc4f41839326899fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

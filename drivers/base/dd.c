@@ -471,9 +471,11 @@ static int __driver_attach(struct device *dev, void *data)
 	 * driver_probe_device() will spit a warning if there
 	 * is an error.
 	 */
-
-	if (!driver_match_device(drv, dev))
-		return 0;
+  printk("driver_attach: checking for driver_match\n");
+	if (!driver_match_device(drv, dev)) {
+		printk("driver_attach: no match\n");
+    return 0;
+  }
 
 	if (dev->parent)	/* Needed for USB */
 		device_lock(dev->parent);
@@ -483,7 +485,7 @@ static int __driver_attach(struct device *dev, void *data)
 	device_unlock(dev);
 	if (dev->parent)
 		device_unlock(dev->parent);
-
+  printk("driver_attach: done\n");
 	return 0;
 }
 

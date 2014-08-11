@@ -603,7 +603,7 @@ static irqreturn_t tis_int_handler(int dummy, void *dev_id)
 	return IRQ_HANDLED;
 }
 
-static bool interrupts = true;
+static bool interrupts = false;
 module_param(interrupts, bool, 0444);
 MODULE_PARM_DESC(interrupts, "Enable interrupts");
 
@@ -614,6 +614,7 @@ static int tpm_tis_init(struct device *dev, resource_size_t start,
 	int rc, i, irq_s, irq_e, probe;
 	struct tpm_chip *chip;
 
+	printk("tpm_tis_init: initializing crap!\n");
 	if (!(chip = tpm_register_hardware(dev, &tpm_tis)))
 		return -ENODEV;
 
@@ -663,28 +664,29 @@ static int tpm_tis_init(struct device *dev, resource_size_t start,
 	intfcaps =
 	    ioread32(chip->vendor.iobase +
 		     TPM_INTF_CAPS(chip->vendor.locality));
-	dev_dbg(dev, "TPM interface capabilities (0x%x):\n",
+	dev_info(dev, "TPM interface capabilities (0x%x):\n",
 		intfcaps);
 	if (intfcaps & TPM_INTF_BURST_COUNT_STATIC)
-		dev_dbg(dev, "\tBurst Count Static\n");
+		dev_info(dev, "\tBurst Count Static\n");
 	if (intfcaps & TPM_INTF_CMD_READY_INT)
-		dev_dbg(dev, "\tCommand Ready Int Support\n");
+		dev_info(dev, "\tCommand Ready Int Support\n");
 	if (intfcaps & TPM_INTF_INT_EDGE_FALLING)
-		dev_dbg(dev, "\tInterrupt Edge Falling\n");
+		dev_info(dev, "\tInterrupt Edge Falling\n");
 	if (intfcaps & TPM_INTF_INT_EDGE_RISING)
-		dev_dbg(dev, "\tInterrupt Edge Rising\n");
+		dev_info(dev, "\tInterrupt Edge Rising\n");
 	if (intfcaps & TPM_INTF_INT_LEVEL_LOW)
-		dev_dbg(dev, "\tInterrupt Level Low\n");
+		dev_info(dev, "\tInterrupt Level Low\n");
 	if (intfcaps & TPM_INTF_INT_LEVEL_HIGH)
-		dev_dbg(dev, "\tInterrupt Level High\n");
+		dev_info(dev, "\tInterrupt Level High\n");
 	if (intfcaps & TPM_INTF_LOCALITY_CHANGE_INT)
-		dev_dbg(dev, "\tLocality Change Int Support\n");
+		dev_info(dev, "\tLocality Change Int Support\n");
 	if (intfcaps & TPM_INTF_STS_VALID_INT)
-		dev_dbg(dev, "\tSts Valid Int Support\n");
+		dev_info(dev, "\tSts Valid Int Support\n");
 	if (intfcaps & TPM_INTF_DATA_AVAIL_INT)
-		dev_dbg(dev, "\tData Avail Int Support\n");
+		dev_info(dev, "\tData Avail Int Support\n");
 
 	/* get the timeouts before testing for irqs */
+	/*
 	if (tpm_get_timeouts(chip)) {
 		dev_err(dev, "Could not get TPM timeouts and durations\n");
 		rc = -ENODEV;
@@ -696,7 +698,7 @@ static int tpm_tis_init(struct device *dev, resource_size_t start,
 		rc = -ENODEV;
 		goto out_err;
 	}
-
+	*/
 	/* INTERRUPT Setup */
 	init_waitqueue_head(&chip->vendor.read_queue);
 	init_waitqueue_head(&chip->vendor.int_queue);
@@ -803,7 +805,7 @@ static int tpm_tis_init(struct device *dev, resource_size_t start,
 	list_add(&chip->vendor.list, &tis_chips);
 	mutex_unlock(&tis_lock);
 
-
+	printk("TPM DRIVER SUCCESSFULLY INSTALLED");
 	return 0;
 out_err:
 	if (chip->vendor.iobase)
@@ -841,7 +843,7 @@ static int tpm_tis_pnp_init(struct pnp_dev *pnp_dev,
 {
 	resource_size_t start, len;
 	unsigned int irq = 0;
-
+	printk("tpm_tis_pnp_init: performing tpm init\n");
 	start = pnp_mem_start(pnp_dev, 0);
 	len = pnp_mem_len(pnp_dev, 0);
 
@@ -852,7 +854,7 @@ static int tpm_tis_pnp_init(struct pnp_dev *pnp_dev,
 
 	if (is_itpm(pnp_dev))
 		itpm = true;
-
+	printk("tpm_tis_pnp_init: jumping to tpm_tis_init\n");
 	return tpm_tis_init(&pnp_dev->dev, start, len, irq);
 }
 
@@ -939,26 +941,38 @@ static struct platform_driver tis_drv = {
 
 static struct platform_device *pdev;
 
-static bool force;
+static bool force = 1;
 module_param(force, bool, 0444);
 MODULE_PARM_DESC(force, "Force device probe rather than using ACPI entry");
 static int __init init_tis(void)
 {
 	int rc;
+  printk("init_tis: Starting tpm initialization\n");
 #ifdef CONFIG_PNP
-	if (!force)
+	if (!force) {
+		printk("init_tis: registering pnp driver\n");
 		return pnp_register_driver(&tis_pnp_driver);
+	}
 #endif
 
+	printk("init_tis: registering platform driver\n");
 	rc = platform_driver_register(&tis_drv);
-	if (rc < 0)
+	if (rc < 0) {
+		printk("init_tis: whoops platform_driver_registor done fucked up\n");
 		return rc;
-	if (IS_ERR(pdev=platform_device_register_simple("tpm_tis", -1, NULL, 0)))
+  }
+	printk("init_tis: registering platform device\n");
+	if (IS_ERR(pdev=platform_device_register_simple("tpm_tis", -1, NULL, 0))){
+		printk("init_tis: whoops platform_device_register_simple fucked up\n");
 		return PTR_ERR(pdev);
+	}
+  printk("init_tis: hard part is done, doing tpm_tis_init\n");
 	if((rc=tpm_tis_init(&pdev->dev, TIS_MEM_BASE, TIS_MEM_LEN, 0)) != 0) {
+		printk("init_tis: tpm_tis_init failed, cleaning up and leaving\n");
 		platform_device_unregister(pdev);
 		platform_driver_unregister(&tis_drv);
 	}
+	printk("init_tis: is done, ciao\n");
 	return rc;
 }
 

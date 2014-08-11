@@ -165,9 +165,9 @@ int driver_register(struct device_driver *drv)
 {
 	int ret;
 	struct device_driver *other;
-
+  printk("driver_register: registering %s\n", drv->name);
 	BUG_ON(!drv->bus->p);
-
+  printk("driver_register: bugs on \n");
 	if ((drv->bus->probe && drv->probe) ||
 	    (drv->bus->remove && drv->remove) ||
 	    (drv->bus->shutdown && drv->shutdown))
@@ -180,17 +180,22 @@ int driver_register(struct device_driver *drv)
 			"aborting...\n", drv->name);
 		return -EBUSY;
 	}
-
+  printk("driver_register: doing the real deal now\n");
 	ret = bus_add_driver(drv);
-	if (ret)
+	if (ret) {
+    printk("driver_register: error adding driver to bus\n");
 		return ret;
+  }
+  printk("driver_register: bus addeded driver\n");
 	ret = driver_add_groups(drv, drv->groups);
 	if (ret) {
+    printk("driver_register: error adding groups\n");
 		bus_remove_driver(drv);
 		return ret;
 	}
+  printk("driver_register: driver_added_groups\n");
 	kobject_uevent(&drv->p->kobj, KOBJ_ADD);
-
+  printk("driver_register: %s added sucessfully\n", drv->name);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(driver_register);

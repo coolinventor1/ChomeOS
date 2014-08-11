@@ -35,17 +35,20 @@ void module_add_driver(struct module *mod, struct device_driver *drv)
 	char *driver_name;
 	int no_warn;
 	struct module_kobject *mk = NULL;
-
+  printk("module_add_driver: hi\n");
 	if (!drv)
 		return;
-
-	if (mod)
+  printk("module_add_driver: phew passed arg check 1\n");
+	if (mod) {
+    printk("module_add_driver: im surprised if this isnt printed\n");
 		mk = &mod->mkobj;
-	else if (drv->mod_name) {
+	} else if (drv->mod_name) {
 		struct kobject *mkobj;
 
 		/* Lookup built-in module entry in /sys/modules */
+    printk("module_add_driver: look at my partner\n");
 		mkobj = kset_find_obj(module_kset, drv->mod_name);
+    printk("module_add_driver: i am the partner\n");
 		if (mkobj) {
 			mk = container_of(mkobj, struct module_kobject, kobj);
 			/* remember our module structure */
@@ -55,18 +58,23 @@ void module_add_driver(struct module *mod, struct device_driver *drv)
 		}
 	}
 
-	if (!mk)
+	if (!mk) {
+    printk("module_add_driver: this is weird\n");
 		return;
-
+  }
+  printk("module_add_driver: done the boring shit\n");
 	/* Don't check return codes; these calls are idempotent */
 	no_warn = sysfs_create_link(&drv->p->kobj, &mk->kobj, "module");
 	driver_name = make_driver_name(drv);
+  printk("module_add_driver: made a fucking module\n");
 	if (driver_name) {
 		module_create_drivers_dir(mk);
 		no_warn = sysfs_create_link(mk->drivers_dir, &drv->p->kobj,
 					    driver_name);
 		kfree(driver_name);
-	}
+    printk("module_add_driver: ended badly\n");
+	} else
+    printk("module_add_driver: ended well\n");
 }
 
 void module_remove_driver(struct device_driver *drv)

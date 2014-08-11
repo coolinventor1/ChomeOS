@@ -295,9 +295,12 @@ int bus_for_each_dev(struct bus_type *bus, struct device *start,
 
 	klist_iter_init_node(&bus->p->klist_devices, &i,
 			     (start ? &start->p->knode_bus : NULL));
-	while ((dev = next_device(&i)) && !error)
+  printk("iterating on bus: %s\n", bus->name);
+	while ((dev = next_device(&i)) && !error) {
+    printk("device = %s\n", dev->init_name);
 		error = fn(dev, data);
-	klist_iter_exit(&i);
+	}
+  klist_iter_exit(&i);
 	return error;
 }
 EXPORT_SYMBOL_GPL(bus_for_each_dev);
@@ -496,6 +499,7 @@ int bus_add_device(struct device *dev)
 
 	if (bus) {
 		pr_debug("bus: '%s': add device %s\n", bus->name, dev_name(dev));
+		printk("bus: '%s': add device %s\n", bus->name, dev_name(dev));
 		error = device_add_attrs(bus, dev);
 		if (error)
 			goto out_put;
@@ -685,6 +689,7 @@ int bus_add_driver(struct device_driver *drv)
 		return -EINVAL;
 
 	pr_debug("bus: '%s': add driver %s\n", bus->name, drv->name);
+  printk("bus: '%s': add driver %s\n", bus->name, drv->name);
 
 	priv = kzalloc(sizeof(*priv), GFP_KERNEL);
 	if (!priv) {

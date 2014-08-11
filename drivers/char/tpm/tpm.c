@@ -10,13 +10,13 @@
  * Maintained by: <tpmdd-devel@lists.sourceforge.net>
  *
  * Device driver for TCG/TCPA TPM (trusted platform module).
- * Specifications at www.trustedcomputinggroup.org	 
+ * Specifications at www.trustedcomputinggroup.org
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
  * published by the Free Software Foundation, version 2 of the
  * License.
- * 
+ *
  * Note, the TPM chip is not interrupt driven (only polling)
  * and can have very long timeouts (minutes!). Hence the unusual
  * calls to msleep.
@@ -416,18 +416,22 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 
 	mutex_lock(&chip->tpm_mutex);
 
+	printk("tpm_transmit: sending request\n");
 	if ((rc = chip->vendor.send(chip, (u8 *) buf, count)) < 0) {
 		dev_err(chip->dev,
 			"tpm_transmit: tpm_send: error %zd\n", rc);
 		goto out;
 	}
 
-	if (chip->vendor.irq)
+	if (chip->vendor.irq) {
+		printk("IRQs enabled\n");
 		goto out_recv;
+	}
 
 	stop = jiffies + tpm_calc_ordinal_duration(chip, ordinal);
 	do {
 		u8 status = chip->vendor.status(chip);
+		printk("tpm_transmit: polling\n");
 		if ((status & chip->vendor.req_complete_mask) ==
 		    chip->vendor.req_complete_val)
 			goto out_recv;
@@ -448,7 +452,9 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 	goto out;
 
 out_recv:
+	printk("tpm_transmit: getting tpm response\n");
 	rc = chip->vendor.recv(chip, (u8 *) buf, bufsiz);
+	printk("tpm_transmit: response was %zd\n", rc);
 	if (rc < 0)
 		dev_err(chip->dev,
 			"tpm_transmit: tpm_recv: error %zd\n", rc);
@@ -484,8 +490,15 @@ static ssize_t transmit_cmd(struct tpm_chip *chip, struct tpm_cmd_t *cmd,
 	int err;
 
 	resume_if_needed(chip);
-
+	printk("transmit_cmd: going to transmit this cmd\n");
+	printk("transmit_cmd: tag = %d\n", be16_to_cpu(cmd->header.in.tag));
+	printk("transmit_cmd: len = %d\n", be32_to_cpu(cmd->header.in.length));
+	printk("transmit_cmd: ord = %d\n", be32_to_cpu(cmd->header.in.ordinal));
 	len = tpm_transmit(chip,(u8 *) cmd, len);
+	printk("transmit_cmd: tpm_transmitted %d chars\n", len);
+	printk("transmit_cmd: tag = %d\n", be16_to_cpu(cmd->header.out.tag));
+	printk("transmit_cmd: len = %d\n", be32_to_cpu(cmd->header.out.length));
+	printk("transmit_cmd: ret = %d\n", be32_to_cpu(cmd->header.out.return_code));
 	if (len <  0)
 		return len;
 	else if (len < TPM_HEADER_SIZE)
@@ -585,6 +598,13 @@ int tpm_get_timeouts(struct tpm_chip *chip)
 	tpm_cmd.params.getcap_in.subcap_size = cpu_to_be32(4);
 	tpm_cmd.params.getcap_in.subcap = TPM_CAP_PROP_TIS_TIMEOUT;
 	rc = transmit_cmd(chip, &tpm_cmd, TPM_INTERNAL_RESULT_SIZE, NULL);
+	// TPM 2.0 change
+	//tpm_cmd.header.in.tag = cpu_to_be16(0x8001);
+	//tpm_cmd.header.in.ordinal = cpu_to_be32(0x17A);
+	//tpm_cmd.params.getcap_in.cap = cpu_to_be32(6);
+	//tpm_cmd.params.getcap_in.subcap_size = ; // prop
+	//tpm_cmd.params.getcap_in.subcap = ; // prop count
+
 
 	if (rc == TPM_ERR_INVALID_POSTINIT) {
 		/* The TPM is not started, we are the first to talk to it.
@@ -1020,12 +1040,12 @@ ssize_t tpm_show_pubek(struct device *dev, struct device_attribute *attr,
 	if (err)
 		goto out;
 
-	/* 
+	/*
 	   ignore header 10 bytes
 	   algorithm 32 bits (1 == RSA )
 	   encscheme 16 bits
 	   sigscheme 16 bits
-	   parameters (RSA 12->bytes: keybit, #primes, expbit)  
+	   parameters (RSA 12->bytes: keybit, #primes, expbit)
 	   keylenbytes 32 bits
 	   256 byte modulus
 	   ignore checksum 20 bytes
@@ -1557,7 +1577,7 @@ static int tpm_shutdown_notify(struct notifier_block *nb,
 
 
 /*
- * Called from tpm_<specific>.c probe function only for devices 
+ * Called from tpm_<specific>.c probe function only for devices
  * the driver has determined it should claim.  Prior to calling
  * this function the specific probe function has called pci_enable_device
  * upon errant exit from this function specific probe function should call

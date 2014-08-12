@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ca4b8f_bfa572a1",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-12T16:08:43Z",
+      "side": 1,
+      "message": "Hrm, this is almost certainly wrong.  Probably need to fixup the original CL.",
+      "revId": "92e8782e2de0dce41eaec04086916bdf9a012e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

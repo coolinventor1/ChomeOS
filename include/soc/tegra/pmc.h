@@ -32,6 +32,8 @@ void tegra_tsc_resume(void);
 enum tegra_suspend_mode tegra_pmc_get_suspend_mode(void);
 void tegra_pmc_set_suspend_mode(enum tegra_suspend_mode mode);
 void tegra_pmc_enter_suspend_mode(enum tegra_suspend_mode mode);
+void tegra_pmc_remove_dpd_req(void);
+void tegra_pmc_clear_dpd_sample(void);
 #endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_SMP

@@ -986,6 +986,21 @@ static void set_core_power_timers(void)
 	tegra_pmc_writel(off, PMC_COREPWROFF_TIMER);
 }
 
+void tegra_pmc_remove_dpd_req(void)
+{
+	/* Clear DPD req */
+	tegra_pmc_writel(io_dpd_reg | IO_DPD_REQ_CODE_OFF, IO_DPD_REQ);
+	tegra_pmc_writel(io_dpd2_reg | IO_DPD_REQ_CODE_OFF, IO_DPD2_REQ);
+}
+EXPORT_SYMBOL(tegra_pmc_remove_dpd_req);
+
+void tegra_pmc_clear_dpd_sample(void)
+{
+	/* Clear DPD sample */
+	tegra_pmc_writel(0x0, DPD_SAMPLE);
+}
+EXPORT_SYMBOL(tegra_pmc_clear_dpd_sample);
+
 enum tegra_suspend_mode tegra_pmc_get_suspend_mode(void)
 {
 	return pmc->suspend_mode;

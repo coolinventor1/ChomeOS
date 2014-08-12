@@ -9,6 +9,7 @@
  *  2 of the License, or (at your option) any later version.
  *
  */
+#include <linux/io.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/delay.h>
@@ -26,9 +27,21 @@ struct of_serial_info {
 	struct clk *clk;
 	int type;
 	int line;
+	void *drvdata;
+	int (*suspend)(struct of_serial_info *);
+	int (*resume)(struct of_serial_info *);
 };
 
 #ifdef CONFIG_ARCH_TEGRA
+struct tegra_serial_suspend_ctx {
+	void __iomem *base;
+	u32 lcr;
+	u32 mcr;
+	u32 ier;
+	u32 dll;
+	u32 dlm;
+};
+
 void tegra_serial_handle_break(struct uart_port *p)
 {
 	unsigned int status, tmout = 10000;
@@ -44,9 +57,89 @@ void tegra_serial_handle_break(struct uart_port *p)
 		udelay(1);
 	} while (1);
 }
-#else
-static inline void tegra_serial_handle_break(struct uart_port *port)
+
+static int tegra_serial_suspend(struct of_serial_info *info)
 {
+	struct tegra_serial_suspend_ctx *sctx = info->drvdata;
+	void __iomem *uart = sctx->base;
+	u32 lcr;
+
+	lcr = readb(uart + UART_LCR * 4);
+
+	sctx->lcr = lcr;
+	sctx->mcr = readb(uart + UART_MCR * 4);
+
+	/* DLAB = 0 */
+	writeb(lcr & ~UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	sctx->ier = readb(uart + UART_IER * 4);
+
+	/* DLAB = 1 */
+	writeb(lcr | UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	sctx->dll = readb(uart + UART_DLL * 4);
+	sctx->dlm = readb(uart + UART_DLM * 4);
+
+	writeb(lcr, uart + UART_LCR * 4);
+
+	return 0;
+}
+
+static int tegra_serial_resume(struct of_serial_info *info)
+{
+	struct tegra_serial_suspend_ctx *sctx = info->drvdata;
+	void __iomem *uart = sctx->base;
+	u32 lcr;
+
+	lcr = sctx->lcr;
+
+	writeb(sctx->mcr, uart + UART_MCR * 4);
+
+	/* DLAB = 0 */
+	writeb(lcr & ~UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	writeb(UART_FCR_ENABLE_FIFO | UART_FCR_T_TRIG_01 | UART_FCR_R_TRIG_01,
+	       uart + UART_FCR * 4);
+	writeb(sctx->ier, uart + UART_IER * 4);
+
+	/* DLAB = 1 */
+	writeb(lcr | UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	writeb(sctx->dll, uart + UART_DLL * 4);
+	writeb(sctx->dlm, uart + UART_DLM * 4);
+
+	writeb(lcr, uart + UART_LCR * 4);
+
+	return 0;
+}
+
+static int tegra_serial_setup(struct of_serial_info *info,
+			      struct uart_port *port)
+{
+	struct tegra_serial_suspend_ctx *sctx;
+
+	sctx = devm_kzalloc(port->dev, sizeof(struct tegra_serial_suspend_ctx),
+			    GFP_KERNEL);
+	if (!sctx)
+		return -ENOMEM;
+
+	sctx->base = devm_ioremap(port->dev, port->mapbase, SZ_4K);
+	if (!sctx->base)
+		return -ENOMEM;
+
+	port->handle_break = tegra_serial_handle_break;
+
+	info->drvdata = sctx;
+	info->suspend = tegra_serial_suspend;
+	info->resume = tegra_serial_resume;
+
+	return 0;
+}
+#else
+static inline int tegra_serial_setup(struct of_serial_info *info,
+				     struct uart_port *port)
+{
+	return 0;
 }
 #endif
 
@@ -129,8 +222,11 @@ static int of_platform_serial_setup(struct platform_device *ofdev,
 
 	port->dev = &ofdev->dev;
 
-	if (type == PORT_TEGRA)
-		port->handle_break = tegra_serial_handle_break;
+	if (type == PORT_TEGRA) {
+		ret = tegra_serial_setup(info, port);
+		if (ret)
+			goto out;
+	}
 
 	return 0;
 out:
@@ -239,6 +335,31 @@ static int of_platform_serial_remove(struct platform_device *ofdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int of_platform_serial_suspend(struct device *ofdev)
+{
+	struct of_serial_info *info = dev_get_drvdata(ofdev);
+
+	return info->suspend ? info->suspend(info) : 0;
+}
+
+static int of_platform_serial_resume(struct device *ofdev)
+{
+	struct of_serial_info *info = dev_get_drvdata(ofdev);
+
+	return info->resume ? info->resume(info) : 0;
+}
+
+static SIMPLE_DEV_PM_OPS(of_platform_serial_pm_ops,
+			 of_platform_serial_suspend,
+			 of_platform_serial_resume);
+#define OF_PLATFORM_SERIAL_PM_OPS (&of_platform_serial_pm_ops)
+
+#else /* !CONFIG_PM_SLEEP */
+
+#define OF_PLATFORM_SERIAL_PM_OPS NULL
+#endif /* CONFIG_PM_SLEEP */
+
 /*
  * A few common types, add more as needed.
  */
@@ -269,6 +390,7 @@ static struct platform_driver of_platform_serial_driver = {
 	.driver = {
 		.name = "of_serial",
 		.owner = THIS_MODULE,
+		.pm = OF_PLATFORM_SERIAL_PM_OPS,
 		.of_match_table = of_platform_serial_table,
 	},
 	.probe = of_platform_serial_probe,

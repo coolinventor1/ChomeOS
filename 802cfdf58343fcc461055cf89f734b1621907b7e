@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b67b2b36_6bfba124",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-12T23:54:44Z",
+      "side": 1,
+      "message": "Here you probably want to grab this before:\n\ncommit 2cdfe6c8efb9d7dab577d610b6cdab198482cec1\n    drm/i915/dp: update training set in a burst write with training pattern set\n\nit seems to do everything you need.",
+      "revId": "802cfdf58343fcc461055cf89f734b1621907b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

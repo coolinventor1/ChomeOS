@@ -562,6 +562,8 @@ static int rockchip_spi_transfer_one(
 	else
 		rs->use_dma = 0;
 
+	rs->use_dma = 0;
+
 	rockchip_spi_config(rs);
 
 	if (rs->use_dma)

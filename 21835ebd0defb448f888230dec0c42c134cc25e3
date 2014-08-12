@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56166fdd_ec93330c",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-12T23:31:15Z",
+      "side": 0,
+      "message": "this needs to go in the subsequent patch \"drm/i915/dp: use the new drm helpers for dp aux\"",
+      "revId": "21835ebd0defb448f888230dec0c42c134cc25e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

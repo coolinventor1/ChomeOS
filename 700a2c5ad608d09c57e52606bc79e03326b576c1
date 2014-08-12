@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9633877e_6580a0eb",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-12T16:08:13Z",
+      "side": 1,
+      "message": "According to \u003chttps://chromium-review.googlesource.com/#/c/211862/\u003e the minimum here should be 850000.\n\nI see a change in github where Kever changed the range to 750000 to 1250000.  Should update this CL.",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -26,6 +26,7 @@
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/suspend.h>
+#include <uapi/linux/psci.h>
 
 #include <soc/tegra/common.h>
 #include <soc/tegra/flowctrl.h>
@@ -47,6 +48,10 @@
 #include <asm/smp_plat.h>
 #include <asm/suspend.h>
 #include <asm/tlbflush.h>
+
+#define TEGRA_PM_STATE_SC7 27
+#define PSCI_POWER_STATE_TYPE_POWER_DOWN 1
+#define PSCI_AFFINITY_LEVEL_2 2
 
 #ifdef CONFIG_PM_SLEEP
 
@@ -98,7 +103,9 @@ static void restore_cpu_complex(void)
 	/* Restore the CPU clock settings */
 	tegra_cpu_clock_resume();
 
+#ifdef CONFIG_ARM
 	flowctrl_cpu_suspend_exit(cpu);
+#endif
 }
 
 /*
@@ -122,7 +129,9 @@ static void suspend_cpu_complex(void)
 	/* Save the CPU clock settings */
 	tegra_cpu_clock_suspend();
 
+#ifdef CONFIG_ARM
 	flowctrl_cpu_suspend_enter(cpu);
+#endif
 }
 
 void tegra_clear_cpu_in_lp2(void)
@@ -206,6 +215,7 @@ static void tegra_pm_set(enum tegra_suspend_mode mode)
 	switch (tegra_get_chip_id()) {
 	case TEGRA20:
 	case TEGRA30:
+	case TEGRA210:
 		break;
 	default:
 		/* Turn off CRAIL */
@@ -242,10 +252,12 @@ enum tegra_suspend_mode tegra_pm_validate_suspend_mode(
 	enum tegra_suspend_mode avail_mode = TEGRA_SUSPEND_NONE;
 	/*
 	 * The Tegra devices support suspending to LP1 or lower currently.
+	 * Only Tegra114/124/210  supports LP0/SC7.
 	 */
 	switch (tegra_get_chip_id()) {
 	case TEGRA114:
 	case TEGRA124:
+	case TEGRA210:
 		avail_mode = mode;
 		break;
 	default:
@@ -254,7 +266,7 @@ enum tegra_suspend_mode tegra_pm_validate_suspend_mode(
 		break;
 	}
 
-	return mode;
+	return avail_mode;
 }
 
 static int tegra_sleep_core(unsigned long v2p)
@@ -312,6 +324,7 @@ static bool tegra_lp1_iram_hook(void)
 
 static bool tegra_sleep_core_init(void)
 {
+#ifdef CONFIG_ARM
 	switch (tegra_get_chip_id()) {
 	case TEGRA20:
 		if (IS_ENABLED(CONFIG_ARCH_TEGRA_2x_SOC))
@@ -331,8 +344,27 @@ static bool tegra_sleep_core_init(void)
 
 	if (!tegra_sleep_core_finish)
 		return false;
-
+#else
 	return true;
+#endif
+}
+
+static void tegra_suspend_enter_lp0(void)
+{
+#ifdef CONFIG_ARM
+	tegra_smp_clear_cpu_init_mask();
+	tegra_cpu_reset_handler_save();
+#endif
+	tegra_tsc_suspend();
+}
+
+static void tegra_suspend_exit_lp0(void)
+{
+	tegra_tsc_resume();
+#ifdef CONFIG_ARM
+	tegra_pmc_lp0_resume();
+	tegra_cpu_reset_handler_restore();
+#endif
 }
 
 static void tegra_suspend_enter_lp1(void)
@@ -371,11 +403,15 @@ static const char *lp_state[TEGRA_MAX_SUSPEND_MODE] = {
 	[TEGRA_SUSPEND_LP2] = "LP2",
 	[TEGRA_SUSPEND_LP1] = "LP1",
 	[TEGRA_SUSPEND_LP0] = "LP0",
+	[TEGRA_SUSPEND_SC7] = "SC7",
 };
 
 static int tegra_suspend_enter(suspend_state_t state)
 {
 	enum tegra_suspend_mode mode = tegra_pmc_get_suspend_mode();
+#ifdef CONFIG_ARM64
+	u32 arg;
+#endif
 
 	if (WARN_ON(mode < TEGRA_SUSPEND_NONE ||
 		    mode >= TEGRA_MAX_SUSPEND_MODE))
@@ -389,6 +425,9 @@ static int tegra_suspend_enter(suspend_state_t state)
 
 	suspend_cpu_complex();
 	switch (mode) {
+	case TEGRA_SUSPEND_SC7:
+	case TEGRA_SUSPEND_LP0:
+		tegra_suspend_enter_lp0();
 	case TEGRA_SUSPEND_LP1:
 		tegra_suspend_enter_lp1();
 		break;
@@ -400,12 +439,22 @@ static int tegra_suspend_enter(suspend_state_t state)
 	}
 
 #ifdef CONFIG_ARM64
-	cpu_suspend(mode);
+	arg = ((TEGRA_PM_STATE_SC7 << PSCI_0_2_POWER_STATE_ID_SHIFT)
+			& PSCI_0_2_POWER_STATE_ID_MASK) |
+		((PSCI_POWER_STATE_TYPE_POWER_DOWN <<
+		  PSCI_0_2_POWER_STATE_TYPE_SHIFT)
+		 & PSCI_0_2_POWER_STATE_TYPE_MASK) |
+		(( PSCI_AFFINITY_LEVEL_2<< PSCI_0_2_POWER_STATE_AFFL_SHIFT)
+		 & PSCI_0_2_POWER_STATE_AFFL_MASK);
+	cpu_suspend(arg);
 #else
 	cpu_suspend(PHYS_OFFSET - PAGE_OFFSET, tegra_sleep_func);
 #endif
 
 	switch (mode) {
+	case TEGRA_SUSPEND_SC7:
+	case TEGRA_SUSPEND_LP0:
+		tegra_suspend_exit_lp0();
 	case TEGRA_SUSPEND_LP1:
 		tegra_suspend_exit_lp1();
 		break;
@@ -452,6 +501,7 @@ static int __init tegra_init_suspend(void)
 
 	/* set up sleep function for cpu_suspend */
 	switch (mode) {
+	case TEGRA_SUSPEND_LP0:
 	case TEGRA_SUSPEND_LP1:
 		tegra_sleep_func = tegra_sleep_core;
 		break;

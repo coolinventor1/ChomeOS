@@ -23,10 +23,12 @@
 #include <linux/err.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
+#include <linux/serial_reg.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/suspend.h>
 
+#include <soc/tegra/common.h>
 #include <soc/tegra/flowctrl.h>
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/iomap.h>
@@ -52,6 +54,71 @@ struct tegra_lp1_iram tegra_lp1_iram;
 void (*tegra_tear_down_cpu)(void);
 void (*tegra_sleep_core_finish)(unsigned long v2p);
 static int (*tegra_sleep_func)(unsigned long v2p);
+
+struct tegra_serial_suspend_ctx {
+	u32 lcr;
+	u32 mcr;
+	u32 ier;
+	u32 dll;
+	u32 dlm;
+};
+static struct tegra_serial_suspend_ctx sctx_uart;
+
+static void tegra_debug_uart_suspend(void)
+{
+	void __iomem *uart;
+	u32 lcr;
+
+	/* Debug UART virtual address */
+	if (!tegra_uart_config[2])
+		return;
+	uart = (void __iomem *)tegra_uart_config[2];
+
+	lcr = readb(uart + UART_LCR * 4);
+
+	sctx_uart.lcr = lcr;
+	sctx_uart.mcr = readb(uart + UART_MCR * 4);
+
+	/* DLAB = 0 */
+	writeb(lcr & ~UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	sctx_uart.ier = readb(uart + UART_IER * 4);
+
+	/* DLAB = 1 */
+	writeb(lcr | UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	sctx_uart.dll = readb(uart + UART_DLL * 4);
+	sctx_uart.dlm = readb(uart + UART_DLM * 4);
+
+	writeb(lcr, uart + UART_LCR * 4);
+}
+
+static void tegra_debug_uart_resume(void)
+{
+	void __iomem *uart;
+
+	/* Debug UART virtual address */
+	if (!tegra_uart_config[2])
+		return;
+	uart = (void __iomem *)tegra_uart_config[2];
+
+	writeb(sctx_uart.mcr, uart + UART_MCR * 4);
+
+	/* DLAB = 0 */
+	writeb(sctx_uart.lcr & ~UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	writeb(UART_FCR_ENABLE_FIFO | UART_FCR_T_TRIG_01 | UART_FCR_R_TRIG_01,
+	       uart + UART_FCR * 4);
+	writeb(sctx_uart.ier, uart + UART_IER * 4);
+
+	/* DLAB = 1 */
+	writeb(sctx_uart.lcr | UART_LCR_DLAB, uart + UART_LCR * 4);
+
+	writeb(sctx_uart.dll, uart + UART_DLL * 4);
+	writeb(sctx_uart.dlm, uart + UART_DLM * 4);
+
+	writeb(sctx_uart.lcr, uart + UART_LCR * 4);
+}
 
 static void tegra_tear_down_cpu_init(void)
 {
@@ -328,6 +395,10 @@ static int tegra_suspend_enter(suspend_state_t state)
 
 	local_fiq_disable();
 
+	if (IS_ENABLED(CONFIG_DEBUG_LL) ||
+	    IS_ENABLED(CONFIG_EARLY_PRINTK))
+		tegra_debug_uart_suspend();
+
 	suspend_cpu_complex();
 	switch (mode) {
 	case TEGRA_SUSPEND_LP1:
@@ -353,6 +424,10 @@ static int tegra_suspend_enter(suspend_state_t state)
 		break;
 	}
 	restore_cpu_complex();
+
+	if (IS_ENABLED(CONFIG_DEBUG_LL) ||
+	    IS_ENABLED(CONFIG_EARLY_PRINTK))
+		tegra_debug_uart_resume();
 
 	local_fiq_enable();
 

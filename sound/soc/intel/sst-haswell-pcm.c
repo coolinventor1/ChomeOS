@@ -986,9 +986,6 @@ static int hsw_pcm_runtime_idle(struct device *dev)
 // TODO: Do we need this ???
 	return 0;
 }
-#else
-#define hsw_pcm_runtime_idle	NULL
-#endif
 
 static int hsw_pcm_runtime_suspend(struct device *dev)
 {
@@ -1029,6 +1026,13 @@ static void hsw_pcm_runtime_complete(struct device *dev)
 {
 	hsw_pcm_runtime_resume(dev);
 }
+
+#else
+#define hsw_pcm_runtime_idle		NULL
+#define hsw_pcm_runtime_suspend		NULL
+#define hsw_pcm_runtime_resume		NULL
+#define hsw_pcm_runtime_complete	NULL
+#endif
 
 static const struct dev_pm_ops hsw_pcm_pm = {
 	.runtime_idle = hsw_pcm_runtime_idle,

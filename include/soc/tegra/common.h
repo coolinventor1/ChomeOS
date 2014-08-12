@@ -9,6 +9,8 @@
 #ifndef __SOC_TEGRA_COMMON_H__
 #define __SOC_TEGRA_COMMON_H__
 
+extern u32 tegra_uart_config[3];
+
 bool soc_is_tegra(void);
 
 #endif /* __SOC_TEGRA_COMMON_H__ */

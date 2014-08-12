@@ -129,3 +129,7 @@
 		};
 	};
 };
+
+&cpu0 {
+	cpu0-supply = <&rk808_dcdc1_reg>;
+};

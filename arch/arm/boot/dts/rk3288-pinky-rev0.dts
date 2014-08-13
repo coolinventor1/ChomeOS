@@ -88,8 +88,7 @@
 };
 
 &sdmmc {
-        /* This is 1 because we get errors with width 4 at 25Mhz */
-	bus-width = <1>;
+	bus-width = <4>;
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
 	card-detect-delay = <200>;

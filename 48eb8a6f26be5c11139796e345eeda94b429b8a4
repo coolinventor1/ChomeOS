@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56166fdd_12d0fcde",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-13T00:36:47Z",
+      "side": 1,
+      "message": "why add this function? It doesn\u0027t seem related or needed.",
+      "revId": "48eb8a6f26be5c11139796e345eeda94b429b8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -917,9 +917,13 @@ found:
 	pipe_config->pipe_bpp = bpp;
 	pipe_config->port_clock = drm_dp_bw_code_to_link_rate(intel_dp->link_bw);
 
-	DRM_DEBUG_KMS("DP link bw %02x lane count %d clock %d bpp %d\n",
-		      intel_dp->link_bw, intel_dp->lane_count,
-		      pipe_config->port_clock, bpp);
+	if (intel_dp->lane_count < max_lane_count)
+		pr_warn("DPout: lane_count %d < %d max_lane_count\n",
+			intel_dp->lane_count, max_lane_count);
+
+	DRM_INFO("DP link bw %02x lane count %d clock %d bpp %d\n",
+		 intel_dp->link_bw, intel_dp->lane_count,
+		 pipe_config->port_clock, bpp);
 	DRM_DEBUG_KMS("DP link bw required %i available %i\n",
 		      mode_rate, link_avail);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766ff376_1261ed15",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T23:55:26Z",
+      "side": 1,
+      "message": "Add mmc2 and mmc3 aliases?",
+      "revId": "e86bcf718f6bf5ccb600dac5c2226776f5c98898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

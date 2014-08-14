@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b64deb11_a1fe8812",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:11:15Z",
+      "side": 1,
+      "message": "Why? Also, sysfs has a rule of \"one value per attribute\", why do we not follow it here?",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6540bb2_c3bdd6c4",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:11:15Z",
+      "side": 1,
+      "message": "Why do we need a dedicated work queue in the worlds of CMWQ? Why not use system_highpri_wq?",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6540bb2_a3a53aa1",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:11:15Z",
+      "side": 1,
+      "message": "This is racy. Notifier may end up scheduling work on a work queue that you just destroyed. Unregister must happen first.",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_019dfce3",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:11:15Z",
+      "side": 1,
+      "message": "Why isn\u0027t there exit function? One can still unbind the device through sysfs...",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

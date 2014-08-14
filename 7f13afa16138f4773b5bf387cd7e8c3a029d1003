@@ -22,6 +22,30 @@
       "revId": "7f13afa16138f4773b5bf387cd7e8c3a029d1003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d657bfb2_c75e4024",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:29:18Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed that it is coming from upstream. I guess we\u0027ll have to take it as is then.",
+      "parentUuid": "d657bfb2_c4e07e5d",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 42
+      },
+      "revId": "7f13afa16138f4773b5bf387cd7e8c3a029d1003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5664af99_0eb54fce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-08-14T16:13:45Z",
+      "side": 1,
+      "message": "s/UPSTREAM/FROMLIST",
+      "revId": "203358e73d891a6698fad70b30c716571fa535e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -29,8 +29,110 @@ static inline struct cros_ec_device *to_ec_dev(struct device *dev)
 	return i2c_get_clientdata(client);
 }
 
-static int cros_ec_cmd_xfer_i2c(struct cros_ec_device *ec_dev,
-				struct cros_ec_command *msg)
+static int cros_ec_cmd_xfer_i2c_v3(struct cros_ec_device *ec_dev,
+				   struct cros_ec_command *msg)
+{
+	struct i2c_client *client = ec_dev->priv;
+	int ret = -ENOMEM;
+	int i;
+	int packet_len;
+	u8 *out_buf = NULL;
+	u8 *in_buf = NULL;
+	u8 sum;
+	struct i2c_msg i2c_msg[2];
+	struct ec_host_request ec_request;
+	struct ec_host_response *ec_response;
+
+	i2c_msg[0].addr = client->addr;
+	i2c_msg[0].flags = 0;
+	i2c_msg[1].addr = client->addr;
+	i2c_msg[1].flags = I2C_M_RD;
+
+	/*
+	 * allocate larger packet (one byte for checksum, one byte for
+	 * length, and one for result code)
+	 */
+	packet_len = msg->insize + sizeof(ec_response) + 2;
+	in_buf = kzalloc(packet_len, GFP_KERNEL);
+	if (!in_buf)
+		goto done;
+	i2c_msg[1].len = packet_len;
+	i2c_msg[1].buf = (char *) in_buf;
+
+	/*
+	 * allocate larger packet (one byte for checksum, one for
+	 * command code, one for length, and one for command version)
+	 */
+
+	ec_request.struct_version = EC_HOST_REQUEST_VERSION;
+	ec_request.command = msg->command;
+	ec_request.command_version = msg->version;
+	ec_request.reserved = 0;
+	ec_request.data_len = msg->outsize;
+	ec_request.checksum = 0;
+
+	sum = 0;
+	for (i = 0; i < sizeof(ec_request); i++)
+		sum += ((u8 *) &ec_request)[i];
+	for (i = 0; i < msg->outsize; i++)
+		sum += msg->outdata[i];
+	ec_request.checksum = -sum;
+
+	packet_len = msg->outsize + 1 + sizeof(ec_request);
+	out_buf = kzalloc(packet_len, GFP_KERNEL);
+	if (!out_buf)
+		goto done;
+	i2c_msg[0].len = packet_len;
+	i2c_msg[0].buf = (char *) out_buf;
+
+	out_buf[0] = EC_COMMAND_PROTOCOL_3;
+	for (i = 0; i < sizeof(ec_request); i++)
+		out_buf[i + 1] = ((u8 *) &ec_request)[i];
+	for (i = 0; i < msg->outsize; i++)
+		out_buf[i + 1 + sizeof(ec_request)] = msg->outdata[i];
+
+	/* send command to EC and read answer */
+	ret = i2c_transfer(client->adapter, i2c_msg, 2);
+	if (ret < 0) {
+		dev_err(ec_dev->dev, "i2c transfer failed: %d\n", ret);
+		goto done;
+	} else if (ret != 2) {
+		dev_err(ec_dev->dev, "failed to get response: %d\n", ret);
+		ret = -EIO;
+		goto done;
+	}
+
+	/* check response error code */
+	/* FIXME: do check sum */
+	ec_response = (struct ec_host_response *) &i2c_msg[1].buf[2];
+	msg->result = ec_response->result;
+
+	switch (msg->result) {
+	case EC_RES_SUCCESS:
+		break;
+	case EC_RES_IN_PROGRESS:
+		ret = -EAGAIN;
+		dev_dbg(ec_dev->dev, "command 0x%02x in progress\n",
+			msg->command);
+		goto done;
+	default:
+		dev_dbg(ec_dev->dev, "command 0x%02x returned %d\n",
+			msg->command, msg->result);
+	}
+
+	/* copy response packet payload and compute checksum */
+	for (i = 0; i < ec_response->data_len; i++)
+		msg->indata[i] = in_buf[i + sizeof(ec_response) + 2];
+	ret = ec_response->data_len;
+
+done:
+	kfree(in_buf);
+	kfree(out_buf);
+	return ret;
+}
+
+static int cros_ec_cmd_xfer_i2c_v2(struct cros_ec_device *ec_dev,
+				   struct cros_ec_command *msg)
 {
 	struct i2c_client *client = ec_dev->priv;
 	int ret = -ENOMEM;
@@ -126,6 +228,28 @@ static int cros_ec_cmd_xfer_i2c(struct cros_ec_device *ec_dev,
 	kfree(out_buf);
 	return ret;
 }
+
+static int cros_ec_cmd_xfer_i2c(struct cros_ec_device *ec_dev,
+				struct cros_ec_command *msg)
+{
+	static int version = -1;
+	if (version == -1) {
+		/* FIXME: check ec version */
+#ifdef CONFIG_ARM64
+		version = 3;
+#else
+		version = 2;
+#endif
+	}
+	switch (version) {
+	case 2:
+		return cros_ec_cmd_xfer_i2c_v2(ec_dev, msg);
+	case 3:
+		return cros_ec_cmd_xfer_i2c_v3(ec_dev, msg);
+	}
+	return -1;
+}
+
 
 static int cros_ec_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *dev_id)

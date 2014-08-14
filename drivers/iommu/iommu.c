@@ -1008,6 +1008,8 @@ int iommu_map(struct iommu_domain *domain, unsigned long iova,
 	size_t orig_size = size;
 	int ret = 0;
 
+	pr_err("%s %d\n", __FILE__, __LINE__);
+
 	if (unlikely(domain->ops->unmap == NULL ||
 		     domain->ops->pgsize_bitmap == 0UL))
 		return -ENODEV;
@@ -1237,10 +1239,11 @@ static int of_iommu_attach(struct device *dev)
 		list_for_each_entry(iommu, &iommus, list) {
 			if (iommu->dev->of_node == iter.out_args.np) {
 				err = iommu->ops->attach(iommu, dev);
-				if (err < 0) {
+				if (err >= 0) {
+					dev_info(dev, "attached to iommu %s\n",
+						 dev_name(iommu->dev));
+					found = true;
 				}
-
-				found = true;
 			}
 		}
 

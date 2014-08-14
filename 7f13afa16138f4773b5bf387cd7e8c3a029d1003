@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d657bfb2_c4e07e5d",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:21:18Z",
+      "side": 1,
+      "message": "Why are these changes needed? They seem to be unrelated to the patch description. The only thing that is relevant is replacement of manual creation of sysfs groups with call to hwmon_device_register_with_groups().\n\nMoreover, I believe we should be using bus-appropriate accessors. The fact that i2c_get_clientdata() is a wrapper around dev_get_drvdata() I consider to be an implementation detail.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 42
+      },
+      "revId": "7f13afa16138f4773b5bf387cd7e8c3a029d1003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

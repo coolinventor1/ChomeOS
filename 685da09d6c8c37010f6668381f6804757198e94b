@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6540bb2_176b242a",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-14T21:12:43Z",
+      "side": 1,
+      "message": "here too you\u0027re dragging a bit from another patch. I would just keep the old way of using intel_dp-\u003elink_configuration",
+      "revId": "685da09d6c8c37010f6668381f6804757198e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

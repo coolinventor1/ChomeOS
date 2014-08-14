@@ -1,0 +1,25 @@
+config TEGRA_MC
+        bool "Tegra Memory Controller Support"
+        default ARCH_TEGRA
+	depends on ARCH_TEGRA
+	select IOMMU_API
+        ---help---
+          Say Y here if you want to compile device drivers for the Memory
+          Controller on Tegra into the kernel.
+
+
+if TEGRA_MC
+
+config TEGRA_3x_MC
+	def_bool ARCH_TEGRA_3x_SOC
+
+config TEGRA_114_MC
+	def_bool ARCH_TEGRA_114_SOC
+
+config TEGRA_124_MC
+	def_bool ARCH_TEGRA_124_SOC
+
+config TEGRA_132_MC
+	def_bool ARCH_TEGRA_132_SOC
+
+endif

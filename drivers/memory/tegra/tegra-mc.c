@@ -746,6 +746,7 @@ static struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 	smmu_writel(smmu, SMMU_CONFIG_ENABLE, SMMU_CONFIG);
 	smmu_flush(smmu);
 
+#if 0
 	if (1) {
 		static const struct of_device_id ahb_match[] = {
 			{ .compatible = "nvidia,tegra30-ahb", },
@@ -758,6 +759,7 @@ static struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 			tegra_ahb_enable_smmu(ahb);
 		}
 	}
+#endif
 
 	err = iommu_add(&smmu->iommu);
 	if (err < 0)

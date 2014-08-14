@@ -50,4 +50,6 @@ config TEGRA30_MC
 	  analysis, especially for IOMMU/SMMU(System Memory Management
 	  Unit) module.
 
+source "drivers/memory/tegra/Kconfig"
+
 endif

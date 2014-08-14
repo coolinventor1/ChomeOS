@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6540bb2_a32d3a18",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:25:46Z",
+      "side": 1,
+      "message": "I think a BUG_ON(groups \u003e ARRAY_SIZE(data-\u003egroups)) here wold be helpful in case someone would try to add more groups and forget to update main structure.",
+      "revId": "e2df3b93c2b406f72bacee6396970fabc75ca5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_fc5d1325",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-14T17:25:46Z",
+      "side": 1,
+      "message": "Could not this attribute be pulled into an unnamed group as well?",
+      "revId": "e2df3b93c2b406f72bacee6396970fabc75ca5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

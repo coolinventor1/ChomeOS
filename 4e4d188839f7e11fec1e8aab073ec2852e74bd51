@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7680d379_2427bc18",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T21:05:58Z",
+      "side": 1,
+      "message": "I am not sure I follow the argument of driver vs thermal framework. Currently you are attaching to \"platform framework\", in the future you will be attaching to \"thermal framework\". The latter is better IMO because you have a device that exports several thermal zone devices and you are providing history readings for them. The history is separate and is per-device, the same with coefficients. As it stands you may have similar issues when trying to get this driver upstream.\n\nBy the way, if history reading is useful, should it be moved into thermal_zone_device framework?",
+      "parentUuid": "56b74f4c_9047f435",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_887a3792",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Yes, we had consider to use this to read the \"coeffs\", but these values are singed values, it is also difficult to use existing of_property_xx functions to read them directly.",
       "parentUuid": "56d02f88_887a3792",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7680d379_c498d029",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T21:05:58Z",
+      "side": 1,
+      "message": "Maybe this means that we need to add signed variants of of_property_read_xx accessors?",
+      "parentUuid": "d615fff4_5491ec8c",
       "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

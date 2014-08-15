@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6712354_369bb998",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T03:56:35Z",
+      "side": 1,
+      "message": "It is safe, it will not cause any problems on the driver or system, it is just that ntemp or hist[] may be changed by other routine, so this function may not show the exactly temp values at that moment. This function is used to show the history temp in the sysfs, so that the developer can check it.\n\nWe have 20 history temperatures, it\u0027s not good to use \"one value per attribute\", and it\u0027s just for developer to check it, so we think it should be shown in one attribut.",
+      "parentUuid": "b64deb11_a1fe8812",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6540bb2_c3bdd6c4",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-14T17:11:15Z",
       "side": 1,
       "message": "Why do we need a dedicated work queue in the worlds of CMWQ? Why not use system_highpri_wq?",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6712354_96d94d41",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T03:56:35Z",
+      "side": 1,
+      "message": "Ok, I will change to use system_highpri_wq .\n\nBTW, the system_highpri_wq didn\u0027t be declared in workqueue.h, we need to cherry-pick the fix from mail line.",
+      "parentUuid": "b6540bb2_c3bdd6c4",
       "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d67edf24_80a90613",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T03:56:35Z",
+      "side": 1,
+      "message": "yes, I will fix it.",
+      "parentUuid": "b6540bb2_a3a53aa1",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64deb11_019dfce3",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-08-14T17:11:15Z",
       "side": 1,
       "message": "Why isn\u0027t there exit function? One can still unbind the device through sysfs...",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6712354_f619b16c",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T03:56:35Z",
+      "side": 1,
+      "message": "It should use module_platform_driver(therm_est_driver) instead.\nI will change it.",
+      "parentUuid": "b64deb11_019dfce3",
       "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

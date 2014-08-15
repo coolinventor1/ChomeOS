@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7680d379_81307a1f",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done.  I used vcc_18 directly for vcc8-supply.  I hope that\u0027s what you mean.\n\nDon\u0027t we also want to specify supplies for some of the other inputs to be specified, or were you thinking those could be done later?",
+      "parentUuid": "76b2935d_d4d2123e",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a1570c_51bf56e5",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "dcdc1 emits the vdd_cpu supply",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7669b3a1_399e0f88",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_51bf56e5",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3663bbc5_77989099",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9633877e_6580a0eb",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76b2935d_b475cea6",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vdd_gpu:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3663bbc5_9719a46e",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b2935d_b475cea6",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3663bbc5_b71ea851",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d02f88_cb28a971",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a1570c_b1acbabe",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vcc_io:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3663bbc5_d7231c94",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_b1acbabe",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "3663bbc5_f7282071",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d02f88_2b2ea57a",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a1570c_f1a642dc",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vcc_tp:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7669b3a1_192eab7a",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_f1a642dc",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3663bbc5_172e747a",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_31a1eac3",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76b2935d_d484d251",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -166,6 +328,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vcc18_lcd",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b695ebbe_fbfe4f44",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b2935d_d484d251",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "b695ebbe_1be4dbb1",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_119e6e87",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_6b389dbe",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -200,6 +398,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vdd10_lcd",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b695ebbe_3be197a2",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d02f88_6b389dbe",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "3663bbc5_5738ecbd",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_719b7297",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_4b35d9c4",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -234,6 +468,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vcca_codec",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7669b3a1_392b6f6b",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d02f88_4b35d9c4",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "b695ebbe_5bee6391",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_5198f698",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a1570c_b1195a6e",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -268,6 +538,24 @@
       "writtenOn": "2014-08-15T16:04:08Z",
       "side": 1,
       "message": "vcc_lcd",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3663bbc5_372b786b",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-15T20:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1570c_b1195a6e",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

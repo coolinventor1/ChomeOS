@@ -19,9 +19,7 @@
 
 #include <soc/tegra/ahb.h>
 
-#ifndef CONFIG_ARM64
 #include <asm/dma-iommu.h>
-#endif
 
 #include "tegra-mc.h"
 
@@ -90,9 +88,7 @@ struct tegra_smmu_group {
 	const struct of_device_id *matches;
 	unsigned int asid;
 
-#ifndef CONFIG_ARM64
 	struct dma_iommu_mapping *mapping;
-#endif
 	struct list_head masters;
 };
 
@@ -622,7 +618,7 @@ static int tegra_smmu_attach(struct iommu *iommu, struct device *dev)
 #ifndef CONFIG_ARM64
 	return arm_iommu_attach_device(dev, group->mapping);
 #else
-	return 0;
+	return arm64_iommu_attach_device(dev, group->mapping);
 #endif
 }
 
@@ -717,6 +713,14 @@ static struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 
 #ifndef CONFIG_ARM64
 		group->mapping = arm_iommu_create_mapping(&platform_bus_type,
+							  0, SZ_2G);
+		if (IS_ERR(group->mapping)) {
+			dev_err(dev, "failed to create mapping for group %s: %ld\n",
+				group->name, PTR_ERR(group->mapping));
+			return ERR_CAST(group->mapping);
+		}
+#else
+		group->mapping = arm64_iommu_create_mapping(&platform_bus_type,
 							  0, SZ_2G);
 		if (IS_ERR(group->mapping)) {
 			dev_err(dev, "failed to create mapping for group %s: %ld\n",

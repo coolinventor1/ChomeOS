@@ -16,6 +16,24 @@
       "revId": "685da09d6c8c37010f6668381f6804757198e94b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6c683d8_a848d376",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-08-15T16:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6540bb2_176b242a",
+      "revId": "685da09d6c8c37010f6668381f6804757198e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

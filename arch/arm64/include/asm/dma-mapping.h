@@ -66,7 +66,10 @@ static inline int dma_mapping_error(struct device *dev, dma_addr_t dev_addr)
 {
 	struct dma_map_ops *ops = get_dma_ops(dev);
 	debug_dma_mapping_error(dev, dev_addr);
-	return ops->mapping_error(dev, dev_addr);
+	if (ops->mapping_error)
+		return ops->mapping_error(dev, dev_addr);
+	else
+		return dev_addr == DMA_ERROR_CODE;
 }
 
 static inline int dma_supported(struct device *dev, u64 mask)

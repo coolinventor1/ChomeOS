@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "760d33e9_19b84bc6",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T05:50:19Z",
+      "side": 1,
+      "message": "It may show inconsistent data, which to me is a problem.\n\nAlso, I can agree with not exporting 20 history readings into 20 attributes, that is fine, but you are collapsing data from N thermal zone devices into one attribute. Why temps and coeff attributes are not attached to individual thermal_zone_devices?\n\nIf this is purely debugging aid then maybe debugfs is what you should use, instead of sysfs.",
+      "parentUuid": "f6712354_369bb998",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d02f88_887a3792",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T05:50:19Z",
+      "side": 1,
+      "message": "I think you should use of_property_read_u32_array instead of open-coding parsing of the coefficient string.",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6540bb2_c3bdd6c4",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1

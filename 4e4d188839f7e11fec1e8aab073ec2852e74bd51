@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "56b74f4c_9047f435",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T06:56:42Z",
+      "side": 1,
+      "message": "Ok, so I will try to add lock for them.\nThis history values are custom values for this driver, it\u0027s not for thermal framework, we should not attached to individual thermal_zone_devices.\nThis function is used to read temp history, user can read them in running time, it\u0027s better to attach with the driver in sysfs.",
+      "parentUuid": "760d33e9_19b84bc6",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_887a3792",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2014-08-15T05:50:19Z",
       "side": 1,
       "message": "I think you should use of_property_read_u32_array instead of open-coding parsing of the coefficient string.",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d615fff4_5491ec8c",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T06:56:42Z",
+      "side": 1,
+      "message": "Yes, we had consider to use this to read the \"coeffs\", but these values are singed values, it is also difficult to use existing of_property_xx functions to read them directly.",
+      "parentUuid": "56d02f88_887a3792",
       "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

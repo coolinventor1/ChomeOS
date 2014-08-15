@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "76b2935d_d4d2123e",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc8-supply \u003d \u003c\u0026vcc_wlin\u003e;\nvcc9-supply \u003d \u003c\u0026vcc_io\u003e;\nvcc10-supply \u003d \u003c\u0026vcc_io\u003e;\nvcc12-supply \u003d \u003c\u0026vcc_io\u003e;\nvddio-supply \u003d \u003c\u0026vccio_pmu\u003e;\n\nnot sure if vcc_wlin might needs a fixed regulator ... or could use vcc_18 directly instead. See pages bottom of 33 and 34 for vcc_18 -\u003e vcc_wlin .\n\nAnd of course someone would need to add supply handling to the rk808 driver ... similar to what the tps65910 driver does. [used in most rk3066 devices].",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_51bf56e5",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "dcdc1 emits the vdd_cpu supply",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9633877e_6580a0eb",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 3
@@ -13,6 +47,227 @@
       "writtenOn": "2014-08-12T16:08:13Z",
       "side": 1,
       "message": "According to \u003chttps://chromium-review.googlesource.com/#/c/211862/\u003e the minimum here should be 850000.\n\nI see a change in github where Kever changed the range to 750000 to 1250000.  Should update this CL.",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b2935d_b475cea6",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vdd_gpu:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d02f88_cb28a971",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_ddr:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_b1acbabe",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_io:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d02f88_2b2ea57a",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vccio_pmu:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_f1a642dc",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_tp:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_31a1eac3",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vdd_10:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b2935d_d484d251",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc18_lcd",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_119e6e87",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vccio_sd:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d02f88_6b389dbe",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vdd10_lcd",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_719b7297",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_18",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d02f88_4b35d9c4",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcca_codec",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_5198f698",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_wl:",
+      "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_b1195a6e",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-15T16:04:08Z",
+      "side": 1,
+      "message": "vcc_lcd",
       "revId": "700a2c5ad608d09c57e52606bc79e03326b576c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

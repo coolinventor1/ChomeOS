@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3631fbd1_a763cae5",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-16T04:42:40Z",
+      "side": 1,
+      "message": "I changed this to 1kHz for the backlight PWM\u003e  That seemed more reasonable to me.  If you really need the higher freq for your panel I will change it back.\n\nAlso note the use of INVERTED here.  Please double-check this is right.  I needed it to make things work properly.",
+      "revId": "770ee38ac0c0a567a29c6c46e04ec9d3a5b16ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

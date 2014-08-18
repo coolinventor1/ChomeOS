@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7637f3c3_52380abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-18T15:10:49Z",
+      "side": 1,
+      "message": "git hash?  Signed-off-by?",
+      "revId": "75de9cdbc6c0ed1885cf3d84024bd395c8395ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

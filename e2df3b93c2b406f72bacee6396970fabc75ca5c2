@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3631fbd1_eddf619b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-18T07:49:56Z",
+      "side": 1,
+      "message": "Signed-off-by?",
+      "revId": "e2df3b93c2b406f72bacee6396970fabc75ca5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6540bb2_a32d3a18",
         "filename": "drivers/hwmon/lm90.c",
         "patchSetId": 1

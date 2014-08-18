@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "d61fbf43_c70c40a2",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-18T10:58:24Z",
+      "side": 1,
+      "message": "As you said, it\u0027s per-device, it\u0027s just useful for this driver, but not for other thermal devices. So I think we should not add it into the thermal_zone_device framework, and I think the thermal maintainer will not approve it.",
+      "parentUuid": "7680d379_2427bc18",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_887a3792",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Maybe this means that we need to add signed variants of of_property_read_xx accessors?",
       "parentUuid": "d615fff4_5491ec8c",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b61c0b53_664e304d",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-18T10:58:24Z",
+      "side": 1,
+      "message": "yes, I will consider to add a set of of_property_read_s32_xx() to handle it.\nAnd for now, we can just use this.",
+      "parentUuid": "7680d379_c498d029",
       "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

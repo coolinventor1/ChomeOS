@@ -17,3 +17,13 @@ config TEGRA_124_DVFS
 	  specific initialization code to be invoked by probe function
 	  defined in generic Tegra DVFS driver, so while enabled it
 	  needs the config TEGRA_DVFS to be enabled as well.
+
+config TEGRA_132_DVFS
+	bool "Tegra132 DVFS support"
+	depends on ARCH_TEGRA_132_SOC
+	select TEGRA_DVFS
+	help
+	  This enable Tegra132 DVFS functionality, it implements SoC
+	  specific initialization code to be invoked by probe function
+	  defined in generic Tegra DVFS driver, so while enabled it
+	  needs the config TEGRA_DVFS to be enabled as well.

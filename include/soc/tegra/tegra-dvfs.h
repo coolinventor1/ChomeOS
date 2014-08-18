@@ -229,4 +229,11 @@ static inline int tegra124_init_dvfs(void)
 { return -EINVAL; }
 #endif
 
+#ifdef CONFIG_TEGRA_132_DVFS
+int tegra132_init_dvfs(void);
+#else
+static inline int tegra132_init_dvfs(void)
+{ return -EINVAL; }
+#endif
+
 #endif

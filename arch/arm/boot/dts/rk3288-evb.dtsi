@@ -30,6 +30,7 @@
 		reg = <0x0 0x80000000>;
 	};
 
+/*
 	backlight {
 		compatible = "pwm-backlight";
 		pwms = <&pwm0 0 25000>;
@@ -37,6 +38,7 @@
 		default-brightness-level = <128>;
 		enable-gpios = <&gpio7 0 GPIO_ACTIVE_HIGH>;
 	};
+*/
 
 	regulators {
 		compatible = "simple-bus";
@@ -57,18 +59,18 @@
 	};
 
 	/* for lvds */
-/*
 	panel: panel {
 		compatible = "panel,b101ew05", "simple-panel";
 		enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
 	};
-*/
 
 	/* for 1536x2048 edp */
+/*
 	panel: panel {
 		compatible ="panel,lp097qx1","simple-panel";
 		status = "okay";
 	};
+*/
 
 	gpio-keys {
             compatible = "gpio-keys";

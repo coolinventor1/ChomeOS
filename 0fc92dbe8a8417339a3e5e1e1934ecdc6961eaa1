@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3344ad56_b8b85d5d",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra124-flowctrl.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-19T18:04:22Z",
+      "side": 1,
+      "message": "Wrong number of cells.",
+      "revId": "0fc92dbe8a8417339a3e5e1e1934ecdc6961eaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

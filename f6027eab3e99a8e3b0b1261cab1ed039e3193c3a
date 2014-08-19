@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d33271f0_ef3dfdd7",
+        "filename": "drivers/mmc/host/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-19T23:45:41Z",
+      "side": 1,
+      "message": "Upstream I asked that we remove the \u0026\u0026 OF now that it\u0027s not needed.  We can always land and fixup if need be.",
+      "revId": "f6027eab3e99a8e3b0b1261cab1ed039e3193c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3344ad56_18cac9e6",
+        "filename": "arch/arm/boot/dts/tegra124.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-19T18:17:05Z",
+      "side": 1,
+      "message": "Wrong number of cells and incorrect address.",
+      "revId": "b8b4e0f05fb8d19a8ac6a0947729452f095d3cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

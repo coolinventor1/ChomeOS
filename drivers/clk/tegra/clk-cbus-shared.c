@@ -20,7 +20,7 @@
 #include <linux/err.h>
 #include <linux/clk-provider.h>
 #include <linux/clk.h>
-#include <linux/tegra-soc.h>
+//XXX: #include <linux/tegra-soc.h>
 //XXX: #include <linux/tegra-dvfs.h>
 
 #include "clk.h"

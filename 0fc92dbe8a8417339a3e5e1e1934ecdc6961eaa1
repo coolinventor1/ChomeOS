@@ -16,6 +16,24 @@
       "revId": "0fc92dbe8a8417339a3e5e1e1934ecdc6961eaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b61c0b53_4c087390",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra124-flowctrl.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-20T05:55:43Z",
+      "side": 1,
+      "message": "Oh. I just realize this is K3.14 not ToT main line which has different address-cells and size-cells setting. Will fix this. Thanks for reminding.",
+      "parentUuid": "3344ad56_b8b85d5d",
+      "revId": "0fc92dbe8a8417339a3e5e1e1934ecdc6961eaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

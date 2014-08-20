@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "93e71994_177046a4",
+        "filename": "drivers/soc/tegra/flowctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-20T02:25:25Z",
+      "side": 1,
+      "message": "Yes, I totally agree with this and noticed that ARM64 kernel has an approach for this. And ARM32 kernel also works for this approach. But the DT needs to change. I can change in the way. Let me know your comment and suggestion. Thanks.\n\nARM64:\nstatic int __init arm64_device_init(void)\n{\n        of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);\n        return 0;\n}\narch_initcall_sync(arm64_device_init);\n\nARM32:\nstatic int __init customize_machine(void)\n{\n        /*   \n         * customizes platform devices, or adds new ones\n         * On DT based machines, we fall back to populating the\n         * machine from the device tree, if no callback is provided,\n         * otherwise we would always need an init_machine callback.\n         */\n        if (machine_desc-\u003einit_machine)\n                machine_desc-\u003einit_machine();\n#ifdef CONFIG_OF\n        else \n                of_platform_populate(NULL, of_default_bus_match_table,\n                                        NULL, NULL);\n#endif\n        return 0;\n}\narch_initcall(customize_machine);\n\nThe DT would be something like below.\n{\n   ...\n   soc {\n       compatible\u003d\"simple-bus\";\n       flow-ctrl@xxxx {\n            ...\n       };\n      \n   }\n   ...\n}",
+      "parentUuid": "f325b5a9_f6a156c4",
+      "revId": "7ccb7afd6c450764122813b837434cd09f1fe658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d33271f0_af337527",
         "filename": "include/soc/tegra/flowctrl.h",
         "patchSetId": 1

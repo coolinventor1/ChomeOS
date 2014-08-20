@@ -175,3 +175,15 @@
 	dr_mode = "host";
 	status = "okay";
 };
+
+&edp {
+	status = "okay";
+};
+
+&vopb {
+	status = "okay";
+};
+
+&vopl {
+	status = "okay";
+};

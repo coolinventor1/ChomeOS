@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "b61c0b53_2c889798",
+        "filename": "drivers/soc/tegra/flowctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-20T06:50:58Z",
+      "side": 1,
+      "message": "Finally, I still need this in early_initcall for SMP. And I will add another fix for your concern.",
+      "parentUuid": "f325b5a9_f6a156c4",
+      "revId": "7ccb7afd6c450764122813b837434cd09f1fe658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d33271f0_af337527",
         "filename": "include/soc/tegra/flowctrl.h",
         "patchSetId": 1

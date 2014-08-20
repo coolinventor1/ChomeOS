@@ -14,6 +14,7 @@
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
+ *
  */
 
 #ifndef __LINUX_REGULATOR_rk808_H
@@ -28,24 +29,22 @@
 
 #define RK808_DCDC1	0 /* (0+RK808_START) */
 #define RK808_LDO1	4 /* (4+RK808_START) */
-#define RK808_NUM_REGULATORS   14
+#define rk808_NUM_REGULATORS	14
 
-enum rk808_reg {
-	RK808_ID_DCDC1,
-	RK808_ID_DCDC2,
-	RK808_ID_DCDC3,
-	RK808_ID_DCDC4,
-	RK808_ID_LDO1,
-	RK808_ID_LDO2,
-	RK808_ID_LDO3,
-	RK808_ID_LDO4,
-	RK808_ID_LDO5,
-	RK808_ID_LDO6,
-	RK808_ID_LDO7,
-	RK808_ID_LDO8,
-	RK808_ID_SWITCH1,
-	RK808_ID_SWITCH2,
-};
+#define RK808_ID_DCDC1	0
+#define RK808_ID_DCDC2	1
+#define RK808_ID_DCDC3	2
+#define RK808_ID_DCDC4	3
+#define RK808_ID_LDO1	4
+#define RK808_ID_LDO2	5
+#define RK808_ID_LDO3	6
+#define RK808_ID_LDO4	7
+#define RK808_ID_LDO5	8
+#define RK808_ID_LDO6	9
+#define RK808_ID_LDO7	10
+#define RK808_ID_LDO8	11
+#define RK808_ID_SWITCH1	12
+#define RK808_ID_SWITCH2	13
 
 #define RK808_SECONDS_REG	0x00
 #define RK808_MINUTES_REG	0x01
@@ -152,17 +151,16 @@ enum rk808_reg {
 
 #define BUCK_ILMIN_MASK		(7 << 0)
 #define BOOST_ILMIN_MASK	(7 << 0)
-#define BUCK1_RATE_MASK		(3 << 3)
-#define BUCK2_RATE_MASK		(3 << 3)
+#define BUCK1_RATE_MASK		(3<<3)
+#define BUCK2_RATE_MASK		(3<<3)
 #define MASK_ALL	0xff
 #define MASK_NONE	0
 
 #define SWITCH2_EN	BIT(6)
 #define SWITCH1_EN	BIT(5)
-#define DEV_OFF_RST	BIT(3)
 
 #define VB_LO_ACT		BIT(4)
-#define VB_LO_SEL_3500MV	(7 << 0)
+#define VB_LO_SEL_3500MV	(7<<0)
 
 #define VOUT_LO_INT	BIT(0)
 #define CLK32KOUT2_EN	BIT(0)
@@ -190,16 +188,20 @@ enum {
 };
 
 struct rk808_board {
+	int irq;
+	int irq_base;
 	int wakeup;
 	bool pm_off;
-	struct regulator_init_data *rk808_init_data[RK808_NUM_REGULATORS];
-	struct device_node *of_node[RK808_NUM_REGULATORS];
+	struct regulator_init_data *rk808_init_data[rk808_NUM_REGULATORS];
+	struct device_node *of_node[rk808_NUM_REGULATORS];
+	int pmic_sleep_gpio;
 	unsigned int dcdc_slp_voltage[3]; /* buckx_voltage in uV */
 	unsigned int ldo_slp_voltage[7];
 };
 
 struct rk808 {
 	struct rk808_board *pdata;
+	struct device *dev;
 	struct i2c_client *i2c;
 	int num_regulators;
 	struct regulator_dev **rdev;
@@ -208,4 +210,10 @@ struct rk808 {
 	unsigned int dcdc_slp_voltage[3]; /* buckx_voltage in uV */
 	unsigned int ldo_slp_voltage[7];
 };
-#endif /* __LINUX_REGULATOR_rk808_H */
+
+static const struct regmap_config rk808_regmap_config = {
+	.reg_bits = 8,
+	.val_bits = 8,
+	.max_register = RK808_IO_POL_REG,
+};
+#endif

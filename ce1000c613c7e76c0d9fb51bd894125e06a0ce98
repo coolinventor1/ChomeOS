@@ -39,6 +39,41 @@
       "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7315452e_cd4da954",
+        "filename": "drivers/soc/tegra/pm-tegra132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-20T16:23:43Z",
+      "side": 1,
+      "message": "I think he\u0027s just relying on the page rounding. Indeed should be changed to sizeof(u32).",
+      "parentUuid": "736385f2_092ba907",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7315452e_ad4a7538",
+        "filename": "drivers/soc/tegra/tegra132-trampoline.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-20T16:23:43Z",
+      "side": 1,
+      "message": "Where in the patch series do we save the secondary cpu start address to this register?",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

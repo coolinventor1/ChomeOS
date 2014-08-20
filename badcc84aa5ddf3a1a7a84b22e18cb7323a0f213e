@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b32fbd8b_71eb30ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-20T16:24:26Z",
+      "side": 1,
+      "message": "Should have been FROMLIST:",
+      "revId": "badcc84aa5ddf3a1a7a84b22e18cb7323a0f213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b32fbd8b_51f034b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-20T16:24:26Z",
+      "side": 1,
+      "message": "My patch didn\u0027t apply cleanly.  Should have included Conflicts.",
+      "revId": "badcc84aa5ddf3a1a7a84b22e18cb7323a0f213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d33271f0_86977ef6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-20T16:24:26Z",
+      "side": 1,
+      "message": "Should have preserved my Signed-off-by and added your own.  I don\u0027t see mine.\n\nShould have included reference to patchwork like \u003chttps://chromium-review.googlesource.com/#/c/212771/\u003e did.",
+      "revId": "badcc84aa5ddf3a1a7a84b22e18cb7323a0f213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

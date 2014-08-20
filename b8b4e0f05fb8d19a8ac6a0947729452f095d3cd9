@@ -16,6 +16,24 @@
       "revId": "b8b4e0f05fb8d19a8ac6a0947729452f095d3cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d61fbf43_138056ea",
+        "filename": "arch/arm/boot/dts/tegra124.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-20T05:58:29Z",
+      "side": 1,
+      "message": "Incorrect addr?",
+      "parentUuid": "3344ad56_18cac9e6",
+      "revId": "b8b4e0f05fb8d19a8ac6a0947729452f095d3cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

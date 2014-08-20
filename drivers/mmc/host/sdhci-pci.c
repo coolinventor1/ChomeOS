@@ -103,28 +103,6 @@ static const struct sdhci_pci_fixes sdhci_cafe = {
 			  SDHCI_QUIRK_BROKEN_TIMEOUT_VAL,
 };
 
-#define BRCM_SDHCI_QUIRKS ( \
-	SDHCI_QUIRK_32BIT_DMA_ADDR | \
-	SDHCI_QUIRK_32BIT_DMA_SIZE | \
-	SDHCI_QUIRK_32BIT_ADMA_SIZE | \
-	SDHCI_QUIRK_BROKEN_TIMEOUT_VAL | \
-	SDHCI_QUIRK_MULTIBLOCK_READ_ACMD12 | \
-	0)
-#define BRCM_SDHCI_QUIRKS2 ( \
-	SDHCI_QUIRK2_BROADCOM_REGISTERS | \
-	0)
-
-static const struct sdhci_pci_fixes sdhci_brcm = {
-	.quirks		= BRCM_SDHCI_QUIRKS,
-	.quirks2	= BRCM_SDHCI_QUIRKS2,
-};
-
-static const struct sdhci_pci_fixes sdhci_nouhs_brcm = {
-	.quirks		= BRCM_SDHCI_QUIRKS | SDHCI_QUIRK_DELAY_AFTER_POWER |
-				SDHCI_QUIRK_BROKEN_ADMA,
-	.quirks2	= BRCM_SDHCI_QUIRKS2 | SDHCI_QUIRK2_BROKEN_UHS,
-};
-
 static int mrst_hc_probe_slot(struct sdhci_pci_slot *slot)
 {
 	slot->host->mmc->caps |= MMC_CAP_8_BIT_DATA;
@@ -632,6 +610,18 @@ static const struct sdhci_pci_fixes sdhci_via = {
 	.probe		= via_probe,
 };
 
+static int rtsx_probe_slot(struct sdhci_pci_slot *slot)
+{
+	slot->host->mmc->caps2 |= MMC_CAP2_HS200;
+	return 0;
+}
+
+static const struct sdhci_pci_fixes sdhci_rtsx = {
+	.quirks2	= SDHCI_QUIRK2_PRESET_VALUE_BROKEN |
+			SDHCI_QUIRK2_BROKEN_DDR50,
+	.probe_slot	= rtsx_probe_slot,
+};
+
 static const struct pci_device_id pci_ids[] = {
 	{
 		.vendor		= PCI_VENDOR_ID_RICOH,
@@ -751,6 +741,14 @@ static const struct pci_device_id pci_ids[] = {
 		.subvendor	= PCI_ANY_ID,
 		.subdevice	= PCI_ANY_ID,
 		.driver_data	= (kernel_ulong_t)&sdhci_via,
+	},
+
+	{
+		.vendor		= PCI_VENDOR_ID_REALTEK,
+		.device		= 0x5250,
+		.subvendor	= PCI_ANY_ID,
+		.subdevice	= PCI_ANY_ID,
+		.driver_data	= (kernel_ulong_t)&sdhci_rtsx,
 	},
 
 	{
@@ -993,22 +991,6 @@ static const struct pci_device_id pci_ids[] = {
 		.driver_data	= (kernel_ulong_t)&sdhci_o2,
 	},
 
-	{
-		.vendor		= PCI_VENDOR_ID_BROADCOM,
-		.device		= 0x16bc,
-		.subvendor	= PCI_VENDOR_ID_AI,
-		.subdevice	= 0x0742,
-		.driver_data	= (kernel_ulong_t)&sdhci_nouhs_brcm,
-	},
-
-	{
-		.vendor		= PCI_VENDOR_ID_BROADCOM,
-		.device		= 0x16bc,
-		.subvendor	= PCI_ANY_ID,
-		.subdevice	= PCI_ANY_ID,
-		.driver_data	= (kernel_ulong_t)&sdhci_brcm,
-	},
-
 	{	/* Generic SD host controller */
 		PCI_DEVICE_CLASS((PCI_CLASS_SYSTEM_SDHCI << 8), 0xFFFF00)
 	},
@@ -1049,7 +1031,7 @@ static int sdhci_pci_enable_dma(struct sdhci_host *host)
 	return 0;
 }
 
-static int sdhci_pci_bus_width(struct sdhci_host *host, int width)
+static void sdhci_pci_set_bus_width(struct sdhci_host *host, int width)
 {
 	u8 ctrl;
 
@@ -1070,8 +1052,6 @@ static int sdhci_pci_bus_width(struct sdhci_host *host, int width)
 	}
 
 	sdhci_writeb(host, ctrl, SDHCI_HOST_CONTROL);
-
-	return 0;
 }
 
 static void sdhci_pci_gpio_hw_reset(struct sdhci_host *host)
@@ -1098,8 +1078,11 @@ static void sdhci_pci_hw_reset(struct sdhci_host *host)
 }
 
 static const struct sdhci_ops sdhci_pci_ops = {
+	.set_clock	= sdhci_set_clock,
 	.enable_dma	= sdhci_pci_enable_dma,
-	.platform_bus_width	= sdhci_pci_bus_width,
+	.set_bus_width	= sdhci_pci_set_bus_width,
+	.reset		= sdhci_reset,
+	.set_uhs_signaling = sdhci_set_uhs_signaling,
 	.hw_reset		= sdhci_pci_hw_reset,
 };
 

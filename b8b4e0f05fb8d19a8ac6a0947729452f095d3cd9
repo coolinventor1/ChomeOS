@@ -34,6 +34,24 @@
       "revId": "b8b4e0f05fb8d19a8ac6a0947729452f095d3cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b32fbd8b_ee161f66",
+        "filename": "arch/arm/boot/dts/tegra124.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-20T06:04:09Z",
+      "side": 1,
+      "message": "Sorry, the actual address is correct but it should be @60007000 for consistency.",
+      "parentUuid": "d61fbf43_138056ea",
+      "revId": "b8b4e0f05fb8d19a8ac6a0947729452f095d3cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -26,6 +26,7 @@
  * struct tegra_dfll_soc_data - SoC-specific hooks/integration for the DFLL driver
  * @opp_dev: struct device * that holds the OPP table for the DFLL
  * @min_millivolts: minimum voltage (in mV) that the DFLL can operate
+ * @alignment: alignment for round down voltage
  * @tune0_low: DFLL tuning register 0 (low voltage range)
  * @tune0_high: DFLL tuning register 0 (high voltage range)
  * @tune1: DFLL tuning register 1
@@ -37,6 +38,7 @@
 struct tegra_dfll_soc_data {
 	struct device *opp_dev;
 	unsigned int min_millivolts;
+	unsigned int alignment;
 	u32 tune0_low;
 	u32 tune0_high;
 	u32 tune1;

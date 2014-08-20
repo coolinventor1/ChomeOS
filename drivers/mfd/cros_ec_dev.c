@@ -297,6 +297,11 @@ static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOTTY;
 
+	if (ec != NULL) {
+		/* Main EC already probed, skip */
+		return 0;
+	}
+
 	ec = dev_get_drvdata(pdev->dev.parent);
 
 	cros_class = class_create(THIS_MODULE, CROS_CLASS_NAME);

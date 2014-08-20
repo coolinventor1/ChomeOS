@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d33271f0_75467a8e",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-20T02:06:39Z",
+      "side": 1,
+      "message": "These should be protected by CONFIG_THERMAL_OF?",
+      "revId": "0899ea31fd694ed5a4e84b83f6faf1015ee98f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

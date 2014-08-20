@@ -135,10 +135,10 @@ static int cros_ec_accel_register(struct cros_ec_device *ec_dev)
 		return -ENODEV;
 }
 
-static const struct mfd_cell cros_devs[] = {
+static struct mfd_cell cros_devs[] = {
 	{
-		.name = "cros-ec-dev",
 		.id = 0,
+		.name = "cros-ec-dev",
 	},
 };
 
@@ -148,7 +148,6 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	int err = 0;
 #ifdef CONFIG_OF
 	struct device_node *node;
-	int id = ARRAY_SIZE(cros_devs);
 #endif
 
 	if (ec_dev->din_size) {
@@ -163,13 +162,16 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	}
 
 	mutex_init(&ec_dev->lock);
-
-	err = mfd_add_devices(dev, 0, cros_devs,
-			      ARRAY_SIZE(cros_devs),
-			      NULL, ec_dev->irq, NULL);
-	if (err) {
-		dev_err(dev, "failed to add mfd devices\n");
-		return err;
+	if (cros_devs->id == 0) {
+		err = mfd_add_devices(dev, cros_devs->id++, cros_devs, 1,
+				NULL, ec_dev->irq, NULL);
+		if (err) {
+			dev_err(dev, "failed to add mfd devices\n");
+			return err;
+		}
+	} else {
+		dev_info(dev, "Skip other ChromeEC\n");
+		return 0;
 	}
 
 	err = cros_ec_accel_register(ec_dev);
@@ -195,8 +197,8 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		}
 		dev_dbg(dev, "adding MFD sub-device %s\n", node->name);
 		cell.of_compatible = of_get_property(node, "compatible", NULL);
-		err = mfd_add_devices(dev, ++id, &cell, 1, NULL, ec_dev->irq,
-				      NULL);
+		err = mfd_add_devices(dev, cros_devs->id++, &cell, 1, NULL,
+				ec_dev->irq, NULL);
 		if (err)
 			dev_err(dev, "fail to add %s\n", node->full_name);
 	}

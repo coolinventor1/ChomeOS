@@ -117,6 +117,21 @@
 	status = "okay";
 };
 
+&sdio0 {
+	broken-cd;
+	bus-width = <4>;
+	cap-sd-highspeed;
+	disable-wp;
+	non-removable;
+	num-slots = <1>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdio0_clk &sdio0_cmd &sdio0_pwr &sdio0_bus4>;
+
+	default_voltage = <1>; //1.8v
+
+	status = "okay";
+};
+
 &sdmmc {
         /* This is 1 because we get errors with width 4 at 25Mhz */
 	bus-width = <1>;

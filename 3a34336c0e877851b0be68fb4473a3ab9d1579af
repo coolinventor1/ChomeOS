@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d3a7d188_bec14966",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4570,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-08-21T21:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3497da6_81f29efe",
+      "revId": "3a34336c0e877851b0be68fb4473a3ab9d1579af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3497da6_e1eba210",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2014-08-21T19:08:06Z",
       "side": 1,
       "message": "(From https://chromium-review.googlesource.com/#/c/210142)\n\nI think you can just use drm_atomic_plane_set_property directly here and avoid the new function.",
+      "revId": "3a34336c0e877851b0be68fb4473a3ab9d1579af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a7d188_7eb3d11d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-08-21T21:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3497da6_e1eba210",
       "revId": "3a34336c0e877851b0be68fb4473a3ab9d1579af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

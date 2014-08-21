@@ -16,6 +16,24 @@
       "revId": "d22e3bd02714f84dcbdb89cd490119f805f57e8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a7d188_4aa417a8",
+        "filename": "drivers/pwm/pwm-rockchip.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-21T17:57:21Z",
+      "side": 1,
+      "message": "Upstream seems to hate this patch but we there\u0027s no concrete decision of what we should do instead (and certainly nothing quick).  ...so this probably won\u0027t land the same upstream anyway, but we need to land _something_ to get people unblocked.\n\nIf upstream decides that they like this patch then I\u0027ll spin and fix and submit a fixup locally.  If upstream doesn\u0027t like this patch and decides on something else then I\u0027ll revert this and replace it with something else.\n\nSince worse case we\u0027d get an extra warning, maybe we can just land this?  Sound OK?",
+      "parentUuid": "b3a41d88_a3d7faf6",
+      "revId": "d22e3bd02714f84dcbdb89cd490119f805f57e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

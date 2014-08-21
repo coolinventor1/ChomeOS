@@ -193,22 +193,22 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	usleep_range(3000, 5000);
 
 	ret = mipi_dsi_dcs_set_column_address(jdi->dsi, 0,
-				jdi->mode->hdisplay / 2 - 1);
+				jdi->mode->crtc_hdisplay / 2 - 1);
 	if (ret < 0)
 		DRM_ERROR("failed to set column address: %d\n", ret);
 
 	ret = mipi_dsi_dcs_set_column_address(jdi->slave, 0,
-				jdi->mode->hdisplay / 2 - 1);
+				jdi->mode->crtc_hdisplay / 2 - 1);
 	if (ret < 0)
 		DRM_ERROR("failed to set column address: %d\n", ret);
 
 	ret = mipi_dsi_dcs_set_page_address(jdi->dsi, 0,
-				jdi->mode->vdisplay - 1);
+				jdi->mode->crtc_vdisplay - 1);
 	if (ret < 0)
 		DRM_ERROR("failed to set page address: %d\n", ret);
 
 	ret = mipi_dsi_dcs_set_page_address(jdi->slave, 0,
-				jdi->mode->vdisplay - 1);
+				jdi->mode->crtc_vdisplay - 1);
 	if (ret < 0)
 		DRM_ERROR("failed to set page address: %d\n", ret);
 

@@ -910,6 +910,12 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 		tegra_dc_writel(dc, value, DC_DISP_INTERLACE_CONTROL);
 	}
 
+	value = DC_DISP_BLEND_BG_COLOR_R(0x94) |
+		DC_DISP_BLEND_BG_COLOR_G(0xBA) |
+		DC_DISP_BLEND_BG_COLOR_B(0xE9) |
+		DC_DISP_BLEND_BG_COLOR_A(0xFF);
+	tegra_dc_writel(dc, value, DC_DISP_BLEND_BG_COLOR);
+
 	/* setup window parameters */
 	memset(&window, 0, sizeof(window));
 	window.src.x = 0;

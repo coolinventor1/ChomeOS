@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "93e71994_5f14a4d7",
+        "filename": "drivers/soc/tegra/pm-tegra132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-21T02:01:29Z",
+      "side": 1,
+      "message": "Yes, it\u0027s on the page rounding.\nWill fix.",
+      "parentUuid": "7315452e_cd4da954",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7315452e_ad4a7538",
         "filename": "drivers/soc/tegra/tegra132-trampoline.S",
         "patchSetId": 1
@@ -71,6 +89,24 @@
       "writtenOn": "2014-08-20T16:23:43Z",
       "side": 1,
       "message": "Where in the patch series do we save the secondary cpu start address to this register?",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b61c0b53_1739240c",
+        "filename": "drivers/soc/tegra/tegra132-trampoline.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-21T02:01:29Z",
+      "side": 1,
+      "message": "This is not the CPU start address when CPU power on and out of reset. The Tegra132 start from aarch32 mode when power on. Then go to the default TEGRA_EXCEPTOIN_VECTOR of aarch32 mode. That\u0027s here. And do a software reset and switch to aarch64 mode. It will start from aarch64 reset address in itself.\n\nThe PMC_SCRATCH41 is used to suspend/resume and store the point of the kernel resume function.\n\nThe cpu-release-addr holds the address where CPU1 should spin polling until CPU0 programs it to release CPU1. (the method of spin-table.)",
+      "parentUuid": "7315452e_ad4a7538",
       "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

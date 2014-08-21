@@ -11,6 +11,7 @@
  */
 
 #include <dt-bindings/pwm/pwm.h>
+#include <dt-bindings/input/input.h>
 #include "rk3288.dtsi"
 
 / {
@@ -79,6 +80,62 @@
 		};
 	};
 
+	regulators {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		vcc_sd0: fixed-regulator@0 {
+			compatible = "regulator-fixed";
+			reg = <0>;
+
+			regulator-name = "sdmmc-supply";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			gpio = <&gpio7 11 GPIO_ACTIVE_LOW>;
+			startup-delay-us = <100000>;
+			// vin-supply = <&vcc_io>;
+		};
+	};
+
+	/* for lvds */
+/*
+	panel: panel {
+		compatible = "panel,b101ew05", "simple-panel";
+		enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
+	};
+*/
+
+	/* for 1536x2048 edp */
+	panel: panel {
+		compatible ="panel,lp097qx1","simple-panel";
+		status = "okay";
+	};
+
+	edp: edp@ff970000 {
+		status = "disabled";
+		rockchip,panel = <&panel>;
+	};
+
+	lvds: lvds@ff96c000 {
+		status = "okay";
+		rockchip,data-mapping = "jeida";
+		rockchip,data-width = <24>;
+		rockchip,panel = <&panel>;
+	};
+
+	vopb: vopb@ff930000 {
+		status = "okay";
+	};
+
+	vopl: vopl@ff940000 {
+		status = "okay";
+	};
+
+	watchdog@ff800000 {
+		status = "okay";
+	};
+
 	/* This turns on USB vbus for both host0 (ehci) and host1 (dwc2) */
 	vcc_host: vcc-host-regulator {
 		compatible = "regulator-fixed";
@@ -117,11 +174,16 @@
 };
 
 &i2c0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c0_xfer>;
 	status = "okay";
-};
-
-&wdt {
-	status = "okay";
+	rk808: rk808@1b {
+		compatible = "rockchip,rk808";
+		reg = <0x1b>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <4 IRQ_TYPE_EDGE_FALLING>; /* gpio0_a */
+		gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>,<&gpio0 11 GPIO_ACTIVE_LOW>;
+	};
 };
 
 &pwm0 {
@@ -145,6 +207,10 @@
 };
 
 &uart4 {
+	status = "okay";
+};
+
+&usb_otg {
 	status = "okay";
 };
 

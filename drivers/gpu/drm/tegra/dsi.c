@@ -1495,3 +1495,43 @@ struct platform_driver tegra_dsi_driver = {
 	.probe = tegra_dsi_probe,
 	.remove = tegra_dsi_remove,
 };
+
+static int tegra_apb_mipi_probe(struct platform_device *pdev)
+{
+	struct resource *regs;
+	void __iomem *apb_regs;
+
+	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+
+	apb_regs = devm_ioremap_resource(&pdev->dev, regs);
+	if (IS_ERR(apb_regs)) {
+		dev_err(&pdev->dev, "APBMIPI map fail %ld\n",
+					PTR_ERR(apb_regs));
+		return PTR_ERR(apb_regs);
+	}
+
+	dev_err(&pdev->dev, "Writing DSI Pad ctrl!!\n");
+	writel(0x2, apb_regs + 0x20);
+
+	return 0;
+}
+
+static int tegra_apb_mipi_remove(struct platform_device *pdev)
+{
+	return 0;
+}
+
+static const struct of_device_id tegra_apb_mipi_of_match[] = {
+	{ .compatible = "nvidia,tegra114-apb-mipi", },
+	{ },
+};
+
+struct platform_driver tegra_apb_mipi_driver = {
+	.driver = {
+		.name = "tegra-apb-mipi",
+		.of_match_table = tegra_apb_mipi_of_match,
+	},
+	.probe = tegra_apb_mipi_probe,
+	.remove = tegra_apb_mipi_remove,
+};
+module_platform_driver(tegra_apb_mipi_driver);

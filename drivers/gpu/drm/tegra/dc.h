@@ -308,6 +308,11 @@
 #define DC_DISP_SD_HW_K_VALUES			0x4dd
 #define DC_DISP_SD_MAN_K_VALUES			0x4de
 
+#define DC_DISP_BLEND_BG_COLOR			0x4e4
+#define DC_DISP_BLEND_BG_COLOR_A(x)		(((x) & 0xFF) << 24)
+#define DC_DISP_BLEND_BG_COLOR_B(x)		(((x) & 0xFF) << 16)
+#define DC_DISP_BLEND_BG_COLOR_G(x)		(((x) & 0xFF) << 8)
+#define DC_DISP_BLEND_BG_COLOR_R(x)		(((x) & 0xFF) << 0)
 #define DC_DISP_INTERLACE_CONTROL		0x4e5
 #define  INTERLACE_STATUS (1 << 2)
 #define  INTERLACE_START  (1 << 1)

@@ -146,6 +146,24 @@
       "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3017df5_8aa433a9",
+        "filename": "drivers/soc/tegra/tegra132-trampoline.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-21T03:19:42Z",
+      "side": 1,
+      "message": "I don\u0027t have any documentation. This is just what I figured out trying to get the main cpu up in the firmware. If you don\u0027t know, that\u0027s fine. Somehow scratch41 is written. I actually have a feeling this is tegraboot doing it.  Where did you get the addresses for the spin table? The answer to that question may enlighten this subject.",
+      "parentUuid": "93e71994_1f729c1e",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

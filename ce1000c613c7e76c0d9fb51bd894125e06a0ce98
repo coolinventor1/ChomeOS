@@ -110,6 +110,24 @@
       "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3017df5_6af0c7b0",
+        "filename": "drivers/soc/tegra/tegra132-trampoline.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-21T02:09:49Z",
+      "side": 1,
+      "message": "The warm reset address for aarch64 mode is stored in secure scratch 34 and 35. You are pulling the address to run from after the warm reset in aarch64 below from pmc_scratch41. So when the other cpu is reset in aarch32 mode it starts executing here. Therefore, I was wondering where pmc_scratch41 is being written.",
+      "parentUuid": "b61c0b53_1739240c",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

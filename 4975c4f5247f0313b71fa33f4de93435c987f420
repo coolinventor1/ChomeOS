@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "336bcdde_b798a898",
+        "filename": "arch/mips/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-21T15:54:07Z",
+      "side": 1,
+      "message": "Yes, I think I do.",
+      "parentUuid": "7388e5e2_849c481b",
+      "revId": "4975c4f5247f0313b71fa33f4de93435c987f420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7388e5e2_e4fc341d",
         "filename": "arch/mips/boot/dts/Makefile",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-21T03:45:16Z",
       "side": 1,
       "message": "Do you want to add a .SECONDARY here like you took out of \u003chttps://chromium-review.googlesource.com/#/c/213282/1/arch/mips/cavium-octeon/Makefile\u003e?",
+      "revId": "4975c4f5247f0313b71fa33f4de93435c987f420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f393f515_1dc73350",
+        "filename": "arch/mips/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-21T15:54:07Z",
+      "side": 1,
+      "message": "After the next patch the dtb is made a target and is no longer an intermediate, so the SECONDARY becomes unnecessary.",
+      "parentUuid": "7388e5e2_e4fc341d",
       "revId": "4975c4f5247f0313b71fa33f4de93435c987f420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

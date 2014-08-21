@@ -128,6 +128,24 @@
       "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e71994_1f729c1e",
+        "filename": "drivers/soc/tegra/tegra132-trampoline.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-21T02:49:46Z",
+      "side": 1,
+      "message": "Okay. Do you have some documents about this or code I can reference to? I know it\u0027s true for the suspend/resume and coldboot. But I don\u0027t how to handle it when CPU hotplug.",
+      "parentUuid": "b3017df5_6af0c7b0",
+      "revId": "ce1000c613c7e76c0d9fb51bd894125e06a0ce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

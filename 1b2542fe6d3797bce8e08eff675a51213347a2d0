@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d34c31b5_5f54ef86",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-21T18:43:55Z",
+      "side": 0,
+      "message": "Unrelated to this change. However I think this should be removed in an earlier patch",
+      "range": {
+        "startLine": 2006,
+        "startChar": 1,
+        "endLine": 2019,
+        "endChar": 2
+      },
+      "revId": "1b2542fe6d3797bce8e08eff675a51213347a2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

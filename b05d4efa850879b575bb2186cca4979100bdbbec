@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53076152_1679bcd5",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-22T05:41:31Z",
+      "side": 1,
+      "message": "you forgot to iounmap tmp after this.  I\u0027m curious what the proper solution should look like using the early_syscon?",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "b05d4efa850879b575bb2186cca4979100bdbbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

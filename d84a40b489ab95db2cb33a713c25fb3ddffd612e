@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73d0e50f_64ab0460",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:31:20Z",
+      "side": 1,
+      "message": "To match main DTS these should go in the \"\u0026pinctrl\" section below.",
+      "revId": "d84a40b489ab95db2cb33a713c25fb3ddffd612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53076152_e4d282de",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:31:20Z",
+      "side": 1,
+      "message": "Need regulator-always-on?",
+      "revId": "d84a40b489ab95db2cb33a713c25fb3ddffd612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53076152_a466baa1",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:31:20Z",
+      "side": 1,
+      "message": "nit: though I sorted these wrong in rk3288, let\u0027s sort these by pin number here.  Eventually I\u0027ll submit a patch to fix sorting in rk3288.",
+      "revId": "d84a40b489ab95db2cb33a713c25fb3ddffd612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53076152_84abb65e",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:31:20Z",
+      "side": 1,
+      "message": "This is an output, right?  Why the pull up?",
+      "revId": "d84a40b489ab95db2cb33a713c25fb3ddffd612e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

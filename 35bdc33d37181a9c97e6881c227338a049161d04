@@ -22,6 +22,30 @@
       "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93cb9965_c83a23de",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-22T19:17:07Z",
+      "side": 1,
+      "message": "Well, it\u0027s definitely not pretty. Do you think it\u0027d be better to pass in dout + 1 as another argument to cros_ec_prepare_tx?\n\nRace-wise, there are only ultimately two ways to call this code:\n1) cros_ec_register, which shouldn\u0027t be racing with any other requests because cros_ec_cmd_xfer shouldn\u0027t be called until after register is done\n2) cros_ec_cmd_xfer, which uses ec_dev-\u003elock to serialize commands to the EC\n\nI don\u0027t think there are any places where we could have more than one transfer in flight at once.",
+      "parentUuid": "73b9c5d7_d9b8335f",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

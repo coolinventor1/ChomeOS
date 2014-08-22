@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53076152_257be43f",
+        "filename": "drivers/clk/tegra/clk-tegra-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002656
+      },
+      "writtenOn": "2014-08-22T18:54:27Z",
+      "side": 1,
+      "message": "maybe this could be squashed into https://chromium-review.googlesource.com/#/c/213048/ ?",
+      "revId": "19cbefef814321a4fe7b064d69c13c8dd9d0a60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

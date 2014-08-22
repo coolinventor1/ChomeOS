@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73b9c5d7_d9b8335f",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-22T19:07:34Z",
+      "side": 1,
+      "message": "Isn\u0027t this racy if you have several transfers in flight? \n\nOverall it does not seem that we can have several transfers happening simultaneously because we are using some per-device internal buffers, but I do not see where that would be enforced.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

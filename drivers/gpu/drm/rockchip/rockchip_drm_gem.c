@@ -279,9 +279,7 @@ struct sg_table *rockchip_gem_prime_get_sg_table(struct drm_gem_object *obj)
 {
 	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
 
-	BUG_ON(!rk_obj->sgt);
-
-	return rk_obj->sgt;
+	return drm_prime_pages_to_sg(rk_obj->pages, obj->size / PAGE_SIZE);
 }
 
 struct drm_gem_object *

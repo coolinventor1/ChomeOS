@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13f169a2_df52a449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-23T04:42:49Z",
+      "side": 1,
+      "message": "You might want to mention that there was an existing global that was supposed to be set for physical timers but it didn\u0027t do anything?  AKA: this is a bug fix.",
+      "revId": "97b0a76e37c2051a6568948dc3b70932e5fe5559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33b3cdfb_6c703f58",
+        "filename": "drivers/clocksource/arm_arch_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-23T04:42:49Z",
+      "side": 1,
+      "message": "On ARM64 you\u0027ll be screwed here, won\u0027t you?  You\u0027ll start with virtual and go to physical?",
+      "revId": "97b0a76e37c2051a6568948dc3b70932e5fe5559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

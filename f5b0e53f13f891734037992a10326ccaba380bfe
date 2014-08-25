@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9399d985_a716d864",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-25T22:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9399d985_41927cd6",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f389353b_ad85dd4c",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "9399d985_c713dc73",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-25T22:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f389353b_ad85dd4c",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_015a3460",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2014-08-25T19:43:25Z",
       "side": 1,
       "message": "It is possible to have v3 protocol but get the not success result because of another reason.\n\nCheck for EC_RES_INVALID_COMMAND and make sure that response size is less than sizeof(struct ec_host_response) instead",
+      "range": {
+        "startLine": 189,
+        "startChar": 19,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_1c037a2e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-25T22:37:52Z",
+      "side": 1,
+      "message": "If the result is EC_RES_INVALID_COMMAND, we know that we should fall back to proto v2. But if EC_CMD_GET_PROTOCOL_INFO fails for another reason, what can we do about it? Fall back to proto v2 sizes for max_request and max_response, but keep using proto v3? Retry EC_CMD_GET_PROTOCOL_INFO? What are the failure modes that we\u0027re anticipating for this?",
+      "parentUuid": "9399d985_015a3460",
       "range": {
         "startLine": 189,
         "startChar": 19,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_ea9b4b93",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-25T22:37:52Z",
+      "side": 1,
+      "message": "Whoops, leftover from v2 code. Done.",
+      "parentUuid": "f3c4d562_448358b3",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 8
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f389353b_cd4dc954",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -99,6 +189,30 @@
       "writtenOn": "2014-08-25T19:43:25Z",
       "side": 1,
       "message": "u8 csum;",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 4
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_e7c46078",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-25T22:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f389353b_cd4dc954",
       "range": {
         "startLine": 199,
         "startChar": 1,

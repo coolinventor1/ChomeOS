@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "138de944_ce39435a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-25T18:48:16Z",
+      "side": 1,
+      "message": "FYI:\n #include \u003clinux/bitops.h\u003e",
+      "parentUuid": "33a82d90_d5aaacf6",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_db5c9f5f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
         "patchSetId": 1
@@ -172,6 +190,47 @@
     },
     {
       "key": {
+        "uuid": "739e256e_d7639490",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-25T18:48:16Z",
+      "side": 1,
+      "message": "Any guidance on how to \"fix\" this?\n\nIt would be most helpful to point to another DRM driver that rockchip can use as a model for implementing multiple component initialization from devicetree without separate platform drivers.",
+      "parentUuid": "9399d985_db5c9f5f",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_4ae7e373",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-25T18:48:16Z",
+      "side": 1,
+      "message": "Can you give all ioctl fields explicitly sized types, eg:\n  uint32_t",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_26d10e6a",
         "filename": "include/uapi/drm/rockchip_drm.h",
         "patchSetId": 1
@@ -183,6 +242,24 @@
       "writtenOn": "2014-08-25T18:19:37Z",
       "side": 1,
       "message": "the kernel doesn\u0027t use e_* for naming enums. This is a mistake from exynos, let\u0027s not reproduce it here.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138de944_ae6eb73a",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-25T18:48:16Z",
+      "side": 1,
+      "message": "Do we even use/need these types?\nAFAICT, the gem alloc does not even look at these flags when allocating memory.",
+      "parentUuid": "9399d985_26d10e6a",
       "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

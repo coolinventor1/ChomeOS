@@ -16,6 +16,24 @@
       "revId": "11702fecac0ae80303ea9fccaff24a4b2eadbbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_580c3513",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-25T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c4d562_18c8e937",
+      "revId": "11702fecac0ae80303ea9fccaff24a4b2eadbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

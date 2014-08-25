@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "739e256e_20d1f469",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T23:38:02Z",
+      "side": 1,
+      "message": "Should be ec_dev-\u003edin_size here.\nmax_response does not include sizeof(struct ec_host_response_i2c)",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b9c5d7_d9b8335f",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2

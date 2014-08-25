@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f389353b_dc8c9929",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-25T23:33:37Z",
+      "side": 1,
+      "message": "Changes to config should be:\n\nCHROMIUM: config\n\nAlso: this enables thermal for all rockchip boards, not just pinky-rev1.  Your title should be:\n\n CHROMIUM: config: enable thermal driver for rockchip.",
+      "revId": "189f0a67db91999cd387d3aafe15a1d1daec6edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_1c762157",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-25T23:33:37Z",
+      "side": 1,
+      "message": "chrome-os-partner:31174",
+      "revId": "189f0a67db91999cd387d3aafe15a1d1daec6edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_5c70a957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-25T23:33:37Z",
+      "side": 1,
+      "message": "This is not how you tested it.  This is how you made this change.  Please indicate how you tested.\n\nAlso: there are typos here.  Only one \"_\", not two.",
+      "revId": "189f0a67db91999cd387d3aafe15a1d1daec6edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

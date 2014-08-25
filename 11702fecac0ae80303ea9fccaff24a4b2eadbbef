@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3c4d562_18c8e937",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-08-25T03:32:49Z",
+      "side": 1,
+      "message": "1250000  is not enough for arm core, and in my v2 of cpufreq, 1300000 is needed.",
+      "revId": "11702fecac0ae80303ea9fccaff24a4b2eadbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

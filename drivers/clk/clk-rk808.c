@@ -144,7 +144,8 @@ static int rk808_clkout_probe(struct platform_device *pdev)
 	rk808_clkout->clk_data.clks = clk_table;
 	rk808_clkout->clk_data.clk_num = 2;
 
-	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_table);
+	return of_clk_add_provider(node, of_clk_src_onecell_get,
+				   &rk808_clkout->clk_data);
 }
 
 static struct platform_driver rk808_clkout_driver = {

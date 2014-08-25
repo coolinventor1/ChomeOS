@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "13f169a2_5f9231d6",
+        "filename": "arch/arm/include/asm/arch_timer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-08-25T07:02:28Z",
+      "side": 1,
+      "message": "Will it better to put this function just nearby the arch_counter_get_cntvct?",
+      "revId": "97b0a76e37c2051a6568948dc3b70932e5fe5559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b3cdfb_6c703f58",
         "filename": "drivers/clocksource/arm_arch_timer.c",
         "patchSetId": 1

@@ -5,7 +5,7 @@
 
 / {
 	model = "NVIDIA Tegra132 Norrin";
-	compatible = "nvidia,norrin", "nvidia,tegra132", "nvidia,tegra124";
+	compatible = "nvidia,norrin", "nvidia,tegra132";
 
 	aliases {
 		rtc0 = "/i2c@7000d000/as3722@40";

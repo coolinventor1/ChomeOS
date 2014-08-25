@@ -7,7 +7,7 @@
 #include "skeleton.dtsi"
 
 / {
-	compatible = "nvidia,tegra132", "nvidia,tegra124";
+	compatible = "nvidia,tegra132";
 	interrupt-parent = <&gic>;
 
 	gic: interrupt-controller@50041000 {

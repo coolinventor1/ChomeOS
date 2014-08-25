@@ -7,7 +7,7 @@
 
 / {
 	model = "Google Tegra132 Ryu";
-	compatible = "google,ryu", "nvidia,tegra132", "nvidia,tegra124";
+	compatible = "google,ryu", "nvidia,tegra132";
 
 	aliases {
 		rtc0 = "/i2c@7000d000/palmas";

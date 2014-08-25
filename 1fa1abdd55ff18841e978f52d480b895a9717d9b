@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f389353b_014b1a3f",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-25T22:42:53Z",
+      "side": 1,
+      "message": "Do we need something like mmc_card_power_down(host)?",
+      "revId": "1fa1abdd55ff18841e978f52d480b895a9717d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

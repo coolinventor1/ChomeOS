@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9399d985_06608a5b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "the kernel defines min(x, y) for you in kernel.h",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3c4d562_49c29140",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "include guard naming consistency: _ at the end versus no _ at the end",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_a6a17ec5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "these registers should go in their own header",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33a82d90_d89bc193",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "same thing, no extra platform driver",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_46cc52a4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "please fix the spacing around * and %, and same thing below",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_86ad5abc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "same here, no additional platform driver",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33a82d90_1546f48c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "the naming of your include guards isn\u0027t consistent, sometimes it starts with __ and sometimes it starts with _",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3c4d562_de5c995f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "this is defined in drm/drm_dp_helper.h, please use that instead",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33a82d90_d5aaacf6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "the BIT macro isn\u0027t included here, if you use it I\u0027d say you should include it.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_db5c9f5f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "There are still multiple separate platform drivers. Using multiple platform drivers leads to a bad design and synchronization problems. This must be fixed before landing.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_26d10e6a",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "the kernel doesn\u0027t use e_* for naming enums. This is a mistake from exynos, let\u0027s not reproduce it here.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_db33bf26",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-25T18:19:37Z",
+      "side": 1,
+      "message": "No need to make holes in the ioctl map, this makes things confusing. You can just use them in order.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

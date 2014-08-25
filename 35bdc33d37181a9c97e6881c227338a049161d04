@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "739e256e_255ca62a",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "This variable is unused.",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b9c5d7_d9b8335f",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -42,6 +65,178 @@
         "startChar": 0,
         "endLine": 99,
         "endChar": 16
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_70abb05f",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "How about using \"u8 sum\" instead.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_50cdd446",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "Move \"dout \u003d (u8 *)\u0026response\" to another line\n\n\"i \u003c sizeof(response)\" What will happen when v3 is not support. Will LPC guarantee that we will have response at least 8 bytes long?",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 57
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_30f3f87f",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "nit: why do we add this line?",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_f0626065",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "What is the point of this for loop?\n\nret will be overrided in line 426 regardless of the result in this loop.",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739e256e_25bd86c3",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "style nit: tab only once here.",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_508314b3",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "If ec does not support v3. Is it true that ptr size will always more than 8?",
+      "range": {
+        "startLine": 465,
+        "startChar": 17,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138de944_94582cbc",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "We should print some error message when len \u003e 0 but msg-\u003einsize \u003d\u003d 0",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 12
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138de944_943f4c3f",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-25T22:30:05Z",
+      "side": 1,
+      "message": "Why do we have sleep here but not on i2c / lpc driver.\nIf it is protocol independence. It should sleep or not sleep for all of the protocol.",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 8
       },
       "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

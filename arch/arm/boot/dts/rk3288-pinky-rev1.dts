@@ -191,6 +191,10 @@
 	status = "okay";
 };
 
+&tsadc {
+	status = "okay";
+};
+
 &pinctrl {
 	backlight {
 		bl_en: bl-en {

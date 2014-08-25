@@ -61,6 +61,13 @@
 		pwms = <&pwm0 0 1000000 0>;
 	};
 
+	xin32k: xin32k {
+                compatible = "fixed-clock";
+                clock-frequency =<32768>;
+                #clock-cells=<0>;
+                clock-output-names = "xin32k";
+       };
+
 	gpio-keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;

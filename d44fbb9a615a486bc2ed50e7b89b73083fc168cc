@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13c88974_abd07902",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T00:00:25Z",
+      "side": 1,
+      "message": "Do you need this change?  ...or was this from before you had \"ncores \u003d 4;\"?",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_6bc7414f",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T00:00:25Z",
+      "side": 1,
+      "message": "You need @boot_fn here",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739e256e_607f7c82",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T00:00:25Z",
+      "side": 1,
+      "message": "Obviously this needs to be fixed before sending upstream.",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

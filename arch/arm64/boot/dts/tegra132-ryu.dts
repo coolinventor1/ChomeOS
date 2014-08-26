@@ -45,6 +45,14 @@
 //			interrupts = <TEGRA_GPIO(J, 0) IRQ_TYPE_LEVEL_LOW>;
 //			wakeup-source;
 //		};
+
+		sh: cros-ec@1f {
+			compatible = "google,cros-ec-i2c";
+			reg = <0x1f>;
+
+			interrupt-parent = <&gpio>;
+			interrupts = <TEGRA_GPIO(W, 2) IRQ_TYPE_LEVEL_LOW>;
+		};
 	};
 
 	// I2C3 (CAM_I2C)

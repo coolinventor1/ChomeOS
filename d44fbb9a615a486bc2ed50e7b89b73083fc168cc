@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "d3b431fe_bc68e1fb",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-26T09:15:01Z",
+      "side": 1,
+      "message": "though it looks like there won\u0027t be an early syscon solution - it was the predecessor (from Michael Simek) of the syscon-patch from Tomasz Figa. But this looks abandoned now (Michael also confirmed this in IRC some time ago).",
+      "parentUuid": "739e256e_607f7c82",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13c88974_2b2c6920",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 5
@@ -64,6 +82,24 @@
       "writtenOn": "2014-08-26T00:29:29Z",
       "side": 1,
       "message": "Can you point to where in the TRM I can read up on this?",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3b431fe_7c53794f",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-26T09:15:01Z",
+      "side": 1,
+      "message": "0xff740000 is the \"secure grf\" - see address mapping\nOffset 0 used by writel is SGRF_SOC_CON0 (page 383 or so) and we\u0027re changing the address remap feature in bit 11.\n\nWhat address remapping does is explained in the small box in \"2.1 Address mapping\", namely moving the cpu first instruction address 0xffff0000 from the bootrom to the kernel controllable bus_int_mem sram area, so that the cores can get our secondary_startup code.",
+      "parentUuid": "13c88974_2b2c6920",
       "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

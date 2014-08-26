@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13c88974_cbabf50a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-08-26T01:26:20Z",
+      "side": 1,
+      "message": "right, got it.",
+      "parentUuid": "f3c4d562_2160095c",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_06608a5b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 1
@@ -305,6 +323,24 @@
       "side": 1,
       "message": "You can just export and call into the relevant probe/remove functions directly.",
       "parentUuid": "739e256e_d7639490",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33258def_b6a0b618",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-08-26T01:26:20Z",
+      "side": 1,
+      "message": "How? have some examples?\nuse separate platform drivers because we need know some info of platform: how many devices, regs, status, irq, etc.\nwithout a  separate platform drivers, how do I get these info?",
+      "parentUuid": "9399d985_218f3823",
       "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

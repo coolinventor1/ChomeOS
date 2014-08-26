@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f389353b_fc031573",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "739e256e_255ca62a",
+      "range": {
+        "startLine": 69,
+        "startChar": 25,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "739e256e_20d1f469",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2014-08-25T23:38:02Z",
       "side": 1,
       "message": "Should be ec_dev-\u003edin_size here.\nmax_response does not include sizeof(struct ec_host_response_i2c)",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3c4d562_7440016e",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739e256e_20d1f469",
       "range": {
         "startLine": 82,
         "startChar": 29,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_741481d8",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c88974_70abb05f",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13c88974_50cdd446",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 2
@@ -129,6 +201,30 @@
       "writtenOn": "2014-08-25T22:30:05Z",
       "side": 1,
       "message": "Move \"dout \u003d (u8 *)\u0026response\" to another line\n\n\"i \u003c sizeof(response)\" What will happen when v3 is not support. Will LPC guarantee that we will have response at least 8 bytes long?",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 57
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_5cc7c94e",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Done.\n\nWe can read extra bytes with inb no problem as long as the addresses to read from are still mapped. We may get junk data though. For proto v3, we\u0027ll bail either after checking the length or checksum below. I could add another case to the switch statement above that\u0027ll handle EC_RES_INVALID_COMMAND. Does that seem cleaner?",
+      "parentUuid": "13c88974_50cdd446",
       "range": {
         "startLine": 91,
         "startChar": 37,
@@ -158,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "f389353b_3ca91d80",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be there. Fixed, thanks!",
+      "parentUuid": "13c88974_30f3f87f",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13c88974_f0626065",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 2
@@ -175,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_973f5fa0",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Yikes, this is bad. If during the transmission of the command we receive any of the bytes in the switch(lines 418-420), we need to terminate the request and retry. So cros_ec_spi_receive_packet should only be called if ret \u003d\u003d 0",
+      "parentUuid": "13c88974_f0626065",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "739e256e_25bd86c3",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 2
@@ -186,6 +318,30 @@
       "writtenOn": "2014-08-25T22:30:05Z",
       "side": 1,
       "message": "style nit: tab only once here.",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_1c8d41b9",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739e256e_25bd86c3",
       "range": {
         "startLine": 421,
         "startChar": 4,
@@ -221,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_f7b173e0",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "cros_ec_spi_receive_packet will only succeed if it can receive all of the data it\u0027s expecting, which includes at a minimum the response header. So if the EC only supports v2, this function will terminate the request and goto exit (line 436).",
+      "parentUuid": "13c88974_508314b3",
+      "range": {
+        "startLine": 465,
+        "startChar": 17,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138de944_94582cbc",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 2
@@ -244,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_57314773",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "In that case, we\u0027ll return early above (line 458). The only way into the loop requires that ec_msg-\u003einsize is nonzero, so it\u0027s probably better to just remove the if statement entirely and just do the assignment.",
+      "parentUuid": "138de944_94582cbc",
+      "range": {
+        "startLine": 471,
+        "startChar": 6,
+        "endLine": 471,
+        "endChar": 12
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138de944_943f4c3f",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 2
@@ -255,6 +459,30 @@
       "writtenOn": "2014-08-25T22:30:05Z",
       "side": 1,
       "message": "Why do we have sleep here but not on i2c / lpc driver.\nIf it is protocol independence. It should sleep or not sleep for all of the protocol.",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 8
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9399d985_123521eb",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-26T00:29:19Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/#/c/169903/\n\nThe commit message says this should probably be done on i2c too. I suppose this should be done now, lest it cause issues for ryu down the road. Thoughts?",
+      "parentUuid": "138de944_943f4c3f",
       "range": {
         "startLine": 487,
         "startChar": 2,

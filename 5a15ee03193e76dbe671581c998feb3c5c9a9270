@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33a66dd4_3f4e0750",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-26T13:55:48Z",
+      "side": 1,
+      "message": "I\u0027ve still got a pending review to nuke this thing all together:\n\nhttps://chromium-review.googlesource.com/#/c/213570/",
+      "revId": "5a15ee03193e76dbe671581c998feb3c5c9a9270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

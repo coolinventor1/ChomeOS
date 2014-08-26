@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3c4d562_2160095c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T00:44:10Z",
+      "side": 1,
+      "message": "it could be better worded as \nnumber of pipes for this device.\nand instead of \"pipe\" it should be pipes or num_pipes maybe?",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_06608a5b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 1
@@ -47,6 +64,23 @@
       "writtenOn": "2014-08-25T18:19:37Z",
       "side": 1,
       "message": "these registers should go in their own header",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33810d18_27d67a62",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T00:44:10Z",
+      "side": 1,
+      "message": "we need to move part of the flip to vblank IRQ.\nwe should do it by packing crtc, fb, and plane into a structure (which in exynos driver we call \"cookie\") - see do_update_plane() function in exynos driver. for now it can be stored in rockchip crtc structure, where it can be picked up in finish_pageflip and commited to hardware during vblank. this will eliminate wait for vblank and prepare us for adding fence/reservation based synchronization to rockchip driver.\n\ndjkurtz, marcheu, any thoughts about it?",
       "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +172,23 @@
     },
     {
       "key": {
+        "uuid": "f3c4d562_d4363519",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T00:44:10Z",
+      "side": 1,
+      "message": "see drm_dp_helper.h/#define DP_DPCD_REV                         0x000\nand so on.\nif there are any defines missing there, it could be also a good idea to add them into drm_dp_helper.h or backport a patch from upstream if they have been added upstream.",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a82d90_d5aaacf6",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.h",
         "patchSetId": 1
@@ -167,6 +218,40 @@
       "side": 1,
       "message": "FYI:\n #include \u003clinux/bitops.h\u003e",
       "parentUuid": "33a82d90_d5aaacf6",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_1c1aa107",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T00:44:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to move these defines to separate register file?",
+      "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389353b_bc3c2d4b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_lvds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T00:44:10Z",
+      "side": 1,
+      "message": "can we have some defines for these two lines. otherwise reader has no idea what these fields/bits are for",
       "revId": "48a6e24cd06c68d856b5c5926ed34a938763ab0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

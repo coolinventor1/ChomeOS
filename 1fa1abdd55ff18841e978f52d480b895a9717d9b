@@ -34,6 +34,24 @@
       "revId": "1fa1abdd55ff18841e978f52d480b895a9717d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_6d9cd1e8",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-26T03:15:21Z",
+      "side": 1,
+      "message": "Seems like power *off* is the wording they chose. UP/OFF is such a nice pairing.\n\nBut yeah, I agree. Can be done incrementally though, to keep this patch identical with where it came from.",
+      "parentUuid": "f3c4d562_f4625165",
+      "revId": "1fa1abdd55ff18841e978f52d480b895a9717d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

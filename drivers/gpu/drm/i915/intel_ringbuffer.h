@@ -56,6 +56,7 @@ struct  intel_ring_buffer {
 		VCS,
 		BCS,
 		VECS,
+		VCS2,
 	} id;
 #define I915_NUM_RINGS 4
 	u32		mmio_base;
@@ -89,8 +90,11 @@ struct  intel_ring_buffer {
 
 	int		(*init)(struct intel_ring_buffer *ring);
 
+	int		(*init_context)(struct intel_ring_buffer *ring);
+
 	void		(*write_tail)(struct intel_ring_buffer *ring,
 				      u32 value);
+
 	int __must_check (*flush)(struct intel_ring_buffer *ring,
 				  u32	invalidate_domains,
 				  u32	flush_domains);

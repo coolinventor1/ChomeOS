@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13d4092d_30d3d8e5",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "const",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_8e2de782",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_90406cbd",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "I do nto understand this code. rockchip_thermal_control(data, true) will set data-\u003eirq_enabled \u003d true which means that we\u0027ll never actually enable irq. Did you intend to have enable/disable irq in rockchip_thermal_control()?",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_eeefc3d2",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "const.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_4e6a2fb9",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Drop this empty line please.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_508d3421",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "-ENXIO",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_6e14d35c",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Why -ENOMEM? -EINVAL please for invalid settings.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_90b86cc8",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Why do you squash proper error code with -EPERM? Just do \"return ret;\". By the way, I prefer calling variables that hold error codes \u0027error\u0027 so that you write:\n\nerror \u003d action();\nif (error) {\n    /* handle error */\n}",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_2e901b86",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "-EINVAL",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_4a6a1fb9",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "return ret",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_d0aa645b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Error handling?",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_ee60e3dc",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "return ret",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_eacb2b8b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Error handling?",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_900e2cc8",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "You are leaking cooling device and thermal zone device here.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_0e12f72e",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "And here as well.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_90b50cb8",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "I believe you should do unwinding in the order opposite of initialization. This means that you should unregister cooling and only then disable clocks.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_2a03632f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-26T22:10:42Z",
+      "side": 1,
+      "message": "Pull this out of #ifdef and drop ROCKCHIP_TMU_PM define.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

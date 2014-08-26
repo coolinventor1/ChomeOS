@@ -222,6 +222,29 @@
       "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_fee8955e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T19:24:59Z",
+      "side": 1,
+      "message": "Move mfd_add_devices to runs after this chunk of code.\nWe shouldn\u0027t do this after add devices. This cause kernel panic in ryu.",
+      "range": {
+        "startLine": 384,
+        "startChar": 15,
+        "endLine": 384,
+        "endChar": 27
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

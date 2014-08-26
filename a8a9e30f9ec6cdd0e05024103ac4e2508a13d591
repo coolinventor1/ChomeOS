@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "73c54578_7fb807c7",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T17:23:26Z",
+      "side": 1,
+      "message": "Should be level low.\n\nDone.",
+      "revId": "a8a9e30f9ec6cdd0e05024103ac4e2508a13d591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33810d18_67ca32e8",
         "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
         "patchSetId": 10
@@ -13,6 +30,24 @@
       "writtenOn": "2014-08-26T01:40:28Z",
       "side": 1,
       "message": "Should have \"wakeup-source;\"",
+      "revId": "a8a9e30f9ec6cdd0e05024103ac4e2508a13d591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_76a270ca",
+        "filename": "arch/arm/boot/dts/rk3288-evb-rk808.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T17:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33810d18_67ca32e8",
       "revId": "a8a9e30f9ec6cdd0e05024103ac4e2508a13d591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

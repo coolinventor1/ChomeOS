@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "73c54578_880cbf61",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T20:01:27Z",
+      "side": 1,
+      "message": "ectool still use protocol v2 to determine msg-\u003einsize.\n\nWhen we run command that expected null terminated string sush as \"ectool version\" or \"ectool console\", packet_len will be more than ec_dev-\u003emax_response.\n\nWe should add something like this here.\n\nif (msg-\u003einsize \u003e ec_dev-\u003edin_size - response_header_size) {\n  msg-\u003einsize \u003d ec_dev-\u003edin_size - response_header_size;\n}",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "739e256e_20d1f469",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -159,6 +176,29 @@
         "startChar": 0,
         "endLine": 99,
         "endChar": 16
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_be6d7d14",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T20:01:27Z",
+      "side": 1,
+      "message": "We don\u0027t suppose to free in_buf and out_buf here.\nThere 2 variables are in and out buffer in ec_dev. They are not dynamically allocated in this function",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 6
       },
       "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

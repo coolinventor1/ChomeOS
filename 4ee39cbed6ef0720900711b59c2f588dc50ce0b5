@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d0553d_be18d80c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T22:57:00Z",
+      "side": 1,
+      "message": "the following 4 defines do not seem to be used, and block lenght is already defined in drm_edid.h",
+      "revId": "4ee39cbed6ef0720900711b59c2f588dc50ce0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_2b04897b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-08-26T22:57:00Z",
+      "side": 1,
+      "message": "You can use existing defines from drm_dp_helper.h and if any are missing, backport from upstream kernel or possibly add in drm_dp_helper.h",
+      "revId": "4ee39cbed6ef0720900711b59c2f588dc50ce0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

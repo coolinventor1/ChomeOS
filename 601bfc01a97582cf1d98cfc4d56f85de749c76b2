@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9382b917_6d84d151",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T01:40:54Z",
+      "side": 1,
+      "message": "Should have wakeup-source;",
+      "revId": "601bfc01a97582cf1d98cfc4d56f85de749c76b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

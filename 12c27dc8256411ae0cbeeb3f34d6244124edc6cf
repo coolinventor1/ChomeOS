@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ca5d8f_138a2c0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T21:30:04Z",
+      "side": 1,
+      "message": "chrome-os-partner:31606",
+      "revId": "12c27dc8256411ae0cbeeb3f34d6244124edc6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

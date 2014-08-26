@@ -50,6 +50,23 @@
       "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13c88974_2b2c6920",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T00:29:29Z",
+      "side": 1,
+      "message": "Can you point to where in the TRM I can read up on this?",
+      "revId": "d44fbb9a615a486bc2ed50e7b89b73083fc168cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "9397195e_823edad1",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T01:28:40Z",
+      "side": 1,
+      "message": "Change to dout_size.",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b9c5d7_d9b8335f",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -483,6 +506,30 @@
       "side": 1,
       "message": "See https://chromium-review.googlesource.com/#/c/169903/\n\nThe commit message says this should probably be done on i2c too. I suppose this should be done now, lest it cause issues for ryu down the road. Thoughts?",
       "parentUuid": "138de944_943f4c3f",
+      "range": {
+        "startLine": 487,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 8
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739e256e_80754049",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T01:28:40Z",
+      "side": 1,
+      "message": "Please also add it to i2c code. Thanks.",
+      "parentUuid": "9399d985_123521eb",
       "range": {
         "startLine": 487,
         "startChar": 2,

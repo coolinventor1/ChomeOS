@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3ca5d8f_5367849f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-26T21:40:26Z",
+      "side": 1,
+      "message": "To find find last (most-significant) bit set of a integer, use fls()",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_41927cd6",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -49,6 +66,40 @@
     },
     {
       "key": {
+        "uuid": "d3cd11a8_9a83ed49",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-26T21:40:26Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9397195e_d6f26448",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-26T21:40:26Z",
+      "side": 1,
+      "message": "Consider doing it in 2 steps and use memcpy for the copy, it is faster (64 bit at a time instead of 8)",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f389353b_ad85dd4c",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -78,6 +129,41 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f389353b_ad85dd4c",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9397195e_766f1839",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-26T21:40:26Z",
+      "side": 1,
+      "message": "instead, declare an array of 0 byte in struct ec_host_requeest:\nuint8_t data[0]; \n\nThen the code become request-\u003edata[i] \u003d msg-\u003eoutdata[i];",
+      "parentUuid": "9399d985_c713dc73",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3ca5d8f_73b5e0b4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-26T21:40:26Z",
+      "side": 1,
+      "message": "remove cast\nis - allowed for unsigned?",
       "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

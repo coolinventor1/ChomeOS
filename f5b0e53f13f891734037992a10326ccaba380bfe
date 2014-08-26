@@ -225,6 +225,29 @@
     },
     {
       "key": {
+        "uuid": "13d4092d_8ab5dbb7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-26T20:12:14Z",
+      "side": 1,
+      "message": "In case of i2c, ec_dev-\u003emax_request does not include first one byte (0xda) and first two bytes (status and size) for ec_dev-\u003emax_response.\n\nI suggest we should define EC_MAX_REQUEST_OVERHEAD or some thing like this and add to din_size / dout_size.\n\nAlso, do din_size and din_size calculated the same way in protocol v2/v3. If that is not the case, we need to move this chunk of code to the if block above.",
+      "range": {
+        "startLine": 376,
+        "startChar": 28,
+        "endLine": 376,
+        "endChar": 40
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3d0553d_fee8955e",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2

@@ -16,6 +16,24 @@
       "revId": "7a4e5f2c950b1daf03b9d24252f677ddb82f6552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d36fd139_6accb372",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-27T03:25:25Z",
+      "side": 1,
+      "message": "yes, we should remove it. This line came from Mikko\u0027s early version. And in Mikko\u0027s recently upstream series, this line disappeared, and I have test the driver, it works ok when remove it.",
+      "parentUuid": "f3d0553d_f791d3d1",
+      "revId": "7a4e5f2c950b1daf03b9d24252f677ddb82f6552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

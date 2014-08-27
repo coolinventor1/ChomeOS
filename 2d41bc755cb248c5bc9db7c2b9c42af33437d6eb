@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53ef61ff_bf4e83f9",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_30d3d8e5",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c54578_8e2de782",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "static?",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_1f60ef5b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_8e2de782",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_c6c18213",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "yes, I want to enable/disable irq in rockchip_thermal_control().\nI should ger rid of it which you mean?",
+      "parentUuid": "13d4092d_90406cbd",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c54578_eeefc3d2",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "const.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_df302773",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_eeefc3d2",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_c64e22fb",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_4e6a2fb9",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d4092d_508d3421",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "-ENXIO",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_a6531e9f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_508d3421",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_6656568f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_6e14d35c",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d4092d_90b86cc8",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -138,6 +264,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "Why do you squash proper error code with -EPERM? Just do \"return ret;\". By the way, I prefer calling variables that hold error codes \u0027error\u0027 so that you write:\n\nerror \u003d action();\nif (error) {\n    /* handle error */\n}",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_a6a55e5a",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_90b86cc8",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -161,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_2531661f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_2e901b86",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3d0553d_4a6a1fb9",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -172,6 +334,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "return ret",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_65376e16",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d0553d_4a6a1fb9",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -195,6 +375,24 @@
     },
     {
       "key": {
+        "uuid": "53ef61ff_9ff73f37",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_d0aa645b",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c54578_ee60e3dc",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -206,6 +404,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "return ret",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_bff20347",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_ee60e3dc",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -229,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_26372e65",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d0553d_eacb2b8b",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d4092d_900e2cc8",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -240,6 +474,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "You are leaking cooling device and thermal zone device here.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_a5443681",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "I will use \"goto out_err\"",
+      "parentUuid": "13d4092d_900e2cc8",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -263,6 +515,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_e027ccd1",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "73c54578_0e12f72e",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d4092d_90b50cb8",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -280,6 +550,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_0546628c",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_90b50cb8",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3d0553d_2a03632f",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1
@@ -291,6 +579,24 @@
       "writtenOn": "2014-08-26T22:10:42Z",
       "side": 1,
       "message": "Pull this out of #ifdef and drop ROCKCHIP_TMU_PM define.",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_bf256333",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-08-27T18:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d0553d_2a03632f",
       "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

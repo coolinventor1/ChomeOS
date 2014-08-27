@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ef61ff_d0f7fc67",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "Here we should be taking a reference to the obj, and hold that reference until we have page_flipped away from it.\n\n(ie, we should unreference it in the next next (下下) flip_complete)",
+      "range": {
+        "startLine": 585,
+        "startChar": 34,
+        "endLine": 585,
+        "endChar": 47
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_31f1b070",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "This is too early; we haven\u0027t actually written the registers yet.  So, if an vsync happens between now and update_reg, finish_page_flip will incorrectly clear wait_vsync_event.",
+      "range": {
+        "startLine": 912,
+        "startChar": 1,
+        "endLine": 912,
+        "endChar": 39
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_90c61428",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "just pass in struct drm_crtc *crtc.",
+      "range": {
+        "startLine": 934,
+        "startChar": 39,
+        "endLine": 934,
+        "endChar": 71
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_d0a5bc8b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "pipe ?",
+      "range": {
+        "startLine": 949,
+        "startChar": 28,
+        "endLine": 949,
+        "endChar": 31
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_52d9d404",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "drm_vblank_get() in page_flip is independent of ctx-\u003eevent.",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 28
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_d2cca44d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "wait_vsync_event should be cleared even if ctx-\u003eevent is NULL, and doesn\u0027t need to happen while holding the event_lock.",
+      "range": {
+        "startLine": 951,
+        "startChar": 2,
+        "endLine": 951,
+        "endChar": 40
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_b125a033",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "Here at the end of a page flip we should unreference any previous buffers that we were just scanning out from.",
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_d0cc9c4d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T07:00:10Z",
+      "side": 1,
+      "message": "This isn\u0027t used.",
+      "range": {
+        "startLine": 959,
+        "startChar": 5,
+        "endLine": 959,
+        "endChar": 42
+      },
+      "revId": "f8105e8e1b1095ed874abf5c95c4e899bfa7f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

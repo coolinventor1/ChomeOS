@@ -269,6 +269,19 @@
 		status = "disabled";
 	};
 
+	spi0: spi@ff110000 {
+			compatible = "rockchip,rk3066-spi";
+			reg = <0xff110000 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&spi0_clk &spi0_tx &spi0_rx &spi0_cs0 &spi0_cs1>;
+			clocks = <&cru SCLK_SPI0>, <&cru PCLK_SPI0>;
+			clock-names = "spiclk", "apb_pclk";
+			status = "disabled";
+	};
+
 	usb_host0_ehci: usb@ff500000 {
 		compatible = "generic-ehci";
 		reg = <0xff500000 0x100>;
@@ -761,6 +774,24 @@
 						<7 23 RK_FUNC_1 &pcfg_pull_none>;
 			};
 			/* no rts / cts for uart2 */
+		};
+
+		spi0 {
+				spi0_clk: spi0-clk {
+					rockchip,pins = <5 12 RK_FUNC_1 &pcfg_pull_up>;
+				};
+				spi0_tx: spi0-tx {
+					rockchip,pins = <5 14 RK_FUNC_1 &pcfg_pull_up>;
+				};
+				spi0_rx: spi0-rx {
+					rockchip,pins = <5 15 RK_FUNC_1 &pcfg_pull_up>;
+				};
+				spi0_cs0: spi0-cs0 {
+					rockchip,pins = <5 13 RK_FUNC_1 &pcfg_pull_up>;
+				};
+				spi0_cs1: spi0-cs1 {
+					rockchip,pins = <5 16 RK_FUNC_1 &pcfg_pull_up>;
+				};
 		};
 
 		uart3 {

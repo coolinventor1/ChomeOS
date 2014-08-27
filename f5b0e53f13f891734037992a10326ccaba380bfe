@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3d0553d_9e599cc1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "parentUuid": "b3ca5d8f_5367849f",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399d985_41927cd6",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "73c54578_e24eb7fa",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "This needs to be initialized to 0 so it doesn\u0027t interfere with checksum calculation below. Alternatively I could memset the whole struct to 0 first?",
+      "parentUuid": "d3cd11a8_9a83ed49",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9397195e_d6f26448",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -94,6 +130,24 @@
       "writtenOn": "2014-08-26T21:40:26Z",
       "side": 1,
       "message": "Consider doing it in 2 steps and use memcpy for the copy, it is faster (64 bit at a time instead of 8)",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_2b5a4961",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9397195e_d6f26448",
       "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -153,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "73c54578_02c08bc5",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Definitely cleaner, but should probably add the field for the EC\u0027s master copy first and then uprev the copies of ec_commands.h in the kernel and in other repositories where it\u0027s used.",
+      "parentUuid": "9397195e_766f1839",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ca5d8f_73b5e0b4",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -164,6 +236,24 @@
       "writtenOn": "2014-08-26T21:40:26Z",
       "side": 1,
       "message": "remove cast\nis - allowed for unsigned?",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d4092d_5d930c95",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Removed cast. unary - is allowed for unsigned types, and gives the result we expect i.e. (csum + (-csum)) \u003d\u003d 0.\n\nI did have to look it up :)\nhttp://stackoverflow.com/questions/8026694/c-unary-minus-operator-behavior-with-unsigned-operands",
+      "parentUuid": "b3ca5d8f_73b5e0b4",
       "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -205,6 +295,30 @@
       "side": 1,
       "message": "If the result is EC_RES_INVALID_COMMAND, we know that we should fall back to proto v2. But if EC_CMD_GET_PROTOCOL_INFO fails for another reason, what can we do about it? Fall back to proto v2 sizes for max_request and max_response, but keep using proto v3? Retry EC_CMD_GET_PROTOCOL_INFO? What are the failure modes that we\u0027re anticipating for this?",
       "parentUuid": "9399d985_015a3460",
+      "range": {
+        "startLine": 189,
+        "startChar": 19,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_0f10b9b4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Actually if we receive a v2 response then it\u0027s always handled by the if statement above, since we end up returning some negative error value (-EPROTONOSUPPORT in I2C, -EBADMSG or -EMSGSIZE in SPI and LPC after failing to read a v3 packet).\n\nSo at the very least, if we get this far then we know that the EC supports v3. If we get EC_RES_INVALID_COMMAND from devidx \u003e\u003d 1, then the device doesn\u0027t exist. Any other error, or with devidx \u003d\u003d 0, retry probing once more and otherwise fall back to v2 behavior.",
+      "parentUuid": "9399d985_1c037a2e",
       "range": {
         "startLine": 189,
         "startChar": 19,
@@ -334,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "73c54578_a2e55f41",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d4092d_8ab5dbb7",
+      "range": {
+        "startLine": 376,
+        "startChar": 28,
+        "endLine": 376,
+        "endChar": 40
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3d0553d_fee8955e",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -345,6 +483,30 @@
       "writtenOn": "2014-08-26T19:24:59Z",
       "side": 1,
       "message": "Move mfd_add_devices to runs after this chunk of code.\nWe shouldn\u0027t do this after add devices. This cause kernel panic in ryu.",
+      "range": {
+        "startLine": 384,
+        "startChar": 15,
+        "endLine": 384,
+        "endChar": 27
+      },
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d0553d_3ed84827",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:13:22Z",
+      "side": 1,
+      "message": "Done. Thanks for finding that!",
+      "parentUuid": "f3d0553d_fee8955e",
       "range": {
         "startLine": 384,
         "startChar": 15,

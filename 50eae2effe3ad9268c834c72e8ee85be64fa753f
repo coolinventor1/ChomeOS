@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7338e55c_8437e814",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:14:12Z",
+      "side": 1,
+      "message": "Remove in next CL.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9333997e_45b6bc70",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:14:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t it became always true with the next CL?\nCan send_command be removed in the next CL?",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f343f5df_1d0013d1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:14:12Z",
+      "side": 1,
+      "message": "How can it happen? Is there a bug for this?",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f343f5df_dd8e2b25",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:14:12Z",
+      "side": 1,
+      "message": "This is kind of a ack. Can you add:\nTODO(gwendal):bug/31456: add specific driver for Samus PD.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

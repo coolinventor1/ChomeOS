@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d5b533_10c22a6a",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-27T09:37:09Z",
+      "side": 1,
+      "message": "Sorry, I forgot to remove this line.\nPlease review others first, I will fix it in next version.",
+      "range": {
+        "startLine": 454,
+        "startChar": 24,
+        "endLine": 454,
+        "endChar": 26
+      },
+      "revId": "6a4c8ed9169f9440cbf884c2821de0f03b05d2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

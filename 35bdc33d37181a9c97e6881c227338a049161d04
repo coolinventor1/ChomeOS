@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "13d4092d_fdcc184d",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:14:09Z",
+      "side": 1,
+      "message": "Done in cros_ec.c:cros_ec_cmd_xfer since this isn\u0027t bus-specific.",
+      "parentUuid": "73c54578_880cbf61",
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "739e256e_20d1f469",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -136,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "13d4092d_1da474a6",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9397195e_823edad1",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b9c5d7_d9b8335f",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 2
@@ -194,6 +236,30 @@
       "writtenOn": "2014-08-26T20:01:27Z",
       "side": 1,
       "message": "We don\u0027t suppose to free in_buf and out_buf here.\nThere 2 variables are in and out buffer in ec_dev. They are not dynamically allocated in this function",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 6
+      },
+      "revId": "35bdc33d37181a9c97e6881c227338a049161d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_4567aded",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T05:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d0553d_be6d7d14",
       "range": {
         "startLine": 168,
         "startChar": 1,

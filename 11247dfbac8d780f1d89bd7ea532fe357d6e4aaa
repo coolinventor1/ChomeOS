@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c54578_58931495",
+        "filename": "drivers/soc/tegra/pm-tegra132.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-27T00:25:07Z",
+      "side": 1,
+      "message": "This needs to check for t132 explicitly as well I think.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "11247dfbac8d780f1d89bd7ea532fe357d6e4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

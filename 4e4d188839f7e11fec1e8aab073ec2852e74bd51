@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_9a3aacfe",
+        "filename": "drivers/thermal/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T22:29:50Z",
+      "side": 1,
+      "message": "Hacking it into just this driver isn\u0027t a solution to that. Work with the upstream maintainer on resolving this -- upstreaming this current patch is at least as upstreamable so please go with something that is as close as possible to that goal.",
+      "parentUuid": "d61fbf43_c70c40a2",
+      "revId": "4e4d188839f7e11fec1e8aab073ec2852e74bd51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d02f88_887a3792",
         "filename": "drivers/thermal/tegra_therm_est.c",
         "patchSetId": 1

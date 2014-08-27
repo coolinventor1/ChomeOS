@@ -46,6 +46,29 @@
       "revId": "b21588f48094e94f0d6a3b6b48c5136ad17c9c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_2beed592",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-27T20:34:04Z",
+      "side": 1,
+      "message": "Use memcpy for this line",
+      "range": {
+        "startLine": 473,
+        "startChar": 10,
+        "endLine": 473,
+        "endChar": 16
+      },
+      "revId": "b21588f48094e94f0d6a3b6b48c5136ad17c9c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

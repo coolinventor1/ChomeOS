@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36fd139_2aa9db7f",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-08-27T03:19:36Z",
+      "side": 1,
+      "message": "There should be no these two files \"tegra-soc.h\" and \"tegra-dvfs.h\" in 3.14.",
+      "revId": "e9669f49a1aa335bcdee367b2839e0866f24bad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

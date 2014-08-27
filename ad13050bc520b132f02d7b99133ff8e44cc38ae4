@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e5591e_018f7422",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T19:40:48Z",
+      "side": 1,
+      "message": "This is a pretty odd way of doing the shift/mask thing for a register, especially doing the runtime ffs instead of using a constant (or variable).\n\nIt\u0027d be easier to just use a shift instead (16 or 0), since the field size is always the same.\n\nAnyway, please address that for upstream. We can pick this up locally for now.",
+      "revId": "ad13050bc520b132f02d7b99133ff8e44cc38ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

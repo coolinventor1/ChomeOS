@@ -113,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "1302498d_e92b3108",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-27T21:51:54Z",
+      "side": 1,
+      "message": "Yes, I think it would make sense to move enable/disable_irq() calls into rockchip_thermal_control() and remove them from rockchip_set_mode().",
+      "parentUuid": "93e5591e_c6c18213",
+      "revId": "2d41bc755cb248c5bc9db7c2b9c42af33437d6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c54578_eeefc3d2",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 1

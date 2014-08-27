@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_bb433b5a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:13:32Z",
+      "side": 1,
+      "message": "You set csum to 0 line 53, and set request-\u003echecksum to csum line 74, so you don\u0027t need to initialize request-\u003echecksum to 0 here.",
+      "parentUuid": "73c54578_e24eb7fa",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9397195e_d6f26448",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -219,6 +237,24 @@
       "side": 1,
       "message": "Definitely cleaner, but should probably add the field for the EC\u0027s master copy first and then uprev the copies of ec_commands.h in the kernel and in other repositories where it\u0027s used.",
       "parentUuid": "9397195e_766f1839",
+      "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f343f5df_1dd6d3d4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-27T18:13:32Z",
+      "side": 1,
+      "message": "Yes. crbug/408214",
+      "parentUuid": "73c54578_02c08bc5",
       "revId": "f5b0e53f13f891734037992a10326ccaba380bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

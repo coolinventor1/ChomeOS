@@ -22,6 +22,24 @@
       "revId": "11247dfbac8d780f1d89bd7ea532fe357d6e4aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f372151f_ebd265de",
+        "filename": "drivers/soc/tegra/pm-tegra132.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-08-27T00:49:14Z",
+      "side": 1,
+      "message": "Yes, I am thinking about this too. But thinking about we may not use this kernel for the next chip, I didn\u0027t add that. Anyway, will do that (We don\u0027t need to worry later.). Thanks.",
+      "parentUuid": "73c54578_58931495",
+      "revId": "11247dfbac8d780f1d89bd7ea532fe357d6e4aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "93e5591e_c1772c0f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T20:12:16Z",
+      "side": 1,
+      "message": "Discussed offline. Is this still reasonable, or would it be preferable to just do a check against ec_dev-\u003eproto_version?\n\nAt any rate the code for send_command and send_packet is nearly identical, I\u0027ll move the version check into a unified send_command that\u0027ll call either pkt_xfer or cmd_xfer.",
+      "parentUuid": "9333997e_45b6bc70",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f343f5df_1d0013d1",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_eb444d34",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T20:12:16Z",
+      "side": 1,
+      "message": "No bug, this was in response to Opal\u0027s comments in the previous patch that it\u0027s possible for the EC to support proto v3 but can return an unsuccessful result for GET_PROTOCOL_INFO. But on second glance depthcharge also only tries to probe once, so unless we have problems here I think I\u0027ll remove this.",
+      "parentUuid": "f343f5df_1d0013d1",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f343f5df_dd8e2b25",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -64,6 +100,24 @@
       "writtenOn": "2014-08-27T18:14:12Z",
       "side": 1,
       "message": "This is kind of a ack. Can you add:\nTODO(gwendal):bug/31456: add specific driver for Samus PD.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_cb3989be",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-27T20:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f343f5df_dd8e2b25",
       "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

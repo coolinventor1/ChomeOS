@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d0553d_f791d3d1",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T00:59:25Z",
+      "side": 1,
+      "message": "This is unexpected, why is this different when you enable tripping? Is this a bugfix for something else?",
+      "revId": "7a4e5f2c950b1daf03b9d24252f677ddb82f6552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

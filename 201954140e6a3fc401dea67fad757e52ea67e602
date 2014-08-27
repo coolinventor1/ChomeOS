@@ -16,6 +16,24 @@
       "revId": "201954140e6a3fc401dea67fad757e52ea67e602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7321c530_bf279fa0",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-27T22:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7321c530_ffd51755",
+      "revId": "201954140e6a3fc401dea67fad757e52ea67e602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

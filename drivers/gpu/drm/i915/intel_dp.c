@@ -3247,21 +3247,19 @@ static void intel_attach_psr_property(struct drm_connector *connector)
 	struct drm_device *dev = connector->dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	struct drm_property *prop;
+	uint64_t init_val;
 
 	prop = dev_priv->psr_property;
 	if (prop == NULL) {
-		prop = drm_property_create_enum(
-			dev,
-			i915_enable_psr ? EDP_PSR_ON : EDP_PSR_OFF,
-			"psr",
-			psr_names,
-			ARRAY_SIZE(psr_names));
+		prop = drm_property_create_enum(dev, 0, "psr", psr_names,
+						ARRAY_SIZE(psr_names));
 		if (prop == NULL)
 			return;
 
 		dev_priv->psr_property = prop;
 	}
-	drm_object_attach_property(&connector->base, prop, 0);
+	init_val = i915_enable_psr == 0 ? EDP_PSR_OFF : EDP_PSR_ON;
+	drm_object_attach_property(&connector->base, prop, init_val);
 }
 
 static bool

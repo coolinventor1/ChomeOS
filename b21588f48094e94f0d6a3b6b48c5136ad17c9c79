@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e5591e_61ac0024",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-27T20:15:24Z",
+      "side": 1,
+      "message": "Where do you declare this?",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 27
+      },
+      "revId": "b21588f48094e94f0d6a3b6b48c5136ad17c9c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -224,6 +224,7 @@
 #define TEGRA_PIN_OWR				_PIN(5)
 #define TEGRA_PIN_CLK_32K_IN			_PIN(6)
 #define TEGRA_PIN_JTAG_RTCK			_PIN(7)
+#define TEGRA_PIN_CSI_DSIB			_PIN(8)
 
 static const struct pinctrl_pin_desc tegra124_pins[] = {
 	PINCTRL_PIN(TEGRA_PIN_CLK_32K_OUT_PA0, "CLK_32K_OUT PA0"),
@@ -417,6 +418,7 @@ static const struct pinctrl_pin_desc tegra124_pins[] = {
 	PINCTRL_PIN(TEGRA_PIN_CLK_32K_IN, "CLK_32K_IN"),
 	PINCTRL_PIN(TEGRA_PIN_GMI_CLK_LB, "GMI_CLK_LB"),
 	PINCTRL_PIN(TEGRA_PIN_JTAG_RTCK, "JTAG_RTCK"),
+	PINCTRL_PIN(TEGRA_PIN_CSI_DSIB, "CSI_DSIB"),
 };
 
 static const unsigned clk_32k_out_pa0_pins[] = {
@@ -1494,6 +1496,10 @@ static const unsigned drive_ao4_pins[] = {
 	TEGRA_PIN_JTAG_RTCK,
 };
 
+static const unsigned csi_dsib_pins[] = {
+	TEGRA_PIN_CSI_DSIB,
+};
+
 enum tegra_mux {
 	TEGRA_MUX_BLINK,
 	TEGRA_MUX_CEC,
@@ -1579,6 +1585,8 @@ enum tegra_mux {
 	TEGRA_MUX_SYS,
 	TEGRA_MUX_CLK,
 	TEGRA_MUX_TMDS,
+	TEGRA_MUX_CSI,
+	TEGRA_MUX_DSIB,
 };
 
 static const char * const blink_groups[] = {
@@ -2686,6 +2694,14 @@ static const char * const tmds_groups[] = {
 	"ph2",
 };
 
+static const char * const csi_groups[] = {
+	"csi_dsib",
+};
+
+static const char * const dsib_groups[] = {
+	"csi_dsib",
+};
+
 #define FUNCTION(fname)					\
 	{						\
 		.name = #fname,				\
@@ -2778,10 +2794,13 @@ static const struct tegra_function tegra124_functions[] = {
 	FUNCTION(sys),
 	FUNCTION(clk),
 	FUNCTION(tmds),
+	FUNCTION(csi),
+	FUNCTION(dsib),
 };
 
 #define DRV_PINGROUP_REG_A	0x868	/* bank 0 */
 #define PINGROUP_REG_A		0x3000	/* bank 1 */
+#define APB_MISC_PINGROUP_REG_A	0x820	/* bank 2 */
 
 #define PINGROUP_REG_Y(r)	((r) - PINGROUP_REG_A)
 #define PINGROUP_REG_N(r)	-1
@@ -2861,6 +2880,33 @@ static const struct tegra_function tegra124_functions[] = {
 		.drvtype_reg = DRV_PINGROUP_DVRTYPE_##drvtype(r),	\
 		.drvtype_bank = 0,					\
 		.drvtype_bit = 6,					\
+	}
+
+#define APB_MISC_PINGROUP_REG_Y(r)	((r) - APB_MISC_PINGROUP_REG_A)
+#define APB_MISC_PINGROUP_REG_N(r)	-1
+
+#define APB_MISC_PINGROUP(pg_name, f0, f1, f_safe, r)			\
+	{								\
+		.name = #pg_name,					\
+		.pins = pg_name##_pins,					\
+		.npins = ARRAY_SIZE(pg_name##_pins),			\
+		.funcs = {						\
+			TEGRA_MUX_ ## f0,				\
+			TEGRA_MUX_ ## f1,				\
+		},							\
+		.func_safe = TEGRA_MUX_ ## f_safe,			\
+		.mux_reg = APB_MISC_PINGROUP_REG_Y(r),			\
+		.mux_bank = 2,						\
+		.mux_bit = 1,						\
+		.pupd_reg = -1,						\
+		.tri_reg = -1,						\
+		.einput_reg = -1,					\
+		.odrain_reg = -1,					\
+		.lock_reg = -1,						\
+		.ioreset_reg = -1,					\
+		.rcv_sel_reg = -1,					\
+		.drv_reg = -1,						\
+		.drvtype_reg = -1,					\
 	}
 
 static const struct tegra_pingroup tegra124_groups[] = {
@@ -3098,6 +3144,9 @@ static const struct tegra_pingroup tegra124_groups[] = {
        DRV_PINGROUP(hv0,         0x9b4,  2,  3,  4,  12,  5,  -1, -1,  28,  2,  -1, -1,  N),
        DRV_PINGROUP(sdio4,       0x9c4,  2,  3,  4,  12,  5,  20,  5,  28,  2,  30,  2,  N),
        DRV_PINGROUP(ao4,         0x9c8,  2,  3,  4,  12,  7,  20,  7,  28,  2,  30,  2,  Y),
+
+       /*			pg_name,	f0,	f1,	f_safe		r) */
+       APB_MISC_PINGROUP(	csi_dsib,	CSI,	DSIB,	DSIB,		0x820)
 };
 
 static const struct tegra_pinctrl_soc_data tegra124_pinctrl = {

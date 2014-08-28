@@ -6,7 +6,12 @@
  * published by the Free Software FoundatIon.
  */
 
+#include <linux/cpufreq.h>
+#include <linux/pm_opp.h>
+
 #include <mali_kbase_rk.h>
+
+static struct cpufreq_frequency_table *mali_freq_table;
 
 static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 {
@@ -105,6 +110,26 @@ int kbase_platform_early_init(void)
 	return 0;
 }
 
+static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
+{
+	int ret;
+
+	ret = of_init_opp_table(kbdev->dev);
+	if (ret) {
+		dev_err(kbdev->dev, "failed to init opp table: %d\n",
+			ret);
+		return ret;
+	}
+	ret = dev_pm_opp_init_cpufreq_table(kbdev->dev,
+			&mali_freq_table);
+	if (ret) {
+		dev_err(kbdev->dev, "failed to init opp table: %d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
 static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 {
 	struct kbase_rk *kbase_rk;
@@ -122,17 +147,30 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 		return MALI_FALSE;
 	}
 
-	dev_err(kbdev->dev, "initial clk = %lu\n", clk_get_rate(kbase_rk->clk));
-
 	ret = clk_prepare(kbase_rk->clk);
 	if (ret) {
 		dev_err(kbdev->dev, "prepare clk failed, %d\n", ret);
 		return MALI_FALSE;
 	}
 
+	ret = kbase_rk_get_opp_table(kbdev);
+	if (ret)
+		goto unprepare_clk;
+
+	ret = clk_set_rate(kbase_rk->clk, mali_freq_table[0].frequency);
+	if (ret)
+		goto unprepare_clk;
+
+	dev_info(kbdev->dev, "initial freq = %lu\n",
+		clk_get_rate(kbase_rk->clk));
+
 	kbdev->platform_context = kbase_rk;
 
 	return MALI_TRUE;
+unprepare_clk:
+	clk_unprepare(kbase_rk->clk);
+
+	return MALI_FALSE;
 }
 
 static void kbase_rk_platform_term(struct kbase_device *kbdev)

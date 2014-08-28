@@ -16,6 +16,40 @@
       "revId": "12fec376aed2e9db34d4c1ce8a9a840cd9f4c4c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_3c31591f",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T05:18:05Z",
+      "side": 1,
+      "message": "Sort alphabetically.",
+      "revId": "12fec376aed2e9db34d4c1ce8a9a840cd9f4c4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7321c530_c22cf3b8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T05:18:05Z",
+      "side": 1,
+      "message": "sort within a section by pin number if possible.",
+      "revId": "12fec376aed2e9db34d4c1ce8a9a840cd9f4c4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

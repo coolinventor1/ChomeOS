@@ -22,6 +22,24 @@
       "revId": "01dbea1897191eff70527251e262151d71edfc95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_5ba22fca",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T22:23:00Z",
+      "side": 1,
+      "message": "I was trying not to break Dan, who probably isn\u0027t getting this regulator yet.  Once he actually puts in a reference to it we should remove the always-on and boot-on.\n\n...that\u0027s kinda like what we\u0027re doing elsewhere, like SD cards.",
+      "parentUuid": "736f0577_5dfd3b15",
+      "revId": "01dbea1897191eff70527251e262151d71edfc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33f4add0_636d2acf",
+        "filename": "include/linux/thermal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-08-28T08:39:38Z",
+      "side": 1,
+      "message": "this was missed which breaks boards that have CONFIG_THERMAL_OF disabled: there\u0027s no set_trips arg here.  like the arm-generic board:\n\ndrivers/hwmon/lm90.c: In function \u0027lm90_probe\u0027:\ndrivers/hwmon/lm90.c:1694:8: error: too few arguments to function \u0027thermal_zone_of_sensor_register\u0027\n        NULL);\n        ^",
+      "revId": "35740a9a19099f29b0dd6eaa741e1f2210b1de90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

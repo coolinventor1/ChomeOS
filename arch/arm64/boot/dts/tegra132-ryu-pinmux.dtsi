@@ -840,6 +840,11 @@
 				nvidia,tristate = <TEGRA_PIN_DISABLE>;
 				nvidia,enable-input = <TEGRA_PIN_DISABLE>;
 			};
+
+			csi_dsib {
+				nvidia,pins = "csi_dsib";
+				nvidia,function = "dsib";
+			};
 		};
 
 		pinmux_unused_lowpower: unused_lowpower {

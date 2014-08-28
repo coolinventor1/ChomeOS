@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736f0577_894e19fa",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/io-domain.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:03:50Z",
+      "side": 1,
+      "message": "Heiko: do you want to fill any more detail in here?  I don\u0027t have actual 3188 schematics to verify what these are called on the chip.",
+      "revId": "839c3dd9551ccdd56df0358ade72aff78212b0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_8c770710",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:03:50Z",
+      "side": 1,
+      "message": "Fixed this to use \u0026 since I think that\u0027s technically more correct.",
+      "revId": "839c3dd9551ccdd56df0358ade72aff78212b0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

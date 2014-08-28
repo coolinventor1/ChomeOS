@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7321c530_5b99ae9a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-28T17:31:42Z",
+      "side": 1,
+      "message": "In patch set 4 I did this by moving the check for whether to run pkt_xfer or cmd_xfer into send_command and removing send_packet. How does that version look?",
+      "parentUuid": "7321c530_59722320",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7338e55c_8437e814",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -170,6 +188,24 @@
       "writtenOn": "2014-08-28T16:18:53Z",
       "side": 1,
       "message": "shouldn\u0027t we call it cmdv3_xfer? pkt vs cmd implies a change in  object transmitted, but it is still commands.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531681dd_6d839df9",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-28T17:31:42Z",
+      "side": 1,
+      "message": "I was trying to be consistent in terminology with depthcharge, see src/drivers/ec/cros/ec.h.\n\nIt might also be desirable to avoid saying explicitly \"cmdv3\" since the hope is that if the host command protocol gets updated to v4, v5, and so on, the bus-specific packet handling code won\u0027t need to be updated much since it just handles dumb packets.",
+      "parentUuid": "93e5591e_07c78481",
       "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

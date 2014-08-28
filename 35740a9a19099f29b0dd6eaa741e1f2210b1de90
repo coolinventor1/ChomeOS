@@ -16,6 +16,24 @@
       "revId": "35740a9a19099f29b0dd6eaa741e1f2210b1de90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d9696f_54d30496",
+        "filename": "include/linux/thermal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-08-28T08:46:50Z",
+      "side": 1,
+      "message": "posted CL:214696 to try and fix rather than revert everything",
+      "parentUuid": "33f4add0_636d2acf",
+      "revId": "35740a9a19099f29b0dd6eaa741e1f2210b1de90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

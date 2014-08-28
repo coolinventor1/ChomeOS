@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7321c530_59722320",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-28T16:18:53Z",
+      "side": 1,
+      "message": "send_packet is the same as send_command, except you use pkt_xfer instead of cmd_xfer.\nYou could have a single function if you add an function pointer argument.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7338e55c_8437e814",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2014-08-27T18:14:12Z",
       "side": 1,
       "message": "Remove in next CL.",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7321c530_79212702",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-28T16:18:53Z",
+      "side": 1,
+      "message": "ignore this comment.",
+      "parentUuid": "7338e55c_8437e814",
       "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -118,6 +153,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f343f5df_dd8e2b25",
+      "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_07c78481",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-28T16:18:53Z",
+      "side": 1,
+      "message": "shouldn\u0027t we call it cmdv3_xfer? pkt vs cmd implies a change in  object transmitted, but it is still commands.",
       "revId": "50eae2effe3ad9268c834c72e8ee85be64fa753f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3dfbd55_8eaf1b6a",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T13:41:26Z",
+      "side": 1,
+      "message": "I guess this is a copy\u0027n\u0027paste mistake?",
+      "revId": "53848905966b48988c2d77d60acbf1f1f2e79a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3dfbd55_6eb50fb5",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T13:41:26Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "53848905966b48988c2d77d60acbf1f1f2e79a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3fe95bb_084b2740",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T13:41:26Z",
+      "side": 1,
+      "message": "I guess this deserves an explainatory comment, along the lines of\n\n/*\n * On the rk3188 the io-domains are handled by a shared register with the\n * lower 8 bits being still being continuing drive-strength settings.\n */",
+      "revId": "53848905966b48988c2d77d60acbf1f1f2e79a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "530841ab_8b74b14b",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T13:41:26Z",
+      "side": 1,
+      "message": "remove blank line here?",
+      "revId": "53848905966b48988c2d77d60acbf1f1f2e79a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3dfbd55_0ed32be5",
+        "filename": "drivers/soc/rockchip/io-domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T13:41:26Z",
+      "side": 1,
+      "message": "I would vote for dev_crit and a longer message for this case.\n\nAs we discussed with Addy or Kever [my bad memory :-) ], the voltage higher than the io-domain is able to damage the chip and somebody must have really messed up to produce this.",
+      "revId": "53848905966b48988c2d77d60acbf1f1f2e79a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

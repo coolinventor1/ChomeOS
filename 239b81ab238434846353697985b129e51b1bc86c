@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d5b533_613bdee3",
+        "filename": "drivers/hwmon/lm90.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-28T09:20:08Z",
+      "side": 1,
+      "message": "error: too few arguments to function ‘thermal_zone_of_sensor_register’\n\nWhen I prepared this patch, there didn\u0027t have the related changes for thermal_zone_of_sensor_register yet, so when all patches merged, there has build error now.\n\nI will submit patches to fix it.",
+      "range": {
+        "startLine": 1694,
+        "startChar": 11,
+        "endLine": 1694,
+        "endChar": 13
+      },
+      "revId": "239b81ab238434846353697985b129e51b1bc86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

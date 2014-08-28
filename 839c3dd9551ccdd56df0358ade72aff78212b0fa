@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b37b3d36_eb4eb183",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/io-domain.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-08-28T18:25:42Z",
+      "side": 1,
+      "message": "- ap0-supply: The supply connected to AP0_VCC\n- ap1-supply: The supply connected to AP1_VCC\n- cif-supply: The supply connected to CIF_VCC\n- flash-supply: The supply connected to FLASH_VCC\n- vccio0-supply: The supply connected to VCCIO0\n- vccio1-supply: The supply connected to VCCIO1\n                          Sometimes also labeled VCCIO1 and VCCIO2\n- lcdc0-supply: The supply connected to LCD0_VCC\n- lcdc1-supply: The supply connected to LCD1_VCC",
+      "revId": "839c3dd9551ccdd56df0358ade72aff78212b0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37ef124_8c770710",
         "filename": "drivers/soc/rockchip/io-domain.c",
         "patchSetId": 4

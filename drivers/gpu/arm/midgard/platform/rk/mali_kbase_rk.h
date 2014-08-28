@@ -36,8 +36,14 @@
 
 kbase_platform_funcs_conf kbase_rk_platform_funcs;
 
+struct kbase_rk_fv {
+	unsigned long freq;
+	unsigned long volt;
+};
+
 struct kbase_rk {
 	struct clk *clk;
+	struct kbase_rk_fv *fv_table;
 	bool is_powered;
 };
 

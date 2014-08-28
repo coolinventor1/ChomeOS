@@ -17,6 +17,9 @@
 menuconfig MALI_MIDGARD
 	tristate "Mali Midgard series support"
 	default n
+	select PM_RUNTIME
+	select PM_OPP
+	select CPU_FREQ
 	help
 	  Enable this option to build support for a ARM Mali Midgard GPU.
 

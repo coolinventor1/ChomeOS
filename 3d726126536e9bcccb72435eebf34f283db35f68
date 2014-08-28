@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "531681dd_fb91abd1",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-28T00:07:09Z",
+      "side": 1,
+      "message": "I still do not see you using get_governor_parent_kobj() here.",
+      "revId": "3d726126536e9bcccb72435eebf34f283db35f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_364bb840",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-28T00:07:09Z",
+      "side": 1,
+      "message": "Should be happening after you remove sysfs group, not before.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1009,
+        "endChar": 0
+      },
+      "revId": "3d726126536e9bcccb72435eebf34f283db35f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_b63ee8a2",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-28T00:07:09Z",
+      "side": 1,
+      "message": "This should also use get_governor_parent_kobj()",
+      "revId": "3d726126536e9bcccb72435eebf34f283db35f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

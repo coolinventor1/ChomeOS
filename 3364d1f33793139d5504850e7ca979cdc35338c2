@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7321c530_a5d9c907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "CHROMIUM: ARM: dts: Add mali to main rk3288 file\n\nAre there any plans to take mali support upstream, or is that too far off?",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531681dd_471b18d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "No need to repeat it here.  Just say:\n\n Add mali to the main rk3288.dtsi file.",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_6a3e1fd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "Put next to Change-Id.",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531681dd_67af3c1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "Did you boot?  Did graphics work?",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_ea49cf7d",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "Should be:\n\n gpu: gpu@ffa30000\n\nAlso: please put this so that it\u0027s sorted by vase address.  That means it should go below the watchdog.",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531681dd_e70fcc97",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "nit: please line up spacing.  See the timer above for an example.",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7321c530_25f85959",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T15:23:10Z",
+      "side": 1,
+      "message": "Should we have a status \u003d \"disabled\" here and enable in the board dts file?  Probably...",
+      "revId": "3364d1f33793139d5504850e7ca979cdc35338c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736f0577_5dfd3b15",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-28T22:13:57Z",
+      "side": 1,
+      "message": "I also don\u0027t think this one should be regulator-boot-on since we need to enable it through lcd_en?  Also why the regulator-always-on?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "01dbea1897191eff70527251e262151d71edfc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

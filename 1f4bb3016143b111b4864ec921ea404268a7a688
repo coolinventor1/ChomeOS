@@ -22,6 +22,24 @@
       "revId": "1f4bb3016143b111b4864ec921ea404268a7a688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_dea5215a",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-29T04:00:44Z",
+      "side": 1,
+      "message": "It\u0027s not a hard-and-fast rule, but I\u0027ve been trying just because I haven\u0027t found a better ordering.  Given that this node is already alphabetical it would be nice to keep it that way.",
+      "parentUuid": "f35a15dc_f610c024",
+      "revId": "1f4bb3016143b111b4864ec921ea404268a7a688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

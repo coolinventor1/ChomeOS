@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f35a15dc_6299669b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-08-29T17:25:33Z",
+      "side": 1,
+      "message": "seems weird this has \"accel\" in the name. I think it\u0027s because you are using IIO_ACCEL for the gyro. If you take my suggestion and change to IIO_ANGL_VEL, it will probably read \"in_angl_vel_y_gyro_input\" or something like that, which makes more sense.",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "2a3e60fc4b919a3dec061648cc5d20b9fa3b3d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37ef124_e2c6c728",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 5

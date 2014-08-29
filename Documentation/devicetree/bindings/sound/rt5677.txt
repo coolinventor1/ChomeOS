@@ -27,6 +27,9 @@ Optional properties:
   Boolean. Indicate MIC1/2 input and LOUT1/2/3 outputs are differential,
   rather than single-ended.
 
+- realtek,asrc-en : Boolean. Indicate the Asynchronous Sample Rate Converter
+  function should be enabled.
+
 Pins on the device (for linking into audio routes):
 
   * IN1P
@@ -56,4 +59,5 @@ rt5677 {
 	realtek,pow-ldo2-gpio =
 		<&gpio TEGRA_GPIO(V, 3) GPIO_ACTIVE_HIGH>;
 	realtek,in1-differential = "true";
+	realtek,asrc-en = "true";
 };

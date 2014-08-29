@@ -3820,6 +3820,21 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 					RT5677_GPIO5_DIR_OUT);
 	}
 
+	if (rt5677->pdata.asrc_en) {
+		/* Enable I2S1 ASRC Function */
+		regmap_write(rt5677->regmap, RT5677_ASRC_1, 0x0001);
+		/*
+		 * Enable DAC ASRC for Stereo DAC
+		 * Enable DMIC ASRC for Stereo1 ADC
+		 * Enable ADC ASRC for Stereo1
+		 */
+		regmap_write(rt5677->regmap, RT5677_ASRC_2, 0x4820);
+		/* ASRC Clock Source for Stereo DAC = clk_i2s1_asrc */
+		regmap_write(rt5677->regmap, RT5677_ASRC_3, 0x1000);
+		/* ASRC Clock Source for Stereo1 ADC = clk_i2s1_asrc */
+		regmap_write(rt5677->regmap, RT5677_ASRC_5, 0x1000);
+	}
+
 	rt5677_init_gpio(i2c);
 	rt5677_request_codec_gpios(rt5677, i2c);
 

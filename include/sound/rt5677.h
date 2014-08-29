@@ -27,6 +27,8 @@ struct rt5677_platform_data {
 	bool lout3_diff;
 	/* DMIC2 clock source selection */
 	enum rt5677_dmic2_clk dmic2_clk_pin;
+	/* Asynchronous Sample Rate Converter can be optionally enabled */
+	bool asrc_en;
 };
 
 #endif

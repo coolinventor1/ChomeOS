@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3541db2_7d9ef7df",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-08-29T17:57:11Z",
+      "side": 1,
+      "message": "why do you need TEGRA124_SOCTHERM\u003dy ?",
+      "revId": "ddd9439d5d46625132d374272f1426d735fd0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

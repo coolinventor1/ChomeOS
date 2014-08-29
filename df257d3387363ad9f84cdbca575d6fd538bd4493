@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f35a15dc_383728ce",
+        "filename": "Documentation/devicetree/bindings/fuse/nvidia,tegra20-fuse.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-29T00:06:32Z",
+      "side": 1,
+      "message": "There should be some comment here about the different in tegra132-efuse.",
+      "revId": "df257d3387363ad9f84cdbca575d6fd538bd4493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

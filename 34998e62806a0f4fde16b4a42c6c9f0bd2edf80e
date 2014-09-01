@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b36eddae_93753c4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T02:45:50Z",
+      "side": 1,
+      "message": "stup?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "34998e62806a0f4fde16b4a42c6c9f0bd2edf80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3969ec74_4a8a5395",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 2

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b7614c_10502440",
+        "filename": "drivers/gpu/drm/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T15:58:26Z",
+      "side": 1,
+      "message": "If we moved this to the top of this file, would it solve the drm_panel -EPROBE_DEFER problem for everyone?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "f4aa252d41fdedfcc4290c89a43aba84f8bf9832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a7bd22_ab0f2998",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T15:58:26Z",
+      "side": 1,
+      "message": "This is set when the struct is initialized.",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "revId": "f4aa252d41fdedfcc4290c89a43aba84f8bf9832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

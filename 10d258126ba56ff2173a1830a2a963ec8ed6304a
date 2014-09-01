@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5353e1fc_330392e1",
+        "filename": "drivers/thermal/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-01T09:07:53Z",
+      "side": 1,
+      "message": "I think it\u0027s better to change as \"ARCH_TEGRA_124_SOC\".",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "10d258126ba56ff2173a1830a2a963ec8ed6304a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_160e7ac9",
+        "filename": "drivers/thermal/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-01T09:07:53Z",
+      "side": 1,
+      "message": "It\u0027s better to change as \"ARCH_TEGRA_132_SOC\" here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 22
+      },
+      "revId": "10d258126ba56ff2173a1830a2a963ec8ed6304a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

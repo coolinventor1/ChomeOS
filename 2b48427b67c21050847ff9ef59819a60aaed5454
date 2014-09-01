@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5353e1fc_f0cbc058",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T02:22:51Z",
+      "side": 1,
+      "message": "clk: rockchip: add clock for eDP",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "2b48427b67c21050847ff9ef59819a60aaed5454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_30ce2869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T02:22:51Z",
+      "side": 1,
+      "message": "In commit message explain why we need the three clocks, and how they will be used: \n * SCLK_EDP_24M\n * SCLK_EDP\n * PCLK_EDP_CTRL",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "2b48427b67c21050847ff9ef59819a60aaed5454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_b3a8787d",
+        "filename": "include/dt-bindings/clock/rk3288-cru.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T02:22:51Z",
+      "side": 1,
+      "message": "No blank line above EDP_24M ... there is no gap between 103 \u0026 104.",
+      "revId": "2b48427b67c21050847ff9ef59819a60aaed5454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

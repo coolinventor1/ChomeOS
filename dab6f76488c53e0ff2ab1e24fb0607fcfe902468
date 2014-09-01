@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b36eddae_b9ccd74c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "I\u0027d rather see \"struct rk_iommu *iommu\" for all of these functions.",
+      "range": {
+        "startLine": 190,
+        "startChar": 32,
+        "endLine": 190,
+        "endChar": 50
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_f5cbb258",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "indent with tab",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 3
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_75fd027b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "*BOOM*.  You just crashed the kernel :-).\n\nJust use \"dev\" throughout this function, not data-\u003eiommu.",
+      "range": {
+        "startLine": 398,
+        "startChar": 10,
+        "endLine": 398,
+        "endChar": 21
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_33855283",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 9
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_19b5cbb5",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "This seems wrong.  I think you want to clear the IRQ after processing it, not clear the mask.",
+      "range": {
+        "startLine": 500,
+        "startChar": 8,
+        "endLine": 500,
+        "endChar": 32
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_95bc26c8",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "This line actually needs 9 tabs.  That tells me that we need to refactor rockchip_iommu_irq() into some helper function.",
+      "range": {
+        "startLine": 508,
+        "startChar": 5,
+        "endLine": 508,
+        "endChar": 37
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_5382d67b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "fix align",
+      "range": {
+        "startLine": 547,
+        "startChar": 9,
+        "endLine": 547,
+        "endChar": 13
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_79bcff9f",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "Please remove sysfs from initial patch.  Add it in a follow-on patch.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 0,
+        "endLine": 1048,
+        "endChar": 1
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_935efe59",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "I would call this \"iommu\":\n\n struct rk_iommu *iommu;",
+      "range": {
+        "startLine": 1054,
+        "startChar": 23,
+        "endLine": 1054,
+        "endChar": 27
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_d5c6ae51",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "Can you do this in rockchip_iommu_init_driver()",
+      "range": {
+        "startLine": 1058,
+        "startChar": 7,
+        "endLine": 1058,
+        "endChar": 29
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_99c71b28",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "devm_ioremap_resource()",
+      "range": {
+        "startLine": 1114,
+        "startChar": 23,
+        "endLine": 1114,
+        "endChar": 35
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_737fdab4",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "space, not tab",
+      "range": {
+        "startLine": 1126,
+        "startChar": 4,
+        "endLine": 1126,
+        "endChar": 5
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_b5c12a3d",
+        "filename": "drivers/iommu/rockchip-iommu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "struct rk_iommu",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_59bf4395",
+        "filename": "drivers/iommu/rockchip-iommu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "dev",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_39b287ce",
+        "filename": "drivers/iommu/rockchip-iommu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:57:59Z",
+      "side": 1,
+      "message": "owner",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "dab6f76488c53e0ff2ab1e24fb0607fcfe902468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

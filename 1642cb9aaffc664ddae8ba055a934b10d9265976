@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532cc17a_b19142d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T17:04:49Z",
+      "side": 1,
+      "message": "This didn\u0027t seem to take effect.  Why?",
+      "revId": "1642cb9aaffc664ddae8ba055a934b10d9265976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31c1d53_c62c44b9",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-02T21:58:46Z",
+      "side": 1,
+      "message": "Is this udelay to wait for the power to come up ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "532cc17a_5d3737cc",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-02T21:58:46Z",
+      "side": 1,
+      "message": "Do we also need any udelays here to wait for things to turn off?",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 37
+      },
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

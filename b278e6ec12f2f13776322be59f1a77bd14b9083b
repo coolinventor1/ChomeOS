@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b395fdbe_d0f7aa67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-02T18:03:01Z",
+      "side": 1,
+      "message": "Actually, yeah, follow david\u0027s advice here on the commit message : \nCHROMIUM: arm64: dts: ryu:",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "b278e6ec12f2f13776322be59f1a77bd14b9083b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a1690c_f73912be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T17:26:36Z",
+      "side": 1,
+      "message": "The grammar/wording on this commit message could probably be cleaned up a bit and perhaps mention it\u0027s for t124.",
+      "revId": "abaecee0382b2934986912121044f29d4e8415d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

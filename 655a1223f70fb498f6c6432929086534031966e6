@@ -16,6 +16,41 @@
       "revId": "655a1223f70fb498f6c6432929086534031966e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f38bf5a0_cc63971e",
+        "filename": "sound/soc/generic/simple-card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1107394
+      },
+      "writtenOn": "2014-09-02T17:42:03Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "f35a15dc_fc3e5fa3",
+      "revId": "655a1223f70fb498f6c6432929086534031966e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "532cc17a_bca5998c",
+        "filename": "sound/soc/generic/simple-card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1107394
+      },
+      "writtenOn": "2014-09-02T17:42:03Z",
+      "side": 1,
+      "message": "This is also a problem. I\u0027ll fix this up in v2.",
+      "revId": "655a1223f70fb498f6c6432929086534031966e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

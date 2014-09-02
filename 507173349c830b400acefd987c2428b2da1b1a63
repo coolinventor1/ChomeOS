@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b395fdbe_10ccb270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T17:56:38Z",
+      "side": 1,
+      "message": "Probably should be:\nCHROMIUM: arm64: dts: ryu:",
+      "revId": "507173349c830b400acefd987c2428b2da1b1a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f38bf5a0_776a50b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T17:56:38Z",
+      "side": 1,
+      "message": "Can still use the same BUG as the audio stuff even if it gets checked in separately.",
+      "revId": "507173349c830b400acefd987c2428b2da1b1a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

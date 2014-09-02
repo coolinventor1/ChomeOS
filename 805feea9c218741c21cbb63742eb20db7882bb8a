@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5353e1fc_19406fbb",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-02T09:45:09Z",
+      "side": 1,
+      "message": "warning: \u0027rk32_hdmi_clk_disable\u0027 defined but not used [-Wunused-function]",
+      "range": {
+        "startLine": 226,
+        "startChar": 11,
+        "endLine": 226,
+        "endChar": 32
+      },
+      "revId": "805feea9c218741c21cbb63742eb20db7882bb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_393d3346",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-02T09:45:09Z",
+      "side": 1,
+      "message": "warning: \u0027drm_display_mode_to_vic\u0027 defined but not used [-Wunused-function]",
+      "range": {
+        "startLine": 498,
+        "startChar": 11,
+        "endLine": 498,
+        "endChar": 33
+      },
+      "revId": "805feea9c218741c21cbb63742eb20db7882bb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

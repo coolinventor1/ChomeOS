@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f374d57c_e477840e",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T20:42:33Z",
+      "side": 1,
+      "message": "nit: if one side of an if statement has braces \"{\" and \"}\", both sides should.",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "734e2558_e5777e0e",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T20:42:33Z",
+      "side": 1,
+      "message": "Remove the dev_dbg.",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f374d57c_24fdfc16",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T20:42:33Z",
+      "side": 1,
+      "message": "Please add a comment justifying each of the sleeps.",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d371918d_8804277e",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T20:42:33Z",
+      "side": 1,
+      "message": "nit, I think this is clearer as:\n\n hprt0 \u003d dwc2_read_hptr0(hsotg);\n writel(hprt0 | HPRT0_RES, hsotg-\u003eregs + HPRT0);\n usleep_range(100000, 150000);\n writel(hprt0 \u0026 ~HPRT0_SUSP, hsotg-\u003eregs + HPRT0);",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

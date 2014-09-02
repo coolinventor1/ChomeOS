@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b395fdbe_d0fc0ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-02T17:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38bf5a0_2cb5dbb5",
+      "revId": "466fa55b2527b20d56670622902ffaed9f91f6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f38bf5a0_8cbc2fa1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

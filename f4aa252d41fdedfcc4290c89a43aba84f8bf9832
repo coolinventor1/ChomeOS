@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "5353e1fc_96226cc3",
+        "filename": "drivers/gpu/drm/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-02T00:47:05Z",
+      "side": 1,
+      "message": "right, if I moved panel/ to the top of rockchip/, the panel-simple will probe before rockchip drm, and drm_panel -EPROBE_DEFER problem disappear.",
+      "parentUuid": "53b7614c_10502440",
+      "revId": "f4aa252d41fdedfcc4290c89a43aba84f8bf9832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3a7bd22_ab0f2998",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 8
@@ -42,6 +60,24 @@
         "endLine": 348,
         "endChar": 62
       },
+      "revId": "f4aa252d41fdedfcc4290c89a43aba84f8bf9832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_79379f63",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-02T00:47:05Z",
+      "side": 1,
+      "message": "I will remove it at next patch set",
+      "parentUuid": "b3a7bd22_ab0f2998",
       "revId": "f4aa252d41fdedfcc4290c89a43aba84f8bf9832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

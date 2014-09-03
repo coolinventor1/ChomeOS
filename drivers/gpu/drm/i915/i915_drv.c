@@ -36,6 +36,7 @@
 
 #include <linux/console.h>
 #include <linux/module.h>
+#include <linux/pm_dark_resume.h>
 #include <drm/drm_crtc_helper.h>
 
 static int i915_modeset __read_mostly = -1;
@@ -524,8 +525,11 @@ static int i915_drm_freeze(struct drm_device *dev)
 		}
 
 		cancel_delayed_work_sync(&dev_priv->rps.delayed_resume_work);
-
 		drm_irq_uninstall(dev);
+	}
+
+	if (drm_core_check_feature(dev, DRIVER_MODESET) &&
+	    !dev_dark_resume_active(dev->dev)) {
 		dev_priv->enable_hotplug_processing = false;
 		/*
 		 * Disable CRTCs directly since we want to preserve sw state
@@ -649,10 +653,13 @@ static int __i915_drm_thaw(struct drm_device *dev, bool restore_gtt_mappings)
 
 		error = i915_gem_init_hw(dev);
 		mutex_unlock(&dev->struct_mutex);
-
-		/* We need working interrupts for modeset enabling ... */
+		/* We need working interrupts for modeset enabling ... We also
+		 * need it to call i915_gem_suspend if this is a dark resume */
 		drm_irq_install(dev);
+	}
 
+	if (drm_core_check_feature(dev, DRIVER_MODESET) &&
+	    !dev_dark_resume_active(dev->dev)) {
 		intel_modeset_init_hw(dev);
 
 		drm_modeset_lock_all(dev);
@@ -889,8 +896,10 @@ static int i915_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
 	driver.driver_features &= ~(DRIVER_USE_AGP);
 
 	ret = drm_get_pci_dev(pdev, ent, &driver);
-	if (ret == 0)
+	if (ret == 0) {
 		ret = sysfs_create_group(&pdev->dev.kobj, &mutex_ctrl_group);
+		dev_dark_resume_init(&pdev->dev, NULL, -1, NULL);
+	}
 
 	return ret;
 }
@@ -900,6 +909,7 @@ i915_pci_remove(struct pci_dev *pdev)
 {
 	struct drm_device *dev = pci_get_drvdata(pdev);
 
+	dev_dark_resume_remove(&pdev->dev);
 	drm_put_dev(dev);
 }
 

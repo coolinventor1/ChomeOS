@@ -165,6 +165,10 @@
 		regulator-always-on;
 		regulator-boot-on;
 	};
+	display-subsystem {
+		compatible = "rockchip,display-subsystem";
+		ports = <&vopl_out>,<&vopb_out>;
+	};
 };
 
 &emmc {
@@ -386,10 +390,34 @@
 &edp {
 	status = "okay";
 	rockchip,panel = <&panel>;
+	ports {
+		edp_in: port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			edp_in_vopb: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&vopb_out_edp>;
+			};
+			edp_in_vopl: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&vopl_out_edp>;
+			};
+		};
+	};
 };
 
 &vopb {
 	status = "okay";
+	vopb_out: port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		vopb_out_edp: endpoint@0 {
+			remote-endpoint=<&edp_in_vopb>;
+		};
+		vopb_out_hdmi: endpoint@1 {
+			remote-endpoint=<&hdmi_in_vopb>;
+		};
+	};
 };
 
 &vopb_mmu {
@@ -398,6 +426,17 @@
 
 &vopl {
 	status = "okay";
+	vopl_out: port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		vopl_out_edp: endpoint@0 {
+			remote-endpoint=<&edp_in_vopl>;
+		};
+		vopl_out_hdmi: endpoint@1 {
+			remote-endpoint=<&hdmi_in_vopl>;
+		};
+	};
+
 };
 
 &vopl_mmu {
@@ -406,6 +445,20 @@
 
 &hdmi {
 	status = "okay";
+	ports {
+		hdmi_in: port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			hdmi_in_vopb: endpoint@0 {
+				reg = <0>;
+				remote-endpoint =<&vopb_out_hdmi>;
+			};
+			hdmi_in_vopl: endpoint@1 {
+				reg = <1>;
+				remote-endpoint =<&vopl_out_hdmi>;
+			};
+		};
+	};
 };
 
 &gpu {

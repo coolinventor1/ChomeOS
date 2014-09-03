@@ -19,6 +19,75 @@
     },
     {
       "key": {
+        "uuid": "90e70f94_22466e8b",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "What if the port is already in suspend? I think you should check if HPRT0_SUSP is set here, and just return in that case because you\u0027re all done.",
+      "parentUuid": "f374d57c_e477840e",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e70f94_0225aa10",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this makes sense. If the port is not connected it should be in DWC2_L3 (disconnected), and that\u0027s where it should stay for this case. You don\u0027t restore the state on resume either.",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_f2c9f6f2",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "nit: It would be cleaner if you factor this out into its own function that is called by both this and dwc2_port_suspend().",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e70f94_4215f2d3",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "There\u0027s also a GateHclk bit... is that not applicable for this as well?",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "734e2558_e5777e0e",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 2
@@ -64,6 +133,57 @@
       "writtenOn": "2014-09-02T20:42:33Z",
       "side": 1,
       "message": "nit, I think this is clearer as:\n\n hprt0 \u003d dwc2_read_hptr0(hsotg);\n writel(hprt0 | HPRT0_RES, hsotg-\u003eregs + HPRT0);\n usleep_range(100000, 150000);\n writel(hprt0 \u0026 ~HPRT0_SUSP, hsotg-\u003eregs + HPRT0);",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e70f94_62bfd64a",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "Why do you unconditionally drive resume signalling? Shouldn\u0027t you check if a device is connected first, just as you do on suspend? In the same manner, you should somehow keep track of whether the port was already suspended before global suspend (host-\u003elx_state might help for that) and skip the resume in that case, or you\u0027ll mess up the USB core\u0027s own bookkeeping.",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_5282ca7b",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "100ms?!? That sounds like waaaay overkill for a port resume. T_DRSMDN in USB 2.0 7.1.7.7 is defined as 20ms, shouldn\u0027t that be all that we need here?",
+      "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e70f94_a503a82d",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-09-03T03:41:41Z",
+      "side": 1,
+      "message": "This whole resume code snippet seems to be a straight copy of the CLEAR_FEATURE(PORT_SUSPEND) code in dwc2_hcd_hub_control(). You should factor it out into a separate function and call that from both places.",
       "revId": "e422cb22715c1762952d84781d13659a24a3ed78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -23,3 +23,12 @@ config ROCKCHIP_DW_HDMI
           This selects support for Rockchip SoC specific extensions to the
           Synopsys DesignWare HDMI driver. Select this option
           for platforms based RK3288 SoC's.
+
+config ROCKCHIP_EDP
+	bool "Rockchip edp support"
+	depends on DRM_ROCKCHIP
+	help
+	  Choose this option if you have a Rockchip eDP.
+	  Rockchip rk3288 SoC has eDP TX Controller can be used.
+	  If you have an Embedded DisplayPort Panel, say Y to enable its
+	  driver.

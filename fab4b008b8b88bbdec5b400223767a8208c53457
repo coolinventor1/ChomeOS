@@ -1,0 +1,555 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0042704_5f626fe5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "rockchip",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 7
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_5e203533",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "/* For each bound crtc, bind the encoders attached to its remote endpoint. */",
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_62d59855",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "win_mask",
+      "range": {
+        "startLine": 83,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_df031fdf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "Perhaps: \n  VOP_FMT_ARGB8888\n\nSince these are register fields, just #define them.\n\nAlso, you are missing an \u00278\u0027, should be: ARGB8888 (four letters, so four 8s)",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 8
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_dfb55fcf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "formats_23 ?",
+      "range": {
+        "startLine": 200,
+        "startChar": 22,
+        "endLine": 200,
+        "endChar": 33
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_3fc447da",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": ".compatible \u003d \"rockchip,rk3288-vop\",\n\n\nI don\u0027t think you need separate compatibles.  Just use the same for both.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 42
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_5e16f5b3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "mask",
+      "range": {
+        "startLine": 335,
+        "startChar": 31,
+        "endLine": 335,
+        "endChar": 34
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_22df9075",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "Avoid doing so many memory accesses:\n\n{\n  uint32_t cached_val \u003d ctx-\u003eregsbak[offset];\n  cached_val \u003d (cached_val \u0026 ~mask) | v;\n  writel(cached_val, ctx-\u003eregs + offset);\n  ctx-\u003eregsbak[offset] \u003d cached_val;\n}",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 11
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_3e79e903",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 13
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_7ee8915b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 404,
+        "startChar": 9,
+        "endLine": 404,
+        "endChar": 10
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_1ef74d3a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "#define these magic register values.",
+      "range": {
+        "startLine": 586,
+        "startChar": 39,
+        "endLine": 586,
+        "endChar": 43
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_bf0053d3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "This is too late.  An interrupt could occur already.  You need to take a reference before vop_cfg_done()",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 32
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_7fbc0bc6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "Add \"vsync_work_pending \u003d true;\" here too, so you can unref the old front buffer at the next vblank.",
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_fefb8120",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "enable_irq();",
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_5fc14f3a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "disable_irq();",
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_9fd6b7fb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "I think this logic is backwards.  If ctx is NULL, this function crashes @ spin_lock_irqsave().  I think you meant:\n\n if (!ctx || ctx-\u003epipe \u003c0 || !ctx-\u003edrm_dev || ctx-\u003edpms !\u003d DRM_MODE_DPMS_ON)\n   return IRQ_HANDLED;\n\n\nBut, none of those should be possible if we are using enable_irq() / disable_irq() properly.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 5,
+        "endLine": 1041,
+        "endChar": 8
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_bf34d711",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "You probably only want to do this:\n\n  if (intr0_reg \u0026 LINE_FLAG_INTR) {\n\n  }",
+      "range": {
+        "startLine": 1053,
+        "startChar": 0,
+        "endLine": 1057,
+        "endChar": 46
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_3fd0c333",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "dev_err is enough, no need for \"vop%d\" or \"ctx%d\".",
+      "range": {
+        "startLine": 1115,
+        "startChar": 35,
+        "endLine": 1115,
+        "endChar": 40
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_dfaafb06",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "Check after each devm_clk_get(), and return the actual error.",
+      "range": {
+        "startLine": 1117,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 17
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_bfb7376d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "This is not necessary; vop_clk_enable already prints an error.",
+      "range": {
+        "startLine": 1121,
+        "startChar": 2,
+        "endLine": 1122,
+        "endChar": 14
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_1fd50724",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "return the error from vop_clk_enable.",
+      "range": {
+        "startLine": 1123,
+        "startChar": 9,
+        "endLine": 1123,
+        "endChar": 13
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_ffb93b02",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "devm_ioremap_resource() already has useful error messages, so this should be:\n\n res \u003d platform_get_resource(pdev, IORESOURCE_MEM, 0);\n ctx-\u003eregs \u003d devm_ioremap_resource(dev, res);\n if (IS_ERR(ctx-\u003eregs))\n   return PTR_ERR(ctx-\u003eregs);",
+      "range": {
+        "startLine": 1162,
+        "startChar": 1,
+        "endLine": 1162,
+        "endChar": 54
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_9e059da4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "devm_kzalloc() returns NULL on failure, and already prints messages, so:\n\n  ctx-\u003eregsbak \u003d devm_kzalloc(dev, ctx-\u003elen, GFP_KERNEL);\n  if (!ctx-\u003eregsbak)\n    return -ENOMEM;",
+      "range": {
+        "startLine": 1170,
+        "startChar": 1,
+        "endLine": 1170,
+        "endChar": 56
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_df4e7ba7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "platform_get_irq() could return -EPROBE_DEFER, so...\n  \n  return ctx-\u003eirq;",
+      "range": {
+        "startLine": 1179,
+        "startChar": 9,
+        "endLine": 1179,
+        "endChar": 16
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_fe0ee1c7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:15:01Z",
+      "side": 1,
+      "message": "no kfree of devm_kzalloc().",
+      "range": {
+        "startLine": 1237,
+        "startChar": 1,
+        "endLine": 1237,
+        "endChar": 12
+      },
+      "revId": "fab4b008b8b88bbdec5b400223767a8208c53457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

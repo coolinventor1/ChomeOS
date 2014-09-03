@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "906c6ff2_3a83214c",
+        "filename": "drivers/ata/ahci_qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-03T18:57:06Z",
+      "side": 1,
+      "message": "Sort of a bit more than \"try\", since the probe fails when it fails.\n\nAlso, it\u0027d be good to see a comment as to why 100MHz is the right frequency.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "c09b43fbb692328fbd42983344902d9f8e98384c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

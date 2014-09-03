@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10523f23_66f92ee5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-03T17:09:17Z",
+      "side": 1,
+      "message": "^APQ8064^ARCH_QCOM^",
+      "revId": "a25c89ee7c75a8876cc0c26272a7c66cbd6ec8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

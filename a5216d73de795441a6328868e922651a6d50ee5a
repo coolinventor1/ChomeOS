@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f6634a_8222dcc3",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "ROCKCHIP_HDMI would be more consistent with the others CONFIG_ options.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_bf8bb30d",
+        "filename": "drivers/gpu/drm/rockchip/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "alphabetize, please",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_9f88f711",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "spaces after {, before }",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_1ec98df0",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "Can you use a threaded_irq instead?  This looks racy...\n\nYou are clearing the irq in hard interrupt context, but not actually handling it until the much later.  This could generate a lot of spurious irqs.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 1
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_5ebf154a",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "remove from this patch, and add back when ready.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 6
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_2231d00b",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_e212c871",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "Here and everywhere:\n  DRM_DEBUG_KMS()\n\nNo need for __func__",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 20
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_7f776b54",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "use DRM_() printk macros.",
+      "range": {
+        "startLine": 462,
+        "startChar": 3,
+        "endLine": 462,
+        "endChar": 11
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_5f7caf34",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "tab?  please use checkpatch.pl to clean this patch before uploading.",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 1
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_c21fc477",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 13
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_a21cc083",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_3f71e35c",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "do this towards the end when all checks pass.",
+      "range": {
+        "startLine": 611,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 34
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_ff6a5b67",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:31:34Z",
+      "side": 1,
+      "message": "checkpatch really doesn\u0027t like these \"camel case\" constants.",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 10
+      },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7088dbe2_e10c2662",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T18:18:34Z",
+      "side": 1,
+      "message": "FYI, here is the actual warning (since I was just staring at this anyway):\n\ndrivers/clk/rockchip/clk-rockchip.c:94:207: warning: comparison of distinct pointer types lacks a cast [enabled by default]\n CLK_OF_DECLARE(rk2928_gate, \"rockchip,rk2928-gate-clk\", rk2928_gate_clk_init);",
+      "revId": "82ed90b4a922464f98a1c95e164824cc7b69dee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -344,6 +344,24 @@
     },
     {
       "key": {
+        "uuid": "50583741_481514d4",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T06:10:03Z",
+      "side": 1,
+      "message": "because our clk tree can‘t give all the precise clk for all\nthe modes",
+      "parentUuid": "10807fc3_ea0cef61",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30f6634a_e212c871",
         "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
         "patchSetId": 4

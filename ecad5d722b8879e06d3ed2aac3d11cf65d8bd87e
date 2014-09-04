@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10807fc3_367ed8ec",
+        "filename": "drivers/mtd/nand/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "The dependency here looks backwards to me. Seems like sometimes you could want ADM support without NAND (if a use for that were exposed), but if you want NAND, you definitely want ADM.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10523f23_00825af5",
+        "filename": "drivers/mtd/nand/qcom_adm_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Should this be changed to the present path?\n\nIf ADM is a generic DMA module, why is this code going in mtd/nand rather than a path like the one mentioned above?",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_11b98fc9",
+        "filename": "drivers/mtd/nand/qcom_adm_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "What is the relationship between IPQ and MSM? Lots of things in this file are named msm. Is IPQ a type of MSM?",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_e4518fee",
+        "filename": "drivers/mtd/nand/qcom_adm_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Could you add a comment indicating what each of these locks protects?",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_7193234b",
+        "filename": "drivers/mtd/nand/qcom_adm_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "This patch has many simple style violations (bad whitespace, lines over 80 characters) which would be easily caught with checkpatch.pl.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_f167139f",
+        "filename": "drivers/mtd/nand/qcom_adm_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "If this is for debugging, add a debugging #define/config option. Alternatively, if this is simply dead, or only relevant for a different architecture which this file doesn\u0027t support, delete this code.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_5245c15d",
+        "filename": "drivers/mtd/nand/qcom_nand.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Is this the same driver that was mailed out in http://lists.infradead.org/pipermail/linux-mtd/2011-February/034221.html ? Apparently that was written by arve@, who still works for Android! Unfortunately the upstream attempt was simply ignored by the maintainer apparently.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_9c9cad8d",
+        "filename": "drivers/mtd/nand/qcom_nand.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Optional style nit-pick: Here and in other places, it\u0027d be nicer to define this struct out-of-line.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_e7287170",
+        "filename": "drivers/mtd/nand/qcom_nand.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7213,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Why is much of the code in this function commented out?",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f04e8b81_24f9e79a",
+        "filename": "drivers/mtd/nand/qcom_nand.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2014-09-04T00:56:17Z",
+      "side": 1,
+      "message": "Naming consistency? Maybe msm_nand.h would actually be a better filename, since in the future Qualcomm could come up with other products which don\u0027t work like this one.",
+      "revId": "ecad5d722b8879e06d3ed2aac3d11cf65d8bd87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

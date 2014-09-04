@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d07987b6_9d1fc778",
+        "filename": "drivers/clk/tegra/clk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:43:48Z",
+      "side": 1,
+      "message": "Is this right?  How about if CONFIG_ARCH_TEGRA_132_SOC is defined?",
+      "revId": "1b34ab68b73023a6b8d7bec6af8ee09407cb58bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

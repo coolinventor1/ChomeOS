@@ -53,5 +53,9 @@ struct cros_ec_dev {
 /* sysfs stuff */
 extern struct attribute_group cros_ec_attr_group;
 extern struct attribute_group cros_ec_lightbar_attr_group;
+extern struct attribute_group cros_ec_pd_attr_group;
+
+void ec_dev_pd_init(struct cros_ec_device *);
+void ec_dev_pd_remove(struct cros_ec_device *);
 
 #endif	/* _DRV_CROS_EC_DEV_H_ */

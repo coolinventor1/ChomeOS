@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90838fc4_852764d4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "ARGB8888\n\nI think the RK3288 TRM is incorrect.  The number of \u00278\u0027s should match the number of components (A, R, G, B)",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 16
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_e03ae2fd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "win01_formats to match win01_data",
+      "range": {
+        "startLine": 190,
+        "startChar": 22,
+        "endLine": 190,
+        "endChar": 32
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_40462e8c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "win23_formats to match \"win23_data\"",
+      "range": {
+        "startLine": 200,
+        "startChar": 22,
+        "endLine": 200,
+        "endChar": 33
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_64c6e487",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "Perhaps this would be \u0027safer\u0027 and easier to read:\n\n cached_val \u0026\u003d ~mask;\n cached_val |\u003d (v \u0026 mask);",
+      "range": {
+        "startLine": 335,
+        "startChar": 38,
+        "endLine": 335,
+        "endChar": 39
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_c51c8c85",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "This should not possible, since the drm common code will reject incorrect formats before calling update_plane.\n\nTo be safe, it is ok to double check again in update_plane.  However, it is better to return -EINVAL if the requested format is not known rather than just using VOP_FMT_RGB888.",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 24
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_654b4075",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "Use DRM_ERROR() in drm drivers.",
+      "range": {
+        "startLine": 445,
+        "startChar": 3,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_84cbe88a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "Check fb-\u003epixel_format here, and if it isn\u0027t one of the formats in vop_data_format, return -EINVAL;",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_04b7d80f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "space, not tab",
+      "range": {
+        "startLine": 584,
+        "startChar": 25,
+        "endLine": 584,
+        "endChar": 26
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_2545385f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "I think I was wrong last time.... \n\n\nIt would make more sense to to \u0027enable_irq()\u0027 first, and then set the register bit.\n\nLikewise, clear the intr register first, and then disable_irq();",
+      "range": {
+        "startLine": 729,
+        "startChar": 1,
+        "endLine": 729,
+        "endChar": 22
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_454abc6e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "rockchip_disable_plane() sets rockchip_plane-\u003epending_obj \u003d NULL, so the old front buffer will not be unref\u0027ed.",
+      "range": {
+        "startLine": 1028,
+        "startChar": 6,
+        "endLine": 1028,
+        "endChar": 34
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_a53868e4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "This is not true.  Consider two updates to two planes (main plane + cursor):\n\n  update_plane(cursor);\n    -\u003e pending_obj \u003d new_cursor;\n  frame_sync\n  update_plane(main);\n    -\u003e pending_obj \u003d new_main;\n  \u003d\u003evsync_worker:\n    main?\n    -\u003e pending_obj \u003d new_main;\n    -\u003e YRGBADDR(main) !\u003d new_main-\u003epaddr\n      \u003d\u003e goto out;\n ** We would exit here without checking cursor, but cursor did complete, so it should be unref\u0027ed here.\n\nI think we want to track per-window \"vsync_work_pending\" status, since windows can be flipped independently, and we can then track when the flip for each window has completed.",
+      "range": {
+        "startLine": 1033,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 38
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_03e11033",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "Similar to unref\u0027ing the front framebuffer in vsync_work, you also must check that the requested page flip (on the \"primary plane\") has really completed before sending the event to userspace.",
+      "range": {
+        "startLine": 1074,
+        "startChar": 2,
+        "endLine": 1074,
+        "endChar": 35
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90838fc4_856204e3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "IRQF_DISABLED is deprecated, please remove.",
+      "range": {
+        "startLine": 1203,
+        "startChar": 10,
+        "endLine": 1203,
+        "endChar": 23
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_83fe80cc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "Mask the interrupt enable register in hardware before calling devm_request_irq(), too.  Perhaps by doing rockchip_vop_initial() before requesting the irq.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 1,
+        "endLine": 1210,
+        "endChar": 23
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_4331580a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-04T08:46:31Z",
+      "side": 1,
+      "message": "vop_get_sysmmu_dev \u0026 platform_set_sysmmu are not really vop specific, and should be moved to the iommu driver.\n\nBut we can leave it like this for now.",
+      "range": {
+        "startLine": 1220,
+        "startChar": 0,
+        "endLine": 1227,
+        "endChar": 35
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

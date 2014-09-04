@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "f07ccba5_3e2c6d1c",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-04T20:25:16Z",
+      "side": 1,
+      "message": "Could we read this number from L2CTLR?",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "532cc17a_5d3737cc",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 7

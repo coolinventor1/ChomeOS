@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "10807fc3_ff127371",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T03:00:23Z",
+      "side": 1,
+      "message": "ok，this will be fixed",
+      "parentUuid": "d0042704_9f88f711",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10fb1f35_1ec98df0",
         "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
         "patchSetId": 4
@@ -94,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "50583741_e5b511cf",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T03:00:23Z",
+      "side": 1,
+      "message": "am sorry that there is something wrong with the rk3288 hdmi irq function,so we can only use delay work to poll the hotplug status.Of course, i will refactor this delay work code, to make it looks better",
+      "parentUuid": "10fb1f35_1ec98df0",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10fb1f35_5ebf154a",
         "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
         "patchSetId": 4
@@ -111,6 +147,24 @@
         "endLine": 296,
         "endChar": 6
       },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_7f32e37b",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T03:00:23Z",
+      "side": 1,
+      "message": "this will be removed",
+      "parentUuid": "10fb1f35_5ebf154a",
       "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -151,6 +205,24 @@
         "endLine": 391,
         "endChar": 20
       },
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07987b6_747c4835",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T03:00:23Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "30f6634a_e212c871",
       "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

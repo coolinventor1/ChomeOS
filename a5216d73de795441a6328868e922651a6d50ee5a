@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "10807fc3_4a2c031d",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T05:59:21Z",
+      "side": 1,
+      "message": "ok，i will remove this",
+      "parentUuid": "10807fc3_7f4c23ab",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50583741_25a5695a",
         "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
         "patchSetId": 4
@@ -134,6 +152,24 @@
       "writtenOn": "2014-09-04T03:59:47Z",
       "side": 1,
       "message": "you can just ask the common DRM code to poll for you instead. When you create the connector, just set its flag appropriately (i.e. not HPD). The DRM will spin up a worker for you and call detect() regularly.",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_e8b048c7",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T05:59:21Z",
+      "side": 1,
+      "message": "ok，i will try",
+      "parentUuid": "50583741_659121d1",
       "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -250,6 +286,24 @@
       "writtenOn": "2014-09-04T03:59:47Z",
       "side": 1,
       "message": "You should return 0 here, if you return 0 the drm code will add fallback modes for you when the edid can\u0027t be read. This is useful if the DDC line is missing or defective in which case it will fallback to 1024x768",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_c8bd849d",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T05:59:21Z",
+      "side": 1,
+      "message": "tks，i wil fix it",
+      "parentUuid": "d07987b6_37a492a5",
       "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -497,6 +551,24 @@
     },
     {
       "key": {
+        "uuid": "d07987b6_9a002dd4",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T05:59:21Z",
+      "side": 1,
+      "message": "sorry，am not sure what do you mean？\nwould you make it more clear？tks",
+      "parentUuid": "d07987b6_b7fd027d",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50583741_a59039f8",
         "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
         "patchSetId": 4
@@ -508,6 +580,24 @@
       "writtenOn": "2014-09-04T03:59:47Z",
       "side": 1,
       "message": "are we going to have a need for a shutdown callback?",
+      "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07987b6_3acb195b",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-09-04T05:59:21Z",
+      "side": 1,
+      "message": "as usually debug experience，we should do something like\ndisable the clk、power、when shutdown to avoid some risk",
+      "parentUuid": "50583741_a59039f8",
       "revId": "a5216d73de795441a6328868e922651a6d50ee5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

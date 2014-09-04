@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50dbd705_79e8db42",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T20:54:44Z",
+      "side": 1,
+      "message": "This file doesn\u0027t exist any more and will need to be rebased.  I believe that coreboot is properly specifying 4GiB already.",
+      "revId": "ef989d02263303207657533271de5d87f7c70fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50dbd705_99d01f8a",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T20:54:44Z",
+      "side": 1,
+      "message": "I think this was fixed already.",
+      "revId": "ef989d02263303207657533271de5d87f7c70fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

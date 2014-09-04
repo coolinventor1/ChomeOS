@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50583741_d96c3444",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-09-04T17:34:14Z",
+      "side": 1,
+      "message": "Please Change here instead",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 27
+      },
+      "revId": "b514333aa7d9798bd8b5bbe9dd6043bdce8f0170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

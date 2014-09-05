@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d0cee74a_cce58fb2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-05T06:33:44Z",
+      "side": 1,
+      "message": "yes, ARGB8888 is right",
+      "parentUuid": "90838fc4_852764d4",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508d97f1_e03ae2fd",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -140,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "d0cee74a_ece2cba7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-05T06:33:44Z",
+      "side": 1,
+      "message": "but use DRM_ERROR, we don\u0027t know which vop device got the event.",
+      "parentUuid": "90838fc4_654b4075",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7088dbe2_84cbe88a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -203,6 +239,24 @@
     },
     {
       "key": {
+        "uuid": "d0cee74a_4c1bdf0a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-05T06:33:44Z",
+      "side": 1,
+      "message": "What will happen if we put enable_irq after register setting?\nmiss some interrupt?",
+      "parentUuid": "90838fc4_2545385f",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90838fc4_454abc6e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -226,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "508d97f1_465c0627",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-05T06:33:44Z",
+      "side": 1,
+      "message": "yes, you are right.",
+      "parentUuid": "90838fc4_454abc6e",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90838fc4_a53868e4",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -243,6 +315,24 @@
         "endLine": 1035,
         "endChar": 38
       },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_e670baa8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-05T06:33:44Z",
+      "side": 1,
+      "message": "right, I got it.",
+      "parentUuid": "90838fc4_a53868e4",
       "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

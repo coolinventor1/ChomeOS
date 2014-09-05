@@ -742,4 +742,9 @@
 		         <&tegra_car TEGRA124_CLK_EXTERN1>;
 		clock-names = "pll_a", "pll_a_out0", "mclk";
 	};
+
+	cpu_edp {
+		compatible = "nvidia,tegra132-cpu-edp";
+		nvidia,edp-limit = <15000>;
+	};
 };

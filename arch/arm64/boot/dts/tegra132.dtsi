@@ -1039,4 +1039,9 @@
 		cdev-type = "DFLL-floor";
 		#cooling-cells = <2>; /* min followed by max */
 	};
+
+	cpu_edp {
+		compatible = "nvidia,tegra132-cpu-edp";
+		regulator-ma = <16800>;
+	};
 };

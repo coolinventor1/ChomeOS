@@ -743,8 +743,16 @@
 		clock-names = "pll_a", "pll_a_out0", "mclk";
 	};
 
-	cpu_edp {
+	cpu_edp: cpu_edp {
 		compatible = "nvidia,tegra132-cpu-edp";
 		nvidia,edp-limit = <15000>;
+	};
+
+	cpu_edp_cdev_cap {
+		compatible = "nvidia,tegra132-cpu-edp-cdev-action";
+		act-dev = <&cpu_edp>;
+		cdev-type = "CPU-EDP-cap";
+
+		#cooling-cells = <2>; /* min followed by max */
 	};
 };

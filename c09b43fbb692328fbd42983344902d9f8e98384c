@@ -22,6 +22,30 @@
       "revId": "c09b43fbb692328fbd42983344902d9f8e98384c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50391700_06ee9e22",
+        "filename": "drivers/ata/ahci_qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-05T22:31:10Z",
+      "side": 1,
+      "message": "Agreed: this comment is useless. I\u0027d just delete it. But was posted upstream like this.\n\nIs the AI here to repost upstream with a better (or no) comment? Or do you want this comment replaced here?\n\nIf a comment is warranted, I think olof is correct that it should explain why 100Mhz is used below in set_rate.\n\nTypically this clock is the input to a PLL that does 20x (150MHz) or 30x (100MHz) to get 3Gbps(SATA-2) line data rate. But I\u0027m just guessing.",
+      "parentUuid": "906c6ff2_3a83214c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "c09b43fbb692328fbd42983344902d9f8e98384c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

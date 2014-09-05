@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90baaf9a_0dfcf54a",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-05T04:43:33Z",
+      "side": 1,
+      "message": "This will generate a warning for t124 every time won\u0027t it?",
+      "revId": "4aa3af993e9a38aa244637efee3802e75a0269e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -72,6 +72,11 @@
 #define SCLK_HEVC_CABAC		111
 #define SCLK_HEVC_CORE		112
 
+#define SCLK_EDP_24M		104
+#define SCLK_EDP		105
+#define SCLK_HDMI_HDCP		106
+#define SCLK_HDMI_CEC		107
+
 #define DCLK_VOP0		190
 #define DCLK_VOP1		191
 

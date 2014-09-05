@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0cee74a_0c795703",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-05T07:19:55Z",
+      "side": 1,
+      "message": "paddr is a bit misleading.  This is not a physical address.  When using iommu, this is a dma virtual address.\nFurthermore, this field is only used to check that flip has completed.  So, when using a muti-planar format, we will only cache and check the dma address to the framebuffer\u0027s primary(?) plane - the one programmed into the \"yrgb_mst\" register (not \"cbr_mst\").\n\nSo, just rename this field to: pending_yrgb_mst",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0cee74a_4ce8bf5b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-05T07:19:55Z",
+      "side": 1,
+      "message": "For multi-planar formats, you will want to store references to *all* of the pending/front objects to ensure that none of them are freed early.\n\nPerhaps it is better to just reference/unreference the drm_framebuffer itself, rather than its individual gem objects?\n\nAre there any situations where we display gem objects that are not owned by a framebuffer?  (perhaps for the cursor?)",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 36
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90838fc4_852764d4",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -216,6 +262,52 @@
     },
     {
       "key": {
+        "uuid": "508d97f1_a635d2c6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-05T07:19:55Z",
+      "side": 1,
+      "message": "drm_framebuffer_reference(fb);\nrockchip_plane-\u003epending_fb \u003d fb;",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 607,
+        "endChar": 32
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_55aeecb6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-05T07:19:55Z",
+      "side": 1,
+      "message": "drm_framebuffer_unreference(pending_fb);",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 28
+      },
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90838fc4_2545385f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -251,6 +343,24 @@
       "side": 1,
       "message": "What will happen if we put enable_irq after register setting?\nmiss some interrupt?",
       "parentUuid": "90838fc4_2545385f",
+      "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_b535f8c6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-05T07:19:55Z",
+      "side": 1,
+      "message": "I don\u0027t know for sure what happens in this case:\n\n  vop_mask_write(INTR_CTRL0, LINE_FLAG_INTR_EN(1));\n   \u003c\u003d\u003d new interrupt here.\n  enable_irq();\n\nOr, this case:\n\n  disable_irq();\n   \u003c\u003d\u003d new interrupt here.\n  vop_mask_write(INTR_CTRL0, LINE_FLAG_INTR_EN(0));\n\n\n\n\nBut, this behavior is very well defined:\n\n  enable_irq();\n   \u003c\u003d\u003d No *new* interrupt possible here, b/c disabled in HW.\n  vop_mask_write(INTR_CTRL0, LINE_FLAG_INTR_EN(1));\n\n\n  vop_mask_write(INTR_CTRL0, LINE_FLAG_INTR_EN(0));\n   \u003c\u003d\u003d No *new* interrupt possible here, b/c disabled in HW.\n  disable_irq(); // this will finish processing any pending/active interrupts",
+      "parentUuid": "d0cee74a_4c1bdf0a",
       "revId": "c91459769f4ed6753700afe993e03a46b7c08386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

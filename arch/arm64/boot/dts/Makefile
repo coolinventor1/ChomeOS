@@ -5,4 +5,5 @@ dtb-$(CONFIG_ARCH_TEGRA) += tegra132-ryu-p0.dtb
 dtb-$(CONFIG_ARCH_TEGRA) += tegra132-ryu-p1.dtb
 
 always		:= $(dtb-y)
+subdir-y	:= $(dts-dirs)
 clean-files	:= *.dtb

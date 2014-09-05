@@ -12,5 +12,10 @@
 			gpio = <&palmas_gpio 6 0>;
 		};
 	};
+
+	cpu_edp {
+		compatible = "nvidia,tegra132-cpu-edp";
+		regulator-ma = <16800>;
+	};
 };
 

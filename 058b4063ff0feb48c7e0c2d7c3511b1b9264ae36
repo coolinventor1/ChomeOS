@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10807fc3_4edde2f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-05T22:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a0a75c_5c5dbd24",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "058b4063ff0feb48c7e0c2d7c3511b1b9264ae36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b09df327_1b7e5b85",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2014-09-03T18:59:09Z",
       "side": 1,
       "message": "How can this have a conflict when it doesn\u0027t come from anywhere else?",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "058b4063ff0feb48c7e0c2d7c3511b1b9264ae36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "303e63eb_45e89e5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-05T22:37:21Z",
+      "side": 1,
+      "message": "I screwed up here:\n   https://chromium-review.googlesource.com/212882\n\nI didn\u0027t realize at the time how many conflicts this would cause thinking \"device tree doesn\u0027t change that much\". Wrong.\n\nSeveral patches touch qcom-ipq8064-ap148.dts and all are now marked as conflicts. *sigh*",
+      "parentUuid": "b09df327_1b7e5b85",
       "range": {
         "startLine": 12,
         "startChar": 24,

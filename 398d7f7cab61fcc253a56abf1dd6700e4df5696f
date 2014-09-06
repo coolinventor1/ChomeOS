@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "508d97f1_86168eb1",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-06T00:16:15Z",
+      "side": 1,
+      "message": "This function is not used, but it probably shoudl be:\ndrivers/gpu/drm/rockchip/rk32_hdmi.c:227:12: warning: \u0027rk32_hdmi_clk_disable\u0027 defined but not used [-Wunused-function]",
+      "range": {
+        "startLine": 227,
+        "startChar": 11,
+        "endLine": 228,
+        "endChar": 1
+      },
+      "revId": "398d7f7cab61fcc253a56abf1dd6700e4df5696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_1055d281",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-06T00:16:15Z",
+      "side": 1,
+      "message": "Unused:\n\ndrivers/gpu/drm/rockchip/rk32_hdmi.c:499:12: warning: \u0027drm_display_mode_to_vic\u0027 defined but not used [-Wunused-function]",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 34
+      },
+      "revId": "398d7f7cab61fcc253a56abf1dd6700e4df5696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_260b028c",
+        "filename": "drivers/gpu/drm/rockchip/rk32_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-06T00:16:15Z",
+      "side": 1,
+      "message": "whitespace:  please run checkpatch before uploading.\nActually, \"repo upload\" runs it for you, please do not use --no-verify!",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 1
+      },
+      "revId": "398d7f7cab61fcc253a56abf1dd6700e4df5696f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

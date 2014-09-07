@@ -1,0 +1,12 @@
+config VIDEO_TEGRA
+	tristate "Tegra soc_camera host driver"
+	depends on VIDEO_DEV && ARCH_TEGRA && SOC_CAMERA && HAS_DMA && HAVE_CLK
+	select VIDEOBUF2_DMA_CONTIG
+	---help---
+	  This is the common v4l2 driver framework for Tegra
+
+config VIDEO_TEGRA_VI2
+	tristate "Tegra soc_camera host driver"
+	depends on VIDEO_TEGRA
+	---help---
+	  This is the v4l2 driver for the VI2-style Tegra camera interface

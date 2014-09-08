@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10c5df23_1dfc1f4b",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-08T20:04:29Z",
+      "side": 1,
+      "message": "is this part correct? i thought 386 and x86_64 were supposed to be consistent..although if they\u0027re not it\u0027s likely not the fault of this cl",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 27
+      },
+      "revId": "5362a3a3f80bc7b0f2d3c195cbe49e3839f03c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

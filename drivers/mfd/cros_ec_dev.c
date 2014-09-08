@@ -17,9 +17,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#define pr_fmt(fmt) "cros_ec_dev: " fmt
-
 #include <linux/compat.h>
+#include <linux/ctype.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/fs.h>
@@ -29,6 +28,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/printk.h>
+#include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/uaccess.h>
 
@@ -37,11 +37,238 @@
 /* Device variables */
 #define CROS_CLASS_NAME "chromeos"
 #define CROS_MAX_DEV 128
-static struct class *cros_class;
 static int ec_major;
 
+/* Accessor functions */
+
+static ssize_t show_ec_reboot(struct device *dev,
+			      struct device_attribute *attr, char *buf)
+{
+	int count = 0;
+
+	count += scnprintf(buf + count, PAGE_SIZE - count,
+			   "ro|rw|cancel|cold|disable-jump|hibernate");
+	count += scnprintf(buf + count, PAGE_SIZE - count,
+			   " [at-shutdown]\n");
+	return count;
+}
+
+static ssize_t store_ec_reboot(struct device *dev,
+			       struct device_attribute *attr,
+			       const char *buf, size_t count)
+{
+	static const struct {
+		const char * const str;
+		uint8_t cmd;
+		uint8_t flags;
+	} words[] = {
+		{"cancel",       EC_REBOOT_CANCEL, 0},
+		{"ro",           EC_REBOOT_JUMP_RO, 0},
+		{"rw",           EC_REBOOT_JUMP_RW, 0},
+		{"cold",         EC_REBOOT_COLD, 0},
+		{"disable-jump", EC_REBOOT_DISABLE_JUMP, 0},
+		{"hibernate",    EC_REBOOT_HIBERNATE, 0},
+		{"at-shutdown",  -1, EC_REBOOT_FLAG_ON_AP_SHUTDOWN},
+	};
+	struct ec_params_reboot_ec param;
+	struct cros_ec_command msg = { 0 };
+	int got_cmd = 0, offset = 0;
+	int i;
+	int ret;
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+
+	param.flags = 0;
+	while (1) {
+		/* Find word to start scanning */
+		while (buf[offset] & isspace(buf[offset]))
+			offset++;
+		if (!buf[offset])
+			break;
+
+		for (i = 0; i < ARRAY_SIZE(words); i++) {
+			if (!strncasecmp(words[i].str, buf+offset,
+					 strlen(words[i].str))) {
+				if (words[i].flags) {
+					param.flags |= words[i].flags;
+				} else {
+					param.cmd = words[i].cmd;
+					got_cmd = 1;
+				}
+				break;
+			}
+		}
+
+		/* On to the next word, if any */
+		while (buf[offset] && !isspace(buf[offset]))
+			offset++;
+	}
+
+	if (!got_cmd)
+		return -EINVAL;
+
+	msg.command = EC_CMD_REBOOT_EC + ec->cmd_offset;
+	msg.outdata = (uint8_t *)&param;
+	msg.outsize = sizeof(param);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		return ret;
+	if (msg.result != EC_RES_SUCCESS) {
+		dev_dbg(&ec->class_dev, "EC result %d\n", msg.result);
+		return -EINVAL;
+	}
+
+	return count;
+}
+
+static ssize_t show_ec_version(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	static const char * const image_names[] = {"unknown", "RO", "RW"};
+	struct ec_response_get_version r_ver;
+	struct ec_response_get_chip_info r_chip;
+	struct ec_response_board_version r_board;
+	struct cros_ec_command msg = { 0 };
+	char r_build_string[EC_HOST_PARAM_SIZE];
+	int ret;
+	int count = 0;
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+
+	/* Get versions. RW may change. */
+	msg.command = EC_CMD_GET_VERSION + ec->cmd_offset;
+	msg.indata = (uint8_t *)&r_ver;
+	msg.insize = sizeof(r_ver);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		return ret;
+	if (msg.result != EC_RES_SUCCESS)
+		return scnprintf(buf, PAGE_SIZE,
+				 "ERROR: EC returned %d\n", msg.result);
+
+	/* Strings should be null-terminated, but let's be sure. */
+	r_ver.version_string_ro[sizeof(r_ver.version_string_ro) - 1] = '\0';
+	r_ver.version_string_rw[sizeof(r_ver.version_string_rw) - 1] = '\0';
+	count += scnprintf(buf + count, PAGE_SIZE - count,
+			   "RO version:    %s\n", r_ver.version_string_ro);
+	count += scnprintf(buf + count, PAGE_SIZE - count,
+			   "RW version:    %s\n", r_ver.version_string_rw);
+	count += scnprintf(buf + count, PAGE_SIZE - count,
+			   "Firmware copy: %s\n",
+			   (r_ver.current_image < ARRAY_SIZE(image_names) ?
+			    image_names[r_ver.current_image] : "?"));
+
+	/* Get build info. */
+	msg.command = EC_CMD_GET_BUILD_INFO + ec->cmd_offset;
+	msg.indata = (uint8_t *)r_build_string;
+	msg.insize = sizeof(r_build_string);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Build info:    XFER ERROR %d\n", ret);
+	else if (msg.result != EC_RES_SUCCESS)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Build info:    EC error %d\n", msg.result);
+	else {
+		r_build_string[sizeof(r_build_string) - 1] = '\0';
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Build info:    %s\n", r_build_string);
+	}
+
+	/* Get chip info. */
+	msg.command = EC_CMD_GET_CHIP_INFO + ec->cmd_offset;
+	msg.indata = (uint8_t *)&r_chip;
+	msg.insize = sizeof(r_chip);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Chip info:     XFER ERROR %d\n", ret);
+	else if (msg.result != EC_RES_SUCCESS)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Chip info:     EC error %d\n", msg.result);
+	else {
+		r_chip.vendor[sizeof(r_chip.vendor) - 1] = '\0';
+		r_chip.name[sizeof(r_chip.name) - 1] = '\0';
+		r_chip.revision[sizeof(r_chip.revision) - 1] = '\0';
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Chip vendor:   %s\n", r_chip.vendor);
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Chip name:     %s\n", r_chip.name);
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Chip revision: %s\n", r_chip.revision);
+	}
+
+	/* Get board version */
+	msg.command = EC_CMD_GET_BOARD_VERSION + ec->cmd_offset;
+	msg.indata = (uint8_t *)&r_board;
+	msg.insize = sizeof(r_board);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Board version: XFER ERROR %d\n", ret);
+	else if (msg.result != EC_RES_SUCCESS)
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Board version: EC error %d\n", msg.result);
+	else {
+		count += scnprintf(buf + count, PAGE_SIZE - count,
+				   "Board version: %d\n",
+				   r_board.board_version);
+	}
+
+	return count;
+}
+
+static ssize_t show_ec_flashinfo(struct device *dev,
+				 struct device_attribute *attr, char *buf)
+{
+	struct ec_response_flash_info resp;
+	struct cros_ec_command msg = { 0 };
+	int ret;
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+
+	/* The flash info shouldn't ever change, but ask each time anyway. */
+	msg.command = EC_CMD_FLASH_INFO + ec->cmd_offset;
+	msg.indata = (uint8_t *)&resp;
+	msg.insize = sizeof(resp);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if (ret < 0)
+		return ret;
+	if (msg.result != EC_RES_SUCCESS)
+		return scnprintf(buf, PAGE_SIZE,
+				 "ERROR: EC returned %d\n", msg.result);
+
+	return scnprintf(buf, PAGE_SIZE,
+			 "FlashSize %d\nWriteSize %d\n"
+			 "EraseSize %d\nProtectSize %d\n",
+			 resp.flash_size, resp.write_block_size,
+			 resp.erase_block_size, resp.protect_block_size);
+}
+
+/* Module initialization */
+
+static DEVICE_ATTR(reboot, S_IWUSR | S_IRUGO, show_ec_reboot, store_ec_reboot);
+static DEVICE_ATTR(version, S_IRUGO, show_ec_version, NULL);
+static DEVICE_ATTR(flashinfo, S_IRUGO, show_ec_flashinfo, NULL);
+
+static struct attribute *cros_ec_attrs[] = {
+	&dev_attr_reboot.attr,
+	&dev_attr_version.attr,
+	&dev_attr_flashinfo.attr,
+	NULL,
+};
+
+ATTRIBUTE_GROUPS(cros_ec);
+
+static struct class cros_class = {
+	.owner          = THIS_MODULE,
+	.name           = CROS_CLASS_NAME,
+	.dev_groups     = cros_ec_groups,
+};
+
+
 /* Basic communication */
-static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
+static int ec_get_version(struct cros_ec_dev *ec, char *str, int maxlen)
 {
 	struct ec_response_get_version resp;
 	static const char * const current_image_name[] = {
@@ -57,7 +284,7 @@ static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
 	};
 	int ret;
 
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS) {
@@ -78,20 +305,25 @@ static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
 /* Device file ops */
 static int ec_device_open(struct inode *inode, struct file *filp)
 {
-	filp->private_data = container_of(inode->i_cdev,
-			struct cros_ec_device, cdev);
+
+	struct cros_ec_dev *ec = container_of(inode->i_cdev,
+			struct cros_ec_dev, cdev);
+	filp->private_data = ec;
+	get_device(&ec->class_dev);
 	return 0;
 }
 
 static int ec_device_release(struct inode *inode, struct file *filp)
 {
+	struct cros_ec_dev *ec = filp->private_data;
+	put_device(&ec->class_dev);
 	return 0;
 }
 
 static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 			      size_t length, loff_t *offset)
 {
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 	char msg[sizeof(struct ec_response_get_version) +
 		 sizeof(CROS_EC_DEV_VERSION)];
 	size_t count;
@@ -114,7 +346,7 @@ static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 
 
 /* Ioctls */
-static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
+static long ec_device_ioctl_xcmd(struct cros_ec_dev *ec, void __user *argp)
 {
 	long ret;
 	struct cros_ec_command s_cmd;
@@ -128,9 +360,10 @@ static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
 		return -EFAULT;
 
 	user_indata = s_cmd.indata;
+	s_cmd.command += ec->cmd_offset;
 	s_cmd.indata = buf;
 	s_cmd.outdata = buf;
-	ret = cros_ec_cmd_xfer(ec, &s_cmd);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &s_cmd);
 	s_cmd.indata = user_indata;
 
 	/* Only copy data to userland if data was received. */
@@ -147,20 +380,21 @@ static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
 	return ret;
 }
 
-static long ec_device_ioctl_readmem(struct cros_ec_device *ec,
+static long ec_device_ioctl_readmem(struct cros_ec_dev *ec,
 				    void __user *argp)
 {
+	struct cros_ec_device *ec_dev = ec->ec_dev;
 	struct cros_ec_readmem s_mem;
 	char buf[EC_MEMMAP_SIZE];
 	long num;
 
 	/* Not every platform supports direct reads */
-	if (!ec->cmd_readmem)
+	if (!ec_dev->cmd_readmem)
 		return -ENOTTY;
 
 	if (copy_from_user(&s_mem, argp, sizeof(s_mem)))
 		return -EFAULT;
-	num = ec->cmd_readmem(ec, s_mem.offset, s_mem.bytes, buf);
+	num = ec_dev->cmd_readmem(ec_dev, s_mem.offset, s_mem.bytes, buf);
 	if (num <= 0)
 		return num;
 	if (copy_to_user((void __user *)s_mem.buffer, buf, num))
@@ -172,7 +406,7 @@ static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 			    unsigned long arg)
 {
 	void __user *argp = (void __user *)arg;
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 
 	if (_IOC_TYPE(cmd) != CROS_EC_DEV_IOC)
 		return -ENOTTY;
@@ -209,21 +443,23 @@ struct compat_cros_ec_readmem {
 #define CROS_EC_DEV_COMPAT_IOCXCMD  _IOWR(':', 0, struct compat_cros_ec_command)
 #define CROS_EC_DEV_COMPAT_IOCRDMEM _IOWR(':', 1, struct compat_cros_ec_readmem)
 
-static long ec_device_compat_ioctl_readmem(struct cros_ec_device *ec,
+static long ec_device_compat_ioctl_readmem(struct cros_ec_dev *ec,
 					   void __user *argp)
 {
 	struct compat_cros_ec_readmem compat_s_mem;
+	struct cros_ec_device *ec_dev = ec->ec_dev;
 	char buf[EC_MEMMAP_SIZE];
 	long num;
 
 	/* Not every platform supports direct reads */
-	if (!ec->cmd_readmem)
+	if (!ec_dev->cmd_readmem)
 		return -ENOTTY;
 
 	if (copy_from_user(&compat_s_mem, argp, sizeof(compat_s_mem)))
 		return -EFAULT;
 
-	num = ec->cmd_readmem(ec, compat_s_mem.offset, compat_s_mem.bytes, buf);
+	num = ec_dev->cmd_readmem(ec_dev, compat_s_mem.offset,
+				  compat_s_mem.bytes, buf);
 	if (num <= 0)
 		return num;
 
@@ -232,7 +468,7 @@ static long ec_device_compat_ioctl_readmem(struct cros_ec_device *ec,
 	return num;
 }
 
-static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
+static long ec_device_compat_ioctl_xcmd(struct cros_ec_dev *ec,
 					void __user *argp)
 {
 	long ret;
@@ -244,7 +480,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 		return -EFAULT;
 
 	s_cmd.version = compat_s_cmd.version;
-	s_cmd.command = compat_s_cmd.command;
+	s_cmd.command = compat_s_cmd.command + ec->cmd_offset;
 	s_cmd.insize = compat_s_cmd.insize;
 	s_cmd.outsize = compat_s_cmd.outsize;
 
@@ -254,7 +490,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 
 	s_cmd.indata = buf;
 	s_cmd.outdata = buf;
-	ret = cros_ec_cmd_xfer(ec, &s_cmd);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &s_cmd);
 
 	compat_s_cmd.result = s_cmd.result;
 
@@ -275,7 +511,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 static long ec_device_compat_ioctl(struct file *filp, unsigned int cmd,
 				   unsigned long arg)
 {
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 	void __user
 	*argp = (void __user *)arg;
 	switch (cmd) {
@@ -301,48 +537,84 @@ static const struct file_operations fops = {
 #endif
 };
 
+static void __remove(struct device *dev)
+{
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+	if (ec->cdev.owner)
+		cdev_del(&ec->cdev);
+
+	ec_dev_lightbar_remove(ec);
+
+	kfree(ec);
+}
+
 static int ec_device_probe(struct platform_device *pdev)
 {
-	int retval = -ENOTTY;
-	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
-	dev_t devno = MKDEV(ec_major, ec->id);
+	int retval = -ENOMEM;
+	struct device *dev = &pdev->dev;
+	struct cros_ec_platform *ec_platform = dev_get_platdata(dev);
+	dev_t devno = MKDEV(ec_major, pdev->id);
 
+	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
+	if (ec == NULL) {
+		dev_err(&pdev->dev, ": failed to allocate memory\n");
+		return retval;
+	}
+
+	dev_set_drvdata(dev, ec);
+	ec->ec_dev = dev_get_drvdata(dev->parent);
+	ec->cmd_offset = ec_platform->cmd_offset;
 	/* Instantiate it (and remember the EC) */
 	cdev_init(&ec->cdev, &fops);
 	ec->cdev.owner = THIS_MODULE;
 
 	retval = cdev_add(&ec->cdev, devno, 1);
 	if (retval) {
-		dev_err(&pdev->dev, ": failed to add character device\n");
-		return retval;
+		dev_err(dev, ": failed to add character device\n");
+		goto cdev_add_failed;
+	}
+	/* class device member */
+	ec->class_dev.devt = ec->cdev.dev;
+	ec->class_dev.class = &cros_class;
+	ec->class_dev.parent = dev;
+	ec->class_dev.release = __remove;
+	retval = dev_set_name(&ec->class_dev, "%s", ec_platform->ec_name);
+	if (retval) {
+		dev_err(dev, "dev_set_name failed => %d\n", retval);
+		goto set_named_failed;
 	}
 
-	ec->vdev = device_create(cros_class, NULL, devno,
-			ec, CROS_EC_DEV_NAME "%d", ec->id);
-	if (IS_ERR(ec->vdev)) {
-		retval = PTR_ERR(ec->vdev);
-		dev_err(&pdev->dev, ": failed to create device\n");
-		cdev_del(&ec->cdev);
-		return retval;
+	retval = device_register(&ec->class_dev);
+	if (retval) {
+		dev_err(dev, "device_register failed => %d\n", retval);
+		goto dev_reg_failed;
 	}
+
+	get_device(&ec->class_dev);
+
 
 	/* Initialize extra interfaces */
-	ec_dev_sysfs_init(ec);
-	ec_dev_lightbar_init(ec);
+	/* TODO(gwendal): Workaround for crbug/412434 */
+	if (pdev->id == 0)
+		ec_dev_lightbar_init(ec);
 
 	return 0;
-
+dev_reg_failed:
+set_named_failed:
+	dev_set_drvdata(dev, NULL);
+	cdev_del(&ec->cdev);
+cdev_add_failed:
+	kfree(ec);
 	return retval;
+
 }
 
 static int ec_device_remove(struct platform_device *pdev)
 {
-	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
-	ec_dev_lightbar_remove(ec);
-	ec_dev_sysfs_remove(ec);
-
-	device_destroy(cros_class, MKDEV(ec_major, ec->id));
-	cdev_del(&ec->cdev);
+	struct cros_ec_dev *ec = dev_get_drvdata(&pdev->dev);
+	device_unregister(&ec->class_dev);
+	put_device(&ec->class_dev);
 	return 0;
 }
 
@@ -360,10 +632,9 @@ static int __init cros_ec_dev_init(void)
 	int ret;
 	dev_t dev = 0;
 
-	cros_class = class_create(THIS_MODULE, CROS_CLASS_NAME);
-	if (IS_ERR(cros_class)) {
+	ret  = class_register(&cros_class);
+	if (ret) {
 		pr_err(CROS_EC_DEV_NAME ": failed to register device class\n");
-		ret = PTR_ERR(cros_class);
 		goto failed_class;
 	}
 
@@ -386,7 +657,7 @@ static int __init cros_ec_dev_init(void)
 failed_devreg:
 	unregister_chrdev_region(MKDEV(ec_major, 0), CROS_MAX_DEV);
 failed_chrdevreg:
-	class_destroy(cros_class);
+	class_unregister(&cros_class);
 failed_class:
 	return ret;
 }
@@ -395,7 +666,7 @@ static void __exit cros_ec_dev_exit(void)
 {
 	platform_driver_unregister(&cros_ec_dev_driver);
 	unregister_chrdev_region(MKDEV(ec_major, 0), CROS_MAX_DEV);
-	class_destroy(cros_class);
+	class_unregister(&cros_class);
 }
 
 module_init(cros_ec_dev_init);

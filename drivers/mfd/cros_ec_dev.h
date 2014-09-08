@@ -20,10 +20,39 @@
 
 struct cros_ec_device;
 
-void ec_dev_sysfs_init(struct cros_ec_device *);
-void ec_dev_sysfs_remove(struct cros_ec_device *);
 
-void ec_dev_lightbar_init(struct cros_ec_device *);
-void ec_dev_lightbar_remove(struct cros_ec_device *);
+/* struct cros_ec_platform - ChromeOS EC platform information
+ *
+ * @cmd_offset: offset to apply for each command. Set when
+ * registering a devicde behind another one.
+ * @ec_name: name of EC device (e.g. 'cros-ec', 'cros-pd', ...)
+ * used in /dev/ and sysfs.
+ */
+struct cros_ec_platform {
+	const char *ec_name;
+	u16 cmd_offset;
+};
+
+/*
+ * struct cros_ec_dev - ChromeOS EC device entry point
+ *
+ * @class_dev: Device structure used in sysfs
+ * @cdev: Character device structure in /dev
+ * @ec_dev: cros_ec_device structure to talk to the physical device
+ * @id: device id, used as minor number.
+ */
+struct cros_ec_dev {
+	struct device class_dev;
+	struct cdev cdev;
+	struct cros_ec_device *ec_dev;
+	u16 cmd_offset;
+};
+
+
+void ec_dev_sysfs_init(struct cros_ec_dev *);
+void ec_dev_sysfs_remove(struct cros_ec_dev *);
+
+void ec_dev_lightbar_init(struct cros_ec_dev *);
+void ec_dev_lightbar_remove(struct cros_ec_dev *);
 
 #endif	/* _DRV_CROS_EC_DEV_H_ */

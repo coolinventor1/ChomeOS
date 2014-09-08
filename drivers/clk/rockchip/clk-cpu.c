@@ -150,8 +150,8 @@ static int rockchip_cpuclk_pre_rate_change(struct rockchip_cpuclk *cpuclk,
 		if (!clksel->reg)
 			continue;
 
-		pr_info("%s: setting reg 0x%x to 0x%x\n",
-			 __func__, clksel->reg, clksel->val);
+		//pr_info("%s: setting reg 0x%x to 0x%x\n",
+		//	 __func__, clksel->reg, clksel->val);
 		writel(clksel->val , cpuclk->reg_base + clksel->reg);
 	}
 
@@ -192,8 +192,8 @@ static int rockchip_cpuclk_notifier_cb(struct notifier_block *nb,
 	struct rockchip_cpuclk *cpuclk = to_rockchip_cpuclk_nb(nb);
 	int ret = 0;
 
-	pr_info("%s: event %lu, old_rate %lu, new_rate: %lu\n",
-		 __func__, event, ndata->old_rate, ndata->new_rate);
+	//pr_info("%s: event %lu, old_rate %lu, new_rate: %lu\n",
+	//	 __func__, event, ndata->old_rate, ndata->new_rate);
 	if (event == PRE_RATE_CHANGE)
 		ret = rockchip_cpuclk_pre_rate_change(cpuclk, ndata);
 	else if (event == POST_RATE_CHANGE)

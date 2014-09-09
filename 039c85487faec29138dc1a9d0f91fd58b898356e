@@ -16,6 +16,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_73a5968b",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-09-09T20:36:25Z",
+      "side": 1,
+      "message": "Hmmm.. I\u0027m trying to remember why I even did it this way.",
+      "parentUuid": "b0f7b398_51c87434",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

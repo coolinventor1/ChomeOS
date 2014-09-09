@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70029b43_655cce27",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Is it really good idea to end up with NULL name on malformed OF tree? I\u0027d rather complain and either abort or kept using default name.",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c5df23_15d4f37c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Not a big fan of reusing structures. Maybe just factor out the primary EC cell creation code in a helper function?",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 19
+      },
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306bc3de_8aa0ce7d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Please use dev_get_platdata() accessor instead of accessing platform data directly. Also, why is this a platform data? Platform data is usually constant data definied by the platform.\n\nI think you should keep it as drv data (belonging to this device, not parent) and allocate it dynamically, refcount, and free when everyone (userspace via cdev and driver core) are done with it. That means taking a reference in open(), dropping it in release() and remove().",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306bc3de_cabd669d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Do you still want to have yet another device with separate lifetime here? Would it make more sense to embed vdev into cros_ec_dev?",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c5df23_55c91bef",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Instead of creating attribute group manually you may want to use device_create_with_groups so that attributes are created before the device is announced to userspace.",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70029b43_c5877a54",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "Same here. You can control visibility of entries in lightbar group via is_visible() method so that attributes are not there on models that do not have lightbar. Or you can construct list of groups depending on device capabilities and then use it when registering the device.",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306bc3de_2ae3c2ad",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:27:53Z",
+      "side": 1,
+      "message": "You are accessing it as platform data in probe, but as drvdata in remove, which is wrong.",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

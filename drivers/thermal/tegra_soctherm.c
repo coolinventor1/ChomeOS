@@ -608,6 +608,7 @@ int tegra_soctherm_probe(struct platform_device *pdev,
 				tegra,
 				0x3 << zone->sensor_group->thermctl_isr_shift,
 				THERMCTL_INTR_EN);
+			thermal_update_governor(tz, "pid_thermal_gov");
 		}
 	}
 

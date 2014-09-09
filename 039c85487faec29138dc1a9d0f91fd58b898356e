@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f7b398_51c87434",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-09T20:24:41Z",
+      "side": 1,
+      "message": "This prevents clk notifier callbacks from getting called for POST_RATE_CHANGE since it\u0027s moved from clk_change_rate below.\n\nI\u0027ll be posting a fix.",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

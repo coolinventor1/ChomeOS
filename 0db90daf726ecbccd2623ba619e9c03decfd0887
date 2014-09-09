@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f15fa2_f764f29c",
+        "filename": "drivers/net/ethernet/atheros/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "\"Normally, U-boot (BIOS) performs this initialization. Systems using CoreBoot (instead of U-Boot) need this driver to use Wired Ethernet. If in doubt, select M.\"",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502037de_e8bd339d",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "Driver needs a copyright/license header (that\u0027s a C-style comment).\n\nIf the code is copied directly from U-boot, just use the same copyright/license that is in the corresponding U-boot file(s).\n\nRight now, I would assume GPL license since that\u0027s what MODULE_LICENSE() says. I don\u0027t know if that is sufficient since people usually look at the top of the file first.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f15fa2_1749bef2",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "Same as comment on line 163 below.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502037de_28f2ab7b",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "Can this TODO code/comment be removed?\n\nAP-148 normally doesn\u0027t need this driver anyway since AP-148 is delivered with U-boot.\n\nWhether this code is needed or not, I\u0027m ok with leaving it in but marked with an #ifdef instead of comment.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_ac0ceb60",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "please don\u0027t send this out with \"TODO\". :)\n\nList something about the device node or device driver.\ne.g. \"qca8337-lite initialized on bus X at 3.5v, IRQ XX\" (or whatever the defaults are).\n\nCould also print a driver version here (and add MODULE_VERSION() below).",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_cc679fed",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:39:03Z",
+      "side": 1,
+      "message": "header files want a copyright header block too for chromium.org \"contributions\".\n\nJust for fun, looking in include/linux/*.h of 3.14: 474 of 1043 headers have a copyright and 71 mention GPL.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

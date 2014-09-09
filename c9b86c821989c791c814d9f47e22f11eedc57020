@@ -137,6 +137,40 @@
       "revId": "c9b86c821989c791c814d9f47e22f11eedc57020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5052f751_9e85dd86",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-09T11:49:08Z",
+      "side": 1,
+      "message": "...\n  if (!of_device_is_available(port) ||\n      !of_device_is_available(port-\u003eparent)) {\n        of_node_put(port);\n        continue;\n  }",
+      "revId": "c9b86c821989c791c814d9f47e22f11eedc57020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_0d0db45b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-09T11:49:08Z",
+      "side": 1,
+      "message": "...\n  if (!of_device_is_available(port) ||\n      !of_device_is_available(port-\u003eparent)) {\n        of_node_put(port);\n        continue;\n  }",
+      "revId": "c9b86c821989c791c814d9f47e22f11eedc57020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1400,8 +1400,10 @@ static int tegra124_init_emc_data(struct platform_device *pdev)
 	tegra124_parse_dt_data(pdev);
 
 	if (!tegra_emc_table_size ||
-		tegra_emc_table_size > TEGRA_EMC_TABLE_MAX_SIZE)
+		tegra_emc_table_size > TEGRA_EMC_TABLE_MAX_SIZE) {
+		pr_err("Tegra124: Error invalid table size %d.\n", tegra_emc_table_size);
 		return -EINVAL;
+	}
 
 	old_rate = clk_get_rate(emc_clk);
 
@@ -1459,41 +1461,50 @@ static int tegra124_emc_probe(struct platform_device *pdev)
 
 	mc_np = of_parse_phandle(pdev->dev.of_node, "nvidia,mc", 0);
 	if (!mc_np) {
-		ret = -EINVAL;
-		goto out;
+		pr_err("Tegra124: Error parsing MC phandle.\n");
+		return -EINVAL;
 	}
 
 	mc_dev = of_find_device_by_node(mc_np);
 	if (!mc_dev) {
+		pr_err("Tegra124: Error finding MC device.\n");
 		ret = -EINVAL;
-		goto out;
+		goto err_mc;
 	}
+
 	if (!mc_dev->dev.driver) {
+		pr_err("Tegra124: Error MC driver not ready yet.\n");
 		ret = -EPROBE_DEFER;
-		goto out;
+		goto err_mc;
 	}
 
 	car_np = of_parse_phandle(pdev->dev.of_node, "clocks", 0);
 	if (!car_np) {
+		pr_err("Tegra124: Error parsing clocks phandle.");
 		ret = -EINVAL;
-		goto out;
+		goto err_mc;
 	}
 
 	car_dev = of_find_device_by_node(car_np);
 	if (!car_dev) {
+		pr_err("Tegra124: Error finding clocks device.");
 		ret = -EINVAL;
-		goto out;
+		goto err_car;
 	}
 
 	tegra_pmc_regs = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
 							 "nvidia,pmc");
 	if (IS_ERR(tegra_pmc_regs)) {
+		pr_err("Tegra124: Error finding PMC regmap.");
 		ret = PTR_ERR(tegra_pmc_regs);
-		goto out;
+		goto err_car;
 	}
 	ret = regmap_read(tegra_pmc_regs, STRAPPING_OPT_A, &val);
-	if (ret < 0)
-		goto out;
+	if (ret < 0) {
+		pr_err("Tegra124: Error reading PMC reg 0x%d\n", STRAPPING_OPT_A);
+		goto err_car;
+	}
+
 	tegra_ram_code = (val & STRAPPING_OPT_A_RAM_CODE_MASK) >>
 		STRAPPING_OPT_A_RAM_CODE_SHIFT;
 	dev_info(&pdev->dev, "Ram code %u\n", tegra_ram_code);
@@ -1502,14 +1513,18 @@ static int tegra124_emc_probe(struct platform_device *pdev)
 	tegra_emc_base = of_iomap(pdev->dev.of_node, 0);
 
 	ret = tegra124_init_emc_data(pdev);
-
-out:
-	if (mc_np)
-		of_node_put(mc_np);
-	if (car_np)
-		of_node_put(car_np);
+	if (ret)
+		goto err_car;
 
 	tegra_emc_init_done = true;
+
+	return 0;
+
+err_car:
+	of_node_put(car_np);
+err_mc:
+	of_node_put(mc_np);
+
 	return ret;
 }
 

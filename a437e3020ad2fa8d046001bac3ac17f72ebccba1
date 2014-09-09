@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "50583741_e5287170",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-09-09T08:26:40Z",
+      "side": 1,
+      "message": "This udelay wait for power to come up an make CPUs run into the WFE state so that the code here is working.",
+      "parentUuid": "b31c1d53_c62c44b9",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f07ccba5_3e2c6d1c",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 7
@@ -59,6 +77,24 @@
         "endLine": 219,
         "endChar": 37
       },
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_bf887b11",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-09-09T08:26:40Z",
+      "side": 1,
+      "message": "No, we don\u0027t need to wait here, we only need to make sure the register write to PMU is done.",
+      "parentUuid": "532cc17a_5d3737cc",
       "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

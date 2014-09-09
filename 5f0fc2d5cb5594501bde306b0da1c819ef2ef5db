@@ -22,6 +22,24 @@
       "revId": "5f0fc2d5cb5594501bde306b0da1c819ef2ef5db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50075752_5af9a2e4",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-09T16:03:17Z",
+      "side": 1,
+      "message": "This is usually SoC specific.\n\nThe phandle should be assigned in the board file like CL:217114",
+      "parentUuid": "508d97f1_af64c59b",
+      "revId": "5f0fc2d5cb5594501bde306b0da1c819ef2ef5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -70,6 +70,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_f609944f",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-09T21:15:25Z",
+      "side": 1,
+      "message": "Is there a reason this set_parent code was put in clk_propagate_rate_change instead of in clk_change_rate where there\u0027s similar code? I\u0027m not even sure it makes sense to call clk_propagate_rate_change for POST_RATE_CHANGE since we have to call clk_change_rate on all of the child clocks recursively.\n\nAlso, I\u0027m not sure how much of a problem this is, but we will call clk_change_rate on children before we have called set_rate_and_parent for these safe_parent clocks.",
+      "parentUuid": "b04973a6_33914efc",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

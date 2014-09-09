@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10c5df23_3596cfca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-09T21:33:58Z",
+      "side": 1,
+      "message": "It would be great if changelog mentioned why this change is needed, without having to go through bug/design dics. It will help when sending the patch upstream as well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "55006f7d6d3e1770b6490cb63eb2e43e417094fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

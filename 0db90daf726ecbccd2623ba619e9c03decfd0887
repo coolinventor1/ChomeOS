@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0f7b398_7ff2974a",
+        "filename": "drivers/net/ethernet/atheros/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f15fa2_f764f29c",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502037de_e8bd339d",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-09T21:39:03Z",
       "side": 1,
       "message": "Driver needs a copyright/license header (that\u0027s a C-style comment).\n\nIf the code is copied directly from U-boot, just use the same copyright/license that is in the corresponding U-boot file(s).\n\nRight now, I would assume GPL license since that\u0027s what MODULE_LICENSE() says. I don\u0027t know if that is sufficient since people usually look at the top of the file first.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "302583ef_30968efc",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502037de_e8bd339d",
       "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "302583ef_109b8a22",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f15fa2_1749bef2",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502037de_28f2ab7b",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-09-09T21:39:03Z",
       "side": 1,
       "message": "Can this TODO code/comment be removed?\n\nAP-148 normally doesn\u0027t need this driver anyway since AP-148 is delivered with U-boot.\n\nWhether this code is needed or not, I\u0027m ok with leaving it in but marked with an #ifdef instead of comment.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_81772c53",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502037de_28f2ab7b",
       "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "306bc3de_85f9a1e7",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702b7bc3_ac0ceb60",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702b7bc3_cc679fed",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.h",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2014-09-09T21:39:03Z",
       "side": 1,
       "message": "header files want a copyright header block too for chromium.org \"contributions\".\n\nJust for fun, looking in include/linux/*.h of 3.14: 474 of 1043 headers have a copyright and 71 mention GPL.",
+      "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70029b43_e561de8a",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-09T23:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702b7bc3_cc679fed",
       "revId": "0db90daf726ecbccd2623ba619e9c03decfd0887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

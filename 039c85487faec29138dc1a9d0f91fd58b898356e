@@ -52,6 +52,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_53d17a8b",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-09-09T21:01:25Z",
+      "side": 1,
+      "message": "Here\u0027s the interdiff. Does this work?\n\ndiff --git a/drivers/clk/clk.c b/drivers/clk/clk.c\nindex 5e9afbc3040b..6637e4801018 100644\n--- a/drivers/clk/clk.c\n+++ b/drivers/clk/clk.c\n@@ -1481,6 +1481,7 @@ static struct clk *clk_propagate_rate_change(struct clk *clk, unsigned long even\n        case PRE_RATE_CHANGE:\n                if (clk-\u003esafe_parent)\n                        clk-\u003eops-\u003eset_parent(clk-\u003ehw, clk-\u003esafe_parent_index);\n+               clk-\u003eold_rate \u003d clk-\u003erate;\n                break;\n        case POST_RATE_CHANGE:\n                if (clk-\u003esafe_parent) {\n@@ -1503,8 +1504,8 @@ static struct clk *clk_propagate_rate_change(struct clk *clk, unsigned long even\n        }\n \n        if (clk-\u003enotifier_count) {\n-               if (event !\u003d POST_RATE_CHANGE)\n-                       ret \u003d __clk_notify(clk, event, clk-\u003erate,\n+               if (event !\u003d POST_RATE_CHANGE || clk-\u003eold_rate !\u003d clk-\u003erate)\n+                       ret \u003d __clk_notify(clk, event, clk-\u003eold_rate,\n                                           clk-\u003enew_rate);\n                if (ret \u0026 NOTIFY_STOP_MASK \u0026\u0026 event !\u003d POST_RATE_CHANGE)\n                        fail_clk \u003d clk;\ndiff --git a/include/linux/clk-private.h b/include/linux/clk-private.h\nindex f48684af4d8f..8a078077b865 100644\n--- a/include/linux/clk-private.h\n+++ b/include/linux/clk-private.h\n@@ -40,6 +40,7 @@ struct clk {\n        u8                      new_parent_index;\n        u8                      safe_parent_index;\n        unsigned long           rate;\n+       unsigned long           old_rate;\n        unsigned long           new_rate;\n        struct clk              *safe_parent;\n        struct clk              *new_parent;",
+      "parentUuid": "b04973a6_33914efc",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

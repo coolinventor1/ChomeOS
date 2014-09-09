@@ -30,6 +30,9 @@ Required properties (LPC):
 - compatible: "google,cros-ec-lpc"
 - reg: List of (IO address, size) pairs defining the interface uses
 
+Optional properties (All):
+- devname: Name of the device in /dev and /sys/class/chromeos.
+If not defined, 'cros_dev'.
 
 Example for I2C:
 

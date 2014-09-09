@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "508d97f1_af64c59b",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-09T10:05:54Z",
+      "side": 1,
+      "message": "Are these the same for all rk3288?\nOr is this table board specific?\nIf so, move to rk3288-pinky-rev1.dts.\n\nAlso, don\u0027t we need a phandle for our DVFS regulator(s)?",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 4
+      },
+      "revId": "5f0fc2d5cb5594501bde306b0da1c819ef2ef5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

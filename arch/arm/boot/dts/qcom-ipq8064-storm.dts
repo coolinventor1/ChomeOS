@@ -170,5 +170,11 @@
 		usb30@1 {
 			status = "ok";
 		};
+
+		switch0: qca8337-lite {
+			device-type = "network";
+			compatible = "qca8337-lite";
+			mdiobus = <&mdio0>;
+		};
 	};
 };

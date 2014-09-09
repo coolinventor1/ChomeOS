@@ -34,6 +34,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_33914efc",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-09-09T20:52:56Z",
+      "side": 1,
+      "message": "I see this condition in an older version of the patch:\n\n event !\u003d POST_RATE_CHANGE || clk-\u003eold_rate !\u003d clk-\u003erate\n\nbut I think clk-\u003eold_rate doesn\u0027t exist yet.",
+      "parentUuid": "b04973a6_73a5968b",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -88,6 +88,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "302583ef_2d7f59ec",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-09-09T22:21:13Z",
+      "side": 1,
+      "message": "clk_change_rate() is a recursive function. We need to make multiple passes: switch to safe parent on all clocks down the tree, change the rates of any clocks down the tree, and then switch to the \"real\" parent after we\u0027re done. If we change away from the safe parent in the middle of changing all the clock rates we may drive a really fast clock down to a CPU or device when that clock isn\u0027t expecting that intermediate fast rate. The best way I could figure out how to prevent this is to make multiple passes.\n\nWhen we iterate over the sub-tree we calculate any new rates and new parents before we make the passes, so what gets passed to the .set_rate*() ops reflects what the parent and parent rate will be in the end. If a clock has a safe parent, we\u0027ll wait to switch the parent until the end. This means that we may change the rate first and then change the parent, but it will all work out in the end and we can send the POST_RATE_CHANGE notification.",
+      "parentUuid": "b04973a6_f609944f",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -279,11 +279,21 @@ out:
 
 static inline int dvfs_rail_apply_limits(struct dvfs_rail *rail, int millivolts)
 {
+	int min_mv = rail->min_millivolts;
+
+	if (rail->therm_floors) {
+		int i = rail->therm_floor_idx;
+		if (i < rail->therm_floors_size)
+			min_mv = rail->therm_floors[i].floor_mv;
+	}
+
 	if (rail->override_millivolts)
 		millivolts = rail->override_millivolts;
 
-	return millivolts < rail->min_millivolts ?
-		rail->min_millivolts : millivolts;
+	if (millivolts < min_mv)
+		millivolts = min_mv;
+
+	return millivolts;
 }
 
 /**
@@ -1122,6 +1132,100 @@ int tegra_dvfs_get_dfll_threshold(struct clk *c, unsigned long *rate)
 }
 EXPORT_SYMBOL(tegra_dvfs_get_dfll_threshold);
 
+int tegra_dvfs_core_count_therm_states(void)
+{
+	if (!IS_ERR_OR_NULL(tegra_core_rail) && tegra_core_rail->is_ready)
+		return tegra_core_rail->therm_floors_size;
+	else
+		return -EINVAL;
+}
+EXPORT_SYMBOL(tegra_dvfs_core_count_therm_states);
+
+int tegra_dvfs_core_get_thermal_index(void)
+{
+	if (!IS_ERR_OR_NULL(tegra_core_rail) && tegra_core_rail->is_ready)
+		return tegra_core_rail->therm_floor_idx;
+	else
+		return -EINVAL;
+}
+EXPORT_SYMBOL(tegra_dvfs_core_get_thermal_index);
+
+int tegra_dvfs_core_update_thermal_index(unsigned long new_idx)
+{
+	struct dvfs_rail *rail = tegra_core_rail;
+
+	if (IS_ERR_OR_NULL(tegra_core_rail) || !tegra_core_rail->is_ready)
+		return -EINVAL;
+
+	mutex_lock(&dvfs_lock);
+	if (rail->therm_floor_idx != new_idx) {
+		rail->therm_floor_idx = new_idx;
+		dvfs_rail_update(rail);
+	}
+	mutex_unlock(&dvfs_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_dvfs_core_update_thermal_index);
+
+/*
+ * Validate rail thermal floors, and get its size. Valid floors:
+ * - voltage limits are descending with temperature increasing.
+ * - the lowest limit is above rail minimum voltage in pll and
+ *   in dfll mode (if applicable).
+ * - the highest limit is below rail nominal voltage.
+ */
+static int get_thermal_floors_size(struct dvfs_rail *rail)
+{
+	const struct dvfs_therm_floors *floors = rail->therm_floors;
+	int i;
+
+	if (!floors[0].floor_mv) {
+		pr_warn("%s: Missing thermal floors\n", rail->reg_id);
+		return -EINVAL;
+	}
+
+	for (i = 0; i < MAX_THERMAL_FLOORS - 1; i++) {
+		if (!floors[i + 1].floor_mv)
+			break;
+
+		if ((floors[i].temperature >= floors[i + 1].temperature) ||
+		    (floors[i].floor_mv < floors[i + 1].floor_mv)) {
+			pr_warn("%s: Not ordered thermal floors\n",
+				rail->reg_id);
+			return -EINVAL;
+		}
+	}
+
+	if (floors[i].floor_mv < rail->min_millivolts) {
+		pr_warn("%s: Thermal floors below minimum voltage\n",
+			rail->reg_id);
+		return -EINVAL;
+	}
+
+	if (floors[0].floor_mv > rail->nominal_millivolts) {
+		pr_warn("%s: Thermal floors above nominal voltage\n",
+			rail->reg_id);
+		return -EINVAL;
+	}
+
+	return i + 1;
+}
+
+void tegra_dvfs_init_therm_floors(struct dvfs_rail *rail)
+{
+	int size = get_thermal_floors_size(rail);
+	if (size <= 0) {
+		rail->therm_floors = NULL;
+		rail->therm_floors_size = 0;
+		pr_warn("%s: invalid Vmin thermal floors\n", rail->reg_id);
+		return;
+	}
+
+	rail->therm_floors_size = size;
+	rail->therm_floor_idx = 0;
+}
+
 static int tegra_config_dvfs(struct dvfs_rail *rail)
 {
 	int i;
@@ -1218,6 +1322,8 @@ static int dvfs_tree_show(struct seq_file *s, void *data)
 	mutex_lock(&dvfs_lock);
 
 	list_for_each_entry(rail, &dvfs_rail_list, node) {
+		int therm_floor_mv = 0;
+
 		seq_printf(s, "%s %d mV%s:\n", rail->reg_id,
 			   rail->stats.off ? 0 : rail->millivolts,
 			   rail->dfll_mode ? " dfll mode" :
@@ -1234,6 +1340,13 @@ static int dvfs_tree_show(struct seq_file *s, void *data)
 		}
 		seq_printf(s, "   nominal    %-7d mV\n",
 			   rail->nominal_millivolts);
+
+		if ((rail->therm_floors) &&
+		   (rail->therm_floor_idx < rail->therm_floors_size)) {
+			therm_floor_mv =
+			    rail->therm_floors[rail->therm_floor_idx].floor_mv;
+		}
+		seq_printf(s, "   thermal    %-7d mV\n", therm_floor_mv);
 
 		list_sort(NULL, &rail->dvfs, dvfs_tree_sort_cmp);
 
@@ -1431,6 +1544,7 @@ static struct {
 static int tegra_dvfs_probe(struct platform_device *pdev)
 {
 	int i;
+	struct dvfs_rail *rail;
 	int ret = -EINVAL;
 
 	for (i = 0; i < ARRAY_SIZE(dvfs_init_funcs); i++) {
@@ -1448,6 +1562,10 @@ static int tegra_dvfs_probe(struct platform_device *pdev)
 	ret = tegra_dvfs_regulator_init();
 	if (ret)
 		goto out;
+
+	list_for_each_entry(rail, &dvfs_rail_list, node) {
+		rail->is_ready = true;
+	}
 
 #ifdef CONFIG_DEBUG_FS
 	dvfs_debugfs_init();

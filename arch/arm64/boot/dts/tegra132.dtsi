@@ -5,6 +5,7 @@
 #include <dt-bindings/pinctrl/pinctrl-tegra.h>
 #include <dt-bindings/pinctrl/pinctrl-tegra-xusb.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/thermal/thermal.h>
 #include <dt-bindings/thermal/tegra124-soctherm.h>
 #include <dt-bindings/thermal/tegra-thermal-trips.h>
 #include <dt-bindings/thermal/thermal.h>
@@ -1055,4 +1056,11 @@
 		interrupts = <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>;
 	};
+
+	dvfs_core_floor: dvfs_core_cdev_floor {
+		compatible = "nvidia,tegra132-core-floor-cdev-action";
+		cdev-type = "DVFS-CORE-floor";
+
+		#cooling-cells = <2>; /* min followed by max */
+        };
 };

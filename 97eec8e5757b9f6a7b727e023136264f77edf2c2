@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f7b398_ceb4c36a",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-09T19:26:18Z",
+      "side": 1,
+      "message": "I believe these 2 config gpios are A44 specific.\n\nShould I make it configurable? If yes then should the configuration information (i.e names of hp amp/mic gpios) be defined in the device tree file or in the board audio file?",
+      "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

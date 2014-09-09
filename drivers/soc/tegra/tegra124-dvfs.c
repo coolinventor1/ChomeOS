@@ -18,9 +18,11 @@
 #include <linux/module.h>
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
+#include <linux/thermal.h>
 
 #include <soc/tegra/tegra-dvfs.h>
 #include <soc/tegra/fuse.h>
+#include <soc/tegra/tegra-thermal.h>
 
 #define KHZ		1000
 #define MHZ		1000000
@@ -37,6 +39,20 @@ static struct dvfs *core_dvfs_table;
 static struct dvfs_rail *tegra_dvfs_cpu_rail;
 static struct dvfs_rail *tegra_dvfs_core_rail;
 
+static int tegra124_core_vmin_trips_table[MAX_THERMAL_LIMITS] = { 20, };
+static int tegra124_core_therm_floors_table[MAX_THERMAL_LIMITS] = { 900, };
+
+static int tegra132_core_vmin_trips_table[MAX_THERMAL_LIMITS] = { 20, };
+static int tegra132_core_therm_floors_table[MAX_THERMAL_LIMITS] = { 950, };
+
+static struct tegra_cooling_device tegra124_core_vmin_cdev = {
+	.cdev_type = "core_cold",
+};
+
+static struct tegra_cooling_device tegra132_core_vmin_cdev = {
+	.cdev_type = "core_cold",
+};
+
 static struct dvfs_rail tegra124_dvfs_rail_vdd_cpu = {
 	.reg_id = "vdd_cpu",
 	.max_millivolts = 1300,
@@ -46,6 +62,7 @@ static struct dvfs_rail tegra124_dvfs_rail_vdd_cpu = {
 	.alignment = {
 		.step_uv = 10000, /* 10mV */
 	},
+	.is_ready = false,
 };
 
 static struct dvfs_rail tegra132_dvfs_rail_vdd_cpu = {
@@ -57,6 +74,7 @@ static struct dvfs_rail tegra132_dvfs_rail_vdd_cpu = {
 	.alignment = {
 		.step_uv = 10000, /* 10mV */
 	},
+	.is_ready = false,
 };
 
 static struct dvfs_rail tegra124_dvfs_rail_vdd_core = {
@@ -65,6 +83,8 @@ static struct dvfs_rail tegra124_dvfs_rail_vdd_core = {
 	.min_millivolts = 800,
 	.step = VDD_SAFE_STEP,
 	.step_up = 1400,
+	.vmin_cdev = &tegra124_core_vmin_cdev,
+	.is_ready = false,
 };
 
 static struct dvfs_rail tegra132_dvfs_rail_vdd_core = {
@@ -73,6 +93,8 @@ static struct dvfs_rail tegra132_dvfs_rail_vdd_core = {
 	.min_millivolts = 800,
 	.step = VDD_SAFE_STEP,
 	.step_up = 1400,
+	.vmin_cdev = &tegra132_core_vmin_cdev,
+	.is_ready = false,
 };
 
 static struct dvfs_rail *tegra124_dvfs_rails[] = {
@@ -593,6 +615,21 @@ int tegra124_init_dvfs(void)
 		}
 	}
 	BUG_ON(i == cpu_fv_dvfs_table_size);
+
+	/* Init core thermal profile */
+	if (chip_id == TEGRA124) {
+		tegra_dvfs_rail_init_vmin_thermal_profile(
+					tegra124_core_vmin_trips_table,
+					tegra124_core_therm_floors_table,
+					&tegra124_dvfs_rail_vdd_core);
+	} else if (chip_id == TEGRA132) {
+		tegra_dvfs_rail_init_vmin_thermal_profile(
+					tegra132_core_vmin_trips_table,
+					tegra132_core_therm_floors_table,
+					&tegra132_dvfs_rail_vdd_core);
+	} else {
+		BUG();
+	}
 
 	/* Init rail structures and dependencies */
 	tegra_dvfs_init_rails((chip_id == TEGRA124) ? tegra124_dvfs_rails :

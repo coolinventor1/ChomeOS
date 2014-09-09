@@ -20,6 +20,7 @@
 #define MAX_DVFS_FREQS		40
 #define DVFS_RAIL_STATS_TOP_BIN	100
 #define DVFS_RAIL_STATS_BIN	10000
+#define MAX_THERMAL_FLOORS	8
 
 /*
  * dvfs_relationship between to rails, "from" and "to"
@@ -65,6 +66,11 @@ struct rail_alignment {
 	int step_uv;
 };
 
+struct dvfs_therm_floors {
+	u32 temperature;
+	u32 floor_mv;
+};
+
 struct dvfs_rail {
 	const char *reg_id;
 	int min_millivolts;
@@ -93,6 +99,12 @@ struct dvfs_rail {
 
 	struct rail_alignment alignment;
 	struct rail_stats stats;
+
+	const struct dvfs_therm_floors *therm_floors;
+	int therm_floors_size;
+	int therm_floor_idx;
+
+	bool is_ready;
 };
 
 enum dfll_range {
@@ -175,6 +187,10 @@ void tegra_dvfs_core_unlock(void);
 int tegra_dvfs_set_fmax_at_vmin(struct clk *c, unsigned long f_max, int v_min);
 int tegra_dvfs_get_core_nominal_millivolts(void);
 int tegra_get_cpu_speedo_value(void);
+void tegra_dvfs_init_therm_floors(struct dvfs_rail *rail);
+int tegra_dvfs_core_get_thermal_index(void);
+int tegra_dvfs_core_count_therm_states(void);
+int tegra_dvfs_core_update_thermal_index(unsigned long new_idx);
 #else
 static inline int tegra_dvfs_init(void)
 { return 0; }
@@ -224,6 +240,15 @@ static inline int tegra_dvfs_get_core_nominal_millivolts(void)
 { return -ENOENT; }
 static inline int tegra_get_cpu_speedo_value(void)
 { return 0; }
+static inline void tegra_dvfs_init_therm_floors(struct dvfs_rail *rail)
+{ return; }
+static inline int tegra_dvfs_core_get_thermal_index(void)
+{ return -EINVAL; }
+static inline int tegra_dvfs_core_count_therm_floors(void)
+{ return -EINVAL; }
+static inline int tegra_dvfs_core_update_thermal_index(unsigned long new_idx)
+{ return -EINVAL; }
+
 #endif
 
 #ifdef CONFIG_TEGRA_124_DVFS

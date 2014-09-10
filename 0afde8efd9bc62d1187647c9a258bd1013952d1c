@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0dbeb36_fd05e7a2",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T18:06:23Z",
+      "side": 1,
+      "message": "space after colon\ns/0x6B/6b/",
+      "revId": "0afde8efd9bc62d1187647c9a258bd1013952d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_7bf463a5",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T18:06:23Z",
+      "side": 1,
+      "message": "space after colon\ns/0x0C/c/",
+      "revId": "0afde8efd9bc62d1187647c9a258bd1013952d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

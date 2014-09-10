@@ -34,6 +34,24 @@
       "revId": "4aa3af993e9a38aa244637efee3802e75a0269e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_bbb89bc6",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T18:10:45Z",
+      "side": 1,
+      "message": "Yes, should enable, especially since the file is named tegra124 still.",
+      "parentUuid": "508d97f1_66226ac7",
+      "revId": "4aa3af993e9a38aa244637efee3802e75a0269e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

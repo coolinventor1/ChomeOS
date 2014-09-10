@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "101a3fb4_26c65686",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-10T00:31:16Z",
+      "side": 1,
+      "message": "Sorry...thinking about this more, I now believe we need to add \"Copyright 2014 The Chromium OS Authors. All rights reserved\" here. Mathias added some code to turn this into a driver and the copyright belongs to \"The Chromium OS Authors\".",
+      "revId": "3f4f48cb4481887ecccf0cb267a1cf8f2dd1ed42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_c6c02264",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-10T00:31:16Z",
+      "side": 1,
+      "message": "ditto...same thought about copyright unless _all_ of the content is directly copied.",
+      "revId": "3f4f48cb4481887ecccf0cb267a1cf8f2dd1ed42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -535,7 +535,7 @@
 			clocks = <&tegra_car TEGRA124_CLK_I2S1>;
 			resets = <&tegra_car 11>;
 			reset-names = "i2s";
-			status = "disabled";
+			status = "okay";
 		};
 
 		tegra_i2s2: i2s@70301200 {

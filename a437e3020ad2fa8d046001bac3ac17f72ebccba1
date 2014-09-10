@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "b04973a6_9cf78f38",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-10T01:05:45Z",
+      "side": 1,
+      "message": "Ok, it would be good to capture that in a comment here, thanks.",
+      "parentUuid": "50583741_e5287170",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f07ccba5_3e2c6d1c",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 7
@@ -54,6 +72,24 @@
       "writtenOn": "2014-09-04T20:25:16Z",
       "side": 1,
       "message": "Could we read this number from L2CTLR?",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_1c6a5f25",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-10T01:05:45Z",
+      "side": 1,
+      "message": "I  think given that this function is rk3288 specific it probably doesn\u0027t need to do that, unless you mean generically, for all rk  platforms?  We would have to see if that works on A9, but I\u0027d guess it does.",
+      "parentUuid": "f07ccba5_3e2c6d1c",
       "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -95,6 +131,24 @@
       "side": 1,
       "message": "No, we don\u0027t need to wait here, we only need to make sure the register write to PMU is done.",
       "parentUuid": "532cc17a_5d3737cc",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f7b398_a584f250",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-10T01:05:45Z",
+      "side": 1,
+      "message": "ok thanks.",
+      "parentUuid": "10807fc3_bf887b11",
       "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

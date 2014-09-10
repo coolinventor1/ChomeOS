@@ -10,10 +10,15 @@
  */
 
 #include <linux/fs.h>
+#include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
 #include <linux/delay.h>
+#include <linux/gpio.h>
+#include <linux/of.h>
+#include <linux/of_device.h>
+#include <linux/of_gpio.h>
 #include <linux/pm.h>
 #include <linux/regmap.h>
 #include <linux/i2c.h>
@@ -3334,18 +3339,43 @@ static const struct i2c_device_id rt5677_i2c_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, rt5677_i2c_id);
 
+#ifdef CONFIG_OF
+static const struct of_device_id rt5677_of_match[] = {
+	{.compatible = "realtek,rt5677", },
+	{},
+};
+MODULE_DEVICE_TABLE(of, rt5677_of_match);
+#endif
+
 static int rt5677_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
 	struct rt5677_platform_data *pdata = dev_get_platdata(&i2c->dev);
 	struct rt5677_priv *rt5677;
 	int ret;
+	int power_gpio, reset_gpio;
+	struct device_node *np = i2c->dev.of_node;
 	unsigned int val;
 
 	rt5677 = devm_kzalloc(&i2c->dev, sizeof(struct rt5677_priv),
 				GFP_KERNEL);
 	if (rt5677 == NULL)
 		return -ENOMEM;
+
+	power_gpio = of_get_named_gpio(np, "power-gpio", 0);
+	reset_gpio = of_get_named_gpio(np, "reset-gpio", 0);
+
+        if (gpio_is_valid(power_gpio)) {
+                ret = gpio_request(power_gpio, "rt5677_power");
+                gpio_direction_output(power_gpio, 1);
+        }
+
+        if (gpio_is_valid(reset_gpio)) {
+                ret = gpio_request(reset_gpio, "rt5677_reset");
+                gpio_direction_output(reset_gpio, 1);
+        }
+
+	usleep_range(1000000,1100000);
 
 	i2c_set_clientdata(i2c, rt5677);
 
@@ -3407,6 +3437,7 @@ static struct i2c_driver rt5677_i2c_driver = {
 		.owner = THIS_MODULE,
 #ifdef CONFIG_ACPI
 		.acpi_match_table = ACPI_PTR(rt5677_acpi_id),
+		.of_match_table = of_match_ptr(rt5677_of_match),
 #endif
 	},
 	.probe = rt5677_i2c_probe,

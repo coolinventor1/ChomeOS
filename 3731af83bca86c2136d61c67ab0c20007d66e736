@@ -16,6 +16,24 @@
       "revId": "3731af83bca86c2136d61c67ab0c20007d66e736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0dbeb36_2ca55ba5",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-10T23:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0168b8e_2ebf464b",
+      "revId": "3731af83bca86c2136d61c67ab0c20007d66e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

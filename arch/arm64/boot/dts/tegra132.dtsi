@@ -7,6 +7,7 @@
 #include <dt-bindings/thermal/tegra124-soctherm.h>
 
 #include "skeleton.dtsi"
+#include "tegra132-throttle.dtsi"
 
 / {
 	compatible = "nvidia,tegra132", "nvidia,tegra124";
@@ -863,4 +864,28 @@
 
 		#cooling-cells = <2>; /* min followed by max */
         };
+
+	balanced_cpu@0 {
+		compatible = "nvidia,tegra-tj-throttle";
+		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
+			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,
+			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_EMC>;
+		clock-names = "cap.throttle.c3bus", "cap.throttle.sclk", "cap.throttle.emc";
+
+		balanced-states = <&{/t132-cpu-throttling-state}>;
+
+		#cooling-cells = <2>; /* min followed by max */
+	};
+
+	balanced_gpu@1 {
+		compatible = "nvidia,tegra-tj-throttle";
+		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
+			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,
+			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_EMC>;
+		clock-names = "cap.throttle.c3bus", "cap.throttle.sclk", "cap.throttle.emc";
+
+		balanced-states = <&{/t132-gpu-throttling-state}>;
+
+		#cooling-cells = <2>; /* min followed by max */
+	};
 };

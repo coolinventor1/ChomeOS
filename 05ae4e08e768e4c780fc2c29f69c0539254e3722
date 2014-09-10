@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7088dbe2_23b76910",
+        "filename": "drivers/thermal/tegra_throttle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-10T07:02:53Z",
+      "side": 1,
+      "message": "depends on emc scaling and shared clock",
+      "range": {
+        "startLine": 571,
+        "startChar": 60,
+        "endLine": 571,
+        "endChar": 62
+      },
+      "revId": "05ae4e08e768e4c780fc2c29f69c0539254e3722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

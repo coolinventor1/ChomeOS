@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0168b8e_2ebf464b",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1112799
+      },
+      "writtenOn": "2014-09-10T21:06:51Z",
+      "side": 1,
+      "message": "the qca8337 isn\u0027t tied to the IPQ806X, so using the IPQ806X as default is arbitrary. I think it would be ok to drop non-device-tree support",
+      "revId": "3731af83bca86c2136d61c67ab0c20007d66e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

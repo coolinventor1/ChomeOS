@@ -1,0 +1,33 @@
+/dts-v1/;
+
+#include "tegra124.dtsi"
+#include "tegra124-nyan.dtsi"
+
+/ {
+	model = "Google Nyan Rev 0";
+
+	compatible = "google,nyan-rev0", "google,nyan", "nvidia,venice2",
+			"nvidia,tegra124";
+
+	pinmux@70000868 {
+		common {
+			hp_det_l {
+				nvidia,pins = "ulpi_data1_po2";
+				nvidia,function = "spi3";
+				nvidia,pull = <TEGRA_PIN_PULL_NONE>;
+				nvidia,tristate = <TEGRA_PIN_DISABLE>;
+				nvidia,enable-input = <TEGRA_PIN_ENABLE>;
+			};
+		};
+	};
+
+	i2c@7000c400 {
+		trackpad@4b {
+			compatible = "atmel,maxtouch";
+			reg = <0x4b>;
+			interrupt-parent = <&gpio>;
+			interrupts = <TEGRA_GPIO(W, 3) IRQ_TYPE_LEVEL_LOW>;
+			linux,gpio-keymap = <0 0 0 BTN_LEFT>;
+		};
+	};
+};

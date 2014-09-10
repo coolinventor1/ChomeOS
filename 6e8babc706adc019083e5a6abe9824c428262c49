@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b04973a6_e1b550cf",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70029b43_655cce27",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c5df23_15d4f37c",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2014-09-09T21:27:53Z",
       "side": 1,
       "message": "Not a big fan of reusing structures. Maybe just factor out the primary EC cell creation code in a helper function?",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 19
+      },
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "302583ef_506d0208",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c5df23_15d4f37c",
       "range": {
         "startLine": 455,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "702b7bc3_a3d35695",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306bc3de_8aa0ce7d",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "306bc3de_cabd669d",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2014-09-09T21:27:53Z",
       "side": 1,
       "message": "Do you still want to have yet another device with separate lifetime here? Would it make more sense to embed vdev into cros_ec_dev?",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50d597fe_c654d688",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306bc3de_cabd669d",
       "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "702b7bc3_03d1828c",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c5df23_55c91bef",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70029b43_c5877a54",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "50d597fe_66278a3c",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "That would require to compile lightbar function even if the device does not have lightbar. I prefer to leave as is to keep the kernel small(er) on embedded system with EC.",
+      "parentUuid": "70029b43_c5877a54",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "306bc3de_2ae3c2ad",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -121,6 +235,24 @@
       "writtenOn": "2014-09-09T21:27:53Z",
       "side": 1,
       "message": "You are accessing it as platform data in probe, but as drvdata in remove, which is wrong.",
+      "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10df9f24_04edda94",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-10T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306bc3de_2ae3c2ad",
       "revId": "6e8babc706adc019083e5a6abe9824c428262c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

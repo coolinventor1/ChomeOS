@@ -124,6 +124,24 @@
       "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0168b8e_486d5f08",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-10T03:51:50Z",
+      "side": 1,
+      "message": "The diff in your previous comment seems to work. I\u0027ll post it on gerrit.",
+      "parentUuid": "306bc3de_256e95cc",
+      "revId": "039c85487faec29138dc1a9d0f91fd58b898356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

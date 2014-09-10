@@ -16,6 +16,58 @@
       "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_75a912ad",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-09-10T15:33:56Z",
+      "side": 1,
+      "message": "A control or function exported from this driver and used by the board file will work.",
+      "parentUuid": "b0f7b398_ceb4c36a",
+      "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_95b64e11",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-09-10T15:33:56Z",
+      "side": 1,
+      "message": "Why is there a sleep here?",
+      "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0168b8e_0e9b6f22",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-09-10T15:33:56Z",
+      "side": 1,
+      "message": "why no headphone switch?",
+      "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1447,6 +1447,10 @@ struct rt5677_priv {
 	int pll_out;
 
 	int pow_ldo2; /* POW_LDO2 pin */
+	int lout1_amp_en_pin;
+	int lout1_amp_en_pin_level; /* is pin ACTIVE_LOW */
+	int dmic_clk_en_pin;
+	int dmic_clk_en_pin_level; /* is pin ACTIVE_LOW */
 };
 
 #endif /* __RT5677_H__ */

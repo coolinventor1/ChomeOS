@@ -1557,6 +1557,7 @@ struct rt5677_priv {
 #ifdef CONFIG_GPIOLIB
 	struct gpio_chip gpio_chip;
 #endif
+	int pow_ldo2; /* POW_LDO2 pin */
 };
 
 #endif /* __RT5677_H__ */

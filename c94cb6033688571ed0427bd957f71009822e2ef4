@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0dbeb36_97403c1f",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "I don\u0027t believe this can happen, but since we have a warn on, we might as well also set alt_div to div_core_mask in this case.",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0168b8e_c2f80327",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "nit: change ROCKCHIP_CPUCLK_NUM_DIVIDERS to ARRAY_SIZE(rate-\u003edivs)",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e8a7cd_1c7455a6",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "Change to pr_debug",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_32632522",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "Change to pr_debug",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e8a7cd_dcb2ede4",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "No array length passed in? It\u0027s not necessarily wrong to use a null value terminated array, it\u0027s just that everything else seems to use ARRAY_SIZE.",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e8a7cd_9cdce5f7",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-11T00:41:21Z",
+      "side": 1,
+      "message": "Why do we duplicate the table? It seems we could just use the one we already have.",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

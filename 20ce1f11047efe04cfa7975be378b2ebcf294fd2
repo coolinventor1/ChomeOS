@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0c18753_3750521d",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3389,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T22:01:09Z",
+      "side": 1,
+      "message": "checkpatch.pl is fine. I checked my commits before uploading.",
+      "parentUuid": "f0c4cb62_c484c852",
+      "revId": "20ce1f11047efe04cfa7975be378b2ebcf294fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c4cb62_64577406",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T21:55:06Z",
       "side": 1,
       "message": "This sleep needs a comment.",
+      "revId": "20ce1f11047efe04cfa7975be378b2ebcf294fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_64c69455",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3433,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T22:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c4cb62_64577406",
       "revId": "20ce1f11047efe04cfa7975be378b2ebcf294fd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

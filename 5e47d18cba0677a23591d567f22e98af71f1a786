@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f0168b8e_3c0137d7",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T17:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101a3fb4_5da5118b",
+      "revId": "5e47d18cba0677a23591d567f22e98af71f1a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0168b8e_d3dd772b",
         "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T04:07:56Z",
       "side": 1,
       "message": "I think that device tree folks say that this should still be \"ec@1f\" to be generic, or \"cros-ec@\" possibly.",
+      "revId": "5e47d18cba0677a23591d567f22e98af71f1a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0168b8e_99103db5",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T17:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0168b8e_d3dd772b",
       "revId": "5e47d18cba0677a23591d567f22e98af71f1a786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -75,11 +75,16 @@
  */
 #define KBASE_VE_CPU_SPEED_FUNC                 (NULL)
 
-kbase_platform_funcs_conf platform_funcs;
-
 struct rk_mali_context {
 	struct clk *aclk;
 	struct clk *sclk;
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	int time_tick;
+	int utilisation;
+	u32 time_busy;
+	u32 time_idle;
+	bool dvfs_enabled;
+#endif
 	bool mali_power_status;
 };
 

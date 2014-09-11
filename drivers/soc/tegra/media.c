@@ -1,0 +1,108 @@
+#include <linux/kernel.h>
+#include <linux/init.h>
+#include <linux/gpio.h>
+#include <linux/delay.h>
+#include <linux/regulator/consumer.h>
+
+#include <media/soc_camera.h>
+
+#include <dt-bindings/gpio/tegra-gpio.h>
+
+/* RCAM is rear-facing IMX219 with focuser.  RCAM_MCLK is CAM_MCLK */
+/* FCAM is front-facing IMX208.  FCAM_MCLK is PBB0 */
+#define RCAM_RST_L	TEGRA_GPIO(BB, 3)
+#define FCAM_RESET_L	TEGRA_GPIO(BB, 4)
+#define FCAM_PWRDN_L	TEGRA_GPIO(BB, 6)
+
+/* IMX219 */
+static int imx219_subdev_power(struct device *dev, int on)
+{
+	int retval = 0;
+
+	if (on) {
+		retval = gpio_request(RCAM_RST_L, "rcam-rst-l");
+		if (retval < 0) {
+			dev_err(dev, "failed requesting gpio rcam-rst-l\n");
+			return retval;
+		}
+
+		gpio_direction_output(RCAM_RST_L, 0);
+		msleep(10);
+		gpio_set_value(RCAM_RST_L, 1);
+		msleep(100);
+	} else {
+		gpio_set_value(RCAM_RST_L, 0);
+
+		gpio_free(RCAM_RST_L);
+	}
+
+	return retval;
+}
+
+static struct regulator_bulk_data imx219_subdev_regulators[] = {
+	{ .supply = "avdd-dsi-csi" },
+	{ .supply = "vdd-1v8" },
+	{ .supply = "en-vddcam-1v8" },
+	{ .supply = "vdd-camera" },
+	{ .supply = "avdd-rear-camera" },
+};
+
+static struct soc_camera_subdev_desc imx219_subdev_desc = {
+	.power = imx219_subdev_power,
+	.sd_pdata = {
+		.regulators = imx219_subdev_regulators,
+		.num_regulators = ARRAY_SIZE(imx219_subdev_regulators),
+	},
+};
+
+/* IMX208 */
+static int imx208_subdev_power(struct device *dev, int on)
+{
+	int retval = 0;
+
+	return retval;
+}
+
+static struct regulator_bulk_data imx208_subdev_regulators[] = {
+	{ .supply = "vdd_1v2_cam" },
+	{ .supply = "vdd-2v7" },
+	{ .supply = "avdd-cam-af" },
+	{ .supply = "vdd-cam-1v05" },
+};
+
+static struct soc_camera_subdev_desc imx208_subdev_desc = {
+	.power = imx208_subdev_power,
+	.sd_pdata = {
+		.regulators = imx208_subdev_regulators,
+		.num_regulators = ARRAY_SIZE(imx208_subdev_regulators),
+	},
+};
+
+/* Bus notifier for hooking platform data to the sensors */
+static int tegra_media_notifier_call(struct notifier_block *nb,
+				     unsigned long event, void *__dev)
+{
+	struct device *dev = __dev;
+
+	if (event != BUS_NOTIFY_ADD_DEVICE)
+		return NOTIFY_DONE;
+
+	if (of_device_is_compatible(dev->of_node, "sony,imx219"))
+		dev->platform_data = &imx219_subdev_desc;
+	else if (of_device_is_compatible(dev->of_node, "sony,imx208"))
+		dev->platform_data = &imx208_subdev_desc;
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block tegra_media_nb = {
+	.notifier_call = tegra_media_notifier_call,
+};
+
+static int __init tegra_media_arch_init(void)
+{
+	bus_register_notifier(&i2c_bus_type, &tegra_media_nb);
+
+	return 0;
+}
+arch_initcall(tegra_media_arch_init);

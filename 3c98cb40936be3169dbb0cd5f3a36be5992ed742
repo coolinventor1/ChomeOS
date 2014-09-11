@@ -16,6 +16,24 @@
       "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30b3c3fb_fa316520",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T22:22:27Z",
+      "side": 1,
+      "message": "The host will pick up a name. Not supposed to tell here :-)",
+      "parentUuid": "702b7bc3_6831360b",
+      "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

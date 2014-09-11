@@ -16,6 +16,24 @@
       "revId": "b37017fe0ce508ccada21e227b1b6f0c94ce508b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_c4b5a8cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T22:03:24Z",
+      "side": 1,
+      "message": "Well testing this change does not make sense without upcoming tegra platform \u0026 dts.\n\nI would better add a large test in the final CL. It will be also an instruction how to enable audio.",
+      "parentUuid": "f0c4cb62_2441fc24",
+      "revId": "b37017fe0ce508ccada21e227b1b6f0c94ce508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

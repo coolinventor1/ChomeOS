@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cb8f65_56ef94d3",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:30:24Z",
+      "side": 1,
+      "message": "You just added all this stuff earlier in your series.  Why not just squash this patch with that one.\n\nhttps://chromium-review.googlesource.com/#/c/215737/2/arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+      "revId": "9d5f9a5ee9f38078fa3fe7a477d876cdd2eeed32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_80df1a73",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:30:24Z",
+      "side": 1,
+      "message": "This will almost certainly conflict with \u003chttps://chromium-review.googlesource.com/#/c/211831/9/arch/arm/boot/dts/rk3288.dtsi\u003e",
+      "revId": "9d5f9a5ee9f38078fa3fe7a477d876cdd2eeed32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

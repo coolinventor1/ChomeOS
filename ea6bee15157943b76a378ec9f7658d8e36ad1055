@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b9bbd7_4227c8d4",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "imo the check for dt/non-dt should be done in probe(), before calling this function",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c87f74_d9e757f6",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "nit: i think dev_err() would be slightly better as the device tree is incorrect\n\nsame for the other nodes which can\u0027t be found",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70b9bbd7_22181465",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "nit: as no cleanup actions are performed, wouldn\u0027t it be clearer to just return from here instead of the goto?\n\nsame for the other two conditionals below",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c87f74_99707fa8",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "the message is not entirely correct, it should say something like \"device not instantiated through the device tree\"\n\ni doubt if dev_err() wouldn\u0027t be more appropriate, as the device can\u0027t be added at all. i\u0027ll leave that up to you :)",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0168b8e_dc3bc3df",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "return the error code of the function",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c87f74_79f803df",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-09-11T18:00:08Z",
+      "side": 1,
+      "message": "nit: dev_info() would be better",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

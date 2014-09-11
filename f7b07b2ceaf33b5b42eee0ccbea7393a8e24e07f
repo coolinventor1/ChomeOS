@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b46fdf_a0e33e3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:32:27Z",
+      "side": 1,
+      "message": "Changes between patch versions don\u0027t belong here.  You can add them in the comments in gerrit, not in the CL description.",
+      "revId": "f7b07b2ceaf33b5b42eee0ccbea7393a8e24e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

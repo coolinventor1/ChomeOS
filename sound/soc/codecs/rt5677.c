@@ -15,6 +15,7 @@
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/of_fdt.h>
 #include <linux/of_gpio.h>
 #include <linux/regmap.h>
 #include <linux/i2c.h>
@@ -1680,6 +1681,54 @@ static int rt5677_set_micbias1_event(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
+static void rt5677_set_pin_direction(struct regmap *regmap, int pin,
+	bool output)
+{
+	int reg = (pin <= 5) ? RT5677_GPIO_CTRL2 : RT5677_GPIO_CTRL3;
+	int startbit = (pin <= 5) ? (pin - 1) * 3 : 0;
+
+	int pin_direction_mask = 0x4 << startbit;
+
+	regmap_update_bits(regmap, reg, pin_direction_mask,
+		output ? pin_direction_mask : 0);
+}
+
+static void rt5677_set_pin_value(struct regmap *regmap, int pin, bool high)
+{
+	int reg = (pin <= 5) ? RT5677_GPIO_CTRL2 : RT5677_GPIO_CTRL3;
+	int startbit = (pin <= 5) ? (pin - 1) * 3 : 0;
+
+	int pin_value_mask = 0x2 << startbit;
+
+	regmap_update_bits(regmap, reg, pin_value_mask,
+		high ? pin_value_mask : 0);
+}
+
+static int rt5677_lout1_amp_event(struct snd_soc_dapm_widget *w,
+			struct snd_kcontrol *kcontrol, int event)
+{
+	struct snd_soc_codec *codec = w->codec;
+	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	if (!rt5677->lout1_amp_en_pin)
+		return 0;
+
+	switch (event) {
+	case SND_SOC_DAPM_POST_PMU:
+		rt5677_set_pin_value(rt5677->regmap, rt5677->lout1_amp_en_pin,
+			rt5677->lout1_amp_en_pin_polarity == GPIO_ACTIVE_HIGH);
+		break;
+	case SND_SOC_DAPM_PRE_PMD:
+		rt5677_set_pin_value(rt5677->regmap, rt5677->lout1_amp_en_pin,
+			rt5677->lout1_amp_en_pin_polarity != GPIO_ACTIVE_HIGH);
+		break;
+	default:
+		return 0;
+	}
+
+	return 0;
+}
+
 static const struct snd_soc_dapm_widget rt5677_dapm_widgets[] = {
 	SND_SOC_DAPM_SUPPLY("PLL1", RT5677_PWR_ANLG2, RT5677_PWR_PLL1_BIT,
 		0, rt5677_set_pll1_event, SND_SOC_DAPM_POST_PMU),
@@ -2109,7 +2158,8 @@ static const struct snd_soc_dapm_widget rt5677_dapm_widgets[] = {
 		1, &rt5677_pdm2_r_mux),
 
 	SND_SOC_DAPM_PGA_S("LOUT1 amp", 1, RT5677_PWR_ANLG1, RT5677_PWR_LO1_BIT,
-		0, NULL, 0),
+		0, rt5677_lout1_amp_event,
+		SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
 	SND_SOC_DAPM_PGA_S("LOUT2 amp", 1, RT5677_PWR_ANLG1, RT5677_PWR_LO2_BIT,
 		0, NULL, 0),
 	SND_SOC_DAPM_PGA_S("LOUT3 amp", 1, RT5677_PWR_ANLG1, RT5677_PWR_LO3_BIT,
@@ -3376,6 +3426,9 @@ MODULE_DEVICE_TABLE(i2c, rt5677_i2c_id);
 
 static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
 {
+	const __be32 *prop;
+	int len;
+
 	rt5677->pow_ldo2 = of_get_named_gpio(np,
 					"realtek,pow-ldo2-gpio", 0);
 
@@ -3388,6 +3441,30 @@ static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
 	if (!gpio_is_valid(rt5677->pow_ldo2) &&
 			(rt5677->pow_ldo2 != -ENOENT))
 		return rt5677->pow_ldo2;
+
+	prop = of_get_property(np, "realtek,lout1-amp-en-pin", &len);
+	if (prop) {
+		len /= sizeof(*prop);
+		if (len != 2) {
+			pr_err("rt5677: realtek,lout1-amp-en-pin' property is invalid\n");
+			return -EINVAL;
+		}
+
+		rt5677->lout1_amp_en_pin = be32_to_cpup(prop++);
+		rt5677->lout1_amp_en_pin_polarity = be32_to_cpup(prop++);
+	}
+
+	prop = of_get_property(np, "realtek,dmic-clk-en-pin", &len);
+	if (prop) {
+		len /= sizeof(*prop);
+		if (len != 2) {
+			pr_err("rt5677: realtek,dmic-clk-en-pin' property is invalid\n");
+			return -EINVAL;
+		}
+
+		rt5677->dmic_clk_en_pin = be32_to_cpup(prop++);
+		rt5677->dmic_clk_en_pin_polarity = be32_to_cpup(prop++);
+	}
 
 	return 0;
 }
@@ -3474,6 +3551,18 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 		regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
 					RT5677_GPIO5_DIR_MASK,
 					RT5677_GPIO5_DIR_OUT);
+	}
+
+	if (rt5677->lout1_amp_en_pin)
+		rt5677_set_pin_direction(rt5677->regmap,
+			rt5677->lout1_amp_en_pin, true);
+
+	if (rt5677->dmic_clk_en_pin) {
+		rt5677_set_pin_direction(rt5677->regmap,
+			rt5677->lout1_amp_en_pin, true);
+		rt5677_set_pin_value(rt5677->regmap,
+			rt5677->lout1_amp_en_pin,
+			rt5677->dmic_clk_en_pin_polarity == GPIO_ACTIVE_HIGH);
 	}
 
 	return snd_soc_register_codec(&i2c->dev, &soc_codec_dev_rt5677,

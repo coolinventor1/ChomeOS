@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f0168b8e_33b84a5b",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T14:40:45Z",
+      "side": 1,
+      "message": "The number 400ms comes from rt5640 driver.\n\nThere should be non-zero delay between the chip is powered and becomes available on I2C bus. rt5677 datasheet power sequence is not clear what exact time it is but at least it should be a few milliseconds. I set it to 5ms and codec seems happy.\n\nI\u0027ll clarify this question when I upload the patch upstream.",
+      "parentUuid": "101a3fb4_95b64e11",
+      "revId": "97eec8e5757b9f6a7b727e023136264f77edf2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0168b8e_0e9b6f22",
         "filename": "sound/soc/tegra/tegra_rt5677.c",
         "patchSetId": 5

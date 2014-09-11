@@ -52,6 +52,24 @@
       "revId": "4aa3af993e9a38aa244637efee3802e75a0269e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_75c9aa3a",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-09-11T01:06:04Z",
+      "side": 1,
+      "message": "Can we just assign the table for Tegra124 and have compile tested only? I have to add some code (mostly dt defines) after Shreshtha\u0027s Tegra124 series is merged, and then I can verify it.",
+      "parentUuid": "101a3fb4_bbb89bc6",
+      "revId": "4aa3af993e9a38aa244637efee3802e75a0269e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

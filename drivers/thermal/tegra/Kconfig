@@ -43,3 +43,13 @@ config TEGRA_THERM_EST
 	  off of the weighted sum of a sequence of readings from
 	  other sensors. The weights can be customized on a per-platform
 	  basis.
+
+config TEGRA_DFLL_THERMAL_REACTION
+	bool "Tegra DFLL thermal reaction driver"
+	depends on THERMAL
+	depends on ARCH_TEGRA_124_SOC || ARCH_TEGRA_210_SOC
+	help
+	  Enable this to add the ability to automatically adjust the
+	  DFLL's minimum voltage floor, based on the SoC temperature.
+	  As the SoC temperature increases, the minimum voltage floor
+	  can decrease, reducing energy consumption.

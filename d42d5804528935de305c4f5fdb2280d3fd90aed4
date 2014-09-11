@@ -16,6 +16,24 @@
       "revId": "d42d5804528935de305c4f5fdb2280d3fd90aed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508d97f1_672ca11d",
+        "filename": "drivers/media/platform/exynos-gsc/gsc-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-09-11T09:36:53Z",
+      "side": 1,
+      "message": "It\u0027s used in pr_debug below. If we don\u0027t use it, the code will increase one more line. :)",
+      "parentUuid": "508d97f1_874445de",
+      "revId": "d42d5804528935de305c4f5fdb2280d3fd90aed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

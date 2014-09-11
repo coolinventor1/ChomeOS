@@ -25,6 +25,30 @@
 	};
 
 	host1x@50000000 {
+		vi@54080000 {
+			status = "okay";
+
+			port@0 {
+				reg = <0>;
+
+				csia_endpoint: endpoint {
+					remote-endpoint = <&imx219_endpoint>;
+					bud-width = <4>;
+					data-shift = <0>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				csib_endpoint: endpoint {
+					remote-endpoint = <&imx208_endpoint>;
+					bud-width = <1>;
+					data-shift = <4>;
+				};
+			};
+		};
+
 		dsia: dsi@54300000 {
 			status = "okay";
 
@@ -388,6 +412,17 @@
 		status = "okay";
 		clock-frequency = <400000>;
 
+		imx219@10 {
+			compatible = "sony,imx219";
+			reg = <0x10>;
+
+			port {
+				imx219_endpoint: endpoint {
+					remote-endpoint = <&csia_endpoint>;
+				};
+			};
+		};
+
 		tmp451: temperature-sensor@4c {
 			compatible = "ti,tmp451";
 			reg = <0x4c>;
@@ -396,6 +431,17 @@
 			vcc-supply = <&palmas_smps8>;
 
 			#thermal-sensor-cells = <1>;
+		};
+
+		imx208@37 {
+			compatible = "sony,imx208";
+			reg = <0x37>;
+
+			port {
+				imx208_endpoint: endpoint {
+					remote-endpoint = <&csib_endpoint>;
+				};
+			};
 		};
 	};
 
@@ -598,6 +644,16 @@
 			regulator-max-microvolt = <1800000>;
 			enable-active-high;
 			gpio = <&gpio TEGRA_GPIO(X, 0) GPIO_ACTIVE_HIGH>;
+		};
+
+		en_vddcam_1v8: fixed-regulator@7 {
+			compatible = "regulator-fixed";
+			reg = <7>;
+			regulator-name = "en-vddcam-1v8";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			enable-active-high;
+			gpio = <&palmas_gpio 4 GPIO_ACTIVE_HIGH>;
 		};
 	};
 

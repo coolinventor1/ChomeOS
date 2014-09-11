@@ -203,6 +203,40 @@ static ssize_t dpms_show(struct device *device,
 			drm_get_dpms_name((int)dpms_status));
 }
 
+static ssize_t dpms_store(struct device *device,
+			  struct device_attribute *attr,
+			  const char *buf, size_t count)
+{
+	struct drm_connector *connector = to_drm_connector(device);
+	struct drm_device *dev = connector->dev;
+	int i, dpms_value;
+	struct {
+		char const *str;
+		int val;
+	} opts[] = {
+		{ .str = "On", .val = DRM_MODE_DPMS_ON },
+		{ .str = "Off", .val = DRM_MODE_DPMS_OFF }
+	};
+
+	for (i = 0; i < ARRAY_SIZE(opts); i++) {
+		if (strncasecmp(opts[i].str, buf, strlen(opts[i].str)))
+			continue;
+
+		dpms_value = opts[i].val;
+		break;
+	}
+	if (i == ARRAY_SIZE(opts)) {
+		DRM_ERROR("Invalid sysfs dpms option: %s\n", buf);
+		return -EINVAL;
+	}
+
+	drm_modeset_lock_all(dev);
+	(*connector->funcs->dpms)(connector, dpms_value);
+	drm_modeset_unlock_all(dev);
+
+	return count;
+}
+
 static ssize_t enabled_show(struct device *device,
 			    struct device_attribute *attr,
 			   char *buf)
@@ -341,7 +375,7 @@ static ssize_t select_subconnector_show(struct device *device,
 static struct device_attribute connector_attrs[] = {
 	__ATTR_RO(status),
 	__ATTR_RO(enabled),
-	__ATTR_RO(dpms),
+	__ATTR_RW(dpms),
 	__ATTR_RO(modes),
 };
 

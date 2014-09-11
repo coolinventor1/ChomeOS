@@ -415,6 +415,9 @@
 		clocks = <&cru ACLK_VOP0>, <&cru DCLK_VOP0>, <&cru HCLK_VOP0>;
 		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
 
+		resets = <&cru SRST_LCDC0_AXI>, <&cru SRST_LCDC0_AHB>, <&cru SRST_LCDC0_DCLK>;
+		reset-names = "axi_reset", "ahb_reset", "dclk_reset";
+
 		rockchip,iommu = <&vopb_mmu>;
 		status = "disabled";
 		vopb_out: port {
@@ -446,6 +449,8 @@
 		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
 
 		rockchip,iommu = <&vopl_mmu>;
+		resets = <&cru SRST_VOP1_AXI>, <&cru SRST_VOP1_AHB>, <&cru SRST_VOP1_DCLK>;
+		reset-names = "axi_reset", "ahb_reset",	"dclk_reset";
 		status = "disabled";
 		vopl_out: port {
 			#address-cells = <1>;

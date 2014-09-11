@@ -23,6 +23,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/component.h>
 
+#include <linux/reset.h>
 #include <linux/iommu.h>
 #include <linux/rockchip-iovmm.h>
 #include <linux/delay.h>
@@ -292,7 +293,8 @@ static const struct vop_ctrl ctrl_data = {
 };
 
 static const struct vop_reg_data vop_init_reg_table[] = {
-	{SYS_CTRL, 0x00801000},
+	{SYS_CTRL, 0x00c01000},
+	{DSP_CTRL0, 0x00000000},
 	{WIN0_CTRL0, 0x00000080},
 	{WIN1_CTRL0, 0x00000080},
 };
@@ -701,7 +703,6 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 	if (ctx->dpms != DRM_MODE_DPMS_ON)
 		return -EPERM;
 
-	enable_irq(ctx->irq);
 	spin_lock_irqsave(&ctx->irq_lock, flags);
 
 	vop_mask_write(ctx, INTR_CTRL0, LINE_FLAG_INTR_MASK,
@@ -723,8 +724,6 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	vop_mask_write(ctx, INTR_CTRL0, LINE_FLAG_INTR_MASK,
 		       LINE_FLAG_INTR_EN(0));
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
-
-	disable_irq(ctx->irq);
 }
 
 static void rockchip_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
@@ -1040,6 +1039,7 @@ static void rockchip_vsync_worker(struct work_struct *work)
 		 * if primary plane flip complete, sending the event to
 		 * userspace
 		 */
+
 		if (&rockchip_plane->base == ctx->primary)
 			rockchip_drm_crtc_finish_pageflip(ctx->drm_dev,
 							  ctx->pipe);
@@ -1116,6 +1116,7 @@ static int rockchip_vop_initial(struct vop_context *ctx)
 {
 	struct vop_driver_data *vop_data = ctx->data;
 	const struct vop_reg_data *init_table = vop_data->init_table;
+	struct reset_control *rst;
 	int i, ret;
 
 	ctx->hclk = devm_clk_get(ctx->dev, "hclk_vop");
@@ -1147,6 +1148,19 @@ static int rockchip_vop_initial(struct vop_context *ctx)
 		VOP_WIN_SET(ctx, vop_data->win[i], enable, 0);
 
 	vop_cfg_done(ctx);
+
+	/*
+	 * do dclk_reset, let all win config take affect, and then we can enable
+	 * iommu safe.
+	 */
+	rst = devm_reset_control_get(ctx->dev, "dclk_reset");
+	if (IS_ERR(rst)) {
+		dev_err(ctx->dev, "failed to get dclk reset\n");
+		return PTR_ERR(rst);
+	}
+	reset_control_assert(rst);
+	usleep_range(10, 20);
+	reset_control_deassert(rst);
 
 	ctx->dpms = DRM_MODE_DPMS_OFF;
 
@@ -1197,7 +1211,6 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 		return ret;
 	}
 
-	disable_irq(ctx->irq);
 	spin_lock_init(&ctx->reg_lock);
 	spin_lock_init(&ctx->irq_lock);
 

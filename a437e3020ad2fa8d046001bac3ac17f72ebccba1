@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "702b7bc3_d5dd5f2b",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T17:33:54Z",
+      "side": 1,
+      "message": "In the a9 version of the function there is:\n\n  /*\n   * While the number of cpus is gathered from dt, also get the number\n   * of cores from the scu to verify this value when booting the cores.\n   */\n  ncores \u003d scu_get_core_count(scu_base_addr);\n\nI was trying to get the equivalent.",
+      "parentUuid": "b04973a6_1c6a5f25",
+      "revId": "a437e3020ad2fa8d046001bac3ac17f72ebccba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "532cc17a_5d3737cc",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 7

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cb8f65_cb677d9f",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-11T19:23:51Z",
+      "side": 1,
+      "message": "You actually need to link cdev and the class device as they share the same storage. For that you need to initialize the class device first (set it up and call device_initialize), then do:\n\nec-\u003ecdev.kobj.parent \u003d \u0026ec-\u003eclass_dev.kobj;\n\nand then do cdev_add() and then device_add().\n\nIf you need to pin parent platform device you can do that later but I do not think you need to ATM. What is needed is for ec-\u003eec_dev to not go away until users of character device are all gone.",
+      "revId": "e39e93e97a08b5ec9610d477a4d9f54400d423fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_75e2b363",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-11T19:23:51Z",
+      "side": 1,
+      "message": "I think the preferred way is to set owner statically in fops structure instead of in cdev itself.",
+      "revId": "e39e93e97a08b5ec9610d477a4d9f54400d423fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

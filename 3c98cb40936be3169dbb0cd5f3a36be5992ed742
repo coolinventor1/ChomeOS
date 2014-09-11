@@ -34,6 +34,24 @@
       "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50d597fe_da54a588",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T22:47:07Z",
+      "side": 1,
+      "message": "Eh?  Since it\u0027s an optional property it\u0027s important to describe what the behavior is if it\u0027s not there.  It could be:\n\n If not present we\u0027ll pick a random name from Klingon\n\n...or:\n\n If not present we\u0027ll use cros_ec\n\n...or:\n\n If not present we\u0027ll assign names using the colors of the\n rainbow.  The first EC will be named \"red\", then \"orange\",\n etc (remember Roy G. Biv).  If you have more than 7 \n instances the device will catch fire and explode.",
+      "parentUuid": "30b3c3fb_fa316520",
+      "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

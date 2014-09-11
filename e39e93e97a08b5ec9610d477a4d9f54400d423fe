@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f0c4cb62_7e762556",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T20:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cb8f65_cb677d9f",
+      "revId": "e39e93e97a08b5ec9610d477a4d9f54400d423fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702b7bc3_75e2b363",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T19:23:51Z",
       "side": 1,
       "message": "I think the preferred way is to set owner statically in fops structure instead of in cdev itself.",
+      "revId": "e39e93e97a08b5ec9610d477a4d9f54400d423fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70b9bbd7_f31fd076",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T20:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702b7bc3_75e2b363",
       "revId": "e39e93e97a08b5ec9610d477a4d9f54400d423fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

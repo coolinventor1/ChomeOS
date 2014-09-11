@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7088dbe2_d9d6aed5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-11T02:47:16Z",
+      "side": 1,
+      "message": "Prefix with CHROMIUM:",
+      "revId": "dc52d5c0f010d2f801f562e231f7cbcc7deb05c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

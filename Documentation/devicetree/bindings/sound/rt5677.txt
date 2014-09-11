@@ -14,6 +14,11 @@ Optional properties:
 
 - realtek,pow-ldo2-gpio : The GPIO that controls the CODEC's POW_LDO2 pin.
 
+- realtek,lout1-amp-en-pin : Configures a codec pin that drives headphones
+  amplifier attached to LOUT1.
+
+- realtek,dmic-clk-en-pin : Configures a codec pin that drives DMIC clock gate.
+
 Pins on the device (for linking into audio routes):
 
   * IN1P
@@ -38,4 +43,6 @@ rt5677 {
 	interrupts = <TEGRA_GPIO(W, 3) GPIO_ACTIVE_HIGH>;
 	realtek,pow-ldo2-gpio =
 		<&gpio TEGRA_GPIO(V, 3) GPIO_ACTIVE_HIGH>;
+  realtek,lout1-amp-en-pin = <2 GPIO_ACTIVE_HIGH>;
+  realtek,dmic-clk-en-pin = <3 GPIO_ACTIVE_HIGH>;
 };

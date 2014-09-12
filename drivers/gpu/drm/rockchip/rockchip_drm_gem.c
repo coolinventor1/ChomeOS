@@ -16,8 +16,7 @@
 #include <drm/drm_vma_manager.h>
 #include <drm/rockchip_drm.h>
 
-#include <linux/iommu.h>
-#include <linux/rockchip-iovmm.h>
+#include <linux/dma-attrs.h>
 
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_gem.h"
@@ -26,97 +25,31 @@ static int rockchip_gem_alloc_buf(struct rockchip_gem_object *rk_obj)
 {
 	struct drm_gem_object *obj = &rk_obj->base;
 	struct drm_device *drm = obj->dev;
-	struct page **p;
-	int npages = obj->size >> PAGE_SHIFT;
-	int ret;
 
-	BUG_ON(rk_obj->pages);
+	init_dma_attrs(&rk_obj->dma_attrs);
+	dma_set_attr(DMA_ATTR_WRITE_COMBINE, &rk_obj->dma_attrs);
 
-	p = drm_gem_get_pages(obj, GFP_KERNEL);
-	if (IS_ERR(p)) {
-		dev_err(drm->dev, "could not get pages: %ld\n",
-				PTR_ERR(p));
-		return -ENOMEM;
-	}
-
-	rk_obj->pages = p;
-	rk_obj->sgt = drm_prime_pages_to_sg(p, npages);
-	if (IS_ERR(rk_obj->sgt)) {
-		dev_err(drm->dev, "failed to allocate sgt\n");
-		ret = -ENOMEM;
-		goto err_free_pages;
+	/* TODO(djkurtz): Use DMA_ATTR_NO_KERNEL_MAPPING except for fbdev */
+	rk_obj->kvaddr = dma_alloc_attrs(drm->dev, obj->size,
+					 &rk_obj->dma_addr, GFP_KERNEL,
+					 &rk_obj->dma_attrs);
+	if (IS_ERR(rk_obj->kvaddr)) {
+		int ret = PTR_ERR(rk_obj->kvaddr);
+		DRM_ERROR("failed to allocate %#x byte dma buffer, %d",
+			  obj->size, ret);
+		return ret;
 	}
 
 	return 0;
-
-err_free_pages:
-	drm_gem_put_pages(obj, rk_obj->pages, true, false);
-	rk_obj->pages = NULL;
-	return ret;
 }
 
 static void rockchip_gem_free_buf(struct rockchip_gem_object *rk_obj)
 {
 	struct drm_gem_object *obj = &rk_obj->base;
+	struct drm_device *drm = obj->dev;
 
-	if (rk_obj->vaddr)
-		vunmap(rk_obj->vaddr);
-
-	rockchip_iommu_unmap(rk_obj);
-
-	sg_free_table(rk_obj->sgt);
-	kfree(rk_obj->sgt);
-
-	drm_gem_put_pages(obj, rk_obj->pages, true, false);
-
-	rk_obj->pages = NULL;
-}
-
-/*
- * rockchip_iommu_mmap - mmap gem_object buffer to crtc iommu.
- *
- * allow multiple crtc use same gem buffer, so we need save the mmap
- * context to rockchip_iommu_object.
- */
-dma_addr_t rockchip_iommu_mmap(struct device *dev,
-			       struct rockchip_gem_object *rk_obj,
-			       int pipe)
-{
-	struct rockchip_iommu_object *iommu_obj;
-
-	if (pipe < 0 || pipe >= ROCKCHIP_MAX_CRTC)
-		return -EINVAL;
-	iommu_obj = &rk_obj->iommu_obj[pipe];
-
-	if (iommu_obj->paddr)
-		return iommu_obj->paddr;
-
-	iommu_obj->paddr = rockchip_iovmm_map(dev, rk_obj->sgt->sgl, 0,
-					      rk_obj->base.size);
-	if (!iommu_obj->paddr)
-		return -ENXIO;
-
-	iommu_obj->mmu_dev = dev;
-
-	return iommu_obj->paddr;
-}
-
-/*
- * rockchip_iommu_mmap - unmap crtc iommu buffer.
- */
-void rockchip_iommu_unmap(struct rockchip_gem_object *rk_obj)
-{
-	int i;
-
-	for (i = 0; i < ROCKCHIP_MAX_CRTC; i++) {
-		if (rk_obj->iommu_obj[i].paddr) {
-			rockchip_iovmm_unmap(rk_obj->iommu_obj[i].mmu_dev,
-					     rk_obj->iommu_obj[i].paddr);
-
-			rk_obj->iommu_obj[i].mmu_dev = NULL;
-			rk_obj->iommu_obj[i].paddr = 0;
-		}
-	}
+	dma_free_attrs(drm->dev, obj->size, rk_obj->kvaddr, rk_obj->dma_addr,
+			&rk_obj->dma_attrs);
 }
 
 struct rockchip_gem_object *
@@ -175,6 +108,22 @@ void rockchip_gem_free_object(struct drm_gem_object *obj)
 	drm_gem_object_release(obj);
 
 	kfree(rk_obj);
+}
+
+int rockchip_gem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
+{
+	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
+	struct drm_device *drm = obj->dev;
+	unsigned long vm_size;
+
+	vma->vm_flags |= VM_IO | VM_DONTEXPAND | VM_DONTDUMP;
+	vm_size = vma->vm_end - vma->vm_start;
+
+	if (vm_size > obj->size)
+		return -EINVAL;
+
+	return dma_mmap_attrs(drm->dev, vma, rk_obj->kvaddr, rk_obj->dma_addr,
+			     obj->size, &rk_obj->dma_attrs);
 }
 
 /*
@@ -361,21 +310,33 @@ int rockchip_gem_create_ioctl(struct drm_device *dev, void *data,
 	return PTR_ERR_OR_ZERO(rk_obj);
 }
 
+/*
+ * Allocate a sg_table for this GEM object.
+ * Note: Both the table's contents, and the sg_table itself must be freed by
+ *       the caller.
+ * Returns a pointer to the newly allocated sg_table, or an ERR_PTR() error.
+ */
 struct sg_table *rockchip_gem_prime_get_sg_table(struct drm_gem_object *obj)
 {
 	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
-	struct sg_table *sgt;
+	struct drm_device *drm = obj->dev;
+	struct sg_table *sgt = NULL;
+	int ret;
 
-	sgt = drm_prime_pages_to_sg(rk_obj->pages, obj->size / PAGE_SIZE);
-	if (IS_ERR(sgt)) {
-		dev_err(obj->dev->dev, "failed to allocate sgt\n");
-		goto out;
+	sgt = kzalloc(sizeof(*sgt), GFP_KERNEL);
+	if (!sgt)
+		return ERR_PTR(-ENOMEM);
+
+	ret = dma_get_sgtable_attrs(drm->dev, sgt, rk_obj->kvaddr,
+				    rk_obj->dma_addr, obj->size,
+				    &rk_obj->dma_attrs);
+	if (ret) {
+		DRM_ERROR("failed to allocate sgt, %d\n", ret);
+		kfree(sgt);
+		return ERR_PTR(ret);
 	}
 
 	return sgt;
-out:
-	kfree(sgt);
-	return NULL;
 }
 
 struct drm_gem_object *
@@ -398,7 +359,7 @@ void *rockchip_gem_prime_vmap(struct drm_gem_object *obj)
 {
 	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
 
-	return rk_obj->vaddr;
+	return rk_obj->kvaddr;
 }
 
 void rockchip_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr)

@@ -24,7 +24,6 @@
 #include <linux/component.h>
 
 #include <linux/iommu.h>
-#include <linux/rockchip-iovmm.h>
 #include <linux/delay.h>
 #include <drm/rockchip_drm.h>
 
@@ -325,6 +324,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
 	{},
 };
 
+static irqreturn_t rockchip_vop_isr(int irq, void *data);
+
 static inline void vop_writel(struct vop_context *ctx,
 			      uint32_t offset, uint32_t v)
 {
@@ -398,46 +399,60 @@ static bool is_alpha_support(uint32_t format)
 	}
 }
 
-#ifdef CONFIG_ROCKCHIP_IOVMM
-struct device *vop_get_sysmmu_dev(struct vop_context *ctx)
+/* TODO(djkurtz): move generic 'setup slave rk_iommu' code somewhere common */
+int vop_iommu_init(struct vop_context *ctx)
 {
-	struct device_node *mmu_node;
+	struct device *dev = ctx->dev;
+	struct device_node *np = dev->of_node;
 	struct platform_device *pd;
+	int count;
+	int ret;
+	struct of_phandle_args args;
 
-	mmu_node = of_parse_phandle(ctx->dev->of_node,
-				    "rockchip,iommu", 0);
-	if (!mmu_node) {
-		DRM_ERROR("failed to find mmu_node\n");
-		return NULL;
+	/* Each VOP must have exactly one iommu node, with no args */
+	count = of_count_phandle_with_args(np, "iommus", "#iommu-cells");
+	if (count != 1) {
+		dev_err(dev, "of_count_phandle_with_args(%s) => %d\n",
+			np->full_name, count);
+		return -EINVAL;
 	}
 
-	pd = of_find_device_by_node(mmu_node);
+	ret = of_parse_phandle_with_args(np, "iommus", "#iommu-cells", 0,
+					 &args);
+	if (ret) {
+		dev_err(dev, "of_parse_phandle_with_args(%s) => %d\n",
+			np->full_name, ret);
+		return ret;
+	}
+	if (args.args_count != 0) {
+		dev_err(dev, "incorrect number of iommu params found for %s (found %d, expected 0)\n",
+			args.np->full_name, args.args_count);
+		return -EINVAL;
+	}
+
+	pd = of_find_device_by_node(args.np);
+	of_node_put(args.np);
 	if (!pd) {
-		DRM_ERROR("can't find platform device in device node\n");
-		of_node_put(mmu_node);
-		return  NULL;
+		dev_err(dev, "iommu %s not found\n", args.np->full_name);
+		return -EPROBE_DEFER;
 	}
 
-	of_node_put(mmu_node);
+	/* TODO(djkurtz): handle multiple slave iommus for a single master */
+	dev->archdata.iommu = &pd->dev;
 
-	return &pd->dev;
-}
-
-int vop_sysmmu_fault_handler(struct device *dev, enum rk_iommu_inttype itype,
-			     unsigned long pgtable_base,
-			     unsigned long fault_addr, unsigned int status)
-{
-	dev_err(dev, "Generating Kernel OOPS... because it is unrecoverable.\n");
+	ret = rockchip_drm_dma_attach_device(ctx->drm_dev, dev);
+	if (ret) {
+		dev_err(dev, "failed to attach to drm dma mapping, %d\n", ret);
+		return ret;
+	}
 
 	return 0;
 }
 
-static inline void platform_set_sysmmu(struct device *sysmmu,
-				       struct device *dev)
+static void vop_iommu_fini(struct vop_context *ctx)
 {
-	dev->archdata.iommu = sysmmu;
+	rockchip_drm_dma_detach_device(ctx->drm_dev, ctx->dev);
 }
-#endif
 
 static int rockchip_plane_get_size(int start, unsigned length, unsigned last)
 {
@@ -557,9 +572,7 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	rk_obj = to_rockchip_obj(obj);
 
-	paddr = rockchip_iommu_mmap(ctx->dev, rk_obj, ctx->pipe);
-	if (paddr <= 0)
-		return -ENOMEM;
+	paddr = rk_obj->dma_addr;
 
 	actual_w = rockchip_plane_get_size(crtc_x,
 					   crtc_w, crtc->mode.hdisplay);
@@ -591,7 +604,8 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	VOP_WIN_SET(ctx, win, format, format);
 	VOP_WIN_SET(ctx, win, yrgb_vir, y_vir_stride);
-	VOP_WIN_SET(ctx, win, yrgb_addr, paddr + offset);
+	paddr += offset;
+	VOP_WIN_SET(ctx, win, yrgb_addr, paddr);
 	VOP_WIN_SET(ctx, win, act_info,
 		    ((actual_h - 1) << 16) | (actual_w - 1));
 	VOP_WIN_SET(ctx, win, dsp_info,
@@ -621,7 +635,7 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	if (obj != rockchip_plane->front_obj) {
 		drm_gem_object_reference(obj);
 		rockchip_plane->pending_obj = obj;
-		rockchip_plane->paddr = paddr + offset;
+		rockchip_plane->paddr = paddr;
 	}
 	mutex_unlock(&ctx->vsync_mutex);
 
@@ -793,6 +807,9 @@ static bool rockchip_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 	return true;
 }
 
+static int rockchip_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
+			     struct drm_framebuffer *old_fb);
+
 static int rockchip_drm_crtc_mode_set(struct drm_crtc *crtc,
 				      struct drm_display_mode *mode,
 				      struct drm_display_mode *adjusted_mode,
@@ -812,6 +829,7 @@ static int rockchip_drm_crtc_mode_set(struct drm_crtc *crtc,
 					(void *)adjusted_mode->private;
 	unsigned long flags;
 	uint32_t val;
+	int ret;
 
 	/* nothing to do if we haven't set the mode yet */
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0)
@@ -822,6 +840,10 @@ static int rockchip_drm_crtc_mode_set(struct drm_crtc *crtc,
 			  priv_mode->out_type);
 		return -EINVAL;
 	}
+
+	ret = rockchip_drm_crtc_mode_set_base(crtc, x, y, fb);
+	if (ret)
+		return ret;
 
 	switch (priv_mode->out_type) {
 	case ROCKCHIP_DISPLAY_TYPE_RGB:
@@ -1015,6 +1037,7 @@ static void rockchip_vsync_worker(struct work_struct *work)
 	struct drm_device *drm = ctx->drm_dev;
 	struct rockchip_plane *rockchip_plane;
 	struct drm_plane *plane;
+	dma_addr_t paddr;
 
 	mutex_lock(&ctx->vsync_mutex);
 
@@ -1027,8 +1050,8 @@ static void rockchip_vsync_worker(struct work_struct *work)
 		 * make sure the paddr take effect, so that
 		 * we can unreference the old gem obj
 		 */
-		if (rockchip_plane->paddr !=
-		    VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win))
+		paddr = VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win);
+		if (rockchip_plane->paddr != paddr)
 			continue;
 
 		/*
@@ -1048,13 +1071,13 @@ static void rockchip_vsync_worker(struct work_struct *work)
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {
 	struct drm_device *drm_dev = data;
-	struct device *mmu_dev;
 	struct rockchip_drm_private *private = drm_dev->dev_private;
 	struct vop_context *ctx = dev_get_drvdata(dev);
 	struct vop_driver_data *vop_data = ctx->data;
 	unsigned long possible_crtcs;
 	struct drm_crtc *crtc;
 	int nr;
+	int ret;
 
 	ctx->drm_dev = drm_dev;
 
@@ -1103,15 +1126,11 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	 */
 	drm_dev->vblank_disable_allowed = true;
 
-	mmu_dev = vop_get_sysmmu_dev(ctx);
-	if (!mmu_dev) {
-		DRM_ERROR("Do not find mmu devices\n");
-		return -EPROBE_DEFER;
+	ret = vop_iommu_init(ctx);
+	if (ret) {
+		DRM_ERROR("Failed to setup iommu, %d\n", ret);
+		return ret;
 	}
-	platform_set_sysmmu(mmu_dev, ctx->dev);
-	rockchip_iovmm_set_fault_handler(ctx->dev,
-			vop_sysmmu_fault_handler);
-	rockchip_iovmm_activate(ctx->dev);
 
 	ctx->vsync_wq = create_singlethread_workqueue("vsync");
 	if (!ctx->vsync_wq) {
@@ -1120,6 +1139,14 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	}
 	INIT_WORK(&ctx->vsync_work, rockchip_vsync_worker);
 	mutex_init(&ctx->vsync_mutex);
+
+	ret = devm_request_irq(dev, ctx->irq, rockchip_vop_isr,
+			       IRQF_SHARED, dev_name(dev), ctx);
+	if (ret) {
+		dev_err(dev, "cannot request irq %d - err %d\n",
+			ctx->irq, ret);
+		return ret;
+	}
 
 	return 0;
 }
@@ -1131,6 +1158,8 @@ static void vop_unbind(struct device *dev, struct device *master,
 	struct rockchip_drm_private *private = drm_dev->dev_private;
 	struct vop_context *ctx = dev_get_drvdata(dev);
 	struct drm_crtc *crtc = &ctx->crtc;
+
+	vop_iommu_fini(ctx);
 
 	rockchip_plane_destroy(ctx->plane);
 
@@ -1174,6 +1203,9 @@ static int rockchip_vop_initial(struct vop_context *ctx)
 	for (i = 0; i < VOP_MAX_WIN_SUPPORT; i++)
 		VOP_WIN_SET(ctx, vop_data->win[i], enable, 0);
 
+	vop_msk_write(ctx, INTR_CTRL0, LINE_FLAG_INTR_MSK,
+		      LINE_FLAG_INTR_EN(1));
+
 	vop_cfg_done(ctx);
 
 	ctx->dpms = DRM_MODE_DPMS_OFF;
@@ -1187,17 +1219,18 @@ static irqreturn_t rockchip_vop_isr(int irq, void *data)
 	uint32_t intr0_reg;
 	unsigned long flags;
 
-	if (ctx && (ctx->pipe < 0 || !ctx->drm_dev) &&
+	if (!ctx || ctx->pipe < 0 || !ctx->drm_dev ||
 	    ctx->dpms != DRM_MODE_DPMS_ON)
-		return IRQ_HANDLED;
-
-	spin_lock_irqsave(&ctx->irq_lock, flags);
+		return IRQ_NONE;
 
 	intr0_reg = vop_readl(ctx, INTR_CTRL0);
-	if (intr0_reg & LINE_FLAG_INTR)
+	if (intr0_reg & LINE_FLAG_INTR) {
+		spin_lock_irqsave(&ctx->irq_lock, flags);
 		vop_writel(ctx, INTR_CTRL0, intr0_reg | LINE_FLAG_INTR_CLR);
-
-	spin_unlock_irqrestore(&ctx->irq_lock, flags);
+		spin_unlock_irqrestore(&ctx->irq_lock, flags);
+	} else {
+		return IRQ_NONE;
+	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
 	rockchip_drm_crtc_finish_pageflip(ctx->drm_dev, ctx->pipe);
@@ -1252,25 +1285,14 @@ static int vop_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	ret = devm_request_irq(dev, ctx->irq, rockchip_vop_isr,
-			       IRQF_DISABLED | IRQF_SHARED,
-			       dev_name(dev), ctx);
-	if (ret) {
-		dev_err(&pdev->dev, "cannot requeset irq %d - err %d\n",
-			ctx->irq, ret);
-		return ret;
-	}
-
 	spin_lock_init(&ctx->reg_lock);
 	spin_lock_init(&ctx->irq_lock);
 
 	ret = rockchip_vop_initial(ctx);
 	if (ret < 0) {
-		dev_err(&pdev->dev, "cannot initial vop dev - err %d\n", ret);
+		dev_err(&pdev->dev, "Failed to initialize vop, %d\n", ret);
 		return ret;
 	}
-
-	ctx->dev = dev;
 
 	init_waitqueue_head(&ctx->wait_vsync_queue);
 	atomic_set(&ctx->wait_vsync_event, 0);
@@ -1280,8 +1302,10 @@ static int vop_probe(struct platform_device *pdev)
 	pm_runtime_enable(&pdev->dev);
 
 	ret = rockchip_drm_component_add(ctx->dev, &vop_component_ops);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(&pdev->dev, "vop probe = %d\n", ret);
 		goto err_disable_pm_runtime;
+	}
 
 	dev_info(dev, "vop[%s] probe ok\n", dev_name(ctx->dev));
 

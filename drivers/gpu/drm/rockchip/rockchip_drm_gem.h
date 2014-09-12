@@ -24,13 +24,11 @@ struct rockchip_iommu_object {
 
 struct rockchip_gem_object {
 	struct drm_gem_object base;
-
-	struct page **pages;
-	struct sg_table *sgt;
-	void *vaddr;
 	unsigned int flags;
 
-	struct rockchip_iommu_object iommu_obj[ROCKCHIP_MAX_CRTC];
+	void *kvaddr;
+	dma_addr_t dma_addr;
+	struct dma_attrs dma_attrs;
 };
 
 struct sg_table *rockchip_gem_prime_get_sg_table(struct drm_gem_object *obj);
@@ -47,13 +45,15 @@ struct rockchip_gem_object *
 
 void rockchip_gem_free_object(struct drm_gem_object *obj);
 
+/* mmap a gem object to userspace. */
+int rockchip_gem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma);
+
 int rockchip_gem_dumb_create(struct drm_file *file_priv,
 			     struct drm_device *dev,
 			     struct drm_mode_create_dumb *args);
 int rockchip_gem_dumb_map_offset(struct drm_file *file_priv,
 				 struct drm_device *dev, uint32_t handle,
 				 uint64_t *offset);
-int rockchip_gem_mmap(struct file *filp, struct vm_area_struct *vma);
 
 int rockchip_gem_map_offset_ioctl(struct drm_device *drm, void *data,
 				  struct drm_file *file_priv);
@@ -89,4 +89,5 @@ int rockchip_gem_mmap_ioctl(struct drm_device *dev, void *data,
 /* get buffer information to memory region allocated by gem. */
 int rockchip_gem_get_ioctl(struct drm_device *dev, void *data,
 			   struct drm_file *file_priv);
+
 #endif /* _ROCKCHIP_DRM_GEM_H */

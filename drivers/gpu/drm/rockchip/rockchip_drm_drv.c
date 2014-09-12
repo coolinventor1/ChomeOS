@@ -14,9 +14,12 @@
  * GNU General Public License for more details.
  */
 
+#include <asm/dma-iommu.h>
+
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_fb_helper.h>
+#include <linux/dma-mapping.h>
 #include <linux/pm_runtime.h>
 #include <linux/component.h>
 
@@ -44,61 +47,116 @@ struct component_dev {
 
 static struct platform_device *rockchip_drm_pdev;
 
-static int rockchip_drm_load(struct drm_device *dev, unsigned long flags)
+/*
+ * Attach a (component) device to the shared drm dma mapping from master drm
+ * device.  This is used by the VOPs to map GEM buffers to a common DMA
+ * mapping.
+ */
+int rockchip_drm_dma_attach_device(struct drm_device *drm_dev,
+		struct device *dev)
+{
+	struct dma_iommu_mapping *mapping = drm_dev->dev->archdata.mapping;
+	int ret;
+
+	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+	if (ret)
+		return ret;
+
+	dma_set_max_seg_size(dev, 0xffffffffu);
+
+	return arm_iommu_attach_device(dev, mapping);
+}
+
+void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+		struct device *dev)
+{
+	arm_iommu_detach_device(drm_dev->dev);
+}
+
+static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 {
 	struct rockchip_drm_private *private;
 	int ret;
+	struct dma_iommu_mapping *mapping;
+	struct device *dev = drm_dev->dev;
 
-	private = devm_kzalloc(dev->dev, sizeof(*private), GFP_KERNEL);
+	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
 
-	dev_set_drvdata(dev->dev, dev);
-	dev->dev_private = private;
+	dev_set_drvdata(dev, drm_dev);
+	drm_dev->dev_private = private;
 
-	drm_mode_config_init(dev);
+	drm_mode_config_init(drm_dev);
 
-	rockchip_drm_mode_config_init(dev);
+	rockchip_drm_mode_config_init(drm_dev);
+
+	dev->dma_parms = devm_kzalloc(dev, sizeof(*dev->dma_parms),
+				      GFP_KERNEL);
+	if (!dev->dma_parms) {
+		ret = -ENOMEM;
+		goto err_config_cleanup;
+	}
+
+	/* TODO(djkurtz): fetch the mapping start/size from somewhere */
+	mapping = arm_iommu_create_mapping(&platform_bus_type, 0x10000000,
+					   SZ_1G);
+	if (IS_ERR(mapping)) {
+		ret = PTR_ERR(mapping);
+		goto err_config_cleanup;
+	}
+
+	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+	dma_set_max_seg_size(dev, 0xffffffffu);
+
+	ret = arm_iommu_attach_device(dev, mapping);
+	if (ret)
+		goto err_release_mapping;
 
 	/* Try to bind all sub drivers. */
-	ret = component_bind_all(dev->dev, dev);
+	ret = component_bind_all(dev, drm_dev);
 	if (ret)
-		goto err_cleanup_vblank;
+		goto err_detach_device;
 
 	/* init kms poll for handling hpd */
-	drm_kms_helper_poll_init(dev);
+	drm_kms_helper_poll_init(drm_dev);
 
-	ret = drm_vblank_init(dev, ROCKCHIP_MAX_CRTC);
+	ret = drm_vblank_init(drm_dev, ROCKCHIP_MAX_CRTC);
 	if (ret)
-		goto err_mode_config_cleanup;
+		goto err_kms_helper_poll_fini;
 
-	platform_set_drvdata(dev->platformdev, dev);
-	rockchip_drm_fbdev_init(dev);
+	rockchip_drm_fbdev_init(drm_dev);
 
 	/* force connectors detection */
-	drm_helper_hpd_irq_event(dev);
+	drm_helper_hpd_irq_event(drm_dev);
 
 	return 0;
 
-err_cleanup_vblank:
-	drm_vblank_cleanup(dev);
-err_mode_config_cleanup:
-	drm_mode_config_cleanup(dev);
-	kfree(private);
+err_kms_helper_poll_fini:
+	drm_kms_helper_poll_fini(drm_dev);
+	component_unbind_all(dev, drm_dev);
+err_detach_device:
+	arm_iommu_detach_device(dev);
+err_release_mapping:
+	arm_iommu_release_mapping(dev->archdata.mapping);
+err_config_cleanup:
+	drm_mode_config_cleanup(drm_dev);
+	drm_dev->dev_private = NULL;
+	dev_set_drvdata(dev, NULL);
 	return ret;
 }
 
-static int rockchip_drm_unload(struct drm_device *dev)
+static int rockchip_drm_unload(struct drm_device *drm_dev)
 {
-	rockchip_drm_fbdev_fini(dev);
-	drm_vblank_cleanup(dev);
-	drm_kms_helper_poll_fini(dev);
-	drm_mode_config_cleanup(dev);
+	struct device *dev = drm_dev->dev;
 
-	kfree(dev->dev_private);
-
-	component_unbind_all(dev->dev, dev);
-	dev->dev_private = NULL;
+	drm_kms_helper_poll_fini(drm_dev);
+	component_unbind_all(dev, drm_dev);
+	arm_iommu_detach_device(dev);
+	arm_iommu_release_mapping(dev->archdata.mapping);
+	drm_mode_config_cleanup(drm_dev);
+	drm_dev->dev_private = NULL;
+	dev_set_drvdata(dev, NULL);
 
 	return 0;
 }

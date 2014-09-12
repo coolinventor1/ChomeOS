@@ -120,6 +120,11 @@ int rockchip_drm_component_add(struct device *dev,
 			       const struct component_ops *ops);
 void rockchip_drm_component_del(struct device *dev);
 
+int rockchip_drm_dma_attach_device(struct drm_device *drm_dev,
+		struct device *dev);
+void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+		struct device *dev);
+
 extern struct platform_driver rockchip_vop_platform_driver;
 #ifdef CONFIG_ROCKCHIP_EDP
 extern struct platform_driver rockchip_edp_driver;

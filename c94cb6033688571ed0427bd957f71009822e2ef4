@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "b0933369_91703ca8",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-12T23:38:00Z",
+      "side": 1,
+      "message": "If you look in clk-rk3288, most of the tables use ARRAY_SIZE. This is also where the rk3288 rate table is defined.",
+      "parentUuid": "f0aa0b52_449ba3ef",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0e8a7cd_9cdce5f7",
         "filename": "drivers/clk/rockchip/clk-cpu.c",
         "patchSetId": 2
@@ -134,6 +152,24 @@
       "side": 1,
       "message": "Because we have tables for rk3066, rk3188, rk3288 (and more in the future)\nThey are marked as __initconst so they\u0027ll get thrown away. So we end up only keeping the rate for the active cpu instead of all supported cpus.\n\nTaking into account the multiplatform-approach this is even more important, as neither does Samsung want to keep Rockchip pll/cpu tables in memory, nor do we here want Samsung pll/cpu rate tables to be kept ;-)",
       "parentUuid": "d0e8a7cd_9cdce5f7",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "709e1b6e_26af4cb6",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-12T23:38:00Z",
+      "side": 1,
+      "message": "I checked the tables before posting that comment. None are marked as __initconst. If those are changed to __initconst, I would have no problem with that.",
+      "parentUuid": "f0aa0b52_c4a6b332",
       "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

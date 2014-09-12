@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0bed3c4_9c9f89da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T06:58:20Z",
+      "side": 1,
+      "message": "need a bug here, you can use the catch-all bug chrome-os-partner:30167",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "c73049013214f4a87357d45b80e4f6d5d3420016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_72ef31d4",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip-i2s.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T06:58:20Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be done this way, but should be done using the voltage domain method that Doug and Heiko made, so it should really already be happening.   Look at these commits\n\nARM: dts: Add io-domains to rk3288-pinky-rev1\nFROMLIST: soc/rockchip: io-domain: add driver handling io domains\n\nAnd I think you can remove this.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "c73049013214f4a87357d45b80e4f6d5d3420016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

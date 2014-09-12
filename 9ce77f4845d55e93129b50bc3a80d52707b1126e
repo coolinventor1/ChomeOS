@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0bed3c4_fca6bd31",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T07:00:53Z",
+      "side": 1,
+      "message": "typo, should say Rockchip",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c18753_e938bde5",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T07:00:53Z",
+      "side": 1,
+      "message": "should be rockchip,model",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c18753_0936d9f8",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T07:00:53Z",
+      "side": 1,
+      "message": "rockchip",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_d2dd652b",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T07:00:53Z",
+      "side": 1,
+      "message": "rockchip",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0bed3c4_1c7539db",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-12T07:00:53Z",
+      "side": 1,
+      "message": "rockchip",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

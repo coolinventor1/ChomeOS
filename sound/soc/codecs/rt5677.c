@@ -3724,6 +3724,51 @@ static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
 	return 0;
 }
 
+static int rt5677_parse_acpi(struct rt5677_priv *rt5677, struct device *dev)
+{
+	acpi_handle handle = ACPI_HANDLE(dev);
+	unsigned long long val;
+	acpi_status status;
+
+	status = acpi_evaluate_integer(handle, "DCLK", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.dmic2_clk_pin = (enum rt5677_dmic2_clk)val;
+
+	status = acpi_evaluate_integer(handle, "IN1", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.in1_diff = (bool)val;
+
+	status = acpi_evaluate_integer(handle, "IN2", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.in2_diff = (bool)val;
+
+	status = acpi_evaluate_integer(handle, "OUT1", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.lout1_diff = (bool)val;
+
+	status = acpi_evaluate_integer(handle, "OUT2", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.lout2_diff = (bool)val;
+
+	status = acpi_evaluate_integer(handle, "OUT3", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.lout3_diff = (bool)val;
+
+	status = acpi_evaluate_integer(handle, "ASRC", NULL, &val);
+	if (ACPI_FAILURE(status))
+		goto error;
+	rt5677->pdata.asrc_en = (bool)val;
+
+error:
+	return ACPI_FAILURE(status);
+}
+
 static int rt5677_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
@@ -3742,6 +3787,7 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	if (pdata)
 		rt5677->pdata = *pdata;
 
+	rt5677->pow_ldo2 = -EINVAL;
 	if (i2c->dev.of_node) {
 		ret = rt5677_parse_dt(rt5677, i2c->dev.of_node);
 		if (ret) {
@@ -3749,8 +3795,12 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 				ret);
 			return ret;
 		}
-	} else {
-		rt5677->pow_ldo2 = -EINVAL;
+	} else if (ACPI_HANDLE(&i2c->dev)) {
+		ret = rt5677_parse_acpi(rt5677, &i2c->dev);
+		if (ret) {
+			dev_err(&i2c->dev, "Failed to parse ACPI: %d\n", ret);
+			return ret;
+		}
 	}
 
 	if (gpio_is_valid(rt5677->pow_ldo2)) {

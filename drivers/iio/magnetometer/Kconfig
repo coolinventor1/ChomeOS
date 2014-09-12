@@ -6,15 +6,15 @@
 menu "Magnetometer sensors"
 
 config AK8975
-	tristate "Asahi Kasei AK8975 3-Axis Magnetometer"
+	tristate "Asahi Kasei AK 3-Axis Magnetometer"
 	depends on I2C
 	depends on GPIOLIB
 	help
-	  Say yes here to build support for Asahi Kasei AK8975 3-Axis
+	  Say yes here to build support for Asahi Kasei AK09912 or AK8975 3-Axis
 	  Magnetometer.
 
 	  To compile this driver as a module, choose M here: the module
-	  will be called ak8975.
+	  will be called akxxxx.
 
 config MAG3110
 	tristate "Freescale MAG3110 3-Axis Magnetometer"

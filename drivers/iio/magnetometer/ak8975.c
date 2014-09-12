@@ -34,9 +34,10 @@
 
 #include <linux/iio/iio.h>
 #include <linux/iio/sysfs.h>
+
 /*
- * Register definitions, as well as various shifts and masks to get at the
- * individual fields of the registers.
+ * AK_8975 Register definitions, as well as various shifts and masks to get
+ * at the individual fields of the registers.
  */
 #define AK8975_REG_WIA			0x00
 #define AK8975_DEVICE_ID		0x48
@@ -61,12 +62,6 @@
 #define AK8975_REG_ST2_HOFL_MASK	(1 << AK8975_REG_ST2_HOFL_SHIFT)
 
 #define AK8975_REG_CNTL			0x0A
-#define AK8975_REG_CNTL_MODE_SHIFT	0
-#define AK8975_REG_CNTL_MODE_MASK	(0xF << AK8975_REG_CNTL_MODE_SHIFT)
-#define AK8975_REG_CNTL_MODE_POWER_DOWN	0
-#define AK8975_REG_CNTL_MODE_ONCE	1
-#define AK8975_REG_CNTL_MODE_SELF_TEST	8
-#define AK8975_REG_CNTL_MODE_FUSE_ROM	0xF
 
 #define AK8975_REG_RSVC			0x0B
 #define AK8975_REG_ASTC			0x0C
@@ -80,41 +75,264 @@
 #define AK8975_MAX_REGS			AK8975_REG_ASAZ
 
 /*
+ * AK09912 Register definitions
+ */
+#define AK09912_REG_WIA1		0x00
+#define AK09912_COMPANY_ID		0x48
+#define AK09912_REG_WIA2		0x01
+#define AK09912_DEVICE_ID		0x04
+
+#define AK09912_REG_INFO1		0x02
+#define AK09912_REG_INFO2		0x03
+
+#define AK09912_REG_ST1			0x10
+
+#define AK09912_REG_ST1_DRDY_SHIFT	0
+#define AK09912_REG_ST1_DRDY_MASK	(1 << AK09912_REG_ST1_DRDY_SHIFT)
+
+#define AK09912_REG_HXL			0x11
+#define AK09912_REG_HXH			0x12
+#define AK09912_REG_HYL			0x13
+#define AK09912_REG_HYH			0x14
+#define AK09912_REG_HZL			0x15
+#define AK09912_REG_HZH			0x16
+#define AK09912_REG_TMPS		0x17
+
+#define AK09912_REG_ST2			0x18
+#define AK09912_REG_ST2_HOFL_SHIFT	3
+#define AK09912_REG_ST2_HOFL_MASK	(1 << AK09912_REG_ST2_HOFL_SHIFT)
+
+#define AK09912_REG_CNTL1		0x30
+
+
+#define AK09912_REG_CNTL2		0x31
+#define AK09912_REG_CNTL2_MODE_SHIFT	0
+#define AK09912_REG_CNTL2_MODE_MASK	(0xF << AK09912_REG_CNTL2_MODE_SHIFT)
+
+#define AK09912_REG_CNTL3		0x32
+
+#define AK09912_REG_TS1			0x33
+#define AK09912_REG_TS2			0x34
+#define AK09912_REG_TS3			0x35
+#define AK09912_REG_I2CDIS		0x36
+#define AK09912_REG_TS4			0x37
+
+#define AK09912_REG_ASAX		0x60
+#define AK09912_REG_ASAY		0x61
+#define AK09912_REG_ASAZ		0x62
+
+#define AK09912_MAX_REGS		AK09912_REG_ASAZ
+
+
+/*
+ * Precalculate scale factor (in Gauss units) for each axis and
+ * store in the device data.
+ *
+ * This scale factor is axis-dependent, and is derived from 3 calibration
+ * factors ASA(x), ASA(y), and ASA(z).
+ *
+ * These ASA values are read from the sensor device at start of day, and
+ * cached in the device context struct.
+ *
+ * Adjusting the flux value with the sensitivity adjustment value should be
+ * done via the following formula:
+ *
+ * Hadj = H * ( ( ( (ASA-128)*0.5 ) / 128 ) + 1 )
+ * where H is the raw value, ASA is the sensitivity adjustment, and Hadj
+ * is the resultant adjusted value.
+ *
+ * We reduce the formula to:
+ *
+ * Hadj = H * (ASA + 128) / 256
+ *
+ * H is in the range of -4096 to 4095.  The magnetometer has a range of
+ * +-1229uT.  To go from the raw value to uT is:
+ *
+ * HuT = H * 1229/4096, or roughly, 3/10.
+ *
+ * Since 1uT = 0.01 gauss, our final scale factor becomes:
+ *
+ * Hadj = H * ((ASA + 128) / 256) * 3/10 * 1/100
+ * Hadj = H * ((ASA + 128) * 0.003) / 256
+ *
+ * Since ASA doesn't change, we cache the resultant scale factor into the
+ * device context in ak8975_setup().
+ */
+long ak8975_raw_to_gauss(uint16_t data)
+{
+	return (((long)data + 128) * 3000) / 256;
+}
+
+/*
+ * For AK09912, same calculation, except the device is more sensitive:
+ *
+ * H is in the range of -32752 to 32752.  The magnetometer has a range of
+ * +-4912uT.  To go from the raw value to uT is:
+ *
+ * HuT = H * 4912/32752, or roughly, 3/20, instead of 3/10.
+ */
+long ak09912_raw_to_gauss(uint16_t data)
+{
+	return (((long)data + 128) * 1500) / 256;
+}
+
+/*
+ * Return 0 if the i2c device is supported,
+ * return a negative error number otherwise
+ */
+int ak09912_who_i_am(struct i2c_client *client)
+{
+	int device_id;
+	int ret;
+	/* Confirm that the device we're talking to is really an AK09912. */
+	ret = i2c_smbus_read_byte_data(client, AK09912_REG_WIA1);
+	if (ret < 0) {
+		dev_err(&client->dev, "Error reading WIA1\n");
+		return ret;
+	}
+	device_id = ret;
+	if (device_id != AK09912_COMPANY_ID) {
+		dev_err(&client->dev, "Device ak09912 not found\n");
+		return -ENODEV;
+	}
+	ret = i2c_smbus_read_byte_data(client, AK09912_REG_WIA2);
+	if (ret < 0) {
+		dev_err(&client->dev, "Error reading WIA2\n");
+		return ret;
+	}
+	device_id = ret;
+	if (device_id != AK09912_DEVICE_ID) {
+		dev_err(&client->dev, "Device ak09912 not found\n");
+		return -ENODEV;
+	}
+	return 0;
+}
+int ak8975_who_i_am(struct i2c_client *client)
+{
+	int device_id;
+	int ret;
+	/* Confirm that the device we're talking to is really an AK8975. */
+	ret = i2c_smbus_read_byte_data(client, AK8975_REG_WIA);
+	if (ret < 0) {
+		dev_err(&client->dev, "Error reading WIA\n");
+		return ret;
+	}
+	device_id = ret;
+	if (device_id != AK8975_DEVICE_ID) {
+		dev_err(&client->dev, "Device ak8975 not found\n");
+		return -ENODEV;
+	}
+	return 0;
+}
+
+enum ak_type {
+	AK8975,
+	AK09912,
+	AK_MAX_TYPE
+};
+
+enum ak_ctrl_reg_addr {
+	ST1,
+	ST2,
+	CNTL,
+	ASA_BASE,
+	MAX_REGS,
+	REGS_END,
+};
+
+enum ak_ctrl_reg_mask {
+	ST1_DRDY,
+	ST2_HOFL,
+	ST2_DERR,
+	MASK_END,
+};
+
+struct akxxxx_def {
+	int (*who_i_am)(struct i2c_client *client);
+	long (*raw_to_gauss)(uint16_t data);
+	uint8_t ctrl_regs[REGS_END];
+	uint8_t ctrl_masks[MASK_END];
+	uint8_t data_regs[3];
+} akxxxx_def_array[AK_MAX_TYPE] = {
+{
+	.who_i_am = ak8975_who_i_am,
+	.raw_to_gauss = ak8975_raw_to_gauss,
+	.ctrl_regs = {
+		AK8975_REG_ST1,
+		AK8975_REG_ST2,
+		AK8975_REG_CNTL,
+		AK8975_REG_ASAX,
+		AK8975_MAX_REGS},
+	.ctrl_masks = {
+		AK8975_REG_ST1_DRDY_MASK,
+		AK8975_REG_ST2_HOFL_MASK,
+		AK8975_REG_ST2_DERR_MASK},
+	.data_regs = {
+		AK8975_REG_HXL,
+		AK8975_REG_HYL,
+		AK8975_REG_HZL},
+},
+{
+	.who_i_am = ak09912_who_i_am,
+	.raw_to_gauss = ak09912_raw_to_gauss,
+	.ctrl_regs = {
+		AK09912_REG_ST1,
+		AK09912_REG_ST2,
+		AK09912_REG_CNTL2,
+		AK09912_REG_ASAX,
+		AK09912_MAX_REGS},
+	.ctrl_masks = {
+		AK09912_REG_ST1_DRDY_MASK,
+		AK09912_REG_ST2_HOFL_MASK,
+		0},
+	.data_regs = {
+		AK09912_REG_HXL,
+		AK09912_REG_HYL,
+		AK09912_REG_HZL},
+}
+};
+
+/*
  * Miscellaneous values.
  */
-#define AK8975_MAX_CONVERSION_TIMEOUT	500
-#define AK8975_CONVERSION_DONE_POLL_TIME 10
-#define AK8975_DATA_READY_TIMEOUT	((100*HZ)/1000)
-#define RAW_TO_GAUSS(asa) ((((asa) + 128) * 3000) / 256)
+#define AKXXXX_REG_CNTL_MODE_POWER_DOWN	0
+#define AKXXXX_REG_CNTL_MODE_ONCE	1
+#define AKXXXX_REG_CNTL_MODE_SELF_TEST	8
+#define AKXXXX_REG_CNTL_MODE_FUSE_ROM	0xF
+
+#define AKXXXX_MAX_CONVERSION_TIMEOUT	500
+#define AKXXXX_CONVERSION_DONE_POLL_TIME 10
+#define AKXXXX_DATA_READY_TIMEOUT	((100*HZ)/1000)
+#define AKXXXX_REG_CNTL_MODE_SHIFT	0
+#define AKXXXX_REG_CNTL_MODE_MASK	(0xF << AKXXXX_REG_CNTL_MODE_SHIFT)
+
+
 
 /*
  * Per-instance context data for the device.
  */
-struct ak8975_data {
+struct akxxxx_data {
 	struct i2c_client	*client;
+	struct akxxxx_def       *def;
 	struct attribute_group	attrs;
 	struct mutex		lock;
 	u8			asa[3];
 	long			raw_to_gauss[3];
-	u8			reg_cache[AK8975_MAX_REGS];
 	int			eoc_gpio;
 	int			eoc_irq;
 	wait_queue_head_t	data_ready_queue;
 	unsigned long		flags;
-};
-
-static const int ak8975_index_to_reg[] = {
-	AK8975_REG_HXL, AK8975_REG_HYL, AK8975_REG_HZL,
+	u8			reg_cache[0];
 };
 
 /*
  * Helper function to write to the I2C device's registers.
  */
-static int ak8975_write_data(struct i2c_client *client,
+static int akxxxx_write_data(struct i2c_client *client,
 			     u8 reg, u8 val, u8 mask, u8 shift)
 {
 	struct iio_dev *indio_dev = i2c_get_clientdata(client);
-	struct ak8975_data *data = iio_priv(indio_dev);
+	struct akxxxx_data *data = iio_priv(indio_dev);
 	u8 regval;
 	int ret;
 
@@ -132,9 +350,9 @@ static int ak8975_write_data(struct i2c_client *client,
 /*
  * Handle data ready irq
  */
-static irqreturn_t ak8975_irq_handler(int irq, void *data)
+static irqreturn_t akxxxx_irq_handler(int irq, void *data)
 {
-	struct ak8975_data *ak8975 = data;
+	struct akxxxx_data *ak8975 = data;
 
 	set_bit(0, &ak8975->flags);
 	wake_up(&ak8975->data_ready_queue);
@@ -145,7 +363,7 @@ static irqreturn_t ak8975_irq_handler(int irq, void *data)
 /*
  * Install data ready interrupt handler
  */
-static int ak8975_setup_irq(struct ak8975_data *data)
+static int akxxxx_setup_irq(struct akxxxx_data *data)
 {
 	struct i2c_client *client = data->client;
 	int rc;
@@ -156,7 +374,7 @@ static int ak8975_setup_irq(struct ak8975_data *data)
 	else
 		irq = gpio_to_irq(data->eoc_gpio);
 
-	rc = request_irq(irq, ak8975_irq_handler,
+	rc = request_irq(irq, akxxxx_irq_handler,
 			 IRQF_TRIGGER_RISING | IRQF_ONESHOT,
 			 dev_name(&client->dev), data);
 	if (rc < 0) {
@@ -178,53 +396,40 @@ static int ak8975_setup_irq(struct ak8975_data *data)
  * Perform some start-of-day setup, including reading the asa calibration
  * values and caching them.
  */
-static int ak8975_setup(struct i2c_client *client)
+static int akxxxx_setup(struct i2c_client *client)
 {
 	struct iio_dev *indio_dev = i2c_get_clientdata(client);
-	struct ak8975_data *data = iio_priv(indio_dev);
-	u8 device_id;
+	struct akxxxx_data *data = iio_priv(indio_dev);
 	int ret;
 
-	/* Confirm that the device we're talking to is really an AK8975. */
-	ret = i2c_smbus_read_byte_data(client, AK8975_REG_WIA);
-	if (ret < 0) {
-		dev_err(&client->dev, "Error reading WIA\n");
-		return ret;
-	}
-	device_id = ret;
-	if (device_id != AK8975_DEVICE_ID) {
-		dev_err(&client->dev, "Device ak8975 not found\n");
-		return -ENODEV;
-	}
-
 	/* Write the fused rom access mode. */
-	ret = ak8975_write_data(client,
-				AK8975_REG_CNTL,
-				AK8975_REG_CNTL_MODE_FUSE_ROM,
-				AK8975_REG_CNTL_MODE_MASK,
-				AK8975_REG_CNTL_MODE_SHIFT);
+	ret = akxxxx_write_data(client,
+				data->def->ctrl_regs[CNTL],
+				AKXXXX_REG_CNTL_MODE_FUSE_ROM,
+				AKXXXX_REG_CNTL_MODE_MASK,
+				AKXXXX_REG_CNTL_MODE_SHIFT);
 	if (ret < 0) {
 		dev_err(&client->dev, "Error in setting fuse access mode\n");
 		return ret;
 	}
 
 	/* Get asa data and store in the device data. */
-	ret = i2c_smbus_read_i2c_block_data(client, AK8975_REG_ASAX,
-					    3, data->asa);
+	ret = i2c_smbus_read_i2c_block_data(client,
+			data->def->ctrl_regs[ASA_BASE], 3, data->asa);
 	if (ret < 0) {
 		dev_err(&client->dev, "Not able to read asa data\n");
 		return ret;
 	}
 
 	/* After reading fuse ROM data set power-down mode */
-	ret = ak8975_write_data(client,
-				AK8975_REG_CNTL,
-				AK8975_REG_CNTL_MODE_POWER_DOWN,
-				AK8975_REG_CNTL_MODE_MASK,
-				AK8975_REG_CNTL_MODE_SHIFT);
+	ret = akxxxx_write_data(client,
+				data->def->ctrl_regs[CNTL],
+				AKXXXX_REG_CNTL_MODE_POWER_DOWN,
+				AKXXXX_REG_CNTL_MODE_MASK,
+				AKXXXX_REG_CNTL_MODE_SHIFT);
 
 	if (data->eoc_gpio > 0 || client->irq) {
-		ret = ak8975_setup_irq(data);
+		ret = akxxxx_setup_irq(data);
 		if (ret < 0) {
 			dev_err(&client->dev,
 				"Error setting data ready interrupt\n");
@@ -237,84 +442,50 @@ static int ak8975_setup(struct i2c_client *client)
 		return ret;
 	}
 
-/*
- * Precalculate scale factor (in Gauss units) for each axis and
- * store in the device data.
- *
- * This scale factor is axis-dependent, and is derived from 3 calibration
- * factors ASA(x), ASA(y), and ASA(z).
- *
- * These ASA values are read from the sensor device at start of day, and
- * cached in the device context struct.
- *
- * Adjusting the flux value with the sensitivity adjustment value should be
- * done via the following formula:
- *
- * Hadj = H * ( ( ( (ASA-128)*0.5 ) / 128 ) + 1 )
- *
- * where H is the raw value, ASA is the sensitivity adjustment, and Hadj
- * is the resultant adjusted value.
- *
- * We reduce the formula to:
- *
- * Hadj = H * (ASA + 128) / 256
- *
- * H is in the range of -4096 to 4095.  The magnetometer has a range of
- * +-1229uT.  To go from the raw value to uT is:
- *
- * HuT = H * 1229/4096, or roughly, 3/10.
- *
- * Since 1uT = 0.01 gauss, our final scale factor becomes:
- *
- * Hadj = H * ((ASA + 128) / 256) * 3/10 * 1/100
- * Hadj = H * ((ASA + 128) * 0.003) / 256
- *
- * Since ASA doesn't change, we cache the resultant scale factor into the
- * device context in ak8975_setup().
- */
-	data->raw_to_gauss[0] = RAW_TO_GAUSS(data->asa[0]);
-	data->raw_to_gauss[1] = RAW_TO_GAUSS(data->asa[1]);
-	data->raw_to_gauss[2] = RAW_TO_GAUSS(data->asa[2]);
+	data->raw_to_gauss[0] = data->def->raw_to_gauss(data->asa[0]);
+	data->raw_to_gauss[1] = data->def->raw_to_gauss(data->asa[1]);
+	data->raw_to_gauss[2] = data->def->raw_to_gauss(data->asa[2]);
 
 	return 0;
 }
 
-static int wait_conversion_complete_gpio(struct ak8975_data *data)
+static int wait_conversion_complete_gpio(struct akxxxx_data *data)
 {
 	struct i2c_client *client = data->client;
-	u32 timeout_ms = AK8975_MAX_CONVERSION_TIMEOUT;
+	u32 timeout_ms = AKXXXX_MAX_CONVERSION_TIMEOUT;
 	int ret;
 
 	/* Wait for the conversion to complete. */
 	while (timeout_ms) {
-		msleep(AK8975_CONVERSION_DONE_POLL_TIME);
+		msleep(AKXXXX_CONVERSION_DONE_POLL_TIME);
 		if (gpio_get_value(data->eoc_gpio))
 			break;
-		timeout_ms -= AK8975_CONVERSION_DONE_POLL_TIME;
+		timeout_ms -= AKXXXX_CONVERSION_DONE_POLL_TIME;
 	}
 	if (!timeout_ms) {
 		dev_err(&client->dev, "Conversion timeout happened\n");
 		return -EINVAL;
 	}
 
-	ret = i2c_smbus_read_byte_data(client, AK8975_REG_ST1);
+	ret = i2c_smbus_read_byte_data(client, data->def->ctrl_regs[ST1]);
 	if (ret < 0)
 		dev_err(&client->dev, "Error in reading ST1\n");
 
 	return ret;
 }
 
-static int wait_conversion_complete_polled(struct ak8975_data *data)
+static int wait_conversion_complete_polled(struct akxxxx_data *data)
 {
 	struct i2c_client *client = data->client;
 	u8 read_status;
-	u32 timeout_ms = AK8975_MAX_CONVERSION_TIMEOUT;
+	u32 timeout_ms = AKXXXX_MAX_CONVERSION_TIMEOUT;
 	int ret;
 
 	/* Wait for the conversion to complete. */
 	while (timeout_ms) {
-		msleep(AK8975_CONVERSION_DONE_POLL_TIME);
-		ret = i2c_smbus_read_byte_data(client, AK8975_REG_ST1);
+		msleep(AKXXXX_CONVERSION_DONE_POLL_TIME);
+		ret = i2c_smbus_read_byte_data(
+				client, data->def->ctrl_regs[ST1]);
 		if (ret < 0) {
 			dev_err(&client->dev, "Error in reading ST1\n");
 			return ret;
@@ -322,7 +493,7 @@ static int wait_conversion_complete_polled(struct ak8975_data *data)
 		read_status = ret;
 		if (read_status)
 			break;
-		timeout_ms -= AK8975_CONVERSION_DONE_POLL_TIME;
+		timeout_ms -= AKXXXX_CONVERSION_DONE_POLL_TIME;
 	}
 	if (!timeout_ms) {
 		dev_err(&client->dev, "Conversion timeout happened\n");
@@ -333,13 +504,13 @@ static int wait_conversion_complete_polled(struct ak8975_data *data)
 }
 
 /* Returns 0 if the end of conversion interrupt occured or -ETIME otherwise */
-static int wait_conversion_complete_interrupt(struct ak8975_data *data)
+static int wait_conversion_complete_interrupt(struct akxxxx_data *data)
 {
 	int ret;
 
 	ret = wait_event_timeout(data->data_ready_queue,
 				 test_bit(0, &data->flags),
-				 AK8975_DATA_READY_TIMEOUT);
+				 AKXXXX_DATA_READY_TIMEOUT);
 	clear_bit(0, &data->flags);
 
 	return ret > 0 ? 0 : -ETIME;
@@ -348,9 +519,9 @@ static int wait_conversion_complete_interrupt(struct ak8975_data *data)
 /*
  * Emits the raw flux value for the x, y, or z axis.
  */
-static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
+static int akxxxx_read_axis(struct iio_dev *indio_dev, int index, int *val)
 {
-	struct ak8975_data *data = iio_priv(indio_dev);
+	struct akxxxx_data *data = iio_priv(indio_dev);
 	struct i2c_client *client = data->client;
 	u16 meas_reg;
 	s16 raw;
@@ -359,11 +530,11 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
 	mutex_lock(&data->lock);
 
 	/* Set up the device for taking a sample. */
-	ret = ak8975_write_data(client,
-				AK8975_REG_CNTL,
-				AK8975_REG_CNTL_MODE_ONCE,
-				AK8975_REG_CNTL_MODE_MASK,
-				AK8975_REG_CNTL_MODE_SHIFT);
+	ret = akxxxx_write_data(client,
+				data->def->ctrl_regs[CNTL],
+				AKXXXX_REG_CNTL_MODE_ONCE,
+				AKXXXX_REG_CNTL_MODE_MASK,
+				AKXXXX_REG_CNTL_MODE_SHIFT);
 	if (ret < 0) {
 		dev_err(&client->dev, "Error in setting operating mode\n");
 		goto exit;
@@ -380,14 +551,15 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
 		goto exit;
 
 	/* This will be executed only for non-interrupt based waiting case */
-	if (ret & AK8975_REG_ST1_DRDY_MASK) {
-		ret = i2c_smbus_read_byte_data(client, AK8975_REG_ST2);
+	if (ret & data->def->ctrl_masks[ST1_DRDY]) {
+		ret = i2c_smbus_read_byte_data(
+				client, data->def->ctrl_regs[ST2]);
 		if (ret < 0) {
 			dev_err(&client->dev, "Error in reading ST2\n");
 			goto exit;
 		}
-		if (ret & (AK8975_REG_ST2_DERR_MASK |
-			   AK8975_REG_ST2_HOFL_MASK)) {
+		if (ret & (data->def->ctrl_masks[ST2_DERR] |
+			   data->def->ctrl_masks[ST2_HOFL])) {
 			dev_err(&client->dev, "ST2 status error 0x%x\n", ret);
 			ret = -EINVAL;
 			goto exit;
@@ -396,7 +568,7 @@ static int ak8975_read_axis(struct iio_dev *indio_dev, int index, int *val)
 
 	/* Read the flux value from the appropriate register
 	   (the register is specified in the iio device attributes). */
-	ret = i2c_smbus_read_word_data(client, ak8975_index_to_reg[index]);
+	ret = i2c_smbus_read_word_data(client, data->def->data_regs[index]);
 	if (ret < 0) {
 		dev_err(&client->dev, "Read axis data fails\n");
 		goto exit;
@@ -418,16 +590,16 @@ exit:
 	return ret;
 }
 
-static int ak8975_read_raw(struct iio_dev *indio_dev,
+static int akxxxx_read_raw(struct iio_dev *indio_dev,
 			   struct iio_chan_spec const *chan,
 			   int *val, int *val2,
 			   long mask)
 {
-	struct ak8975_data *data = iio_priv(indio_dev);
+	struct akxxxx_data *data = iio_priv(indio_dev);
 
 	switch (mask) {
 	case IIO_CHAN_INFO_RAW:
-		return ak8975_read_axis(indio_dev, chan->address, val);
+		return akxxxx_read_axis(indio_dev, chan->address, val);
 	case IIO_CHAN_INFO_SCALE:
 		*val = 0;
 		*val2 = data->raw_to_gauss[chan->address];
@@ -436,7 +608,7 @@ static int ak8975_read_raw(struct iio_dev *indio_dev,
 	return -EINVAL;
 }
 
-#define AK8975_CHANNEL(axis, index)					\
+#define AKXXXX_CHANNEL(axis, index)					\
 	{								\
 		.type = IIO_MAGN,					\
 		.modified = 1,						\
@@ -446,19 +618,20 @@ static int ak8975_read_raw(struct iio_dev *indio_dev,
 		.address = index,					\
 	}
 
-static const struct iio_chan_spec ak8975_channels[] = {
-	AK8975_CHANNEL(X, 0), AK8975_CHANNEL(Y, 1), AK8975_CHANNEL(Z, 2),
+static const struct iio_chan_spec akxxxx_channels[] = {
+	AKXXXX_CHANNEL(X, 0), AKXXXX_CHANNEL(Y, 1), AKXXXX_CHANNEL(Z, 2),
 };
 
-static const struct iio_info ak8975_info = {
-	.read_raw = &ak8975_read_raw,
+static const struct iio_info akxxxx_info = {
+	.read_raw = &akxxxx_read_raw,
 	.driver_module = THIS_MODULE,
 };
 
-static int ak8975_probe(struct i2c_client *client,
+static int akxxxx_probe(struct i2c_client *client,
 			const struct i2c_device_id *id)
 {
-	struct ak8975_data *data;
+	struct akxxxx_data *data;
+	struct akxxxx_def *def = (struct akxxxx_def *)id->driver_data;
 	struct iio_dev *indio_dev;
 	int eoc_gpio;
 	int err;
@@ -477,7 +650,7 @@ static int ak8975_probe(struct i2c_client *client,
 	/* We may not have a GPIO based IRQ to scan, that is fine, we will
 	   poll if so */
 	if (gpio_is_valid(eoc_gpio)) {
-		err = gpio_request_one(eoc_gpio, GPIOF_IN, "ak_8975");
+		err = gpio_request_one(eoc_gpio, GPIOF_IN, id->name);
 		if (err < 0) {
 			dev_err(&client->dev,
 				"failed to request GPIO %d, error %d\n",
@@ -487,7 +660,7 @@ static int ak8975_probe(struct i2c_client *client,
 	}
 
 	/* Register with IIO */
-	indio_dev = iio_device_alloc(sizeof(*data));
+	indio_dev = iio_device_alloc(sizeof(*data) + def->ctrl_regs[MAX_REGS]);
 	if (indio_dev == NULL) {
 		err = -ENOMEM;
 		goto exit_gpio;
@@ -498,11 +671,16 @@ static int ak8975_probe(struct i2c_client *client,
 	data->client = client;
 	data->eoc_gpio = eoc_gpio;
 	data->eoc_irq = 0;
+	data->def = def;
+	if (def->who_i_am(client) < 0) {
+		dev_err(&client->dev, "Unexpected device\n");
+		goto exit_free_iio;
+	}
 
 	/* Perform some basic start-of-day setup of the device. */
-	err = ak8975_setup(client);
+	err = akxxxx_setup(client);
 	if (err < 0) {
-		dev_err(&client->dev, "AK8975 initialization fails\n");
+		dev_err(&client->dev, "%s initialization fails\n", id->name);
 		goto exit_free_iio;
 	}
 
@@ -510,9 +688,9 @@ static int ak8975_probe(struct i2c_client *client,
 	mutex_init(&data->lock);
 	data->eoc_gpio = eoc_gpio;
 	indio_dev->dev.parent = &client->dev;
-	indio_dev->channels = ak8975_channels;
-	indio_dev->num_channels = ARRAY_SIZE(ak8975_channels);
-	indio_dev->info = &ak8975_info;
+	indio_dev->channels = akxxxx_channels;
+	indio_dev->num_channels = ARRAY_SIZE(akxxxx_channels);
+	indio_dev->info = &akxxxx_info;
 	indio_dev->modes = INDIO_DIRECT_MODE;
 
 	err = iio_device_register(indio_dev);
@@ -532,10 +710,10 @@ exit:
 	return err;
 }
 
-static int ak8975_remove(struct i2c_client *client)
+static int akxxxx_remove(struct i2c_client *client)
 {
 	struct iio_dev *indio_dev = i2c_get_clientdata(client);
-	struct ak8975_data *data = iio_priv(indio_dev);
+	struct akxxxx_data *data = iio_priv(indio_dev);
 
 	iio_device_unregister(indio_dev);
 
@@ -550,31 +728,38 @@ static int ak8975_remove(struct i2c_client *client)
 	return 0;
 }
 
-static const struct i2c_device_id ak8975_id[] = {
-	{"ak8975", 0},
+static const struct i2c_device_id akxxxx_id[] = {
+	{"ak8975", (uintptr_t)&akxxxx_def_array[AK8975]},
+	{"ak09912", (uintptr_t)&akxxxx_def_array[AK09912]},
 	{}
 };
 
-MODULE_DEVICE_TABLE(i2c, ak8975_id);
+MODULE_DEVICE_TABLE(i2c, akxxxx_id);
 
-static const struct of_device_id ak8975_of_match[] = {
-	{ .compatible = "asahi-kasei,ak8975", },
-	{ .compatible = "ak8975", },
+static const struct of_device_id akxxxx_of_match[] = {
+	{ .compatible = "asahi-kasei,ak8975",
+	  .data = &akxxxx_def_array[AK8975]},
+	{ .compatible = "ak8975",
+	  .data = &akxxxx_def_array[AK8975]},
+	{ .compatible = "asahi-kasei,ak09912",
+	  .data = &akxxxx_def_array[AK09912]},
+	{ .compatible = "ak09912",
+	  .data = &akxxxx_def_array[AK09912]},
 	{ }
 };
-MODULE_DEVICE_TABLE(of, ak8975_of_match);
+MODULE_DEVICE_TABLE(of, akxxxx_of_match);
 
-static struct i2c_driver ak8975_driver = {
+static struct i2c_driver akxxxx_driver = {
 	.driver = {
-		.name	= "ak8975",
-		.of_match_table = ak8975_of_match,
+		.name	= "akxxxx",
+		.of_match_table = of_match_ptr(akxxxx_of_match),
 	},
-	.probe		= ak8975_probe,
-	.remove		= ak8975_remove,
-	.id_table	= ak8975_id,
+	.probe		= akxxxx_probe,
+	.remove		= akxxxx_remove,
+	.id_table	= akxxxx_id,
 };
-module_i2c_driver(ak8975_driver);
+module_i2c_driver(akxxxx_driver);
 
 MODULE_AUTHOR("Laxman Dewangan <ldewangan@nvidia.com>");
-MODULE_DESCRIPTION("AK8975 magnetometer driver");
+MODULE_DESCRIPTION("ak8975 and ak09912 magnetometer driver");
 MODULE_LICENSE("GPL");

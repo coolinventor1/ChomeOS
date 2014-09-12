@@ -70,6 +70,24 @@
       "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_66e8475c",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-12T17:41:38Z",
+      "side": 1,
+      "message": "Right.  We don\u0027t want to talk about what Linux will use this for (since BSD, U-Boot, etc might do something different with it).  ...but it\u0027s still important to describe what happens when an optional property isn\u0027t there.  ;)",
+      "parentUuid": "f0c4cb62_c80e92c8",
+      "revId": "3c98cb40936be3169dbb0cd5f3a36be5992ed742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

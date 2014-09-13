@@ -5,7 +5,6 @@
 #include <linux/time.h>
 
 #include "../../reg_gen/rk_vdpu_regs.h"
-#include "../../v4l2_slice_interface.h"
 
 
 #define DEBUG

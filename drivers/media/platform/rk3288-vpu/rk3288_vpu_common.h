@@ -125,6 +125,7 @@ struct rk3288_vpu_ctx {
 
 	struct v4l2_ctrl *ctrls[VPU_MAX_CTRLS];
 	struct v4l2_ctrl_handler ctrl_handler;
+	struct v4l2_ctrl_handler h264_ctrl_handler;
 
 	struct rk_vcodec_ctx vpu_ctx;
 	struct vpu_display_mem_pool *pool;

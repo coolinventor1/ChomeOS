@@ -45,6 +45,24 @@
       "revId": "c73049013214f4a87357d45b80e4f6d5d3420016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_148fcc6a",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip-i2s.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2014-09-13T01:08:33Z",
+      "side": 1,
+      "message": "you are right, done",
+      "parentUuid": "f0c4cb62_72ef31d4",
+      "revId": "c73049013214f4a87357d45b80e4f6d5d3420016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

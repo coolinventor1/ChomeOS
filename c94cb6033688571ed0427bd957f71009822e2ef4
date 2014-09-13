@@ -173,6 +173,24 @@
       "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_ac63201f",
+        "filename": "drivers/clk/rockchip/clk-cpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-13T00:03:40Z",
+      "side": 1,
+      "message": "That does seem like a good idea.  Probably should happen in a separate patch though.",
+      "parentUuid": "709e1b6e_26af4cb6",
+      "revId": "c94cb6033688571ed0427bd957f71009822e2ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

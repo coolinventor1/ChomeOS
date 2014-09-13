@@ -450,6 +450,10 @@
 	status = "okay";
 };
 
+&i2s {
+	status = "okay";
+};
+
 &wdt {
 	status = "okay";
 };

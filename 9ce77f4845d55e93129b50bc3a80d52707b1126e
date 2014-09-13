@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "507cb7f0_c86a0fb6",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2014-09-13T01:13:03Z",
+      "side": 1,
+      "message": "yes, it\u0027s a bad code from me ~ the patch posted to upstream has changed this error. \nthanks Sonny",
+      "parentUuid": "b0bed3c4_fca6bd31",
+      "revId": "9ce77f4845d55e93129b50bc3a80d52707b1126e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c18753_e938bde5",
         "filename": "Documentation/devicetree/bindings/sound/rockchip,rockchip-audio-max98090.txt",
         "patchSetId": 2

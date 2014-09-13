@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c4cb62_8f2d761e",
+        "filename": "drivers/dma/qcom_bam_dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-13T00:56:00Z",
+      "side": 1,
+      "message": "use of \"writel_relaxed()\" is almost certainly wrong here.\n\nI read this to imply it doesn\u0027t matter if 0 or 1 gets written first since gcc can reorder the MMIO accesses (if they aren\u0027t implemented as function calls). And that\u0027s almost certainly not the case.\n\nSecondly, is there any timing constraint here?\nIe does the RST have to be pulsed for a specific amount of time or is writing 1 for a few microseconds sufficient?",
+      "revId": "209a3f7f1a52136ead0be4033b3d28fe2618910a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

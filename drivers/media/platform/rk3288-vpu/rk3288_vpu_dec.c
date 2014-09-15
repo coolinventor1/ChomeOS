@@ -66,7 +66,7 @@ static struct rk3288_vpu_fmt *find_format(struct v4l2_format *f, unsigned int t)
 }
 
 static struct vpu_control controls[] = {
-	
+
 };
 
 #define NUM_CTRLS ARRAY_SIZE(controls)
@@ -273,7 +273,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		  ctx->codec_mode, ctx->src_fmt->num_planes);
 	/*pix_mp->height = 0;
 	pix_mp->width = 0;*/
-	
+
 	/* in slice-base v4l2 api, video resolution had been parsed in
 	   userspace and parse these parameters via s_fmt, so we
 	   reserve these informations */
@@ -893,21 +893,25 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		struct vpu_work_decode dec_in;
 		struct rk3288_vpu_buf *dst_buf;
-
-		uint8_t *in_buf = vb2_plane_vaddr(dst_buf->b, 0);
 		struct vpu_api_store_param store_param;
+		struct rk_vpu_addr_pair ap;
 
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 
-		store_param.data_type = vdpu_h264_dec_priv_data_type_slice_param;
+		ap.phy_addr = vb2_dma_contig_plane_dma_addr(vb, 0);
+		ap.vir_addr = vb2_plane_vaddr(vb, 0);
+
 		store_param.mode = ctx->codec_mode;
-		store_param.param = in_buf;
+		store_param.data_type = vdpu_h264_dec_priv_data_type_strm;
+		store_param.param = &ap;
+
 		rk3288_vpu_srv_call(dev->vpu_ops_impl,
 				    send_cmd,
 				    &ctx->vpu_ctx,
 				    VPU_API_STORE_CODEC_PARAM,
-				    &store_param, NULL);
+				    &store_param,
+				    NULL);
 
 		dec_in.out_info.inbuf_index = vb->v4l2_buf.index;
 		dec_in.out_info.time_id = vpu_buf->b->v4l2_buf.timestamp;

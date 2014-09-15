@@ -128,7 +128,7 @@ struct rk3288_vpu_ctx {
 	struct v4l2_ctrl_handler h264_ctrl_handler;
 
 	struct rk_vcodec_ctx vpu_ctx;
-	struct vpu_display_mem_pool *pool;
+	/*struct vpu_display_mem_pool *pool;*/
 
 	uint8_t *enc_init_buf;
 	uint32_t enc_init_bytesused;

@@ -2021,7 +2021,7 @@ static void get_hw_info(struct vcodec_srv_inf *psrv)
 				    psrv->dec_dev.hwregs[VPU_PP_HW_FUSE_CFG];
 
 				if ((fuse_reg_pp >> DWL_PP_FUSE_E) & 0x01U) {
-					RK_U32 *max_width =
+					uint32_t *max_width =
 					    &hw_fuse_sts.
 						max_pp_out_pic_width_fuse;
 					hw_fuse_sts.pp_support_fuse = 1;

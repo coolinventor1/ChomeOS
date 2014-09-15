@@ -1,7 +1,6 @@
 #ifndef _RK_VPU_REG_GEN_H_
 #define _RK_VPU_REG_GEN_H_
 
-#include <linux/kernel.h>
 #include "rk_vdpu_regs.h"
 
 struct rk_vpu_info_sps {
@@ -92,21 +91,10 @@ struct rk_vpu_info_mem {
 	uint32_t		*cabac_tab_addr;
 };
 
-/*
-int32_t rk_vpu_set_sps(struct rk_vpu_info_sps *info, decContainer_t* ctx);
-int32_t rk_vpu_set_pps(struct rk_vpu_info_pps *info, decContainer_t* ctx);
-int32_t rk_vpu_set_dpb(struct rk_vpu_info_dpb *info, decContainer_t* ctx);
-int32_t rk_vpu_set_mem(struct rk_vpu_info_mem *info, decContainer_t* ctx);
-int32_t rk_vpu_set_slice(struct rk_vpu_info_slice *info, decContainer_t* ctx);
-*/
-
-int32_t rk_vpu_send_info(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
-			  struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
-			  struct rk_vpu_info_slice   *slice,
-			  struct rk_vpu_info_scaling *scaling,
-			  struct rk_vdpu_regs *regs);
-
-//int32_t rk_vpu_check_info(decContainer_t* ctx, uint32_t *test);
-//int32_t rk_vpu_regs_gen_test(decContainer_t* ctx);
+int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
+				struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
+				struct rk_vpu_info_slice   *slice,
+				struct rk_vpu_info_scaling *scaling,
+				struct rk_vdpu_regs *regs);
 
 #endif /* _RK_VPU_REG_GEN_H_ */

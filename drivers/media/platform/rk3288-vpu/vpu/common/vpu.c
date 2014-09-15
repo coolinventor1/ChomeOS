@@ -27,7 +27,7 @@ int vpu_client_release(int socket)
 	return vcodec_reclaim_session(socket);
 }
 
-int vpu_client_send_reg(int socket, RK_U32 *regs, RK_U32 nregs)
+int vpu_client_send_reg(int socket, uint32_t *regs, uint32_t nregs)
 {
 	struct vpu_req req;
 
@@ -38,13 +38,13 @@ int vpu_client_send_reg(int socket, RK_U32 *regs, RK_U32 nregs)
 	return vcodec_set_reg(&req, socket);
 }
 
-int vpu_client_wait_result(int socket, RK_U32 *regs, RK_U32 nregs,
-			      enum VPU_CMD_TYPE *cmd, RK_S32 *len)
+int vpu_client_wait_result(int socket, uint32_t *regs, uint32_t nregs,
+			      enum VPU_CMD_TYPE *cmd, int32_t *len)
 {
 	struct vpu_req req;
 	int ret;
 
-	nregs *= sizeof(RK_U32);
+	nregs *= sizeof(uint32_t);
 	req.req = regs;
 	req.size = nregs;
 
@@ -59,7 +59,7 @@ int vpu_client_wait_result(int socket, RK_U32 *regs, RK_U32 nregs,
 	return ret;
 }
 
-int vpu_client_get_hw_cfg(int socket, RK_U32 *cfg, RK_U32 cfg_size)
+int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
 {
 	struct vpu_req req;
 
@@ -81,8 +81,8 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 						     struct rk_video_work,
 						     my_work);
 	switch (my_work->ictx->type) {
-	case RK_VPU_CODEC_H264_DEC:
-	case RK_VPU_CODEC_VP8_DEC:
+	case RK_VPU_CODEC_H264D:
+	case RK_VPU_CODEC_VP8D:
 		{
 			struct vpu_work_decode *dec_in
 			    = (struct vpu_work_decode *)my_work->param;
@@ -92,7 +92,7 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 
 			enum VPU_CMD_TYPE cmd_type;
 			int len;
-			RK_S32 ret;
+			int32_t ret;
 
 			vpu_client_send_reg(vpu_ctx->session_id, regs->regs_base, regs->regs_size);
 			ret = vpu_client_wait_result(vpu_ctx->session_id,
@@ -106,8 +106,8 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 			kfree(dec_in);
 		}
 		break;
-	case RK_VPU_CODEC_H264_ENC:
-	case RK_VPU_CODEC_VP8_ENC:
+	case RK_VPU_CODEC_H264E:
+	case RK_VPU_CODEC_VP8E:
 		{
 
 		}
@@ -121,18 +121,18 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 	kfree(my_work);
 }
 
-static RK_S32 vpu_init_work(enum vpu_codec_mode mode,
+static int32_t vpu_init_work(enum vpu_codec_mode mode,
 	struct rk_vcodec_ctx *vpu_ctx, void *param)
 {
 	enum VPU_CLIENT_TYPE client_type;
 
 	switch (mode) {
-	case RK_VPU_CODEC_H264_ENC:
-	case RK_VPU_CODEC_VP8_ENC:
+	case RK_VPU_CODEC_H264E:
+	case RK_VPU_CODEC_VP8E:
 		client_type = VPU_ENC;
 		break;
-	case RK_VPU_CODEC_H264_DEC:
-	case RK_VPU_CODEC_VP8_DEC:
+	case RK_VPU_CODEC_H264D:
+	case RK_VPU_CODEC_VP8D:
 		client_type = VPU_DEC;
 		break;
 	default:
@@ -140,7 +140,7 @@ static RK_S32 vpu_init_work(enum vpu_codec_mode mode,
 	}
 
 	switch (mode) {
-	case RK_VPU_CODEC_H264_DEC:
+	case RK_VPU_CODEC_H264D:
 		{
 			struct rk_v4l2_para_set *param_set;
 			vpu_ctx->codec_priv =
@@ -193,9 +193,9 @@ static void vpu_store_codec_param(struct rk_vcodec_ctx *ctx, struct vpu_api_stor
 	int elem_idx = param->data_type;
 
 	switch (param->mode) {
-	case RK_VPU_CODEC_H264_DEC:
+	case RK_VPU_CODEC_H264D:
 		offset_tbl = vdpu_h264_dec_priv_offset_tbl;
-		break; 
+		break;
 	default:
 		;
 	}
@@ -204,7 +204,7 @@ static void vpu_store_codec_param(struct rk_vcodec_ctx *ctx, struct vpu_api_stor
 	       ELEM_LEN(elem_idx, offset_tbl));
 }
 
-static RK_S32 vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
+static int32_t vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 			   void *param_in, void *param_out)
 {
 	switch ((int)ctx->type) {
@@ -215,7 +215,7 @@ static RK_S32 vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 		{
 			struct rk_v4l2_para_set *param_set_in;
 			struct rk_v4l2_para_set *param_set_out;
-			rk_v4l2_info_proc_wrapper(ctx->codec_priv);
+			rk_v4l2_set_h264d_ctx(ctx->codec_priv);
 
 			param_set_in = (struct rk_v4l2_para_set *)ctx->codec_priv;
 			param_set_out = (struct rk_v4l2_para_set *)param_out;
@@ -228,10 +228,10 @@ static RK_S32 vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 	default:
 		;
 	}
-	return 0; 
+	return 0;
 }
 
-static RK_S32 vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
+static int32_t vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
 {
 	int ret = 0;
 	struct rk_video_work *work = NULL;
@@ -246,8 +246,8 @@ static RK_S32 vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
 	work->ictx = vpu_ctx;
 
 	switch (vpu_ctx->type) {
-	case RK_VPU_CODEC_H264_DEC:
-	case RK_VPU_CODEC_VP8_DEC:
+	case RK_VPU_CODEC_H264D:
+	case RK_VPU_CODEC_VP8D:
 		{
 			struct vpu_work_decode *input
 			    = kzalloc(sizeof(struct vpu_work_decode),
@@ -258,10 +258,10 @@ static RK_S32 vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
 			work->param = input;
 		}
 		break;
-	case RK_VPU_CODEC_H264_ENC:
-	case RK_VPU_CODEC_VP8_ENC:
+	case RK_VPU_CODEC_H264E:
+	case RK_VPU_CODEC_VP8E:
 		{
-			
+
 		}
 		break;
 	default:
@@ -279,12 +279,12 @@ static RK_S32 vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
 	return 0;
 }
 
-static RK_S32 vpu_finish_work(struct rk_vcodec_ctx *ctx)
+static int32_t vpu_finish_work(struct rk_vcodec_ctx *ctx)
 {
 	return 0;
 }
 
-static RK_S32 vpu_deinit_work(struct rk_vcodec_ctx *ctx)
+static int32_t vpu_deinit_work(struct rk_vcodec_ctx *ctx)
 {
 	if (ctx == NULL) {
 		vpu_err("_invalidate input parameter\n");

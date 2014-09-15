@@ -42,7 +42,7 @@ static struct rk3288_vpu_fmt formats[] = {
 	{
 		.name = "H.264 parsed slices stream",
 		.fourcc =  V4L2_PIX_FMT_H264_PARSED,
-		.codec_mode = RK_VPU_CODEC_H264_DEC,
+		.codec_mode = RK_VPU_CODEC_H264D,
 		.type = VPU_FMT_DEC,
 		.num_planes = 1,
 	},
@@ -645,7 +645,7 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		/*for (slice_no = 0; slice_no < ctrl->elems; ++slice_no) {
 			slice_param = &ctrl->p_new.p_h264_slice_param[slice_no];*/
 			/* TODO */
-			
+
 		/*}*/
 		slice_param = &ctrl->p_new.p_h264_slice_param[0];
 		store_param.param = slice_param;

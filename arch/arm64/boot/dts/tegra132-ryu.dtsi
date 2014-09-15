@@ -426,7 +426,7 @@
 
 	sdhci@700b0600 {
 		power-gpios = <&gpio TEGRA_GPIO(R, 0) GPIO_ACTIVE_HIGH>;
-		bus-width = <8>;
+		bus-width = <4>;
 		non-removable;
 		status = "okay";
 	};

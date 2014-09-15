@@ -1262,6 +1262,10 @@ struct ff_effect {
  * @h_list: list of input handles associated with the device. When
  *	accessing the list dev->mutex must be held
  * @node: used to place the device onto input_dev_list
+ * @inhibit: method to ignore all events and power off device.
+ *      inhibit..uninhibit are always called outside of suspend..resume.
+ * @uninhibit: undo effects of inhibit
+ * @inhibited: whether the input device is currently inhibited
  */
 struct input_dev {
 	const char *name;
@@ -1332,8 +1336,8 @@ struct input_dev {
 	struct list_head	h_list;
 	struct list_head	node;
 
-	void (*inhibit)(struct input_dev *dev);
-	void (*uninhibit)(struct input_dev *dev);
+	int (*inhibit)(struct input_dev *dev);
+	int (*uninhibit)(struct input_dev *dev);
 
 	bool inhibited;
 };

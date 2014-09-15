@@ -11,6 +11,7 @@
 ******************************************************************************/
 #include "../vpu/common/vpu_macro.h"
 #include "../vpu/common/include/vpu_type.h"
+#include "../vpu/common/vpu_global.h"
 
 enum HWIF_VDPU_E {
 /* include script-generated part */
@@ -753,9 +754,9 @@ enum HWIF_VDPU_E {
 };
 
 struct rk_vdpu_regs {
-	uint32_t*	regs_base;
-	int32_t 	regs_size;
-	uint32_t	regs_log;
+	uint32_t*		regs_base;
+	int32_t 		regs_size;
+	uint32_t		regs_log;
 };
 
 int32_t   rk_vdpu_regs_write(struct rk_vdpu_regs *reg, enum HWIF_VDPU_E index, uint32_t val);

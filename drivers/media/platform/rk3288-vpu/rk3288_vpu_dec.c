@@ -578,6 +578,9 @@ static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 
 static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 {
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+
 	if (ctrl->store)
 		return 0;
 
@@ -585,12 +588,32 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_SPS: {
 		struct v4l2_ctrl_h264_sps *sps = ctrl->p_new.p_h264_sps;
 		/* TODO */
+		struct vpu_api_store_param store_param;
+
+		store_param.data_type = vdpu_h264_dec_priv_data_type_sps;
+		store_param.mode = ctx->codec_mode;
+		store_param.param = sps;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				    send_cmd,
+				    &ctx->vpu_ctx,
+				    VPU_API_STORE_CODEC_PARAM,
+				    &store_param, NULL);
 		break;
 	}
 
 	case V4L2_CID_MPEG_VIDEO_H264_PPS: {
 		struct v4l2_ctrl_h264_pps *pps = ctrl->p_new.p_h264_pps;
 		/* TODO */
+		struct vpu_api_store_param store_param;
+
+		store_param.data_type = vdpu_h264_dec_priv_data_type_pps;
+		store_param.mode = ctx->codec_mode;
+		store_param.param = pps;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				    send_cmd,
+				    &ctx->vpu_ctx,
+				    VPU_API_STORE_CODEC_PARAM,
+				    &store_param, NULL);
 		break;
 	}
 
@@ -598,17 +621,39 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		struct v4l2_ctrl_h264_scaling_matrix *mtrx =
 			ctrl->p_new.p_h264_scal_mtrx;
 		/* TODO */
+		struct vpu_api_store_param store_param;
+
+		store_param.data_type = vdpu_h264_dec_priv_data_type_scaling_matrix;
+		store_param.mode = ctx->codec_mode;
+		store_param.param = mtrx;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				    send_cmd,
+				    &ctx->vpu_ctx,
+				    VPU_API_STORE_CODEC_PARAM,
+				    &store_param, NULL);
 		break;
 	}
 
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM: {
 		struct v4l2_ctrl_h264_slice_param *slice_param;
 		int slice_no;
+		struct vpu_api_store_param store_param;
 
-		for (slice_no = 0; slice_no < ctrl->elems; ++slice_no) {
-			slice_param = &ctrl->p_new.p_h264_slice_param[slice_no];
+		store_param.data_type = vdpu_h264_dec_priv_data_type_slice_param;
+		store_param.mode = ctx->codec_mode;
+
+		/*for (slice_no = 0; slice_no < ctrl->elems; ++slice_no) {
+			slice_param = &ctrl->p_new.p_h264_slice_param[slice_no];*/
 			/* TODO */
-		}
+			
+		/*}*/
+		slice_param = &ctrl->p_new.p_h264_slice_param[0];
+		store_param.param = slice_param;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+			    send_cmd,
+			    &ctx->vpu_ctx,
+			    VPU_API_STORE_CODEC_PARAM,
+			    &store_param, NULL);
 		break;
 	}
 
@@ -616,6 +661,16 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		struct v4l2_ctrl_h264_decode_param *dec_param =
 			ctrl->p_new.p_h264_decode_param;
 		/* TODO */
+		struct vpu_api_store_param store_param;
+
+		store_param.data_type = vdpu_h264_dec_priv_data_type_dec_param;
+		store_param.mode = ctx->codec_mode;
+		store_param.param = dec_param;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				    send_cmd,
+				    &ctx->vpu_ctx,
+				    VPU_API_STORE_CODEC_PARAM,
+				    &store_param, NULL);
 		break;
 	}
 	}

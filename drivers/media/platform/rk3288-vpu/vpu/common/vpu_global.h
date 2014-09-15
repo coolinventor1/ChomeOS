@@ -3,9 +3,7 @@
 
 #include <linux/types.h>
 #include <linux/time.h>
-
-#include "../../reg_gen/rk_vdpu_regs.h"
-
+#include <linux/kernel.h>
 
 #define DEBUG
 
@@ -84,14 +82,14 @@ struct rk_vpu_addr_pair {
 
 struct rk_video_io {
 	union {
-		RK_U32 phy_addr;
-		RK_U8 *strm;
+		uint32_t phy_addr;
+		uint8_t *strm;
 	} cookie;
 
 	void *priv_trans;
 
-	RK_U32 len;
-	RK_U32 time_id;
+	uint32_t len;
+	uint32_t time_id;
 };
 
 struct vpu_init_work_param_decoder {
@@ -102,16 +100,16 @@ struct vpu_init_work_param_decoder {
 /** prototype for init_work  */
 struct vpu_init_work_param_encoder {
 	struct vpu_enc_param *enc_parms;
-	RK_U8 *a_out_buffer;
-	RK_U32 *a_output_length;
+	uint8_t *a_out_buffer;
+	uint32_t *a_output_length;
 	void *priv;
 	struct rk_vcodec_ctx *vpu_ctx;	/* out */
 };
 
 /** prototype for operation send_cmd */
 struct vpu_api_dec_parse_hdr_in {
-	RK_U8 *hdr;
-	RK_U32 len;
+	uint8_t *hdr;
+	uint32_t len;
 };
 
 struct vpu_api_dec_parse_hdr_out {
@@ -122,10 +120,10 @@ struct vpu_api_dec_parse_hdr_out {
 
 enum vpu_codec_mode {
 	RK_VPU_CODEC_NONE = -1,
-	RK_VPU_CODEC_H264_DEC,
-	RK_VPU_CODEC_VP8_DEC,
-	RK_VPU_CODEC_H264_ENC,
-	RK_VPU_CODEC_VP8_ENC
+	RK_VPU_CODEC_H264D,
+	RK_VPU_CODEC_VP8D,
+	RK_VPU_CODEC_H264E,
+	RK_VPU_CODEC_VP8E
 };
 
 /**
@@ -144,29 +142,25 @@ struct vpu_api_store_param {
 };
 
 /** prototype for operation work_done */
-struct vpu_work_done_pic_out {
-	struct VPU_FRAME *frm;
-	void *priv;
-};
-
 struct vpu_work_done_input_ex {
 	void *priv;
 };
 
 struct vpu_work_done_strm_out {
-	RK_U8 *strm;
-	RK_U32 len;
+	uint8_t *strm;
+	uint32_t len;
 	bool key_frame;
 	void *priv;
 };
 
 struct vpu_work_done_regs {
 	struct timeval time_id;
-	RK_U32 inbuf_index;
-	RK_U32 outbuf_index;
+	uint32_t inbuf_index;
+	uint32_t outbuf_index;
 	void *priv;
 };
 
+#if 0
 /** prototype for operation send_work */
 struct vpu_work_decode {
 	/*struct rk_video_io input;*/
@@ -181,6 +175,7 @@ struct vpu_work_encode {
 	enum RK_VIDEO_IO_TYPE type;
 	void *priv_in;
 };
+#endif
 
 enum vdpu_h264_dec_priv_data_type {
 	vdpu_h264_dec_priv_data_type_sps,
@@ -198,8 +193,8 @@ enum vdpu_h264_dec_priv_data_type {
 struct rk_vcodec_ctx {
 	bool init;
 	struct workqueue_struct *vpu_wq;
-	RK_S32 (*work_done)(enum VPU_WORK_DONE_TYPE done_type, void *output);
-	RK_U32 session_id;
+	int32_t (*work_done)(enum VPU_WORK_DONE_TYPE done_type, void *output);
+	uint32_t session_id;
 	void *codec_priv;
 	enum vpu_codec_mode type;
 	/*struct RkVdpuRegs regs[2];*/

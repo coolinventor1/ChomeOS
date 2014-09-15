@@ -1,5 +1,6 @@
 #include "rk_vdpu_reg_gen.h"
 
+
 #define MODE_H264			0
 #define SHOW_SPS_INFO			0
 #define SHOW_PPS_INFO			0
@@ -726,195 +727,11 @@ const enum HWIF_VDPU_E regs_pic_num[16] = {
 	HWIF_REFER15_NBR
 };
 
-#if 0
-uint32_t rk_vpu_set_sps(RK_VPU_INFO_SPS *info, decContainer_t* ctx)
-{
-	storage_t *storage = &ctx->storage;
-	seqParamSet_t *sps = storage->activeSps;
-	if (NULL == sps || NULL == info) {
-		return BAD_VALUE;
-	}
-
-	info->profile_idc					= sps->profileIdc;
-	info->chroma_format_idc 			= sps->chromaFormatIdc;
-	info->max_frame_num 				= sps->maxFrameNum;
-	uint32_t max_frame_num = info->max_frame_num;
-	uint32_t frame_num_len = 0;
-	while (max_frame_num >> frame_num_len)
-		frame_num_len++;
-	frame_num_len--;
-	info->frame_num_len 				= frame_num_len;
-	info->frame_mb_only_flag			= sps->frameMbsOnlyFlag;
-	info->mb_adaptive_frame_field_flag	= sps->mbAdaptiveFrameFieldFlag;
-	info->max_num_ref_frames			= sps->numRefFrames;
-	info->pic_width_in_mbs				= sps->picWidthInMbs;
-	info->pic_height_in_mbs 			= sps->picHeightInMbs;
-	info->direct_8x8_inference_flag 	= sps->direct8x8InferenceFlag;
-
-#if SHOW_SPS_INFO
-	ALOGE("sps->profileIdc %d", 				sps->profileIdc);
-	ALOGE("sps->chromaFormatIdc %d",			sps->chromaFormatIdc);
-	ALOGE("sps->maxFrameNum %d",				sps->maxFrameNum);
-	ALOGE("sps->frame_num_len %d",				frame_num_len);
-	ALOGE("sps->frameMbsOnlyFlag %d",			sps->frameMbsOnlyFlag);
-	ALOGE("sps->mbAdaptiveFrameFieldFlag %d",	sps->mbAdaptiveFrameFieldFlag);
-	ALOGE("sps->numRefFrames %d",				sps->numRefFrames);
-	ALOGE("sps->picWidthInMbs %d",				sps->picWidthInMbs);
-	ALOGE("sps->picHeightInMbs %d", 			sps->picHeightInMbs);
-	ALOGE("sps->direct8x8InferenceFlag %d", 	sps->direct8x8InferenceFlag);
-#endif
-	return OK;
-}
-
-uint32_t rk_vpu_set_pps(RK_VPU_INFO_PPS *info, decContainer_t* ctx)
-{
-	storage_t *storage = &ctx->storage;
-	picParamSet_t *pps = storage->activePps;
-	if (NULL == pps || NULL == info) {
-		return BAD_VALUE;
-	}
-	info->entropy_coding_mode_flag					= pps->entropyCodingModeFlag;
-	info->num_ref_idx_l0_active 					= pps->numRefIdxL0Active;
-	info->num_ref_idx_l1_active 					= pps->numRefIdxL1Active;
-	info->weighted_pred_flag						= pps->weightedPredFlag;
-	info->weighted_bipred_flag						= pps->weightedBiPredIdc;
-	info->pic_init_qp								= pps->picInitQp;
-	info->chroma_qp_index_offset					= pps->chromaQpIndexOffset;
-	info->chroma_qp_index_offset2					= pps->chromaQpIndexOffset2;
-	info->deblocking_filter_control_present_flag	= pps->deblockingFilterControlPresentFlag;
-	info->constrained_intra_pred_flag				= pps->constrainedIntraPredFlag;
-	info->redundant_pic_cnt_present_flag			= pps->redundantPicCntPresentFlag;
-	info->transform_8x8_mode_flag					= pps->transform8x8Flag;
-	info->scaling_matrix_present_flag				= pps->scalingMatrixPresentFlag;
-	info->scaling_list								= &pps->scalingList[0][0];
-
-#if SHOW_PPS_INFO
-	ALOGE("pps->entropyCodingModeFlag %d",				pps->entropyCodingModeFlag);
-	ALOGE("pps->numRefIdxL0Active %d",					pps->numRefIdxL0Active);
-	ALOGE("pps->numRefIdxL1Active %d",					pps->numRefIdxL1Active);
-	ALOGE("pps->weightedPredFlag %d",					pps->weightedPredFlag);
-	ALOGE("pps->weightedBiPredIdc %d",					pps->weightedBiPredIdc);
-	ALOGE("pps->picInitQp %d",							pps->picInitQp);
-	ALOGE("pps->chromaQpIndexOffset %d",				pps->chromaQpIndexOffset);
-	ALOGE("pps->chromaQpIndexOffset2 %d",				pps->chromaQpIndexOffset2);
-	ALOGE("pps->deblockingFilterControlPresentFlag %d", pps->deblockingFilterControlPresentFlag);
-	ALOGE("pps->constrainedIntraPredFlag %d",			pps->constrainedIntraPredFlag);
-	ALOGE("pps->redundantPicCntPresentFlag %d", 		pps->redundantPicCntPresentFlag);
-	ALOGE("pps->transform8x8Flag %d",					pps->transform8x8Flag);
-	ALOGE("pps->scalingMatrixPresentFlag %d",			pps->scalingMatrixPresentFlag);
-	ALOGE("pps->scaling_list %p",						&pps->scalingList[0][0]);
-#endif
-	return OK;
-}
-
-uint32_t rk_vpu_set_dpb(struct rk_vpu_info_dpb *info, decContainer_t* ctx)
-{
-	if (NULL == ctx || NULL == info) {
-		return BAD_VALUE;
-	}
-	memset(info, 0, sizeof(struct rk_vpu_info_dpb));
-
-	storage_t *storage		= &ctx->storage;
-	dpbStorage_t *dpb		= storage->dpb;
-	uint32_t idx = 0, i = 0;
-
-	for (i = 0; i < 16; i++) {
-		dpbPicture_t *dpb_pic = dpb->buffer[i];
-		if (dpb_pic && (dpb_pic != dpb->currentOut)) {
-#if USE_STD_LIST_INIT
-			struct dpb_pic *pic = &info->pics[i];
-#else
-			struct dpb_pic *pic = &info->pics[idx++];
-#endif
-			pic->is_field		= dpb_pic->isFieldPic;
-			pic->is_displayed	= !dpb_pic->toBeDisplayed;
-			pic->status[0]		= convert_status(dpb_pic->status[0]);
-			pic->status[1]		= convert_status(dpb_pic->status[1]);
-			pic->poc[0] 		= dpb_pic->picOrderCnt[0];
-			pic->poc[1] 		= dpb_pic->picOrderCnt[1];
-			pic->frame_num		= dpb_pic->frameNum;
-			pic->pic_num		= dpb_pic->picNum;
-		}
-	}
-
-#if SHOW_DPB_INFO
-	for (idx = 0; idx < 16; idx++) {
-		struct dpb_pic *pic = &info->pics[idx];
-		ALOGE("dpb info: index %.2d fld %d show %d status %d %d poc %3d %3d frm %3d pic %3d",
-			idx,
-			pic->is_field,
-			pic->is_displayed,
-			pic->status[0], pic->status[1],
-			pic->poc[0], pic->poc[1],
-			pic->frame_num,
-			pic->pic_num);
-	}
-#endif
-	return OK;
-}
-
-uint32_t rk_vpu_set_mem(RK_VPU_INFO_MEM *info, decContainer_t* ctx)
-{
-	if (NULL == ctx || NULL == info) {
-		return BAD_VALUE;
-	}
-
-	storage_t *storage		= &ctx->storage;
-	dpbStorage_t *dpb		= storage->dpb;
-	info->stream_vir_addr	= (u8*)ctx->pHwStreamStart;
-	info->stream_phy_addr	= ctx->hwStreamStartBus + ctx->hwStreamStartOffset;
-	info->stream_len		= ctx->hwLength;
-	info->start_offset		= (ctx->hwStreamStartOffset & 0x7) * 8;
-	info->recon_addr		= dpb->currentOut->data->phy_addr;
-	uint32_t dir_mv_offset		 = dpb->dirMvOffset +
-							 (storage->sliceHeader->bottomFieldFlag?(dpb->picSizeInMbs*32):0);
-	info->dir_mv_addr		= info->recon_addr + dir_mv_offset;
-	info->cabac_tab_addr	= (uint32_t *)ctx->asicBuff->cabacInit.phy_addr;
-	memset(info->dpb_pic_addr, 0, sizeof(info->dpb_pic_addr));
-	uint32_t idx = 0, i = 0;
-	for (i = 0; i < 16; i++) {
-		dpbPicture_t *dpb_pic = dpb->buffer[i];
-		if (dpb_pic && dpb_pic != dpb->currentOut) {
-#if USE_STD_LIST_INIT
-			info->dpb_pic_addr[i] = dpb_pic->data->phy_addr;
-#else
-			info->dpb_pic_addr[idx++] = dpb_pic->data->phy_addr;
-#endif
-		}
-	}
-	return OK;
-}
-
-uint32_t rk_vpu_set_slice(RK_VPU_INFO_SLICE *info, decContainer_t* ctx)
-{
-	if (NULL == ctx || NULL == info) {
-		return BAD_VALUE;
-	}
-
-	storage_t *storage		= &ctx->storage;
-	sliceHeader_t *slice	= storage->sliceHeader;
-	info->nal_ref_idc		= storage->prevNalUnit->nalRefIdc;
-	info->pps_id			= slice->picParameterSetId;
-	info->frame_num 		= slice->frameNum;
-	info->field_pic_flag	= slice->fieldPicFlag;
-	info->bottom_field_flag = slice->bottomFieldFlag;
-	info->idr_pic_id		= slice->idrPicId;
-	info->dec_ref_pic_marking_stream_len	= slice->decRefPicMarking.strmLen;
-	info->is_idr			= IS_IDR_NAL_UNIT(storage->prevNalUnit);
-	int32_t poc = (slice->fieldPicFlag && slice->bottomFieldFlag) ?
-			  (storage->poc[0].picOrderCnt[1]) : (storage->poc[0].picOrderCnt[0]);
-	info->poc				= poc;
-	info->poc_len			= slice->pocLengthHw;
-	dpb_size				= storage->dpb->dpbSize;
-	return OK;
-}
-#endif
-
-int32_t rk_vpu_send_info(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
-			  struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
-			  struct rk_vpu_info_slice   *slice,
-			  struct rk_vpu_info_scaling *scaling,
-			  struct rk_vdpu_regs *regs)
+int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
+				struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
+				struct rk_vpu_info_slice   *slice,
+				struct rk_vpu_info_scaling *scaling,
+				struct rk_vdpu_regs *regs)
 {
 	uint32_t i;
 	uint32_t need_mvs	= 0;
@@ -1076,6 +893,32 @@ int32_t rk_vpu_send_info(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pp
 		}
 	}
 
+	// generate poc information
+#if 0
+	if (need_mvs) {
+		u32 *pocBase;
+
+		rk_vdpu_regs_write(regs, HWIF_PICORD_COUNT_E, 1);
+		pocBase = (u32 *) ((u8 *)mem->cabac_tab_addr + ASIC_CABAC_INIT_BUFFER_SIZE);
+		for(i = 0; i < 32; i++) {
+			if (pDpb->buffer[i / 2]) {
+				*pocBase++ = pDpb->buffer[i / 2]->picOrderCnt[i & 0x1];
+			} else {
+				*pocBase++ = 0;
+			}
+		}
+
+		if (slice->field_pic_flag || !sps->mb_adaptive_frame_field_flag) {
+			*pocBase++ = slice->poc;
+		} else {
+			*pocBase++ = pStorage->poc->picOrderCnt[0];
+			*pocBase++ = pStorage->poc->picOrderCnt[1];
+		}
+	} else {
+		rk_vdpu_regs_write(regs, HWIF_PICORD_COUNT_E, 0);
+	}
+#endif
+
 	// slice header info
 	rk_vdpu_regs_write(regs, HWIF_WRITE_MVS_E,		need_mvs && (slice->nal_ref_idc != 0));
 	rk_vdpu_regs_write(regs, HWIF_PPS_ID, 			slice->pps_id);
@@ -1124,55 +967,4 @@ int32_t rk_vpu_send_info(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pp
 	return 0;
 }
 
-#if 0
-uint32_t rk_vpu_check_info(/*decContainer_t* ctx, */uint32_t *test)
-{
-	uint32_t *golden = ctx->h264Regs;
-	ALOGE("checking frame %u", ctx->storage.sliceHeader->picOrderCntLsb);
-	uint32_t ret = OK;
-
-	// from 56 to 60 regs are read only
-	for (uint32_t i = 1; i < 56; i++) {
-		if (i == 50 || i == 52 || i == 53 || i == 54) {
-			// 50 is read only
-			continue;
-		}
-
-		if (golden[i] != test[i]) {
-			ret = -1;
-			ALOGE("error on %3d golden %.8x test %.8x", i, golden[i], test[i]);
-		}
-	}
-
-	if (ret) {
-		ALOGE("error found");
-		usleep(500*1000);
-		exit(0);
-	} else {
-		ALOGE("\n");
-		ALOGE("done without error");
-		ALOGE("\n");
-	}
-	return ret;
-}
-
-uint32_t rk_vpu_regs_gen_test(decContainer_t* ctx)
-{
-	RK_VPU_INFO_SPS sps;
-	RK_VPU_INFO_PPS pps;
-	struct rk_vpu_info_dpb dpb;
-	RK_VPU_INFO_SLICE slice;
-	RK_VPU_INFO_MEM mem;
-
-	rk_vpu_set_sps(&sps, ctx);
-	rk_vpu_set_pps(&pps, ctx);
-	rk_vpu_set_dpb(&dpb, ctx);
-	rk_vpu_set_slice(&slice, ctx);
-	rk_vpu_set_mem(&mem, ctx);
-
-	rk_vpu_send_info(&sps, &pps, &dpb, &slice, &mem, ctx);
-
-	return OK;
-}*/
-#endif
 

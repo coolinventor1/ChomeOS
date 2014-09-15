@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0933369_3e5d8826",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b9bbd7_4227c8d4",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c87f74_d9e757f6",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T18:00:08Z",
       "side": 1,
       "message": "nit: i think dev_err() would be slightly better as the device tree is incorrect\n\nsame for the other nodes which can\u0027t be found",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0933369_be7098a7",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c87f74_d9e757f6",
       "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b0933369_fe6a20b5",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b9bbd7_22181465",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c87f74_99707fa8",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2014-09-11T18:00:08Z",
       "side": 1,
       "message": "the message is not entirely correct, it should say something like \"device not instantiated through the device tree\"\n\ni doubt if dev_err() wouldn\u0027t be more appropriate, as the device can\u0027t be added at all. i\u0027ll leave that up to you :)",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0933369_7ea9d0ac",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c87f74_99707fa8",
       "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b0933369_9eae7cb4",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0168b8e_dc3bc3df",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c87f74_79f803df",
         "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2014-09-11T18:00:08Z",
       "side": 1,
       "message": "nit: dev_info() would be better",
+      "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "709e1b6e_e8518547",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-15T22:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c87f74_79f803df",
       "revId": "ea6bee15157943b76a378ec9f7658d8e36ad1055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

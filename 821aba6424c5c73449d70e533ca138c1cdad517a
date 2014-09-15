@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c4cb62_b9f27b79",
+        "filename": "arch/arm/kernel/head.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-15T07:42:09Z",
+      "side": 1,
+      "message": "17 bits, no?",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "821aba6424c5c73449d70e533ca138c1cdad517a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0933369_74aad95b",
+        "filename": "arch/arm/kernel/head.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-15T07:42:09Z",
+      "side": 1,
+      "message": "3f8 only has 7 bits set in total. Hmm?",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "821aba6424c5c73449d70e533ca138c1cdad517a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -269,7 +269,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	dev->alloc_ctx = vb2_dma_contig_init_ctx(/*&rockchip_ion_cma_dev*/&dev->v4l2_dev.dev);
+	dev->alloc_ctx = vb2_dma_contig_init_ctx(/*&rockchip_ion_cma_dev*/dev->v4l2_dev.dev);
 	if (IS_ERR(dev->alloc_ctx)) {
 		ret = PTR_ERR(dev->alloc_ctx);
 		goto err_res;

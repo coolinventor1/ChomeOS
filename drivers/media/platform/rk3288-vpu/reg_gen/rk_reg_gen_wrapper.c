@@ -32,14 +32,11 @@ struct rk_vpu_h264d_hnd {
 
 	// hardware configure data
 	struct rk_vdpu_regs			regs_info;
-	uint32_t				regs_file[60];
+
+	// register file storage, use pointer to access
 };
 
-#define RK_VPU_H264D_REGS_SIZE			(membersize(struct rk_vpu_h264d_hnd, regs))
-
-#define GET_TYPE_PTR(hnd, offset, type)		(type *)((void*)(hnd)+(offset))
-
-int32_t rk_vpu_get_hw_ctx_hdr(struct rk_vdpu_hw_ctx_hdr *hdr, enum vpu_codec_mode type)
+int32_t rk_vpu_get_hw_ctx_hdr(struct rk_vdpu_hw_ctx_hdr *hdr, enum vpu_codec_mode type, int32_t reg_len)
 {
 	int32_t ret = 0;
 	// TODO: hardware information detection, use vpu_service api to detect HW version
@@ -47,7 +44,7 @@ int32_t rk_vpu_get_hw_ctx_hdr(struct rk_vdpu_hw_ctx_hdr *hdr, enum vpu_codec_mod
 	switch (type) {
 	case RK_VPU_CODEC_H264D : {
 		// buffer length definition
-		hdr->len = sizeof(struct rk_vpu_h264d_hnd);
+		hdr->len = sizeof(struct rk_vpu_h264d_hnd) + reg_len;
 	} break;
 	case RK_VPU_CODEC_VP8D : {
 	} break;
@@ -82,8 +79,8 @@ static int32_t rk_v4l2_build_h264d_ctx(vpu_ctx_hnd hnd)
 	ctx->regs	= &h264_hnd->regs_info;
 
 	regs		= ctx->regs;
-	regs->regs_base	= h264_hnd->regs_file;
-	regs->regs_size = sizeof(h264_hnd->regs_file);
+	regs->regs_base	= (uint32_t*)&h264_hnd[1];
+	regs->regs_size = h264_hnd->hdr.len - sizeof(struct rk_vpu_h264d_hnd);
 	regs->regs_log  = 0;
 
 	return 0;

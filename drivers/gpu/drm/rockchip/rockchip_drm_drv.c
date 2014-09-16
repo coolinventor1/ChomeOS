@@ -437,8 +437,20 @@ static struct platform_driver rockchip_drm_platform_driver = {
 	},
 };
 
-module_platform_driver(rockchip_drm_platform_driver);
+static int rockchip_drm_init(void)
+{
+	platform_driver_register(&rockchip_drm_platform_driver);
+}
 
+static void rockchip_drm_exit(void)
+{
+	platform_driver_unregister(&rockchip_drm_platform_driver);
+}
+
+/*
+ * use device_initcall_sync because we should wait panel-simple init
+ */
+device_initcall_sync(rockchip_drm_init);
 MODULE_AUTHOR("Mark Yao <mark.yao@rock-chips.com>");
 MODULE_DESCRIPTION("ROCKCHIP DRM Driver");
 MODULE_LICENSE("GPL v2");

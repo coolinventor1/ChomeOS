@@ -60,7 +60,7 @@ int32_t rk_vpu_create_hw_ctx_hnd(vpu_ctx_hnd hnd, struct rk_vdpu_hw_ctx_hdr *hdr
  */
 struct rk_vdpu_regs* rk_vpu_hnd_get_regs(vpu_ctx_hnd hnd);
 
-/*s
+/*
  * usage sample:
  *
  * vpu_ctx_hnd *hnd = NULL;

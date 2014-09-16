@@ -15,13 +15,13 @@ struct rk_vdpu_hw_ctx_hdr {
 
 struct rk_v4l2_h264d_para {
 	// codec information
-	struct v4l2_ctrl_h264_sps*			sps;
-	struct v4l2_ctrl_h264_pps*			pps;
-	struct v4l2_ctrl_h264_scaling_matrix*		scaling;
-	struct v4l2_h264_weight_factors*		wpf;
-	struct v4l2_h264_pred_weight_table*		wpt;
-	struct v4l2_ctrl_h264_slice_param*		slice;
-	struct v4l2_ctrl_h264_decode_param*		dpb;
+	struct v4l2_ctrl_h264_sps			sps;
+	struct v4l2_ctrl_h264_pps			pps;
+	struct v4l2_ctrl_h264_scaling_matrix		scaling;
+	struct v4l2_h264_weight_factors			wpf;
+	struct v4l2_h264_pred_weight_table		wpt;
+	struct v4l2_ctrl_h264_slice_param		slice;
+	struct v4l2_ctrl_h264_decode_param		dpb;
 
 	// resource information
 	struct rk_vpu_addr_pair*			refers;

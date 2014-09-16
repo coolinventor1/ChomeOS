@@ -33,12 +33,12 @@
 
 static struct rk3288_vpu_fmt formats[] = {
 	{
-	 .name = "4:2:0 2 Planes Y/CbCr",
-	 .fourcc = V4L2_PIX_FMT_NV12,
-	 .codec_mode = RK_VPU_CODEC_NONE,
-	 .type = VPU_FMT_RAW,
-	 .num_planes = 1,
-	 },
+		.name = "4:2:0 2 Planes Y/CbCr",
+		.fourcc = V4L2_PIX_FMT_NV12,
+		.codec_mode = RK_VPU_CODEC_NONE,
+		.type = VPU_FMT_RAW,
+		.num_planes = 1,
+	},
 	{
 		.name = "H.264 parsed slices stream",
 		.fourcc =  V4L2_PIX_FMT_H264_PARSED,
@@ -488,6 +488,7 @@ static int rk3288_vpu_dec_work_done(enum VPU_WORK_DONE_TYPE done_type,
 			vb2_buffer_done(src_buf->b, VB2_BUF_STATE_DONE);
 
 			dst_buf->b->v4l2_buf.timestamp = done->time_id;
+			vb2_set_plane_payload(dst_buf->b, 0, ctx->luma_size + ctx->chroma_size);
 			vb2_buffer_done(dst_buf->b, VB2_BUF_STATE_DONE);
 		}
 		break;
@@ -513,17 +514,14 @@ static int vidioc_streamon(struct file *file, void *priv,
 
 	if (type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		if (!ctx->vpu_ctx.init) {
-			struct vpu_init_work_param_decoder dec_param;
-
 			ctx->capture_state = QUEUE_FREE;
 			ctx->output_state = QUEUE_FREE;
-			dec_param.priv = (void *)ctx;
 
 			ctx->vpu_ctx.work_done = rk3288_vpu_dec_work_done;
 			ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
 						  init, ctx->codec_mode,
 						  &ctx->vpu_ctx,
-						  (void *)&dec_param);
+						  NULL);
 			if (IS_ERR(ERR_PTR(ret))) {
 				vpu_err("init vpu work queue failed\n");
 				return ret;
@@ -580,6 +578,7 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
 	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
 
 	if (ctrl->store)
 		return 0;
@@ -593,11 +592,11 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		store_param.data_type = vdpu_h264_dec_priv_data_type_sps;
 		store_param.mode = ctx->codec_mode;
 		store_param.param = sps;
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-				    send_cmd,
-				    &ctx->vpu_ctx,
-				    VPU_API_STORE_CODEC_PARAM,
-				    &store_param, NULL);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_STORE_CODEC_PARAM,
+					  &store_param, NULL);
 		break;
 	}
 
@@ -609,11 +608,11 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		store_param.data_type = vdpu_h264_dec_priv_data_type_pps;
 		store_param.mode = ctx->codec_mode;
 		store_param.param = pps;
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-				    send_cmd,
-				    &ctx->vpu_ctx,
-				    VPU_API_STORE_CODEC_PARAM,
-				    &store_param, NULL);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_STORE_CODEC_PARAM,
+					  &store_param, NULL);
 		break;
 	}
 
@@ -626,17 +625,17 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		store_param.data_type = vdpu_h264_dec_priv_data_type_scaling_matrix;
 		store_param.mode = ctx->codec_mode;
 		store_param.param = mtrx;
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-				    send_cmd,
-				    &ctx->vpu_ctx,
-				    VPU_API_STORE_CODEC_PARAM,
-				    &store_param, NULL);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_STORE_CODEC_PARAM,
+					  &store_param, NULL);
 		break;
 	}
 
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM: {
 		struct v4l2_ctrl_h264_slice_param *slice_param;
-		int slice_no;
+		/*int slice_no;*/
 		struct vpu_api_store_param store_param;
 
 		store_param.data_type = vdpu_h264_dec_priv_data_type_slice_param;
@@ -649,11 +648,11 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		/*}*/
 		slice_param = &ctrl->p_new.p_h264_slice_param[0];
 		store_param.param = slice_param;
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-			    send_cmd,
-			    &ctx->vpu_ctx,
-			    VPU_API_STORE_CODEC_PARAM,
-			    &store_param, NULL);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_STORE_CODEC_PARAM,
+					  &store_param, NULL);
 		break;
 	}
 
@@ -666,16 +665,16 @@ static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
 		store_param.data_type = vdpu_h264_dec_priv_data_type_dec_param;
 		store_param.mode = ctx->codec_mode;
 		store_param.param = dec_param;
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-				    send_cmd,
-				    &ctx->vpu_ctx,
-				    VPU_API_STORE_CODEC_PARAM,
-				    &store_param, NULL);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_STORE_CODEC_PARAM,
+					  &store_param, NULL);
 		break;
 	}
 	}
 
-	return 0;
+	return ret;
 }
 
 static const struct v4l2_ctrl_ops rk3288_vpu_dec_h264_ctrl_ops = {
@@ -867,10 +866,10 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->dst_bufs[i].b = vb;
-		ctx->dst_bufs[i].priv = NULL;
+		/*ctx->dst_bufs[i].priv = NULL;*/
 
-		ctx->addr_pair[i].phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
-		ctx->addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
+		ctx->ref_addr_pair[i].phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
+		ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
 
 		ctx->dst_bufs_cnt++;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
@@ -886,6 +885,9 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->src_bufs[i].b = vb;
+		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode);
+		ctx->src_bufs[i].hnd =
+			kzalloc(ctx->src_bufs[i].hdr.len, GFP_KERNEL);
 
 		ctx->src_bufs_cnt++;
 	} else {
@@ -898,15 +900,31 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	struct vpu_api_store_param store_param;
+	int ret = 0;
 
 	vpu_debug_enter_t(q->type);
 
-	v4l2_ctrl_handler_setup(&ctx->ctrl_handler);
+	/* store picture queue for regs gen */
+	store_param.data_type = vdpu_h264_dec_priv_data_type_ref_queue;
+	store_param.param = &ctx->ref_addr_pair;
+	ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				  send_cmd,
+				  &ctx->vpu_ctx,
+				  VPU_API_STORE_CODEC_PARAM,
+				  &store_param, NULL);
+	if (IS_ERR(ERR_PTR(ret))) {
+		vpu_err("store picture queue failed\n");
+		return ret;
+	}
 
-	return 0;
+	ret = v4l2_ctrl_handler_setup(&ctx->ctrl_handler);
+
+	return ret;
 }
 
-static int rk3288_vpu_stop_streaming(struct vb2_queue *q)
+static void rk3288_vpu_stop_streaming(struct vb2_queue *q)
 {
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
@@ -933,7 +951,6 @@ static int rk3288_vpu_stop_streaming(struct vb2_queue *q)
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		;
 	}
-	return 0;
 }
 
 static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
@@ -942,6 +959,7 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 	struct rk3288_vpu_buf *vpu_buf;
+	int ret = 0;
 
 	/*vpu_debug_enter(); */
 
@@ -950,12 +968,26 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		struct rk3288_vpu_buf *dst_buf;
 		struct vpu_api_store_param store_param;
 		struct rk_vpu_addr_pair ap;
+		struct vpu_api_gen_regs gen_regs;
+
+		/* wait for output buffer ready event */
+		tsem_timed_down(&ctx->dst_queue_sem, 1000);
+
+		if (!list_empty(&ctx->dst_queue)) {
+			dst_buf = list_entry(ctx->dst_queue.next,
+					     struct rk3288_vpu_buf, list);
+			list_del_init(&dst_buf->list);
+			ctx->dst_queue_cnt--;
+		} else {
+			vpu_err("empty destination buffer queue\n");
+			return;
+		}
 
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 
-		ap.phy_addr = vb2_dma_contig_plane_dma_addr(vb, 0);
-		ap.vir_addr = vb2_plane_vaddr(vb, 0);
+		ap.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
+		ap.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
 
 		store_param.mode = ctx->codec_mode;
 		store_param.data_type = vdpu_h264_dec_priv_data_type_strm;
@@ -968,37 +1000,31 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 				    &store_param,
 				    NULL);
 
-		dec_in.out_info.inbuf_index = vb->v4l2_buf.index;
-		dec_in.out_info.time_id = vpu_buf->b->v4l2_buf.timestamp;
-
-		/* TODO, wait for output buffer ready event */
-		tsem_timed_down(&ctx->dst_queue_sem, 1000);
-
-		if (!list_empty(&ctx->dst_queue)) {
-			dst_buf = list_entry(ctx->dst_queue.next, struct rk3288_vpu_buf, list);
-			list_del_init(&dst_buf->list);
-			ctx->dst_queue_cnt--;
-		} else {
-			vpu_err("empty destination buffer queue\n");
-			return;
-		}
-		dec_in.out_info.outbuf_index = dst_buf->b->v4l2_buf.index;
-
-		store_param.data_type = vdpu_h264_dec_priv_data_type_pic_queue;
-		store_param.param = ctx->addr_pair;
+		store_param.data_type = vdpu_h264_dec_priv_data_type_recon_pic;
+		store_param.param = (void*)&dst_buf->b->v4l2_buf.index;
 		rk3288_vpu_srv_call(dev->vpu_ops_impl,
 				    send_cmd,
 				    &ctx->vpu_ctx,
 				    VPU_API_STORE_CODEC_PARAM,
 				    &store_param, NULL);
 
-		rk3288_vpu_srv_call(dev->vpu_ops_impl,
-				    send_cmd,
-				    &ctx->vpu_ctx,
-				    VPU_API_GET_REGS,
-				    NULL, &dec_in.regs);
+		gen_regs.hdr = &vpu_buf->hdr;
+		gen_regs.hnd = &vpu_buf->hnd;
 
-		rk3288_vpu_srv_call(dev->vpu_ops_impl, send_work, &ctx->vpu_ctx, &dec_in);
+		ret = rk3288_vpu_srv_call(dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_GEN_REGS,
+					  &gen_regs, NULL);
+		if (IS_ERR(ERR_PTR(ret)))
+			vpu_err("generate registers failed\n");
+
+		dec_in.extra_info.inbuf_index = vb->v4l2_buf.index;
+		dec_in.extra_info.time_id = vpu_buf->b->v4l2_buf.timestamp;
+		dec_in.extra_info.outbuf_index = dst_buf->b->v4l2_buf.index;
+		dec_in.hnd = vpu_buf->hnd;
+		rk3288_vpu_srv_call(dev->vpu_ops_impl, send_work,
+				    &ctx->vpu_ctx, &dec_in);
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		vpu_buf = &ctx->dst_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;

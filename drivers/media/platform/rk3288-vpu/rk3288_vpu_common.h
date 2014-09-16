@@ -1,16 +1,12 @@
 /*
- * Samsung S5P Multi Format Codec v 5.0
- *
- * This file contains definitions of enums and structs used by the codec
- * driver.
- *
- * Copyright (C) 2011 Samsung Electronics Co., Ltd.
- * Kamil Debski, <k.debski@samsung.com>
+ **
+ * Copyright (c) 2014 RockChip Electronics Co., Ltd.
+ * Alpha Lin, <Alpha.Lin@Rock-Chips.com>
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by the
- * Free Software Foundation; either version 2 of the
- * License, or (at your option) any later version
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
  */
 
 #ifndef rk3288_VPU_COMMON_H_
@@ -25,6 +21,7 @@
 
 #include "vpu/common/vpu_global.h"
 #include "vpu/common/tsemaphore.h"
+#include "reg_gen/rk_reg_gen_wrapper.h"
 
 /* Offset base used to differentiate between CAPTURE and OUTPUT
 *  while mmaping */
@@ -54,7 +51,8 @@ struct rk3288_vpu_buf {
 	struct vb2_buffer *b;
 
 	int flags;
-	void *priv;
+	vpu_ctx_hnd hnd;
+	struct rk_vdpu_hw_ctx_hdr hdr;
 };
 
 struct rk3288_vpu_dev {
@@ -103,7 +101,7 @@ struct rk3288_vpu_ctx {
 	int src_bufs_cnt;
 	struct rk3288_vpu_buf dst_bufs[VPU_MAX_BUFFERS];
 	int dst_bufs_cnt;
-	struct rk_vpu_addr_pair addr_pair[VPU_MAX_BUFFERS];
+	struct rk_vpu_addr_pair ref_addr_pair[VPU_MAX_BUFFERS];
 
 	size_t dec_src_buf_size;
 

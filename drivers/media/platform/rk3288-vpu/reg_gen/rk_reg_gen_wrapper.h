@@ -48,7 +48,7 @@ union rk_v4l2_para_set {
 /*
  * get hardware context buffer length and hardware type
  */
-int32_t rk_vpu_get_hw_ctx_hdr(struct rk_vdpu_hw_ctx_hdr *hdr, enum vpu_codec_mode type);
+int32_t rk_vpu_get_hw_ctx_hdr(struct rk_vdpu_hw_ctx_hdr *hdr, enum vpu_codec_mode type, int32_t reg_len);
 
 /*
  * create contex handle by initial parameter set and header information

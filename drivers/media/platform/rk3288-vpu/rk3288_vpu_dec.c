@@ -885,7 +885,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->src_bufs[i].b = vb;
-		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode);
+		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode, 60 * 4);
 		ctx->src_bufs[i].hnd =
 			kzalloc(ctx->src_bufs[i].hdr.len, GFP_KERNEL);
 

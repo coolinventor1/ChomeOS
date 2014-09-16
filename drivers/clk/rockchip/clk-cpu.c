@@ -137,15 +137,17 @@ static int rockchip_cpuclk_pre_rate_change(struct rockchip_cpuclk *cpuclk,
 
 		pr_debug("%s: setting div %lu as alt-rate %lu > old-rate %lu\n",
 			 __func__, alt_div, alt_prate, ndata->old_rate);
-		writel_relaxed(HIWORD_UPDATE(alt_div,
-					     reg_data->div_core_mask,
-					     reg_data->div_core_shift),
-			      cpuclk->reg_base + reg_data->core_reg);
+		writel(HIWORD_UPDATE((alt_div << reg_data->div_core_shift) |
+				     (1 << reg_data->mux_core_shift),
+				     (reg_data->div_core_mask <<
+				      reg_data->div_core_shift) |
+				     (1 << reg_data->mux_core_shift), 0),
+		       cpuclk->reg_base + reg_data->core_reg);
+	} else {
+		/* select alternate parent */
+		writel(HIWORD_UPDATE(1, 1, reg_data->mux_core_shift),
+			cpuclk->reg_base + reg_data->core_reg);
 	}
-
-	/* select alternate parent */
-	writel(HIWORD_UPDATE(1, 1, reg_data->mux_core_shift),
-	       cpuclk->reg_base + reg_data->core_reg);
 
 	/* alternate parent is active now. set the dividers */
 	for (i = 0; i < ARRAY_SIZE(rate->divs); i++) {
@@ -171,12 +173,10 @@ static int rockchip_cpuclk_post_rate_change(struct rockchip_cpuclk *cpuclk,
 	spin_lock(cpuclk->lock);
 
 	/* post-rate change event, re-mux back to primary parent */
-	writel(HIWORD_UPDATE(0, 1, reg_data->mux_core_shift),
-	       cpuclk->reg_base + reg_data->core_reg);
-
-	/* remove any core dividers */
-	writel(HIWORD_UPDATE(0, reg_data->div_core_mask,
-			     reg_data->div_core_shift),
+	writel(HIWORD_UPDATE(0,
+			     (reg_data->div_core_mask <<
+			      reg_data->div_core_shift) |
+			     (1 << reg_data->mux_core_shift), 0),
 	       cpuclk->reg_base + reg_data->core_reg);
 
 	spin_unlock(cpuclk->lock);
@@ -241,6 +241,8 @@ struct clk *rockchip_clk_register_cpuclk(const char *name,
 
 	/* disallow automatic parent changes by ccf */
 	init.flags |= CLK_SET_RATE_NO_REPARENT;
+
+	init.flags |= CLK_GET_RATE_NOCACHE;
 
 	cpuclk->reg_base = reg_base;
 	cpuclk->lock = lock;

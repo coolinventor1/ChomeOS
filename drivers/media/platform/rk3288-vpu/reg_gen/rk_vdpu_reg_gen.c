@@ -727,12 +727,18 @@ const enum HWIF_VDPU_E regs_pic_num[16] = {
 	HWIF_REFER15_NBR
 };
 
-int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
-				struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
-				struct rk_vpu_info_slice   *slice,
-				struct rk_vpu_info_scaling *scaling,
-				struct rk_vdpu_regs *regs)
+int32_t rk_vpu_h264d_reg_gen(struct rk_vdpu_h264d_hw_ctx *ctx)
 {
+	// input
+	struct rk_vpu_info_sps *sps = ctx->sps;
+	struct rk_vpu_info_pps *pps = ctx->pps;
+	struct rk_vpu_info_dpb *dpb = ctx->dpb;
+	struct rk_vpu_info_mem *mem = ctx->mem;
+	struct rk_vpu_info_slice *slice = ctx->slice;
+	struct rk_vpu_info_scaling *scaling = ctx->scaling;
+	// output
+	struct rk_vdpu_regs *regs = ctx->regs;
+
 	uint32_t i;
 	uint32_t need_mvs	= 0;
 	uint32_t mono_chrome	= 0;
@@ -770,7 +776,7 @@ int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps
 	rk_vdpu_regs_write(regs, HWIF_DEC_AXI_WR_ID,		0xff);
 
 	/* global define */
-	rk_vdpu_regs_write(regs, HWIF_DEC_MODE,		MODE_H264);
+	rk_vdpu_regs_write(regs, HWIF_DEC_MODE,			MODE_H264);
 	rk_vdpu_regs_write(regs, HWIF_PRED_BC_TAP_0_0,		1);
 	rk_vdpu_regs_write(regs, HWIF_PRED_BC_TAP_0_1,		(uint32_t) (-5));
 	rk_vdpu_regs_write(regs, HWIF_PRED_BC_TAP_0_2,		20);
@@ -808,21 +814,18 @@ int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps
 
 	if (pps->scaling_matrix_present_flag) {
 		// copy scaling matrix table to the end of cabac table
-#if 0
 		uint32_t i, j, tmp;
 		uint32_t *p;
 
-		u8*scalingList = pps->scaling_list;
+		uint8_t* scalingList = (uint8_t*)scaling;
 
-		#define CABAC_INIT_BUFFER_SIZE 3680/* bytes */
-		#define SCALING_LIST_SIZE	   6*16+2*64
-		#define POC_BUFFER_SIZE 	   34*4
+		#define CABAC_INIT_BUFFER_SIZE		3680/* bytes */
+		#define SCALING_LIST_SIZE		6*16+2*64
+		#define POC_BUFFER_SIZE			34*4
 
-		p = (uint32_t *) ((u8 *)mem->cabac_tab_addr + CABAC_INIT_BUFFER_SIZE + POC_BUFFER_SIZE);
-		for(i = 0; i < 6; i++)
-		{
-			for(j = 0; j < 4; j++)
-			{
+		p = (uint32_t *) ((uint8_t *)mem->cabac_tab_addr + CABAC_INIT_BUFFER_SIZE + POC_BUFFER_SIZE);
+		for (i = 0; i < 6; i++) {
+			for(j = 0; j < 4; j++) {
 				tmp = (scalingList[i * 64 + 4 * j + 0] << 24) |
 					  (scalingList[i * 64 + 4 * j + 1] << 16) |
 					  (scalingList[i * 64 + 4 * j + 2] <<  8) |
@@ -830,10 +833,8 @@ int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps
 				*p++ = tmp;
 			}
 		}
-		for(i = 6; i < 8; i++)
-		{
-			for(j = 0; j < 16; j++)
-			{
+		for (i = 6; i < 8; i++) {
+			for(j = 0; j < 16; j++) {
 				tmp = (scalingList[i * 64 + 4 * j + 0] << 24) |
 					  (scalingList[i * 64 + 4 * j + 1] << 16) |
 					  (scalingList[i * 64 + 4 * j + 2] <<  8) |
@@ -841,7 +842,6 @@ int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps
 				*p++ = tmp;
 			}
 		}
-#endif
 	}
 
 	// init list for both P slice and B slice

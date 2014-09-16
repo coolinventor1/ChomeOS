@@ -283,3 +283,7 @@
 #define SRST_USBHOST1_CON	140
 #define SRST_USB_ADP		141
 #define SRST_ACC_EFUSE		142
+
+#define SRST_VOP1_AXI		176
+#define SRST_VOP1_AHB		177
+#define SRST_VOP1_DCLK		178

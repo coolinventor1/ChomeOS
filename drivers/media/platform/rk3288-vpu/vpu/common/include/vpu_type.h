@@ -52,6 +52,7 @@ struct vpu_dec_conf {
 	unsigned long jpege_support;	/* HW supports JPEG extensions */
 	unsigned long rv_support;	/* HW supports REAL */
 	unsigned long mvc_support;	/* HW supports H264 MVC extension */
+	int regs_len;
 };
 
 /* _hardware encoder configuration description */

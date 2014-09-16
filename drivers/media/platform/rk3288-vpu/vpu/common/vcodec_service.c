@@ -1892,6 +1892,8 @@ static void get_hw_info(struct vcodec_srv_inf *psrv)
 	if (psrv->dev_id != VCODEC_DEVICE_ID_VPU)
 		return;
 
+	dec->regs_len = psrv->hw_info->dec_reg_num * sizeof(u32);
+
 	config_reg = psrv->dec_dev.hwregs[VPU_DEC_HWCFG0];
 	asic_id = psrv->dec_dev.hwregs[0];
 

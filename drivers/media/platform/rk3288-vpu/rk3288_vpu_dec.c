@@ -844,6 +844,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 	struct vb2_queue *vq = vb->vb2_queue;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
 	unsigned int i;
+	int ret = 0;
 	vpu_debug_enter_t(vq->type);
 
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
@@ -873,6 +874,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		ctx->dst_bufs_cnt++;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		int regs_len;
 		if (IS_ERR_OR_NULL
 		    (ERR_PTR(vb2_dma_contig_plane_dma_addr(vb, 0)))) {
 			vpu_err("Plane memory not allocated\n");
@@ -885,7 +887,19 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->src_bufs[i].b = vb;
-		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode, 60 * 4);
+
+		ret = rk3288_vpu_srv_call(ctx->dev->vpu_ops_impl,
+					  send_cmd,
+					  &ctx->vpu_ctx,
+					  VPU_API_GET_REGS_LEN,
+					  NULL, &regs_len);
+		if (ret < 0) {
+			vpu_err("get registers length failed\n");
+			return -EINVAL;
+		}
+		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode,
+				      regs_len); 
+
 		ctx->src_bufs[i].hnd =
 			kzalloc(ctx->src_bufs[i].hdr.len, GFP_KERNEL);
 
@@ -969,6 +983,7 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		struct vpu_api_store_param store_param;
 		struct rk_vpu_addr_pair ap;
 		struct vpu_api_gen_regs gen_regs;
+		int strm_len;
 
 		/* wait for output buffer ready event */
 		tsem_timed_down(&ctx->dst_queue_sem, 1000);
@@ -992,6 +1007,17 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		store_param.mode = ctx->codec_mode;
 		store_param.data_type = vdpu_h264_dec_priv_data_type_strm;
 		store_param.param = &ap;
+
+		rk3288_vpu_srv_call(dev->vpu_ops_impl,
+				    send_cmd,
+				    &ctx->vpu_ctx,
+				    VPU_API_STORE_CODEC_PARAM,
+				    &store_param,
+				    NULL);
+
+		store_param.data_type = vdpu_h254_dec_priv_data_type_strm_len;
+		strm_len = vb2_get_plane_payload(vb, 0);
+		store_param.param = &strm_len;
 
 		rk3288_vpu_srv_call(dev->vpu_ops_impl,
 				    send_cmd,

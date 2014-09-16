@@ -45,7 +45,8 @@ enum VPU_API_CMD {
 	VPU_API_ENABLE_DEINTERLACE,
 	VPU_API_SET_VPUMEM_CONTEXT,
 	VPU_API_STORE_CODEC_PARAM,
-	VPU_API_GEN_REGS
+	VPU_API_GEN_REGS,
+	VPU_API_GET_REGS_LEN
 };
 
 enum VPU_WORK_DONE_TYPE {
@@ -189,6 +190,7 @@ enum vdpu_h264_dec_priv_data_type {
 	vdpu_h264_dec_priv_data_type_dec_param,
 	vdpu_h264_dec_priv_data_type_ref_queue,
 	vdpu_h264_dec_priv_data_type_strm,
+	vdpu_h254_dec_priv_data_type_strm_len,
 	vdpu_h264_dec_priv_data_type_recon_pic
 };
 
@@ -220,6 +222,7 @@ struct vpu_ops {
 	int (*deinit)(struct rk_vcodec_ctx *ctx);
 };
 
+int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size);
 struct vpu_ops *rk_vpu_get_ops(void);
 
 #endif /*_VPU_GLOBAL_*/

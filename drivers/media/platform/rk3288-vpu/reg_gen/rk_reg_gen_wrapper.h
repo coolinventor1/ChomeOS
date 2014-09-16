@@ -26,6 +26,7 @@ struct rk_v4l2_h264d_para {
 	// resource information
 	struct rk_vpu_addr_pair*			refers;
 	struct rk_vpu_addr_pair				strm;
+	int32_t						strm_len;
 	int32_t						recon_idx;
 };
 

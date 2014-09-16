@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a76bcf_c0c3c0d2",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-09-16T02:25:53Z",
+      "side": 1,
+      "message": "tab is off somehow.",
+      "revId": "6258d2e3df43c9ef5a796954d5073a75fa652e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0a76bcf_60abcc0c",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-09-16T02:25:53Z",
+      "side": 1,
+      "message": "change this to 48000000\n\nThis will make the other patch redundant.",
+      "revId": "6258d2e3df43c9ef5a796954d5073a75fa652e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

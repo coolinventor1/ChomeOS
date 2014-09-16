@@ -7,12 +7,20 @@
 #include "vpu_global.h"
 #include "include/vpu_type.h"
 #include "vcodec_service.h"
-#include "include/vpu.h"
+//#include "include/vpu.h"
 #include "../../reg_gen/rk_vdpu_regs.h"
 #include "../../reg_gen/rk_reg_gen_wrapper.h"
 
+struct rk_video_work {
+	struct work_struct my_work;
+
+	struct rk_vcodec_ctx *ictx;
+	void *priv;
+	void *param; /* @param prototype according to VPU_WORK_TYPE */
+};
+
 /** vpu registers api */
-int vpu_client_init(enum VPU_CLIENT_TYPE type)
+static int vpu_client_init(enum VPU_CLIENT_TYPE type)
 {
 	int session = vcodec_create_session();
 
@@ -22,12 +30,12 @@ int vpu_client_init(enum VPU_CLIENT_TYPE type)
 	return session;
 }
 
-int vpu_client_release(int socket)
+static int vpu_client_release(int socket)
 {
 	return vcodec_reclaim_session(socket);
 }
 
-int vpu_client_send_reg(int socket, uint32_t *regs, uint32_t nregs)
+static int vpu_client_send_reg(int socket, uint32_t *regs, uint32_t nregs)
 {
 	struct vpu_req req;
 
@@ -38,7 +46,7 @@ int vpu_client_send_reg(int socket, uint32_t *regs, uint32_t nregs)
 	return vcodec_set_reg(&req, socket);
 }
 
-int vpu_client_wait_result(int socket, uint32_t *regs, uint32_t nregs,
+static int vpu_client_wait_result(int socket, uint32_t *regs, uint32_t nregs,
 			      enum VPU_CMD_TYPE *cmd, int32_t *len)
 {
 	struct vpu_req req;
@@ -59,7 +67,7 @@ int vpu_client_wait_result(int socket, uint32_t *regs, uint32_t nregs,
 	return ret;
 }
 
-int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
+static int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
 {
 	struct vpu_req req;
 
@@ -69,7 +77,7 @@ int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
 	return vcodec_get_hwcfg(&req, socket);
 }
 
-int vpu_client_get_iommu_status()
+static int vpu_client_get_iommu_status(void)
 {
 	return 0;
 }
@@ -86,7 +94,6 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 		{
 			struct vpu_work_decode *dec_in
 			    = (struct vpu_work_decode *)my_work->param;
-			struct rk_vdpu_regs *regs = (struct rk_vdpu_regs *)&dec_in->regs;
 			struct rk_vcodec_ctx *vpu_ctx
 			    = (struct rk_vcodec_ctx *)my_work->ictx;
 
@@ -94,14 +101,16 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 			int len;
 			int32_t ret;
 
+			struct rk_vdpu_regs *regs = rk_vpu_hnd_get_regs(dec_in->hnd);
+
 			vpu_client_send_reg(vpu_ctx->session_id, regs->regs_base, regs->regs_size);
 			ret = vpu_client_wait_result(vpu_ctx->session_id,
 						     regs->regs_base, regs->regs_size,
 						     &cmd_type, &len);
 
-			dec_in->out_info.priv = vpu_ctx;
+			dec_in->extra_info.priv = vpu_ctx;
 
-			vpu_ctx->work_done(VPU_WORK_DONE_TYPE_REGS, &dec_in->out_info);
+			vpu_ctx->work_done(VPU_WORK_DONE_TYPE_REGS, &dec_in->extra_info);
 
 			kfree(dec_in);
 		}
@@ -121,7 +130,21 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 	kfree(my_work);
 }
 
-static int32_t vpu_init_work(enum vpu_codec_mode mode,
+static int vdpu_h264d_para_offset_tbl[16] = {
+	offsetof(struct rk_v4l2_h264d_para, sps),
+	offsetof(struct rk_v4l2_h264d_para, pps),
+	offsetof(struct rk_v4l2_h264d_para, scaling),
+	offsetof(struct rk_v4l2_h264d_para, wpf),
+	offsetof(struct rk_v4l2_h264d_para, wpt),
+	offsetof(struct rk_v4l2_h264d_para, slice),
+	offsetof(struct rk_v4l2_h264d_para, dpb),
+	offsetof(struct rk_v4l2_h264d_para, refers),
+	offsetof(struct rk_v4l2_h264d_para, strm),
+	offsetof(struct rk_v4l2_h264d_para, recon_idx),
+	sizeof(struct rk_v4l2_h264d_para)
+};
+
+static RK_S32 vpu_init_work(enum vpu_codec_mode mode,
 	struct rk_vcodec_ctx *vpu_ctx, void *param)
 {
 	enum VPU_CLIENT_TYPE client_type;
@@ -142,23 +165,19 @@ static int32_t vpu_init_work(enum vpu_codec_mode mode,
 	switch (mode) {
 	case RK_VPU_CODEC_H264D:
 		{
-			struct rk_v4l2_para_set *param_set;
-			vpu_ctx->codec_priv =
-				kzalloc(sizeof(struct rk_v4l2_para_set),
+			struct rk_v4l2_h264d_para *para =
+				kzalloc(sizeof(struct rk_v4l2_h264d_para),
 					GFP_KERNEL);
-			param_set =
-				(struct rk_v4l2_para_set *)vpu_ctx->codec_priv;
-			param_set->regs = kzalloc(sizeof(struct rk_vdpu_regs),
-						  GFP_KERNEL);
-			param_set->regs->regs_size = 60 * sizeof(u32);
-			param_set->regs->regs_base =
-				kzalloc(param_set->regs->regs_size,
-					GFP_KERNEL);
+			if (para)
+				vpu_ctx->codec_priv = para;
+			else
+				goto fail;
 		}
 		break;
 	default:
 		;
 	}
+
 	vpu_ctx->type = mode;
 	vpu_ctx->init = true;
 	vpu_ctx->session_id = vpu_client_init(client_type);
@@ -169,21 +188,9 @@ static int32_t vpu_init_work(enum vpu_codec_mode mode,
 	}
 
 	return 0;
+fail:
+	return -ENOMEM;
 }
-
-static int vdpu_h264_dec_priv_offset_tbl[16] = {
-	offsetof(struct rk_v4l2_para_set, sps),
-	offsetof(struct rk_v4l2_para_set, pps),
-	offsetof(struct rk_v4l2_para_set, scaling),
-	offsetof(struct rk_v4l2_para_set, wpf),
-	offsetof(struct rk_v4l2_para_set, wpt),
-	offsetof(struct rk_v4l2_para_set, slice),
-	offsetof(struct rk_v4l2_para_set, dpb),
-	offsetof(struct rk_v4l2_para_set, regs),
-	offsetof(struct rk_v4l2_para_set, pic_queue),
-	offsetof(struct rk_v4l2_para_set, strm),
-	sizeof(struct rk_v4l2_para_set)
-};
 
 #define ELEM_LEN(idx, tbl)		(tbl[idx + 1] - tbl[idx])
 
@@ -194,7 +201,7 @@ static void vpu_store_codec_param(struct rk_vcodec_ctx *ctx, struct vpu_api_stor
 
 	switch (param->mode) {
 	case RK_VPU_CODEC_H264D:
-		offset_tbl = vdpu_h264_dec_priv_offset_tbl;
+		offset_tbl = vdpu_h264d_para_offset_tbl;
 		break;
 	default:
 		;
@@ -207,28 +214,25 @@ static void vpu_store_codec_param(struct rk_vcodec_ctx *ctx, struct vpu_api_stor
 static int32_t vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 			   void *param_in, void *param_out)
 {
+	int ret = 0;
+
 	switch ((int)ctx->type) {
 	case VPU_API_STORE_CODEC_PARAM:
 		vpu_store_codec_param(ctx, param_in);
 		break;
-	case VPU_API_GET_REGS:
+	case VPU_API_GEN_REGS:
 		{
-			struct rk_v4l2_para_set *param_set_in;
-			struct rk_v4l2_para_set *param_set_out;
-			rk_v4l2_set_h264d_ctx(ctx->codec_priv);
-
-			param_set_in = (struct rk_v4l2_para_set *)ctx->codec_priv;
-			param_set_out = (struct rk_v4l2_para_set *)param_out;
-			memcpy(param_set_out, param_set_in->regs, sizeof(struct rk_vdpu_regs));
-			memcpy(param_set_out->regs->regs_base,
-			       param_set_in->regs->regs_base,
-			       param_set_in->regs->regs_size);
+			struct vpu_api_gen_regs *gen_regs =
+				(struct vpu_api_gen_regs *)param_in;
+			ret = rk_vpu_create_hw_ctx_hnd(*gen_regs->hnd, gen_regs->hdr,
+						       ctx->codec_priv);
 		}
 		break;
 	default:
 		;
 	}
-	return 0;
+
+	return ret;
 }
 
 static int32_t vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
@@ -254,7 +258,8 @@ static int32_t vpu_send_work(struct rk_vcodec_ctx *vpu_ctx, void *param)
 				      GFP_KERNEL);
 
 			if (input)
-				memcpy(input, param, sizeof(struct vpu_work_decode));
+				memcpy(input, param,
+				       sizeof(struct vpu_work_decode));
 			work->param = input;
 		}
 		break;
@@ -292,11 +297,8 @@ static int32_t vpu_deinit_work(struct rk_vcodec_ctx *ctx)
 	}
 
 	kfree(ctx->codec_priv);
-
 	destroy_workqueue(ctx->vpu_wq);
-
-	vcodec_reclaim_session(ctx->session_id);
-
+	vpu_client_release(ctx->session_id);
 	return 0;
 }
 

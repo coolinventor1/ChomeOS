@@ -44,10 +44,8 @@ enum VPU_API_CMD {
 	VPU_API_ENC_SETIDRFRAME,
 	VPU_API_ENABLE_DEINTERLACE,
 	VPU_API_SET_VPUMEM_CONTEXT,
-	VPU_API_USE_PRESENT_TIME_ORDER,
-	VPU_API_DEC_PARSE_HDR,
 	VPU_API_STORE_CODEC_PARAM,
-	VPU_API_GET_REGS
+	VPU_API_GEN_REGS
 };
 
 enum VPU_WORK_DONE_TYPE {
@@ -94,6 +92,7 @@ struct rk_video_io {
 
 struct vpu_init_work_param_decoder {
 	void *priv;
+	int src_bufs_cnt;
 	struct rk_vcodec_ctx *vpu_ctx;	/* out */
 };
 
@@ -116,6 +115,11 @@ struct vpu_api_dec_parse_hdr_out {
 	int width;
 	int height;
 	int dpb_size;
+};
+
+struct vpu_api_gen_regs {
+	void **hnd;
+	struct rk_vdpu_hw_ctx_hdr *hdr;
 };
 
 enum vpu_codec_mode {
@@ -160,16 +164,14 @@ struct vpu_work_done_regs {
 	void *priv;
 };
 
-#if 0
 /** prototype for operation send_work */
 struct vpu_work_decode {
 	/*struct rk_video_io input;*/
-	struct vpu_work_done_regs out_info;
-	struct rk_vdpu_regs regs;
-
-	void *priv_in;
+	struct vpu_work_done_regs extra_info;
+	void *hnd;
 };
 
+#if 0
 struct vpu_work_encode {
 	struct rk_video_io planes[3];
 	enum RK_VIDEO_IO_TYPE type;
@@ -185,9 +187,9 @@ enum vdpu_h264_dec_priv_data_type {
 	vdpu_h264_dec_priv_data_type_pred_wt_tbl,
 	vdpu_h264_dec_priv_data_type_slice_param,
 	vdpu_h264_dec_priv_data_type_dec_param,
-	vdpu_h264_dec_priv_data_type_regs,
-	vdpu_h264_dec_priv_data_type_pic_queue,
-	vdpu_h264_dec_priv_data_type_strm
+	vdpu_h264_dec_priv_data_type_ref_queue,
+	vdpu_h264_dec_priv_data_type_strm,
+	vdpu_h264_dec_priv_data_type_recon_pic
 };
 
 struct rk_vcodec_ctx {
@@ -197,7 +199,6 @@ struct rk_vcodec_ctx {
 	uint32_t session_id;
 	void *codec_priv;
 	enum vpu_codec_mode type;
-	/*struct RkVdpuRegs regs[2];*/
 };
 
 struct vpu_ops {
@@ -210,7 +211,7 @@ struct vpu_ops {
 	int (*send_cmd)(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 			   void *param_in, void *param_out);
 
-	/** @param prototype can be looked up according to @type
+	/** @param prototype can be looked up according to @ctx->mode
 	 */
 	int (*send_work)(struct rk_vcodec_ctx *ctx, void *param);
 

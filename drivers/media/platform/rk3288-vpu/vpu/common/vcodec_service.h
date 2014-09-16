@@ -21,7 +21,7 @@
 
 #include <linux/ioctl.h>	/* needed for the _IOW etc stuff used later */
 
-#include "include/vpu.h"
+//#include "include/vpu.h"
 #include "include/vpu_type.h"
 
 /*

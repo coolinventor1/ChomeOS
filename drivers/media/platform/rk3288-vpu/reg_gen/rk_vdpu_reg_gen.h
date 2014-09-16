@@ -33,8 +33,8 @@ struct rk_vpu_info_pps {
 };
 
 struct rk_vpu_info_scaling {
-	uint8_t 	scaling_list_4x4[6][16];	// 8 * 64
-	uint8_t 	scaling_list_8x8[6][64];	// 8 * 64
+	uint8_t		scaling_list_4x4[6][16];	// 6 * 16
+	uint8_t		scaling_list_8x8[6][64];	// 6 * 64
 };
 
 // field type
@@ -91,10 +91,24 @@ struct rk_vpu_info_mem {
 	uint32_t		*cabac_tab_addr;
 };
 
-int32_t rk_vpu_h264d_reg_gen(struct rk_vpu_info_sps *sps, struct rk_vpu_info_pps *pps,
-				struct rk_vpu_info_dpb *dpb, struct rk_vpu_info_mem *mem,
-				struct rk_vpu_info_slice   *slice,
-				struct rk_vpu_info_scaling *scaling,
-				struct rk_vdpu_regs *regs);
+/*
+ * regs : register file descriptor information
+ * pocs : picture order counter
+ * scale: scaling list table
+ */
+struct rk_vdpu_h264d_hw_ctx {
+	// intermedia struct
+	struct rk_vpu_info_sps*			sps;
+	struct rk_vpu_info_pps*			pps;
+	struct rk_vpu_info_scaling*		scaling;
+	struct rk_vpu_info_slice*		slice;
+	struct rk_vpu_info_dpb*			dpb;
+	struct rk_vpu_info_mem*			mem;
+
+	// output to vpu session
+	struct rk_vdpu_regs*			regs;
+};
+
+int32_t rk_vpu_h264d_reg_gen(struct rk_vdpu_h264d_hw_ctx *ctx);
 
 #endif /* _RK_VPU_REG_GEN_H_ */

@@ -67,7 +67,7 @@ static int vpu_client_wait_result(int socket, uint32_t *regs, uint32_t nregs,
 	return ret;
 }
 
-static int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
+int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size)
 {
 	struct vpu_req req;
 
@@ -140,6 +140,7 @@ static int vdpu_h264d_para_offset_tbl[16] = {
 	offsetof(struct rk_v4l2_h264d_para, dpb),
 	offsetof(struct rk_v4l2_h264d_para, refers),
 	offsetof(struct rk_v4l2_h264d_para, strm),
+	offsetof(struct rk_v4l2_h264d_para, strm_len),
 	offsetof(struct rk_v4l2_h264d_para, recon_idx),
 	sizeof(struct rk_v4l2_h264d_para)
 };
@@ -226,6 +227,13 @@ static int32_t vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 				(struct vpu_api_gen_regs *)param_in;
 			ret = rk_vpu_create_hw_ctx_hnd(*gen_regs->hnd, gen_regs->hdr,
 						       ctx->codec_priv);
+		}
+		break;
+	case VPU_API_GET_REGS_LEN:
+		{
+			struct vpu_dec_conf dec_conf;
+			ret = vpu_client_get_hw_cfg(ctx->session_id, &dec_conf, sizeof(struct vpu_dec_conf));
+			*(int*)param_out = dec_conf.regs_len;
 		}
 		break;
 	default:

@@ -44,5 +44,6 @@ void vcodec_set_client_type(int type, int work_session);
 int vcodec_set_reg(struct vpu_req *req, int work_session);
 int vcodec_get_reg(struct vpu_req *req, int work_session);
 int vcodec_get_hwcfg(struct vpu_req *req, int work_session);
+int vcodec_hw_probe(struct platform_device *pdev);
 
 #endif

@@ -232,7 +232,7 @@ static int32_t vpu_send_cmd(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
 	case VPU_API_GET_REGS_LEN:
 		{
 			struct vpu_dec_conf dec_conf;
-			ret = vpu_client_get_hw_cfg(ctx->session_id, &dec_conf, sizeof(struct vpu_dec_conf));
+			ret = vpu_client_get_hw_cfg(ctx->session_id, (uint32_t *)&dec_conf, sizeof(struct vpu_dec_conf));
 			*(int*)param_out = dec_conf.regs_len;
 		}
 		break;

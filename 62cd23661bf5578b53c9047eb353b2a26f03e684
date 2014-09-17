@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "90c0ef69_ce5875bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T16:11:46Z",
+      "side": 1,
+      "message": "If the tag isn\u0027t landed in mainline Linux it doesn\u0027t really belong here (even if it was posted to the mailing list).",
+      "revId": "62cd23661bf5578b53c9047eb353b2a26f03e684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70137bdc_2fc4ad75",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0fe8bbb_0ba7a12f",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T19:57:05Z",
+      "side": 1,
+      "message": "I _think_ things won\u0027t work unless you revert \u003chttps://chromium-review.googlesource.com/217076\u003e.  ...but maybe you get lucky and probe first?\n\nIn any case, you should put a revert of that CL before this one.  After your thermal driver looks good we\u0027ll have to add \"reboot\" ability to the thermal driver.",
+      "revId": "14cf35cd170d0fbec9430203b7df0cba852abf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

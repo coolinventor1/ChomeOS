@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10479fed_c42652a6",
+        "filename": "arch/arm/configs/chromiumos-ipq806x.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-17T23:50:18Z",
+      "side": 1,
+      "message": "Hrm... this should be a separate \"FIXUP: arm: configs\" patch.",
+      "revId": "0b5035cb40c8377f476f50fe09cf5458da10d08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

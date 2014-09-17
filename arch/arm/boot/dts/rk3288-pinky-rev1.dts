@@ -67,6 +67,17 @@
 		pwms = <&pwm0 0 1000000 0>;
 	};
 
+	vdd_logic: pwm_regulator {
+                compatible = "rockchip,rk3288-pwm-regulator";
+                pwms = <&pwm1 0 1000000 0>;
+
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <950000>;
+		regulator-max-microvolt = <1400000>;
+		regulator-name = "vdd_logic";
+        };
+
 	gpio-keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
@@ -465,6 +476,10 @@
 };
 
 &pwm0 {
+	status = "okay";
+};
+
+&pwm1 {
 	status = "okay";
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "503d974b_80ab560b",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:43:52Z",
+      "side": 1,
+      "message": "Sorry, one nit here: Create an inline static stub in an #else of the ifdef above instead, then you can always call debug_init() without ifdef here.",
+      "revId": "88955d757cdfdc662f53b8021a9bdf2e0bc859c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

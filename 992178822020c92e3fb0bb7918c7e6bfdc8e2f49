@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0ca538f_4707be3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:18:39Z",
+      "side": 1,
+      "message": "Please get in the habit of tracking work like this in bugs.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0ca538f_2704c234",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:18:39Z",
+      "side": 1,
+      "message": "Is there something we can do to automate testing of this feature, maybe create some (fake) drivers to exercise this?",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7038db5c_01274ad5",
+        "filename": "drivers/base/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:18:39Z",
+      "side": 1,
+      "message": "This isn\u0027t needed for this CL, but it\u0027d be really convenient to control these through a bootarg instead of needing to build with CONFIG_DEBUG. I.e. similar to debug_initcall bootargs.",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "503d974b_80291675",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:18:39Z",
+      "side": 1,
+      "message": "Do you need to do it this heavy-weight? This will synchronize _all_ calls currently going on. Can you have a cookie per driver?",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

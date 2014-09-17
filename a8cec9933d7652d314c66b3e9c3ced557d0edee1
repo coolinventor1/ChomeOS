@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0fe8bbb_7f0daf5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T20:01:20Z",
+      "side": 1,
+      "message": "nit: no period at the end.",
+      "revId": "a8cec9933d7652d314c66b3e9c3ced557d0edee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f893d3_03fe6e77",
+        "filename": "chromeos/config/armel/chromiumos-arm.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T20:01:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t match what you said in the commit message.\n\nThermal should be _enabled_ here.",
+      "revId": "a8cec9933d7652d314c66b3e9c3ced557d0edee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

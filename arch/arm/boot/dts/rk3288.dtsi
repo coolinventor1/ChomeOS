@@ -543,11 +543,16 @@
 		/*clocks = <&cru ACLK_VDPU>, <&cru HCLK_VDPU>;
 		clock-names = "aclk_vcodec", "hclk_vcodec";*/
 		name = "vpu_service";
-		status = "okay";
+		status = "disabled";
 	};
 
 	vpu-v4l2 {
 		compatible = "rockchip,vpu-v4l2";
+		reg = <0xff9a0000 0x800>;
+		interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "irq_enc", "irq_dec";
+		/*clocks = <&cru ACLK_VDPU>, <&cru HCLK_VDPU>;
+		clock-names = "aclk_vcodec", "hclk_vcodec";*/
 		status = "okay";
 	};
 

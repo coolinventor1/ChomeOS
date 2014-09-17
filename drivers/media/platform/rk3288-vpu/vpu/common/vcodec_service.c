@@ -1589,10 +1589,7 @@ static void simulate_start(struct vcodec_srv_inf *pservice)
 }
 #endif
 
-#if defined(CONFIG_ION_ROCKCHIP)
-extern struct ion_client *rockchip_ion_client_create(const char *name);
-#endif
-static int vcodec_probe(struct platform_device *pdev)
+int vcodec_hw_probe(struct platform_device *pdev)
 {
 	int ret = 0;
 	struct resource *res = NULL;
@@ -1611,15 +1608,18 @@ static int vcodec_probe(struct platform_device *pdev)
 	of_property_read_string(np, "name", (const char **)&prop);
 	dev_set_name(dev, prop);
 
+	psrv->dev_id = VCODEC_DEVICE_ID_VPU;
+
+#if 0
 	if (strcmp(dev_name(dev), "hevc_service") == 0) {
 		psrv->dev_id = VCODEC_DEVICE_ID_HEVC;
 	} else if (strcmp(dev_name(dev), "vpu_service") == 0) {
 		psrv->dev_id = VCODEC_DEVICE_ID_VPU;
 	} else {
-		dev_err(dev, "_unknown device %s to probe\n", dev_name(dev));
+		dev_err(dev, "unknown device %s to probe\n", dev_name(dev));
 		return -1;
 	}
-
+#endif
 	/*wake_lock_init(&psrv->wake_lock, WAKE_LOCK_SUSPEND, "vpu");*/
 	INIT_LIST_HEAD(&psrv->waiting);
 	INIT_LIST_HEAD(&psrv->running);
@@ -1721,6 +1721,45 @@ static int vcodec_probe(struct platform_device *pdev)
 	atomic_set(&psrv->enc_dev.irq_count_codec, 0);
 	atomic_set(&psrv->enc_dev.irq_count_pp, 0);
 
+	/*platform_set_drvdata(pdev, psrv);*/
+	g_vpu_service = psrv;
+
+	vcodec_service_power_off(psrv);
+
+	return 0;
+err:
+	vcodec_service_power_off(psrv);
+	vcodec_put_clk(psrv);
+	/*wake_lock_destroy(&psrv->wake_lock);*/
+
+	if (res)
+		devm_release_mem_region(&pdev->dev, res->start,
+					resource_size(res));
+
+	if (psrv->irq_enc > 0)
+		free_irq(psrv->irq_enc, (void *)psrv);
+
+	if (psrv->irq_dec > 0)
+		free_irq(psrv->irq_dec, (void *)psrv);
+
+	return -1;
+}
+
+#if defined(CONFIG_ION_ROCKCHIP)
+extern struct ion_client *rockchip_ion_client_create(const char *name);
+#endif
+int vcodec_probe(struct platform_device *pdev)
+{
+	int ret = 0;
+	struct vcodec_srv_inf *psrv = NULL;
+	struct device *dev;
+	
+	if (0 > vcodec_hw_probe(pdev))
+		goto err;
+
+	psrv = &g_vpu_service;
+	dev = psrv->dev;
+
 	/* create device */
 	ret = alloc_chrdev_region(&psrv->dev_t, 0, 1, dev_name(dev));
 	if (ret) {
@@ -1750,8 +1789,6 @@ static int vcodec_probe(struct platform_device *pdev)
 
 	psrv->child_dev =
 	    device_create(psrv->cls, dev, psrv->dev_t, NULL, dev_name(dev));
-
-	platform_set_drvdata(pdev, psrv);
 
 	get_hw_info(psrv);
 
@@ -1789,8 +1826,6 @@ static int vcodec_probe(struct platform_device *pdev)
 		iovmm_activate(psrv->dev);
 	}
 #endif
-
-	vcodec_service_power_off(psrv);
 	pr_info("init success\n");
 
 	atomic_set(&psrv->uid, 0);
@@ -1809,19 +1844,6 @@ static int vcodec_probe(struct platform_device *pdev)
 
 err:
 	pr_info("init failed\n");
-	vcodec_service_power_off(psrv);
-	vcodec_put_clk(psrv);
-	/*wake_lock_destroy(&psrv->wake_lock);*/
-
-	if (res)
-		devm_release_mem_region(&pdev->dev, res->start,
-					resource_size(res));
-
-	if (psrv->irq_enc > 0)
-		free_irq(psrv->irq_enc, (void *)psrv);
-
-	if (psrv->irq_dec > 0)
-		free_irq(psrv->irq_dec, (void *)psrv);
 
 	if (psrv->child_dev) {
 		device_destroy(psrv->cls, psrv->dev_t);
@@ -2299,8 +2321,8 @@ static void __exit vcodec_service_exit(void)
 	platform_driver_unregister(&vcodec_driver);
 }
 
-module_init(vcodec_service_init);
-module_exit(vcodec_service_exit);
+/*module_init(vcodec_service_init);
+module_exit(vcodec_service_exit);*/
 
 int vcodec_create_session()
 {

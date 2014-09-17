@@ -1,3 +1,1 @@
-obj-y += common/
-#obj-y += avc_h264/
-#obj-y += vp8/
+obj-$(CONFIG_VIDEO_RK3288_VPU) += common/

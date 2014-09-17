@@ -21,6 +21,7 @@
 #include <media/videobuf2-core.h>
 #include "rk3288_vpu_common.h"
 #include "rk3288_vpu_dec.h"
+#include "vpu/common/vcodec_service.h"
 
 #define RK3288_VPU_NAME		"rk3288-vpu"
 #define RK3288_VPU_DEC_NAME	"rk3288-vpu-dec"
@@ -259,6 +260,10 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	int ret;
 
 	vpu_debug_enter();
+
+	if (0 > vcodec_hw_probe(pdev))
+		goto err_res;
+
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev) {
 		dev_err(&pdev->dev, "Not enough memory for VPU V4L2 device\n");
@@ -342,9 +347,8 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 }
 
 static struct platform_device_id vpu_driver_ids[] = {
-	{
-	 .name = "rk3288-vpu",
-	 },
+	{.name = "rk3288-vpu",},
+	{0,}
 };
 
 MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
@@ -352,6 +356,7 @@ MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 #ifdef CONFIG_OF
 static const struct of_device_id of_rk3288_vpu_match[] = {
 	{.compatible = "rockchip,vpu-v4l2",},
+	{0,}
 };
 #endif
 MODULE_DEVICE_TABLE(of, of_rk3288_vpu_match);

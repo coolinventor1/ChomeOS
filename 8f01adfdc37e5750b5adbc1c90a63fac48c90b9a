@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "300d83bc_90de1525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T19:54:57Z",
+      "side": 1,
+      "message": "This is the v4 version of the patch.",
+      "revId": "8f01adfdc37e5750b5adbc1c90a63fac48c90b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300d83bc_30e529ee",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-17T19:54:57Z",
+      "side": 1,
+      "message": "This was changed in the v5 version of the patch.  Please pick the right version.",
+      "revId": "8f01adfdc37e5750b5adbc1c90a63fac48c90b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

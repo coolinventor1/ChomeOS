@@ -16,6 +16,24 @@
       "revId": "0b5035cb40c8377f476f50fe09cf5458da10d08c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07ee724_0f9469eb",
+        "filename": "arch/arm/configs/chromiumos-ipq806x.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-18T19:14:59Z",
+      "side": 1,
+      "message": "I think this is automatically added by the Kconfig system. We can just delete it. Same thing for CONFIG_MAC80211_LEDS above. It\u0027ll be automatically added.",
+      "parentUuid": "10479fed_c42652a6",
+      "revId": "0b5035cb40c8377f476f50fe09cf5458da10d08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

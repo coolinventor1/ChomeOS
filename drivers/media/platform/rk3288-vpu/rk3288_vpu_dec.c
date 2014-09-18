@@ -254,6 +254,15 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		}
 
 		ctx->dst_fmt = fmt;
+		/* in slice-base v4l2 api, video resolution had been parsed in
+		   userspace and parse these parameters via s_fmt, so we
+		   reserve these informations */
+		ctx->buf_width = (pix_mp->width + 15) & (~15);
+		ctx->buf_height = (pix_mp->height + 15) & (~15);
+		ctx->luma_size = ctx->buf_width * ctx->buf_height;
+		ctx->chroma_size = ctx->buf_width * ctx->buf_height / 2;
+		ctx->mv_size = ctx->buf_width * ctx->buf_height / 2;
+
 		vpu_debug_leave();
 		return ret;
 	} else if (f->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
@@ -273,15 +282,6 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		  ctx->codec_mode, ctx->src_fmt->num_planes);
 	/*pix_mp->height = 0;
 	pix_mp->width = 0;*/
-
-	/* in slice-base v4l2 api, video resolution had been parsed in
-	   userspace and parse these parameters via s_fmt, so we
-	   reserve these informations */
-	ctx->buf_width = (pix_mp->width + 15) & (~15);
-	ctx->buf_height = (pix_mp->height + 15) & (~15);
-	ctx->luma_size = ctx->buf_width * ctx->buf_height;
-	ctx->chroma_size = ctx->buf_width * ctx->buf_height / 2;
-	ctx->mv_size = ctx->buf_width * ctx->buf_height / 2;
 
 	if (pix_mp->plane_fmt[0].sizeimage)
 		ctx->dec_src_buf_size = pix_mp->plane_fmt[0].sizeimage;
@@ -898,7 +898,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 			return -EINVAL;
 		}
 		rk_vpu_get_hw_ctx_hdr(&ctx->src_bufs[i].hdr, ctx->codec_mode,
-				      regs_len); 
+				      regs_len);
 
 		ctx->src_bufs[i].hnd =
 			kzalloc(ctx->src_bufs[i].hdr.len, GFP_KERNEL);

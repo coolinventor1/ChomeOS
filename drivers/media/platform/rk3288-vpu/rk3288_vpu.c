@@ -276,7 +276,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	dev->alloc_ctx = vb2_dma_contig_init_ctx(/*&rockchip_ion_cma_dev*/dev->v4l2_dev.dev);
+	dev->alloc_ctx = vb2_dma_contig_init_ctx(NULL);
 	if (IS_ERR(dev->alloc_ctx)) {
 		ret = PTR_ERR(dev->alloc_ctx);
 		goto err_res;
@@ -342,6 +342,7 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	video_unregister_device(dev->vfd_enc);
 	video_unregister_device(dev->vfd_dec);
 	v4l2_device_unregister(&dev->v4l2_dev);
+	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
 
 	return 0;
 }

@@ -699,6 +699,31 @@ int mipi_dsi_dcs_get_pixel_format(struct mipi_dsi_device *dsi, u8 *format)
 EXPORT_SYMBOL(mipi_dsi_dcs_get_pixel_format);
 
 /**
+ * mipi_dsi_dcs_get_diagnostic_result() - gets the diagnostic result from the
+ *    display following an exit_sleep_mode command
+ * @dsi: DSI peripheral device
+ * @result: The diagnostic result
+ *
+ * Return: 0 on success or a negative error code on failure.
+ */
+int mipi_dsi_dcs_get_diagnostic_result(struct mipi_dsi_device *dsi, u8 *result)
+{
+	ssize_t err;
+
+	err = mipi_dsi_set_maximum_return_packet_size(dsi, 1);
+	if (err < 0)
+		return err;
+
+	err = mipi_dsi_dcs_read(dsi, MIPI_DCS_GET_DIAGNOSTIC_RESULT, result,
+				sizeof(*result));
+	if (err < 0)
+		return err;
+
+	return 0;
+}
+EXPORT_SYMBOL(mipi_dsi_dcs_get_diagnostic_result);
+
+/**
  * mipi_dsi_dcs_enter_sleep_mode() - disable all unnecessary blocks inside the
  *    display module except interface communication
  * @dsi: DSI peripheral device

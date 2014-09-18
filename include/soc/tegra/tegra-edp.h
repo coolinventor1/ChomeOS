@@ -19,8 +19,45 @@
 #ifndef __TEGRA_EDP_H
 #define __TEGRA_EDP_H
 
+#include <linux/kernel.h>
+#include <linux/errno.h>
 #include <linux/thermal.h>
 #include <soc/tegra/tegra-thermal.h>
+
+struct tegra_system_edp_entry {
+	char speedo_id;
+	char power_limit_100mW;
+	unsigned int freq_limits[4];
+};
+
+struct tegra_sysedp_devcap {
+	unsigned int cpu_power;
+	unsigned int gpufreq;
+	unsigned int emcfreq;
+};
+
+struct tegra_sysedp_corecap {
+	unsigned int power;
+	struct tegra_sysedp_devcap cpupri;
+	struct tegra_sysedp_devcap gpupri;
+	unsigned int pthrot;
+};
+
+enum tegra_sysedp_corecap_method {
+	TEGRA_SYSEDP_CAP_METHOD_DEFAULT = 0,
+	TEGRA_SYSEDP_CAP_METHOD_DIRECT,
+	TEGRA_SYSEDP_CAP_METHOD_SIGNAL,
+	TEGRA_SYSEDP_CAP_METHOD_RELAX,
+};
+
+struct tegra_sysedp_platform_data {
+	struct tegra_sysedp_corecap *corecap;
+	unsigned int corecap_size;
+	unsigned int core_gain;
+	unsigned int init_req_watts;
+	unsigned int pthrot_ratio;
+	unsigned int cap_method;
+};
 
 extern int tegra_cpu_edp_get_thermal_index(struct platform_device *pdev);
 extern int tegra_cpu_edp_count_therm_floors(struct platform_device *pdev);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901c6ffc_0e1d3b54",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-18T22:31:30Z",
+      "side": 1,
+      "message": "Instead of this, could we just change the brightness to 0 in the drivers/gpu/drm/i915/intel_panel.c intel_panel_enable_backlight function?",
+      "revId": "756d09b0f1861e0578d6c5c7889624f57ce1ea55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

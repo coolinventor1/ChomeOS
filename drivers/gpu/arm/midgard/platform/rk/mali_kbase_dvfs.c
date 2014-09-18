@@ -71,11 +71,11 @@ extern int rockchip_tsadc_get_temp(int chn);
 static u32 div_dvfs;
 
 static struct _mali_dvfs_info mali_dvfs_infotbl[] = {
-	{800000,  100000, 0, 50, 0},
-	{850000,  200000, 50, 65, 0},
-	{950000,  300000, 40, 80, 0},
-	{1000000, 400000, 65, 85, 0},
-	{1150000, 600000, 85, 100, 0},
+	{800000,	100000,	0,	70,	0},
+	{850000,	200000,	15,	50,	0},
+	{950000,	300000,	15,	50,	0},
+	{1000000,400000,	15,	50,	0},
+	{1150000,600000,	20,	100,	0},
 };
 struct _mali_dvfs_info *p_mali_dvfs_infotbl = mali_dvfs_infotbl;
 
@@ -117,7 +117,7 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 	static int level_up_time;
 	static u32 temp_tmp;
 	struct rk_context *platform;
-	u32 fps = 60;
+	u32 fps = 0;
 	u32 fps_limit;
 	u32 policy;
 
@@ -503,10 +503,16 @@ int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 
 			volt = dev_pm_opp_get_voltage(opp);
 			mali_dvfs_infotbl[i].voltage = volt;
+			dev_info(kbdev->dev,"%d\t%u\t%u\t%d\t%d\n",
+				i,
+				mali_dvfs_infotbl[i].clock,
+				mali_dvfs_infotbl[i].voltage,
+				mali_dvfs_infotbl[i].min_threshold,
+				mali_dvfs_infotbl[i].max_threshold);
 
 			MALI_DVFS_STEP++;
 		}
-
+#if 0
 		if (MALI_DVFS_STEP > 1)
 			div_dvfs = round_up(((levelf_max -
 							level0_max) /
@@ -516,7 +522,7 @@ int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 
 		for (i = 0; i < MALI_DVFS_STEP; i++)
 			calculate_dvfs_max_min_threshold(i);
-
+#endif
 		p_mali_dvfs_infotbl = mali_dvfs_infotbl;
 	}
 not_assigned:

@@ -1960,8 +1960,8 @@ static int ddr_change_freq(struct rk3288_dmc *dmc)
 	unsigned long cpufreq_min_val,cpufreq_max_val;
 	#endif
 
-	if(!(readl(dmc->vop + 0x0020) & (1<<6)))
-		return 0;
+	//if(!(readl(dmc->vop + 0x0020) & (1<<6)))
+	//	return 0;
 
 	dmc_print("ddr_change_freq:screen_ft_us=%lu\n",dmc->freq_t.screen_ft_us);
 

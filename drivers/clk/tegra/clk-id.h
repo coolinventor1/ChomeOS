@@ -37,6 +37,8 @@ enum clk_id {
 	tegra_clk_blink,
 	tegra_clk_bsea,
 	tegra_clk_bsev,
+	tegra_clk_cam_mclk,
+	tegra_clk_cam_mclk2,
 	tegra_clk_cclk_g,
 	tegra_clk_cclk_lp,
 	tegra_clk_cilab,

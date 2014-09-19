@@ -857,12 +857,19 @@
 		#address-cells = <2>;
 		#size-cells = <0>;
 
+		psci {
+			compatible	= "arm,psci";
+			method		= "smc";
+			cpu_suspend	= <0xc4000001>;
+			cpu_off		= <0xc4000002>;
+			cpu_on		= <0xc4000003>;
+		};
+
 		cpu@0 {
 			device_type = "cpu";
 			compatible = "nvidia,denver", "arm,armv8";
 			reg = <0x0 0x0>;
-			enable-method = "spin-table";
-			cpu-release-addr = <0x0 0x80000008>;
+			enable-method = "psci";
 			power-states = <&power_states>;
 
 			clocks = <&ccplex_clock TEGRA132_CCPLEX_CCLK_G>,
@@ -878,8 +885,7 @@
 			device_type = "cpu";
 			compatible = "nvidia,denver", "arm,armv8";
 			reg = <0x0 0x1>;
-			enable-method = "spin-table";
-			cpu-release-addr = <0x0 0x80000008>;
+			enable-method = "psci";
 			power-states = <&power_states>;
 		};
 	};

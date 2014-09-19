@@ -46,6 +46,24 @@
       "revId": "ab4deee2f00094c2a2f3cb6a3197ae9424c7ab5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5064b799_0fa5468b",
+        "filename": "drivers/clocksource/exynos_mct.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-19T05:12:04Z",
+      "side": 1,
+      "message": "Ah, of course, thanks.",
+      "parentUuid": "5064b799_bd9c7357",
+      "revId": "ab4deee2f00094c2a2f3cb6a3197ae9424c7ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

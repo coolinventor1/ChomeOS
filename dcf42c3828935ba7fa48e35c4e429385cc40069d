@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "301bc308_aca8d7aa",
+        "filename": "scripts/Makefile.dtbinst",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-19T21:16:38Z",
+      "side": 1,
+      "message": "This isn\u0027t clear to me either.  I don\u0027t see it in other kbuild files.",
+      "parentUuid": "10307f7d_d03fe49d",
+      "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10307f7d_7055b0d9",
         "filename": "scripts/Makefile.dtbinst",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 36,
         "endChar": 38
       },
+      "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30690375_e1cfaac6",
+        "filename": "scripts/Makefile.dtbinst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-19T21:16:38Z",
+      "side": 1,
+      "message": "Makefile.modinst (which is what this is based on) does \";\" instead of \"\u0026\u0026\" as well.",
+      "parentUuid": "10307f7d_7055b0d9",
       "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

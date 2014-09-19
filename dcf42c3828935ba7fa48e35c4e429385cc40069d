@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10307f7d_d03fe49d",
+        "filename": "scripts/Makefile.dtbinst",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-09-19T21:08:41Z",
+      "side": 1,
+      "message": "does this really need an export ?  or is that common style in these files ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10307f7d_7055b0d9",
+        "filename": "scripts/Makefile.dtbinst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-09-19T21:08:41Z",
+      "side": 1,
+      "message": "should this be \u0026\u0026 rather than ; ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

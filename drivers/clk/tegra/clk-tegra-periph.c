@@ -545,6 +545,8 @@ static struct tegra_periph_init_data gate_clks[] = {
 	GATE("pcie", "clk_m", 70, 0, tegra_clk_pcie, 0),
 	GATE("dpaux", "clk_m", 181, 0, tegra_clk_dpaux, 0),
 	GATE("gpu", "pll_ref", 184, 0, tegra_clk_gpu, 0),
+	GATE("cam_mclk", "pll_ref", 164, 0, tegra_clk_cam_mclk, 0),
+	GATE("cam_mclk2", "pll_ref", 165, 0, tegra_clk_cam_mclk2, 0),
 };
 
 struct pll_out_data {

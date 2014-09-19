@@ -872,6 +872,8 @@ static struct tegra_clk tegra124_clks[tegra_clk_max] __initdata = {
 	[tegra_clk_amx] = { .dt_id = TEGRA124_CLK_AMX, .present = true },
 	[tegra_clk_adx] = { .dt_id = TEGRA124_CLK_ADX, .present = true },
 	[tegra_clk_xusb_ss] = { .dt_id = TEGRA124_CLK_XUSB_SS, .present = true },
+	[tegra_clk_cam_mclk] = { .dt_id = TEGRA124_CLK_CAM_MCLK, .present = true },
+	[tegra_clk_cam_mclk2] = { .dt_id = TEGRA124_CLK_CAM_MCLK2, .present = true },
 	[tegra_clk_i2c6] = { .dt_id = TEGRA124_CLK_I2C6, .present = true },
 	[tegra_clk_vim2_clk] = { .dt_id = TEGRA124_CLK_VIM2_CLK, .present = true },
 	[tegra_clk_hdmi_audio] = { .dt_id = TEGRA124_CLK_HDMI_AUDIO, .present = true },
@@ -1096,6 +1098,7 @@ static struct tegra_devclk devclks[] __initdata = {
 	{ .con_id = "ispb", .dt_id = TEGRA124_CLK_ISPB },
 	{ .con_id = "vde", .dt_id = TEGRA124_CLK_VDE },
 	{ .con_id = "msenc", .dt_id = TEGRA124_CLK_MSENC },
+	{ .con_id = "csus", .dt_id = TEGRA124_CLK_CSUS },
 	{ .con_id = "vi", .dt_id = TEGRA124_CLK_VI},
 	{ .con_id = "csi", .dt_id = TEGRA124_CLK_CSI},
 	{ .con_id = "disp1", .dt_id = TEGRA124_CLK_DISP1},
@@ -1143,6 +1146,14 @@ static struct tegra_devclk devclks[] __initdata = {
 	{ .con_id = "hda2hdmi", .dt_id = TEGRA124_CLK_HDA2HDMI },
 	{ .con_id = "cpu.emc", .dt_id = TEGRA124_CLK_CPU_EMC },
 	{ .con_id = "xusb.emc", .dt_id = TEGRA124_CLK_XUSB_EMC },
+	{ .con_id = "cilab", .dt_id = TEGRA124_CLK_CILAB },
+	{ .con_id = "cilcd", .dt_id = TEGRA124_CLK_CILCD },
+	{ .con_id = "cile", .dt_id = TEGRA124_CLK_CILE },
+	{ .con_id = "vi_sensor", .dt_id = TEGRA124_CLK_VI_SENSOR },
+	{ .con_id = "vi_sensor2", .dt_id = TEGRA124_CLK_VI_SENSOR2 },
+	{ .con_id = "cam_mclk", .dt_id = TEGRA124_CLK_CAM_MCLK },
+	{ .con_id = "cam_mclk2", .dt_id = TEGRA124_CLK_CAM_MCLK2 },
+	{ .con_id = "vim2_clk", .dt_id = TEGRA124_CLK_VIM2_CLK },
 };
 
 static struct clk **clks;
@@ -1871,6 +1882,13 @@ static struct tegra_clk_init_table init_table[] __initdata = {
 	{TEGRA124_CLK_I2C6, TEGRA124_CLK_PLL_P, 0, 0},
 	{TEGRA124_CLK_SOC_THERM, TEGRA124_CLK_PLL_P, 51000000, 0},
 	{TEGRA124_CLK_TSENSOR, TEGRA124_CLK_CLK_M, 400000, 0},
+	{TEGRA124_CLK_VI, TEGRA124_CLK_PLL_P, 408000000, 0},
+	{TEGRA124_CLK_CSI, TEGRA124_CLK_PLL_P, 408000000, 0},
+	{TEGRA124_CLK_CILAB, TEGRA124_CLK_PLL_P, 102000000, 0},
+	{TEGRA124_CLK_CILCD, TEGRA124_CLK_PLL_P, 102000000, 0},
+	{TEGRA124_CLK_CILE, TEGRA124_CLK_PLL_P, 102000000, 0},
+	{TEGRA124_CLK_VI_SENSOR, TEGRA124_CLK_PLL_P, 24000000, 0},
+	{TEGRA124_CLK_VI_SENSOR2, TEGRA124_CLK_PLL_P, 24000000, 0},
 #ifdef CONFIG_ARCH_TEGRA_124_SOC
 	{TEGRA124_CLK_CCLK_G, TEGRA124_CLK_CLK_MAX, 0, 1},
 #endif
@@ -1881,13 +1899,8 @@ static struct tegra_clk_init_table init_table[] __initdata = {
 	{TEGRA124_CLK_VI, TEGRA124_CLK_PLL_C4, 0, 0},
 	{TEGRA124_CLK_ISP, TEGRA124_CLK_PLL_C4, 0, 0},
 	{TEGRA124_CLK_EMC, TEGRA124_CLK_CLK_MAX, 0, 1},
-	{TEGRA124_CLK_VI_SENSOR, TEGRA124_CLK_PLL_P, 0, 0},
-	{TEGRA124_CLK_VI_SENSOR2, TEGRA124_CLK_PLL_P, 0, 0},
 	{TEGRA124_CLK_DSIALP, TEGRA124_CLK_PLL_P, 0, 0},
 	{TEGRA124_CLK_DSIBLP, TEGRA124_CLK_PLL_P, 0, 0},
-	{TEGRA124_CLK_CILAB, TEGRA124_CLK_PLL_P, 0, 0},
-	{TEGRA124_CLK_CILCD, TEGRA124_CLK_PLL_P, 0, 0},
-	{TEGRA124_CLK_CILE, TEGRA124_CLK_PLL_P, 0, 0},
 	/* This MUST be the last entry. */
 	{TEGRA124_CLK_CLK_MAX, TEGRA124_CLK_CLK_MAX, 0, 0},
 };

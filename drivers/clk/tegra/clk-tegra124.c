@@ -1036,6 +1036,7 @@ static struct tegra_devclk devclks[] __initdata = {
 	{ .con_id = "ispb", .dt_id = TEGRA124_CLK_ISPB },
 	{ .con_id = "vde", .dt_id = TEGRA124_CLK_VDE },
 	{ .con_id = "msenc", .dt_id = TEGRA124_CLK_MSENC },
+	{ .con_id = "csus", .dt_id = TEGRA124_CLK_CSUS },
 	{ .con_id = "vi", .dt_id = TEGRA124_CLK_VI},
 	{ .con_id = "csi", .dt_id = TEGRA124_CLK_CSI},
 	{ .con_id = "disp1", .dt_id = TEGRA124_CLK_DISP1},
@@ -1081,6 +1082,11 @@ static struct tegra_devclk devclks[] __initdata = {
 	{ .con_id = "hda", .dt_id = TEGRA124_CLK_HDA },
 	{ .con_id = "hda2codec_2x", .dt_id = TEGRA124_CLK_HDA2CODEC_2X },
 	{ .con_id = "hda2hdmi", .dt_id = TEGRA124_CLK_HDA2HDMI },
+	{ .con_id = "cilab", .dt_id = TEGRA124_CLK_CILAB },
+	{ .con_id = "cilcd", .dt_id = TEGRA124_CLK_CILCD },
+	{ .con_id = "cile", .dt_id = TEGRA124_CLK_CILE },
+	{ .con_id = "vi_sensor", .dt_id = TEGRA124_CLK_VI_SENSOR },
+	{ .con_id = "vi_sensor2", .dt_id = TEGRA124_CLK_VI_SENSOR2 },
 };
 
 static struct clk **clks;

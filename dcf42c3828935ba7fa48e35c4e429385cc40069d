@@ -81,6 +81,24 @@
       "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10307f7d_f012202f",
+        "filename": "scripts/Makefile.dtbinst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-09-19T21:19:07Z",
+      "side": 1,
+      "message": "if $(2) has a trailing slash, it shouldn\u0027t be a problem as the cp would fail anyways.  but if $(2) didn\u0027t, then you\u0027d copy $\u003c to the name of the dir ...",
+      "parentUuid": "30690375_e1cfaac6",
+      "revId": "dcf42c3828935ba7fa48e35c4e429385cc40069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

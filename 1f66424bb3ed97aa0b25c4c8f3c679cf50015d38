@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05a0bdc_1907db3c",
+        "filename": "arch/arm/configs/chromiumos-ipq806x.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-19T17:50:11Z",
+      "side": 1,
+      "message": "This is \u003dy, but BTCOEX depends on ATH9K which is \u003dm.  Should this also by \u003dm?",
+      "revId": "1f66424bb3ed97aa0b25c4c8f3c679cf50015d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50e9172a_e3d4cc29",
+        "filename": "arch/arm/configs/chromiumos-ipq806x.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-19T17:50:11Z",
+      "side": 1,
+      "message": "Similarly, ATH9K_PCI depends on ATH9K which is \u003dm.",
+      "revId": "1f66424bb3ed97aa0b25c4c8f3c679cf50015d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

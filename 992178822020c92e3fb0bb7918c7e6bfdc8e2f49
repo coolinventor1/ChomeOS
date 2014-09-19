@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10ab1f9f_8d416dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-19T21:32:18Z",
+      "side": 1,
+      "message": "Done: https://code.google.com/p/chromium/issues/detail?id\u003d415343",
+      "parentUuid": "b0ca538f_4707be3b",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0ca538f_2704c234",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2014-09-17T22:18:39Z",
       "side": 1,
       "message": "Is there something we can do to automate testing of this feature, maybe create some (fake) drivers to exercise this?",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10ab1f9f_ed9a311d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-19T21:32:18Z",
+      "side": 1,
+      "message": "Hmm, I can see if I can add something to drivers/base/test/. Would it be OK to do it in a separate CL?",
+      "parentUuid": "b0ca538f_2704c234",
       "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "50a117b9_0a277cd5",
+        "filename": "drivers/base/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-19T21:32:18Z",
+      "side": 1,
+      "message": "I think we should consider enabling CONFIG_DYNAMIC_DEBUG and then you can control behavior through kernel command line.",
+      "parentUuid": "7038db5c_01274ad5",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503d974b_80291675",
         "filename": "drivers/base/dd.c",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2014-09-17T22:18:39Z",
       "side": 1,
       "message": "Do you need to do it this heavy-weight? This will synchronize _all_ calls currently going on. Can you have a cookie per driver?",
+      "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10ab1f9f_8de60dbc",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-19T21:32:18Z",
+      "side": 1,
+      "message": "Hmm, this will only be called for fully bound devices/drivers and I do not consider unbind to be a hot path. FWIW module unload code also does async_sycnhronize_full().\n\nThat said, if you fell strongly that we should do it, we can try declaring each driver that uses async probing an async domain (we can\u0027t use cookies because we could have several probes and we do not want to extend device structure with new data items if we can help it).",
+      "parentUuid": "503d974b_80291675",
       "revId": "992178822020c92e3fb0bb7918c7e6bfdc8e2f49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

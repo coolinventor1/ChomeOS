@@ -126,10 +126,16 @@
 #define CPU_RESET(cpu)	(0x1111ul << (cpu))
 
 #ifdef CONFIG_PM_SLEEP
+#define RST_DEVICE_L	0x4
+#define CLK_OUT_ENB_L	0x10
+#define CLK_SRC_UARTA	0x178
 static struct cpu_clk_suspend_context {
 	u32 clk_csite_src;
 	u32 cclkg_burst;
 	u32 cclkg_divider;
+	u32 clk_uarta;
+	u32 rst_device_l;
+	u32 clk_out_enb_l;
 } tegra124_cpu_clk_sctx;
 #endif
 
@@ -1401,6 +1407,11 @@ static void tegra124_cpu_clock_suspend(void)
 				readl(clk_base + CCLKG_BURST_POLICY);
 	tegra124_cpu_clk_sctx.cclkg_divider =
 				readl(clk_base + CCLKG_BURST_POLICY + 4);
+
+	/* HACK: early debug uart clk suspend */
+	tegra124_cpu_clk_sctx.clk_uarta = readl(clk_base + CLK_SRC_UARTA);
+	tegra124_cpu_clk_sctx.rst_device_l = readl(clk_base + RST_DEVICE_L);
+	tegra124_cpu_clk_sctx.clk_out_enb_l = readl(clk_base + CLK_OUT_ENB_L);
 }
 
 static void tegra124_cpu_clock_resume(void)
@@ -1412,6 +1423,13 @@ static void tegra124_cpu_clock_resume(void)
 					clk_base + CCLKG_BURST_POLICY);
 	writel(tegra124_cpu_clk_sctx.cclkg_divider,
 					clk_base + CCLKG_BURST_POLICY + 4);
+
+	/* HACK: early debug uart clk suspend */
+	writel(tegra124_cpu_clk_sctx.clk_uarta, clk_base + CLK_SRC_UARTA);
+	writel(tegra124_cpu_clk_sctx.rst_device_l,
+					clk_base + RST_DEVICE_L);
+	writel(tegra124_cpu_clk_sctx.clk_out_enb_l,
+					clk_base + CLK_OUT_ENB_L);
 }
 #endif
 

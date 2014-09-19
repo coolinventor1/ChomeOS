@@ -16,6 +16,24 @@
       "revId": "756d09b0f1861e0578d6c5c7889624f57ce1ea55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30ee6335_8265fc98",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-09-19T21:56:22Z",
+      "side": 1,
+      "message": "It seems that doesn\u0027t actually keep the backlight off... I\u0027m not entirely sure why that is. I\u0027ll do more research.",
+      "parentUuid": "901c6ffc_0e1d3b54",
+      "revId": "756d09b0f1861e0578d6c5c7889624f57ce1ea55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

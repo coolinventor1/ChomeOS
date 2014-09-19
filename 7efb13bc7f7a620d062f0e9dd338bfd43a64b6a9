@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10307f7d_1f39efe7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-19T03:12:19Z",
+      "side": 1,
+      "message": "shouldn\u0027t we call detach in the error paths below?",
+      "revId": "7efb13bc7f7a620d062f0e9dd338bfd43a64b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10307f7d_bf49db7a",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-19T03:12:19Z",
+      "side": 1,
+      "message": "none of these are freed in the error path below (iommu_domain_free and drm_mm_takedown)\n\nalso |tegra| isn\u0027t freed either?",
+      "revId": "7efb13bc7f7a620d062f0e9dd338bfd43a64b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

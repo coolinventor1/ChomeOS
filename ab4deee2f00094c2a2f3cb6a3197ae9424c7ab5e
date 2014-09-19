@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7021bb30_029bd022",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-09-19T19:09:23Z",
+      "side": 1,
+      "message": "The bug for the previous patches was about enabling architected timers whereas this patch and the next two are really only about the mct and using it as the delay timer (rather than the current jiffies implementation).  It didn\u0027t seem right to put these under the same bug.  I\u0027ll file a new one for this.",
+      "parentUuid": "f05a0bdc_85212291",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "ab4deee2f00094c2a2f3cb6a3197ae9424c7ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "105ebfcf_06621a68",
         "filename": "drivers/clocksource/exynos_mct.c",
         "patchSetId": 1

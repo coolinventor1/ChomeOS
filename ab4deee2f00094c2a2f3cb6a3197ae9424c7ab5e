@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105ebfcf_06621a68",
+        "filename": "drivers/clocksource/exynos_mct.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-19T01:05:02Z",
+      "side": 1,
+      "message": "Is this just converting cycle_t to cycles_t or something like that?  Maybe we can just get away with not having this function and pass in exynos4_frc_read below?",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 1
+      },
+      "revId": "ab4deee2f00094c2a2f3cb6a3197ae9424c7ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

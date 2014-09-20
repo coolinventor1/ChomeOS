@@ -22,6 +22,30 @@
       "revId": "30603ff3e6aeaef6f88bccb6c20f4777912831c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50e9172a_9bb0bcdd",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-20T03:13:10Z",
+      "side": 1,
+      "message": "check_async \u003d\u003d false means that we will not be paying attention to sync/async wishes of the driver and we\u0027ll be probing everything synchronously. If check_async is true then we\u0027ll be checking want_async to decide if we should run probe synchronously or asynchronously. The idea is that we only allow asynchronous probes when we register device/driver first time around. Subsequent calls are synchronous (since they are likely done by request from userspace).\n\nWe really need a tristate, but I did not want to bother with a enum.",
+      "parentUuid": "50e9172a_aab8d05c",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 17
+      },
+      "revId": "30603ff3e6aeaef6f88bccb6c20f4777912831c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

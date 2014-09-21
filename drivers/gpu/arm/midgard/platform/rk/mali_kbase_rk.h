@@ -12,6 +12,9 @@
 #include <linux/clk.h>
 #include <mali_kbase.h>
 
+#define MALI_T7XX_DEFAULT_CLOCK 100000
+#define MALI_KHZ                1000
+
 #define KBASE_RK_GPU_FREQ_KHZ_MAX               600000
 #define KBASE_RK_GPU_FREQ_KHZ_MIN               100000
 
@@ -34,7 +37,7 @@
 #define KBASE_RK_JS_RESET_TIMEOUT_MS            500
 /* 3s before cancelling stuck jobs */
 
-kbase_platform_funcs_conf kbase_rk_platform_funcs;
+extern kbase_platform_funcs_conf kbase_rk_platform_funcs;
 
 struct kbase_rk_fv {
 	unsigned long freq;
@@ -43,6 +46,7 @@ struct kbase_rk_fv {
 
 struct kbase_rk {
 	struct clk *clk;
+	struct clk *sclk;
 	struct kbase_rk_fv *fv_table;
 	unsigned int fv_table_length;
 	bool is_powered;

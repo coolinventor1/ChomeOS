@@ -372,7 +372,18 @@ static struct platform_driver rk808_regulator_driver = {
 	},
 };
 
-module_platform_driver(rk808_regulator_driver);
+//module_platform_driver(rk808_regulator_driver);
+static int __init rk808_regulator_init(void)
+{
+	return platform_driver_register(&rk808_regulator_driver);
+}
+subsys_initcall(rk808_regulator_init);
+
+static void __exit rk808_regulator_exit(void)
+{
+	platform_driver_unregister(&rk808_regulator_driver);
+}
+module_exit(rk808_regulator_exit);
 
 MODULE_DESCRIPTION("regulator driver for the rk808 series PMICs");
 MODULE_AUTHOR("Chris Zhong<zyw@rock-chips.com>");

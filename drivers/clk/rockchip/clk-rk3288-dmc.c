@@ -42,7 +42,7 @@
 #define RK3288_CLK_DMC_POLL_VOP_VBANK
 #define RK3288_CLK_DMC_DEV_ATTR_DEBUG
 
-#define DMC_DEBUG
+//#define DMC_DEBUG
 
 #if defined DMC_DEBUG
 #define dmc_print(x...) printk( "DMC DEBUG: " x )
@@ -67,7 +67,7 @@ static int cpufreq_dmc_policy_notifier(struct notifier_block *nb,
 {
 	struct cpufreq_policy *policy = data;
 	unsigned long min_freq = 0;
-	printk("%s\n",__func__);
+	//printk("%s\n",__func__);
 	if (event != CPUFREQ_ADJUST || notify_device->flag == false)
 		return 0;
 
@@ -1960,10 +1960,10 @@ static int ddr_change_freq(struct rk3288_dmc *dmc)
 	unsigned long cpufreq_min_val,cpufreq_max_val;
 	#endif
 
-	if(!(readl(dmc->vop + 0x0020) & (1<<6)))
-		return 0;
+	//if(!(readl(dmc->vop + 0x0020) & (1<<6)))
+	//	return 0;
 
-	dmc_print("ddr_change_freq:screen_ft_us=%lu\n",dmc->freq_t.screen_ft_us);
+	//dmc_print("ddr_change_freq:screen_ft_us=%lu\n",dmc->freq_t.screen_ft_us);
 
 	ddr_get_parameter(dmc);
 	#if defined DMC_DEBUG

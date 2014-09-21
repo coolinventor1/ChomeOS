@@ -36,7 +36,7 @@
 
 #define RK3288_DDRFREQ_REGULATOR_ENABLE
 #define RK3288_DDRFREQ_BANDWINDTH_ENABLE
-#define DMCS_DEBUG
+//#define DMCS_DEBUG
 
 #if defined DMCS_DEBUG
 #define dmcs_print(x...) printk( "DMCS DEBUG: " x )

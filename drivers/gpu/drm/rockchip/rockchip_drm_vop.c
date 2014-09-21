@@ -800,7 +800,8 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 
 	spin_lock_irqsave(&ctx->irq_lock, flags);
 
-	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(1));
+	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK | LINE_FLAG_INTR_MASK,
+			FS_INTR_EN(1) | LINE_FLAG_INTR_EN(1));
 
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
 
@@ -815,7 +816,8 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	if (ctx->dpms != DRM_MODE_DPMS_ON)
 		return;
 	spin_lock_irqsave(&ctx->irq_lock, flags);
-	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(0));
+	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK | LINE_FLAG_INTR_MASK,
+			FS_INTR_EN(0) | LINE_FLAG_INTR_EN(0));
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
 }
 

@@ -2745,7 +2745,10 @@ static int ext4_feature_set_ok(struct super_block *sb, int readonly)
 			 "unsupported optional features (%x)",
 			 (le32_to_cpu(EXT4_SB(sb)->s_es->s_feature_ro_compat) &
 				~EXT4_FEATURE_RO_COMPAT_SUPP));
-		return 0;
+
+		EXT4_CLEAR_RO_COMPAT_FEATURE(sb, ~EXT4_FEATURE_RO_COMPAT_SUPP);
+		ext4_commit_super(sb, 1);
+		//return 0;
 	}
 	/*
 	 * Large file size enabled file system can only be mounted

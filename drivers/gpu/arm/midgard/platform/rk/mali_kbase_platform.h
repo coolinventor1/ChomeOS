@@ -9,6 +9,9 @@
 #ifndef _KBASE_PLATFORM_H_
 #define _KBASE_PLATFORM_H_
 
+#define MALI_T7XX_DEFAULT_CLOCK 100000
+#define MALI_KHZ				1000
+
 /* Versatile Express (VE) configuration defaults shared between
  * config_attributes[]
  * and config_attributes_hw_issue_8408[]. Settings are not shared for
@@ -75,15 +78,11 @@
  */
 #define KBASE_VE_CPU_SPEED_FUNC                 (NULL)
 
-kbase_platform_funcs_conf platform_funcs;
-
 struct rk_mali_context {
 	struct clk *aclk;
 	struct clk *sclk;
 	bool mali_power_status;
 };
-
-int mali_dvfs_clk_set(struct kbase_device *kbdev, unsigned long rate);
 
 /* All things that are needed for the Linux port. */
 void kbase_platform_clock_off(struct kbase_device *kbdev);

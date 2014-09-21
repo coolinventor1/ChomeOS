@@ -38,14 +38,41 @@
 #include <mali_kbase_uku.h>
 
 #include <mali_midg_regmap.h>
+#include <platform/rk/mali_kbase_dvfs.h>
 #include <platform/rk/mali_kbase_platform.h>
 
-#define MALI_T7XX_DEFAULT_CLOCK 100000
-#define MALI_KHZ				1000
 
 #ifdef CONFIG_MALI_MIDGARD_RT_PM
 #define RUNTIME_PM_DELAY_TIME 50
 #endif
+
+kbase_platform_funcs_conf platform_funcs;
+
+static int mali_pm_notifier(struct notifier_block *nb,
+	unsigned long event, void *cmd)
+{
+	int err = NOTIFY_OK;
+
+	switch (event) {
+	case PM_SUSPEND_PREPARE:
+		err = kbase_platform_dvfs_suspend_prepare();
+		if (err)
+			err = NOTIFY_BAD;
+		break;
+	case PM_POST_SUSPEND:
+		err = kbase_platform_dvfs_post_suspend();
+		if (err)
+			err = NOTIFY_BAD;
+		break;
+	default:
+		break;
+	}
+	return err;
+}
+
+static struct notifier_block mali_pm_nb = {
+	.notifier_call = mali_pm_notifier
+};
 
 #ifdef CONFIG_MALI_MIDGARD_RT_PM
 static int pm_callback_power_on(struct kbase_device *kbdev)
@@ -84,7 +111,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 		return;
 	ret = pm_schedule_suspend(kbdev->dev, RUNTIME_PM_DELAY_TIME);
 	if (ret) {
-		dev_err(kbdev->dev, "mali power off error\n");
+		dev_err(kbdev->dev, "mali power off error (%d)\n", ret);
 		return;
 	}
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
@@ -105,12 +132,27 @@ void kbase_device_runtime_disable(struct kbase_device *kbdev)
 
 static int pm_callback_runtime_on(struct kbase_device *kbdev)
 {
-	return kbase_platform_clock_on(kbdev);
+	int ret;
+
+	ret = kbase_platform_clock_on(kbdev);
+	if (ret)
+		return ret;
+	ret = kbase_platform_dvfs_runtime(true);
+	if (!ret) {
+		dev_err(kbdev->dev, "dvfs runtime on error\n");
+		return ret;
+	}
+	return 0;
 }
 
 static void pm_callback_runtime_off(struct kbase_device *kbdev)
 {
+	int ret;
+
 	kbase_platform_clock_off(kbdev);
+	ret = kbase_platform_dvfs_runtime(false);
+	if (!ret)
+		dev_err(kbdev->dev, "dvfs runtime off error\n");
 }
 
 static kbase_pm_callback_conf pm_callbacks = {
@@ -121,70 +163,58 @@ static kbase_pm_callback_conf pm_callbacks = {
 	.power_runtime_term_callback = kbase_device_runtime_disable,
 	.power_runtime_on_callback = pm_callback_runtime_on,
 	.power_runtime_off_callback = pm_callback_runtime_off,
-
 #else				/* CONFIG_PM_RUNTIME */
 	.power_runtime_init_callback = NULL,
 	.power_runtime_term_callback = NULL,
 	.power_runtime_on_callback = NULL,
 	.power_runtime_off_callback = NULL,
-
 #endif				/* CONFIG_PM_RUNTIME */
 };
 #endif
-/* Please keep table config_attributes in
- * sync with config_attributes_hw_issue_8408
- */
+
 static kbase_attribute config_attributes[] = {
 #ifdef CONFIG_MALI_MIDGARD_RT_PM
 	{
-	 KBASE_CONFIG_ATTR_POWER_MANAGEMENT_CALLBACKS,
-	 (uintptr_t)&pm_callbacks},
+	KBASE_CONFIG_ATTR_POWER_MANAGEMENT_CALLBACKS,
+	(uintptr_t)&pm_callbacks},
 #endif
 	{
-	 KBASE_CONFIG_ATTR_PLATFORM_FUNCS,
-	 (uintptr_t) &platform_funcs},
+	KBASE_CONFIG_ATTR_PLATFORM_FUNCS,
+	(uintptr_t) &platform_funcs},
 	{
-	 KBASE_CONFIG_ATTR_GPU_FREQ_KHZ_MAX,
-	 KBASE_VE_GPU_FREQ_KHZ_MAX},
-
+	KBASE_CONFIG_ATTR_GPU_FREQ_KHZ_MAX,
+	KBASE_VE_GPU_FREQ_KHZ_MAX},
 	{
-	 KBASE_CONFIG_ATTR_GPU_FREQ_KHZ_MIN,
-	 KBASE_VE_GPU_FREQ_KHZ_MIN},
-
+	KBASE_CONFIG_ATTR_GPU_FREQ_KHZ_MIN,
+	KBASE_VE_GPU_FREQ_KHZ_MIN},
 #ifdef CONFIG_MALI_DEBUG
 /* Use more aggressive scheduling timeouts in
  * debug builds for testing purposes
- */
+ */ {
+	KBASE_CONFIG_ATTR_JS_SCHEDULING_TICK_NS,
+	KBASE_VE_JS_SCHEDULING_TICK_NS_DEBUG},
 	{
-	 KBASE_CONFIG_ATTR_JS_SCHEDULING_TICK_NS,
-	 KBASE_VE_JS_SCHEDULING_TICK_NS_DEBUG},
-
+	KBASE_CONFIG_ATTR_JS_SOFT_STOP_TICKS,
+	KBASE_VE_JS_SOFT_STOP_TICKS_DEBUG},
 	{
-	 KBASE_CONFIG_ATTR_JS_SOFT_STOP_TICKS,
-	 KBASE_VE_JS_SOFT_STOP_TICKS_DEBUG},
-
+	KBASE_CONFIG_ATTR_JS_HARD_STOP_TICKS_SS,
+	KBASE_VE_JS_HARD_STOP_TICKS_SS_DEBUG},
 	{
-	 KBASE_CONFIG_ATTR_JS_HARD_STOP_TICKS_SS,
-	 KBASE_VE_JS_HARD_STOP_TICKS_SS_DEBUG},
-
+	KBASE_CONFIG_ATTR_JS_HARD_STOP_TICKS_NSS,
+	KBASE_VE_JS_HARD_STOP_TICKS_NSS_DEBUG},
 	{
-	 KBASE_CONFIG_ATTR_JS_HARD_STOP_TICKS_NSS,
-	 KBASE_VE_JS_HARD_STOP_TICKS_NSS_DEBUG},
-
+	KBASE_CONFIG_ATTR_JS_RESET_TICKS_SS,
+	KBASE_VE_JS_RESET_TICKS_SS_DEBUG},
 	{
-	 KBASE_CONFIG_ATTR_JS_RESET_TICKS_SS,
-	 KBASE_VE_JS_RESET_TICKS_SS_DEBUG},
-
-	{
-	 KBASE_CONFIG_ATTR_JS_RESET_TICKS_NSS,
-	 KBASE_VE_JS_RESET_TICKS_NSS_DEBUG},
+	KBASE_CONFIG_ATTR_JS_RESET_TICKS_NSS,
+	KBASE_VE_JS_RESET_TICKS_NSS_DEBUG},
 #endif				/* CONFIG_MALI_DEBUG */
 	{
-	 KBASE_CONFIG_ATTR_JS_RESET_TIMEOUT_MS,
-	 KBASE_VE_JS_RESET_TIMEOUT_MS},
+	KBASE_CONFIG_ATTR_JS_RESET_TIMEOUT_MS,
+	KBASE_VE_JS_RESET_TIMEOUT_MS},
 	{
-	 KBASE_CONFIG_ATTR_END,
-	 0}
+	KBASE_CONFIG_ATTR_END,
+	0}
 };
 
 static kbase_platform_config rk_platform_config = {
@@ -225,7 +255,6 @@ static int kbase_platform_clk_get(struct kbase_device *kbdev)
 
 static int kbase_platform_power_clock_init(struct kbase_device *kbdev)
 {
-	struct rk_mali_context *platform = kbdev->platform_context;
 	int ret;
 
 	ret = kbase_platform_clk_get(kbdev);
@@ -234,8 +263,7 @@ static int kbase_platform_power_clock_init(struct kbase_device *kbdev)
 	ret = kbase_platform_clock_on(kbdev);
 	if (ret)
 		return ret;
-
-	ret = clk_set_rate(platform->sclk, MALI_T7XX_DEFAULT_CLOCK * MALI_KHZ);
+	ret = kbase_platform_dvfs_clk_set(kbdev, MALI_T7XX_DEFAULT_CLOCK);
 	if (ret) {
 		dev_err(kbdev->dev, "mali set clock rate error\n");
 		kbase_platform_clock_off(kbdev);
@@ -269,9 +297,14 @@ int kbase_platform_clock_on(struct kbase_device *kbdev)
 		return ret;
 	}
 
+	ret = clk_set_rate(platform->sclk, MALI_T7XX_DEFAULT_CLOCK * MALI_KHZ);
+	if (ret) {
+		dev_err(kbdev->dev, "mali set clock rate error\n");
+		kbase_platform_clock_off(kbdev);
+		return ret;
+	}
 	return 0;
 }
-
 void kbase_platform_clock_off(struct kbase_device *kbdev)
 {
 	struct rk_mali_context *platform = kbdev->platform_context;
@@ -294,8 +327,18 @@ static mali_bool kbase_platform_init(struct kbase_device *kbdev)
 	if (kbase_platform_power_clock_init(kbdev))
 		goto platform_init_fail;
 
+	if (register_pm_notifier(&mali_pm_nb))
+		goto power_clock_term;
+
+	if (!kbase_platform_dvfs_init(kbdev))
+		goto unregister_pm;
+
 	return MALI_TRUE;
 
+power_clock_term:
+	kbase_platform_power_clock_term(kbdev);
+unregister_pm:
+	unregister_pm_notifier(&mali_pm_nb);
 platform_init_fail:
 	kbdev->platform_context = NULL;
 	return MALI_FALSE;
@@ -304,6 +347,9 @@ platform_init_fail:
 static void kbase_platform_term(struct kbase_device *kbdev)
 {
 	kbase_platform_power_clock_term(kbdev);
+	kbase_platform_dvfs_term(kbdev);
+	unregister_pm_notifier(&mali_pm_nb);
+	kbdev->platform_context = NULL;
 }
 
 kbase_platform_funcs_conf platform_funcs = {

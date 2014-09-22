@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901c6ffc_90dde1f3",
+        "filename": "drivers/watchdog/qcom-wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-22T20:08:59Z",
+      "side": 1,
+      "message": "This function needs to be checking and handling overflow.\n\nWhat is a typical value of \u0027freq\u0027? (clock-frequency from device tree). My guess is a very large number (Mhz at a minimum, possibly Ghz) and \"wdd-\u003etimeout\" is an unsigned int. We are writing 32-bits. While this normally might work, operating at the fringe of overflowing 32-bits.\n\nAt a minimum, need to check for and explain what the max value (timeout) can be.",
+      "revId": "a314cc0b7236f2d19ce5561b7d3502104e6c4a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

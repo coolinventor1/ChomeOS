@@ -28,6 +28,8 @@
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/suspend.h>
+#include <linux/pm_qos.h>
+#include <trace/events/sysedp.h>
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/tegra-dvfs.h>
 #include <soc/tegra/tegra-edp.h>
@@ -46,9 +48,21 @@ static struct tegra_edp_limits edp_default_limits[] = {
 	{85, {1000000, 1000000, 1000000, 1000000} },
 };
 
+static struct tegra_system_edp_entry power_edp_default_limits[] = {
+	{0, 20, {1000000, 1000000, 1000000, 1000000} },
+};
+
 /* Constants for EDP calculations */
 static const int temperatures[] = { /* degree celcius (C) */
 	23, 40, 50, 60, 70, 74, 78, 82, 86, 90, 94, 98, 102,
+};
+
+static const int power_cap_levels[] = { /* milliwatts (mW) */
+	  500,  1000,  1500,  2000,  2500,  3000,  3500,
+	 4000,  4500,  5000,  5500,  6000,  6500,  7000,
+	 7500,  8000,  8500,  9000,  9500, 10000, 10500,
+	11000, 11500, 12000, 12500, 13000, 13500, 14000,
+	14500, 15000, 15500, 16000, 16500, 17000
 };
 
 static DEFINE_MUTEX(tegra_cpu_lock);
@@ -229,14 +243,15 @@ static int edp_find_speedo_idx(struct device *dev, int cpu_speedo_id)
 static int tegra_cpu_edp_cal_limits(struct device *dev)
 {
 	struct tegra_edp *edp = dev_get_drvdata(dev);
-	unsigned int temp_idx, n_cores_idx;
+	unsigned int temp_idx, n_cores_idx, pwr_idx;
 	unsigned int cpu_g_minf, cpu_g_maxf;
 	unsigned int cpu_speedo_idx;
 	unsigned int cap, limit;
 	struct tegra_edp_limits *edp_calculated_limits;
+	struct tegra_system_edp_entry *power_edp_calc_limits;
 	const struct tegra_edp_cpu_leakage_params *params;
 	int cpu_speedo_id, iddq_ma;
-	size_t size;
+	size_t l_size, t_size, c_size;
 	int ret;
 	struct clk *clk_cpu_g = clk_get_sys(NULL, "cclk_g");
 	struct tegra_edp_freq_vol_table *freq_voltage_lut;
@@ -255,8 +270,9 @@ static int tegra_cpu_edp_cal_limits(struct device *dev)
 	cpu_g_minf = 0;
 	cpu_g_maxf = edp->max_cpu_freq;
 	freq_voltage_lut_size = (cpu_g_maxf - cpu_g_minf) / FREQ_STEP_KHZ + 1;
-	size = sizeof(struct tegra_edp_freq_vol_table) * freq_voltage_lut_size;
-	freq_voltage_lut = kzalloc(size, GFP_KERNEL);
+	l_size = sizeof(struct tegra_edp_freq_vol_table) *
+		 freq_voltage_lut_size;
+	freq_voltage_lut = kzalloc(l_size, GFP_KERNEL);
 	if (!freq_voltage_lut) {
 		dev_err(dev, "Failed to alloc mem for freq/voltage LUT\n");
 		return -ENOMEM;
@@ -268,10 +284,19 @@ static int tegra_cpu_edp_cal_limits(struct device *dev)
 	if (ret)
 		goto err_free_lut;
 
-	size = sizeof(struct tegra_edp_limits) * edp->temps_size;
-	edp_calculated_limits = devm_kzalloc(dev, size, GFP_KERNEL);
+	t_size = sizeof(struct tegra_edp_limits) * edp->temps_size;
+	edp_calculated_limits = devm_kzalloc(dev, t_size, GFP_KERNEL);
 	if (!edp_calculated_limits) {
 		dev_err(dev, "Failed to alloc mem for edp calculatd limits\n");
+		ret = -ENOMEM;
+		goto err_free_lut;
+	}
+
+	c_size = sizeof(struct tegra_system_edp_entry) * edp->power_caps_size;
+	power_edp_calc_limits = devm_kzalloc(dev, c_size, GFP_KERNEL);
+	if (!edp_calculated_limits) {
+		dev_err(dev,
+			"Failed to alloc mem for power edp calculatd limits\n");
 		ret = -ENOMEM;
 		goto err_free_lut;
 	}
@@ -303,6 +328,27 @@ static int tegra_cpu_edp_cal_limits(struct device *dev)
 			edp_calculated_limits[temp_idx].
 				freq_limits[n_cores_idx] = limit;
 		}
+
+		for (pwr_idx = 0;
+		     pwr_idx < ARRAY_SIZE(power_cap_levels); pwr_idx++) {
+			power_edp_calc_limits[pwr_idx].power_limit_100mW =
+				power_cap_levels[pwr_idx] / 100;
+			/* use 50C */
+			temp_idx = 2;
+			limit = edp_calculate_maxf(dev,
+						   temp_idx,
+						   power_cap_levels[pwr_idx],
+						   iddq_ma,
+						   n_cores_idx,
+						   freq_voltage_lut,
+						   freq_voltage_lut_size);
+			if (limit == -EINVAL) {
+				ret = -EINVAL;
+				goto err_free_power_limits;
+			}
+			power_edp_calc_limits[pwr_idx].
+				freq_limits[n_cores_idx] = limit;
+		}
 	}
 
 	/*
@@ -310,11 +356,19 @@ static int tegra_cpu_edp_cal_limits(struct device *dev)
 	 * The old table's address must remain valid.
 	 */
 	if (edp->edp_limits != edp->def_edp_limits) {
-		memcpy(edp->edp_limits, edp_calculated_limits, size);
+		memcpy(edp->edp_limits, edp_calculated_limits, t_size);
 		devm_kfree(dev, edp_calculated_limits);
 	} else {
 		edp->edp_limits = edp_calculated_limits;
 		edp->edp_limits_size = edp->temps_size;
+	}
+
+	if (edp->power_edp_limits != edp->def_power_edp_limits) {
+		memcpy(edp->power_edp_limits, power_edp_calc_limits, c_size);
+		devm_kfree(dev, power_edp_calc_limits);
+	} else {
+		edp->power_edp_limits = power_edp_calc_limits;
+		edp->power_edp_limits_size = edp->power_caps_size;
 	}
 
 	kfree(freq_voltage_lut);
@@ -323,6 +377,8 @@ static int tegra_cpu_edp_cal_limits(struct device *dev)
 
 err_free_limits:
 	devm_kfree(dev, edp_calculated_limits);
+err_free_power_limits:
+	devm_kfree(dev, power_edp_calc_limits);
 err_free_lut:
 	kfree(freq_voltage_lut);
 	return ret;
@@ -387,8 +443,93 @@ void tegra_cpu_edp_recal_limits(void)
 	/* Revert to default EDP table on error */
 	cpu_edp.edp_limits = cpu_edp.def_edp_limits;
 	cpu_edp.edp_limits_size = cpu_edp.def_edp_limits_size;
+
+	cpu_edp.power_edp_limits = cpu_edp.def_power_edp_limits;
+	cpu_edp.power_edp_limits_size = cpu_edp.def_power_edp_limits_size;
 }
 EXPORT_SYMBOL(tegra_cpu_edp_recal_limits);
+
+/* To save some cycles from a linear search */
+static unsigned int cpu_lut_match(unsigned int power,
+				struct tegra_system_edp_entry *lut,
+				unsigned int lutlen)
+{
+	unsigned int fv;
+	unsigned int lv;
+	unsigned int step;
+	unsigned int i;
+
+	if (lutlen == 1)
+		return 0;
+
+	fv = lut[0].power_limit_100mW * 100;
+	lv = lut[lutlen - 1].power_limit_100mW * 100;
+	step = (lv - fv) / (lutlen - 1);
+
+	i = (power - fv + step - 1) / step;
+	i = min_t(unsigned int, i, lutlen - 1);
+	if (lut[i].power_limit_100mW * 100 >= power)
+		return i;
+
+	/* Didn't work, search back from the end */
+	return lutlen - 1;
+}
+
+static unsigned int get_sysedp_max_freq(struct tegra_edp *edp, int online_cpus)
+{
+	struct tegra_system_edp_entry *limits;
+	struct tegra_system_edp_entry *p;
+	int cpupwr, i;
+
+	limits = edp->power_edp_limits;
+	if (limits == NULL)
+		return 0;
+
+	cpupwr = edp->power_edp_cpupwr;
+
+	i = cpu_lut_match(cpupwr, limits, edp->power_edp_limits_size);
+	p = limits + i;
+
+	for (; i > 0; i--, p--) {
+		if (p->power_limit_100mW * 100 <= cpupwr)
+			break;
+	}
+
+	WARN_ON(p->power_limit_100mW * 100 > cpupwr);
+	return p->freq_limits[online_cpus - 1];
+}
+
+static unsigned int sysedp_cap_speed(struct tegra_edp *edp,
+				unsigned int requested_speed)
+{
+	struct platform_device *pdev = cpu_edp.pdev;
+	struct device *dev = &pdev->dev;
+	unsigned int old_freq_limit = edp->power_edp_freq_limit;
+	unsigned int cpus;
+
+	/* get the max freq given the power and online cpu count */
+	cpus = cpumask_weight(&edp->edp_cpumask);
+	edp->power_edp_freq_limit = get_sysedp_max_freq(edp, cpus);
+
+	if (edp->power_edp_freq_limit == 0)
+		return requested_speed;
+
+	if (edp->power_edp_freq_limit != old_freq_limit) {
+		if (IS_ENABLED(CONFIG_DEBUG_KERNEL)) {
+			dev_dbg(dev, "sysedp: ncpus %u, cpu %5u mW %u kHz\n",
+				cpumask_weight(&edp->edp_cpumask),
+				edp->power_edp_cpupwr,
+				edp->power_edp_freq_limit);
+		}
+		trace_sysedp_max_cpu_pwr(edp->power_edp_cpupwr,
+					edp->power_edp_freq_limit);
+	}
+
+	if (edp->power_edp_freq_limit &&
+	    requested_speed > edp->power_edp_freq_limit)
+		return edp->power_edp_freq_limit;
+	return requested_speed;
+}
 
 static unsigned int edp_predict_limit(struct tegra_edp *edp, unsigned int cpus)
 {
@@ -420,18 +561,23 @@ static void tegra_edp_update_limit(struct device *dev)
 	cpus = cpumask_weight(&edp->edp_cpumask);
 	limit = edp_predict_limit(edp, cpus);
 	edp->edp_freq_limit = limit;
+	limit = get_sysedp_max_freq(edp, cpus);
+	edp->power_edp_freq_limit = limit;
 }
 
 static unsigned int tegra_edp_governor_speed(struct device *dev,
 				      unsigned int requested_speed)
 {
 	struct tegra_edp *edp = dev_get_drvdata(dev);
+	unsigned int speed;
 
 	if ((!edp->edp_freq_limit) ||
 	    (requested_speed <= edp->edp_freq_limit))
-		return requested_speed;
+		speed = requested_speed;
 	else
-		return edp->edp_freq_limit;
+		speed = edp->edp_freq_limit;
+
+	return sysedp_cap_speed(edp, speed);
 }
 
 static int tegra_cpu_edp_init_data(struct device *dev,
@@ -447,6 +593,13 @@ static int tegra_cpu_edp_init_data(struct device *dev,
 	edp->temps_size = ARRAY_SIZE(temperatures);
 	edp->edp_limits = edp_default_limits;
 	edp->edp_limits_size = ARRAY_SIZE(edp_default_limits);
+	edp->def_power_edp_limits = power_edp_default_limits;
+	edp->def_power_edp_limits_size = ARRAY_SIZE(power_edp_default_limits);
+	edp->power_caps_size = ARRAY_SIZE(power_cap_levels);
+	edp->power_edp_limits = power_edp_default_limits;
+	edp->power_edp_limits_size = ARRAY_SIZE(power_edp_default_limits);
+	edp->power_edp_cpupwr = power_edp_default_limits[0].power_limit_100mW *
+				100;
 
 	tegra_cpu_edp_cal_limits(dev);
 
@@ -506,8 +659,6 @@ bool tegra_cpu_edp_ready(void)
 EXPORT_SYMBOL(tegra_cpu_edp_ready);
 
 #ifdef CONFIG_DEBUG_FS
-
-static struct dentry *edp_debugfs_dir;
 
 static int edp_limit_debugfs_show(struct seq_file *s, void *data)
 {
@@ -613,6 +764,36 @@ override_out:
 	return -EINVAL;
 }
 
+static int power_edp_debugfs_show(struct seq_file *s, void *data)
+{
+	struct device *dev = s->private;
+	struct tegra_edp *edp = dev_get_drvdata(dev);
+	struct tegra_system_edp_entry *p = edp->power_edp_limits;
+	int max_nr_cpus = (int) num_possible_cpus();
+	int i, j;
+	char ncores[10] = "1-core";
+
+	if (!edp->power_edp_limits)
+		return -ENODEV;
+
+	seq_puts(s, "Power");
+	for (j = 0; j < max_nr_cpus; j++) {
+		if (j != 0)
+			snprintf(ncores, 10, "%d-cores", (j+1));
+		seq_printf(s, " %10s", ncores);
+	}
+	seq_puts(s, "\n");
+
+	for (i = 0; i < edp->power_edp_limits_size; i++, p++) {
+		seq_printf(s, "%5d", p->power_limit_100mW * 100);
+		for (j = 0; j < max_nr_cpus; j++)
+			seq_printf(s, " %10u", p->freq_limits[j]);
+		seq_puts(s, "\n");
+	}
+
+	return 0;
+}
+
 static int edp_debugfs_open(struct inode *inode, struct file *file)
 {
 	return single_open(file, edp_debugfs_show, inode->i_private);
@@ -626,6 +807,11 @@ static int edp_limit_debugfs_open(struct inode *inode, struct file *file)
 static int edp_reg_override_open(struct inode *inode, struct file *file)
 {
 	return single_open(file, edp_reg_override_show, inode->i_private);
+}
+
+static int power_edp_debugfs_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, power_edp_debugfs_show, inode->i_private);
 }
 
 static const struct file_operations edp_debugfs_fops = {
@@ -650,12 +836,20 @@ static const struct file_operations edp_reg_override_debugfs_fops = {
 	.release	= single_release,
 };
 
+static const struct file_operations power_edp_debugfs_fops = {
+	.open		= power_edp_debugfs_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 static int tegra_cpu_edp_debugfs_init(struct device *dev)
 {
 	struct tegra_edp *edp = dev_get_drvdata(dev);
 	struct dentry *d_edp;
 	struct dentry *d_edp_limit;
 	struct dentry *d_edp_reg_override;
+	struct dentry *d_power_edp;
 	struct dentry *edp_dir;
 	struct dentry *vdd_cpu_dir;
 
@@ -691,6 +885,9 @@ static int tegra_cpu_edp_debugfs_init(struct device *dev)
 	if (!d_edp_reg_override)
 		goto edp_reg_override_err;
 
+	d_power_edp = debugfs_create_file("cpu_caps", S_IRUGO, vdd_cpu_dir,
+					dev, &power_edp_debugfs_fops);
+
 	edp->dir = vdd_cpu_dir;
 
 	return 0;
@@ -708,6 +905,29 @@ edp_dir_err:
 }
 
 #endif /* CONFIG_DEBUG_FS */
+
+static int max_cpu_power_notify(struct notifier_block *b,
+				unsigned long cpupwr, void *v)
+{
+	struct platform_device *pdev = cpu_edp.pdev;
+	struct device *dev = &pdev->dev;
+
+	dev_dbg(dev, "PM QoS Max CPU Power Notify: %lu\n", cpupwr);
+
+	mutex_lock(&tegra_cpu_lock);
+	/* store the new cpu power*/
+	cpu_edp.power_edp_cpupwr = cpupwr;
+
+	tegra_edp_update_limit(dev);
+	cpufreq_update_policy(0);
+	mutex_unlock(&tegra_cpu_lock);
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block max_cpu_pwr_notifier = {
+	.notifier_call = max_cpu_power_notify,
+};
 
 static int tegra_cpu_edp_notify(
 	struct notifier_block *nb, unsigned long event, void *hcpu)
@@ -769,14 +989,15 @@ static int edp_cpufreq_policy_notifier(struct notifier_block *nb,
 				       unsigned long event, void *data)
 {
 	struct cpufreq_policy *policy = data;
+	unsigned int limit;
 
 	if (event != CPUFREQ_ADJUST)
 		return 0;
 
 	/* Limit max freq to be within edp limit. */
-
-	if (policy->max != cpu_edp.edp_freq_limit)
-		cpufreq_verify_within_limits(policy, 0, cpu_edp.edp_freq_limit);
+	limit = min(cpu_edp.edp_freq_limit, cpu_edp.power_edp_freq_limit);
+	if (policy->max != limit)
+		cpufreq_verify_within_limits(policy, 0, limit);
 
 	return 0;
 }
@@ -803,6 +1024,8 @@ static int of_cpu_edp_init(struct device_node *np,
 		if (ret)
 			return ret;
 	}
+
+	pm_qos_add_notifier(PM_QOS_MAX_CPU_POWER, &max_cpu_pwr_notifier);
 
 	cpufreq_register_notifier(&edp_cpufreq_notifier_block,
 				  CPUFREQ_POLICY_NOTIFIER);

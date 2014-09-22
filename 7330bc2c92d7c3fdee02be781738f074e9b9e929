@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "700d3be9_19e32bae",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:58:23Z",
+      "side": 1,
+      "message": "undo this change since we now define CONFIG_MALI_PLATFORM_FAKE in the config.",
+      "range": {
+        "startLine": 2611,
+        "startChar": 0,
+        "endLine": 2619,
+        "endChar": 17
+      },
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_40dda2f0",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:58:23Z",
+      "side": 1,
+      "message": "No need for #if 0, just delete this line and replace with the late_initcall()",
+      "range": {
+        "startLine": 2959,
+        "startChar": 0,
+        "endLine": 2961,
+        "endChar": 5
+      },
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ef6b30_8c07ef3a",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:58:23Z",
+      "side": 1,
+      "message": "Use a non-rockchip name here, like this:\n\nstatic int __init kbase_driver_init(void)\n{\n\treturn platform_driver_register(\u0026kbase_platform_driver);\n}\nmodule_init(kbase_driver_init);",
+      "range": {
+        "startLine": 2967,
+        "startChar": 0,
+        "endLine": 2967,
+        "endChar": 40
+      },
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ef6b30_2c0a1b44",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:58:23Z",
+      "side": 1,
+      "message": "static void __exit kbase_driver_exit(void)\n{\n\tplatform_driver_unregister(\u0026kbase_platform_driver);\n}\n\nmodule_exit(kbase_driver_exit);",
+      "range": {
+        "startLine": 2968,
+        "startChar": 0,
+        "endLine": 2968,
+        "endChar": 6
+      },
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ef6b30_ecf793ee",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2969,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:58:23Z",
+      "side": 1,
+      "message": "Leave this part unchanged:\n\n#else /* CONFIG_MALI_PLATFORM_FAKE */\n\nextern int kbase_platform_early_init(void);",
+      "range": {
+        "startLine": 2969,
+        "startChar": 0,
+        "endLine": 2969,
+        "endChar": 5
+      },
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

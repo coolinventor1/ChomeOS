@@ -16,6 +16,24 @@
       "revId": "4a4bc8077df3c7fe6315bebaab7f706ea0871929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_e0f83699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-22T06:53:27Z",
+      "side": 1,
+      "message": "Sorry, I accidentally used the old patch.",
+      "parentUuid": "f0ef6b30_91e8acc7",
+      "revId": "4a4bc8077df3c7fe6315bebaab7f706ea0871929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

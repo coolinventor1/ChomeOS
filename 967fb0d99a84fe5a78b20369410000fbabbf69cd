@@ -369,6 +369,29 @@
     },
     {
       "key": {
+        "uuid": "700d3be9_bf2c9f20",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:38:09Z",
+      "side": 1,
+      "message": "checkpatch hates all of these m_XXX macros",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "700d3be9_bc466d8b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.h",
         "patchSetId": 9

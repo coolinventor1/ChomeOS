@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f97300_616a7227",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-09-22T21:54:14Z",
+      "side": 1,
+      "message": "The indent is not aligned (there is an extra space).",
+      "revId": "77e4380ee3744f8759718180e8f02a976594a0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,24 @@
       "revId": "a39ee8990c46e82e78c90af35edf273ec132c1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0298720_5488ac63",
+        "filename": "drivers/watchdog/qcom-wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1117939
+      },
+      "writtenOn": "2014-09-22T21:43:05Z",
+      "side": 1,
+      "message": "Hey Grant- writel_relaxed() is perfectly usable here, as the architecture maintains ordering to areas mapped as \"Device memory\" (with some caveats that don\u0027t apply here).  So the two writes won\u0027t be reordered.\n\nThat being said, it\u0027s not worth arguing over, as using writel_relaxed()/readl_relaxed() doesn\u0027t really gain you much outside of performance-sensitive code path (of which this is certainly not).  So, I\u0027m perfectly fine changing these to writel().",
+      "parentUuid": "300743cd_fa4d85fe",
+      "revId": "a39ee8990c46e82e78c90af35edf273ec132c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

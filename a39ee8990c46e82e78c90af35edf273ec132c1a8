@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "300743cd_fa4d85fe",
+        "filename": "drivers/watchdog/qcom-wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-22T20:14:31Z",
+      "side": 1,
+      "message": "Why is writel_relaxed() used here instead of writel()?\nNeeds to be justified in the comment.\n\nIt looks wrong to me because we *must* write 0 to WDT_EN BEFORE setting WDT_RST. So the order is critical here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "a39ee8990c46e82e78c90af35edf273ec132c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ef6b30_91e8acc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-22T04:46:24Z",
+      "side": 1,
+      "message": "I don\u0027t believe you.  Your patch doesn\u0027t match the patch posted at the link you gave.  Specifically that patch includes a \"battery\" in the example.\n\nI think what you did was that you picked Heiko\u0027s old patch and then you labelled it as if you had picked Heiko\u0027s new patch.  That\u0027s terribly confusing.\n\nPlease be more careful.\n\n\nPlease double-check that you picked all the patches in this series correctly.",
+      "revId": "4a4bc8077df3c7fe6315bebaab7f706ea0871929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

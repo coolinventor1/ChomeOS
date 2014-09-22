@@ -1,0 +1,394 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9008efda_ce73a3be",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "definitely not DRM_INFO().",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_0e459b5e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "missing a space?",
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_5ffe2378",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "This might be cleaner without \u0027p\u0027. Perhaps something like:\n  \n addr \u003d msgs[0].buf[0];\n block \u003d addr / EDID_LENGTH;\n buf \u003d msgs[1].buf;",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_eef787ee",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "what is addr if num \u003d\u003d 3?",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_6eeb7712",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "if num is not 2 or 3, then... ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101cff1d_5633b4e0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "Perhaps move rk32_hdmi_ddc_read_byte() and rk32_hdmi_read_edid() to this file?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_1fa02bbf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "-1 ? or a real errno?",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_2e133f78",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "Usually ret \u003c 0 would be an error, and we should propagate it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101cff1d_764fd04a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "one blank line is enough",
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_a362c81a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "one blank line is enough",
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_6380b072",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "return i2c_add_adapter(i2c);",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_c35d3c5f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "remove these extra blank lines",
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9008efda_c3109cb9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "repeat?",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_7c35f50b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "no #if 1",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_ff7d7788",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "use a real errno",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 11
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101cff1d_96ca6c86",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "Can you use usleep_range() instead of mdelay(1) to free the CPU for other tasks?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 11
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101cff1d_b617a836",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "use real errno",
+      "range": {
+        "startLine": 426,
+        "startChar": 9,
+        "endLine": 426,
+        "endChar": 11
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_bc466d8b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T17:35:07Z",
+      "side": 1,
+      "message": "space after /*",
+      "range": {
+        "startLine": 664,
+        "startChar": 29,
+        "endLine": 664,
+        "endChar": 30
+      },
+      "revId": "967fb0d99a84fe5a78b20369410000fbabbf69cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+if MACH_PISTACHIO
+
+choice
+	prompt "Pistachio platform selection"
+	default MACH_PISTACHIO_FPGA
+	help
+	  Select Pistachio platform type
+
+	config MACH_PISTACHIO_FPGA
+		bool "FPGA"
+		select BUILTIN_DTB
+endchoice
+
+endif

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7080db79_2725fe10",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-23T23:17:21Z",
+      "side": 1,
+      "message": "Unfortunately, the name used here is different than the one we used in 3.10 and what cros-kernel2.eclass uses when it builds the firmware into the kernel image.  If you want to be able to build the firmware into the kernel image (required for booting from USB), then you\u0027ll need to update the eclass so it sets CONFIG_EXTRA_FIRMWARE and CONFIG_EXTRA_FIRMWARE_DIR correctly.",
+      "revId": "f300597b90cf72e51c4c137031f6588d54db96c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

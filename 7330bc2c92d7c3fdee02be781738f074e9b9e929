@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "70b29b5d_5159146a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-23T04:01:23Z",
+      "side": 1,
+      "message": "if it comes from github, can we have the original sign-off here? So we know who wrote it at least",
+      "revId": "7330bc2c92d7c3fdee02be781738f074e9b9e929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "700d3be9_19e32bae",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
         "patchSetId": 8

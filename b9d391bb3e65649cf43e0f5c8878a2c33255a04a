@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7021bb30_451f8dc0",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "add more info to introduce HDMI soc.\n\n at least need 4 line, the scripts/checkpatch.pl requires it.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7021bb30_651c11cb",
+        "filename": "drivers/gpu/drm/rockchip/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "remove LVDS, I think you just want add hdmi",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901c6ffc_a85519dc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "Need a blank line between value define and runtime code.\n\nPlease use \"scripts/checkpatch.pl --subjective -f xxx.c\" to check the driver.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300743cd_801fbcbf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "Need a blank line when return at the end of the function.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300743cd_601c28cb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "same here and everywhere, need a blank line",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901c6ffc_48ef9dd3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "Please do not hard code lcdc_id here, see the example to get vop id:\n\ndrivers/gpu/drm/rockchip/rockchip_edp_core.c:\n\nret \u003d rockchip_drm_encoder_get_mux_id(edp-\u003edev-\u003eof_node, encoder);\nif (ret \u003c 0)\n\t\treturn;\n\nif (ret \u003d\u003d ROCKCHIP_CRTC_VOPL)\n\tval \u003d EDP_SEL_VOP_LIT | (EDP_SEL_VOP_LIT \u003c\u003c 16);\nelse\n\tval \u003d EDP_SEL_VOP_LIT \u003c\u003c 16;",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50b7574c_70eed023",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "phy_int will be set by phy_int \u003d hdmi_readl(hdmi, IH_PHY_STAT0);\n\nso I think \"int phy_int, i2cm_int ...\" is better.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901c6ffc_e8f311bc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "space after /*.\n\n/* xxx */",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300743cd_00c44cd9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "I think rename \"rk32\" to \"rockchip\" is better.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7021bb30_85ae051b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "remove the return, and then we can test hdmi dpms.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300743cd_80b85c5d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "maybe kzalloc return NULL, I think check the video pointer is better.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f97300_24551882",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_ddc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "keep blank only one line",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7021bb30_c5dcfda9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "at this case:\nif (..)\n   return or break;\nelse\n   xxx;\n\njust remove else, like:\nif (...)\n   return or break;\nxxx;",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901c6ffc_a8d0b903",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "rename to \"_ROCKCHIP_HDMI_HW_H\"",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901c6ffc_88d7f5f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-09-23T05:40:35Z",
+      "side": 1,
+      "message": "#define FC_AUDSSTAT»       »       »       0x1064\n\nspace after define, not tab.",
+      "revId": "b9d391bb3e65649cf43e0f5c8878a2c33255a04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

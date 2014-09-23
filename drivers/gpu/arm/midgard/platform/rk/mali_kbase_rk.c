@@ -90,10 +90,98 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
 }
 
+#if 1//def CONFIG_MALI_MIDGARD_DEBUG_SYS
+static ssize_t show_clock(struct device *dev,
+			struct device_attribute *attr, char *buf)
+{
+	struct kbase_device *kbdev;
+	struct kbase_rk *platform;
+	ssize_t ret = 0;
+	unsigned int clkrate;
+
+	kbdev = dev_get_drvdata(dev);
+
+	if (!kbdev)
+		return -ENODEV;
+
+	platform = (struct kbase_rk *)kbdev->platform_context;
+	if (!platform)
+		return -ENODEV;
+
+	if (!platform->sclk) {
+		dev_dbg(kbdev->dev, "mali_sclk not init\n");
+		return -ENODEV;
+	}
+	clkrate = clk_get_rate(platform->sclk);
+	ret += snprintf(buf + ret, PAGE_SIZE - ret, "%d\n",
+				clkrate);
+
+	return ret;
+}
+
+static ssize_t show_freqs(struct device *dev,
+			struct device_attribute *attr, char *buf)
+{
+	struct kbase_device *kbdev;
+	struct kbase_rk *platform;
+	ssize_t ret = 0;
+	int i;
+
+	kbdev = dev_get_drvdata(dev);
+
+	if (!kbdev)
+		return -ENODEV;
+
+	platform = (struct kbase_rk *)kbdev->platform_context;
+	if (!platform)
+		return -ENODEV;
+
+	if (!platform->sclk) {
+		dev_dbg(kbdev->dev, "mali_sclk not init\n");
+		return -ENODEV;
+	}
+
+	/* To be revised  */
+	for (i = 0; i < MALI_DVFS_STEP; i++)
+		ret += snprintf(buf + ret, PAGE_SIZE - ret, "%d\n",
+				p_mali_dvfs_infotbl[i].clock * 1000);
+
+	return ret;
+}
+
+DEVICE_ATTR(clock, S_IRUGO, show_clock, NULL);
+DEVICE_ATTR(available_frequencies, S_IRUGO, show_freqs, NULL);
+
+int kbase_platform_create_sysfs_file(struct device *dev)
+{
+	if (device_create_file(dev, &dev_attr_clock)) {
+		dev_err(dev, "Couldn't create sysfs file [clock]\n");
+		goto out;
+	}
+    if (device_create_file(dev, &dev_attr_available_frequencies)) {
+        dev_err(dev, "Couldn't create sysfs file [available_frequencies]\n");
+        goto out;
+    }
+	return 0;
+ out:
+	return -ENOENT;
+}
+
+void kbase_platform_remove_sysfs_file(struct device *dev)
+{
+	device_remove_file(dev, &dev_attr_clock);
+	device_remove_file(dev, &dev_attr_available_frequencies);
+}
+#endif				/* CONFIG_MALI_MIDGARD_DEBUG_SYS */
+
 mali_error kbase_device_runtime_init(struct kbase_device *kbdev)
 {
     pm_suspend_ignore_children(kbdev->dev, true);
     pm_runtime_enable(kbdev->dev);
+#if 1//def CONFIG_MALI_MIDGARD_DEBUG_SYS
+    if (kbase_platform_create_sysfs_file(kbdev->dev))
+        return MALI_ERROR_FUNCTION_FAILED;
+#endif              /* CONFIG_MALI_MIDGARD_DEBUG_SYS */
     return MALI_ERROR_NONE;
 }
 
@@ -306,6 +394,10 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
     pm_runtime_disable(kbdev->dev);
 	kbase_platform_dvfs_term(kbdev);
 	unregister_pm_notifier(&mali_pm_nb);
+
+#if 1//def CONFIG_MALI_MIDGARD_DEBUG_SYS
+	kbase_platform_remove_sysfs_file(kbdev->dev);
+#endif              /* CONFIG_MALI_MIDGARD_DEBUG_SYS */
 
 	kbdev->platform_context = NULL;
 }

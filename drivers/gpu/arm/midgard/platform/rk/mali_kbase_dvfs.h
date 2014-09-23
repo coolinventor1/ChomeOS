@@ -25,6 +25,9 @@ struct mali_dvfs_info {
 	unsigned long long time;
 };
 
+extern struct mali_dvfs_info *p_mali_dvfs_infotbl;
+extern unsigned int MALI_DVFS_STEP;
+
 int kbase_dvfs_set_clock(struct kbase_device *kbdev, unsigned int freq);
 void kbase_dvfs_set_level(struct kbase_device *kbdev, int level);
 int kbase_dvfs_get_level(int freq);

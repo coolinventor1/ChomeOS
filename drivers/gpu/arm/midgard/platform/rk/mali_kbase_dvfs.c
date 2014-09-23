@@ -53,6 +53,7 @@ static struct mali_dvfs_info mali_dvfs_infotbl[] = {
 	{ 1000000, 400000, 65, 85, 0 },
 	{ 1150000, 600000, 85, 100, 0 },
 };
+struct mali_dvfs_info *p_mali_dvfs_infotbl = mali_dvfs_infotbl;
 
 unsigned int MALI_DVFS_STEP = ARRAY_SIZE(mali_dvfs_infotbl);
 
@@ -391,6 +392,7 @@ int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 		for (i = 0; i < MALI_DVFS_STEP; i++)
 			calculate_dvfs_max_min_threshold(i);
 #endif
+		p_mali_dvfs_infotbl = mali_dvfs_infotbl;
 	}
 not_assigned:
 	ret = kbase_dvfs_regulator_init(kbdev);

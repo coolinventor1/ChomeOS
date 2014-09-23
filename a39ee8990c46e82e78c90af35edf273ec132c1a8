@@ -40,6 +40,24 @@
       "revId": "a39ee8990c46e82e78c90af35edf273ec132c1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01507f5_7a8cd125",
+        "filename": "drivers/watchdog/qcom-wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-23T00:51:57Z",
+      "side": 1,
+      "message": "While the current HW might not re-order, future version of gcc might with a future version of the kernel. The whole point of relaxed MMIO accessors is to enable that kind of optimization and document where strict order is NOT required.\n\nSorry - I have strong opinions about this having been bitten by write ordering bugs on IA64 and parisc systems too many times.\n\nI\u0027ll be happy to see a version of the code that uses writel.",
+      "parentUuid": "d0298720_5488ac63",
+      "revId": "a39ee8990c46e82e78c90af35edf273ec132c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

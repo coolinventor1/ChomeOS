@@ -101,6 +101,28 @@
 		priority = /bits/ 8 <200>;
 	};
 
+	vdd_log: pwm-regulator {
+		compatible = "pwm-regulator";
+		pwms = <&pwm1 0 2000 0>;
+
+		/* This is based on measurements on a rev1 w/ bad stuffings */
+		voltage-table = <1570000 0>,
+				<1386000 29>,
+				<1350000 34>,
+				<1300000 41>,
+				<1250000 49>,
+				<1200000 57>,
+				<1150000 64>,
+				<1100000 73>,
+				<1050000 80>,
+				<1000000 88>,
+				< 950000 97>;
+
+		regulator-min-microvolt = <950000>;
+		regulator-max-microvolt = <1386000>;
+		regulator-name = "vdd_logic";
+	};
+
 	vcc38_sys: vcc38-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc38_sys";
@@ -484,6 +506,15 @@
 
 &pwm0 {
 	status = "okay";
+};
+
+
+&pwm1 {
+	status = "okay";
+
+	/* We won't actually enable the PWM until it's ready */
+	pinctrl-names ="active";
+	pinctrl-0 = <&pwm1_pin>;
 };
 
 &uart0 {

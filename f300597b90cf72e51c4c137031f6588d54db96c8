@@ -34,6 +34,24 @@
       "revId": "f300597b90cf72e51c4c137031f6588d54db96c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "108f9fae_c71534a7",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-24T19:59:28Z",
+      "side": 1,
+      "message": "Yes, that\u0027s probably best.  The ebuild (overlay-nyan/sys-kernel/xhci-firmware/) will need to be updated too.\n\nBTW, I don\u0027t see an ebuild anywhere to install the xhci firmware for ryu.  Do you know if Tegra132 uses the same binary as Tegra124?  I would assume it does, but it would be good to make sure.",
+      "parentUuid": "3063c3c5_8b033d76",
+      "revId": "f300597b90cf72e51c4c137031f6588d54db96c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

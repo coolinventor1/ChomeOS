@@ -567,6 +567,8 @@ void regmap_debugfs_initcall(void)
 {
 	struct regmap_debugfs_node *node, *tmp;
 
+	return;
+
 	regmap_debugfs_root = debugfs_create_dir("regmap", NULL);
 	if (!regmap_debugfs_root) {
 		pr_warn("regmap: Failed to create debugfs root\n");

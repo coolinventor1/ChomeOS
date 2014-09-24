@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08beba0_dd7d0b89",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-24T00:07:36Z",
+      "side": 1,
+      "message": "I\u0027m also a bit curious about whether \"2000\" is right.",
+      "revId": "8c6ccafda3c6e77baedcbcbb8353e03bb54273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

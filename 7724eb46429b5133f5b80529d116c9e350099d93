@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "308ae39d_6592a293",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-09-24T22:02:47Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessarily true.",
+      "revId": "7724eb46429b5133f5b80529d116c9e350099d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

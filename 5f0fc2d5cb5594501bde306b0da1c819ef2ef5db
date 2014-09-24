@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "f08beba0_e6f15446",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-24T15:30:08Z",
+      "side": 1,
+      "message": "See \u003chttps://chromium-review.googlesource.com/#/c/217429/2/arch/arm/boot/dts/rk3288.dtsi\u003e",
+      "parentUuid": "70db7bad_cca39f9d",
+      "revId": "5f0fc2d5cb5594501bde306b0da1c819ef2ef5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508d97f1_af64c59b",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 3

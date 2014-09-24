@@ -16,6 +16,24 @@
       "revId": "f300597b90cf72e51c4c137031f6588d54db96c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3063c3c5_8b033d76",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T19:32:19Z",
+      "side": 1,
+      "message": "Would you suggest changing the 3.10 kernel\u0027s firmware_file location to match this one and then switching the eclass to this new location?",
+      "parentUuid": "7080db79_2725fe10",
+      "revId": "f300597b90cf72e51c4c137031f6588d54db96c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

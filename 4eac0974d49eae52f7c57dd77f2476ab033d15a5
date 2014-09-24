@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50859788_2955d5da",
+        "filename": "arch/arm64/kernel/psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-09-24T21:03:45Z",
+      "side": 1,
+      "message": "This confuses me in that it seems like it goes completely against the commit message description. !CONFIG_SMP mean uniprocessor. Just because we exposed these ops doesn\u0027t mean any of the fields are valid. Where am I getting confused?",
+      "revId": "4eac0974d49eae52f7c57dd77f2476ab033d15a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

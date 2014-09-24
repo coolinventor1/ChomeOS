@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "70db7bad_cca39f9d",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-24T10:23:33Z",
+      "side": 1,
+      "message": "AFAICT, we leave our GPLL (584 MHz) and CPLL (384 MHz) at their default values.  Thus, we cannot actually quite hit these frequencies.  Instead we hit:\n  \n   99000\n  198000\n  297000\n  384000\n  594000\n\nIs there any reason we do not program the PLLs to 600 \u0026 400 MHz?",
+      "range": {
+        "startLine": 417,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 9
+      },
+      "revId": "5f0fc2d5cb5594501bde306b0da1c819ef2ef5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508d97f1_af64c59b",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 3

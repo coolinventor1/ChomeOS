@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9049cf4f_cc2623d8",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:08:38Z",
+      "side": 1,
+      "message": "It appears to be ACLK_PERI that\u0027s causing my crashes at bootup.",
+      "revId": "3b382312806ef43ff98332dfec7f12fd865b6462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704e1b58_74bb46a8",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:08:38Z",
+      "side": 1,
+      "message": "Many of these values are nice round values and not things that can actually be achieved.  Should we maybe consider putting real values in there?  Like:\n* cpll gets 456MHz since 500MHz isn\u0027t in the table.  \n* hclk_peri gets 148.5MHz since 150MHz isn\u0027t in the table.\n* pclk_peri gets 74.25MHz (not 75MHz)\n\n...etc, etc.",
+      "revId": "3b382312806ef43ff98332dfec7f12fd865b6462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

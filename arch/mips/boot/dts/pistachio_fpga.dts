@@ -1,0 +1,133 @@
+/*
+ * Copyright (C) 2012 Imagination Technologies Ltd.
+ * Copyright (C) 2014 Google, Inc.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/mips-gic.h>
+
+/ {
+	model = "IMG Pistachio SoC FPGA";
+	compatible = "img,pistachio-fpga";
+
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	interrupt-parent = <&gic>;
+
+	memory {
+		device_type = "memory";
+		reg =  <0x00000000 0x08000000>;
+	};
+
+	gic: interrupt-controller@1bdc0000 {
+		compatible = "mti,gic";
+		reg = <0x1bdc0000 0x20000>;
+
+		interrupt-controller;
+		#interrupt-cells = <3>;
+
+		timer {
+			compatible = "mti,gic-timer";
+			interrupts = <GIC_LOCAL 1 IRQ_TYPE_NONE>;
+			clock-frequency = <50000000>;
+		};
+	};
+
+	clocks {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		system_clk: clock@0 {
+			compatible = "fixed-clock";
+			reg = <0>;
+			#clock-cells = <0>;
+			clock-frequency = <50000000>;
+			clock-output-names = "system_clk";
+		};
+
+		utmi_clk: clock@1 {
+			compatible = "fixed-clock";
+			reg = <1>;
+			#clock-cells = <0>;
+			clock-frequency = <60000000>;
+			clock-output-names = "utmi_clk";
+		};
+
+		uart_clk: clock@2 {
+			compatible = "fixed-clock";
+			reg = <2>;
+			#clock-cells = <0>;
+			clock-frequency = <1843200>;
+			clock-output-names = "uart_clk";
+		};
+
+		clk_32k: clock@3 {
+			compatible = "fixed-clock";
+			reg = <3>;
+			#clock-cells = <0>;
+			clock-frequency = <32768>;
+			clock-output-names = "clk_32k";
+		};
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		uart@18101400 {
+			compatible = "snps,dw-apb-uart";
+			reg = <0x18101400 0x100>;
+			interrupts = <GIC_SHARED 24 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&uart_clk>;
+			clock-names = "baudclk";
+			reg-shift = <2>;
+			reg-io-width = <4>;
+		};
+
+		usb@18120000 {
+			compatible = "img,pistachio-usb";
+			reg = <0x18120000 0x1c000>;
+			interrupts = <GIC_SHARED 49 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&system_clk>;
+			clock-names = "otg";
+		};
+
+		ethernet@18140000 {
+			compatible = "snps,dwmac";
+			reg = <0x18140000 0x2000>;
+			interrupts = <GIC_SHARED 50 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "macirq";
+			clocks = <&system_clk>;
+			clock-names = "stmmaceth";
+			mac-address = [000000000000];
+			phy-mode = "rmii";
+		};
+
+		mmc@18142000 {
+			compatible = "img,pistachio-dw-mshc";
+			reg = <0x18142000 0x400>;
+			interrupts = <GIC_SHARED 39 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&system_clk>;
+			clock-names = "ciu";
+
+			fifo-depth = <0x20>;
+			bus-width = <1>;
+			num-slots = <1>;
+			disable-wp;
+		};
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,115200 earlycon=uart8250,mmio32,0x18101400,115200";
+	};
+};

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9049cf4f_4cab130c",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-09-25T21:26:13Z",
+      "side": 1,
+      "message": "end_of_msg_delay was used on big to fix some probably unrelated bug. I would rather not touch it given that I don\u0027t know why it was implemented or how to test for the lack of it.\n\nWe can\u0027t use end_of_msg because it has to be at the start for veyron.",
+      "parentUuid": "5053d7fc_d0f31cbc",
+      "revId": "5598a435435761917b97ddc8754565436196f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704e1b58_54d1e28b",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1

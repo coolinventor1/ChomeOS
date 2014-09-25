@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9049cf4f_ec404771",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:30:33Z",
+      "side": 1,
+      "message": "I would assert that end_of_msg delay isn\u0027t needed, but I wasn\u0027t involved in the project where it was added.  On some tegra systems this is 2ms (!!).  That\u0027s an incredible amount of time and doesn\u0027t seem sensible, so my guess is that it was hiding a bug.  We could file an issue for someone working on tegra systems in 3.14 to try to remove it.\n\nFrom the comment below it sounds important that \"end_of_msg_delay\" is at the end.  Specifically it\u0027s a delay after the message was sent but before the chip select goes high (according to the comment).  That\u0027s not the same as \"start_of_msg_delay\" where we bring chip select low and then delay.",
+      "parentUuid": "9049cf4f_4cab130c",
+      "revId": "5598a435435761917b97ddc8754565436196f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704e1b58_54d1e28b",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1

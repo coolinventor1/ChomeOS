@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90d62f81_ed782102",
+        "filename": "drivers/soc/tegra/sleep-tegra132.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-09-25T06:13:29Z",
+      "side": 1,
+      "message": "Ok, I thought we didn\u0027t support hypervisor mode in Chrome OS. Will fix this.",
+      "parentUuid": "50859788_06cb9e5a",
+      "revId": "9913204ea0271826801ec9d4f19ef68aac31586f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50859788_c6a9b680",
         "filename": "drivers/soc/tegra/sleep-tegra132.S",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-24T18:19:14Z",
       "side": 1,
       "message": "I\u0027m not familiar with this stuff. What is this doing?",
+      "revId": "9913204ea0271826801ec9d4f19ef68aac31586f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_0d701515",
+        "filename": "drivers/soc/tegra/sleep-tegra132.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-09-25T06:13:29Z",
+      "side": 1,
+      "message": "In Tegra, we use flow controller to capture CPU\u0027s wfi/wfe signal to trigger CPU PM function. That includes trigger condition(wfi/wfe of which CPU), wake up condition(interrupt or something else) and action(cluster switch or power gate). After resume, we clear all the flag here to avoid it catch up wfi/wfe instruction somewhere in kernel by accident.",
+      "parentUuid": "50859788_c6a9b680",
       "revId": "9913204ea0271826801ec9d4f19ef68aac31586f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

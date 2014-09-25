@@ -239,7 +239,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_PRIVATE_RK3288_HEADER,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Header",
-		.elem_size = RK3288_HEADER_SIZE,
+		.elem_size = RK3288_MAX_HEADER_SIZE,
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
@@ -247,7 +247,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_PRIVATE_RK3288_REG_PARAMS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Reg Params",
-		.elem_size = RK3288_REG_PARAMS_SIZE,
+		.elem_size = sizeof(struct rk3288_vpu_regs),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
@@ -833,7 +833,7 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		if (!ctrl->store)
 			return -EINVAL;
 
-		memcpy(ctx->reg_params, ctrl->p_new.p, sizeof(ctx->reg_params));
+		memcpy((void *)&ctx->reg_params, ctrl->p_new.p, sizeof(ctx->reg_params));
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:

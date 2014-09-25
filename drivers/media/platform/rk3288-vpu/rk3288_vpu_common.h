@@ -43,8 +43,7 @@
 #define VPU_MAX_CTRLS		70
 #define VPU_MAX_PLANES		3
 
-#define RK3288_HEADER_SIZE	128
-#define RK3288_REG_PARAMS_SIZE	656
+#define RK3288_MAX_HEADER_SIZE	128
 #define RK3288_HW_PARAMS_SIZE	5487
 #define RK3288_RET_PARAMS_SIZE	488
 
@@ -160,6 +159,35 @@ enum rk3288_vpu_ctx_state {
 	VPU_CTX_ACTIVE		= BIT(3),
 };
 
+/* TODO:fill in more regs for dec */
+struct rk3288_vpu_regs {
+	u32 reserved1[5];
+	u32 enc_base_stream;
+	u32 enc_base_control;
+	u32 enc_base_ref_lum;
+	u32 enc_base_ref_chr;
+	u32 enc_base_rec_lum;
+	u32 enc_base_rec_chr;
+	u32 enc_base_in_lum;
+	u32 enc_base_in_cb;
+	u32 enc_base_in_cr;
+	u32 enc_picture_type;
+	u32 reserved2[9];
+	u32 enc_stream_buf_limit;
+	u32 reserved3[1];
+	u32 enc_base_vp8_probcount;
+	u32 reserved4[10];
+	u32 enc_start_offset;
+	u32 reserved5[13];
+	u32 enc_base_cabac_ctx;
+	u32 enc_base_mv_write;
+	u32 reserved6[5];
+	u32 enc_base_partition_1;
+	u32 reserved7[12];
+	u32 enc_base_vp8_segment_map;
+	u32 reserved8[92];
+};
+
 /**
  * struct rk3288_vpu_ctx - Context (instance) private data.
  *
@@ -203,8 +231,8 @@ struct rk3288_vpu_ctx {
 	int dst_bufs_cnt;
 
 	/* Control values */
-	u8 header[RK3288_HEADER_SIZE];
-	u32 reg_params[RK3288_REG_PARAMS_SIZE / 4];
+	u8 header[RK3288_MAX_HEADER_SIZE];
+	struct rk3288_vpu_regs reg_params;
 	void *priv_src;
 	void *priv_dst;
 

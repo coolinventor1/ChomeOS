@@ -59,7 +59,7 @@
 #define VPU_PARAM_ENC_PICTURE_TYPE		(0x038 / 4)
 #define VPU_PARAM_ENC_STREAM_BUF_LIMIT		(0x060 / 4)
 #define VPU_PARAM_ENC_BASE_VP8_PROBCOUNT	(0x068 / 4)
-#define VPU_PARAM_ENC_STARET_OFFSET		(0x094 / 4)
+#define VPU_PARAM_ENC_START_OFFSET		(0x094 / 4)
 #define VPU_PARAM_ENC_BASE_CABAC_CTX		(0x0cc / 4)
 #define VPU_PARAM_ENC_BASE_MV_WRITE		(0x0d0 / 4)
 #define VPU_PARAM_ENC_BASE_PARTITION_1		(0x0e8 / 4)
@@ -68,8 +68,8 @@
 #define VPU_REG_ENC_GATE_BIT		BIT(4)
 #define VPU_REG_ENC_INTERRUPT_BIT	BIT(0)
 
-#define VPU_STARTET_OFFSET_MASK		(0x3f << 23)
-#define VPU_STARTET_OFFSET_SHIFT	23
+#define VPU_START_OFFSET_MASK		(0x3f << 23)
+#define VPU_START_OFFSET_SHIFT		23
 
 #define VPU_REG_DEC_INTERRUPT		0x4
 
@@ -427,7 +427,7 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 	return ctx->hdr_size + ext_hdr_size + data_size;
 }
 
-static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx, u32 *regs)
+static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_regs *regs)
 {
 	dma_addr_t rec_buf_addr = ctx->ext_buf_dma;
 	size_t width = ctx->src_fmt.width;
@@ -435,6 +435,8 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx, u32 *regs)
 	dma_addr_t dst_addr;
 	size_t aligned_size;
 	u32 start_offset;
+
+	printk("vp8_patch_regs:%d\n", sizeof(*regs));
 
 	if (ctx->ref_buf_dma == ctx->ext_buf_dma)
 		rec_buf_addr += FIX_SIZE(width, height) * 3 / 2;
@@ -444,9 +446,9 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx, u32 *regs)
 	 * align 64bits->|<-start offset->|
 	 * |<---------header size-------->|<---dst buf---
 	 ***/
-	aligned_size = regs[VPU_PARAM_ENC_BASE_STREAM];
-	start_offset = (regs[VPU_PARAM_ENC_STARET_OFFSET]
-			& VPU_STARTET_OFFSET_MASK) >> VPU_STARTET_OFFSET_SHIFT;
+	aligned_size = regs->enc_base_stream;
+	start_offset = (regs->enc_start_offset
+			& VPU_START_OFFSET_MASK) >> VPU_START_OFFSET_SHIFT;
 	dst_addr = ctx->dst_buf + aligned_size;
 
 	/**
@@ -457,42 +459,42 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx, u32 *regs)
 	 * |<----------header size---------->|
 	 */
 	ctx->hdr_size = aligned_size + (start_offset >> 3);
-	ctx->keyframe = !!(regs[VPU_PARAM_ENC_PICTURE_TYPE] & 0x08);
+	ctx->keyframe = !!(regs->enc_picture_type & 0x08);
 
 	/* 1 / 10 for header, rest for dct partion */
 	ctx->dct_partition_offset = round_up(ctx->dst_size / 10, 8);
 
-	regs[VPU_PARAM_ENC_BASE_STREAM] = dst_addr;
-	regs[VPU_PARAM_ENC_BASE_CONTROL] = ctx->ctrl_buf_dma;
-	regs[VPU_PARAM_ENC_BASE_MV_WRITE] = ctx->mv_buf_dma;
-	regs[VPU_PARAM_ENC_BASE_PARTITION_1] = ctx->dst_buf
-						+ ctx->dct_partition_offset;
-	regs[VPU_PARAM_ENC_STREAM_BUF_LIMIT] = ctx->dst_size
-						- ctx->dct_partition_offset;
-	regs[VPU_PARAM_ENC_BASE_VP8_PROBCOUNT] = ctx->priv_dst_buf;
+	regs->enc_base_stream = dst_addr;
+	regs->enc_base_control = ctx->ctrl_buf_dma;
+	regs->enc_base_mv_write = ctx->mv_buf_dma;
+	regs->enc_base_partition_1 = ctx->dst_buf
+					+ ctx->dct_partition_offset;
+	regs->enc_stream_buf_limit = ctx->dst_size
+					- ctx->dct_partition_offset;
+	regs->enc_base_vp8_probcount = ctx->priv_dst_buf;
 
 	/* these two tables are stored in contiguous space */
-	regs[VPU_PARAM_ENC_BASE_CABAC_CTX] = ctx->priv_src_buf
-						+ VP8_CABAC_CTX_OFFSET;
-	regs[VPU_PARAM_ENC_BASE_VP8_SEGMENT_MAP] = ctx->priv_src_buf
-						+ VP8_CABAC_CTX_OFFSET
-						+ VP8_CABAC_CTX_SIZE;
+	regs->enc_base_cabac_ctx = ctx->priv_src_buf
+					+ VP8_CABAC_CTX_OFFSET;
+	regs->enc_base_vp8_segment_map = ctx->priv_src_buf
+					+ VP8_CABAC_CTX_OFFSET
+					+ VP8_CABAC_CTX_SIZE;
 
 	/* set ref buf */
-	regs[VPU_PARAM_ENC_BASE_REF_LUM] = ctx->ref_buf_dma;
-	regs[VPU_PARAM_ENC_BASE_REF_CHR] = ctx->ref_buf_dma
-						+ FIX_SIZE(width, height);
+	regs->enc_base_ref_lum = ctx->ref_buf_dma;
+	regs->enc_base_ref_chr = ctx->ref_buf_dma
+				+ FIX_SIZE(width, height);
 
 	/* set rec buf */
-	regs[VPU_PARAM_ENC_BASE_REC_LUM] = rec_buf_addr;
-	regs[VPU_PARAM_ENC_BASE_REC_CHR] = rec_buf_addr
-						+ FIX_SIZE(width, height);
+	regs->enc_base_rec_lum = rec_buf_addr;
+	regs->enc_base_rec_chr = rec_buf_addr
+				+ FIX_SIZE(width, height);
 	ctx->ref_buf_dma = rec_buf_addr;
 
 	/* set src bufs */
-	regs[VPU_PARAM_ENC_BASE_IN_LUM] = ctx->src_buf[0];
-	regs[VPU_PARAM_ENC_BASE_IN_CB] = ctx->src_buf[1];
-	regs[VPU_PARAM_ENC_BASE_IN_CR] = ctx->src_buf[2];
+	regs->enc_base_in_lum = ctx->src_buf[0];
+	regs->enc_base_in_cb = ctx->src_buf[1];
+	regs->enc_base_in_cr = ctx->src_buf[2];
 
 	/* Clear the control buffer. */
 	memset(ctx->ctrl_buf, 0, CTRL_BUF_SIZE);
@@ -502,10 +504,9 @@ void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)
 {
 	u32 codec_mode = ctx->vpu_dst_fmt->codec_mode;
 	struct rk3288_vpu_dev *vpu = ctx->dev;
-	u32 regs[RK3288_REG_PARAMS_SIZE / 4];
+	struct rk3288_vpu_regs regs = ctx->reg_params;
 
 	vpu->current_ctx = ctx;
-	memcpy(regs, ctx->reg_params, sizeof(regs));
 
 	switch (codec_mode) {
 	case RK_VPU_CODEC_H264D:
@@ -516,9 +517,9 @@ void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)
 		break;
 
 	case RK_VPU_CODEC_VP8E:
-		vp8_patch_regs(ctx, regs);
+		vp8_patch_regs(ctx, &regs);
 
-		rk3288_vpu_encode(vpu, regs);
+		rk3288_vpu_encode(vpu, (u32 *)&regs);
 		break;
 
 	default:

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5053d7fc_70bb50a8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:25:08Z",
+      "side": 1,
+      "message": "The pinctrl line is not necessary since it\u0027s already in rk3288.dtsi",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704e1b58_d7215490",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:25:08Z",
+      "side": 1,
+      "message": "You should add a pinctrl here for GPIO7_A4.  Even though the interrupt isn\u0027t used, it\u0027s nice to make sure we\u0027ve got the right muxing / pulls:\n\n tpm: tpm@20 {\n   compatible \u003d \"infineon,slb9645tt\";\n\n   /* Unused irq; but still need to configure the pins */\n   pinctrl-names \u003d \"default\";\n   pinctrl-0 \u003d \u003c\u0026tpm_int\u003e;\n\n   powered-while-suspended;\n   reg \u003d \u003c0x20\u003e;\n };\n\n...\n\nUnder pinctrl:\n\n tpm {\n   tpm_int: tpm-int {\n     rockchip,pins \u003d \u003c7 4 RK_FUNC_GPIO \u0026pcfg_pull_none\u003e;\n   };\n };\n\nI think that\u0027s right, anyway.  It looks from my schematics as if there\u0027s an external pull on that line so we can disable our internal.",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5053d7fc_d0c23c17",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-25T21:25:08Z",
+      "side": 1,
+      "message": "You probably want \"powered-while-suspended;\"",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

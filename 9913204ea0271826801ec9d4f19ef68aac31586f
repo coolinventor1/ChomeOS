@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "108f9fae_533c86d8",
+        "filename": "drivers/soc/tegra/sleep-tegra132.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-09-25T12:30:17Z",
+      "side": 1,
+      "message": "As for EL2 in general, I think we\u0027d want to leave the option open. Therefore, we should not do anything to preclude EL2 from being used.\n\nThe gic init further up? Or the kernel\u0027s gic code? All this stuff should be done by the resume firmware, ideally.",
+      "parentUuid": "b0a7b322_25b1a2ca",
+      "revId": "9913204ea0271826801ec9d4f19ef68aac31586f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50859788_c6a9b680",
         "filename": "drivers/soc/tegra/sleep-tegra132.S",
         "patchSetId": 2

@@ -457,6 +457,12 @@
 
 &i2c1 {
 	status = "okay";
+	pinctrl-0 = <&i2c1_xfer>;
+
+	tpm: tpm@20 {
+		compatible = "infineon,slb9645tt";
+		reg = <0x20>;
+	};
 };
 
 &i2c2 {

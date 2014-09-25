@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b0a7b322_25b1a2ca",
+        "filename": "drivers/soc/tegra/sleep-tegra132.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-09-25T10:07:36Z",
+      "side": 1,
+      "message": "Oops. I saw gic init fail of the 2nd CPU if switching EL2 here. Debugging it.",
+      "parentUuid": "90d62f81_ed782102",
+      "revId": "9913204ea0271826801ec9d4f19ef68aac31586f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50859788_c6a9b680",
         "filename": "drivers/soc/tegra/sleep-tegra132.S",
         "patchSetId": 2

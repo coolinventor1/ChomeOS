@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_00da9484",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "This does not need to be conditional.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_30ba90f7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "Always use scnprintf() for sysfs attributes:\n\n\treturn scnprintf(buf, PAGE_SIZE, \"%lu\\n\",\n\t\t\t clk_get_rate(kbase_rk-\u003eclk));",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_e0de6876",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "Just print a single number, and in Hz, not MHz.",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 128,
+        "endChar": 27
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70db7bad_52890a14",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "Just print the list of frequencies on one line:\n\n  for (i \u003d 0; ...)\n\tret +\u003d scnprintf(buf + ret, PAGE_SIZE - ret, \"%lu \", m_f_t[i].f);\n  ret +\u003d scnprintf(buf + ret, PAGE_SIZE - ret, \"\\n\");",
+      "range": {
+        "startLine": 170,
+        "startChar": 43,
+        "endLine": 170,
+        "endChar": 69
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_40e49c44",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "Just always do this part. (not just DEBUG_SYS).",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 1
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_20e19034",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "goto unprepare_clk;",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 20
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70db7bad_b2768655",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "blank line between",
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_80ee8420",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-25T16:32:41Z",
+      "side": 1,
+      "message": "Down here do:\n\n  unprepare_clk:\n    clk_unprepare(kbase_rk-\u003eclk);\n\n    return MALI_FALSE;",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 1
+      },
+      "revId": "02793b39ee2506509cd04e3f66508497d013c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

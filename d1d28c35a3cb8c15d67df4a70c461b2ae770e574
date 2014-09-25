@@ -16,6 +16,24 @@
       "revId": "d1d28c35a3cb8c15d67df4a70c461b2ae770e574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b06ed3ae_761c0ecb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-09-25T06:47:11Z",
+      "side": 1,
+      "message": "Sorry, forgot to update the commit message, no \u0027Division by zero\u0027 any more based on latest mainline of 3.14.",
+      "parentUuid": "50859788_e944cd64",
+      "revId": "d1d28c35a3cb8c15d67df4a70c461b2ae770e574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

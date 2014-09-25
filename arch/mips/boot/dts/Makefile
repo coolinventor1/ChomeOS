@@ -1,4 +1,5 @@
 dts-dirs	+= cavium-octeon
+dts-dirs	+= img
 dts-dirs	+= lantiq
 dts-dirs	+= mti
 dts-dirs	+= netlogic

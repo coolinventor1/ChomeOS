@@ -16,6 +16,24 @@
       "revId": "83335202d85046fccc65cc4d03ae6f424c547e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c347c9_e445cf7e",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu-pinmux.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-09-26T21:02:20Z",
+      "side": 1,
+      "message": "yeah, i\u0027m working on an upstream patch to the autogen python scripts that will generate this node automagically.",
+      "parentUuid": "b0433333_5409e2bc",
+      "revId": "83335202d85046fccc65cc4d03ae6f424c547e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

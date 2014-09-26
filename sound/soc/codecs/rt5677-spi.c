@@ -112,8 +112,10 @@ static int rt5677_spi_pcm_open(struct snd_pcm_substream *substream)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(rtd->codec);
 
+	PKRR;
 	rt5677->set_dsp_vad(rtd->codec, true);
 	snd_soc_set_runtime_hwparams(substream, &rt5677_spi_pcm_hardware);
+	PKXX;
 	return 0;
 }
 
@@ -124,8 +126,10 @@ static int rt5677_spi_pcm_close(struct snd_pcm_substream *substream)
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
 
+	PKRR;
 	cancel_delayed_work_sync(&rt5677_dsp->copy_work);
 	rt5677->set_dsp_vad(rtd->codec, false);
+	PKXX;
 	return 0;
 }
 
@@ -136,6 +140,7 @@ static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
 	int ret;
+	PKRR;
 
 	mutex_lock(&rt5677_dsp->dma_lock);
 	ret = snd_pcm_lib_alloc_vmalloc_buffer(substream,
@@ -143,6 +148,7 @@ static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
 	rt5677_dsp->substream = substream;
 	mutex_unlock(&rt5677_dsp->dma_lock);
 
+	PKXX;
 	return ret;
 }
 
@@ -151,11 +157,13 @@ static int rt5677_spi_hw_free(struct snd_pcm_substream *substream)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
+	PKRR;
 
 	mutex_lock(&rt5677_dsp->dma_lock);
 	rt5677_dsp->substream = 0;
 	mutex_unlock(&rt5677_dsp->dma_lock);
 
+	PKXX;
 	return snd_pcm_lib_free_vmalloc_buffer(substream);
 }
 
@@ -164,9 +172,12 @@ static int rt5677_spi_prepare(struct snd_pcm_substream *substream)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
+	PKRR;
 
 	rt5677_dsp->dma_offset = 0;
 	rt5677_dsp->avail_bytes = 0;
+
+	PKXX;
 	return 0;
 }
 
@@ -356,6 +367,7 @@ static void rt5677_spi_copy_work(struct work_struct *work)
 		}
 		rt5677_dsp->avail_bytes += copy_bytes;
 		if (rt5677_dsp->avail_bytes >= period_bytes) {
+			PK(2, "period_elapsed %zu", rt5677_dsp->avail_bytes);
 			snd_pcm_period_elapsed(rt5677_dsp->substream);
 			rt5677_dsp->avail_bytes = 0;
 		}
@@ -388,6 +400,7 @@ static struct snd_pcm_ops rt5677_spi_pcm_ops = {
 static int rt5677_spi_pcm_probe(struct snd_soc_platform *platform)
 {
 	struct rt5677_dsp *rt5677_dsp;
+	PKRR;
 
 	rt5677_dsp = devm_kzalloc(platform->dev, sizeof(*rt5677_dsp),
 			GFP_KERNEL);
@@ -396,6 +409,7 @@ static int rt5677_spi_pcm_probe(struct snd_soc_platform *platform)
 	INIT_DELAYED_WORK(&rt5677_dsp->copy_work, rt5677_spi_copy_work);
 
 	snd_soc_platform_set_drvdata(platform, rt5677_dsp);
+	PKXX;
 	return 0;
 }
 
@@ -615,6 +629,7 @@ EXPORT_SYMBOL_GPL(rt5677_spi_hotword_detected);
 static int rt5677_spi_probe(struct spi_device *spi)
 {
 	int ret;
+	PKRR;
 
 	g_spi = spi;
 
@@ -630,18 +645,22 @@ static int rt5677_spi_probe(struct spi_device *spi)
 		dev_err(&spi->dev, "Failed to register component.\n");
 		goto err_comp;
 	}
+	PKXX;
 	return 0;
 
 err_comp:
 	snd_soc_unregister_platform(&spi->dev);
 err_plat:
+	PKXX;
 	return ret;
 }
 
 static int rt5677_spi_remove(struct spi_device *spi)
 {
+	PKRR;
 	snd_soc_unregister_component(&spi->dev);
 	snd_soc_unregister_platform(&spi->dev);
+	PKXX;
 	return 0;
 }
 

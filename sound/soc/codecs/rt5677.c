@@ -713,6 +713,7 @@ static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
 	 * "DSP Buffer" is then connected to "DSP Capture" which is the
 	 * rt5677-dsp-cpu-dai with a PCM interface in rt5677-spi.
 	 */
+	PKRR;
 	snd_soc_dapm_enable_pin(dapm, "DMIC L1");
 	snd_soc_dapm_sync(dapm);
 
@@ -830,6 +831,7 @@ static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
 	 */
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP1, 0x07ff);
 
+	PKXX;
 	return 0;
 }
 
@@ -912,8 +914,7 @@ static void rt5677_dsp_work(struct work_struct *work)
 	static bool activity;
 	bool enable = rt5677->dsp_vad_en;
 
-	dev_info(rt5677->codec->dev, "DSP VAD: enable=%d, activity=%d\n",
-			enable, activity);
+	PK(0, "DSP VAD: enable=%d, activity=%d", enable, activity);
 	if (enable && !activity) {
 		activity = true;
 
@@ -961,6 +962,7 @@ static void rt5677_dsp_work(struct work_struct *work)
 			RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_IRQ);
 		mutex_unlock(&rt5677->irq_lock);
 	}
+	PKXX;
 }
 
 static const DECLARE_TLV_DB_SCALE(out_vol_tlv, -4650, 150, 0);
@@ -2702,6 +2704,8 @@ static int rt5677_vref_event(struct snd_soc_dapm_widget *w,
 
 	return 0;
 }
+
+static int sleep_value[2]= {0,0};
 
 static const struct snd_soc_dapm_widget rt5677_dapm_widgets[] = {
 	SND_SOC_DAPM_SUPPLY("PLL1", RT5677_PWR_ANLG2, RT5677_PWR_PLL1_BIT,
@@ -4569,6 +4573,8 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	PK(0, "%d->%d ...", codec->dapm.bias_level, level);
+
 	switch (level) {
 	case SND_SOC_BIAS_ON:
 		break;
@@ -4630,6 +4636,7 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 	}
 	codec->dapm.bias_level = level;
 
+	PKXX;
 	return 0;
 }
 
@@ -4846,6 +4853,139 @@ int rt5677_poll_gpios(struct snd_soc_codec *codec)
 }
 EXPORT_SYMBOL(rt5677_poll_gpios);
 
+struct rt5677_priv *rt5677s;
+static bool show_reg_printks = true;
+
+
+static int rt5677_read2(struct rt5677_priv *rt5677, unsigned int reg, unsigned int *val)
+{
+	if (rt5677->is_dsp_mode) {
+		if (reg > 0xff) {
+			mutex_lock(&rt5677->dsp_pri_lock);
+			rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX,
+				reg & 0xff);
+			rt5677_dsp_mode_i2c_read(rt5677, RT5677_PRIV_DATA, val);
+			mutex_unlock(&rt5677->dsp_pri_lock);
+		} else {
+			rt5677_dsp_mode_i2c_read(rt5677, reg, val);
+		}
+	} else {
+		regmap_read(rt5677->regmap_physical, reg, val);
+	}
+	return 0;
+}
+
+ssize_t dddd_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+	sprintf(buf, "test test\n");
+	return strlen(buf);
+
+}
+
+void print_reg(unsigned int reg, unsigned int val, const char *color)
+{
+	printk(KERN_INFO "\x1b[%sm0x%02X: 0x%04X %d%d%d%d %d%d%d%d %d%d%d%d %d%d%d%d\x1b[0m\n",
+			color,reg,val,
+			(val>>15)&1,(val>>14)&1,(val>>13)&1,(val>>12)&1,
+			(val>>11)&1,(val>>10)&1,(val>> 9)&1,(val>> 8)&1,
+			(val>> 7)&1,(val>> 6)&1,(val>> 5)&1,(val>> 4)&1,
+			(val>> 3)&1,(val>> 2)&1,(val>> 1)&1,(val>> 0)&1);
+}
+
+void dump_reg(unsigned int reg, const char *color, bool physical)
+{
+	unsigned int val;
+	if(physical ? rt5677_read2(rt5677s, reg, &val)
+			: regmap_read(rt5677s->regmap, reg, &val)) {
+		printk(KERN_INFO "\x1b[31m0x%02X: i2c read fail\x1b[0m\n",reg);
+	}else {
+		print_reg(reg, val, color);
+	}
+}
+
+ssize_t dddd_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	int op, i, b;
+	unsigned int reg = 0, val = 0, pval = 0;
+	char cmd[64] = {0};
+
+	show_reg_printks = false;
+
+	sscanf(buf, "%s", cmd);
+	if (0 == strcmp(cmd, "dump")) {
+		for (i = 0; i < 0x200; i++)
+			dump_reg(i,"32", false);
+	} else if (0 == strcmp(cmd, "dumpraw")) {
+		for (i = 0; i < 0x200; i++)
+			dump_reg(i,"32", true);
+	} else if (0 == strcmp(cmd, "diffcache")) {
+		printk(KERN_INFO "-----------diffcache-----------\n");
+		for (i = 0; i < 0x200; i++) {
+			val = pval = 0;
+			rt5677_read2(rt5677s, i, &pval);
+			regmap_read(rt5677s->regmap, i, &val);
+			if (val != pval) {
+				print_reg(i, val, "32");
+				print_reg(i, pval, "33");
+			}
+		}
+		printk(KERN_INFO "--------diffcache done --------\n");
+	} else if (0 == strcmp(cmd, "sleep")) {
+		op = sscanf(buf, "%s %d %d", cmd, &sleep_value[0], &sleep_value[1]);
+		printk(KERN_INFO "\x1b[32mset sleep value to %d, %d\x1b[0m\n", sleep_value[0], sleep_value[1]);
+	} else {
+		op = sscanf(buf, "%x %s", &reg, cmd);
+		if (2 == op) {
+			/* write a register */
+			dump_reg(reg, "33", false);
+			if (regmap_read(rt5677s->regmap, reg, &val))
+				printk(KERN_INFO "\x1b[31m0x%02X: i2c read fail\x1b[0m\n",reg);
+			if (strnlen(cmd, sizeof(cmd)) < 16) {
+				/* hex */
+				if (2 != sscanf(buf, "%x %x", &reg, &val) ||
+						val > 0xFFFF) {
+					printk(KERN_INFO "\x1b[31mwrong val to write 0x%X\x1b[0m\n", val);
+					goto write_done;
+				}
+
+			} else {
+				/* binary */
+				for (i = 0, b = 15; cmd[i] && i < 64 && b >=0; i++) {
+					if ('0' == cmd[i]) {
+						val = val & ~(1 << b);
+						b--;
+					} else if ('1' == cmd[i]) {
+						val = val | (1 << b);
+						b--;
+					} else if ('-' == cmd[i]) {
+						b--;
+					}
+				}
+				if (b != -1) {
+					printk(KERN_INFO "\x1b[31mwrong val to write %s\x1b[0m\n", cmd);
+					goto write_done;
+				}
+			}
+			if(regmap_write(rt5677s->regmap, reg, val))
+				printk(KERN_INFO "\x1b[31m0x%02X: i2c write fail\x1b[0m\n",reg);
+write_done:
+			dump_reg(reg, "33", false);
+		}else if(1 == op) {
+			/* read a register */
+			dump_reg(reg, "32", false);
+			dump_reg(reg, "33", true);
+		}else
+		{
+			printk(KERN_INFO "\x1b[32mwrong cmd\x1b[0m\n");
+		}
+	}
+
+	show_reg_printks = true;
+	return count;
+}
+DEVICE_ATTR_RW(dddd);
+
 static int rt5677_probe(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
@@ -4896,6 +5036,9 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	PK(0, "dsp_vad_en=%d, is_dsp_mode=%d",
+			rt5677->dsp_vad_en,rt5677->is_dsp_mode);
+
 	if (!rt5677->dsp_vad_en) {
 		regcache_cache_only(rt5677->regmap, true);
 		regcache_mark_dirty(rt5677->regmap);
@@ -4904,12 +5047,14 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 			gpio_set_value_cansleep(rt5677->pow_ldo2, 0);
 	}
 
+	PKXX;
 	return 0;
 }
 
 static int rt5677_resume(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+	PKRR;
 
 	if (!rt5677->dsp_vad_en) {
 		if (gpio_is_valid(rt5677->pow_ldo2)) {
@@ -4921,6 +5066,7 @@ static int rt5677_resume(struct snd_soc_codec *codec)
 		regcache_sync(rt5677->regmap);
 	}
 
+	PKXX;
 	return 0;
 }
 #else
@@ -4947,6 +5093,9 @@ static int rt5677_read(void *context, unsigned int reg, unsigned int *val)
 		regmap_read(rt5677->regmap_physical, reg, val);
 	}
 
+	if (show_reg_printks)
+		PK(32, "0x%02X:0x%04X", reg, *val);
+
 	return 0;
 }
 
@@ -4969,6 +5118,9 @@ static int rt5677_write(void *context, unsigned int reg, unsigned int val)
 	} else {
 		regmap_write(rt5677->regmap_physical, reg, val);
 	}
+
+	if (show_reg_printks)
+		PK(33, "0x%02X:0x%04X", reg, val);
 
 	return 0;
 }
@@ -5289,6 +5441,7 @@ static irqreturn_t rt5677_irq(int unused, void *data)
 	bool irq_fired;
 
 	mutex_lock(&rt5677->irq_lock);
+	PKRR;
 	/*
 	 * Loop to handle interrupts until the last i2c read shows no pending
 	 * irqs. The interrupt line is shared by multiple interrupt sources.
@@ -5336,6 +5489,7 @@ static irqreturn_t rt5677_irq(int unused, void *data)
 		for (i = 0; i < RT5677_IRQ_NUM; i++) {
 			if ((reg_irq & rt5677_irq_descs[i].enable_mask) &&
 			    (reg_irq & rt5677_irq_descs[i].status_mask)) {
+				PK(2, "JD%d", i + 1);
 				virq = irq_find_mapping(rt5677->domain, i);
 				if (virq)
 					handle_nested_irq(virq);
@@ -5343,6 +5497,7 @@ static irqreturn_t rt5677_irq(int unused, void *data)
 		}
 	}
 	WARN_ON_ONCE(loop == 20);
+	PKXX;
 	mutex_unlock(&rt5677->irq_lock);
 
 	return IRQ_HANDLED;
@@ -5487,6 +5642,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	struct rt5677_priv *rt5677;
 	int ret;
 	unsigned int val;
+
+	PKRR;
 
 	rt5677 = devm_kzalloc(&i2c->dev, sizeof(struct rt5677_priv),
 				GFP_KERNEL);
@@ -5633,6 +5790,11 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	rt5677_init_gpio(i2c);
 	rt5677_init_irq(i2c);
 
+	/* add debug sysfs attribute */
+	device_create_file(&i2c->dev, &dev_attr_dddd);
+	rt5677s = rt5677;
+
+	PKXX;
 	return snd_soc_register_codec(&i2c->dev, &soc_codec_dev_rt5677,
 				      rt5677_dai, ARRAY_SIZE(rt5677_dai));
 }

@@ -2220,6 +2220,8 @@ static int snd_soc_dapm_set_pin(struct snd_soc_dapm_context *dapm,
 
 	dapm_assert_locked(dapm);
 
+	PK(0, "%s=%d", pin, status);
+
 	if (!w) {
 		dev_err(dapm->dev, "ASoC: DAPM unknown pin %s\n", pin);
 		return -EINVAL;
@@ -2235,6 +2237,7 @@ static int snd_soc_dapm_set_pin(struct snd_soc_dapm_context *dapm,
 	if (status == 0)
 		w->force = 0;
 
+	PKXX;
 	return 0;
 }
 

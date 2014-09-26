@@ -110,6 +110,96 @@ int kbase_platform_early_init(void)
 	return 0;
 }
 
+#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
+static ssize_t show_clock(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	struct kbase_rk *kbase_rk;
+	ssize_t ret = 0;
+
+	kbase_rk = kbdev->platform_context;
+	ret += scnprintf(buf + ret, PAGE_SIZE - ret,
+		"%lu\n", clk_get_rate(kbase_rk->clk));
+
+	return ret;
+}
+
+static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	struct kbase_rk *kbase_rk;
+	unsigned long  clkrate;
+	ssize_t ret;
+
+	kbase_rk = kbdev->platform_context;
+
+	ret = kstrtoul(buf, 10, &clkrate);
+	if (ret)
+		return ret;
+
+	clk_set_rate(kbase_rk->clk, clkrate);
+
+	return count;
+}
+
+static ssize_t show_available_frequencies(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	struct kbase_rk *kbase_rk;
+	ssize_t ret = 0;
+	u32 i;
+
+	kbase_rk = kbdev->platform_context;
+
+	for (i = 0; mali_freq_table[i].frequency !=
+			CPUFREQ_TABLE_END; i++) {
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret,
+			"%lu\n", mali_freq_table[i].frequency * 1000);
+	}
+
+	return ret;
+}
+
+static ssize_t show_memory(struct device *dev,
+	struct device_attribute *attr, char *buf)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	ssize_t ret = 0;
+
+	ret += scnprintf(buf + ret, PAGE_SIZE - ret, "%lu bytes\n",
+		atomic_read(&kbdev->memdev.used_pages) * PAGE_SIZE);
+	return ret;
+}
+
+DEVICE_ATTR(memory, S_IRUGO, show_memory, NULL);
+DEVICE_ATTR(clock, S_IRUGO | S_IWUSR, show_clock, set_clock);
+DEVICE_ATTR(available_frequencies, S_IRUGO, show_available_frequencies, NULL);
+
+int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
+{
+	if (device_create_file(kbdev->dev, &dev_attr_clock)) {
+		dev_err(kbdev->dev, "Couldn't create sysfs file [clock]\n");
+		goto out;
+	}
+	if (device_create_file(kbdev->dev, &dev_attr_available_frequencies)) {
+		dev_err(kbdev->dev, "Couldn't create sysfs file [available_frequencies]\n");
+		goto out;
+	}
+	if (device_create_file(kbdev->dev, &dev_attr_memory)) {
+		dev_err(kbdev->dev, "Couldn't create sysfs file [memory]\n");
+		goto out;
+	}
+
+	return 0;
+out:
+	return -ENOENT;
+}
+
+#endif
+
 static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
 {
 	int ret;
@@ -163,6 +253,12 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 
 	dev_info(kbdev->dev, "initial clk = %lu\n",
 		clk_get_rate(kbase_rk->clk));
+
+#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
+		ret = kbase_rk_create_sysfs_file(kbdev);
+		if (ret)
+			goto unprepare_clk;
+#endif
 
 	kbdev->platform_context = kbase_rk;
 

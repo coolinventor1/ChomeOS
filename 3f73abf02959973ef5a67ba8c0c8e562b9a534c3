@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103ddf9e_8836cbf6",
+        "filename": "Documentation/devicetree/bindings/pinctrl/nvidia,tegra124-pinmux.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-26T20:56:45Z",
+      "side": 0,
+      "message": "Are most of the other bindings 2 cells?",
+      "revId": "3f73abf02959973ef5a67ba8c0c8e562b9a534c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

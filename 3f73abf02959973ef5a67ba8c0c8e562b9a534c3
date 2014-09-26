@@ -16,6 +16,24 @@
       "revId": "3f73abf02959973ef5a67ba8c0c8e562b9a534c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907b8f5f_e9c0463a",
+        "filename": "Documentation/devicetree/bindings/pinctrl/nvidia,tegra124-pinmux.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-09-26T21:01:30Z",
+      "side": 0,
+      "message": "They are upstream:\n\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/arch/arm/boot/dts/tegra124.dtsi",
+      "parentUuid": "103ddf9e_8836cbf6",
+      "revId": "3f73abf02959973ef5a67ba8c0c8e562b9a534c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

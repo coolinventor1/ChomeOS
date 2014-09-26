@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d62f81_1304b6e6",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-26T10:16:27Z",
+      "side": 1,
+      "message": "align \u0027\u003e;\u0027 with operating-points.",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 5
+      },
+      "revId": "1d03fc62ff64dd2135893f9c032b9c0d84040918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

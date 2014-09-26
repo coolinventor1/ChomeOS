@@ -112,6 +112,7 @@ static int rt5677_spi_pcm_open(struct snd_pcm_substream *substream)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(rtd->codec);
 
+	PK(2, "");
 	rt5677->set_dsp_vad(rtd->codec, true);
 	snd_soc_set_runtime_hwparams(substream, &rt5677_spi_pcm_hardware);
 	return 0;
@@ -124,6 +125,7 @@ static int rt5677_spi_pcm_close(struct snd_pcm_substream *substream)
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
 
+	PK(2, "");
 	cancel_delayed_work_sync(&rt5677_dsp->copy_work);
 	rt5677->set_dsp_vad(rtd->codec, false);
 	return 0;
@@ -138,6 +140,7 @@ static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
 	int ret;
 
 	mutex_lock(&rt5677_dsp->dma_lock);
+	PK(2, "");
 	ret = snd_pcm_lib_alloc_vmalloc_buffer(substream,
 			params_buffer_bytes(hw_params));
 	rt5677_dsp->substream = substream;
@@ -153,6 +156,7 @@ static int rt5677_spi_hw_free(struct snd_pcm_substream *substream)
 			snd_soc_platform_get_drvdata(rtd->platform);
 
 	mutex_lock(&rt5677_dsp->dma_lock);
+	PK(2, "");
 	rt5677_dsp->substream = 0;
 	mutex_unlock(&rt5677_dsp->dma_lock);
 
@@ -165,6 +169,7 @@ static int rt5677_spi_prepare(struct snd_pcm_substream *substream)
 	struct rt5677_dsp *rt5677_dsp =
 			snd_soc_platform_get_drvdata(rtd->platform);
 
+	PK(2, "");
 	rt5677_dsp->dma_offset = 0;
 	rt5677_dsp->avail_bytes = 0;
 	return 0;
@@ -356,6 +361,7 @@ static void rt5677_spi_copy_work(struct work_struct *work)
 		}
 		rt5677_dsp->avail_bytes += copy_bytes;
 		if (rt5677_dsp->avail_bytes >= period_bytes) {
+			PK(2, "period elapsed %zu", rt5677_dsp->avail_bytes);
 			snd_pcm_period_elapsed(rt5677_dsp->substream);
 			rt5677_dsp->avail_bytes = 0;
 		}
@@ -389,6 +395,7 @@ static int rt5677_spi_pcm_probe(struct snd_soc_platform *platform)
 {
 	struct rt5677_dsp *rt5677_dsp;
 
+	PK(2, "");
 	rt5677_dsp = devm_kzalloc(platform->dev, sizeof(*rt5677_dsp),
 			GFP_KERNEL);
 	rt5677_dsp->dev = &g_spi->dev;
@@ -616,6 +623,8 @@ static int rt5677_spi_probe(struct spi_device *spi)
 {
 	int ret;
 
+	PK(2, "");
+
 	g_spi = spi;
 
 	ret = snd_soc_register_platform(&spi->dev, &rt5677_spi_platform);
@@ -640,6 +649,8 @@ err_plat:
 
 static int rt5677_spi_remove(struct spi_device *spi)
 {
+	PK(2, "");
+
 	snd_soc_unregister_component(&spi->dev);
 	snd_soc_unregister_platform(&spi->dev);
 	return 0;

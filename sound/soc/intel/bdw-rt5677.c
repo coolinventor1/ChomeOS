@@ -31,15 +31,59 @@ struct bdw_rt5677_priv {
 	struct snd_soc_codec *codec;
 };
 
+void get_event_string(char *buf, int event)
+{
+	char *s = buf;
+	buf[0] = 0;
+
+	/* before widget power up */
+	if (event & SND_SOC_DAPM_PRE_PMU)
+		buf += sprintf(buf, "PRE_PMU|");
+
+	/* after widget power up */
+	if (event & SND_SOC_DAPM_POST_PMU)
+		buf += sprintf(buf, "POST_PMU|");
+
+	/* before widget power down */
+	if (event & SND_SOC_DAPM_PRE_PMD)
+		buf += sprintf(buf, "PRE_PMD|");
+
+	/* after widget power down */
+	if (event & SND_SOC_DAPM_POST_PMD)
+		buf += sprintf(buf, "POST_PMD|");
+
+	/* before audio path setup */
+	if (event & SND_SOC_DAPM_PRE_REG)
+		buf += sprintf(buf, "PRE_REG|");
+
+	/* after audio path setup */
+	if (event & SND_SOC_DAPM_POST_REG)
+		buf += sprintf(buf, "POST_REG|");
+
+	/* called at start of sequence */
+	if (event & SND_SOC_DAPM_WILL_PMU)
+		buf += sprintf(buf, "WILL_PMU|");
+
+	/* called at start of sequence */
+	if (event & SND_SOC_DAPM_WILL_PMD)
+		buf += sprintf(buf, "WILL_PMD|");
+
+	if (buf != s)
+		buf[-1] = 0;
+}
 static int bdw_rt5677_event_hp(struct snd_soc_dapm_widget *w,
 			struct snd_kcontrol *k, int event)
 {
 	struct snd_soc_dapm_context *dapm = w->dapm;
 	struct snd_soc_card *card = dapm->card;
 	struct bdw_rt5677_priv *bdw_rt5677 = snd_soc_card_get_drvdata(card);
+	char buf[128];
 
 	if (SND_SOC_DAPM_EVENT_ON(event))
 		msleep(70);
+
+	get_event_string(buf, event);
+	PK(2, "event=%s, gpio=%d", buf, !!SND_SOC_DAPM_EVENT_ON(event));
 
 	gpiod_set_value_cansleep(bdw_rt5677->gpio_hp_en,
 		SND_SOC_DAPM_EVENT_ON(event));
@@ -47,9 +91,18 @@ static int bdw_rt5677_event_hp(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
+static int bdw_rt5677_event_speaker(struct snd_soc_dapm_widget *w,
+			struct snd_kcontrol *k, int event)
+{
+	char buf[128];
+	get_event_string(buf, event);
+	PK(2, "event=%s", buf);
+	return 0;
+}
+
 static const struct snd_soc_dapm_widget bdw_rt5677_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone", bdw_rt5677_event_hp),
-	SND_SOC_DAPM_SPK("Speaker", NULL),
+	SND_SOC_DAPM_SPK("Speaker", bdw_rt5677_event_speaker),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_MIC("Local DMICs", NULL),
 	SND_SOC_DAPM_MIC("Remote DMICs", NULL),
@@ -125,6 +178,8 @@ static int broadwell_ssp0_fixup(struct snd_soc_pcm_runtime *rtd,
 	struct snd_interval *channels = hw_param_interval(params,
 						SNDRV_PCM_HW_PARAM_CHANNELS);
 
+	PK(2, "");
+
 	/* The ADSP will covert the FE rate to 48k, stereo */
 	rate->min = rate->max = 48000;
 	channels->min = channels->max = 2;
@@ -142,6 +197,8 @@ static int bdw_rt5677_hw_params(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	int ret;
+
+	PK(2, "");
 
 	ret = snd_soc_dai_set_sysclk(codec_dai, RT5677_SCLK_S_MCLK, 24576000,
 		SND_SOC_CLOCK_IN);
@@ -163,6 +220,8 @@ static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 	struct sst_hsw *broadwell = pdata->dsp;
 	int ret;
 
+	PK(2, "");
+
 	/* Set ADSP SSP port settings */
 	ret = sst_hsw_device_set_config(broadwell, SST_HSW_DEVICE_SSP_0,
 		SST_HSW_DEVICE_MCLK_FREQ_24_MHZ,
@@ -181,6 +240,8 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 			snd_soc_card_get_drvdata(rtd->card);
 	struct snd_soc_codec *codec = rtd->codec;
 	struct snd_soc_dapm_context *dapm = &codec->dapm;
+
+	PK(0, "");
 
 	/* Request rt5677 GPIO for headphone amp control */
 	bdw_rt5677->gpio_hp_en = devm_gpiod_get_index(codec->dev,
@@ -221,6 +282,8 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	bdw_rt5677->codec = codec;
 
 	snd_soc_dapm_force_enable_pin(dapm, "MICBIAS1");
+
+	PK(1, "");
 	return 0;
 }
 
@@ -295,10 +358,12 @@ static int bdw_rt5677_suspend_pre(struct snd_soc_card *card)
 	struct bdw_rt5677_priv *bdw_rt5677 = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dapm_context *dapm;
 
+	PK(0, "");
 	if (bdw_rt5677->codec) {
 		dapm = &bdw_rt5677->codec->dapm;
 		snd_soc_dapm_disable_pin(dapm, "MICBIAS1");
 	}
+	PK(1, "");
 	return 0;
 }
 
@@ -307,10 +372,12 @@ static int bdw_rt5677_resume_post(struct snd_soc_card *card)
 	struct bdw_rt5677_priv *bdw_rt5677 = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dapm_context *dapm;
 
+	PK(0, "");
 	if (bdw_rt5677->codec) {
 		dapm = &bdw_rt5677->codec->dapm;
 		snd_soc_dapm_force_enable_pin(dapm, "MICBIAS1");
 	}
+	PK(1, "");
 	return 0;
 }
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3058231a_f20f4693",
+        "filename": "include/soc/tegra/tegra-thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-26T05:16:28Z",
+      "side": 1,
+      "message": "\"if the trip is bound with a cooling device\"",
+      "revId": "d399b5b7937a08c0df679272a054d5594dbc0bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704e1b58_a6c57c7a",
+        "filename": "include/soc/tegra/tegra-thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-26T05:16:28Z",
+      "side": 1,
+      "message": "\"device name which the trip point is bound with\"",
+      "revId": "d399b5b7937a08c0df679272a054d5594dbc0bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

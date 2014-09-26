@@ -11,9 +11,7 @@
 
 #include <mali_kbase_rk.h>
 
-#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
 static struct cpufreq_frequency_table *mali_freq_table;
-#endif
 
 static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 {
@@ -112,99 +110,6 @@ int kbase_platform_early_init(void)
 	return 0;
 }
 
-#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
-static ssize_t show_clock(struct device *dev,
-		struct device_attribute *attr, char *buf)
-{
-	struct kbase_device *kbdev;
-	struct kbase_rk *kbase_rk;
-	ssize_t ret = 0;
-	u32 clkrate;
-
-	kbdev = dev_get_drvdata(dev);
-	kbase_rk = kbdev->platform_context;
-	clkrate = clk_get_rate(kbase_rk->clk);
-	ret += snprintf(buf + ret, PAGE_SIZE - ret,
-		"Current clk mali = %dMhz", clkrate / 1000000);
-
-	if (ret < PAGE_SIZE - 1)
-		ret += snprintf(buf + ret, PAGE_SIZE - ret, "\n");
-	else {
-		buf[PAGE_SIZE - 2] = '\n';
-		buf[PAGE_SIZE - 1] = '\0';
-		ret = PAGE_SIZE - 1;
-	}
-
-	return ret;
-}
-static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
-				const char *buf, size_t count)
-{
-	struct kbase_device *kbdev;
-	struct kbase_rk *kbase_rk;
-	unsigned long  clkrate;
-	int ret;
-
-	kbdev = dev_get_drvdata(dev);
-	kbase_rk = kbdev->platform_context;
-
-	ret = kstrtoul(buf, 10, &clkrate);
-	if (ret)
-		return ret;
-
-	clk_set_rate(kbase_rk->clk, clkrate);
-
-	return count;
-}
-static ssize_t show_available_frequencies(struct device *dev,
-		struct device_attribute *attr, char *buf)
-{
-	struct kbase_device *kbdev;
-	struct kbase_rk *kbase_rk;
-	ssize_t ret = 0;
-	u32 i;
-
-	kbdev = dev_get_drvdata(dev);
-	kbase_rk = kbdev->platform_context;
-
-	ret += snprintf(buf + ret, PAGE_SIZE - ret, "\nPossible settings:");
-	for (i = 0; mali_freq_table[i].frequency !=
-			CPUFREQ_TABLE_END; i++) {
-		ret += snprintf(buf + ret, PAGE_SIZE - ret,
-			"%d ", mali_freq_table[i].frequency / 1000);
-	}
-	ret += snprintf(buf + ret, PAGE_SIZE - ret, "Mhz");
-
-	if (ret < PAGE_SIZE - 1)
-		ret += snprintf(buf + ret, PAGE_SIZE - ret, "\n");
-	else {
-		buf[PAGE_SIZE - 2] = '\n';
-		buf[PAGE_SIZE - 1] = '\0';
-		ret = PAGE_SIZE - 1;
-	}
-
-	return ret;
-}
-
-DEVICE_ATTR(clock, S_IRUGO | S_IWUSR, show_clock, set_clock);
-DEVICE_ATTR(available_frequencies, S_IRUGO, show_available_frequencies, NULL);
-
-int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
-{
-	if (device_create_file(kbdev->dev, &dev_attr_clock)) {
-		dev_err(kbdev->dev, "Couldn't create sysfs file [clock]\n");
-		goto out;
-	}
-	if (device_create_file(kbdev->dev, &dev_attr_available_frequencies)) {
-		dev_err(kbdev->dev, "Couldn't create sysfs file [available_frequencies]\n");
-		goto out;
-	}
-
-	return 0;
-out:
-	return -ENOENT;
-}
-
 static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
 {
 	int ret;
@@ -224,7 +129,6 @@ static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
 
 	return 0;
 }
-#endif
 
 static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 {
@@ -243,28 +147,30 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 		return MALI_FALSE;
 	}
 
-	dev_err(kbdev->dev, "initial clk = %lu\n", clk_get_rate(kbase_rk->clk));
-
 	ret = clk_prepare(kbase_rk->clk);
 	if (ret) {
 		dev_err(kbdev->dev, "prepare clk failed, %d\n", ret);
 		return MALI_FALSE;
 	}
-#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
+
 	ret = kbase_rk_get_opp_table(kbdev);
-	if (ret) {
-		clk_unprepare(kbase_rk->clk);
-		return MALI_FALSE;
-	}
-	ret = kbase_rk_create_sysfs_file(kbdev);
-	if (ret) {
-		clk_unprepare(kbase_rk->clk);
-		return MALI_FALSE;
-	}
-#endif
+	if (ret)
+		goto unprepare_clk;
+
+	ret = clk_set_rate(kbase_rk->clk, mali_freq_table[0].frequency);
+	if (ret)
+		goto unprepare_clk;
+
+	dev_info(kbdev->dev, "initial clk = %lu\n",
+		clk_get_rate(kbase_rk->clk));
+
 	kbdev->platform_context = kbase_rk;
 
 	return MALI_TRUE;
+unprepare_clk:
+	clk_unprepare(kbase_rk->clk);
+
+	return MALI_FALSE;
 }
 
 static void kbase_rk_platform_term(struct kbase_device *kbdev)

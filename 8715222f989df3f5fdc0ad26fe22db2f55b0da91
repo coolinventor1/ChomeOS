@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0a7b322_aad43a5a",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5053d7fc_70bb50a8",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704e1b58_d7215490",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "90d62f81_739412ed",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704e1b58_d7215490",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5053d7fc_d0c23c17",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-09-25T21:25:08Z",
       "side": 1,
       "message": "You probably want \"powered-while-suspended;\"",
+      "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70db7bad_781fcdc0",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5053d7fc_d0c23c17",
       "revId": "8715222f989df3f5fdc0ad26fe22db2f55b0da91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

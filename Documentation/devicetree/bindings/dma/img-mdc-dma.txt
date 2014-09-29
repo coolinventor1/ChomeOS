@@ -1,0 +1,35 @@
+* Imagination multi-threaded DMA controller (MDC)
+
+Required properties:
+- compatible: Must be "img,pistachio-mdc-dma"
+- reg: Must contain base address and length of the MDC registers.
+- interrupts: Must contain all the per-channel DMA interrupts.
+- #dma-cells: Must be 1.  The single specifier is the peripheral's DMA
+  request line.
+
+Example:
+
+dma: dma-controller@18143000 {
+	compatible = "img,pistachio-mdc-dma";
+	reg = <0x18143000 0x1000>;
+	interrupts = <GIC_SHARED 27 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 28 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 29 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 30 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 31 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 32 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 33 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 34 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 35 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 36 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 37 IRQ_TYPE_LEVEL_HIGH>,
+		     <GIC_SHARED 38 IRQ_TYPE_LEVEL_HIGH>:
+	#dma-cells = <1>;
+};
+
+spi@18100f00 {
+	...
+	dmas = <&dma 9>, <&dma 10>;
+	dma-names = "tx", "rx";
+	...
+};

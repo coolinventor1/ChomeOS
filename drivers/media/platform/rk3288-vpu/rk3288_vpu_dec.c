@@ -998,6 +998,12 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 			return;
 		}
 
+		if (0 > v4l2_ctrl_apply_store(&ctx->h264_ctrl_handler,
+					      vb->v4l2_buf.config_store)) {
+			vpu_err("call v4l2_ctrl_apply_store failed\n");
+			return;
+		}
+
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 

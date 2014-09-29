@@ -34,6 +34,24 @@
       "revId": "6517a400fa55df952417e085421dd558a89e3307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f83838_66a5a4bc",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1112799
+      },
+      "writtenOn": "2014-09-29T22:49:32Z",
+      "side": 1,
+      "message": "the ath9k driver is/can be loaded and initialize the 2.4GHz card before the ath10k driver finishes initialization:\n\n[    8.651182] do_init_module (ath10k_pci) enter\n\n[    8.652519] ath10k_pci 0000:01:00.0: pci_device_probe() enter\n\n[    8.792332] ath10k_pci 0000:01:00.0: ath10k_pci_probe() enter\n\n[    8.859315] ath10k_pci 0000:01:00.0: ath10k_pci_probe() exit\n\n[    8.861957] ath10k_pci 0000:01:00.0: pci_device_probe() exit\n\n[    8.896880] ath10k_pci 0002:01:00.0: pci_device_probe() enter\n\n[    9.040909] ath10k_pci 0002:01:00.0: ath10k_pci_probe() enter\n\n[    9.045347] do_init_module (ath9k) enter\n\n[    9.045882] ath9k 0001:01:00.0: pci_device_probe() enter\n\n[    9.166774] ath9k 0001:01:00.0: pci_device_probe() exit\n\n[    9.167078] do_init_module (ath9k) exit\n\n[    9.614083] ath10k_pci 0002:01:00.0: ath10k_pci_probe() exit\n\n[    9.614163] ath10k_pci 0002:01:00.0: pci_device_probe() exit\n\n[    9.621910] do_init_module (ath10k_pci) exit\n\nI\u0027m open to investigate other options/hacks like using a soft dependency in modprobe.conf or adding udev rules, for unblocking the dogfood this is probably the fastest path",
+      "parentUuid": "90f63048_82077c0a",
+      "revId": "6517a400fa55df952417e085421dd558a89e3307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

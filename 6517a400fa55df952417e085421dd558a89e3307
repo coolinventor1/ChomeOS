@@ -16,6 +16,24 @@
       "revId": "6517a400fa55df952417e085421dd558a89e3307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70fb7c34_e13e40b0",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1112799
+      },
+      "writtenOn": "2014-09-29T20:47:23Z",
+      "side": 1,
+      "message": "ack TODO\n\nI currently don\u0027t know what causes the variation, I\u0027ll have to take traces/dig into the code to figure that out. I found several reports about inconsistent naming of Ethernet interfaces and interpreted this is a common problem",
+      "parentUuid": "90f63048_82077c0a",
+      "revId": "6517a400fa55df952417e085421dd558a89e3307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f63048_82077c0a",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-29T19:48:17Z",
+      "side": 1,
+      "message": "\"traditional\" coding style(s?) want \"TODO($USERNAME):....\"\n\nHaving worked on PCI subsystems in the past, I\u0027m surprised there isn\u0027t a fixed order for the enumeration and \"discovery\" (calling probe functions) of PCI devices. It\u0027s not random how they are discovered. What is causing the variation in order of discovery?",
+      "revId": "6517a400fa55df952417e085421dd558a89e3307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

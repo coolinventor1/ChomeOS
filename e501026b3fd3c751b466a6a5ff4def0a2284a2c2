@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b01c1353_83bb1ece",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:25:36Z",
+      "side": 1,
+      "message": "Note: The precise values may be adjusted in later patches.\n\nAlso, remove the \u0027assigned clocks\u0027 fields, since we now set the initial clock using the first setting of the operating points table.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "e501026b3fd3c751b466a6a5ff4def0a2284a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_becf71c7",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:25:36Z",
+      "side": 1,
+      "message": "You can remove these two now.",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "e501026b3fd3c751b466a6a5ff4def0a2284a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

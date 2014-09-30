@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b00a5412_7ec529c9",
+        "filename": "drivers/memory/tegra124-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-30T05:51:08Z",
+      "side": 1,
+      "message": "dev_err() is even more useful in these cases.",
+      "revId": "4f0ed0e4cce51e81ce31255d30f18425dd66100c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

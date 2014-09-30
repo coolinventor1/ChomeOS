@@ -1,0 +1,16 @@
+* IMG Pistachio peripheral general control
+
+The peripheral general control block contains contains control registers
+for various IP blocks on the Pistachio SoC.
+
+Required properties:
+- compatible: Must include "img,pistachio-cr-periph" and "syscon".
+- reg: Must contain the base address and length of the general peripheral
+  control registers.
+
+Example:
+
+peripheral-control@18148000 {
+	compatible = "img,pistachio-cr-periph", "syscon";
+	reg = <0x18148000 0x1000>;
+};

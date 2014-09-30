@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "101b206c_cddc8df5",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3592,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-30T20:17:20Z",
+      "side": 1,
+      "message": "Based on hallway discussion, we don\u0027t really need the mutex to protect suspend/resume from each other, so adding a one-liner here what it\u0027s for is useful (I.e. useful if we end up reusing suspend/resume on other code paths in the future).",
+      "revId": "dee76ac6e134b245e2a8e75d9b73df11d5784420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

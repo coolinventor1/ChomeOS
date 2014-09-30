@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_2040661d",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T15:46:46Z",
+      "side": 1,
+      "message": "leave disabled last",
+      "range": {
+        "startLine": 527,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 22
+      },
+      "revId": "9c78b6dc2a68b68918263a2abff076f07102746a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

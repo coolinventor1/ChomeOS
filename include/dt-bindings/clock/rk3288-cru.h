@@ -21,6 +21,8 @@
 #define PLL_NPLL		5
 #define ARMCLK			6
 
+#define DPLL_DDR		16
+
 /* sclk gates (special clocks) */
 #define SCLK_GPU		64
 #define SCLK_SPI0		65

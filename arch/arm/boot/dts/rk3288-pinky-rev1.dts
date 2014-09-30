@@ -17,6 +17,16 @@
 	model = "Google Pinky";
 	compatible = "google,veyron-pinky-rev1", "google,veyron-pinky",
 		     "google,veyron", "rockchip,rk3288";
+	vdd_logic: pwm_regulator {
+                compatible = "rockchip,rk3288-pwm-regulator";
+                pwms = <&pwm1 0 1000000 0>;
+
+                regulator-always-on;
+                regulator-boot-on;
+                regulator-min-microvolt = <950000>;
+                regulator-max-microvolt = <1400000>;
+                regulator-name = "vdd_logic";
+        };
 
 	aliases {
 		i2c20 = &i2c20;
@@ -74,6 +84,28 @@
 		power-supply = <&vcc33_lcd>;
 		backlight = <&backlight>;
 	};
+
+	dmc: dmc@ff610000 {
+		timings {
+			rockchip,odt-disable-frequency = <333000000>;
+			rockchip,dll-disable-frequency = <333000000>;
+			rockchip,sr_enable_freq = <333000000>;
+			rockchip,pd_enable_freq = <666000000>;
+			rockchip,auto-self-refresh-cnt = <0>;  /*unit:32*DDR clk cycle, and 0 will disable*/
+			rockchip,auto-power-down-cnt = <64>; /*unit:DDR clk cycle, and 0 will disable*/
+			rockchip,ddr-speed-bin = <21>;           /* default SPEED */
+			rockchip,tRCD = <10>;
+			rockchip,tRP = <10>;
+		};
+	};
+
+        dmcscaling {
+		dmcs-supply = <&vdd_logic>;
+		rockchip,low-frequency = <264000000>;
+		rockchip,high-frequency = <528000000>;
+		rockchip,low-voltage = <950000>;
+		rockchip,high-voltage = <10500000>;
+        };
 
 	gpio-keys {
 		compatible = "gpio-keys";

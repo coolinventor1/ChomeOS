@@ -16,6 +16,24 @@
       "revId": "ad653d92bf90b7b15eb493da9bd056804beb3cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "100240f8_41017672",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-09-30T18:36:35Z",
+      "side": 1,
+      "message": "It\u0027s not a race.  It\u0027s an initialization order issue.  The pm_runtime initialization that is done within the device creation (outside the driver), sets the runtime to disabled and disable_depth to 1.  If anything tries to use the i2c before the pm_runtime is setup properly, the pm_runtime_sync will fail as shown in the logs.\n\nThe i2c_add_apapter rips through all the defined children and causes the probes to fire off, which in turn means possible i2c transactions.\n\nI agree a comment is in order.  Perhaps something similar but slightly different:\n/* Call i2c_add_apapter after pm_runtime is initialized so that child transactions do not fail. */\n\nMangle for 80 columns.",
+      "parentUuid": "502678b6_90d9fa03",
+      "revId": "ad653d92bf90b7b15eb493da9bd056804beb3cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

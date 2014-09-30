@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103080e8_8b8aed22",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-30T20:59:58Z",
+      "side": 1,
+      "message": "Is panicking and rebooting the system really the right thing to do here? Wouldn\u0027t a graceful degradation with a warning be a better thing to do?\n\nKeep in mind that this isn\u0027t a transient error -- all you\u0027ll get is a kernel that won\u0027t boot no matter what you do on this hardware. Being able to boot up and at least diagnose why is important.",
+      "revId": "38fac71de49688d07a009c7ebb06ae275a18b55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

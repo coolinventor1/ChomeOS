@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "101b206c_27fb228c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-30T18:35:09Z",
+      "side": 1,
+      "message": "This isn\u0027t a cherry-pick from anywhere, so conflicts make no sense.",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101b206c_c7c0ee25",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-30T18:35:09Z",
+      "side": 1,
+      "message": "What does \"reset-gpios\" mean?  Remove it?\n\nIn a separate patch, you should probably add:\n\n rockchip,system-reset-priority \u003d \u003c200\u003e;\n\n...and then yet another separate patch make it so that the tsadc driver reads that and registers as a reset handler.  You could baes your code on the \"gpio-restart\" driver.",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

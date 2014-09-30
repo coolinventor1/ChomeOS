@@ -598,7 +598,7 @@
 	};
 
 	hdmi: hdmi@ff980000 {
-		compatible = "rockchip,rk32-hdmi";
+		compatible = "rockchip,rk3288-hdmi";
 		reg = <0xff980000 0x20000>;
 		rockchip,grf = <&grf>;
 		interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;

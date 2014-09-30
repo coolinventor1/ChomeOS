@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "502678b6_90d9fa03",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-30T18:06:02Z",
+      "side": 1,
+      "message": "Can you please add a comment here why i2c_add_adapter is called after the pm_runtime_*() calls? It doesn\u0027t look \"natural\" but makes sense if there is a race between PM and anything else that wants to talk to the qup-\u003eadap. I want to document that race better.\n\nSomething like:\n/* Add qup-\u003eadap AFTER setting up PM.\n * i2c read/writes will fail for qup-\u003eadap if racing with pm_runtime_sync().\n */\n\nAssuming I summarized the commit message correctly. :) I guess that\u0027s a hint how well the commit message was written.",
+      "revId": "ad653d92bf90b7b15eb493da9bd056804beb3cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -125,6 +125,11 @@
 			num-slots = <1>;
 			disable-wp;
 		};
+
+		cr_periph: peripheral-control@18148000 {
+			compatible = "img,pistachio-cr-periph", "syscon";
+			reg = <0x18148000 0x1000>;
+		};
 	};
 
 	chosen {

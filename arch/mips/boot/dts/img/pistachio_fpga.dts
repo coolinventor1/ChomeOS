@@ -124,6 +124,11 @@
 			num-slots = <1>;
 			disable-wp;
 		};
+
+		peripheral-control@18148000 {
+			compatible = "img,pistachio-cr-perip";
+			reg = <0x18148000 0x1000>;
+		};
 	};
 
 	chosen {

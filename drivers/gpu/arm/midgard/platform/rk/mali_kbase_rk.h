@@ -44,6 +44,7 @@ struct kbase_rk_fv {
 struct kbase_rk {
 	struct clk *clk;
 	struct kbase_rk_fv *fv_table;
+	u32 fv_table_length;
 	bool is_powered;
 };
 

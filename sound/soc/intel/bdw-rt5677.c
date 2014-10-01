@@ -16,8 +16,25 @@
 
 #include "../codecs/rt5677.h"
 
+struct bdw_rt5677_priv {
+	struct gpio_desc *gpio_hp_en;
+};
+
+static int bdw_rt5677_event_hp(struct snd_soc_dapm_widget *w,
+			struct snd_kcontrol *k, int event)
+{
+	struct snd_soc_dapm_context *dapm = w->dapm;
+	struct snd_soc_card *card = dapm->card;
+	struct bdw_rt5677_priv *bdw_rt5677 = snd_soc_card_get_drvdata(card);
+
+	gpiod_set_value_cansleep(bdw_rt5677->gpio_hp_en,
+		SND_SOC_DAPM_EVENT_ON(event));
+
+	return 0;
+}
+
 static const struct snd_soc_dapm_widget bdw_rt5677_widgets[] = {
-	SND_SOC_DAPM_HP("Headphone", NULL),
+	SND_SOC_DAPM_HP("Headphone", bdw_rt5677_event_hp),
 	SND_SOC_DAPM_SPK("Speaker", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_MIC("Local DMICs", NULL),
@@ -131,9 +148,21 @@ static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 
 static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 {
+	struct bdw_rt5677_priv *bdw_rt5677 =
+			snd_soc_card_get_drvdata(rtd->card);
 	struct snd_soc_codec *codec = rtd->codec;
 	int ret;
 
+	/* Request GPIOs */
+	bdw_rt5677->gpio_hp_en = devm_gpiod_get_index(codec->dev,
+		"RT5677_GPIO_HP_AMP_SHDN_L", RT5677_GPIO_HP_AMP_SHDN_L);
+	if (IS_ERR(bdw_rt5677->gpio_hp_en)) {
+		dev_err(codec->dev, "Can't find HP_AMP_SHDN_L gpio\n");
+		return PTR_ERR(bdw_rt5677->gpio_hp_en);
+	}
+	gpiod_direction_output(bdw_rt5677->gpio_hp_en, 0);
+
+	/* Create and initialize headphone jack and mic jack */
 	ret = snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,
 				&headphone_jack);
 	if (ret)
@@ -211,7 +240,7 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 };
 
 /* ASoC machine driver for Broadwell DSP + RT5677 */
-static struct snd_soc_card bdw_rt5677 = {
+static struct snd_soc_card bdw_rt5677_card = {
 	.name = "bdw-rt5677",
 	.owner = THIS_MODULE,
 	.dai_link = bdw_rt5677_dais,
@@ -227,13 +256,25 @@ static struct snd_soc_card bdw_rt5677 = {
 
 static int bdw_rt5677_probe(struct platform_device *pdev)
 {
-	bdw_rt5677.dev = &pdev->dev;
-	return snd_soc_register_card(&bdw_rt5677);
+	struct bdw_rt5677_priv *bdw_rt5677;
+
+	bdw_rt5677_card.dev = &pdev->dev;
+
+	/* Allocate driver private struct */
+	bdw_rt5677 = devm_kzalloc(&pdev->dev, sizeof(struct bdw_rt5677_priv),
+		GFP_KERNEL);
+	if (!bdw_rt5677) {
+		dev_err(&pdev->dev, "Can't allocate bdw_rt5677\n");
+		return -ENOMEM;
+	}
+	snd_soc_card_set_drvdata(&bdw_rt5677_card, bdw_rt5677);
+
+	return snd_soc_register_card(&bdw_rt5677_card);
 }
 
 static int bdw_rt5677_remove(struct platform_device *pdev)
 {
-	snd_soc_unregister_card(&bdw_rt5677);
+	snd_soc_unregister_card(&bdw_rt5677_card);
 	return 0;
 }
 

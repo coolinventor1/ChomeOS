@@ -16,6 +16,24 @@
       "revId": "dee76ac6e134b245e2a8e75d9b73df11d5784420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07188c8_2865138c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3592,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-01T18:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101b206c_cddc8df5",
+      "revId": "dee76ac6e134b245e2a8e75d9b73df11d5784420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

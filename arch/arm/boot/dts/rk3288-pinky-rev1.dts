@@ -102,6 +102,42 @@
 	};
 
 	sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "ROCKCHIP-I2S";
+		simple-audio-card,hp-det-gpio = <&gpio6 5 GPIO_ACTIVE_HIGH>;
+		simple-audio-card,mic-det-gpio = <&gpio6 11 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mic_det>, <&hp_det>;
+		simple-audio-card,widgets =
+			"Headphone", "Headphones",
+			"Speaker", "Speakers",
+			"Microphone", "Headset Mic",
+			"Microphone", "Int Mic";
+		simple-audio-card,routing =
+			"IN34", "Headset Mic",
+			"IN34", "MICBIAS",
+			"MICBIAS", "Headset Mic",
+			"DMICL", "Int Mic",
+			"Headphones", "HPL",
+			"Headphones", "HPR",
+			"Speakers", "SPKL",
+			"Speakers", "SPKR";
+               simple-audio-card,format = "i2s";
+               simple-audio-card,bitclock-master = <&link0_master>;
+               simple-audio-card,frame-master = <&link0_master>;
+//               simple-audio-card,mclk-fs = <256>;
+
+		link0_master: simple-audio-card,cpu {
+			sound-dai = <&i2s>;
+			system-clock-frequency = <12000000>;
+		};
+
+		simple-audio-card,codec {
+			 sound-dai = <&max98090>;
+		 };
+
+	};
+	sound {
 		compatible = "rockchip,rockchip-audio-max98090";
 		rockchip,model = "ROCKCHIP-I2S";
 		rockchip,i2s-controller = <&i2s>;

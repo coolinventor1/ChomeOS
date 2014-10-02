@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50691805_f8450d0d",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2838,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-02T21:26:29Z",
+      "side": 1,
+      "message": "Is this safe for all boards using this codec?  Are there reasonable names that could be given to these numbers?",
+      "revId": "911d6e2fd6bbe401247e3c762f7d9a4b642cbbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50691805_d842d102",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-02T21:26:29Z",
+      "side": 1,
+      "message": "unrelated change.",
+      "revId": "911d6e2fd6bbe401247e3c762f7d9a4b642cbbd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -150,6 +150,8 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	if (ret)
 		return ret;
 
+	rt5677_register_jack_detect(codec, &headphone_jack, &mic_jack);
+
 	return 0;
 }
 

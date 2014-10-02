@@ -2834,6 +2834,8 @@ static void alc283_shutup(struct hda_codec *codec)
 	bool hp_pin_sense;
 	int val;
 
+	/*hp depop during suspend*/
+	alc_write_coef_idx(codec, 0x06, 0x2100);
 	if (!hp_pin) {
 		alc269_shutup(codec);
 		return;
@@ -2960,6 +2962,7 @@ static int alc269_suspend(struct hda_codec *codec)
 
 	if (spec->has_alc5505_dsp)
 		alc5505_dsp_suspend(codec);
+
 	return alc_suspend(codec);
 }
 
@@ -3837,6 +3840,17 @@ static void alc290_fixup_mono_speakers(struct hda_codec *codec,
 	}
 }
 
+static void alc283_fixup_hp_depop(struct hda_codec *codec,
+	const struct hda_fixup *fix, int action)
+{
+	switch (action) {
+	case HDA_FIXUP_ACT_INIT:
+		/*depop hp during boot/resume*/
+		alc_write_coef_idx(codec, 0x06, 0x2104);
+		break;
+	}
+}
+
 static void alc283_fixup_dac_wcaps(struct hda_codec *codec,
 	const struct hda_fixup *fix, int action)
 {
@@ -3906,6 +3920,7 @@ enum {
 	ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
 	ALC255_FIXUP_HEADSET_MODE,
 	ALC283_FIXUP_DAC_WCAPS,
+	ALC283_FIXUP_HP_DEPOP,
 };
 
 static const struct hda_fixup alc269_fixups[] = {
@@ -4290,6 +4305,13 @@ static const struct hda_fixup alc269_fixups[] = {
 		/* Disable the second DAC, ensuring only DAC1 is used. */
 		.type = HDA_FIXUP_FUNC,
 		.v.func = alc283_fixup_dac_wcaps,
+		.chained = true,
+		.chain_id = ALC283_FIXUP_HP_DEPOP,
+	},
+	[ALC283_FIXUP_HP_DEPOP] = {
+		/* Depop Headphones on suspend/resume */
+		.type = HDA_FIXUP_FUNC,
+		.v.func = alc283_fixup_hp_depop,
 	},
 };
 

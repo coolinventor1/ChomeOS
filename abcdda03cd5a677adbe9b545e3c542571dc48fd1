@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b007b451_b3a6021d",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "s/provides/provide/",
+      "range": {
+        "startLine": 17,
+        "startChar": 49,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_f3b08a53",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "You have created a local \u0027dev\u0027 variable, you should use that throughout this function. instead of drm_dev-\u003edev",
+      "range": {
+        "startLine": 73,
+        "startChar": 24,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_d3ad86f9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. To get drvdata, you must already have dev.\n\nJudging by the usage of dev_get_drvdata below, I suspect you actually intend to set drm_dev as drvdata.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_938ade74",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This will be kicked off by the fb helper initialization that is kicked off in fbdev_init. I don\u0027t think it\u0027s needed here.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 35
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50abd856_e4df2f90",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used anywhere",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 36
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_16d41c4e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "I don\u0027t think you need either crtc or num_pipe. The only instance in which they\u0027re used is in rockchip_find_crtc, and you can use:\n\n\n  struct drm_crtc *c, *crtc \u003d NULL;\n  int i;\n  \n  mutex_lock(\u0026drm-\u003emode_config.mutex);\n  list_for_each_entry(c, \u0026drm-\u003emode_config.crtc_list, head)\n    if (i++ \u003d\u003d pipe) {\n      crtc \u003d c;\n      break;\n    }\n  mutex_unlock(\u0026drm-\u003emode_config.mutex);\n  \n  return crtc;\n\nOr something like that :)",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0026841_77df681c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "finish_pageflip and cancel_pending_flip are not used anywhere other than rockchip_drm_vop, best to just make them static in that file.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50abd856_a45e176a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "drm_gem_object_unreference_unlocked checks for NULL.\n\nThis means you can replace \"i--\" with \"i \u003d num_planes - 1\" here and remove the additional drm_gem_object_unreference_unlocked in the failure case above (where obj-\u003esize \u003c min_size).",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 9
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0026841_37a32094",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be defined anywhere?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_93513e5d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be 0. It should be the base address of the fb you just allocated.\n\nrk_obj-\u003edma_addr, perhaps?",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0026841_b7ac30b0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be directly assigned. You should use drm_fb_helper_prepare() instead.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50abd856_04f7eb6c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary, it will be sorted out in fb_helper_initial_config",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f88089_4bfba58a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "ret is returned uninitialized if clk-\u003eclk_on !\u003d NULL\n\nIf you flip the first if statement around, you can make things a tiny bit more clear.\n\neg:\n\n  int ret;\n\n  if (ctx-\u003eclk_on)\n          return 0;\n\n  ...\n\n\nNow, that said, this seems like it\u0027s papering over a bug. \n\nI think only reason you\u0027d guard against calling clk_prepare_enable more than once would be so the clock\u0027s reference count doesn\u0027t exceed 1, such that disabling it only requires one call to clk_disable_unprepare. It\u0027s probably worth checking why this function is being called more than once and fixing that. This will allow you to remove clk_on from context.",
+      "range": {
+        "startLine": 483,
+        "startChar": 11,
+        "endLine": 483,
+        "endChar": 12
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0026841_ba3b7510",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "You should be doing dpms off here.",
+      "range": {
+        "startLine": 873,
+        "startChar": 1,
+        "endLine": 873,
+        "endChar": 40
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_b9938363",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "comment unnecessary",
+      "range": {
+        "startLine": 880,
+        "startChar": 1,
+        "endLine": 880,
+        "endChar": 24
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_f98d0b3e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "Just move the definition up here instead of forward declaring.",
+      "range": {
+        "startLine": 885,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 40
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_7928fb74",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "Why -1 here?",
+      "range": {
+        "startLine": 1073,
+        "startChar": 29,
+        "endLine": 1073,
+        "endChar": 33
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f88089_4b472598",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "In the case where plane_init fails, should you destroy the already created planes?",
+      "range": {
+        "startLine": 1232,
+        "startChar": 4,
+        "endLine": 1232,
+        "endChar": 19
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0026841_2522c6cd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "I think you can simplify all of the plane init calls into:\n\n  for (nr \u003d 0; nr \u003c ROCKCHIP_MAX_PLANE; nr++) {\n    if (nr \u003d\u003d VOP_DEFAULT_PRIMARY)\n      plane_type \u003d DRM_PLANE_TYPE_PRIMARY;\n    else if (nr \u003d\u003d VOP_DEFAULT_CURSOR)\n      plane_type \u003d DRM_PLANE_TYPE_CURSOR;\n    else\n      plane_type \u003d DRM_PLANE_TYPE_OVERLAY;\n\n    plane \u003d rockchip_plane_init(ctx, possible_crtcs,\n                    plane_type); \n    if (!plane)\n        fail;\n  }",
+      "range": {
+        "startLine": 1210,
+        "startChar": 1,
+        "endLine": 1234,
+        "endChar": 3
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f88089_eb35311b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-03T20:35:10Z",
+      "side": 1,
+      "message": "Should this be called on resume?",
+      "range": {
+        "startLine": 1244,
+        "startChar": 11,
+        "endLine": 1244,
+        "endChar": 31
+      },
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

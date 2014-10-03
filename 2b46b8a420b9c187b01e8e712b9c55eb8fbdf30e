@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0268cf7_b009e054",
+        "filename": "arch/arm/mach-tegra/pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-03T22:36:12Z",
+      "side": 1,
+      "message": "This symbol doesn\u0027t exist on 64-bit.",
+      "revId": "2b46b8a420b9c187b01e8e712b9c55eb8fbdf30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0268cf7_b0e28030",
+        "filename": "arch/arm/mach-tegra/pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-03T22:36:12Z",
+      "side": 1,
+      "message": "Again, why make this dependent on config changes? Why not always save and restore these registers?",
+      "revId": "2b46b8a420b9c187b01e8e712b9c55eb8fbdf30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f1bca1_c254924e",
+        "filename": "include/soc/tegra/common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-03T22:36:12Z",
+      "side": 1,
+      "message": "Exporting this isn\u0027t the right thing to do. It\u0027s an internal variable state only used at boot time, relying on it later isn\u0027t appropriate.",
+      "revId": "2b46b8a420b9c187b01e8e712b9c55eb8fbdf30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

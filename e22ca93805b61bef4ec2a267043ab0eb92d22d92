@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "701a9cb5_a937b903",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-04T01:46:04Z",
+      "side": 1,
+      "message": "hp_plug_det would be more specific than gpio_plug_det",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "701a9cb5_09708dcd",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-04T01:46:04Z",
+      "side": 1,
+      "message": "maybe name this without the _l and have the signal polarity be configurable?  This way it will work on boards with the gpio active high.",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "701a9cb5_89347d00",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-04T01:46:04Z",
+      "side": 1,
+      "message": "is this clearing or flipping the polarity?",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "902550f1_ea8d273e",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-04T01:46:04Z",
+      "side": 1,
+      "message": "should the mask filed here be all three bits, so that the hp or mic detect pins are cleared?",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

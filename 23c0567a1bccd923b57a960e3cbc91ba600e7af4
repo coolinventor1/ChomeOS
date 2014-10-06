@@ -105,6 +105,24 @@
       "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70dffc23_817abcac",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-06T20:30:47Z",
+      "side": 1,
+      "message": "Ah, I guess it is in the code.  I didn\u0027t see \"reset-gpios\" in the bindings so I assumed this wasn\u0027t used anywhere.\n\nI _think_ the answer is that you should set bit 8 in TSADC_AUTO_CON.  AKA: tshut is active high.",
+      "parentUuid": "3014a487_ade22530",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

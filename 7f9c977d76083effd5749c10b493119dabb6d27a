@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0268cf7_05018126",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-06T18:06:48Z",
+      "side": 1,
+      "message": "This should be \"default\", right?  ...otherwise it won\u0027t do anything.\n\nI guess this is what you\u0027re saying in \u003chttps://chromium-review.googlesource.com/#/c/214385/5/arch/arm/boot/dts/rk3288-pinky-rev1.dts\u003e\n\nWe should probably debug that to get to the bottom of it.  Is it just that we need to init the thermal subsystem _before_ we do the pinctrl?",
+      "revId": "7f9c977d76083effd5749c10b493119dabb6d27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "706c5c15_cb379503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-06T05:38:10Z",
+      "side": 1,
+      "message": "OK, I will remove it.",
+      "parentUuid": "101b206c_27fb228c",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "101b206c_c7c0ee25",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2014-10-03T21:17:15Z",
       "side": 1,
       "message": "OK, ignore the \"rockchip,system-reset-priority\" request here.  It looks as if that\u0027s not needed on proto2 anyway.\n\n...so just remove the \"reset-gpios\" here.",
+      "parentUuid": "101b206c_c7c0ee25",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fbc487_7242d089",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-06T05:38:10Z",
+      "side": 1,
+      "message": "In general, we needn\u0027t  \"reset-gpios\". Had a curiously problem when the otp_out switch to RK_FUNC_1,the otp_out level is high,so the system always restart.\nDid you have encountered this phenomenon? \nI will confirm this phenomenon on tomorrow(work day).\n\ne.g:\ntsadc: tsadc@ff280000 {\n\t\tcompatible \u003d \"rockchip,rk3288-tsadc\";\n\t\treg \u003d \u003c0xff280000 0x100\u003e;\n\t\tinterrupts \u003d \u003cGIC_SPI 37 IRQ_TYPE_LEVEL_HIGH\u003e;\n\t\tclocks \u003d \u003c\u0026cru SCLK_TSADC\u003e, \u003c\u0026cru PCLK_TSADC\u003e;\n\t\tclock-names \u003d \"tsadc\", \"apb_pclk\";\n\t\tpinctrl-names \u003d \"default\";\n\t\tpinctrl-0 \u003d \u003c\u0026otp_out\u003e;\n\n\t\t#thermal-sensor-cells \u003d \u003c1\u003e;\n                hw-shut-temp \u003d \u003c120000\u003e;\n}\n........\n\ntsadc {\n\t\totp_out: otp-out {\n\t\t\t\trockchip,pins \u003d \u003c0 10 RK_FUNC_1 \u0026pcfg_pull_none\u003e;\n\t\t};\n};",
       "parentUuid": "101b206c_c7c0ee25",
       "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

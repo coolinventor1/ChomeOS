@@ -1,0 +1,573 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0342809_8a846fed",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "blank line here.",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_54520a2d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "\u0027continuing-line\u0027 indentation should either:\n (a) align with opening parens (under the \"j \u003d ...\"), or\n (b) use two tabs (so add one more tab)",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_b1172837",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "DRM_DEBUG_DRIVER()",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_0a985f4d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 3
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_ea941b1b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_d493ba62",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "I think you want ot either \n  (a) always use prepare_enable() / disable_unprepare(), or\n  (b) do prepare() in probe(); unprepare() in remove(), and do enable()/disable() at runtime (ie during dpms on/off)",
+      "range": {
+        "startLine": 229,
+        "startChar": 29,
+        "endLine": 229,
+        "endChar": 36
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_2a76037c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "Please, like this here and in clk_enable:\n{\n  ret \u003d clk_prepare(hdmi-\u003epclk);\n  if (ret)\n    return ret;\n\n  ret \u003d clk_prepare(hdmi-\u003ehdcp_clk);\n  if (ret) {\n    clk_unprepare(hdmi-\u003epclk);\n    return ret;\n  }\n  \n  return 0;\n}",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 25
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_6a800bcf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "hdcp clk must always be enabled?  Or only when doing hdcp?",
+      "range": {
+        "startLine": 244,
+        "startChar": 24,
+        "endLine": 244,
+        "endChar": 32
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_34a5c6bd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "Usually it is preferred to unprepare/disable in the opposite order from prepare/enable:\n\n  clk_unprepare(hdmi-\u003ehdcp_clk);\n  clk_unprepare(hdmi-\u003epclk);",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_917b0c63",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "no magic numbers.  Please use #define to name these values.",
+      "range": {
+        "startLine": 266,
+        "startChar": 31,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_b490b657",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "Do not add return values like this.  Check the return value from each function, and return immediately if it is an error.",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 4
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_2aeba38b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "mode_status is not used?",
+      "range": {
+        "startLine": 421,
+        "startChar": 15,
+        "endLine": 421,
+        "endChar": 39
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_ead9bb02",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "DRM_DEBUG_DRIVER",
+      "range": {
+        "startLine": 459,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 9
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_b1ec48cf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "There is no way to recover from an encoder -\u003emode_set() failure.  If any error checking is needed to verify user supplied parameters, please move those checks to -\u003emode_fixup(), which can fail.",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 9
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_51718482",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "This is not correct; if ret !\u003d 0, we would have just returned...",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 26
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_aaf6936d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "AFAICT, the video/audio structs are being allocating and never freed, and do not outlive this function.  Just allocate them on the stack:\n\n  struct hdmi_video_para video;\n  struct hdmi_audio audio;",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 499,
+        "endChar": 6
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_0addffee",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "extra space; although, you can probably just check this in probe() rather than bind().",
+      "range": {
+        "startLine": 608,
+        "startChar": 38,
+        "endLine": 608,
+        "endChar": 39
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_d1ef54c2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "Don\u0027t enable until needed; probably the first DPMS on.",
+      "range": {
+        "startLine": 650,
+        "startChar": 1,
+        "endLine": 650,
+        "endChar": 18
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_cad2f7df",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "This should happen as a result of unbind()",
+      "range": {
+        "startLine": 771,
+        "startChar": 1,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_542e8a84",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "Why do you need a shutdown handler?",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 1
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_6ace4b3e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we want the hdmi device to use its own runtime_pm functions.",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 804,
+        "endChar": 2
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_d4ef3ac2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 267,
+        "startChar": 7,
+        "endLine": 267,
+        "endChar": 10
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_11989c4d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "AFAICT, this is never freed; and it doesn\u0027t outlive this function.  Just allocate it on the stack:\n \n  struct fb_videomode mode;\n\nThis also means this function can return void",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 43
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_caf95762",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "This isn\u0027t the right place to be checking for this.",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 12
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_340146dd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T10:16:14Z",
+      "side": 1,
+      "message": "(a) use proper linux error codes (not -1).\n(b) propagate errors up to callers\n(c) undo all work done by earlier functions\n\n propagate err codes.  Like this:\n\n  ret \u003d rk3288_hdmi_video_force_output(hdmi, 1);\n  if (ret)\n     return ret;\n\n  ret \u003d ...\n  if (ret)\n     goto undo_hdmi_video_force_output;\n\n  ...\n\n  return 0;\n  \nundo_hdmi_video_force_output:\n  return ret;",
+      "range": {
+        "startLine": 978,
+        "startChar": 1,
+        "endLine": 978,
+        "endChar": 49
+      },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -87,6 +87,24 @@
       "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3014a487_ade22530",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-06T18:06:41Z",
+      "side": 1,
+      "message": "Yeah, that seems to be the case for me, too.  I put a comment in \u003chttps://chromium-review.googlesource.com/#/c/214386/5/arch/arm/boot/dts/rk3288.dtsi\u003e.\n\n...but in any case the \"reset-gpios\" doesn\u0027t help anything, does it?",
+      "parentUuid": "30fbc487_7242d089",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

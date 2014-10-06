@@ -1297,6 +1297,14 @@ static int tegra_dsi_host_attach(struct mipi_dsi_host *host,
 		}
 	}
 
+	err = host1x_client_register(&dsi->client);
+	if (err < 0) {
+		dev_err(&device->dev, "failed to register host1x client: %d\n",
+			err);
+		dev_err(&device->dev, "Failing dsi probe here %d\n", __LINE__);
+		return err;
+	}
+
 	return 0;
 }
 
@@ -1443,13 +1451,6 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 	INIT_LIST_HEAD(&dsi->client.list);
 	dsi->client.ops = &dsi_client_ops;
 	dsi->client.dev = &pdev->dev;
-
-	err = host1x_client_register(&dsi->client);
-	if (err < 0) {
-		dev_err(&pdev->dev, "failed to register host1x client: %d\n",
-			err);
-		return err;
-	}
 
 	platform_set_drvdata(pdev, dsi);
 

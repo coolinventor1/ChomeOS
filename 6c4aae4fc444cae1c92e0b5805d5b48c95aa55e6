@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0b988d9_f94c170a",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-10-07T07:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502678b6_f6271651",
+      "revId": "6c4aae4fc444cae1c92e0b5805d5b48c95aa55e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "101b206c_ed6bc95c",
         "filename": "drivers/regulator/rk808-regulator.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-30T20:32:22Z",
       "side": 1,
       "message": "Personally I\u0027d prefer to make a new structure below.  AKA:\n* rk808_buck1_2_ops - bucks 1 and 2\n* rk808_buck3_ops - buck 3\n* rk808_reg_ops - buck 4 + LDOs\n* rk808_switch_ops - FETs\n\nNote that for buck3 you could remove a bunch of other things too (like set_voltage_sel, etc).",
+      "revId": "6c4aae4fc444cae1c92e0b5805d5b48c95aa55e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0b988d9_d94f53fc",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-10-07T07:11:19Z",
+      "side": 1,
+      "message": "buck3 use the switch_ops now, it is similar to the switch, maybe we needn\u0027t check this err(they have not this callback).?",
+      "parentUuid": "101b206c_ed6bc95c",
       "revId": "6c4aae4fc444cae1c92e0b5805d5b48c95aa55e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

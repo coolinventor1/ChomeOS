@@ -681,6 +681,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_f717e063",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-07T03:43:30Z",
+      "side": 1,
+      "message": "The \"-1\" here is equivalent to what \"exynos_drm_crtc_send_event()\" does in cros/chromeos-3.8:\nIt uses seq\u003d0 and current ktime rather than the values in the vblank ring buffer.",
+      "parentUuid": "d0342809_7506308d",
+      "revId": "abcdda03cd5a677adbe9b545e3c542571dc48fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f88089_4b472598",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 15

@@ -126,6 +126,30 @@
 			disable-wp;
 		};
 
+		mdc: dma-controller@18143000 {
+			compatible = "img,pistachio-mdc-dma";
+			reg = <0x18143000 0x1000>;
+			interrupts = <GIC_SHARED 27 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 28 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 29 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 30 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 31 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 32 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 33 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 34 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 35 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 36 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 37 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SHARED 38 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&system_clk>;
+			clock-names = "sys";
+
+			img,max-burst-multiplier = <16>;
+			img,cr-periph = <&cr_periph>;
+
+			#dma-cells = <3>;
+		};
+
 		cr_periph: peripheral-control@18148000 {
 			compatible = "img,pistachio-cr-periph", "syscon";
 			reg = <0x18148000 0x1000>;

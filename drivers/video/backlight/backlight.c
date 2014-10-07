@@ -293,7 +293,7 @@ static int backlight_resume(struct device *dev)
 		return 0;
 	}
 
-	if (of_machine_is_compatible("google,snow"))
+	if (of_machine_is_compatible("google,snow") || of_machine_is_compatible("google,pi"))
 		schedule_delayed_work(&bd->resume_work, msecs_to_jiffies(300));
 	else
 		backlight_do_resume(bd);

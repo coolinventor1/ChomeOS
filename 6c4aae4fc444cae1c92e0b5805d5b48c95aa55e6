@@ -69,6 +69,24 @@
       "revId": "6c4aae4fc444cae1c92e0b5805d5b48c95aa55e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10e6c0ff_be0d1558",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-07T17:35:12Z",
+      "side": 1,
+      "message": "Ah, right.",
+      "parentUuid": "d0b988d9_d94f53fc",
+      "revId": "6c4aae4fc444cae1c92e0b5805d5b48c95aa55e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

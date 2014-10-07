@@ -7,6 +7,7 @@
  */
 
 #include <linux/of.h>
+#include <linux/regulator/driver.h>
 
 #include "mali_kbase_rk.h"
 
@@ -124,18 +125,37 @@ static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
 	unsigned long  clkrate;
 	ssize_t ret;
+	int i = 0;
+	unsigned long volt;
+	unsigned long freq;
 
 	ret = kstrtoul(buf, 10, &clkrate);
 	if (ret)
 		return ret;
 
-	/* TODO(xxm): allow all freq in opp table once voltage can be set */
-	if (clkrate != kbase_rk->fv_table[0].freq)
-		return -EINVAL;
+	while (clkrate != kbase_rk->fv_table[i].freq) {
+		if (++i == kbase_rk->fv_table_length)
+			return -EINVAL;
+	}
 
-	ret = clk_set_rate(kbase_rk->clk, clkrate);
-	if (ret)
-		return ret;
+	freq = clk_get_rate(kbase_rk->clk);
+	volt = kbase_rk->fv_table[i].volt;
+
+	if (freq > clkrate) {
+		ret = clk_set_rate(kbase_rk->clk, clkrate);
+		if (ret)
+			return ret;
+		ret = regulator_set_voltage(kbase_rk->regulator, volt, volt);
+		if (ret)
+			return ret;
+	} else {
+		ret = regulator_set_voltage(kbase_rk->regulator, volt, volt);
+		if (ret)
+			return ret;
+		ret = clk_set_rate(kbase_rk->clk, clkrate);
+		if (ret)
+			return ret;
+	}
 
 	return count;
 }
@@ -265,6 +285,41 @@ static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
 	return 0;
 }
 
+static void kbase_rk_regulator_term(struct kbase_device *kbdev)
+{
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
+
+	regulator_disable(kbase_rk->regulator);
+	regulator_put(kbase_rk->regulator);
+}
+
+static int kbase_rk_regulator_int(struct kbase_device *kbdev)
+{
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
+	int ret;
+
+	kbase_rk->regulator = regulator_get(kbdev->dev, "vdd_gpu");
+	if (IS_ERR(kbase_rk->regulator)) {
+		ret = PTR_ERR(kbase_rk->regulator);
+		dev_err(kbdev->dev,
+			"failed to get kbase rk regulator, %d\n", ret);
+		return ret;
+	}
+
+	ret = regulator_enable(kbase_rk->regulator);
+	if (ret) {
+		dev_err(kbdev->dev,
+			"enable kbase rk regulator error, %d\n", ret);
+		goto err_put_regulator;
+	}
+
+	return 0;
+err_put_regulator:
+	regulator_put(kbase_rk->regulator);
+
+	return ret;
+}
+
 static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 {
 	struct kbase_rk *kbase_rk;
@@ -305,7 +360,13 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (ret)
 		goto unprepare_clk;
 
+	ret = kbase_rk_regulator_int(kbdev);
+	if (ret)
+		goto remove_sysfs_file;
+
 	return MALI_TRUE;
+remove_sysfs_file:
+	kbase_rk_remove_sysfs_file(kbdev);
 unprepare_clk:
 	clk_unprepare(kbase_rk->clk);
 	return MALI_FALSE;
@@ -317,6 +378,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 
 	clk_unprepare(kbase_rk->clk);
 	kbase_rk_remove_sysfs_file(kbdev);
+	kbase_rk_regulator_term(kbdev);
 	kbdev->platform_context = NULL;
 }
 

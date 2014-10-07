@@ -38,6 +38,7 @@ static int ncores;
 #define PMU_PWRDN_SCU		4
 
 static void __iomem *pmu_base_addr;
+static void __iomem *cru_base_addr;
 
 static inline bool pmu_power_domain_is_on(int pd)
 {
@@ -47,10 +48,23 @@ static inline bool pmu_power_domain_is_on(int pd)
 static void pmu_set_power_domain(int pd, bool on)
 {
 	u32 val = readl_relaxed(pmu_base_addr + PMU_PWRDN_CON);
+	/*
+	 * We need to soft reset the cpu when we turn off the cpu power domain,
+	 * or else the active processors might be stalled when the individual
+	 * processor is powered down.
+	 */
 	if (on)
 		val &= ~BIT(pd);
 	else
 		val |=  BIT(pd);
+
+	if (read_cpuid_part_number() != ARM_CPU_PART_CORTEX_A9) {
+		if (on)
+			writel((0x10000)<<pd, cru_base_addr + 0x1b8);
+		else
+			writel((0x10001)<<pd, cru_base_addr + 0x1b8);
+	}
+
 	writel(val, pmu_base_addr + PMU_PWRDN_CON);
 
 	while (pmu_power_domain_is_on(pd) != on) { }
@@ -94,6 +108,8 @@ static int __cpuinit rk3288_boot_secondary(unsigned int cpu,
 		return -ENXIO;
 	}
 	/* start the core */
+	pmu_set_power_domain(0 + cpu, true);
+	udelay(10);
 	writel(virt_to_phys(rk3288_secondary_startup), sram_base_addr + 8);
 	writel(0xDEADBEAF, sram_base_addr + 4);
 	writel(cpu, sram_base_addr + 0);
@@ -229,6 +245,30 @@ static void __init rk3288_smp_prepare_cpus(unsigned int max_cpus)
 	sram_base_addr = of_iomap(node, 0);
 	if (!sram_base_addr) {
 		pr_err("%s: could not map pmu registers\n", __func__);
+		return;
+	}
+
+	node = of_find_compatible_node(NULL, NULL, "rockchip,rk3288-pmu");
+	if (!node) {
+		pr_err("%s: could not find pmu dt node\n", __func__);
+		return;
+	}
+
+	pmu_base_addr = of_iomap(node, 0);
+	if (!pmu_base_addr) {
+		pr_err("%s: could not map pmu registers\n", __func__);
+		return;
+	}
+
+	node = of_find_compatible_node(NULL, NULL, "rockchip,rk3288-cru");
+	if (!node) {
+		pr_err("%s: could not find cru dt node\n", __func__);
+		return;
+	}
+
+	cru_base_addr = of_iomap(node, 0);
+	if (!cru_base_addr) {
+		pr_err("%s: could not map cru registers\n", __func__);
 		return;
 	}
 

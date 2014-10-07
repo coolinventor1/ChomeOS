@@ -123,6 +123,42 @@
       "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_4c1e07d3",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-07T07:01:24Z",
+      "side": 1,
+      "message": "Yeah, I think I should change TSHUT polarity. default  tshut is active low.\nhuang lin is helping me change the polarity in coreboot on today.\nor  changed in arch/arm/mach-rockchip/rockchip.c\n\ne.g:\n--- a/arch/arm/mach-rockchip/rockchip.c\n+++ b/arch/arm/mach-rockchip/rockchip.c\n@@ -32,6 +32,14 @@ static void __init rockchip_dt_init(void)\n        l2x0_of_init(0, ~0UL);\n        of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);\n        platform_device_register_simple(\"cpufreq-cpu0\", 0, NULL, 0);\n+\n+       void *grf \u003d ioremap(0xff280000, 0x100);\n+       if(!grf) {\n+               pr_warn(\"%s: Counldn\u0027t map GPF\",__func__);\n+       }\n+\n+       writel(0x100, grf+0x0004);\n+       iounmap(grf);\n }",
+      "parentUuid": "70dffc23_817abcac",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_2cfc5b1b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-07T07:01:24Z",
+      "side": 1,
+      "message": "Yeah,I will remove \"reset-gpios\"",
+      "parentUuid": "3014a487_ade22530",
+      "revId": "23c0567a1bccd923b57a960e3cbc91ba600e7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

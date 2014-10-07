@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b9d0ac_dc8d2990",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-07T11:48:16Z",
+      "side": 1,
+      "message": "you should be able to use the common reset api for this.\n\nIn the dt do\n\ncpus {\n    cpu@500 {\n        ...\n        resets \u003d \u003c\u0026cru SRST_CORE0\u003e;\n    };\n\n    cpu@501 {\n        ...\n        resets \u003d \u003c\u0026cru SRST_CORE1\u003e;\n    };\n};\n\nand in the smp code just use the reset api\n    reset_control_assert and reset_control_deassert",
+      "revId": "002b479431b0f7b293e0c981d9cb1728443ec203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

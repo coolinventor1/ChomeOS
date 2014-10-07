@@ -909,6 +909,9 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 
 	default:
 	unknown:
+		if (USB_VENDOR_ID_PLANTRONICS == device->vendor)
+			goto ignore;
+
 		if (field->report_size == 1) {
 			if (field->report->type == HID_OUTPUT_REPORT) {
 				map_led(LED_MISC);

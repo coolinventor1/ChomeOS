@@ -16,6 +16,24 @@
       "revId": "a942c2155a39bc6441e81eaedb2c9292c0d7c613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10116099_b60d4958",
+        "filename": "drivers/soc/img/pistachio-cr-perip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-08T17:16:41Z",
+      "side": 1,
+      "message": "So that other devices can access it.  There isn\u0027t really a good way to do deferred probing here.  I suppose that\u0027s another advantage of going with syscon instead...",
+      "parentUuid": "90b9d0ac_e69dfb41",
+      "revId": "a942c2155a39bc6441e81eaedb2c9292c0d7c613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c2e457_b7c54247",
+        "filename": "drivers/input/input-mt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-10-08T15:01:54Z",
+      "side": 1,
+      "message": "We may not have distance information reported in other drivers. For compatibility, I thought we better use pressure instead.",
+      "parentUuid": "b0aed491_5bb33792",
+      "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

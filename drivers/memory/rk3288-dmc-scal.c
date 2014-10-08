@@ -32,11 +32,14 @@
 #include <linux/mfd/syscon.h>
 #include <linux/regmap.h>
 
-#define RK3288_DDRFREQ_GPU_CPU_FREQ_NOTIFIER_ENABLE
+#include <linux/random.h>
+#include <linux/delay.h>
 
+#define RK3288_DDRFREQ_GPU_CPU_FREQ_NOTIFIER_ENABLE
+#define DMC_SCALING_TEST_DEV_ATTR_DEBUG
 #define RK3288_DDRFREQ_REGULATOR_ENABLE
-#define RK3288_DDRFREQ_BANDWINDTH_ENABLE
-//#define DMCS_DEBUG
+//#define RK3288_DDRFREQ_BANDWINDTH_ENABLE
+#define DMCS_DEBUG
 
 #if defined DMCS_DEBUG
 #define dmcs_print(x...) printk( "DMCS DEBUG: " x )
@@ -54,17 +57,18 @@
 #define EMC_FREQ_CUTOFF_USE_140_PERCENT	50000000
 #define BYTES_PER_EMC_CLOCK 16
 
-static int high_load = 55;
-static int low_load = 35;
-static int auto_freq_interval_ms = 50;
+static int high_load = 60;
+static int low_load = 20;
+static int auto_freq_interval_ms = 200;
 static long down_rate_delay_ms = 500;
 
 #define RK3288_DDR_FLOOR_FREQ 200000000
-#define RK3288_DDR_CEILING_FREQ 600000000
-#define RK3288_DDR_LOW_FREQ 264000000
-#define RK3288_DDR_HIGH_FREQ 528000000
+#define RK3288_DDR_CEILING_FREQ 666000000
+
+static u32 dmc_scaling_residue_test_count = 0;
 
 struct ddr_bw_info{
+    u32 busier_ch;
     u32 ddr_wr;
     u32 ddr_rd;
     u32 ddr_act;
@@ -80,7 +84,7 @@ struct ddr_bw_info{
     u32 vio1;
     u32 vio2;
 };
-static struct ddr_bw_info ddr_bw_ch0={0}, ddr_bw_ch1={0};
+static struct ddr_bw_info ddr_bw_busier_ch={0};
 
 enum ddr_bandwidth_id{
     ddrbw_wr_num=0,
@@ -99,16 +103,19 @@ struct rk3288_dmcs {
 	void __iomem *grf;
 	void __iomem *pmu;
 	void __iomem *noc;
-	void __iomem *dmc;	
+	void __iomem *dmc;
 	#if defined RK3288_DDRFREQ_BANDWINDTH_ENABLE
 	unsigned long bandwidth_requests[RK3288_EMC_CONSUMER_LAST];
 	#endif
 	unsigned long floor_freq;
-	unsigned long floor_freq_1;
-	unsigned long floor_freq_2;
 	unsigned long ceiling_freq;
 
-	struct clk *armclk;	
+	unsigned long low_freq;
+	unsigned long high_freq;
+	unsigned long low_voltage;
+	unsigned long high_voltage;
+
+	struct clk *armclk;
 	struct clk *gpuclk;
 	/*
 	 * Cannot use a mutex here because the ACTMON driver would set a floor
@@ -136,12 +143,13 @@ static struct platform_device *dmcs_pdev = NULL;
 #define CPUFREQ_HIGH_RATE 1800000000
 #define GPUFREQ_HIGH_RATE 500000000
 
-#define HIGH_FREQ_LOAD	95
+#define HIGH_FREQ_LOAD	99
 #define LOW_FREQ_LOAD	60
 
 struct _freq_time_state {
 	int freq_id;	
-	u64 prev_time;
+	u64 prev_time;	
+	unsigned long highest_clock;
 	unsigned long last_clock;
 	unsigned long long last_low_time;	
 	unsigned long long last_high_time;
@@ -154,19 +162,13 @@ static struct _freq_time_state freq_time[FREQ_ID_MAX];
 static void freq_update_time_in_state(int freq_id)
 {
 	u64 current_time;
-	unsigned long high_rate;
-
-	if(freq_id == CPUFREQ_ID)
-		high_rate = CPUFREQ_HIGH_RATE;
-	else if(freq_id == GPUFREQ_ID)
-		high_rate = GPUFREQ_HIGH_RATE;
 
 	if (freq_time[freq_id].prev_time == 0)
 		freq_time[freq_id].prev_time = get_jiffies_64();
 
 	current_time = get_jiffies_64();
 
-	if(freq_time[freq_id].last_clock >= high_rate)
+	if(freq_time[freq_id].last_clock == freq_time[freq_id].highest_clock)
 		freq_time[freq_id].high_time += current_time-freq_time[freq_id].prev_time;
 	else
 		freq_time[freq_id].low_time += current_time-freq_time[freq_id].prev_time;
@@ -183,13 +185,11 @@ static int cpufreq_dmc_transition_notifier(struct notifier_block *nb,
 		// __func__, event, ndata->old_rate, ndata->new_rate);
 
 	if(event == POST_RATE_CHANGE)
-	{
+	{	
+		freq_time[CPUFREQ_ID].highest_clock = max(freq_time[CPUFREQ_ID].highest_clock, ndata->new_rate);
 		freq_update_time_in_state(CPUFREQ_ID);
 
 		freq_time[CPUFREQ_ID].last_clock = ndata->new_rate;
-		//printk("CPUFREQ_ID last_clock=%lu\n",freq_time[CPUFREQ_ID].last_clock);
-		//printk("CPUFREQ_ID low_time=%llu\n",freq_time[CPUFREQ_ID].low_time);
-		//printk("CPUFREQ_ID high_time=%llu\n",freq_time[CPUFREQ_ID].high_time);
 	}
 	return 0;
 }
@@ -209,6 +209,7 @@ static int gpufreq_dmc_transition_notifier(struct notifier_block *nb,
 
 	if(event == POST_RATE_CHANGE)
 	{
+		freq_time[GPUFREQ_ID].highest_clock = max(freq_time[GPUFREQ_ID].highest_clock, ndata->new_rate);
 		freq_update_time_in_state(CPUFREQ_ID);
 	
 		freq_time[GPUFREQ_ID].last_clock = ndata->new_rate;
@@ -232,7 +233,8 @@ static u32 freq_get_high_percent(int freq_id)
 
 	total_time= low_time_total + high_time_total;
 	high_percent = high_time_total * 100;
-	do_div(high_percent, total_time);	
+	if(high_percent != 0)
+		do_div(high_percent, total_time);	
 	//printk("freq_id[%d] last_clock=%lu\n",freq_id, freq_time[freq_id].last_clock);
 	//printk("freq_id[%d] low_time=%llu\n",freq_id, freq_time[freq_id].low_time);
 	//printk("freq_id[%d] high_time=%llu\n",freq_id, freq_time[freq_id].high_time);
@@ -253,7 +255,6 @@ static u32 freq_get_high_percent(int freq_id)
 #if defined RK3288_DDRFREQ_BANDWINDTH_ENABLE
 static unsigned long rk3288_dmcs_bw_to_freq_req(unsigned long bw)
 {
-
 	return (bw + BYTES_PER_EMC_CLOCK - 1) / BYTES_PER_EMC_CLOCK;
 }
 
@@ -264,7 +265,6 @@ static void rk3288_dmcs_update_rate(struct rk3288_dmcs *dmcs)
 	unsigned long total_bandwidth = 0;
 	unsigned long freq;
 	unsigned long flags;
-return ;
 
 	spin_lock_irqsave(&dmcs->spinlock, flags);
 
@@ -323,7 +323,7 @@ int rk3288_dmcs_reserve_bandwidth(unsigned int consumer, unsigned long rate)
 	return 0;
 }
 
-void rk3288_dmcs_set_floor(unsigned long freq,int type)
+void rk3288_dmcs_set_floor(unsigned long freq)
 {
 	struct rk3288_dmcs *dmcs;
 	unsigned long flags;
@@ -334,12 +334,9 @@ return;
 		dmcs = platform_get_drvdata(dmcs_pdev);
 
 	spin_lock_irqsave(&dmcs->spinlock, flags);
-	if(type ==1)
-		;//dmcs->floor_freq_1 = freq;
-	else if(type ==2)
-		dmcs->floor_freq_2 = freq;
 
-	dmcs->floor_freq = max(dmcs->floor_freq_1,dmcs->floor_freq_2);
+	dmcs->floor_freq = freq;
+
 	spin_unlock_irqrestore(&dmcs->spinlock, flags);
 
 	//rk3288_dmcs_update_rate(dmcs);
@@ -361,6 +358,55 @@ void rk3288_dmcs_set_ceiling(unsigned long freq)
 
 	//rk3288_dmcs_update_rate(dmcs);
 }
+#endif
+
+#if defined DMC_SCALING_TEST_DEV_ATTR_DEBUG
+static ssize_t dmcs_test_show(struct device *d,
+			      struct device_attribute *attr, char *buf)
+{
+	struct clk *clk;
+	int ret = 0;
+	clk = clk_get(NULL, "ddrtest");
+	if (IS_ERR(clk)) {
+		ret = PTR_ERR(clk);
+		return sprintf(buf,"failed to get ddrtest clock\n");
+	}
+
+	return sprintf(buf, "%ld\n",clk_get_rate(clk));
+}
+
+static uint32_t dmcs_test_get_prandom_freq(void)
+{
+	struct rk3288_dmcs *dmcs = platform_get_drvdata(dmcs_pdev);
+	uint32_t value;
+	uint32_t value1 = dmcs->low_freq/1000000-30;
+	uint32_t value2 = dmcs->high_freq/1000000+30;
+
+	if(!likely(dmcs_pdev))
+		return 0;
+	else
+		dmcs = platform_get_drvdata(dmcs_pdev);
+
+	do
+	{
+		value = value1 + prandom_u32();
+		value %= value2;
+	}while(value < value1);
+	
+	return value;
+}
+
+static ssize_t dmcs_test_store(struct device *d,
+			       struct device_attribute *attr, char *buf, size_t count)
+{
+	u32 tally = simple_strtoul(buf, NULL, 10);
+
+	dmc_scaling_residue_test_count = tally; 
+
+	return count;
+}
+
+static DEVICE_ATTR(dmcs_test, S_IRUGO | S_IWUSR, dmcs_test_show, dmcs_test_store);
 #endif
 
 void rk3288_ddr_monitor_start(void)
@@ -393,60 +439,67 @@ void rk3288_ddr_monitor_stop(void)
 	writel_relaxed(0xc0000000,dmcs->grf + 0x0254);
 }
 
-void rk3288_ddr_bandwidth_get(struct ddr_bw_info *ddr_bw_ch0, struct ddr_bw_info *ddr_bw_ch1)
+void rk3288_ddr_get_busier_ch(struct ddr_bw_info *ddr_bw_busier_ch)
 {
 	struct rk3288_dmcs *dmcs = platform_get_drvdata(dmcs_pdev);
 
 	u32 ddr_bw_val[2][ddrbw_id_end], ddr_freq;
-	u64 temp64;
-	int i, j;
+	u64 temp64=0;
+	int i, j,busier_ch=0;
+
 	rk3288_ddr_monitor_stop();
+
 	for(j = 0; j < 2; j++) {
 		for(i = 0; i < ddrbw_eff; i++ ){
 			/*RK3288_GRF_SOC_STATUS11*/
 			ddr_bw_val[j][i] = readl_relaxed(dmcs->grf + 0x02ac +i*4+j*16);
+			if(((u64)ddr_bw_val[j][0]+ddr_bw_val[j][1]) > temp64){
+				temp64 = ((u64)ddr_bw_val[j][0]+ddr_bw_val[j][1]);
+				busier_ch = i;
+			}
 		}
 	}
 
 	if (!ddr_bw_val[0][ddrbw_time_num])
 		goto end;
 
-	if (ddr_bw_ch0) {
+	if (ddr_bw_busier_ch) {
 		ddr_freq = readl_relaxed(dmcs->dmc + 0xc0);
 
-		temp64 = ((u64)ddr_bw_val[0][0]+ddr_bw_val[0][1])*4*100;
-		do_div(temp64, ddr_bw_val[0][ddrbw_time_num]);
-		ddr_bw_val[0][ddrbw_eff] = temp64;
+		temp64 = ((u64)ddr_bw_val[busier_ch][0]+ddr_bw_val[busier_ch][1])*4*100;
+		do_div(temp64, ddr_bw_val[busier_ch][ddrbw_time_num]);
+		ddr_bw_val[busier_ch][ddrbw_eff] = temp64;
 
-		ddr_bw_ch0->ddr_percent = temp64;
-		ddr_bw_ch0->ddr_time = ddr_bw_val[0][ddrbw_time_num]/(ddr_freq*1000);
-		ddr_bw_ch0->ddr_wr = (ddr_bw_val[0][ddrbw_wr_num]*8*4)*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->ddr_rd = (ddr_bw_val[0][ddrbw_rd_num]*8*4)*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->ddr_act = ddr_bw_val[0][ddrbw_act_num];
-		ddr_bw_ch0->ddr_total = ddr_freq*2*4;
+		ddr_bw_busier_ch->ddr_percent = temp64;
+		ddr_bw_busier_ch->ddr_time = ddr_bw_val[busier_ch][ddrbw_time_num]/(ddr_freq*1000);
+		ddr_bw_busier_ch->ddr_wr = (ddr_bw_val[busier_ch][ddrbw_wr_num]*8*4)*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->ddr_rd = (ddr_bw_val[busier_ch][ddrbw_rd_num]*8*4)*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->ddr_act = ddr_bw_val[busier_ch][ddrbw_act_num];
+		ddr_bw_busier_ch->ddr_total = ddr_freq*2*4;
 
-		ddr_bw_ch0->cpum = (readl_relaxed(dmcs->noc+0x400+0x178)<<16)
+		ddr_bw_busier_ch->cpum = (readl_relaxed(dmcs->noc+0x400+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x400+0x164));
-		ddr_bw_ch0->gpu = (readl_relaxed(dmcs->noc+0x800+0x178)<<16)
+		ddr_bw_busier_ch->gpu = (readl_relaxed(dmcs->noc+0x800+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x800+0x164));
-		ddr_bw_ch0->peri = (readl_relaxed(dmcs->noc+0xc00+0x178)<<16)
+		ddr_bw_busier_ch->peri = (readl_relaxed(dmcs->noc+0xc00+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0xc00+0x164));
-		ddr_bw_ch0->video = (readl_relaxed(dmcs->noc+0x1000+0x178)<<16)
+		ddr_bw_busier_ch->video = (readl_relaxed(dmcs->noc+0x1000+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x1000+0x164));
-		ddr_bw_ch0->vio0 = (readl_relaxed(dmcs->noc+0x1400+0x178)<<16)
+		ddr_bw_busier_ch->vio0 = (readl_relaxed(dmcs->noc+0x1400+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x1400+0x164));
-		ddr_bw_ch0->vio1 = (readl_relaxed(dmcs->noc+0x1800+0x178)<<16)
+		ddr_bw_busier_ch->vio1 = (readl_relaxed(dmcs->noc+0x1800+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x1800+0x164));
-		ddr_bw_ch0->vio2 = (readl_relaxed(dmcs->noc+0x1c00+0x178)<<16)
+		ddr_bw_busier_ch->vio2 = (readl_relaxed(dmcs->noc+0x1c00+0x178)<<16)
 			  + (readl_relaxed(dmcs->noc+0x1c00+0x164));
 
-		ddr_bw_ch0->cpum = ddr_bw_ch0->cpum*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->gpu = ddr_bw_ch0->gpu*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->peri = ddr_bw_ch0->peri*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->video = ddr_bw_ch0->video*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->vio0 = ddr_bw_ch0->vio0*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->vio1 = ddr_bw_ch0->vio1*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
-		ddr_bw_ch0->vio2 = ddr_bw_ch0->vio2*ddr_freq/ddr_bw_val[0][ddrbw_time_num];
+		ddr_bw_busier_ch->cpum = ddr_bw_busier_ch->cpum*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->gpu = ddr_bw_busier_ch->gpu*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->peri = ddr_bw_busier_ch->peri*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->video = ddr_bw_busier_ch->video*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->vio0 = ddr_bw_busier_ch->vio0*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->vio1 = ddr_bw_busier_ch->vio1*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->vio2 = ddr_bw_busier_ch->vio2*ddr_freq/ddr_bw_val[busier_ch][ddrbw_time_num];
+		ddr_bw_busier_ch->busier_ch = busier_ch;
 	}
 end:
 
@@ -457,40 +510,40 @@ static int rk3288_ddr_auto_freq(void)
 {
 	struct rk3288_dmcs *dmcs = platform_get_drvdata(dmcs_pdev);
 
-	unsigned long freq, new_freq=0;
+	unsigned long freq, new_freq=0, voltage, new_voltage=0;
 	u32 ddr_percent;
 	static u32 local_jiffies=0;
 	#if defined (RK3288_DDRFREQ_REGULATOR_ENABLE)
-	int ret = 0,voltage;
+	int ret = 0;
 	#endif
 	#if defined RK3288_DDRFREQ_GPU_CPU_FREQ_NOTIFIER_ENABLE
 	u32 cpu_high_percent,gpu_high_percent;	
 	static u32 cpu_average_percent,gpu_average_percent;
-	static u32 down_count=100,rise_count=10;
 	#endif
 
 	if (!local_jiffies)
 		local_jiffies = jiffies;
 	freq = clk_get_rate(dmcs->clk);
 
-	rk3288_ddr_bandwidth_get(&ddr_bw_ch0, &ddr_bw_ch1);
-	ddr_percent = ddr_bw_ch0.ddr_percent;
-#if 0
-	printk("Unit:MB/s total  use%%	  rd	wr  cpum   gpu	peri video  vio0  vio1	vio2\n");
-	printk("%3u(ms): %5u %5u %5u %5u %5u %5u %5u %5u %5u %5u %5u\n",
-		ddr_bw_ch0.ddr_time,
-		ddr_bw_ch0.ddr_total,
-		ddr_bw_ch0.ddr_percent,
-		ddr_bw_ch0.ddr_rd,
-		ddr_bw_ch0.ddr_wr,
-		ddr_bw_ch0.cpum,
-		ddr_bw_ch0.gpu,
-		ddr_bw_ch0.peri,
-		ddr_bw_ch0.video,
-		ddr_bw_ch0.vio0,
-		ddr_bw_ch0.vio1,
-		ddr_bw_ch0.vio2);
-#endif
+	rk3288_ddr_get_busier_ch(&ddr_bw_busier_ch);
+	ddr_percent = ddr_bw_busier_ch.ddr_percent;
+	#if 0
+	printk("ch Unit:MB/s total  use%%	  rd	wr  cpum   gpu	peri video  vio0  vio1	vio2\n");
+	printk("[%d]%3u(ms): %5u %5u %5u %5u %5u %5u %5u %5u %5u %5u %5u\n",
+		ddr_bw_busier_ch.busier_ch,
+		ddr_bw_busier_ch.ddr_time,
+		ddr_bw_busier_ch.ddr_total,
+		ddr_bw_busier_ch.ddr_percent,
+		ddr_bw_busier_ch.ddr_rd,
+		ddr_bw_busier_ch.ddr_wr,
+		ddr_bw_busier_ch.cpum,
+		ddr_bw_busier_ch.gpu,
+		ddr_bw_busier_ch.peri,
+		ddr_bw_busier_ch.video,
+		ddr_bw_busier_ch.vio0,
+		ddr_bw_busier_ch.vio1,
+		ddr_bw_busier_ch.vio2);
+	#endif
 
 	#if defined RK3288_DDRFREQ_GPU_CPU_FREQ_NOTIFIER_ENABLE
 	if(freq_time[CPUFREQ_ID].last_clock == 0)
@@ -505,28 +558,32 @@ static int rk3288_ddr_auto_freq(void)
 	gpu_average_percent +=gpu_high_percent;
 	if(gpu_average_percent != 0)
 		do_div(gpu_average_percent,2);
-	//printk("cpu=%d[%d] gpu=%d[%d] ddr=%d down_count=%d\n",
-		//cpu_high_percent, cpu_average_percent, gpu_high_percent, gpu_average_percent, ddr_percent, down_count);
 
 	new_freq = freq;
-	if((cpu_average_percent > HIGH_FREQ_LOAD) 
-	  //|| (gpu_average_percent > HIGH_FREQ_LOAD)
+	if((cpu_average_percent >= HIGH_FREQ_LOAD) 
+	  //|| (gpu_average_percent >= HIGH_FREQ_LOAD)
 	  || (ddr_percent > high_load)){
-			new_freq = RK3288_DDR_HIGH_FREQ;
-			//down_count = 10;
+			new_freq = dmcs->high_freq;
+			new_voltage = dmcs->high_voltage;
 	}
 	else if((cpu_average_percent < LOW_FREQ_LOAD)
 	  //&& (gpu_average_percent < LOW_FREQ_LOAD)
 	  && (ddr_percent < low_load)){
-		//if(down_count)
-			//down_count --;
-		//else{
-			new_freq = RK3288_DDR_LOW_FREQ;	
-		//}
+		new_freq = dmcs->low_freq;
+		new_voltage = dmcs->low_voltage;
 	}
 	new_freq = max(new_freq, dmcs->floor_freq);
 	new_freq = min(new_freq, dmcs->ceiling_freq);
+	#endif
 
+	#if defined DMC_SCALING_TEST_DEV_ATTR_DEBUG
+	if(dmc_scaling_residue_test_count != 0){			
+	//msleep(100);
+		new_freq = dmcs_test_get_prandom_freq()*1000000;		
+		new_voltage = dmcs->high_voltage;
+		printk("dmc_scaling_residue_test_count=%d new_freq=%ld old_freq=%ld\n",dmc_scaling_residue_test_count,new_freq,freq);
+		dmc_scaling_residue_test_count--;
+	}		
 	#endif
 
 #if 0
@@ -550,12 +607,11 @@ static int rk3288_ddr_auto_freq(void)
 	//dmcs_print("-cym->rk3288_ddr_auto_freq:ddr_percent=%u freq=%lu new_freq=%lu\n",ddr_percent,freq,new_freq);
 	//dmcs_print("-cym->rk3288_ddr_auto_freq:dmcs->floor_freq=%lu dmcs->ceiling_freq=%lu\n",dmcs->floor_freq,dmcs->ceiling_freq);
 
-	if (new_freq < freq) {		
-		if (time_after(jiffies, local_jiffies+down_rate_delay_ms/10)) {			
-			dmcs_print("down rk3288_ddr_auto_freq:ddr_percent=%u freq=%lu new_freq=%lu\n",ddr_percent,freq,new_freq);
-			dmcs_print("down rk3288_ddr_auto_freq:dmcs->floor_freq=%lu dmcs->ceiling_freq=%lu\n",dmcs->floor_freq,dmcs->ceiling_freq);
-			dmcs_print("cpu=%d[%d] gpu=%d[%d] ddr=%d down_count=%d\n",
-				cpu_high_percent, cpu_average_percent, gpu_high_percent, gpu_average_percent, ddr_percent, down_count);
+	if (new_freq < freq) {
+		if (time_after(jiffies, local_jiffies+down_rate_delay_ms/10)) {
+			dmcs_print("cpu=%d%%[%d%%] gpu=%d%%[%d%%] ddr=%d%%\n",
+				cpu_high_percent, cpu_average_percent, gpu_high_percent, gpu_average_percent, ddr_percent);
+			//dmcs_print("down rk3288_ddr_auto_freq:ddr_percent=%u freq=%lu new_freq=%lu\n",ddr_percent,freq,new_freq);
 		
 			local_jiffies = jiffies;
 			if(clk_set_rate(dmcs->clk,new_freq)){				
@@ -563,29 +619,28 @@ static int rk3288_ddr_auto_freq(void)
 				return -1;
 			}
 			#if defined (RK3288_DDRFREQ_REGULATOR_ENABLE)
-			ret = regulator_set_voltage(dmcs->regulator,950000,950000);
+			ret = regulator_set_voltage(dmcs->regulator,new_voltage,new_voltage);
 			if (ret != 0) {
 				dev_err(&dmcs_pdev->dev, "failed to set vdd_logic \n");
 				return -1;
 			}
-			dmcs_print("-cym->rk3288_ddr_auto_freq->auto down rate,regulator=%d\n",regulator_get_voltage(dmcs->regulator));
+			dmcs_print("ddr down frequency=%ldMhz,vdd_logic=%dmV\n",
+				clk_get_rate(dmcs->clk)/1000000,regulator_get_voltage(dmcs->regulator)/1000);
 			#endif
 		}
 	} else if(new_freq > freq){
-		dmcs_print("rise rk3288_ddr_auto_freq:ddr_percent=%u freq=%lu new_freq=%lu\n",ddr_percent,freq,new_freq);
-		dmcs_print("rise rk3288_ddr_auto_freq:dmcs->floor_freq=%lu dmcs->ceiling_freq=%lu\n",dmcs->floor_freq,dmcs->ceiling_freq);
-		dmcs_print("cpu=%d[%d] gpu=%d[%d] ddr=%d down_count=%d\n",
-			cpu_high_percent, cpu_average_percent, gpu_high_percent, gpu_average_percent, ddr_percent, down_count);
+		dmcs_print("cpu=%d%%[%d%%] gpu=%d%%[%d%%] ddr=%d%%\n",
+			cpu_high_percent, cpu_average_percent, gpu_high_percent, gpu_average_percent, ddr_percent);
+		//dmcs_print("rise rk3288_ddr_auto_freq:ddr_percent=%u freq=%lu new_freq=%lu\n",ddr_percent,freq,new_freq);
 
 		local_jiffies = jiffies;
 		#if defined (RK3288_DDRFREQ_REGULATOR_ENABLE)
 		voltage = regulator_get_voltage(dmcs->regulator);
-		ret = regulator_set_voltage(dmcs->regulator,1050000,1050000);
+		ret = regulator_set_voltage(dmcs->regulator,new_voltage,new_voltage);
 		if (ret != 0) {
 			dev_err(&dmcs_pdev->dev, "failed to set vdd_logic \n");
 			return -1;
 		}
-		dmcs_print("-cym->rk3288_ddr_auto_freq->auto up rate,regulator=%d\n",regulator_get_voltage(dmcs->regulator));
 		#endif
 		if(clk_set_rate(dmcs->clk,new_freq)){
 			dev_err(&dmcs_pdev->dev, "failed to set rate\n");
@@ -593,7 +648,11 @@ static int rk3288_ddr_auto_freq(void)
 			regulator_set_voltage(dmcs->regulator,voltage,voltage);
 			#endif
 			return -1;
-		}		
+		}
+		#if defined (RK3288_DDRFREQ_REGULATOR_ENABLE)
+		dmcs_print("ddr rise frequency=%ldMhz,vdd_logic=%dmV\n",
+			clk_get_rate(dmcs->clk)/1000000,regulator_get_voltage(dmcs->regulator)/1000);
+		#endif
 	}
 	return 0;
 }
@@ -618,10 +677,27 @@ static int rk3288_ddrfreq_task(void *data)
 
 	do {
 		timeout = rk3288_ddrfreq_work();
-		wait_event_freezable_timeout(dmcs->wait, false || kthread_should_stop(), timeout);
+		wait_event_freezable_timeout(dmcs->wait, kthread_should_stop(), timeout);
 	} while (!kthread_should_stop());
 
 	return 0;
+}
+
+static int rk3288_dmcs_load_timings_from_dt(struct rk3288_dmcs *dmcs, struct device_node *node)
+{
+	int ret = 0;
+	u32 tmp;
+
+	ret |= of_property_read_u32(node, "rockchip,low-frequency", &tmp);
+	dmcs->low_freq= tmp;
+	ret |= of_property_read_u32(node, "rockchip,high-frequency", &tmp);
+	dmcs->high_freq= tmp;	
+	ret |= of_property_read_u32(node, "rockchip,low-voltage", &tmp);
+	dmcs->low_voltage= tmp;
+	ret |= of_property_read_u32(node, "rockchip,high-voltage", &tmp);
+	dmcs->high_voltage= tmp;
+	
+	return ret;
 }
 
 static int rk3288_dmcs_probe(struct platform_device *pdev)
@@ -690,6 +766,11 @@ static int rk3288_dmcs_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "could not map NOC registers\n");
 		return -ENOMEM;
 	}
+	
+	ret = rk3288_dmcs_load_timings_from_dt(dmcs, pdev->dev.of_node);
+	if (ret) {
+		dev_err(&pdev->dev, "load timings from dts fail %d\n", ret);
+	}
 
 	#if defined (RK3288_DDRFREQ_REGULATOR_ENABLE)
 	dmcs->regulator = devm_regulator_get_optional(&pdev->dev, "dmcs");
@@ -707,10 +788,10 @@ static int rk3288_dmcs_probe(struct platform_device *pdev)
 	}
 	#endif
 
-	dmcs->clk = clk_get(NULL, "ddrtest");
+	dmcs->clk = clk_get(NULL, "ddr_test");
 	if (IS_ERR(dmcs->clk)) {
 		devm_kfree(&pdev->dev, dmcs);
-		dev_err(&pdev->dev, "Can not find ddrtest clock\n");
+		dev_err(&pdev->dev, "Can not find ddr_test clock\n");
 		return -EINVAL;
 	}
 	
@@ -759,6 +840,13 @@ static int rk3288_dmcs_probe(struct platform_device *pdev)
 	get_task_struct(dmcs->task);
 	kthread_bind(dmcs->task, 0);
 	wake_up_process(dmcs->task);
+	#endif
+	
+	#if defined DMC_SCALING_TEST_DEV_ATTR_DEBUG
+	ret = device_create_file(&pdev->dev, &dev_attr_dmcs_test);
+	if(ret){
+		dev_err(&pdev->dev, "sysfs create file fail\n");
+	}
 	#endif
 
 	dev_info(&pdev->dev, "rk3288_dmcs_probe end\n");

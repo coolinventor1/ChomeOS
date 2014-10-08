@@ -16,6 +16,24 @@
       "revId": "38fac71de49688d07a009c7ebb06ae275a18b55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c2e457_d4971c1d",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-10-08T05:39:00Z",
+      "side": 1,
+      "message": "I noticed that in the beginning of the tegra124_init_dvfs(), it used BUG() like this case, so I just followed it.\n\nAnyway, I will use warning instead.",
+      "parentUuid": "103080e8_8b8aed22",
+      "revId": "38fac71de49688d07a009c7ebb06ae275a18b55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

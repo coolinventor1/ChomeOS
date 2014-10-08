@@ -34,6 +34,24 @@
       "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708d3c44_eebfdf30",
+        "filename": "drivers/input/input-mt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-08T16:45:15Z",
+      "side": 1,
+      "message": "I think  that\u0027s the point. For other drivers that do not report hover we\u0027ll leave everything as is, drivers that do report hovers will not include hovering contacts into the finger report.\n\nThe touch_threshold you have is something that differs based on user\u0027s preferences (how firm he likes the touch to be) so if we did that we\u0027d have to plumb it all the way through userspace. So I\u0027d rather key off hover here.",
+      "parentUuid": "30c2e457_b7c54247",
+      "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

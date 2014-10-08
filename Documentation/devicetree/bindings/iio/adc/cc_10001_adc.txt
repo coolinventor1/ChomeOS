@@ -1,0 +1,19 @@
+* Cosmic Circuits - Analog to Digital Converter (CC-10001-ADC)
+
+Required properties:
+  - compatible: Should be "cosmic,10001-adc"
+  - reg: Should contain adc registers location and length.
+  - cosmic,adc-channel-map: Bitmask of the channels currently enabled.
+  - cosmic,adc-vref-mv: Reference voltage in millivolts for the conversions.
+  - cosmic,adc-max-channels: Maximum number of channels present on device.
+  - clocks: phandle to input adc clock
+
+Examples:
+adc: adc@18101600 {
+	compatible = "cosmic,10001-adc";
+	reg = <0x18101600 0x24>;
+	cosmic,adc-channel-map = <0xFF>;
+	cosmic,adc-vref-mv = <1980>;
+	cosmic,adc-max-channels = <8>;
+	clocks = <&adc_clk>
+};

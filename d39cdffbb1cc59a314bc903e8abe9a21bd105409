@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "508af82f_cda6a94c",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T20:52:51Z",
+      "side": 1,
+      "message": "This seems fragile because if someone changes the .h (ie create FLOOR_5 and increasing FLOOR_NUMS) without changing this file, there\u0027s going to be some base stuff happening.  Can this be structured in a way without such implicit dependencies.",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90a8f091_a337b203",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T20:52:51Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30974456_2ca573bd",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6

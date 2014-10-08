@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a334b2_331232fc",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-08T18:04:57Z",
+      "side": 1,
+      "message": "So let me guess... this buffer is mapped in core/hcd.c because that\u0027s what usual HCs need anyway, then unmapped here again because this HC wants to have its own way and copied into the HC-specific (coherent) bounce buffer? Guess the controller wasn\u0027t inefficient enough on its own yet...",
+      "revId": "dd74bd784f7fba9e1c4ae0bcd1c77a0e3918b34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

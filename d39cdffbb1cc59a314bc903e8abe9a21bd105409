@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "30974456_4f7551bd",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T22:23:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be based off of the table size instead of the hard max?",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30974456_0fa0a9ac",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T22:23:45Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30974456_2ca573bd",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6

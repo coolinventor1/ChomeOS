@@ -18,15 +18,41 @@
 	compatible = "google,veyron-pinky-rev2", "google,veyron-pinky",
 		     "google,veyron", "rockchip,rk3288";
 
+	pwm_regulator {
+		compatible = "rockchip_pwm_regulator";
+		pwms = <&pwm1 0 2000 0>;
+		rockchip,pwm_id= <1>;
+		rockchip,pwm_voltage_map= <925000 950000 975000 1000000 1025000 1050000 1075000 1100000 1125000 1150000 1175000 1200000 1225000 1250000 1275000 1300000 1325000 1350000 1375000 1400000>;
+		rockchip,pwm_voltage= <1000000>;
+		rockchip,pwm_min_voltage= <858000>;
+		rockchip,pwm_max_voltage= <1386000>;
+		rockchip,pwm_suspend_voltage= <950000>;
+		rockchip,pwm_coefficient= <528>;
+		regulators {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			pwm_reg0: regulator@0 {
+				regulator-compatible = "pwm_dcdc1";
+				regulator-name= "vdd_logic";
+				regulator-min-microvolt = <925000>;
+				regulator-max-microvolt = <1400000>;
+				regulator-always-on;
+				regulator-boot-on;
+			};
+		};
+	};
 	aliases {
 		i2c20 = &i2c20;
+		mmc0  = &emmc;
+		mmc1  = &sdmmc;
+		mmc2  = &sdio0;
 	};
 
 	memory {
 		reg = <0x0 0x80000000>;
 	};
 
-	backlight {
+	backlight: backlight {
 		compatible = "pwm-backlight";
 		brightness-levels = <
 			  0   1   2   3   4   5   6   7
@@ -68,6 +94,33 @@
 		pwms = <&pwm0 0 1000000 0>;
 	};
 
+	panel: panel {
+		compatible ="cnm,n116bgeea2","simple-panel";
+		status = "okay";
+		power-supply = <&vcc33_lcd>;
+		backlight = <&backlight>;
+	};
+
+	dmc: dmc@ff610000 {
+		timings {
+			rockchip,normal-frequency = <666000000>;
+			rockchip,suspend-frequency = <200000000>;
+			rockchip,odt-disable-frequency = <333000000>;
+			rockchip,dll-disable-frequency = <333000000>;
+			rockchip,sr_enable_freq = <333000000>;
+			rockchip,pd_enable_freq = <333000000>;
+			rockchip,auto-self-refresh-cnt = <0>;  /*unit:32*DDR clk cycle, and 0 will disable*/
+			rockchip,auto-power-down-cnt = <64>; /*unit:DDR clk cycle, and 0 will disable*/
+			rockchip,ddr-speed-bin = <21>;           /* default SPEED */
+			rockchip,tRCD = <10>;
+			rockchip,tRP = <10>;
+		};
+	};
+
+        dmcscaling {
+		dmcs-supply = <&pwm_reg0>;
+        };
+
 	gpio-keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
@@ -108,6 +161,17 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&ap_warm_reset_h>;
 		priority = /bits/ 8 <200>;
+	};
+
+	sound {
+		compatible = "rockchip,rockchip-audio-max98090";
+		rockchip,model = "ROCKCHIP-I2S";
+		rockchip,i2s-controller = <&i2s>;
+		rockchip,audio-codec = <&max98090>;
+		rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH>;
+		rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mic_det>, <&hp_det>;
 	};
 
 	/* A non-regulated voltage from power supply or battery */
@@ -484,6 +548,15 @@
 
 &i2c2 {
 	status = "okay";
+
+	max98090: max98090@10 {
+		compatible = "maxim,max98090";
+		reg = <0x10>;
+		interrupt-parent = <&gpio6>;
+		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&int_codec>;
+	};
 };
 
 &i2c3 {
@@ -510,6 +583,10 @@
 	status = "okay";
 };
 
+&i2s {
+	status = "okay";
+};
+
 &wdt {
 	status = "okay";
 };
@@ -531,6 +608,31 @@
 };
 
 &uart2 {
+	status = "okay";
+};
+
+&edp {
+	status = "okay";
+	rockchip,panel = <&panel>;
+};
+
+&vopb {
+	status = "okay";
+};
+
+&vopb_mmu {
+	status = "okay";
+};
+
+&vopl {
+	status = "okay";
+};
+
+&vopl_mmu {
+	status = "okay";
+};
+
+&hdmi {
 	status = "okay";
 };
 
@@ -589,6 +691,18 @@
 		};
 	};
 
+	codec {
+		int_codec: int_codec {
+			rockchip,pins = <6 7 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+		hp_det: hp_det {
+			rockchip,pins = <6 5 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+		mic_det: mic_det {
+			rockchip,pins = <6 11 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
 	pmic {
 		pmic_int_l: pmic-int-l {
 			rockchip,pins = <RK_GPIO0 4 RK_FUNC_GPIO &pcfg_pull_up>;
@@ -596,6 +710,9 @@
 	};
 
 	reboot {
+		otp_out: otp-out {
+			rockchip,pins = <RK_GPIO0 10 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
 		ap_warm_reset_h: ap-warm-reset-h {
 			rockchip,pins = <RK_GPIO0 13 RK_FUNC_GPIO &pcfg_pull_none>;
 		};

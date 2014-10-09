@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0992c84_8670fafd",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-09T01:02:36Z",
+      "side": 1,
+      "message": "how big is transfer size?  for pl330 and tegra, we changed the status to return a more accurate position so we could get a more accurate idea when audio playback would underrun.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

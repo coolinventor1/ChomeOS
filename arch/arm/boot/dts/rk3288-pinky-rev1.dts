@@ -470,6 +470,15 @@
 
 &i2c2 {
 	status = "okay";
+
+	max98090: max98090@10 {
+		compatible = "maxim,max98090";
+		reg = <0x10>;
+		interrupt-parent = <&gpio6>;
+		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&int_codec>;
+	};
 };
 
 &i2c3 {
@@ -561,6 +570,12 @@
 	cros-ec {
 		ec_int: ec-int {
 			rockchip,pins = <7 7 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	codec {
+		int_codec: int_codec {
+			rockchip,pins = <6 7 RK_FUNC_GPIO &pcfg_pull_down>;
 		};
 	};
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70761c14_269596cb",
+        "filename": "arch/mips/kernel/irq_cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-10-09T21:07:31Z",
+      "side": 0,
+      "message": "sorry for a novice question, is this code somehow taken care elsewhere?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "edad8197b02ac1aa5af8f2c6669cf4e18ee269bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

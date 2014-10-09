@@ -101,11 +101,6 @@ static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 	//freqs.new = new_freq;
 	//cpufreq_notify_transition(policy, &freqs, CPUFREQ_POSTCHANGE);
 
-	if(clk_get_rate(cpu_clk) > 1600000000)
-		rk3288_dmcs_set_floor(528000000,1);
-	else
-		rk3288_dmcs_set_floor(200000000,1);
-
 	return ret;
 }
 

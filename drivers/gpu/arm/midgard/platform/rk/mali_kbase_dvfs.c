@@ -154,12 +154,6 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 	kbase_dvfs_set_level(dvfs_status->kbdev, dvfs_status->step);
 
 	mutex_unlock(&mali_enable_clock_lock);
-
-	//printk("mali_dvfs_event_proc:%ld\n",mali_dvfs_infotbl[dvfs_status->step].clock);
-	if(mali_dvfs_infotbl[dvfs_status->step].clock > 300000)
-		rk3288_dmcs_set_floor(528000000,2);
-	else
-		rk3288_dmcs_set_floor(200000000,2);
 }
 
 static DECLARE_WORK(mali_dvfs_work, mali_dvfs_event_proc);

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "30974456_52017472",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-09T17:47:17Z",
+      "side": 1,
+      "message": "Since it\u0027s in the bindings, I think it\u0027s reasonable to assume that someone will think that it\u0027s only used in dts files and not realize that there\u0027s code that relies on this.\n\nIs it posssible to implement such that it is only defined in one canonical place instesad of both the module and the DT file?",
+      "parentUuid": "30c2e457_57e6ae71",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a8f091_a337b203",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "508af82f_d0c2c2bb",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-09T17:47:17Z",
+      "side": 1,
+      "message": "It\u0027s more consistent, but it returns the table[0] instead of -EINVAL for table_size \u003c\u003d trip \u003c MAX_THERMAL_FLOORS",
+      "parentUuid": "903e30e9_31a4ae42",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30974456_0fa0a9ac",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6
@@ -135,6 +171,24 @@
       "side": 1,
       "message": "Yes, and that is expected because we haven\u0027t add thermal table for t124 yet. We will add t124 cpufreq support in 3.14 once we have a working kernel to verify that on t124 platforms. Most of Shreshtha\u0027s t124 patches are still pending though.",
       "parentUuid": "30974456_2ca573bd",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508af82f_f0bfbe30",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-09T17:47:17Z",
+      "side": 1,
+      "message": "Hmm, okay.",
+      "parentUuid": "d0342809_968adaa7",
       "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

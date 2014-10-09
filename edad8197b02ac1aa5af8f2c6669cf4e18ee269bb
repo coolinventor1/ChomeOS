@@ -22,6 +22,30 @@
       "revId": "edad8197b02ac1aa5af8f2c6669cf4e18ee269bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508af82f_36d4de4e",
+        "filename": "arch/mips/kernel/irq_cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-10-09T21:09:57Z",
+      "side": 0,
+      "message": "I guess this following code does that?\n\ndomain \u003d irq_domain_add_legacy(of_node, 8, MIPS_CPU_IRQ_BASE, 0,\n\t\t\t\t       \u0026mips_cpu_intc_irq_domain_ops, NULL);",
+      "parentUuid": "70761c14_269596cb",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "edad8197b02ac1aa5af8f2c6669cf4e18ee269bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

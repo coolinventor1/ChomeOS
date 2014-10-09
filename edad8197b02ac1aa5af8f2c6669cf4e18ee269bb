@@ -46,6 +46,24 @@
       "revId": "edad8197b02ac1aa5af8f2c6669cf4e18ee269bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10bfa0c3_320db9db",
+        "filename": "arch/mips/kernel/irq_cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-09T21:12:34Z",
+      "side": 0,
+      "message": "Yup, it does.  For legacy domains, the -\u003emap() callback (which sets the chip and handler, like the code above) gets called on each IRQ in the domain.",
+      "parentUuid": "508af82f_36d4de4e",
+      "revId": "edad8197b02ac1aa5af8f2c6669cf4e18ee269bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

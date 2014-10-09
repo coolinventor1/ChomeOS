@@ -34,6 +34,24 @@
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0820c18_1fcff7bc",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-09T18:00:47Z",
+      "side": 1,
+      "message": "That is probably OK for this product, as long as we only write audio on a period boundary when we can know the exact amount of audio in the buffer.",
+      "parentUuid": "b007b451_65a5e2bc",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

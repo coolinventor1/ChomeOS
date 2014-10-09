@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30c2e457_57e6ae71",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T05:55:43Z",
+      "side": 1,
+      "message": "The TEGRA132_DFLL_THERMAL_FLOOR_* also come from the same header. So if someone changes the floor number, he/she will add some TEGRA_DFLL_THERMLA_FLOOR_X and should find somewhere to use the definition, and that\u0027s here, right? And why I want to put the definitions in another header is because the dt also needs to know the thermal floor for the trip points.",
+      "parentUuid": "508af82f_cda6a94c",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a8f091_a337b203",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_31a4ae42",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T05:55:43Z",
+      "side": 1,
+      "message": "Because the thermal floor and cap tables are pre-allocated. Using the MAX_THERMAL_FLOORS is more consistent? I can add one more size variable for this of course. :)",
+      "parentUuid": "30974456_4f7551bd",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30974456_0fa0a9ac",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6
@@ -81,6 +117,24 @@
       "writtenOn": "2014-10-08T20:49:37Z",
       "side": 1,
       "message": "This will still generate a warning every time this is run on t124.",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_968adaa7",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T05:55:43Z",
+      "side": 1,
+      "message": "Yes, and that is expected because we haven\u0027t add thermal table for t124 yet. We will add t124 cpufreq support in 3.14 once we have a working kernel to verify that on t124 platforms. Most of Shreshtha\u0027s t124 patches are still pending though.",
+      "parentUuid": "30974456_2ca573bd",
       "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

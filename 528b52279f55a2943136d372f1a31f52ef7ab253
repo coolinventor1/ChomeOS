@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90d62f81_b9766b55",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-09T01:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108f9fae_4aa04019",
+      "revId": "528b52279f55a2943136d372f1a31f52ef7ab253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "308ae39d_28406a1d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b0a7b322_fd9f253c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-09T01:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308ae39d_28406a1d",
+      "revId": "528b52279f55a2943136d372f1a31f52ef7ab253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "108f9fae_6a9dfcdf",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 11
@@ -47,6 +83,24 @@
       "writtenOn": "2014-09-28T09:00:50Z",
       "side": 1,
       "message": "maybe pm_runtime_put_sync",
+      "revId": "528b52279f55a2943136d372f1a31f52ef7ab253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_997ba73d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-09T01:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108f9fae_6a9dfcdf",
       "revId": "528b52279f55a2943136d372f1a31f52ef7ab253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

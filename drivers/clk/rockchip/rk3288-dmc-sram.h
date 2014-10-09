@@ -183,7 +183,8 @@ typedef struct freq_tag{
 struct rk3288_dmc {
 	struct platform_device *pdev;
 	struct device *dev;
-	struct clk_hw hw;
+	struct clk_hw dpllddr_hw;	
+	struct notifier_block dpllddr_nb;
 	struct clk *armclk;	
 
 	u32 cur_freq;
@@ -202,7 +203,6 @@ struct rk3288_dmc {
 	void __iomem *sgrf;
 	void __iomem *noc;
 	void __iomem *sram;
-	void __iomem *vop;
 
 	u32 ddr_type;
 	struct ddr_freq_t freq_t;

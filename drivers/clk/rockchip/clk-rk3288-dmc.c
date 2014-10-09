@@ -1,5 +1,7 @@
 /*
 * Copyright (C) Fuzhou Rockchip Electronics Co.Ltd
+* Author:hcy <hcy@rock-chips.com>
+*           jeff chen <jeff.chen@rock-chips.com>
 *
 * This program is free software; you can redistribute it and/or modify it
 * under the terms of the GNU General Public License as published by the
@@ -34,26 +36,38 @@
 #include <linux/debugfs.h>
 #include <linux/clkdev.h>
 
-#include <drm/drm_notifier.h>
 #include <linux/platform_data/memory.h>
 #include "rk3288-dmc-sram.h"
 
-#define DMCFREQ_SET_CPUFREQ_ENABLE
-#define RK3288_CLK_DMC_POLL_VOP_VBANK
+#include <dt-bindings/clock/rk3288-cru.h>
+#include "clk.h"
+
+//#define RK3288_CLK_DMC_NOTIFIER_VOP_VBANK
+#define DMCFREQ_POLL_VBANK_FROM_DRM
+#define DMCCLK_SET_CPUFREQ_MAX
 #define RK3288_CLK_DMC_DEV_ATTR_DEBUG
 
-#define DMC_DEBUG
+#if defined RK3288_CLK_DMC_NOTIFIER_VOP_VBANK
+#include <drm/drm_notifier.h>
+#endif
 
+#if defined DMCFREQ_POLL_VBANK_FROM_DRM
+#include <linux/platform_data/rk3288_drm_dmc.h>
+#endif
+
+#if defined DMCCLK_SET_CPUFREQ_MAX
+#include <linux/cpufreq.h>
+#include <linux/cpu.h>
+#endif
+
+//#define DMC_DEBUG
 #if defined DMC_DEBUG
-#define dmc_print(x...) printk( "DMC DEBUG: " x )
+#define dmc_print(x...) printk("DMC DEBUG: " x )
 #else
 #define dmc_print(x...)
 #endif
 
-#if defined DMCFREQ_SET_CPUFREQ_ENABLE
-#include <linux/cpufreq.h>
-#include <linux/cpu.h>
-
+#if defined DMCCLK_SET_CPUFREQ_MAX
 struct cpufreq_dmc_device {
 	bool flag;
 	unsigned long cpufreq_val;
@@ -67,7 +81,7 @@ static int cpufreq_dmc_policy_notifier(struct notifier_block *nb,
 {
 	struct cpufreq_policy *policy = data;
 	unsigned long min_freq = 0;
-	printk("%s\n",__func__);
+
 	if (event != CPUFREQ_ADJUST || notify_device->flag == false)
 		return 0;
 
@@ -80,7 +94,7 @@ static int cpufreq_dmc_policy_notifier(struct notifier_block *nb,
 	if (policy->min != min_freq)
 		cpufreq_verify_within_limits(policy, min_freq, policy->max);
 
-	dmc_print("-cym->%s-%d: policy->min=%u policy->max=%u\n",__func__,__LINE__,policy->min,policy->max);
+	//dmc_print("%s: policy->min=%u policy->max=%u\n",__func__,policy->min,policy->max);
 	return 0;
 }
 
@@ -119,14 +133,6 @@ static struct platform_device *dmc_pdev;
 static DECLARE_COMPLETION(ddrfreq_vbank_completion);
 volatile static int ddrfreq_begin_flag = 0;
 volatile static int ddrfreq_start_flag = 0;
-
-#ifdef RK3288_CLK_DMC_POLL_VOP_VBANK
- /**rk fb events**/
-#define RK_LF_STATUS_FC 				 0xef
-#define RK_LF_STATUS_FR 				 0xee
-#define RK_LF_STATUS_NC 				 0xfe
-#define RK_LF_MAX_TIMEOUT			 (1600000UL << 6)	//>0.64s
-#endif
 
  /***********************************
   * LPDDR2 define
@@ -373,7 +379,6 @@ volatile static int ddrfreq_start_flag = 0;
 
 volatile bool g_vbak_flag;
 
-
 enum DRAM_TYPE_Tag
 {
     LPDDR = 0,
@@ -475,7 +480,8 @@ static noinline u32 ddr_get_parameter(struct rk3288_dmc *dmc)
 
     for(ch=0;ch<dmc->channel_num;ch++)
     {
-	mem_type = dmc->ddr_type;
+    	mem_type = dmc->ddr_type;
+	
 	if(ddr_speed_bin == 21)
 	{
 		ddr_speed_bin = dmc->oftimings->ddr_speed_bin;
@@ -1619,24 +1625,11 @@ out:
     return ret;
 }
 
-#if defined RK3288_CLK_DMC_POLL_VOP_VBANK
+#if defined RK3288_CLK_DMC_NOTIFIER_VOP_VBANK
 static int rk3288_dmc_vbank_notifier(struct notifier_block *unused,
 					       unsigned long event, void *ptr)
 {
 	struct rk3288_dmc *dmc = platform_get_drvdata(dmc_pdev);
-	unsigned long ft_us;
-
-	dmc->freq_t.framedone_t = cpu_clock(0);
-
-	if(dmc->freq_t.last_framedone_t != 0){
-		ft_us = dmc->freq_t.framedone_t - dmc->freq_t.last_framedone_t;
-		if(dmc->freq_t.screen_ft_us == 0)
-			dmc->freq_t.screen_ft_us = ft_us;
-		else
-			dmc->freq_t.screen_ft_us = min(ft_us, dmc->freq_t.screen_ft_us);
-	}
-
-	dmc->freq_t.last_framedone_t = dmc->freq_t.framedone_t;
 
 	return NOTIFY_DONE;
 }
@@ -1655,10 +1648,6 @@ static int rk3288_dmc_load_timings_from_dt(struct rk3288_dmc *dmc, struct device
 	if (!dmc->oftimings)
 		return -ENOMEM;
 
-	ret |= of_property_read_u32(node, "rockchip,normal-frequency", &tmp);
-	dmc->oftimings->normal_freq = tmp/1000000;
-	ret |= of_property_read_u32(node, "rockchip,suspend-frequency", &tmp);
-	dmc->oftimings->suspend_freq = tmp/1000000;	
 	ret |= of_property_read_u32(node, "rockchip,odt-disable-frequency", &tmp);
 	dmc->oftimings->odt_disable_freq = tmp/1000000;
 	ret |= of_property_read_u32(node, "rockchip,dll-disable-frequency", &tmp);
@@ -1703,80 +1692,17 @@ static UNIVERSAL_DEV_PM_OPS(rk3288_dmc_pm,
 				rk3288_dmc_suspend,
 				rk3288_dmc_resume, NULL);
 
-
-
 static const struct of_device_id rk3288_dmc_of_match[] = {
 	{ .compatible = "rockchip,rk3288-dmc", },
 	{},
 };
 MODULE_DEVICE_TABLE(of, rk32xx_dmc_of_match);
 
+#define CLKSEL_DDR_CLK_PLL_SRC_SHIFT 0x2
+#define CLKSEL_DDR_CLK_PLL_SRC_MASK 0x3
+#define CLKSEL_DDR_CLK_PLL_DIV_SHIFT 0x0
+#define CLKSEL_DDR_CLK_PLL_DIV_MASK 0x3
 
-#define CLKSEL_DDR_DIV_CON_MASK 0x7
-#define CLKSEL_DDR_CLK_PLL_SHIFT 0x2
-#define CLKSEL_DDR_CLK_PLL_MASK 0x3
-
-/* * * * * * * * * * * * * * * * * * * * * * * * * *
- * Common clock framework callback implementations *
- * * * * * * * * * * * * * * * * * * * * * * * * * */
-unsigned long rk3288_dmc_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
-{
-	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, hw);
-	//u32 val;
-	//u32 div;
-
-	//val = readl(dmc->cru + 0xc8);
-	//val = pCRU_Reg->CRU_CLKSEL_CON[26];
-	//div = (val & CLKSEL_DDR_DIV_CON_MASK)+1;
-	//parent_rate = __clk_get_rate(__clk_get_parent(hw->clk));	
-	return dmc->cur_freq*1000000;
-}
-
-long rk3288_dmc_round_rate(struct clk_hw *hw, unsigned long rate,
-			unsigned long *parent_rate)
-{
-	rate = rk3288_dmc_set_dpll(rate/1000000,0);
-
-	return rate*1000000;
-}
-
-#ifdef RK3288_CLK_DMC_POLL_VOP_VBANK
-static int rk3288_dmc_poll_vop_vblank(void)
-{
-	struct rk3288_dmc *dmc = platform_get_drvdata(dmc_pdev);
-	u32 int_reg;
-	int ret;
-	int_reg = readl(dmc->vop + 0x0020);	
-	if (int_reg & (1<<6)){
-		if (int_reg & (1<<2)) {
-			writel(int_reg | (1<<10),dmc->vop + 0x0020);
-			ret = RK_LF_STATUS_FC;
-		} else
-			ret = RK_LF_STATUS_FR;
-	} else {
-		ret = RK_LF_STATUS_NC;
-	}
-
-	return ret;
-}
-
-bool rk3288_dmc_poll_wait_frame_complete(void)
-{
-	u32 timeout = RK_LF_MAX_TIMEOUT;
-
-	if (rk3288_dmc_poll_vop_vblank() == RK_LF_STATUS_NC) {
-		return false;
-	}
-
-	while (!(rk3288_dmc_poll_vop_vblank() == RK_LF_STATUS_FR) && --timeout)
-		;	
-
-	while (!(rk3288_dmc_poll_vop_vblank() == RK_LF_STATUS_FC) && --timeout)
-		;
-
-	return true;
-}
-#endif
 
 #define PAUSE_CPU_STACK_SIZE  (64)
 extern void call_with_stack(void (*fn)(void *), void *arg, void *sp);
@@ -1785,9 +1711,10 @@ static u32 dmc_set_rate_single_cpu(void *arg)
 {
 	struct rk3288_dmc *dmc = (struct rk3288_dmc *)arg;
 	unsigned long flags;
-	
-	#ifdef RK3288_CLK_DMC_POLL_VOP_VBANK
-	rk3288_dmc_poll_wait_frame_complete();
+
+	#if defined DMCFREQ_POLL_VBANK_FROM_DRM
+	if(rockchip_poll_wait_frame_complete() == false)
+		return dmc->cur_freq;
 	#endif
 
 	/** 1. Make sure there is no host access */
@@ -1818,7 +1745,7 @@ static void pause_cpu(void *info)
 
 	local_irq_save(flags);
 	local_fiq_disable();
-	
+
 	call_with_stack(&pause_cpu_in_sram,
 			(void *)cpu,
 			(void *)(sram_stack - cpu_stack_idx[major_cpu][cpu]*PAUSE_CPU_STACK_SIZE));
@@ -1956,62 +1883,97 @@ void dump_dmc_var(struct rk3288_dmc *dmc)
 static int ddr_change_freq(struct rk3288_dmc *dmc)
 {
 	int ret;
-	#if defined DMCFREQ_SET_CPUFREQ_ENABLE
+	#if defined DMCCLK_SET_CPUFREQ_MAX
 	unsigned long cpufreq_min_val,cpufreq_max_val;
 	#endif
-
-	if(!(readl(dmc->vop + 0x0020) & (1<<6)))
-		return 0;
-
-	dmc_print("ddr_change_freq:screen_ft_us=%lu\n",dmc->freq_t.screen_ft_us);
 
 	ddr_get_parameter(dmc);
 	#if defined DMC_DEBUG
 	//dump_dmc_var(dmc);
 	#endif
 
-	#if defined DMCFREQ_SET_CPUFREQ_ENABLE
+	#if defined DMCCLK_SET_CPUFREQ_MAX
 	cpufreq_apply_get_limit(&cpufreq_min_val,&cpufreq_max_val); 
 	cpufreq_apply_set_min(cpufreq_max_val);
 	#endif
 
-	#ifdef RK3288_CLK_DMC_POLL_VOP_VBANK
-	//rk3288_dmc_poll_wait_frame_complete();
-	#endif
 	ret = call_with_single_cpu(&dmc_set_rate_single_cpu, (void*)dmc);
 
-	#if defined DMCFREQ_SET_CPUFREQ_ENABLE
+	#if defined DMCCLK_SET_CPUFREQ_MAX
 	cpufreq_apply_set_min(cpufreq_min_val);
 	#endif
 
 	return ret;
 }
 
-int rk3288_dmc_set_rate(struct clk_hw *hw, unsigned long rate,
+/* * * * * * * * * * * * * * * * * * * * * * * * * *
+ * Common clock framework callback implementations *
+ * * * * * * * * * * * * * * * * * * * * * * * * * */
+unsigned long rk3288_dmc_dpllddr_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
+{
+	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, dpllddr_hw);
+	u32 val;
+	u32 div;
+	//struct clk *parent_clk;
+	/*dpllddr_set_rate have change DPLL,need recalc parent rate*/
+	u32 dpll_con0,dpll_con1; 
+	u32 nf24,nrod,ret;
+
+	dpll_con1 = readl(dmc->cru+0x0014);
+	dpll_con0 = readl(dmc->cru+0x0010);
+ 
+	nf24 = 24*((dpll_con1&0xffff) + 1);
+	nrod = (((dpll_con0>>8)&0x3f)+1)*((dpll_con0&0x3f)+1);
+	ret = nf24;
+	do_div(ret,nrod);
+	parent_rate = ret*1000000;
+	//parent_clk = __clk_get_parent(hw->clk);
+
+	val = readl(dmc->cru + 0xC8);//CRU_CLKSEL_CON[26]
+	ret = (val>>CLKSEL_DDR_CLK_PLL_SRC_SHIFT) & CLKSEL_DDR_CLK_PLL_SRC_MASK;
+
+	if(ret == 0)
+		div = 1;
+	else if(ret == 1)
+		div = 2;
+	else if(ret == 3)
+		div =4;
+	else
+		return -1;
+
+	return parent_rate/div;
+}
+
+long rk3288_dmc_dpllddr_round_rate(struct clk_hw *hw, unsigned long rate,
+			unsigned long *parent_rate)
+{
+	rate = rk3288_dmc_set_dpll(rate/1000000,0);
+
+	return rate*1000000;
+}
+
+int rk3288_dmc_dpllddr_set_rate(struct clk_hw *hw, unsigned long rate,
 		 unsigned long parent_rate)
 {
-	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, hw);
+	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, dpllddr_hw);
 	u32 ret;
-
+	
 	//dev_info(&dmc->pdev->dev, "rate=%ld\n", rate);
 	dmc->target_freq = rk3288_dmc_set_dpll(rate/1000000,0);
-
-	dmc_print("-cym->dmc->target_freq=%d\n",dmc->target_freq);
-	ret = ddr_change_freq(dmc);	
-	dmc_print("-cym->dmc->cur_freq=%d ret=%d\n",dmc->cur_freq,ret);
+	
+	ret = ddr_change_freq(dmc); 
 
 	return 0;
 }
 
-u8 rk3288_dmc_get_parent(struct clk_hw *hw)
+u8 rk3288_dmc_dpllddr_get_parent(struct clk_hw *hw)
 {
-	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, hw);
+	struct rk3288_dmc *dmc = container_of(hw, struct rk3288_dmc, dpllddr_hw);
 	u32 val;
 
 	val = readl(dmc->cru + 0xC8);
-	//val = pCRU_Reg->CRU_CLKSEL_CON[26];
 
-	return (val>>CLKSEL_DDR_CLK_PLL_SHIFT) & CLKSEL_DDR_CLK_PLL_MASK;
+	return (val>>CLKSEL_DDR_CLK_PLL_DIV_SHIFT) & CLKSEL_DDR_CLK_PLL_DIV_MASK;
 }
 
 const char *dmc_parent_clk_names[] = {
@@ -2019,12 +1981,24 @@ const char *dmc_parent_clk_names[] = {
 	"gpll"
 };
 
-const struct clk_ops rk3288_clk_dmc_ops = {
-	.recalc_rate = rk3288_dmc_recalc_rate,
-	.round_rate = rk3288_dmc_round_rate,
-	.set_rate = rk3288_dmc_set_rate,
-	.get_parent = rk3288_dmc_get_parent,
+const struct clk_ops rk3288_dmc_dpllddr_ops = {
+	.recalc_rate = rk3288_dmc_dpllddr_recalc_rate,
+	.round_rate = rk3288_dmc_dpllddr_round_rate,
+	.set_rate = rk3288_dmc_dpllddr_set_rate,
+	.get_parent = rk3288_dmc_dpllddr_get_parent,
 };
+
+static int rk3288_dmc_dpllddr_notifier_cb(struct notifier_block *nb,
+					unsigned long event, void *data)
+{
+	//struct clk_notifier_data *ndata = data;
+	u32 ret=0;
+	/*struct rk3288_dmc *dmc = container_of(nb, struct rk3288_dmc, dpllddr_nb);	
+	dmc_print("%s: event %lu, old_rate %lu, new_rate: %lu\n",
+		 __func__, event, ndata->old_rate, ndata->new_rate);
+	*/
+	return notifier_from_errno(ret);
+}
 
 #if defined RK3288_CLK_DMC_DEV_ATTR_DEBUG
 static ssize_t ddr_change_show(struct device *d,
@@ -2032,7 +2006,7 @@ static ssize_t ddr_change_show(struct device *d,
 {
 	struct clk *clk;
 	int ret = 0;
-	clk = clk_get(NULL, "ddrtest");
+	clk = clk_get(NULL, "ddr_test");
 	if (IS_ERR(clk)) {
 		ret = PTR_ERR(clk);
 		return sprintf(buf,"failed to get ddrtest clock\n");
@@ -2048,7 +2022,7 @@ static ssize_t ddr_change_store(struct device *d,
 	u32 freq = simple_strtoul(buf, NULL, 10);
 
 	struct clk *clk;
-	clk = clk_get(NULL, "ddrtest");
+	clk = clk_get(NULL, "ddr_test");
 	if (IS_ERR(clk)) {
 		ret = PTR_ERR(clk);
 		pr_err("failed to get ddrtest clock: %d\n", ret);
@@ -2418,13 +2392,38 @@ void rk3288_sram_init(void)
 			printk("CPU SRAM: checked sram data from %p to %p - %p\n", ram, start, end);
 }
 
+struct clk *rk3288_dmc_register_dpllddr_clk(struct rk3288_dmc *dmc)
+{
+	struct clk_init_data init;
+	struct clk *clk;	
+
+	/*register ddr clock*/
+	init.name = "ddr_test";
+	init.ops = &rk3288_dmc_dpllddr_ops;
+	init.flags = 0;
+	init.parent_names = dmc_parent_clk_names;
+	init.num_parents = ARRAY_SIZE(dmc_parent_clk_names);
+
+	dmc->dpllddr_hw.init = &init;
+
+	clk = clk_register(NULL, &dmc->dpllddr_hw);
+	if (IS_ERR(clk)) {
+		pr_err("%s: could not register ddr_test %s\n", __func__, init.name);
+		return clk;
+	}
+		
+//	rockchip_clk_add_lookup(clk, DPLL_DDR);
+	clk_register_clkdev(clk, "ddr_test", NULL);
+
+	return clk;
+}
+
 static int rk3288_dmc_probe(struct platform_device *pdev)
 {
 	struct rk3288_dmc *dmc;
 	int i,ret=0;
 	struct device_node *node;
 	struct resource node_res;
-	struct clk_init_data init;
 	struct clk *clk;
 	void __iomem *sram_phy;
 	dmc_pdev = pdev;
@@ -2440,10 +2439,6 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, dmc);
 
 	#if defined RK3288_CLK_DMC_DEV_ATTR_DEBUG
-/*	dmc_kobj = kobject_create_and_add("ddr_test", NULL);
-	if(dmc_kobj == NULL)
-		printk("%s kobject create fail\n", __func__);
-*/
 	ret = device_create_file(&pdev->dev, &dev_attr_ddr_change);
 	if(ret){
 		dev_err(&pdev->dev, "sysfs create file fail\n");
@@ -2497,20 +2492,6 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 	
-	#if defined RK3288_CLK_DMC_POLL_VOP_VBANK
-	node = of_parse_phandle(pdev->dev.of_node, "rockchip,vop", 0);
-	ret = of_address_to_resource(node, 0, &node_res);
-	if (ret)
-		dev_err(&pdev->dev, "failed to get VOP registers\n");
-	
-	dmc->vop = devm_ioremap(&pdev->dev, node_res.start,
-				resource_size(&node_res));
-	if (!dmc->vop) {
-		dev_err(&pdev->dev, "could not map VOP registers\n");
-		return -ENOMEM;
-	}
-	#endif
-
 	node = of_parse_phandle(pdev->dev.of_node, "rockchip,sgrf", 0);
 	ret = of_address_to_resource(node, 0, &node_res);
 	if (ret)
@@ -2591,7 +2572,6 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 	/*get memory controller channel number*/
 	dmc->channel_num = (1+((readl(dmc->pmu + 0x9c)>>12)&0x1));
 	dev_info(&pdev->dev, "pmu=%x\n", readl(dmc->pmu + 0x9c));
-
 	dmc->ddr_capability_per_die = 0;
 	/*get memory controller base regs */
 	for (i = 0; i < dmc->channel_num ;i++) {
@@ -2637,61 +2617,62 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 	/*transform data training buf to DTAR register*/
 	dmc_init_dtar(dmc);
 
-	/*register ddr clock*/
-	init.name = "ddrtest";
-	init.ops = &rk3288_clk_dmc_ops;
-	init.flags = 0;
-	init.parent_names = dmc_parent_clk_names;
-	init.num_parents = ARRAY_SIZE(dmc_parent_clk_names);
-
-	dmc->hw.init = &init;
-
-	clk = devm_clk_register(&pdev->dev, &dmc->hw);
-	if (IS_ERR(clk)) {
-		return PTR_ERR(clk);
+	/*register dpllddr clock*/
+	clk = rk3288_dmc_register_dpllddr_clk(dmc);
+	if (IS_ERR(clk)) {	
+		dev_err(&pdev->dev, "failed to register clock ddr_test %ld\n", PTR_ERR(clk));	
+		return IS_ERR(clk);
 	}
-	clk_register_clkdev(clk, "ddrtest", NULL);
 
+	dmc->dpllddr_nb.notifier_call = rk3288_dmc_dpllddr_notifier_cb;
+	ret = clk_notifier_register(clk, &dmc->dpllddr_nb);
+	if (ret) {
+		pr_err("%s: failed to register clock notifier for dmc dpllddr clock \n",
+				__func__);
+		return ret;
+	}
+	
 	platform_set_drvdata(dmc_pdev, dmc);
 
-	#if defined DMCFREQ_SET_CPUFREQ_ENABLE
-	notify_device = kzalloc(sizeof(struct cpufreq_dmc_device),
+	#if defined DMCCLK_SET_CPUFREQ_MAX	
+	notify_device = kzalloc(sizeof(struct cpufreq_dmc_device),	
 				  GFP_KERNEL);
-	if (!notify_device)
+
+	if (!notify_device)	
 		return -ENOMEM;
 
-	/* Register the notifier for first cpufreq cooling device */
-	cpufreq_register_notifier(&dmc_cpufreq_policy_notifier_block,
+	/* Register the notifier for first cpufreq cooling device */	
+	cpufreq_register_notifier(&dmc_cpufreq_policy_notifier_block,	
 				  CPUFREQ_POLICY_NOTIFIER);
 	#endif
-
-	#if defined RK3288_CLK_DMC_POLL_VOP_VBANK
-	/*register vblank notifier*/
+	
+	#if defined RK3288_CLK_DMC_NOTIFIER_VOP_VBANK	
+	/*register vblank notifier*/	
 	drm_vblank_register_notifier(&vbank_notifier_block);
-	#endif
+	#endif	
 
 	dev_info(&pdev->dev, "rk3288_dmc_probe end\n");
 
 	return 0;
+
 }
 
 static int rk3288_dmc_remove(struct platform_device *pdev)
-{
+{	
 	return 0;
 }
-
-static struct platform_driver rk3288_dmc_driver = {
+static struct platform_driver rk3288_dmc_driver = 	{	
 	.probe = rk3288_dmc_probe,
-	.remove = rk3288_dmc_remove,
-	.driver = {
+		.remove = rk3288_dmc_remove,
+		.driver = {		
 		.name = "rk3288-dmc",
-		.owner = THIS_MODULE,
-		.of_match_table = rk3288_dmc_of_match,
-		.pm = &rk3288_dmc_pm,
+			.owner = THIS_MODULE,
+			.of_match_table = rk3288_dmc_of_match,
+			.pm = &rk3288_dmc_pm,
 	},
 };
-module_platform_driver(rk3288_dmc_driver);
 
+module_platform_driver(rk3288_dmc_driver);
 MODULE_DESCRIPTION("rockchip rk3288 CLK DMC driver");
 MODULE_LICENSE("GPL v2");
 MODULE_ALIAS("platform:" "rk3288-dmc");

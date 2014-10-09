@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "90a8f091_fe5ced3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-09T17:31:25Z",
+      "side": 1,
+      "message": "s/suspen/suspend",
+      "revId": "002b479431b0f7b293e0c981d9cb1728443ec203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b9d0ac_dc8d2990",
         "filename": "arch/arm/mach-rockchip/platsmp.c",
         "patchSetId": 1

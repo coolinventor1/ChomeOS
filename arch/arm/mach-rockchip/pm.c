@@ -24,6 +24,7 @@
 #include <linux/regmap.h>
 #include <linux/mfd/syscon.h>
 #include <asm/suspend.h>
+#include <linux/regulator/machine.h>
 #include "pm.h"
 
 struct rockchip_suspend_of_device_id {
@@ -196,6 +197,11 @@ static int rk3288_suspend_enter(suspend_state_t state)
 	return 0;
 }
 
+static int rk3288_suspend_prepare(void)
+{
+	return regulator_suspend_prepare(PM_SUSPEND_MEM);
+}
+
 static int rk3288_suspend_iomap(void)
 {
 	struct device_node *node;
@@ -251,6 +257,8 @@ static int rk3288_suspend_init(void)
 static const struct platform_suspend_ops rk3288_suspend_ops = {
 	.enter = rk3288_suspend_enter,
 	.valid = suspend_valid_only_mem,
+	.prepare = rk3288_suspend_prepare,
+	.finish = regulator_suspend_finish,
 };
 
 static const struct rockchip_suspend_of_device_id

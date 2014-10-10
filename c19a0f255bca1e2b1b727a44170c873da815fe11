@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e3c420_ecb8ebf2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-10T11:48:23Z",
+      "side": 1,
+      "message": "rockchip_hdmi.c: In function \u0027rockchip_hdmi_connector_detect\u0027:\nrockchip_hdmi.c:244:24: warning: unused variable \u0027hdmi\u0027 [-Wunused-variable]\n  struct rockchip_hdmi *hdmi \u003d hdmi_drv_to_hdmi(hdmi_drv);\n                        ^\n\nif HDMI_HPD_HOTPLUG is defined",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "c19a0f255bca1e2b1b727a44170c873da815fe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

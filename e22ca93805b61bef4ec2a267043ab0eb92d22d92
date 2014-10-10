@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "30fca4c4_8ae4afb7",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-10T23:03:22Z",
+      "side": 1,
+      "message": "I\u0027m Ok leaving this as is.  We can talk about your plan in the second paragraph.",
+      "parentUuid": "10f960d6_0c869b37",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "701a9cb5_89347d00",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 1
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "In the JD code realtek gave us, they just set 0xff to turn on auto power for all gpios.",
       "parentUuid": "902550f1_ea8d273e",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_ec89ff07",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-10-10T23:03:22Z",
+      "side": 1,
+      "message": "That probably doesn\u0027t mean it\u0027s the right thing to do.  In this case event if the mic gpio isn\u0027t specified it could be left on.",
+      "parentUuid": "30fca4c4_0a431f09",
       "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

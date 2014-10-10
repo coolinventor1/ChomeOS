@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f960d6_66d3f0e5",
+        "filename": "arch/mips/oprofile/op_model_mipsxx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-10-10T18:32:59Z",
+      "side": 1,
+      "message": "this code seems repeated (from perf_event_mipsxx.c)",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 20
+      },
+      "revId": "0056586e060085b86973b1c23a49852ce54f18aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

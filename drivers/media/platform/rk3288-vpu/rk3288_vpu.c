@@ -19,6 +19,7 @@
 #include <linux/workqueue.h>
 #include <linux/of.h>
 #include <media/videobuf2-core.h>
+#include <media/videobuf2-dma-contig.h>
 #include "rk3288_vpu_common.h"
 #include "rk3288_vpu_dec.h"
 #include "vpu/common/vcodec_service.h"
@@ -262,9 +263,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 
 	vpu_debug_enter();
 
-	if (0 > vcodec_hw_probe(pdev))
-		goto err_res;
-
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev) {
 		dev_err(&pdev->dev, "Not enough memory for VPU V4L2 device\n");
@@ -277,7 +275,10 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	dev->alloc_ctx = vb2_dma_contig_init_ctx(/*&rockchip_ion_cma_dev*/&dev->v4l2_dev.dev);
+	if (0 > vcodec_hw_probe(pdev))
+		goto err_res;
+
+	dev->alloc_ctx = vb2_dma_contig_init_ctx(&pdev->dev);
 	if (IS_ERR(dev->alloc_ctx)) {
 		ret = PTR_ERR(dev->alloc_ctx);
 		goto err_res;
@@ -340,9 +341,13 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	vpu_debug_enter();
 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
 
+	vcodec_hw_remove(pdev);
+
 	video_unregister_device(dev->vfd_enc);
 	video_unregister_device(dev->vfd_dec);
 	v4l2_device_unregister(&dev->v4l2_dev);
+
+	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
 
 	return 0;
 }

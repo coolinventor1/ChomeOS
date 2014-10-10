@@ -454,24 +454,13 @@ static int vidioc_expbuf(struct file *file, void *priv,
 		vpu_debug(2, "index %d, num %d\n", eb->index,
 			  ctx->vq_dst.num_buffers);
 
-		ret = vb2_expbuf(&ctx->vq_dst, eb);
-		if (ret)
-			return ret;
-#if 0
-		vb = ctx->vq_dst.bufs[eb->index];
-		vb->v4l2_planes[0].m.fd = eb->fd;
-		ret = ctx->pool->commit_hdl(ctx->pool, eb->fd,
-					    ctx->luma_size + ctx->chroma_size +
-					    ctx->mv_size);
-#endif
-		return ret;
+		return vb2_expbuf(&ctx->vq_dst, eb);
 	}
 
 	vpu_err("return INVALD\n");
 	return -EINVAL;
 }
 
-#if 1
 static int rk3288_vpu_dec_work_done(enum VPU_WORK_DONE_TYPE done_type,
 				    void *output)
 {
@@ -500,7 +489,6 @@ static int rk3288_vpu_dec_work_done(enum VPU_WORK_DONE_TYPE done_type,
 
 	return 0;
 }
-#endif
 
 /* Stream on */
 static int vidioc_streamon(struct file *file, void *priv,
@@ -871,7 +859,6 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		ctx->ref_addr_pair[i].phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
 		ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
-
 		ctx->dst_bufs_cnt++;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		int regs_len;
@@ -975,15 +962,15 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	struct rk3288_vpu_buf *vpu_buf;
 	int ret = 0;
 
-	/*vpu_debug_enter(); */
+	vpu_debug_enter();
 
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		struct vpu_work_decode dec_in;
 		struct rk3288_vpu_buf *dst_buf;
 
-		uint8_t *in_buf = vb2_plane_vaddr(dst_buf->b, 0);
+		uint8_t *in_buf = NULL;
 		struct vpu_api_store_param store_param;
-		struct rk_vpu_addr_pair ap;
+		struct rk_vpu_addr_pair strm_addr;
 		struct vpu_api_gen_regs gen_regs;
 		int strm_len;
 
@@ -1009,12 +996,13 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 
-		store_param.data_type = vdpu_h264_dec_priv_data_type_slice_param;
-		ap.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
-		ap.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
+		strm_addr.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
+		strm_addr.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
 
 		store_param.mode = ctx->codec_mode;
-		store_param.param = in_buf;
+		store_param.data_type = vdpu_h264_dec_priv_data_type_strm;
+		store_param.param = &strm_addr;
+
 		rk3288_vpu_srv_call(dev->vpu_ops_impl,
 				    send_cmd,
 				    &ctx->vpu_ctx,

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0c5087a_f9ce77be",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-10-10T03:35:07Z",
+      "side": 1,
+      "message": "use braces -- \"${filter}\"",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c5087a_d9d3b366",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-10-10T03:35:07Z",
+      "side": 1,
+      "message": "should indent to line up with the -z above.  that means using spaces starting at the \"if\" and going until the \"-z\".",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c5087a_99dd3b74",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-10-10T03:35:07Z",
+      "side": 1,
+      "message": "these should be declare up with the `local opt` so they\u0027re always defined",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c5087a_79e38737",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-10-10T03:35:07Z",
+      "side": 1,
+      "message": "rename the \"yes\" var to \"prompt\" and default it to \"false\", then set it to \"true\" here",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

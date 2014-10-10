@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d038a85e_e7d4b601",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:26:34Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t all channels be enabled?  Is this a board-specific property?",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_879b6a4c",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:26:34Z",
+      "side": 1,
+      "message": "Does the 10001 have a configurable (by the SoC integrator) number of channels?  Or will it always be 8 channels for this IP?",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_449a2e02",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:26:34Z",
+      "side": 1,
+      "message": "In the TRM I see two ADC-related clocks: auxadcclkinternal and auxadcclkout.  I\u0027m assuming one is for the ADC logic and one is for the APB interface?  Either way, they should both be listed here.\n\nPlease also add a clock-names property here.",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

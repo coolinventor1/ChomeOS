@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10f960d6_6c386ff5",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-10T22:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701a9cb5_a937b903",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "701a9cb5_09708dcd",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-04T01:46:04Z",
       "side": 1,
       "message": "maybe name this without the _l and have the signal polarity be configurable?  This way it will work on boards with the gpio active high.",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_0c869b37",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-10T22:54:00Z",
+      "side": 1,
+      "message": "This patch is only a temporary solution. It\u0027ll be reverted once we get the DSP firmware to do GPIO status check. Maybe we can just leave it like this in this patch. I\u0027ll make the jack detection more configurable in the real solution:\n\nThat is, provide configuration for generic JD1/JD2/JD3 -\u003e GPIO1/2/3/4/5/6 mappings. Let ASoC machine driver call snd_soc_jack_add_gpios(). The codec\u0027s top-level interrupt handler reads status registers to demux, and calls handle_nested_irq() to invoke the corresponding jack gpio irq handler(s).",
+      "parentUuid": "701a9cb5_09708dcd",
       "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_507bda16",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-10T22:54:00Z",
+      "side": 1,
+      "message": "It\u0027s clearing the interrupt by flipping corresponding bits",
+      "parentUuid": "701a9cb5_89347d00",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "902550f1_ea8d273e",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-04T01:46:04Z",
       "side": 1,
       "message": "should the mask filed here be all three bits, so that the hp or mic detect pins are cleared?",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_0a431f09",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-10T22:54:00Z",
+      "side": 1,
+      "message": "In the JD code realtek gave us, they just set 0xff to turn on auto power for all gpios.",
+      "parentUuid": "902550f1_ea8d273e",
       "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

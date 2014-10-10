@@ -22,6 +22,24 @@
       "revId": "0056586e060085b86973b1c23a49852ce54f18aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_956cf476",
+        "filename": "arch/mips/oprofile/op_model_mipsxx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T21:35:31Z",
+      "side": 1,
+      "message": "Yeah, I couldn\u0027t think of a good place to do it at the time.  I might send a follow-up patch later to move this to a header file or something.",
+      "parentUuid": "10f960d6_66d3f0e5",
+      "revId": "0056586e060085b86973b1c23a49852ce54f18aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

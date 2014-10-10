@@ -454,7 +454,7 @@
 		clocks = <&cru PCLK_PWM>;
 		clock-names = "pwm";
 		rockchip,grf = <&grf>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	pwm2: pwm@ff680020 {

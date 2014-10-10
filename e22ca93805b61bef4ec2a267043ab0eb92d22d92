@@ -175,6 +175,24 @@
       "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_db2ceb89",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-10T23:34:04Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "10f960d6_ec89ff07",
+      "revId": "e22ca93805b61bef4ec2a267043ab0eb92d22d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30fca4c4_448b4e7b",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "nit: the tab between #define and they symbol isn\u0027t necessary.\n\nAlso, please keep lines to 80 characters.",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_87c7086f",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "hmm... I don\u0027t see where this is happening.",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_868eecba",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "next release of what?",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_2704d436",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "nit: you could make these unsigned longs and avoid the casts everywhere",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_e71d96d5",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "Should this maybe be held over all of this operation (i.e. from power-up to power-off)?  Is there anything preventing a -\u003eread_raw() coming in and powering on/off the ADC?",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_c694e4d0",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "nit: unnecessary tab",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_877948bc",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "nit: unnecessary newline",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_a61688ec",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "nit: sizeof(*adc_dev)",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_c7faa0d8",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:54:33Z",
+      "side": 1,
+      "message": "need to disable adc_clk on failure (and removal)",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

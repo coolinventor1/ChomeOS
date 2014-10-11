@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b016d4da_38188995",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-11T00:46:39Z",
+      "side": 1,
+      "message": "Actually, maybe better is in .prepare?  ...and we should call finish, too.\n\nI\u0027ll figure it out and put up a new patch.",
+      "revId": "c0147bc4aad9d2b4393cb46b74ff29376ba6d69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

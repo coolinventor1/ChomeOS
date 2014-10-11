@@ -515,6 +515,11 @@
 	status = "okay";
 };
 
+&tsadc {
+	tsadc-ht-reset-mode = <1>; /* reset mode 0:CRU 1:GPIO*/
+	status = "okay";
+};
+
 &pinctrl {
 
 	/* Add this for sdmmc pins to SD card */

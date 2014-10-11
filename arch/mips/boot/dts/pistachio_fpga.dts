@@ -21,6 +21,11 @@
 
 	interrupt-parent = <&gic>;
 
+	aliases {
+		spi0 = &spfi0;
+		spi1 = &spfi1;
+	};
+
 	memory {
 		device_type = "memory";
 		reg =  <0x00000000 0x08000000>;
@@ -83,6 +88,40 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;
+
+		spfi0: spi@18100f00 {
+			compatible = "img,spfi";
+			reg = <0x18100f00 0x100>;
+			interrupts = <GIC_SHARED 22 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&system_clk>, <&system_clk>;
+			clock-names = "spfi", "sys";
+			dmas = <&mdc 9 0xffffffff 0>, <&mdc 10 0xffffffff 0>;
+			dma-names = "rx", "tx";
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+		};
+
+		spfi1: spi@18101000 {
+			compatible = "img,spfi";
+			reg = <0x18101000 0x100>;
+			interrupts = <GIC_SHARED 26 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&system_clk>, <&system_clk>;
+			clock-names = "spfi", "sys";
+			dmas = <&mdc 1 0xffffffff 0>, <&mdc 2 0xffffffff 0>;
+			dma-names = "rx", "tx";
+
+			img,supports-quad-mode;
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			flash@0 {
+				compatible = "w25q80";
+				reg = <0>;
+				spi-max-frequency = <6250000>;
+			};
+		};
 
 		uart@18101400 {
 			compatible = "snps,dw-apb-uart";

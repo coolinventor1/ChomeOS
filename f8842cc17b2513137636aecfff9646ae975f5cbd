@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f960d6_32eaceb2",
+        "filename": "chromeos/config/armel/chromiumos-arm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-12T20:50:16Z",
+      "side": 1,
+      "message": "\u003dm",
+      "revId": "f8842cc17b2513137636aecfff9646ae975f5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

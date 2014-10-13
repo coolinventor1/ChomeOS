@@ -25,6 +25,81 @@
     },
     {
       "key": {
+        "uuid": "d01348da_32ead6b2",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "No, wait, this won\u0027t work. You don\u0027t want to bind *this* driver to \"simple-bus\", it should still go to \"coreboot\". We should just make the \"/firmware\" node \"simple-bus\", because then the kernel will create a dummy sysfs node for it and has a root to attach the \"/firmware/coreboot\" sysfs node to. This change will need to be done in the dts.",
+      "parentUuid": "10f960d6_38606def",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01348da_52c66a52",
+        "filename": "drivers/firmware/google/memconsole-x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "Can this be static now? (Also, I think it could be marked __init along with most other functions in here)",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01348da_d2001adb",
+        "filename": "drivers/firmware/google/memconsole-x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "nit: If both modules don\u0027t need to add anything special on exit, I think you can just put the function name from memconsole.c into module_exit() directly.",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7030dc7e_593c6708",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "I think this is still the main problem. If I understood Olof correctly on the old review, this driver shouldn\u0027t do any direct accesses to iomap()ed memory and he wants it all changed to go through readl() instead.",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01348da_12223298",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 3
@@ -66,6 +141,70 @@
         "endLine": 48,
         "endChar": 24
       },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b00894ac_71adeaa9",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "I think this is actually a coreboot-specific function (handling the CBMEM console format). The EBDA code calls memconsole_setup() directly.",
+      "parentUuid": "d01348da_12223298",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b00894ac_d1a496c2",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "nit: How about memconsole_sysfs_init()?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7030dc7e_f97e93db",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-13T21:37:40Z",
+      "side": 1,
+      "message": "This, however, is generic and not just for the coreboot case.",
       "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

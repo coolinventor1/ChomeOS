@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f960d6_38606def",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-10-13T20:45:12Z",
+      "side": 1,
+      "message": "I was not sure how to handle the auto-loading part. So I just picked up the solution that Olof had mentioned in the earlier CL.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

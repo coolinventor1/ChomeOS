@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_949e2d3c",
+        "filename": "drivers/firmware/google/memconsole-x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-10-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01348da_52c66a52",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01348da_d2001adb",
         "filename": "drivers/firmware/google/memconsole-x86.c",
         "patchSetId": 3
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_5498a54e",
+        "filename": "drivers/firmware/google/memconsole-x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-10-13T22:23:08Z",
+      "side": 1,
+      "message": "I had kept it just in case things change in the future. Also, the logical organization is simple.",
+      "parentUuid": "d01348da_d2001adb",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7030dc7e_593c6708",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 3
@@ -94,6 +130,24 @@
       "writtenOn": "2014-10-13T21:37:40Z",
       "side": 1,
       "message": "I think this is still the main problem. If I understood Olof correctly on the old review, this driver shouldn\u0027t do any direct accesses to iomap()ed memory and he wants it all changed to go through readl() instead.",
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_b449f12b",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-10-13T22:23:08Z",
+      "side": 1,
+      "message": "I went through Olof\u0027s comments and he wanted a separate CL for cleaning this memconsole_read thing. I can work on it separately",
+      "parentUuid": "7030dc7e_593c6708",
       "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -182,6 +236,30 @@
       "writtenOn": "2014-10-13T21:37:40Z",
       "side": 1,
       "message": "nit: How about memconsole_sysfs_init()?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_74436908",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-10-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00894ac_d1a496c2",
       "range": {
         "startLine": 71,
         "startChar": 4,

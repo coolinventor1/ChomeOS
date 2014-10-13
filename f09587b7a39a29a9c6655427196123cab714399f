@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d038a85e_ada44815",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-13T15:53:21Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t seem to match the line right below it.  If this comment is describing the whole function maybe it should be a function comment?",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_eda1f007",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-13T15:53:21Z",
+      "side": 1,
+      "message": "You\u0027re setting the polarity here, so why do you need \u003chttps://chromium-review.googlesource.com/#/c/223011/3/arch/arm/mach-rockchip/rockchip.c\u003e?",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_f775406f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-13T15:53:21Z",
+      "side": 1,
+      "message": "Don\u0027t you need the polarity?  You\u0027re clobbering any previous writes of the register, right?",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

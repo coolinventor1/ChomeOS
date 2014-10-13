@@ -22,6 +22,29 @@
       "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01348da_12223298",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2014-10-13T21:14:30Z",
+      "side": 1,
+      "message": "This isn\u0027t related to coreboot, in fact many systems that use memconsole (internal servers) use other firmwares.\n\nMaybe have the arch dependent files named memconsole_\u003carch\u003e_init() and then call this one memconsole_init() (and exit)?",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "4985c7013e5835439605458a16bec777e4f7ffa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "104ec00c_dd405ed1",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T11:38:54Z",
+      "side": 1,
+      "message": "reg \u003d \u003c0\u003e;",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 37
+      },
+      "revId": "34747233b46d604efbb5e0d573bac096700b95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50ff58b8_88c7176f",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 7

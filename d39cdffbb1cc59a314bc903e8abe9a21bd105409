@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "70029c8e_691bc166",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-13T03:39:40Z",
+      "side": 1,
+      "message": "Because the soctherm is using the thermal-of, the trip points have to be defined in dts files. That means the kernel has to have its own define or use the dt-binding. The former will duplicate the constants. And actually most of the clk drivers and clk nodes in dts files share the same headers in dt-bindings/clk/. There was an intention to let kernel and dtc share some constants when upstream made the arch/arm/boot/dts/include/dt-bindings as an symlink to include/dt-bindings. The dt-bindings/thermal/tegra124-soctherm.h also does the same thing. I wanted to borrow that idea and tried not to duplicate the defines in different places. The dt-binding might be the only one canonical place to put this trip point information? Any ideas?",
+      "parentUuid": "30974456_52017472",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a8f091_a337b203",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "It\u0027s more consistent, but it returns the table[0] instead of -EINVAL for table_size \u003c\u003d trip \u003c MAX_THERMAL_FLOORS",
       "parentUuid": "903e30e9_31a4ae42",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70029c8e_09220d98",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-13T03:39:40Z",
+      "side": 1,
+      "message": "My original thought is to return a safe value for the cases which is not possible to happen. Indeed it\u0027s not logical. I will fix this. Thanks.",
+      "parentUuid": "508af82f_d0c2c2bb",
       "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

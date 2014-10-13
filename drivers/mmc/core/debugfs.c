@@ -205,6 +205,32 @@ static int mmc_clock_opt_set(void *data, u64 val)
 DEFINE_SIMPLE_ATTRIBUTE(mmc_clock_fops, mmc_clock_opt_get, mmc_clock_opt_set,
 	"%llu\n");
 
+static int mmc_force_eject_opt_get(void *data, u64 *val)
+{
+	struct mmc_host *host = data;
+
+	*val = host->force_eject;
+
+	return 0;
+}
+
+static int mmc_force_eject_opt_set(void *data, u64 val)
+{
+	struct mmc_host *host = data;
+
+	/* Just 0 or 1 */
+	if (val != 0 && val != 1)
+		return -EINVAL;
+
+	host->force_eject = val;
+	mmc_detect_change(host, msecs_to_jiffies(200));
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(mmc_force_eject_fops, mmc_force_eject_opt_get,
+			mmc_force_eject_opt_set, "%llu\n");
+
 void mmc_add_host_debugfs(struct mmc_host *host)
 {
 	struct dentry *root;
@@ -225,6 +251,10 @@ void mmc_add_host_debugfs(struct mmc_host *host)
 
 	if (!debugfs_create_file("clock", S_IRUSR | S_IWUSR, root, host,
 			&mmc_clock_fops))
+		goto err_node;
+
+	if (!debugfs_create_file("force_eject", S_IRUSR | S_IWUSR, root, host,
+			&mmc_force_eject_fops))
 		goto err_node;
 
 #ifdef CONFIG_MMC_CLKGATE

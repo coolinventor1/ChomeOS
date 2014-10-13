@@ -368,6 +368,8 @@ struct mmc_host {
 
 	unsigned int		slotno;	/* used for sdio acpi binding */
 
+	bool			force_eject;	/* Pretend card removed */
+
 	unsigned long		private[0] ____cacheline_aligned;
 };
 

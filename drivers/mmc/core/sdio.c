@@ -858,6 +858,8 @@ static void mmc_sdio_remove(struct mmc_host *host)
  */
 static int mmc_sdio_alive(struct mmc_host *host)
 {
+	if (host->force_eject)
+		return -EIO;
 	return mmc_select_card(host->card);
 }
 
@@ -1231,4 +1233,3 @@ err:
 
 	return err;
 }
-

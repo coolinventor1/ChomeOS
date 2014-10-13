@@ -1432,6 +1432,8 @@ static void mmc_remove(struct mmc_host *host)
  */
 static int mmc_alive(struct mmc_host *host)
 {
+	if (host->force_eject)
+		return -EIO;
 	return mmc_send_status(host->card, NULL);
 }
 

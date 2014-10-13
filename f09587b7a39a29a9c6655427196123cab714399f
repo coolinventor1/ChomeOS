@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "104ec00c_b8c6c04f",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-13T16:12:18Z",
+      "side": 1,
+      "message": "I think that the lines that start with \"*\" should be indented by 1 space.",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d038a85e_ada44815",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 7

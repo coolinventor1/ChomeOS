@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "10f960d6_e22103ca",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-14T17:19:30Z",
+      "side": 1,
+      "message": "Can thermal_floor_table and thermal_cap_table be populated at run-time from the dts files?  Then the kernel wouldn\u0027t need to make use of the defines and trip point informations.\n\nI don\u0027t have issues with sharing data, but if it\u0027s duplicated when not necessary, or if it\u0027s fragile in the sense that someone could modify one thing and easily miss some other point I\u0027d prefer to avoid it.",
+      "parentUuid": "70029c8e_691bc166",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a8f091_a337b203",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6

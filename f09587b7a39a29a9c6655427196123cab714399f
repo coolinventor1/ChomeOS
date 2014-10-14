@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_4ffc8b1b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-14T01:02:45Z",
+      "side": 1,
+      "message": "To solve the iomux problem, try:\n\nhttps://patchwork.kernel.org/patch/5055741/\n\nI think you could have an \"init\" state that was a phandle to a blank pinctrl to solve this problem (it would effectively delay setting the pinctrl till after the driver probe).",
+      "parentUuid": "f033ec7c_a5e54865",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "901b9006_f775406f",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 7
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "No,I needn\u0027t.Here just enable the TSHUT function and TSADC work mode,and the about just reset the register.",
       "parentUuid": "901b9006_f775406f",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_ef00ff71",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-14T01:02:45Z",
+      "side": 1,
+      "message": "...but you\u0027re writing the AUTO_CON register.  How does that not set the polarity value back to the default (low polarity)?",
+      "parentUuid": "f0812c4d_3218b095",
       "revId": "f09587b7a39a29a9c6655427196123cab714399f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

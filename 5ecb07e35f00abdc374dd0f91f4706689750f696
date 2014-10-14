@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901b9006_4b01e525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-10-14T17:22:23Z",
+      "side": 1,
+      "message": "I think we\u0027re using this method (effectively) in SDIO-based systems that use 3.14.  Will this prevent it from working?",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "5ecb07e35f00abdc374dd0f91f4706689750f696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

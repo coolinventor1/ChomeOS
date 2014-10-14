@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0218832_07de746e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-14T23:32:24Z",
+      "side": 1,
+      "message": "We need to get the processor id after we disable softirqs.",
+      "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9090f09a_e347ba98",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-14T23:32:24Z",
+      "side": 1,
+      "message": "If you just have a bool value that is not linked to a specific cpu in sram, you should be able to use that instead of the boolean value for this cpu. You should be able to get rid of disabling softirqs/preemption then.",
+      "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "104ec00c_ff7f3b9b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-14T23:32:24Z",
+      "side": 1,
+      "message": "It seems you don\u0027t have leave soft irqs disable while calling fn. You should be able to move this up to after smp_call_function. You should also be able to use preempt_disable/enable instead. I don\u0027t believe any soft irq will be racing with this code.",
+      "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1006,14 +1006,10 @@ static const struct tegra_smmu_ops tegra132_smmu_ops = {
 };
 
 static const struct tegra_smmu_soc tegra132_smmu_soc = {
-	.groups = tegra124_smmu_groups,
-	.num_groups = ARRAY_SIZE(tegra124_smmu_groups),
 	.clients = tegra124_mc_clients,
 	.num_clients = ARRAY_SIZE(tegra124_mc_clients),
 	.swgroups = tegra124_swgroups,
 	.num_swgroups = ARRAY_SIZE(tegra124_swgroups),
-	.supports_round_robin_arbitration = true,
-	.supports_request_limit = true,
 	.num_address_bits = 34,
 	.num_asids = 128,
 	.ops = &tegra132_smmu_ops,

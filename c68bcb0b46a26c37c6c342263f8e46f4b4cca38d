@@ -50,6 +50,24 @@
       "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0218832_0743d46c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-14T23:38:11Z",
+      "side": 1,
+      "message": "Actually, you might need to enable right before the function is called. There might be some weird issue that goes on with this_cpu. I\u0027d like someone else to double check if we can move the enable to right after smp_call_function.",
+      "parentUuid": "104ec00c_ff7f3b9b",
+      "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

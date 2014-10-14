@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1027a04c_334d0804",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "Can you create another patch that moves all of this to the bottom of the file.\n\nThen you won\u0027t need the forward declaration at the top of this file.\n\nbase_platform_funcs_conf kbase_rk_platform_funcs;",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_b34038d0",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "blank line after this",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 25
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_6884f799",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "No pointer here.  Just embed the struct in kbase_rk.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_287eef07",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "Define the struct here in the .c file:\n\n struct kbase_rk_dvfs_threshold {\n   unsigned min;\n   unsigned max;\n }",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_f8fa09d8",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "static const kbase_rk_dvfs_threshold kbase_rk_dvfs_threshold_table[] \u003d {",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_68e07752",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "This check is unnecessary; when the periodic pm_metrics timer is stopped, it will ensure that this worker will not be scheduled again.\n\nThe only time this could be false is if we are running a work that was queued while the timer was active, but the timer has now been stopped.\n\nEven in this case, it is still safe to update the DVFS level based on the last utilization value.\n\nFurthermore, that condition is inherently racy; the pm_metrics timer could be disable at any point between just after this check until the end of this function.  So, aborting here at the beginning doesn\u0027t do anything useful.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_a8e51f65",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "In this patch the policy is always normal.\nSo, just add this policy handling in a later patch.\nFor this patch just implement the \"normal\" policy.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_88ddbb99",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "MALI_DVFS_TIME_INTERVAL is 1.  Just remove \"level_up/down_time\" this from this patch.",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_f3fb1023",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "These spinlocks are not necessary.  The timer callback writes a new value, and the work reads it.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_33a42842",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "Why always CPU 0?\nDoes GPU DVFS really need its own workqueue?\nWhy not just use the system wide queue and take advantage of its one-thread-per-cpu:\n\n schedule_work(\u0026dvfs-\u003ework);",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_e81d67d5",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "kbase_pm_get_dvfs_action() doesn\u0027t even check this value so just:\n\n  return MALI_TRUE;",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_f3223015",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "This table is just a constant.  There is no need to carry a pointer to it in the struct.  Just refer to it directly in the code.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_93173cb2",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "not necessary.  use container_of",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_28da6fa0",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "not necessary.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_f3ad502e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "This is always true.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_98741dc3",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-14T11:45:30Z",
+      "side": 1,
+      "message": "struct kbase_rk_dvfs_status { };\n\nBelieve it or not, this is valid gcc-ism:\n  https://gcc.gnu.org/onlinedocs/gcc/Empty-Structures.html\n\nand is therefore permissible in the kernel:\n  https://lkml.org/lkml/2012/11/19/453",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

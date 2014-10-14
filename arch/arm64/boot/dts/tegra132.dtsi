@@ -1,5 +1,6 @@
 #include <dt-bindings/clock/tegra124-car.h>
 #include <dt-bindings/clock/tegra132-ccplex.h>
+#include <dt-bindings/memory/tegra-swgroup.h>
 #include <dt-bindings/gpio/tegra-gpio.h>
 #include <dt-bindings/pinctrl/pinctrl-tegra.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -15,16 +16,6 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 
-	smmu: iommu {
-		compatible = "nvidia,tegra124-smmu", "nvidia,tegra114-smmu", "nvidia,tegra30-smmu";
-		reg = <0x0 0x70019000 0x1000>;
-		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>;
-		nvidia,#asids = <128>;
-		dma-window = <0x80000000 0x7ff00000>;
-		#iommu-cells = <2>;
-		#dma-address-cells = <1>;
-	};
-
 	host1x@50000000 {
 		compatible = "nvidia,tegra124-host1x", "simple-bus";
 		reg = <0x0 0x50000000 0x0 0x00034000>;
@@ -35,9 +26,6 @@
 		clock-names = "host1x", "actmon";
 		resets = <&tegra_car TEGRA124_CLK_HOST1X>;
 		reset-names = "host1x";
-		iommus = <&smmu
-			TEGRA_SWGROUP_MULT_CELLS(TEGRA_SWGROUP_BIT(EPP) |
-				TEGRA_SWGROUP_BIT(HC))>;
 
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -55,6 +43,7 @@
 			clock-names = "dc", "parent";
 			resets = <&tegra_car TEGRA124_CLK_DISP1>;
 			reset-names = "dc";
+			iommus = <&mc 1>;
 			nvidia,head = <0>;
 		};
 
@@ -67,9 +56,9 @@
 			clocks = <&tegra_car TEGRA124_CLK_DISP2>,
 				 <&tegra_car TEGRA124_CLK_PLL_D_OUT0>;
 			clock-names = "dc", "parent";
-			iommus = <&smmu TEGRA_SWGROUP_CELLS(DCB)>;
 			resets = <&tegra_car TEGRA124_CLK_DISP2>;
 			reset-names = "dc";
+			iommus = <&mc 2>;
 			nvidia,head = <1>;
 		};
 
@@ -528,10 +517,13 @@
 	};
 
 	mc: memory-controller@70019000 {
-		compatible = "nvidia,tegra124-mc";
+		compatible = "nvidia,tegra132-mc";
 		reg = <0x0 0x70019000 0x0 0x1000>;
-		#address-cells = <1>;
-		#size-cells = <0>;
+		clocks = <&tegra_car TEGRA124_CLK_MC>;
+		clock-names = "mc";
+		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>;
+
+		#iommu-cells = <1>;
 	};
 
 	memory-controller@7001b000 {

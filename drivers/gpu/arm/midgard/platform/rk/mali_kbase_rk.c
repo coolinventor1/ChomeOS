@@ -11,6 +11,8 @@
 
 #include "mali_kbase_rk.h"
 
+kbase_platform_funcs_conf kbase_rk_platform_funcs;
+
 static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 {
 	int ret;
@@ -117,7 +119,14 @@ int kbase_platform_early_init(void)
 	return 0;
 }
 
-static int kbase_rk_set_level(struct kbase_device *kbdev, int level)
+int kbase_rk_get_level(struct kbase_device *kbdev)
+{
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
+
+	return kbase_rk->current_level;
+}
+
+int kbase_rk_set_level(struct kbase_device *kbdev, int level)
 {
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
 	unsigned long volt;
@@ -406,6 +415,7 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 		return MALI_FALSE;
 
 	kbdev->platform_context = kbase_rk;
+	kbase_rk->kbdev = kbdev;
 
 	ret = kbase_rk_get_opp_table(kbdev);
 	if (ret)
@@ -423,7 +433,12 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (ret)
 		goto term_clk;
 
+	ret = kbase_rk_dvfs_init(kbdev);
+	if (ret)
+		goto remove_sysfs_file;
 	return MALI_TRUE;
+remove_sysfs_file:
+	kbase_rk_remove_sysfs_file(kbdev);
 term_clk:
 	kbase_rk_clk_term(kbdev);
 err_init:
@@ -436,6 +451,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 {
 	kbase_rk_remove_sysfs_file(kbdev);
 	kbase_rk_clk_term(kbdev);
+	kbase_rk_dvfs_term(kbdev);
 	kbdev->platform_context = NULL;
 }
 

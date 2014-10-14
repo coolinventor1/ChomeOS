@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0218832_4cc1f226",
+        "filename": "drivers/soc/tegra/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-14T21:20:10Z",
+      "side": 1,
+      "message": "We are going to need to guard a lot of this with !PSCI. And/or not calling some of these paths unconditionally. It\u0027s not clear to me yet if the psci paths will bypass all these sorts of hacks.",
+      "revId": "a9de84f18ab064ddb1c8dc33328104b03f161eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

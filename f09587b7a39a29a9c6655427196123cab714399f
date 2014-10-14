@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1027a04c_f37eb0db",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-14T13:51:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "104ec00c_b8c6c04f",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d038a85e_ada44815",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 7

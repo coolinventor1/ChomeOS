@@ -139,6 +139,24 @@
       "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01348da_9e050981",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2014-10-14T18:22:50Z",
+      "side": 1,
+      "message": "you are correct.  i was thinking the current code did not prompt by default.",
+      "parentUuid": "901b9006_cb889502",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

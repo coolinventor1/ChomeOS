@@ -68,6 +68,24 @@
       "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_db1b7864",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-14T23:59:03Z",
+      "side": 1,
+      "message": "This has to be preempt_disable/enable. If you disable soft irqs, you can deadlock with other code that might be holding call locks for another call to smp_call_function.",
+      "parentUuid": "d0218832_0743d46c",
+      "revId": "c68bcb0b46a26c37c6c342263f8e46f4b4cca38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1027a04c_730e2054",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-14T00:58:41Z",
+      "side": 1,
+      "message": "Yeah, I should describe in more detail",
+      "parentUuid": "d038a85e_ada44815",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d038a85e_eda1f007",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 7
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f033ec7c_a5e54865",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-14T00:58:41Z",
+      "side": 1,
+      "message": "Firstly,here is resetting polarity.at least to ensure the polarity active high for TSHUT.\n\nSecondly,the polarity need active high before the tsadc pin is switching to iomux. or the system will restart.So need set in coreboot or arch/arm/mach-rockchip/rockchip.c, because the pinctrl switch is more front loaded than the tsadc driver.",
+      "parentUuid": "d038a85e_eda1f007",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "901b9006_f775406f",
         "filename": "drivers/thermal/rockchip_thermal.c",
         "patchSetId": 7
@@ -64,6 +100,24 @@
       "writtenOn": "2014-10-13T15:53:21Z",
       "side": 1,
       "message": "Don\u0027t you need the polarity?  You\u0027re clobbering any previous writes of the register, right?",
+      "revId": "f09587b7a39a29a9c6655427196123cab714399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_3218b095",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-14T00:58:41Z",
+      "side": 1,
+      "message": "No,I needn\u0027t.Here just enable the TSHUT function and TSADC work mode,and the about just reset the register.",
+      "parentUuid": "901b9006_f775406f",
       "revId": "f09587b7a39a29a9c6655427196123cab714399f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

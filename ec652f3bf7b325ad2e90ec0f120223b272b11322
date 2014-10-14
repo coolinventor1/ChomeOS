@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10f960d6_a288ab00",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-14T18:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c5087a_f9ce77be",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c5087a_d9d3b366",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-10T03:35:07Z",
       "side": 1,
       "message": "should indent to line up with the -z above.  that means using spaces starting at the \"if\" and going until the \"-z\".",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_7e01ff25",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-14T18:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c5087a_d9d3b366",
       "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_5e1bdb93",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-14T18:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c5087a_99dd3b74",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c5087a_79e38737",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-10T03:35:07Z",
       "side": 1,
       "message": "rename the \"yes\" var to \"prompt\" and default it to \"false\", then set it to \"true\" here",
+      "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_cb889502",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-14T18:19:32Z",
+      "side": 1,
+      "message": "This seems backwards.  Doesn\u0027t prompt indicate whether or not we should prompt the user for each, and therefore the default should be \"true\", and then set to \"false\" when we assume the response without prompting?",
+      "parentUuid": "d0c5087a_79e38737",
       "revId": "ec652f3bf7b325ad2e90ec0f120223b272b11322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

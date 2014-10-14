@@ -22,6 +22,24 @@
       "revId": "5ecb07e35f00abdc374dd0f91f4706689750f696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_e38338e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-14T17:25:03Z",
+      "side": 1,
+      "message": "I think so, but we need to check.  I think we should look at using sdio_reset() which I think is much less of a hack.\n\nI\u0027m also a little worried that the old mechanism might not work with the current \"card_ext_clock\" way of turning on 32k clocks and regulators.  Basically it needs to be tested.",
+      "parentUuid": "901b9006_4b01e525",
+      "revId": "5ecb07e35f00abdc374dd0f91f4706689750f696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

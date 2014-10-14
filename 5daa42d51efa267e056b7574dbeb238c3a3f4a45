@@ -16,6 +16,24 @@
       "revId": "5daa42d51efa267e056b7574dbeb238c3a3f4a45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_b20b4093",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-14T03:36:41Z",
+      "side": 1,
+      "message": "Ah.  Add a wrapper then.",
+      "parentUuid": "d038a85e_1206ac8b",
+      "revId": "5daa42d51efa267e056b7574dbeb238c3a3f4a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_f54c000a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_8a846fed",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903e30e9_54520a2d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -36,6 +54,24 @@
         "endLine": 113,
         "endChar": 4
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_2cf1fb2a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_54520a2d",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_1550849c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50403875_b1172837",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_0a985f4d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -82,6 +136,24 @@
         "endLine": 168,
         "endChar": 3
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_6b52cc2d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_0a985f4d",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_0b86a037",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_ea941b1b",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903e30e9_d493ba62",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -128,6 +218,24 @@
         "endLine": 229,
         "endChar": 36
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_4cec4753",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_d493ba62",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_ecbf1331",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_2a76037c",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_6a800bcf",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -174,6 +300,24 @@
         "endLine": 244,
         "endChar": 32
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_2b89e448",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_6a800bcf",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -203,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_cb7b18af",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_34a5c6bd",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50403875_917b0c63",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -220,6 +382,24 @@
         "endLine": 266,
         "endChar": 47
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_902782dc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50403875_917b0c63",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -249,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_702c7ec0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_b490b657",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_2aeba38b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -266,6 +464,24 @@
         "endLine": 421,
         "endChar": 39
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_d76464c0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_2aeba38b",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -295,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_acb50b55",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_ead9bb02",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50403875_b1ec48cf",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -312,6 +546,24 @@
         "endLine": 480,
         "endChar": 9
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_8ce64f6f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50403875_b1ec48cf",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -341,6 +593,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_b55278a5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50403875_51718482",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_aaf6936d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -364,6 +634,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_ccb8574f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_aaf6936d",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_0addffee",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -381,6 +669,24 @@
         "endLine": 608,
         "endChar": 39
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903e30e9_eb7edca0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_0addffee",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -433,6 +739,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_8b7ab0ac",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_cad2f7df",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903e30e9_542e8a84",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
         "patchSetId": 15
@@ -450,6 +774,24 @@
         "endLine": 781,
         "endChar": 1
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_8ccf6fe9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_542e8a84",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -479,6 +821,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_d5557c91",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d0342809_6ace4b3e",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903e30e9_d4ef3ac2",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
         "patchSetId": 15
@@ -496,6 +856,24 @@
         "endLine": 267,
         "endChar": 10
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_f02eceab",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_d4ef3ac2",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -525,6 +903,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_fee97814",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50403875_11989c4d",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0342809_caf95762",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
         "patchSetId": 15
@@ -548,6 +944,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_adf064f6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0342809_caf95762",
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903e30e9_340146dd",
         "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
         "patchSetId": 15
@@ -565,6 +979,24 @@
         "endLine": 978,
         "endChar": 49
       },
+      "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50403875_57bfb489",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_hdmi_hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-10-15T08:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903e30e9_340146dd",
       "revId": "ec10d6b58b31ddb25ad04615c2bf1038068702e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

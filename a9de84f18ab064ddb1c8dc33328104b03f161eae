@@ -16,6 +16,24 @@
       "revId": "a9de84f18ab064ddb1c8dc33328104b03f161eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_4b39edc4",
+        "filename": "drivers/soc/tegra/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-15T00:46:55Z",
+      "side": 1,
+      "message": "PSCI won\u0027t go through this path, this only for spin-table method.\n\nFor the PSCI, it would pass the kernel return address as a parameter for the PSCI call when suspend. So the PSCI/EL3 secure monitor would switch to EL2 and resume back to Kernel directly.",
+      "parentUuid": "d0218832_4cc1f226",
+      "revId": "a9de84f18ab064ddb1c8dc33328104b03f161eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

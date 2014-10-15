@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b064149b_7caa8194",
+        "filename": "drivers/iio/light/si114x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-15T18:54:14Z",
+      "side": 1,
+      "message": "to be cleaner remove the negative logic.",
+      "revId": "d341fff97650cbc825d17b5b6b4cd320c1ef5b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

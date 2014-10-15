@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "70753c3d_b4cd6841",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_334d0804",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1027a04c_b34038d0",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 438,
         "endChar": 25
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70753c3d_94c86c32",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_b34038d0",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "70753c3d_54d3e4e4",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_6884f799",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_287eef07",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2014-10-14T11:45:30Z",
       "side": 1,
       "message": "Define the struct here in the .c file:\n\n struct kbase_rk_dvfs_threshold {\n   unsigned min;\n   unsigned max;\n }",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_716ff86b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_287eef07",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "70753c3d_74d060d7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0812c4d_f8fa09d8",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_68e07752",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -128,6 +218,24 @@
         "endLine": 39,
         "endChar": 9
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_0e743cf8",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_68e07752",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "70753c3d_14dd5cee",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_a8e51f65",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_88ddbb99",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -174,6 +300,24 @@
         "endLine": 50,
         "endChar": 47
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70753c3d_34dad8f7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_88ddbb99",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -203,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_2e7900f2",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_f3fb1023",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1027a04c_33a42842",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -220,6 +382,24 @@
         "endLine": 84,
         "endChar": 20
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70753c3d_d4e594b6",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_33a42842",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -249,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "901b9006_916c0c77",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_e81d67d5",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1027a04c_f3223015",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -266,6 +464,24 @@
         "endLine": 106,
         "endChar": 67
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_31798037",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_f3223015",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -295,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "70753c3d_f4ea1086",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_93173cb2",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_28da6fa0",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 1
@@ -312,6 +546,24 @@
         "endLine": 114,
         "endChar": 25
       },
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70753c3d_94df0ce3",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_28da6fa0",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -341,6 +593,24 @@
     },
     {
       "key": {
+        "uuid": "d038a85e_ce8e548b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1027a04c_f3ad502e",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0812c4d_98741dc3",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
         "patchSetId": 1
@@ -352,6 +622,24 @@
       "writtenOn": "2014-10-14T11:45:30Z",
       "side": 1,
       "message": "struct kbase_rk_dvfs_status { };\n\nBelieve it or not, this is valid gcc-ism:\n  https://gcc.gnu.org/onlinedocs/gcc/Empty-Structures.html\n\nand is therefore permissible in the kernel:\n  https://lkml.org/lkml/2012/11/19/453",
+      "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70753c3d_b4e488b7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-10-15T03:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0812c4d_98741dc3",
       "revId": "fcbdb0b6fe910da0f98bdfbe137c0e01bbc46fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

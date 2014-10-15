@@ -99,6 +99,29 @@
     },
     {
       "key": {
+        "uuid": "f033ec7c_36ead0b2",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:14:31Z",
+      "side": 1,
+      "message": "We really need a better way of decoupling the DVFS table entries from the operating point table in dts.  Currently the length of this table must be manually set to match the dtsi operating points table length.\n\nOne possible solution is to add target frequencies to the utilization table:\n\n {\n    unsigned long freq;\n    unsigned int min;\n    unsigned int max;\n }\n\n table[] \u003d {\n   { 100000000, 0, 50 },\n   ...,\n   { 600000000, 50, 100 },\n }\n\nThe DVFS algorithm here could then call:\n\n  kbase_rk_freq_set(kbase_rk, freq);\n\nkbase_rk_freq_set() then chooses the operating point from the operating-point table that has a frequency closest to but not greater than the requested frequency (Similarly to how the common clock core sets the actual clock).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0812c4d_465d7234",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
         "patchSetId": 2

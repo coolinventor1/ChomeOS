@@ -16,6 +16,24 @@
       "revId": "d341fff97650cbc825d17b5b6b4cd320c1ef5b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "305824e5_4a6fb76b",
+        "filename": "drivers/iio/light/si114x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-15T20:49:10Z",
+      "side": 1,
+      "message": "I think it is cleaner as is.\n\nIf it is error, return ERROR\n\nand return 0 at end of function",
+      "parentUuid": "b064149b_7caa8194",
+      "revId": "d341fff97650cbc825d17b5b6b4cd320c1ef5b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

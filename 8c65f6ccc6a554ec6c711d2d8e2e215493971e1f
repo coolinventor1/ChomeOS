@@ -16,6 +16,24 @@
       "revId": "8c65f6ccc6a554ec6c711d2d8e2e215493971e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_1976de7b",
+        "filename": "drivers/iio/light/si114x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-15T20:49:10Z",
+      "side": 0,
+      "message": "Struct iio_trugger does not have private_data field.\n\nThe current patch set private data to iio device but we can get that with iio_trigger_get_drvdata instead",
+      "parentUuid": "b064149b_5c1bfd65",
+      "revId": "8c65f6ccc6a554ec6c711d2d8e2e215493971e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

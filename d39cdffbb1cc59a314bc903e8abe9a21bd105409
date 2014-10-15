@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "f033ec7c_eba2418e",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-15T01:33:31Z",
+      "side": 1,
+      "message": "We did put the thermal floor and cap tables in dts files in the K3.10. Actually we put the whole cvb table in dts files. And then it seemed upstream prefer to put this kind of chip characterization data in kernel source. So that\u0027s what you see now. \n\nHow about evaluating the floor and cap tables\u0027 size at runtime and keeping the trip points as-is?",
+      "parentUuid": "10f960d6_e22103ca",
+      "revId": "d39cdffbb1cc59a314bc903e8abe9a21bd105409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a8f091_a337b203",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 6

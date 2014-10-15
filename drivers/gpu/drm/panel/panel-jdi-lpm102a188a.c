@@ -280,14 +280,14 @@ static int panel_jdi_enable(struct drm_panel *panel)
 
 static const struct drm_display_mode default_mode = {
 	.clock = 301620,
-	.hdisplay = 1100,
-	.hsync_start = 1100 + 80,
-	.hsync_end = 1100 + 80 + 80,
-	.htotal = 1100 + 80 + 80 + 1460,
-	.vdisplay = 700,
-	.vsync_start = 700 + 4,
-	.vsync_end = 700 + 4 + 4,
-	.vtotal = 700 + 4 + 4 + 1100,
+	.hdisplay = 2560,
+	.hsync_start = 2560 + 80,
+	.hsync_end = 2560 + 80 + 80,
+	.htotal = 2560 + 80 + 80,
+	.vdisplay = 1800,
+	.vsync_start = 1800 + 4,
+	.vsync_end = 1800 + 4 + 4,
+	.vtotal = 1800 + 4 + 4,
 
 	.crtc_clock = 301620,
 	.crtc_hdisplay = 2560,

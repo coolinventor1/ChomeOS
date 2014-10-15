@@ -1691,30 +1691,26 @@ char *sram_stack;
 
 static void dmc_set_rate(struct rk3288_dmc *dmc)
 {
-	unsigned long flags;
-
-	/** 1. Make sure there is no host access */
-	spin_lock_irqsave(&dmc->set_rate_lock, flags);
 	flush_tlb_all();
 	isb();
-
 	call_with_stack(&dmc_set_rate_in_sram,
 			(void*)dmc,
 			(void*)(sram_stack - (3*PAUSE_CPU_STACK_SIZE)));
-
-	spin_unlock_irqrestore(&dmc->set_rate_lock, flags);
 }
 
 static int rk3288_dmc_vblank_notifier(struct notifier_block *nb,
 				      unsigned long event, void *data)
 {
 	struct rk3288_dmc *dmc = platform_get_drvdata(dmc_pdev);
+	unsigned long flags;
 
+	spin_lock_irqsave(&dmc->set_rate_lock, flags);
 	if (dmc->vblank_completion) {
 		dmc_set_rate(dmc);
 		complete(dmc->vblank_completion);
 		dmc->vblank_completion = NULL;
 	}
+	spin_unlock_irqrestore(&dmc->set_rate_lock, flags);
 
 	return NOTIFY_DONE;
 }

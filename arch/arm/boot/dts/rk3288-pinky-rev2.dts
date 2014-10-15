@@ -41,6 +41,7 @@
 			};
 		};
 	};
+
 	aliases {
 		i2c20 = &i2c20;
 		mmc0  = &emmc;
@@ -103,12 +104,10 @@
 
 	dmc: dmc@ff610000 {
 		timings {
-			rockchip,normal-frequency = <666000000>;
-			rockchip,suspend-frequency = <200000000>;
 			rockchip,odt-disable-frequency = <333000000>;
 			rockchip,dll-disable-frequency = <333000000>;
 			rockchip,sr_enable_freq = <333000000>;
-			rockchip,pd_enable_freq = <333000000>;
+			rockchip,pd_enable_freq = <666000000>;
 			rockchip,auto-self-refresh-cnt = <0>;  /*unit:32*DDR clk cycle, and 0 will disable*/
 			rockchip,auto-power-down-cnt = <64>; /*unit:DDR clk cycle, and 0 will disable*/
 			rockchip,ddr-speed-bin = <21>;           /* default SPEED */
@@ -119,6 +118,10 @@
 
 	dmcscaling {
 		dmcs-supply = <&pwm_reg0>;
+		rockchip,low-frequency = <324000000>;
+		rockchip,high-frequency = <648000000>;
+		rockchip,low-voltage = <1000000>;
+		rockchip,high-voltage = <1100000>;
 	};
 
 	gpio-keys {
@@ -163,7 +166,7 @@
 		priority = /bits/ 8 <200>;
 	};
 
-	sound {
+	/*sound {
 		compatible = "rockchip,rockchip-audio-max98090";
 		rockchip,model = "ROCKCHIP-I2S";
 		rockchip,i2s-controller = <&i2s>;
@@ -172,7 +175,7 @@
 		rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&mic_det>, <&hp_det>;
-	};
+	};*/
 
 	/* A non-regulated voltage from power supply or battery */
 	vccsys: vccsys {
@@ -549,14 +552,14 @@
 &i2c2 {
 	status = "okay";
 
-	max98090: max98090@10 {
+	/*max98090: max98090@10 {
 		compatible = "maxim,max98090";
 		reg = <0x10>;
 		interrupt-parent = <&gpio6>;
 		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&int_codec>;
-	};
+	};*/
 };
 
 &i2c3 {
@@ -583,9 +586,9 @@
 	status = "okay";
 };
 
-&i2s {
+/*&i2s {
 	status = "okay";
-};
+};*/
 
 &wdt {
 	status = "okay";

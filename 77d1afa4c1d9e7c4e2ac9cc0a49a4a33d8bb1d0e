@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f033ec7c_8b39351a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Can you please try to provide more detail in the commit message body.\n\nFor this patch, for example, you could answer:\n What do you mean by basic?\n What features will be added later?\n How did you choose the values of the utilization table?",
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_d6a84221",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Please do this refactoring in a separate patch.",
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_86dd9a99",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "dvfs",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_f6ad3e2e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Tiny nit: Please make this the first field in this struct.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_e69fc66b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Can you add a comment here describing how this table is used.\nAlso state that this table length MUST equal the length of the gpu\u0027s operating-point table.",
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_465d7234",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Can you make a macro for this:\n\n  struct kbase_rk_dvfs *dvfs \u003d work_to_dvfs(w);",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_06be8adc",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "Can you make a macro for this, and then do:\n\n  struct kbase_rk *kbase_rk \u003d dvfs_to_kbase_rk(dvfs);",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_66667610",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "How about:\n  unsigned int level \u003d kbase_rk-\u003ecurrent_level;\n  const kbase_rk_dvfs_threshold *threshold \u003d\n      \u0026kbase_rk_dvfs_threshold_table[level];\n\n  if (utilization \u003e threshold-\u003emax \u0026\u0026\n      level \u003c ARRAY_SIZE(kbase_rk_dvfs_threshold_table))\n    level +\u003d 1;\n  else if (utilization \u003c threshold-\u003emin \u0026\u0026 cl \u003e 0)\n    level -\u003d 1;",
+      "range": {
+        "startLine": 36,
+        "startChar": 39,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_86183a69",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "This spin lock doesn\u0027t do anything.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_46225299",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "\"Error: GPU DVFS threshold table length (%u) must match gpu operating point size (%u).\\n\", ARRAY_SIZE(kbase_rk_dvfs_threshold_table), kbase_rk-\u003efv_table_length",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_a6277ea3",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "These two are not needed.  But you do need to stop your work:\n\ncancel_work_sync(\u0026kbase_rk-\u003edvfs.work)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 39
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_363c10b6",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "struct kbase_rk_dvfs",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_563994c4",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "work",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_f6d46801",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_16da2c2d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:00:45Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "77d1afa4c1d9e7c4e2ac9cc0a49a4a33d8bb1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

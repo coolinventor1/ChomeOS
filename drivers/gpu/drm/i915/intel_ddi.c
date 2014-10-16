@@ -1206,6 +1206,14 @@ static void intel_ddi_pre_enable(struct intel_encoder *intel_encoder)
 	WARN_ON(intel_crtc->ddi_pll_sel == PORT_CLK_SEL_NONE);
 	I915_WRITE(PORT_CLK_SEL(port), intel_crtc->ddi_pll_sel);
 
+	if (type == INTEL_OUTPUT_DISPLAYPORT) {
+		struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+		if (intel_dp_ddi_is_reversed(intel_dp))
+			intel_dp->DP |= DDI_BUF_PORT_REVERSAL;
+		else
+			intel_dp->DP &= ~DDI_BUF_PORT_REVERSAL;
+	}
+
 	if (type == INTEL_OUTPUT_DISPLAYPORT || type == INTEL_OUTPUT_EDP) {
 		struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 

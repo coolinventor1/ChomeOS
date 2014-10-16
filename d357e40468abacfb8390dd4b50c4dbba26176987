@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0218832_fcdd0f72",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-10-16T17:07:02Z",
+      "side": 1,
+      "message": "please fix the comments to match the code :)",
+      "revId": "d357e40468abacfb8390dd4b50c4dbba26176987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

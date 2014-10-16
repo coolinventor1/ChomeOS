@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1027a04c_fc567d1e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "Why are these two needed?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_9c4bc975",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_3c863538",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "kbase_rk_get_level(kbase_rk)",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_b1890ab7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "not needed....  didn\u0027t the compiler warn ?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_59f1d473",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "blank lines around #else",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_9181668b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "Blank line between these functions.",
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_bc500522",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:28:03Z",
+      "side": 1,
+      "message": "Define this before the two functions.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "600733f47c70d0193b6d173397160d126f8fb524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

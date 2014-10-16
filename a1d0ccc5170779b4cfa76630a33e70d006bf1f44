@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0812c4d_3950909d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T06:37:00Z",
+      "side": 1,
+      "message": "If there was a problem setting up DVFS (ie the operating-points table doesn\u0027t match dvfs table size), then instead of failing completely probe, just disable DVFS.",
+      "range": {
+        "startLine": 381,
+        "startChar": 1,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "a1d0ccc5170779b4cfa76630a33e70d006bf1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

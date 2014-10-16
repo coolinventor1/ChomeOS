@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e42853_23e069a3",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-16T23:02:42Z",
+      "side": 1,
+      "message": "that enum doesn\u0027t seem to be part of the original change",
+      "revId": "e2fb69b5a372d68217a40035780a2c913f6cb391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

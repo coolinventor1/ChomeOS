@@ -40,6 +40,8 @@
 #include "sst-dsp.h"
 #include "sst-dsp-priv.h"
 
+void header_to_string(u32 header, char *buf);
+
 /* Global Message - Generic */
 #define IPC_GLB_TYPE_SHIFT	24
 #define IPC_GLB_TYPE_MASK	(0x1f << IPC_GLB_TYPE_SHIFT)
@@ -470,10 +472,15 @@ static void ipc_tx_msgs(struct kthread_work *work)
 	struct ipc_message *msg;
 	unsigned long flags;
 	u32 ipcx;
+	char buf[512];
 
 	spin_lock_irqsave(&hsw->dsp->spinlock, flags);
 
 	if (list_empty(&hsw->tx_list) || hsw->pending) {
+		if (hsw->pending) {
+			printk(KERN_INFO "\x1b[33m[%d:%s:%s]no msg (%d), pending (%d)\x1b[0m\n", current->pid, current->comm, __func__,
+					list_empty(&hsw->tx_list),hsw->pending);
+		}
 		spin_unlock_irqrestore(&hsw->dsp->spinlock, flags);
 		return;
 	}
@@ -482,6 +489,8 @@ static void ipc_tx_msgs(struct kthread_work *work)
 	 * also postpone if we are in the middle of procesing completion irq*/
 	ipcx = sst_dsp_shim_read_unlocked(hsw->dsp, SST_IPCX);
 	if (ipcx & (SST_IPCX_BUSY | SST_IPCX_DONE)) {
+		printk(KERN_INFO "\x1b[33m[%d:%s:%s]ipcx:SST_IPCX_BUSY (%u), SST_IPCX_DONE(%u)\x1b[0m\n", current->pid, current->comm, __func__,
+				ipcx&SST_IPCX_BUSY, ipcx&SST_IPCX_DONE);
 		spin_unlock_irqrestore(&hsw->dsp->spinlock, flags);
 		return;
 	}
@@ -493,6 +502,9 @@ static void ipc_tx_msgs(struct kthread_work *work)
 	/* send the message */
 	sst_dsp_outbox_write(hsw->dsp, msg->tx_data, msg->tx_size);
 	sst_dsp_ipc_msg_tx(hsw->dsp, msg->header | SST_IPCX_BUSY);
+
+	header_to_string(msg->header,buf);
+	printk(KERN_INFO "\x1b[33m[%d:%s:%s]Sent %s\x1b[0m\n", current->pid, current->comm, __func__,buf);
 
 	spin_unlock_irqrestore(&hsw->dsp->spinlock, flags);
 }
@@ -539,16 +551,73 @@ static int tx_wait_done(struct sst_hsw *hsw, struct ipc_message *msg,
 	return ret;
 }
 
+void header_to_string(u32 header, char *buf)
+{
+	const char *glb="UnknownGLB";
+	const char *str="";
+	const char *str_stg="";
+
+	#define G(x) if ((header & IPC_GLB_TYPE_MASK)>>IPC_GLB_TYPE_SHIFT == x) glb=#x;
+	G(IPC_GLB_GET_FW_VERSION);
+	G(IPC_GLB_PERFORMANCE_MONITOR);
+	G(IPC_GLB_ALLOCATE_STREAM);
+	G(IPC_GLB_FREE_STREAM);
+	G(IPC_GLB_GET_FW_CAPABILITIES);
+	G(IPC_GLB_STREAM_MESSAGE);
+	G(IPC_GLB_REQUEST_DUMP);
+	G(IPC_GLB_RESTORE_CONTEXT);
+	G(IPC_GLB_GET_DEVICE_FORMATS);
+	G(IPC_GLB_SET_DEVICE_FORMATS);
+	G(IPC_GLB_SHORT_REPLY);
+	G(IPC_GLB_ENTER_DX_STATE);
+	G(IPC_GLB_GET_MIXER_STREAM_INFO);
+	G(IPC_GLB_DEBUG_LOG_MESSAGE);
+	G(IPC_GLB_REQUEST_TRANSFER);
+	#undef G
+	buf+=sprintf(buf,"0x%08X %s",header,glb);
+
+	if ((header & IPC_GLB_TYPE_MASK)>>IPC_GLB_TYPE_SHIFT == IPC_GLB_STREAM_MESSAGE) {
+		str="UnknownSTR";
+		#define G(x) if ((header & IPC_STR_TYPE_MASK)>>IPC_STR_TYPE_SHIFT == x) str=#x;
+		G(IPC_STR_RESET);
+		G(IPC_STR_PAUSE);
+		G(IPC_STR_RESUME);
+		G(IPC_STR_STAGE_MESSAGE)
+		G(IPC_STR_NOTIFICATION)
+		#undef G
+		buf+=sprintf(buf,":%s:str%u",str,((header & IPC_STR_ID_MASK)>>IPC_STR_ID_SHIFT));
+
+		if ((header & IPC_STR_TYPE_MASK)>>IPC_STR_TYPE_SHIFT == IPC_STR_STAGE_MESSAGE) {
+			str_stg="UnknownSTRSTG";
+			#define G(x) if ((header & IPC_STG_TYPE_MASK)>>IPC_STG_TYPE_SHIFT == x) str_stg=#x;
+			G(IPC_STG_GET_VOLUME);
+			G(IPC_STG_SET_VOLUME);
+			G(IPC_STG_SET_WRITE_POSITION);
+			G(IPC_STG_SET_FX_ENABLE);
+			G(IPC_STG_SET_FX_DISABLE);
+			G(IPC_STG_SET_FX_GET_PARAM);
+			G(IPC_STG_SET_FX_SET_PARAM);
+			G(IPC_STG_SET_FX_GET_INFO);
+			G(IPC_STG_MUTE_LOOPBACK);
+			#undef G
+			buf+=sprintf(buf,":%s:stg%u",str_stg,((header & IPC_STG_ID_MASK)>>IPC_STG_ID_SHIFT));
+		}
+	}
+}
+
 static int ipc_tx_message(struct sst_hsw *hsw, u32 header, void *tx_data,
 	size_t tx_bytes, void *rx_data, size_t rx_bytes, int wait)
 {
 	struct ipc_message *msg;
 	unsigned long flags;
+	char buf[512];
+	int ret=0;
 
 	spin_lock_irqsave(&hsw->dsp->spinlock, flags);
 
 	msg = msg_get_empty(hsw);
 	if (msg == NULL) {
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]hsw->empty_list is empty\x1b[0m\n", current->pid, current->comm, __func__);
 		spin_unlock_irqrestore(&hsw->dsp->spinlock, flags);
 		return -EBUSY;
 	}
@@ -565,14 +634,20 @@ static int ipc_tx_message(struct sst_hsw *hsw, u32 header, void *tx_data,
 	msg->complete = false;
 
 	list_add_tail(&msg->list, &hsw->tx_list);
+
+	header_to_string(header,buf);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]Queued %s\x1b[0m\n", current->pid, current->comm, __func__, buf);
+
 	spin_unlock_irqrestore(&hsw->dsp->spinlock, flags);
 
 	queue_kthread_work(&hsw->kworker, &hsw->kwork);
 
 	if (wait)
-		return tx_wait_done(hsw, msg, rx_data);
-	else
-		return 0;
+		ret=tx_wait_done(hsw, msg, rx_data);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]Done %s\x1b[0m\n", current->pid, current->comm, __func__,
+			wait?"waited":"nowait");
+	return ret;
 }
 
 static inline int ipc_tx_message_wait(struct sst_hsw *hsw, u32 header,
@@ -657,6 +732,9 @@ static void hsw_notification_work(struct work_struct *work)
 			stream->reply.stream_hw_id);
 		sst_dsp_inbox_read(hsw->dsp, pos, sizeof(*pos));
 
+		printk(KERN_INFO "\x1b[34m[%d:%s:%s]!!! Notify work stream posn changed=0x%08X, fw_cycle=%u, !!!\x1b[0m\n", current->pid, current->comm, __func__,
+				pos->position, pos->fw_cycle_count);
+
 		if (stream->notify_position)
 			stream->notify_position(stream, stream->pdata);
 
@@ -682,6 +760,8 @@ static void hsw_log_notification_work(struct work_struct *work)
 	struct sst_hsw *hsw = stream->hsw;
 	u32 header;
 	int ret;
+
+	printk(KERN_INFO "\x1b[35m[%d:%s:%s]Log notify work\x1b[0m\n", current->pid, current->comm, __func__);
 
 	header = IPC_GLB_TYPE(IPC_GLB_DEBUG_LOG_MESSAGE);
 	header |= IPC_LOG_OP_TYPE(IPC_DEBUG_NOTIFY_LOG_DUMP);
@@ -751,6 +831,7 @@ static int hsw_process_reply(struct sst_hsw *hsw, u32 header)
 {
 	struct ipc_message *msg;
 	u32 reply = msg_get_global_reply(header);
+	char buf[512];
 
 	trace_ipc_reply("processing -->", header);
 
@@ -759,6 +840,9 @@ static int hsw_process_reply(struct sst_hsw *hsw, u32 header)
 		trace_ipc_error("error: can't find message header", header);
 		return -EIO;
 	}
+
+	header_to_string(msg->header,buf);
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]Reply %s\x1b[0m\n", current->pid, current->comm, __func__,buf);
 
 	/* first process the header */
 	switch (reply) {
@@ -894,6 +978,7 @@ static int hsw_process_notification(struct sst_hsw *hsw)
 	struct sst_dsp *sst = hsw->dsp;
 	u32 type, header;
 	int handled = 1;
+	char buf[512];
 
 	header = sst_dsp_shim_read_unlocked(sst, SST_IPCD);
 	type = msg_get_global_type(header);
@@ -905,6 +990,10 @@ static int hsw_process_notification(struct sst_hsw *hsw)
 		hsw_fw_ready(hsw, header);
 		return handled;
 	}
+
+	header_to_string(header,buf);
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]Notify %s\x1b[0m\n", current->pid, current->comm, __func__,buf);
+
 
 	switch (type) {
 	case IPC_GLB_GET_FW_VERSION:
@@ -1096,6 +1185,14 @@ int sst_hsw_stream_set_volume(struct sst_hsw *hsw,
 	req = &stream->vol_req;
 	req->channel = channel;
 	req->target_volume = volume;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]stream_hw_id=%u, stage_id=%u, channel=%u, target_volume=%u, curve_duration=%llu, curve_type=%u\x1b[0m\n", current->pid, current->comm, __func__,
+			stream->reply.stream_hw_id,
+			stage_id,
+			req->channel,
+			req->target_volume,
+			req->curve_duration,
+			req->curve_type);
 
 	ret = ipc_tx_message_wait(hsw, header, req, sizeof(*req), NULL, 0);
 	if (ret < 0) {

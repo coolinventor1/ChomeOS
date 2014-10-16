@@ -92,6 +92,7 @@ static u32 rk3288_sgrf_soc_con0, rk3288_pmu_pwr_mode_con;
 static void rk3288_slp_mode_set(int level)
 {
 	u32 mode_set, mode_set1;
+	u32 val;
 
 	regmap_read(sgrf_regmap, RK3288_SGRF_SOC_CON0, &rk3288_sgrf_soc_con0);
 
@@ -126,6 +127,13 @@ static void rk3288_slp_mode_set(int level)
 
 		mode_set1 |= BIT(PMU_CLR_ALIVE) | BIT(PMU_CLR_BUS) |
 			     BIT(PMU_CLR_PERI) | BIT(PMU_CLR_DMA);
+
+		/* power off DDR Controller */
+		regmap_read(pmu_regmap, 0x84, &val);
+
+		if (PMU_DDR0_GATING_EN)
+			regmap_write(pmu_regmap, 0x84,
+			val | (BIT(0) | BIT(2) | BIT(4) | BIT(6)));
 	} else {
 		/*
 		 * arm off,logic normal
@@ -230,7 +238,7 @@ static int rk3288_suspend_enter(suspend_state_t state)
 {
 	local_fiq_disable();
 
-	rk3288_save_settings(ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
+	rk3288_save_settings(ROCKCHIP_ARM_OFF_LOGIC_DEEP);
 
 	cpu_suspend(0, rockchip_lpmode_enter);
 

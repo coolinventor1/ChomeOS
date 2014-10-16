@@ -16,6 +16,24 @@
       "revId": "b3cc888abe7309453c30f7324df175205f1a44bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e42853_553c4c08",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-16T17:31:23Z",
+      "side": 1,
+      "message": "Must have moved around in the Kconfig. i.e. this is just config refresh churn.",
+      "parentUuid": "90ee3033_22251049",
+      "revId": "b3cc888abe7309453c30f7324df175205f1a44bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

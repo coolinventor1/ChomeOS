@@ -16,6 +16,24 @@
       "revId": "e2fb69b5a372d68217a40035780a2c913f6cb391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fd84e9_5cf11d74",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-10-16T23:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e42853_23e069a3",
+      "revId": "e2fb69b5a372d68217a40035780a2c913f6cb391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

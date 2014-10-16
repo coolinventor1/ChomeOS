@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1027a04c_5c94514b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T07:04:27Z",
+      "side": 1,
+      "message": "This function can be called by both dvfs and sysfs.  Thus, we need some locking.  Perhaps use a mutex here, since access is always in task context.",
+      "revId": "16334b37057956fe7010fe97845026e765be2c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1027a04c_9c998989",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-16T07:04:27Z",
+      "side": 1,
+      "message": "The level is now controlled by DVFS.\nA level manually selected via sysfs will get overwritten on the next DVFS tick.\n\nSo, provide a sysfs entry to enable/disable DVFS control of level.\n\nI think your plan was to implement this with a \"policy\".  But the simple enable/disable might work for now.",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "16334b37057956fe7010fe97845026e765be2c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

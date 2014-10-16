@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ee3033_22251049",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-16T17:29:39Z",
+      "side": 1,
+      "message": "Why is this here?",
+      "revId": "b3cc888abe7309453c30f7324df175205f1a44bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

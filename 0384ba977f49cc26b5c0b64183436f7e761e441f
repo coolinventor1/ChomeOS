@@ -16,6 +16,24 @@
       "revId": "0384ba977f49cc26b5c0b64183436f7e761e441f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "908ab09b_1f0123a2",
+        "filename": "arch/arm/boot/dts/tegra124.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-17T16:51:48Z",
+      "side": 1,
+      "message": "Ah, me fumbling when fixing up the cherry pick, I believe. We\u0027re internally inconsistent too, I\u0027ll do a cleanup patch (there should be on 0,).",
+      "parentUuid": "50f0380f_a30bde15",
+      "revId": "0384ba977f49cc26b5c0b64183436f7e761e441f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

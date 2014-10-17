@@ -87,6 +87,75 @@
     },
     {
       "key": {
+        "uuid": "70a1bc0b_4e869338",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Why do you want to support \"no IOMMU\" case?\n\nNone of the functions here rely on CONFIG_ROCKCHIP_IOMMU being defined, so this is not actually needed.\n\nIf you really need to support \u0027no-iommu\u0027 for some hardware, then I recommend not including an \"iommus\" field in the device\u0027s devicetree, and handling that case in vcodec_iommu_init().",
+      "range": {
+        "startLine": 1595,
+        "startChar": 0,
+        "endLine": 1595,
+        "endChar": 34
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_ac1c6391",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Drop this line.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 1,
+        "endLine": 1602,
+        "endChar": 65
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_8c21a7cb",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Perhaps: \n 0x00000000, SZ_2G",
+      "range": {
+        "startLine": 1603,
+        "startChar": 56,
+        "endLine": 1604,
+        "endChar": 15
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9069d076_1b46eb18",
         "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
         "patchSetId": 1
@@ -98,6 +167,277 @@
       "writtenOn": "2014-10-17T05:56:25Z",
       "side": 1,
       "message": "Does this make sense if you have IOMMU?",
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_ae6a97dd",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Please take a look at the rockchip_drm_drv.c:: rockchip_drm_load.\n\n (1) use dma_set_mask_coherent()\n (2) check the return value.\n\nSee: https://lkml.org/lkml/2014/9/23/189",
+      "parentUuid": "9069d076_1b46eb18",
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a880f3_2b94d94a",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "range": {
+        "startLine": 1661,
+        "startChar": 1,
+        "endLine": 1661,
+        "endChar": 69
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_0eaacb92",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "This does more than just detach, so maybe:\n\nvcodec_iommu_cleanup()",
+      "range": {
+        "startLine": 1673,
+        "startChar": 12,
+        "endLine": 1673,
+        "endChar": 37
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_6e89cf48",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "(1) failed\n(2) dev_err()\n(3) print the error message.",
+      "range": {
+        "startLine": 1746,
+        "startChar": 31,
+        "endLine": 1746,
+        "endChar": 36
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a880f3_eb2771a2",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "This comment isn\u0027t needed.",
+      "range": {
+        "startLine": 1797,
+        "startChar": 1,
+        "endLine": 1797,
+        "endChar": 22
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_2e7fc79e",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "This actually enables the interrupt.  Are you sure the interrupt source is not enabled here?",
+      "range": {
+        "startLine": 1799,
+        "startChar": 5,
+        "endLine": 1799,
+        "endChar": 30
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a880f3_8b322de6",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "no message here; the function itself gives useful error messages.",
+      "range": {
+        "startLine": 1816,
+        "startChar": 2,
+        "endLine": 1816,
+        "endChar": 45
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a880f3_cb155532",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "You don\u0027t need to attach twice.",
+      "range": {
+        "startLine": 1819,
+        "startChar": 1,
+        "endLine": 1819,
+        "endChar": 40
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_0e7c8ba6",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "No.  If vcodec_iommu_init() failed, we haven\u0027t attached, so we don\u0027t want to detach.\n\nThe error handling for this function is wrong.  I recommend using named labels and, on erro, goto the proper stage of cleanup.",
+      "range": {
+        "startLine": 1833,
+        "startChar": 1,
+        "endLine": 1833,
+        "endChar": 34
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_2c119374",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "devm_free_irq",
+      "range": {
+        "startLine": 1843,
+        "startChar": 2,
+        "endLine": 1843,
+        "endChar": 10
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_cc2bafa7",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "propagate linux error codes.  You just swallowed the -EPROBE_DEFER if the iommu device hasn\u0027t been probed yet.",
+      "range": {
+        "startLine": 1848,
+        "startChar": 8,
+        "endLine": 1848,
+        "endChar": 10
+      },
+      "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_6c60bbf0",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/common/vcodec_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T08:14:40Z",
+      "side": 1,
+      "message": "Need to detach device and release mapping in remove.",
+      "range": {
+        "startLine": 1963,
+        "startChar": 10,
+        "endLine": 1963,
+        "endChar": 24
+      },
       "revId": "a0afccf76485e9716483bd18e06a8b9f26fb9808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

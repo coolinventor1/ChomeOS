@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908ab09b_79040738",
+        "filename": "drivers/gpu/drm/drm_mipi_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-18T00:18:39Z",
+      "side": 1,
+      "message": "nit: a bit simpler like this:\n(reverse_page_address ? 1 \u003c\u003c 7 : 0)",
+      "revId": "512901b5596fd4f30fc1998235494b74f1a26012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -258,7 +258,7 @@
 	status = "okay";
 };
 
-&sdio0 {
+/*&sdio0 {
 	broken-cd;
 	bus-width = <4>;
 	cap-sd-highspeed;
@@ -272,7 +272,7 @@
 	status = "okay";
 	vmmc-supply = <&vcc33_sys>;
 	vqmmc-supply = <&vcc18_wl>;
-};
+};*/
 
 &sdmmc {
 	bus-width = <4>;

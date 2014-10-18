@@ -418,6 +418,12 @@
 		status = "okay";
 		clock-frequency = <400000>;
 
+		ad5823@0c {
+			compatible = "ad,ad5823";
+			reg = <0x0c>;
+			af-pwdn-gpios = <&gpio TEGRA_GPIO(BB, 7) GPIO_ACTIVE_HIGH>;
+		};
+
 		imx219@10 {
 			compatible = "sony,imx219";
 			reg = <0x10>;

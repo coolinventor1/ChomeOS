@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708ffcad_459d99f7",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra20-pmc.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-18T00:05:35Z",
+      "side": 1,
+      "message": "Some small nits, also applies to the commit message:\nThe PMC is the only device that can wake up the system from deep sleep mode (i.e. LP0). There are some wake up events in the PMC wake mask register that can be used to trigger the PMC to wake up the system.  The PMC wake mask register defines which devices or signals  that can be the source to trigger the PMC waking up.  If the devices support waking up the system from deep sleep mode, then it needs to describe a property for PMC wake up events.  This property defines the usage.",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "703d3c9e_31e0ea28",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-18T00:05:35Z",
+      "side": 1,
+      "message": "Should these be defined in include/dt-bindings so they can be used from the bindings instead of having to use numeric values?",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "703d3c9e_94f50cea",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-18T00:05:35Z",
+      "side": 1,
+      "message": "Should this validate args_count to ensure that the dts is well formed?",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "908ab09b_6eb19f55",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-18T00:05:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this all be protected by CONFIG_PM_SLEEP?  wake_list won\u0027t be initialized otherwise.",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

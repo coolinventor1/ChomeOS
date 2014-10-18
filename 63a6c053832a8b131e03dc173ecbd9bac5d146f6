@@ -16,6 +16,24 @@
       "revId": "63a6c053832a8b131e03dc173ecbd9bac5d146f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b05ed4fb_3e251149",
+        "filename": "drivers/gpu/host1x/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-10-18T00:06:06Z",
+      "side": 1,
+      "message": "i\u0027m glad you\u0027re paying attention",
+      "parentUuid": "f0492c4e_3b18cb67",
+      "revId": "63a6c053832a8b131e03dc173ecbd9bac5d146f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

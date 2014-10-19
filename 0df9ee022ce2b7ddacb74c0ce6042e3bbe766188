@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70a1bc0b_2e9ea73d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "just use \"false\" and \"true\", not MALI_*",
+      "range": {
+        "startLine": 196,
+        "startChar": 27,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a880f3_ee9c9fd0",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Is there a standard way of parsing booleans for sysfs?  I think debugfs has a nice function that handles \u00270\u0027/\u00271\u0027, \u0027on\u0027/\u0027off\u0027, and \u0027yes\u0027/\u0027no\u0027.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_f17908bb",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Can you prepare another patch before this one that alphabetizes the existing sysfs entries.",
+      "range": {
+        "startLine": 205,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 18
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_2c1b5367",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Maybe: \n dvfs_enable",
+      "range": {
+        "startLine": 208,
+        "startChar": 12,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a1bc0b_ae2d7788",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Allow reading it, too.",
+      "range": {
+        "startLine": 208,
+        "startChar": 27,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7078dc6f_768b3029",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Read-only \u0027utilisation\u0027 entry will be useful.\n That should really be debugfs, but sysfs is ok for now.",
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50759875_55eaacb2",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Can we use a sysfs attribute group to avoid manually creating/destroying the individual attributes?",
+      "range": {
+        "startLine": 235,
+        "startChar": 7,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7078dc6f_f6158031",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "We do not want to assume this.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_8cea4785",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "blank line between functions.",
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7078dc6f_96060c0d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Just do:\n  dvfs-\u003ecurrent_level\n\nNot much point in using a function here.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 53
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7078dc6f_b60b0816",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "This is just the final \"else\" for the if () {} else if () {} above.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7078dc6f_d6108444",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Sorry, I guess I wasn\u0027t clear.  This isn\u0027t what I meant.  I meant to do this:\n\n  {\n    ...\n    if (utilisation \u003e threshold-\u003emax \u0026\u0026\n        level \u003c ARRAY_SIZE(kbase_rk_dvfs_threshold_table) - 1)\n      level +\u003d 1;\n    else if (level \u003e 0 \u0026\u0026 utilisation \u003c threshold-\u003emin)\n      level -\u003d 1;\n    else\n      return;\n\n    ret \u003d kbase_rk_set_freq(kbdev, kbase_rk_dvfs_threshold_table[level]);\n\n    kbase_rk-\u003edvfs.current_level \u003d level;\n  }\n\n\nAnd then let kbase_rk_set_freq() select one of the gpu operating points based on the requested frequency.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30abc4f1_ace583b7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "Let the utilization timer keep running, just don\u0027t take schedule_work if dvfs is disabled.\n\n\nDisabling DVFS is just for testing and tuning dvfs, so we still want \"utilisation\" to be accurate.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_117f6c9e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "initialize this in kbase_rk.c, not kbase_rk_dvfs.c",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_317c70a7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_5189f447",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-19T14:32:59Z",
+      "side": 1,
+      "message": "be sure to cancel_work_sync() when disabling DVFS.",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "0df9ee022ce2b7ddacb74c0ce6042e3bbe766188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

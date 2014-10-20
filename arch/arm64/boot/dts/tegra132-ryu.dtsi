@@ -718,7 +718,7 @@
 		regulator-ma = <16800>;
 	};
 
-	cpu_edp_cdev_action {
+	cpu_edp_cap: cpu_edp_cdev_action {
 		compatible = "nvidia,tegra132-cpu-edp-cdev-action";
 		act-dev = <&{/cpu_edp}>;
 		cdev-cap-type = "CPU-EDP-cap";

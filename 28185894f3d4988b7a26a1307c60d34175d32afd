@@ -16,6 +16,24 @@
       "revId": "28185894f3d4988b7a26a1307c60d34175d32afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3072e491_48d04fd7",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-10-20T17:32:25Z",
+      "side": 1,
+      "message": "we\u0027ll do the same thing for other 2 pci card slots. I can push the example.",
+      "parentUuid": "703d3c9e_a333a89b",
+      "revId": "28185894f3d4988b7a26a1307c60d34175d32afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

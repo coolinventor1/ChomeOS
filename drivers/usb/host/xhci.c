@@ -28,6 +28,7 @@
 #include <linux/slab.h>
 #include <linux/dmi.h>
 #include <linux/dma-mapping.h>
+#include <linux/pm_dark_resume.h>
 
 #include "xhci.h"
 #include "xhci-trace.h"
@@ -854,6 +855,12 @@ int xhci_suspend(struct xhci_hcd *xhci)
 	unsigned int		delay = XHCI_MAX_HALT_USEC;
 	struct usb_hcd		*hcd = xhci_to_hcd(xhci);
 	u32			command;
+	struct device           *dev = hcd->self.controller;
+
+	if (dev_dark_resume_active(dev)) {
+		dev_info(dev, "disabled for dark resume\n");
+		return 0;
+	}
 
 	if (hcd->state != HC_STATE_SUSPENDED ||
 			xhci->shared_hcd->state != HC_STATE_SUSPENDED)
@@ -933,6 +940,12 @@ int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
 	struct usb_hcd		*secondary_hcd;
 	int			retval = 0;
 	bool			comp_timer_running = false;
+	struct device           *dev = hcd->self.controller;
+
+	if (dev_dark_resume_active(dev)) {
+		dev_info(dev, "disabled for dark resume\n");
+		return 0;
+	}
 
 	/* Wait a bit if either of the roothubs need to settle from the
 	 * transition into bus suspend.

@@ -2196,8 +2196,12 @@ int hcd_bus_resume(struct usb_device *rhdev, pm_message_t msg)
 		return -ENOENT;
 	if (HCD_RH_RUNNING(hcd))
 		return 0;
+
 	if (dev_dark_resume_active(&rhdev->dev)) {
-		clear_bit(HCD_FLAG_WAKEUP_PENDING, &hcd->flags);
+		/* This bit only gets set by asynchronous work that should
+		 * not be scheduled in dark resume.
+		 */
+		WARN_ON(HCD_WAKEUP_PENDING(hcd));
 		return 0;
 	}
 
@@ -2467,6 +2471,10 @@ struct usb_hcd *usb_create_shared_hcd(const struct hc_driver *driver,
 	hcd->speed = driver->flags & HCD_MASK;
 	hcd->product_desc = (driver->product_desc) ? driver->product_desc :
 			"USB Host Controller";
+
+	if (!primary_hcd)
+		dev_dark_resume_init(dev, NULL, -1, NULL);
+
 	return hcd;
 }
 EXPORT_SYMBOL_GPL(usb_create_shared_hcd);
@@ -2506,9 +2514,10 @@ static void hcd_release (struct kref *kref)
 {
 	struct usb_hcd *hcd = container_of (kref, struct usb_hcd, kref);
 
-	if (usb_hcd_is_primary_hcd(hcd))
+	if (usb_hcd_is_primary_hcd(hcd)) {
+		dev_dark_resume_remove(hcd->self.controller);
 		kfree(hcd->bandwidth_mutex);
-	else
+	} else
 		hcd->shared_hcd->shared_hcd = NULL;
 	kfree(hcd);
 }

@@ -16,6 +16,24 @@
       "revId": "a098d1c14d7203022cde336fa6db0f56f5dfaeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_d1c88433",
+        "filename": "arch/arm/mach-tegra/sleep-tegra30.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T03:27:42Z",
+      "side": 1,
+      "message": "The default setting of PLLM would be stored in PMC_SCRATCH2 from BCT during boot time by BootRom. We use the PMC_PLLM_WB0_OVERRIDE to replace the PLLM register in CAR which is not restored yet in the early LP0 resume.",
+      "parentUuid": "908ab09b_39c99f63",
+      "revId": "a098d1c14d7203022cde336fa6db0f56f5dfaeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

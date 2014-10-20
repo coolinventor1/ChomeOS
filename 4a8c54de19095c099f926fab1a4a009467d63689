@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04ee855_b45f6ebb",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-20T15:33:43Z",
+      "side": 1,
+      "message": "Nope.  fb can be NULL here, which causes an OOPS when disabling a plane.",
+      "range": {
+        "startLine": 2911,
+        "startChar": 1,
+        "endLine": 2911,
+        "endChar": 33
+      },
+      "revId": "4a8c54de19095c099f926fab1a4a009467d63689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

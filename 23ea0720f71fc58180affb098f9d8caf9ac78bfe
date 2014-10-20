@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30474440_b2adb82f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-20T16:39:01Z",
+      "side": 1,
+      "message": "This still doesn\u0027t seem to be protected by CONFIG_PM_SLEEP?  Wont this init call and call the notifier and try to add the pmc wake entries?",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 13
+      },
+      "revId": "23ea0720f71fc58180affb098f9d8caf9ac78bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30202482_2d9b354e",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-20T23:57:32Z",
+      "side": 1,
+      "message": "Need unlock.",
+      "revId": "895cacc1f4cf1fc9fb7ed9a7ad98b2dc8b87aa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

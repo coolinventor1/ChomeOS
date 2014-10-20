@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7078dc6f_16b75ccd",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra20-pmc.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T02:53:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "708ffcad_459d99f7",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "703d3c9e_31e0ea28",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-18T00:05:35Z",
       "side": 1,
       "message": "Should these be defined in include/dt-bindings so they can be used from the bindings instead of having to use numeric values?",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_d1dec41e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T02:53:06Z",
+      "side": 1,
+      "message": "Yes, will fix.",
+      "parentUuid": "703d3c9e_31e0ea28",
       "revId": "2904fd726888aae685820432775fa0716309e187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d04ee855_b10060da",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T02:53:06Z",
+      "side": 1,
+      "message": "Indeed, will fix this. Thanks.",
+      "parentUuid": "703d3c9e_94f50cea",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "908ab09b_6eb19f55",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-18T00:05:35Z",
       "side": 1,
       "message": "Shouldn\u0027t this all be protected by CONFIG_PM_SLEEP?  wake_list won\u0027t be initialized otherwise.",
+      "revId": "2904fd726888aae685820432775fa0716309e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_f1fae885",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T02:53:06Z",
+      "side": 1,
+      "message": "Yes, it already did.",
+      "parentUuid": "908ab09b_6eb19f55",
       "revId": "2904fd726888aae685820432775fa0716309e187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

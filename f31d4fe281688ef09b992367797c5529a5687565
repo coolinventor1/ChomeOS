@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "350576fe_4285f6e7",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-21T20:37:02Z",
+      "side": 1,
+      "message": "I feel like it might be simpler to just add another entry in periph_srcs such that it skips CLK_SOURCE_EMC that way instead of having this weird special case in two places.  What do you think?",
+      "revId": "f31d4fe281688ef09b992367797c5529a5687565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

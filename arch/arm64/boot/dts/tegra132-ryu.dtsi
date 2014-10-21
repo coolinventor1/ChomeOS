@@ -4,6 +4,7 @@
 #include "tegra132-ryu-emc.dtsi"
 #include "tegra132-ryu-gpio-default.dtsi"
 #include "tegra132-ryu-pinmux.dtsi"
+#include "tegra132-ryu-sysedp.dtsi"
 
 / {
 	compatible = "google,ryu", "nvidia,tegra132", "nvidia,tegra124";
@@ -531,7 +532,7 @@
 		};
 	};
 
-	sdhci@700b0600 {
+	sdhci_3: sdhci@700b0600 {
 		power-gpios = <&gpio TEGRA_GPIO(R, 0) GPIO_ACTIVE_HIGH>;
 		bus-width = <8>;
 		non-removable;

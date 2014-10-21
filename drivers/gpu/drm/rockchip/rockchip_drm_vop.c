@@ -778,16 +778,13 @@ int rockchip_drm_crtc_enable_out_mode(struct drm_crtc *crtc, int connector_type,
 
 static struct drm_crtc *rockchip_drm_find_crtc(struct drm_device *drm, int pipe)
 {
-	struct drm_crtc *c, *crtc = NULL;
-	int i;
+	struct drm_crtc *crtc;
 
-	list_for_each_entry(c, &drm->mode_config.crtc_list, head)
-		if (i++ == pipe) {
-			crtc = c;
-			break;
-		}
+	list_for_each_entry(crtc, &drm->mode_config.crtc_list, head)
+		if (crtc->index == pipe)
+			return crtc;
 
-	return crtc;
+	return NULL;
 }
 
 int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)

@@ -263,10 +263,12 @@ static int rockchip_drm_sys_resume(struct device *dev)
 		return 0;
 
 	drm_modeset_lock_all(drm);
+
 	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
 		if (connector->funcs->dpms)
 			connector->funcs->dpms(connector, connector->dpms);
 	}
+
 	drm_modeset_unlock_all(drm);
 
 	drm_helper_resume_force_mode(drm);
@@ -283,11 +285,13 @@ static const struct dev_pm_ops rockchip_drm_pm_ops = {
 /*
  * @node: device tree node containing encoder input ports
  * @encoder: drm_encoder
+ * This function is called by an encoder (edp, hdmi, etc.) to figure out whether
+ * it is attached to "vop_big" or "vop_little".
  */
 int rockchip_drm_encoder_get_mux_id(struct device_node *node,
 				    struct drm_encoder *encoder)
 {
-	struct device_node *ep = NULL;
+	struct device_node *ep, *prev = NULL;
 	struct drm_crtc *crtc = encoder->crtc;
 	struct of_endpoint endpoint;
 	struct device_node *port;
@@ -296,20 +300,24 @@ int rockchip_drm_encoder_get_mux_id(struct device_node *node,
 	if (!node || !crtc)
 		return -EINVAL;
 
-	do {
-		ep = of_graph_get_next_endpoint(node, ep);
+	while (true) {
+		ep = of_graph_get_next_endpoint(node, prev);
+		of_node_put(prev);
 		if (!ep)
 			break;
 
 		port = of_graph_get_remote_port(ep);
-		of_node_put(port);
 		if (port == crtc->port) {
+			of_node_put(port);
 			ret = of_graph_parse_endpoint(ep, &endpoint);
+			of_node_put(ep);
 			return ret ?: endpoint.id;
 		}
-	} while (ep);
+		of_node_put(port);
+		prev = ep;
+	}
 
-	return -EINVAL;
+	return -ENOENT;
 }
 
 static int compare_of(struct device *dev, void *data)

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d04ee855_57b724fa",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T03:31:13Z",
+      "side": 1,
+      "message": "I think these values are derived from our downstream kernel and suggested by the system engineer. It is used to pass the transient state before resuming the peripheral clock source and settings.\n\nAnd it\u0027s fixed per SoC. Won\u0027t be changed later.",
+      "parentUuid": "f0320cd2_be2111cb",
+      "revId": "1a6699b2d56577c58499f034feb7a32c5d2b8e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b02c147c_6b299df3",
         "filename": "drivers/clk/tegra/clk-tegra124.c",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "50759875_64c1b427",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T03:31:13Z",
+      "side": 1,
+      "message": "No need to save/restore EMC clock.",
+      "parentUuid": "b02c147c_6b299df3",
+      "revId": "1a6699b2d56577c58499f034feb7a32c5d2b8e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30474440_1b7f879e",
         "filename": "drivers/clk/tegra/clk-tegra124.c",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-20T19:51:17Z",
       "side": 1,
       "message": "#define for this?",
+      "revId": "1a6699b2d56577c58499f034feb7a32c5d2b8e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50759875_84bed0a4",
+        "filename": "drivers/clk/tegra/clk-tegra124.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T03:31:13Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "30474440_1b7f879e",
       "revId": "1a6699b2d56577c58499f034feb7a32c5d2b8e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

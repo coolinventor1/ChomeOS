@@ -831,6 +831,9 @@
 		resets = <&tegra_car 78>;
 		reset-names = "soctherm";
 
+		#interrupt-cells = <2>;
+		interrupt-controller;
+
 		#thermal-sensor-cells = <1>;
 
 		throttle-cfgs {

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7078dc6f_3f350bfb",
+        "filename": "arch/arm/mach-tegra/irq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T06:26:47Z",
+      "side": 1,
+      "message": "The reason for this is that the Tegra upstream kernel is planning to remove the \"iomap.h\" header file. That means all the address should come from DT and the new code shouldn\u0027t use and add more define.",
+      "parentUuid": "9031d0d3_aa48ef8a",
+      "revId": "f0c29a040a087ec6cfa298a9399926f42b341edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0320cd2_d18eb30d",
         "filename": "arch/arm/mach-tegra/irq.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-20T21:50:22Z",
       "side": 1,
       "message": "Why not use TEGRA_ARM_PERIF_BASE?",
+      "revId": "f0c29a040a087ec6cfa298a9399926f42b341edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_17011ca2",
+        "filename": "arch/arm/mach-tegra/irq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T06:26:47Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "f0320cd2_d18eb30d",
       "revId": "f0c29a040a087ec6cfa298a9399926f42b341edc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

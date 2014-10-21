@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30202482_3e3519fb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-10-21T03:46:53Z",
+      "side": 1,
+      "message": "shouldn\u0027t we of_node_put(ep) here?",
+      "revId": "36972a79b79f2ddfb2681914e41993513f0d38a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

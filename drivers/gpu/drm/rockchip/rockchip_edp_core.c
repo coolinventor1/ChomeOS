@@ -556,9 +556,9 @@ static void rockchip_drm_encoder_prepare(struct drm_encoder *encoder)
 	u32 val;
 	int ret;
 
-	ret = rockchip_drm_crtc_mode_config(encoder->crtc,
-					    edp->connector.connector_type,
-					    ROCKCHIP_OUT_MODE_AAAA);
+	ret = rockchip_drm_crtc_enable_out_mode(encoder->crtc,
+						edp->connector.connector_type,
+						ROCKCHIP_OUT_MODE_AAAA);
 	if (ret < 0) {
 		dev_err(edp->dev, "Could not set crtc mode config: %d.\n", ret);
 		return;

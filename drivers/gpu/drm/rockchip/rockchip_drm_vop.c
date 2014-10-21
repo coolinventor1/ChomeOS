@@ -765,9 +765,8 @@ static struct drm_plane *rockchip_plane_init(struct vop_context *ctx,
 	return &rockchip_plane->base;
 }
 
-int rockchip_drm_crtc_mode_config(struct drm_crtc *crtc,
-				  int connector_type,
-				  int out_mode)
+int rockchip_drm_crtc_enable_out_mode(struct drm_crtc *crtc, int connector_type,
+				      int out_mode)
 {
 	struct vop_context *ctx = to_vop_ctx(crtc);
 

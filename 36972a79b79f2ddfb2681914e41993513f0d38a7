@@ -16,6 +16,24 @@
       "revId": "36972a79b79f2ddfb2681914e41993513f0d38a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50759875_e4c86433",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-21T04:26:18Z",
+      "side": 1,
+      "message": "yes, I think we should.",
+      "parentUuid": "30202482_3e3519fb",
+      "revId": "36972a79b79f2ddfb2681914e41993513f0d38a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

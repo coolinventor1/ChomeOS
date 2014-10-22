@@ -212,6 +212,43 @@
 		sdcard-supply = <&vccio_sd>;
 		wifi-supply = <&vcc18_wl>;
 	};
+
+	sound {
+		compatible = "simple-audio-card";
+		pinctrl-names = "default";
+		pinctrl-0 = <&mic_det>, <&hp_det>;
+
+		simple-audio-card,name = "ROCKCHIP-I2S";
+		simple-audio-card,hp-det-gpio = <&gpio6 5 GPIO_ACTIVE_HIGH>;
+		simple-audio-card,mic-det-gpio = <&gpio6 11 GPIO_ACTIVE_HIGH>;
+		simple-audio-card,widgets =
+			"Headphone", "Headphones",
+			"Speaker", "Speakers",
+			"Microphone", "Headset Mic",
+			"Microphone", "Int Mic";
+		simple-audio-card,routing =
+			"IN34", "Headset Mic",
+			"IN34", "MICBIAS",
+			"MICBIAS", "Headset Mic",
+			"DMICL", "Int Mic",
+			"Headphones", "HPL",
+			"Headphones", "HPR",
+			"Speakers", "SPKL",
+			"Speakers", "SPKR";
+
+		simple-audio-card,format = "i2s";
+		simple-audio-card,bitclock-master = <&link0_master>;
+		simple-audio-card,frame-master = <&link0_master>;
+
+		simple-audio-card,cpu {
+			sound-dai = <&i2s>;
+		};
+
+		link0_master: simple-audio-card,codec {
+			sound-dai = <&max98090>;
+			system-clock-frequency = <11289600>;
+		};
+	};
 };
 
 &cpu0 {
@@ -472,6 +509,16 @@
 
 &i2c2 {
 	status = "okay";
+
+	max98090: max98090@10 {
+		#sound-dai-cells = <0>;
+		compatible = "maxim,max98090";
+		reg = <0x10>;
+		interrupt-parent = <&gpio6>;
+		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&int_codec>;
+	};
 };
 
 &i2c3 {
@@ -495,6 +542,11 @@
 };
 
 &i2c5 {
+	status = "okay";
+};
+
+&i2s {
+	#sound-dai-cells = <0>;
 	status = "okay";
 };
 
@@ -612,6 +664,18 @@
 
 	        sd_en: sd-en {
 		        rockchip,pins = <7 21 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	sound {
+		int_codec: int_codec {
+			rockchip,pins = <6 7 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+		hp_det: hp_det {
+			rockchip,pins = <6 5 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+		mic_det: mic_det {
+			rockchip,pins = <6 11 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 

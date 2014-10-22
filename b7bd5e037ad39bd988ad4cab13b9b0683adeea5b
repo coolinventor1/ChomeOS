@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "150232f8_27e1d556",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Are they all MIPS based?  If so, we could use the same approach that the ARM platforms use and have a vendor Kconfig (ARCH_IMG) and an SoC/platform Kconfig (MACH_PISTACHIO).",
+      "parentUuid": "f5359ed2_d5064e8a",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_b45d2070",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-22T16:44:09Z",
       "side": 1,
       "message": "The MDC IP is going to be used in several linux based SoCs in the future. References to pistachio should be kept to a minimum. I feel like there should be better way to link the enable/disable callbacks with the MDC, like a reference in the device tree or something similar.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354c968a_5ec955e3",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Sure, this is just for the definition of the routing function.  On that note, how is routing done on other SoCs?  Is it always done it a separate set of peripheral control registers like it is on Danube?  If so, then perhaps it is best to use syscon.",
+      "parentUuid": "351e565a_b45d2070",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "1549527c_09528d2a",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "I noticed that, but I had an issue where transfers weren\u0027t starting unless this field matched the channel number on the FPGA.  Perhaps it was due to something else...\n\nAlso, this field still exists in the Danube TRM.",
+      "parentUuid": "351e565a_17f616f3",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77530a32",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2014-10-22T16:44:09Z",
       "side": 1,
       "message": "The MDC also supports a width of 16 bytes",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354c968a_de81c58a",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "There\u0027s no DMA_SLAVE_BUSWIDTH_16_BYTES.  A separate patch would have to add this first.",
+      "parentUuid": "351e565a_77530a32",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "150232f8_7abd30de",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Does the multiplier depend on if the transfer is aligned, as the MDC TRM implies (section 7.2.2)?",
+      "parentUuid": "f5359ed2_f5427236",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53a5ac4_f44cb63b",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -132,6 +222,24 @@
       "writtenOn": "2014-10-22T16:44:09Z",
       "side": 1,
       "message": "This bit is already set by mdc_list_desc_init",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354c968a_59fccfd2",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Ok, will remove.",
+      "parentUuid": "d53a5ac4_f44cb63b",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -209,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "1549527c_0944cd72",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll look in to that.",
+      "parentUuid": "d53a5ac4_744326e0",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_d76ade58",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -220,6 +346,24 @@
       "writtenOn": "2014-10-22T16:44:09Z",
       "side": 1,
       "message": "It would be better if the thread used by each channel could be specified in the device tree. This could then be used to tune performance as there is significant variance in the amount of bandwidth required by the different peripherals that use the MDC (also one of the threads may need to be dedicated to AXD).",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55210a94_841c3091",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "I think that would be an instance of putting software policy in the DT, which is generally frowned upon.",
+      "parentUuid": "351e565a_d76ade58",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -260,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "75244ea4_9c292df5",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Ok, I see.  What happens when CMDS_DONE overflows, does it just wrap?",
+      "parentUuid": "351e565a_77be6a8e",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77e78ac0",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -277,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "55210a94_044dc035",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "351e565a_77e78ac0",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5359ed2_9574463f",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -288,6 +468,24 @@
       "writtenOn": "2014-10-22T16:44:09Z",
       "side": 1,
       "message": "In the previous version, it was possible to select a bitmask of channels available for Linux to use. This allows other (non-linux) execution to use these channels. This will be required by the AXD code, and will likely be required for future SoCs. I think the correct way to do this is to give a bitstring in the device tree showing which channels are available for use by Linux.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75244ea4_9f16bf69",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T19:50:29Z",
+      "side": 1,
+      "message": "Again, it\u0027s a bit questionable if this belongs in the DT - it\u0027s a contract between Linux and the AXD code.  How does the AXD code pick which channels to use?",
+      "parentUuid": "f5359ed2_9574463f",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

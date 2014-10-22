@@ -18,6 +18,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_rect.h>
+#include <drm/drm_sync_helper.h>
 
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
@@ -30,6 +31,7 @@
 #include <linux/reset.h>
 #include <linux/iommu.h>
 #include <linux/delay.h>
+#include <linux/dma-buf.h>
 
 #include <video/of_display_timing.h>
 #include <video/of_videomode.h>
@@ -77,6 +79,27 @@ struct rockchip_plane {
 	struct drm_framebuffer *front_fb;
 	struct drm_framebuffer *pending_fb;
 	bool enabled;
+
+#ifdef CONFIG_DRM_DMA_SYNC
+	unsigned fence_context;
+	atomic_t fence_seqno;
+	struct fence *fence;
+	struct fence *pending_fence;
+#endif
+};
+
+struct rockchip_plane_update_params {
+	struct drm_crtc *crtc;
+	struct drm_plane *plane;
+	struct drm_framebuffer *fb;
+	struct drm_gem_object *obj;
+	struct drm_rect src;
+	int crtc_x;
+	int crtc_y;
+#ifdef CONFIG_DRM_DMA_SYNC
+	struct drm_reservation_cb rcb;
+	struct fence *fence;
+#endif
 };
 
 struct vop_context {
@@ -485,17 +508,17 @@ static void rockchip_power_off(struct drm_crtc *crtc)
 	clk_disable(ctx->hclk);
 }
 
-static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
-				 struct drm_framebuffer *fb, int crtc_x,
-				 int crtc_y, unsigned int crtc_w,
-				 unsigned int crtc_h, uint32_t src_x,
-				 uint32_t src_y, uint32_t src_w, uint32_t src_h)
+static void rockchip_update_plane_common(struct rockchip_plane_update_params *params)
 {
-	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
+	struct drm_crtc *crtc = params->crtc;
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(params->plane);
+	struct drm_framebuffer *fb = params->fb;
 	const struct vop_win *win = rockchip_plane->win;
 	struct vop_context *ctx = to_vop_ctx(crtc);
-	struct drm_gem_object *obj;
+	struct drm_gem_object *obj = params->obj;
 	struct rockchip_gem_object *rk_obj;
+	int crtc_x = params->crtc_x;
+	int crtc_y = params->crtc_y;
 	unsigned long offset;
 	unsigned int actual_w;
 	unsigned int actual_h;
@@ -503,65 +526,25 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	unsigned int dsp_sty;
 	unsigned int y_vir_stride;
 	dma_addr_t yrgb_mst;
-	enum vop_data_format format;
+	enum vop_data_format format = vop_convert_format(fb->pixel_format);
 	uint32_t val;
 	bool is_alpha;
-	bool visible;
-	int ret;
-	struct drm_rect dest = {
-		.x1 = crtc_x,
-		.y1 = crtc_y,
-		.x2 = crtc_x + crtc_w,
-		.y2 = crtc_y + crtc_h,
-	};
-	struct drm_rect src = {
-		/* 16.16 fixed point */
-		.x1 = src_x,
-		.y1 = src_y,
-		.x2 = src_x + src_w,
-		.y2 = src_y + src_h,
-	};
-	const struct drm_rect clip = {
-		.x2 = crtc->mode.hdisplay,
-		.y2 = crtc->mode.vdisplay,
-	};
-	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
 
-	ret = drm_plane_helper_check_update(plane, crtc, fb,
-					    &src, &dest, &clip,
-					    DRM_PLANE_HELPER_NO_SCALING,
-					    DRM_PLANE_HELPER_NO_SCALING,
-					    can_position, false, &visible);
-	if (ret)
-		return ret;
-
-	if (!visible)
-		return 0;
-
-	is_alpha = is_alpha_support(fb->pixel_format);
-	format = vop_convert_format(fb->pixel_format);
-	if (format < 0)
-		return format;
-
-	obj = rockchip_fb_get_gem_obj(fb, 0);
-	if (!obj) {
-		DRM_ERROR("fail to get rockchip gem object from framebuffer\n");
-		return -EINVAL;
-	}
-
+	WARN_ON(!drm_modeset_is_locked(&params->crtc->mutex));
 	rk_obj = to_rockchip_obj(obj);
 
+	is_alpha = is_alpha_support(fb->pixel_format);
 	yrgb_mst = rk_obj->dma_addr;
-	actual_w = (src.x2 - src.x1) >> 16;
-	actual_h = (src.y2 - src.y1) >> 16;
+	actual_w = (params->src.x2 - params->src.x1) >> 16;
+	actual_h = (params->src.y2 - params->src.y1) >> 16;
 	crtc_x = max(0, crtc_x);
 	crtc_y = max(0, crtc_y);
 
 	dsp_stx = crtc_x + crtc->mode.htotal - crtc->mode.hsync_start;
 	dsp_sty = crtc_y + crtc->mode.vtotal - crtc->mode.vsync_start;
 
-	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
-	offset += (src.y1 >> 16) * fb->pitches[0];
+	offset = (params->src.x1 >> 16) * (fb->bits_per_pixel >> 3);
+	offset += (params->src.y1 >> 16) * fb->pitches[0];
 
 	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
 
@@ -609,6 +592,9 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 		if (rockchip_plane->pending_fb)
 			drm_framebuffer_unreference(rockchip_plane->pending_fb);
 		rockchip_plane->pending_fb = fb;
+#ifdef CONFIG_DRM_DMA_SYNC
+		rockchip_plane->pending_fence = params->fence;
+#endif
 		rockchip_plane->pending_yrgb_mst = yrgb_mst;
 		ctx->vsync_work_pending = true;
 	}
@@ -620,7 +606,147 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	vop_cfg_done(ctx);
 	spin_unlock(&ctx->reg_lock);
 
+	kfree(params);
+}
+
+#ifdef CONFIG_DRM_DMA_SYNC
+static void rockchip_update_plane_cb(struct drm_reservation_cb *rcb, void *params)
+{
+	struct rockchip_plane_update_params *sync_params = params;
+	struct drm_crtc *crtc = sync_params->crtc;
+	drm_modeset_lock(&crtc->mutex, NULL);
+	rockchip_update_plane_common(sync_params); /* ignore return code */
+	drm_modeset_unlock(&crtc->mutex);
+}
+
+static int rockchip_update_plane_sync(struct rockchip_plane_update_params *params)
+{
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(params->plane);
+	struct drm_gem_object *obj = params->obj;
+	struct reservation_object *resv = obj->dma_buf->resv;
+	struct fence *fence;
+	int ret = 0;
+
+	BUG_ON(rockchip_plane->pending_fence);
+
+	ww_mutex_lock(&resv->lock, NULL);
+	ret = reservation_object_reserve_shared(resv);
+	if (ret < 0) {
+		DRM_ERROR("Reserving space for shared fence failed: %d.\n",
+			ret);
+		goto err_mutex;
+	}
+	fence = drm_sw_fence_new(rockchip_plane->fence_context,
+				 atomic_add_return(1,
+					&rockchip_plane->fence_seqno));
+	if (IS_ERR(fence)) {
+		ret = PTR_ERR(fence);
+		DRM_ERROR("Failed to create fence: %d.\n", ret);
+		goto err_mutex;
+	}
+	params->fence = fence;
+	drm_reservation_cb_init(&params->rcb,
+				rockchip_update_plane_cb,
+				params);
+	ret = drm_reservation_cb_add(&params->rcb,
+				     resv, false);
+	if (ret < 0) {
+		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
+		goto err_fence;
+	}
+	drm_reservation_cb_done(&params->rcb);
+	reservation_object_add_shared_fence(resv,
+					params->fence);
+	ww_mutex_unlock(&resv->lock);
 	return 0;
+err_fence:
+	fence_put(params->fence);
+	params->fence = NULL;
+err_mutex:
+	ww_mutex_unlock(&resv->lock);
+
+	kfree(params);
+	return ret;
+}
+#else
+static int rockchip_update_plane_sync(struct rockchip_plane_update_params *params)
+{
+	rockchip_update_plane_common(params);
+	return 0;
+}
+#endif /* CONFIG_DRM_DMA_SYNC */
+
+
+static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
+				 struct drm_framebuffer *fb, int crtc_x,
+				 int crtc_y, unsigned int crtc_w,
+				 unsigned int crtc_h, uint32_t src_x,
+				 uint32_t src_y, uint32_t src_w, uint32_t src_h)
+{
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
+	struct rockchip_plane_update_params *params;
+	struct drm_gem_object *obj;
+	enum vop_data_format format;
+	bool visible;
+	int ret;
+	struct drm_rect dest = {
+		.x1 = crtc_x,
+		.y1 = crtc_y,
+		.x2 = crtc_x + crtc_w,
+		.y2 = crtc_y + crtc_h,
+	};
+	struct drm_rect src = {
+		/* 16.16 fixed point */
+		.x1 = src_x,
+		.y1 = src_y,
+		.x2 = src_x + src_w,
+		.y2 = src_y + src_h,
+	};
+	const struct drm_rect clip = {
+		.x2 = crtc->mode.hdisplay,
+		.y2 = crtc->mode.vdisplay,
+	};
+	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
+
+	ret = drm_plane_helper_check_update(plane, crtc, fb,
+					    &src, &dest, &clip,
+					    DRM_PLANE_HELPER_NO_SCALING,
+					    DRM_PLANE_HELPER_NO_SCALING,
+					    can_position, false, &visible);
+	if (ret)
+		return ret;
+
+	if (!visible)
+		return 0;
+
+	format = vop_convert_format(fb->pixel_format);
+	if (format < 0)
+		return format;
+
+	obj = rockchip_fb_get_gem_obj(fb, 0);
+	if (!obj) {
+		DRM_ERROR("fail to get rockchip gem object from framebuffer\n");
+		return -EINVAL;
+	}
+
+	params = kzalloc(sizeof(*params), GFP_KERNEL);
+	if (!params)
+		return -ENOMEM;
+	params->crtc = crtc;
+	params->plane = plane;
+	params->fb = fb;
+	params->obj = obj;
+	params->src = src;
+	params->crtc_x = crtc_x;
+	params->crtc_y = crtc_y;
+
+	if (!obj->dma_buf || fb == rockchip_plane->front_fb) {
+		rockchip_update_plane_common(params);
+		ret = 0;
+	} else {
+		ret = rockchip_update_plane_sync(params);
+	}
+	return ret;
 }
 
 static inline int rockchip_update_primary_plane(struct drm_crtc *crtc)
@@ -634,6 +760,7 @@ static inline int rockchip_update_primary_plane(struct drm_crtc *crtc)
 				     0, 0, crtc_w, crtc_h, crtc->x << 16,
 				     crtc->y << 16, crtc_w << 16, crtc_h << 16);
 }
+
 
 static int rockchip_disable_plane(struct drm_plane *plane)
 {
@@ -661,6 +788,9 @@ static int rockchip_disable_plane(struct drm_plane *plane)
 	if (rockchip_plane->pending_fb) {
 		drm_framebuffer_unreference(rockchip_plane->pending_fb);
 		rockchip_plane->pending_fb = NULL;
+#ifdef CONFIG_DRM_DMA_SYNC
+		drm_fence_signal_and_put(&rockchip_plane->pending_fence);
+#endif
 	}
 
 	rockchip_plane->enabled = false;
@@ -707,6 +837,11 @@ static struct drm_plane *rockchip_plane_init(struct vop_context *ctx,
 	win = vop_data->win[index];
 	rockchip_plane->id = index;
 	rockchip_plane->win = win;
+
+#ifdef CONFIG_DRM_DMA_SYNC
+	rockchip_plane->fence_context = fence_context_alloc(1);
+	atomic_set(&rockchip_plane->fence_seqno, 0);
+#endif
 
 	err = drm_universal_plane_init(ctx->drm_dev, &rockchip_plane->base,
 				       possible_crtcs, &rockchip_plane_funcs,
@@ -1047,6 +1182,11 @@ static void rockchip_vsync_worker(struct work_struct *work)
 			continue;
 		}
 
+#ifdef CONFIG_DRM_DMA_SYNC
+		drm_fence_signal_and_put(&rockchip_plane->fence);
+		rockchip_plane->fence = rockchip_plane->pending_fence;
+		rockchip_plane->pending_fence = NULL;
+#endif
 		/*
 		 * drm_framebuffer_unreference maybe call iommu unmap,
 		 * and iommu not allow unmap buffer at irq context,

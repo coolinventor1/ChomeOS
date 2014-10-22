@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "1549527c_c97a35ab",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-10-22T18:36:57Z",
+      "side": 1,
+      "message": "This was one of the more amusing fragments of code I\u0027ve written lately.",
+      "parentUuid": "354c968a_4402aee3",
+      "revId": "95abe5c3076414a92181167502586ee9de653fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "354c968a_44750e6f",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
       "writtenOn": "2014-10-22T01:59:25Z",
       "side": 1,
       "message": "And while we\u0027re at it... what exactly is this trying to do anyway? Isn\u0027t dark_resume_active() already true on the first suspend (from normal usage) if we intend to dark_resume from that? So then the controller would never really suspend? That sounds like a bad idea.\n\nIf you want to block this when the resume hasn\u0027t happened, I guess you would need some extra flag to tell you that this is a suspend from a dark-resume state and that the device wasn\u0027t actually resumed. I don\u0027t think we keep track of that information anywhere right now.",
+      "revId": "95abe5c3076414a92181167502586ee9de653fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1549527c_69a101b2",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-10-22T18:36:57Z",
+      "side": 1,
+      "message": "Nope, the first suspend happens normally. pm_dark_resume_active() returns true if and only if we are currently in a dark resume state.\n\nIt\u0027s not possible to set it up like you are saying because we don\u0027t know at suspend time whether our next resume will be dark or not, unless I\u0027m fundamentally misunderstanding you here.",
+      "parentUuid": "354c968a_a7d1640c",
       "revId": "95abe5c3076414a92181167502586ee9de653fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

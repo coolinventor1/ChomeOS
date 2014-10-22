@@ -2,6 +2,142 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5359ed2_d5064e8a",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "It would be more suitable to use something like ARCH_HAS_MDC, as the MDC will be used in future linux based SoCs",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_b45d2070",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "The MDC IP is going to be used in several linux based SoCs in the future. References to pistachio should be kept to a minimum. I feel like there should be better way to link the enable/disable callbacks with the MDC, like a reference in the device tree or something similar.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_37f112fb",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This does not exist in the TRM. These bits are reserved and should be \u00270\u0027",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_17f616f3",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This does not exist in the TRM. These bits are reserved and should be \u00270\u0027",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_77530a32",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "The MDC also supports a width of 16 bytes",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_35747ac2",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This does not exist in the TRM. These bits are reserved and should be \u00270\u0027",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_f5427236",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This is the minimum burst size that could be used. The maximum size that can be used is based on a number of SoC specific variables, some of which cannot be established by the software. There should be a device tree entry to specify a max burst size for memory\u003c-\u003ememory transfers (on Danube the max is 16x this value)",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d53a5ac4_f44cb63b",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This bit is already set by mdc_list_desc_init",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0992c84_8670fafd",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -49,6 +185,109 @@
       "side": 1,
       "message": "That is probably OK for this product, as long as we only write audio on a period boundary when we can know the exact amount of audio in the buffer.",
       "parentUuid": "b007b451_65a5e2bc",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d53a5ac4_744326e0",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "The active register set shows information for the active transfer. The read/write address and transfer size are updated as data is transferred during each individual transfer. These registers could be used to acquire this information.",
+      "parentUuid": "b007b451_65a5e2bc",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_d76ade58",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "It would be better if the thread used by each channel could be specified in the device tree. This could then be used to tune performance as there is significant variance in the amount of bandwidth required by the different peripherals that use the MDC (also one of the threads may need to be dedicated to AXD).",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d53a5ac4_34c23e62",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "This does not exist in the TRM. These bits are reserved and should be \u00270\u0027",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_77be6a8e",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "The MDC_CMDS_PROCESSED_INT_ACTIVE bit (and the interrupt) only gets set after a change in CMDS_DONE, if CMDS_PROCESSED is not equal to CMDS_DONE.\n\nThis means there is a race condition (which has been observed previously) if more than one node has been completed before the irq handler clears this bit.\n\nTo avoid this, the handler needs to loop until CMDS_PROCESSED \u003d CMDS_DONE",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_77e78ac0",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "In the previous version, a specific channel could be selected, or a wildcard used to specify any free channel. In some architectures, DREQ lines are bound to specific channels. This may be the case again in a future SoC. It would be useful if this option is left in.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_9574463f",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-22T16:44:09Z",
+      "side": 1,
+      "message": "In the previous version, it was possible to select a bitmask of channels available for Linux to use. This allows other (non-linux) execution to use these channels. This will be required by the AXD code, and will likely be required for future SoCs. I think the correct way to do this is to give a bitstring in the device tree showing which channels are available for use by Linux.",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

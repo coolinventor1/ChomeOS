@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "d53a5ac4_77068811",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2014-10-22T22:53:26Z",
+      "side": 1,
+      "message": "The MDC block is also present in an existing IMG SoC, but that is based on a Meta CPU, not MIPS.  I am aware that there is some intent to offer some IMGworks internal IP for sale for customers to integrate into their own SoC\u0027s but I don\u0027t know if that will extend to the MDC or not.  If it is, then they may want to use upstreamed drivers in non IMG products.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_b45d2070",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -370,6 +387,23 @@
     },
     {
       "key": {
+        "uuid": "d53a5ac4_1715fc31",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2014-10-22T22:53:26Z",
+      "side": 1,
+      "message": "There are some instances where it is beneficial to make sure that the distribution of dma channels amongst threads is not random - if that shouldn\u0027t be in the device tree (which I agree with), what other options are there to achieve that?",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53a5ac4_34c23e62",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -486,6 +520,23 @@
       "side": 1,
       "message": "Again, it\u0027s a bit questionable if this belongs in the DT - it\u0027s a contract between Linux and the AXD code.  How does the AXD code pick which channels to use?",
       "parentUuid": "f5359ed2_9574463f",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_98391dc7",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2014-10-22T22:53:26Z",
+      "side": 1,
+      "message": "Damien, we could  just reduce the number of MDC channels specified in the device tree, and then configure AXD to have those additional channels by passing the base address of the first non Linux channel (since there are no common MDC registers that should work).",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

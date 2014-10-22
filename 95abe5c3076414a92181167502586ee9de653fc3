@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "354c968a_4402aee3",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-22T01:59:25Z",
+      "side": 1,
+      "message": "...\n\nOh. if (!primary_hcd) means this is the primary HCD, and if (primary_hcd) means this is the secondary HCD. Of course. ;)",
+      "range": {
+        "startLine": 2475,
+        "startChar": 6,
+        "endLine": 2475,
+        "endChar": 17
+      },
+      "revId": "95abe5c3076414a92181167502586ee9de653fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354c968a_44750e6f",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-22T01:59:25Z",
+      "side": 1,
+      "message": "Is this why you\u0027re doing dark_resume_init() on the HCD? I don\u0027t think we should do that, especially not just for one HCD and not the other (also, HCDs don\u0027t end up under /sys/bus/usb which might confuse powerd when trying to find them).\n\nWhy can\u0027t you just do dev_dark_resume_active(hcd-\u003eself.root_hub) and use the same setting we\u0027ve always been using?",
+      "revId": "95abe5c3076414a92181167502586ee9de653fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354c968a_a7d1640c",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-22T01:59:25Z",
+      "side": 1,
+      "message": "And while we\u0027re at it... what exactly is this trying to do anyway? Isn\u0027t dark_resume_active() already true on the first suspend (from normal usage) if we intend to dark_resume from that? So then the controller would never really suspend? That sounds like a bad idea.\n\nIf you want to block this when the resume hasn\u0027t happened, I guess you would need some extra flag to tell you that this is a suspend from a dark-resume state and that the device wasn\u0027t actually resumed. I don\u0027t think we keep track of that information anywhere right now.",
+      "revId": "95abe5c3076414a92181167502586ee9de653fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

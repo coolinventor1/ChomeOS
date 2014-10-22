@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "950f0224_d1eb040b",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T23:51:11Z",
+      "side": 1,
+      "message": "In that case, I think it\u0027s best to leave the MACH_PISTACHIO dependency.  Other platforms can be OR\u0027ed in or whatever later.",
+      "parentUuid": "d53a5ac4_77068811",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_b45d2070",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -404,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "150232f8_c98b6026",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T23:51:11Z",
+      "side": 1,
+      "message": "That\u0027s a good question... We could stuff it in struct dma_slave_config, but even if that were acceptable (which it may not be since this doesn\u0027t seem like a generic thing), there\u0027s still the issue of slave devices having to pick which thread they\u0027ll use.  I\u0027m assuming this varies from application to application, so a per-SoC mapping table isn\u0027t a viable option.\n\nLooking around at the other DT-based DMA drivers, it looks like both the ste-dma40 and fsl-imx-sdma allow priority to be specified in the DT.  I\u0027d say thread assignment is pretty similar to priority assignment, so perhaps there\u0027s precedent for putting something like this in the DT.\n\nPutting this in the DT might be the way to go for now.  We can revisit it if we get yelled at while trying to push the binding upstream :).",
+      "parentUuid": "d53a5ac4_1715fc31",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53a5ac4_34c23e62",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -537,6 +573,24 @@
       "writtenOn": "2014-10-22T22:53:26Z",
       "side": 1,
       "message": "Damien, we could  just reduce the number of MDC channels specified in the device tree, and then configure AXD to have those additional channels by passing the base address of the first non Linux channel (since there are no common MDC registers that should work).",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75244ea4_2a440773",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-22T23:51:11Z",
+      "side": 1,
+      "message": "Yes, we can override the number of supported channels with the \"dma-channels\" property in the device-tree.",
+      "parentUuid": "f5359ed2_98391dc7",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

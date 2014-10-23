@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_21e7686f",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T17:15:39Z",
+      "side": 1,
+      "message": "Indeed, we are doing the same thing for other peripherals. For instance, in the pwm driver we are using a similar property and then the driver registers just the available ones, so there\u0027s a sort of mapping between the pwm channels exposed by Linux, and the hardware ones.",
+      "parentUuid": "9592a210_65a26291",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_c75ce0f1",
         "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
         "patchSetId": 1

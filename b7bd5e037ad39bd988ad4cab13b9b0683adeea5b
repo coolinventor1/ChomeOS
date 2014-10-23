@@ -195,6 +195,23 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_9b847731",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T13:08:10Z",
+      "side": 1,
+      "message": "The transfer size is actually a 24-bit value, in the lsbs of this register (and the same for the value stored in the descriptors). This means the max transfer size for a single transfer is 16MB. The code for all types of transations needs to take this into account and break the transaction down where necessary so that a single transfer is never larger than 16MB.",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77530a32",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1

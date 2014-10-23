@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "b58de6f4_e96ded72",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T17:57:56Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "f5359ed2_9b847731",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77530a32",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -593,6 +611,24 @@
       "side": 1,
       "message": "Yes. Also there is another issue for the per-node interrupts, the interrupt actually occurs when the node is loaded, not when it completes (there is then an additional interrupt when the end of a list is reached for non-cyclic transfers). So, the software essentially needs to ignore the first interrupt for each list as this represents the first node being loaded, not completed.",
       "parentUuid": "75244ea4_9c292df5",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f583dec2_02957f48",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T17:57:56Z",
+      "side": 1,
+      "message": "So when does CMDS_DONE get incremented?  Will it still have incremented on that first interrupt, even though a command hasn\u0027t actually completed?  If so, then does CMDS_DONE increment N + 1 times for a list of length N?",
+      "parentUuid": "7597ee02_7e0bd115",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

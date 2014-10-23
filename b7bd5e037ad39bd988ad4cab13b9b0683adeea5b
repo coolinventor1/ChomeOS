@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_fea8419a",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T10:34:51Z",
+      "side": 1,
+      "message": "Yes, and it will probably continue like this for SoCs where the DREQs are routable (a NULL option could exist for SoCs where the DREQs are not routable). The number of bits for each dreq routing field changes on each SoC, so this should be in the DT also.",
+      "parentUuid": "354c968a_5ec955e3",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_37f112fb",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -159,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_5ea135b1",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T10:34:51Z",
+      "side": 1,
+      "message": "It must have been another issue. I have confirmed that these bits are not used by the RTL.",
+      "parentUuid": "1549527c_09528d2a",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77530a32",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "There\u0027s no DMA_SLAVE_BUSWIDTH_16_BYTES.  A separate patch would have to add this first.",
       "parentUuid": "351e565a_77530a32",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_f89b8902",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T10:34:51Z",
+      "side": 1,
+      "message": "ok. This width is not used in danube so this could be added at a later date.",
+      "parentUuid": "354c968a_de81c58a",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -240,6 +294,24 @@
       "side": 1,
       "message": "Does the multiplier depend on if the transfer is aligned, as the MDC TRM implies (section 7.2.2)?",
       "parentUuid": "f5359ed2_f5427236",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_7aa8911d",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T10:34:51Z",
+      "side": 1,
+      "message": "yes, this is an additional component after all the other SoC variables have been taken into account. If the data is not aligned to the width being used for the transfer, the multiplier must be reduced by one.",
+      "parentUuid": "150232f8_7abd30de",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -486,6 +558,24 @@
       "side": 1,
       "message": "Ok, I see.  What happens when CMDS_DONE overflows, does it just wrap?",
       "parentUuid": "351e565a_77be6a8e",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7597ee02_7e0bd115",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T10:34:51Z",
+      "side": 1,
+      "message": "Yes. Also there is another issue for the per-node interrupts, the interrupt actually occurs when the node is loaded, not when it completes (there is then an additional interrupt when the end of a list is reached for non-cyclic transfers). So, the software essentially needs to ignore the first interrupt for each list as this represents the first node being loaded, not completed.",
+      "parentUuid": "75244ea4_9c292df5",
       "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

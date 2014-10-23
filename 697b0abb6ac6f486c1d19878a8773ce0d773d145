@@ -212,6 +212,23 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_26156e32",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T18:04:54Z",
+      "side": 1,
+      "message": "Hm... this ret is wrong here. I\u0027ll fix it in v2.",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_877948bc",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "351e565a_fdc7fb4d",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:07:59Z",
+      "side": 1,
+      "message": "If I understand correctly, the ADC channels are shared between the MIPS core and the RPU Meta core. Therefore, this channel map allows to specify the channels that are available for Linux.\n\nMaybe you have a better idea to model this?",
+      "parentUuid": "d038a85e_e7d4b601",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_c75ce0f1",
         "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-10T20:00:14Z",
       "side": 1,
       "message": "Is this supplied by an external regulator?  If so, then that regulator should be specified in the DT.",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_7bd43301",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:07:59Z",
+      "side": 1,
+      "message": "It is supplied by a fixed 1.8 V supply. Do you think we need to put a fixed-voltage regulator in the DT?",
+      "parentUuid": "30fca4c4_c75ce0f1",
       "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_5bd96f35",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:07:59Z",
+      "side": 1,
+      "message": "Hm, I think it\u0027s fixed to 8.",
+      "parentUuid": "d038a85e_879b6a4c",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_449a2e02",
         "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-10T18:26:34Z",
       "side": 1,
       "message": "In the TRM I see two ADC-related clocks: auxadcclkinternal and auxadcclkout.  I\u0027m assuming one is for the ADC logic and one is for the APB interface?  Either way, they should both be listed here.\n\nPlease also add a clock-names property here.",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_fbc7034e",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:07:59Z",
+      "side": 1,
+      "message": "As per the clock diagram, I think AUX ADCC CLK OUT is the only one that matters. The other one -auxadccclkinternal- is just one of its parents in the hierarchy, and I don\u0027t see any reason to expose it in the DT.",
+      "parentUuid": "30fca4c4_449a2e02",
       "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

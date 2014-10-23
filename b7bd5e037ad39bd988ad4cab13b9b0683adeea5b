@@ -635,6 +635,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_6149f0ac",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-10-23T18:18:32Z",
+      "side": 1,
+      "message": "Yes it will increment when the first node is loaded (before the first transfer), producing N+1 increments in total.",
+      "parentUuid": "f583dec2_02957f48",
+      "revId": "b7bd5e037ad39bd988ad4cab13b9b0683adeea5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_77e78ac0",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 1

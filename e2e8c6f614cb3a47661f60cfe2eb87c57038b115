@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a1f65e_bf8b9326",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T21:43:32Z",
+      "side": 1,
+      "message": "Commits which aren\u0027t upstream or haven\u0027t been posted upstream should be prefixed with \"CHROMIUM\".",
+      "revId": "e2e8c6f614cb3a47661f60cfe2eb87c57038b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35a1f65e_3fa0e3aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T21:43:32Z",
+      "side": 1,
+      "message": "Probably should add your S-o-B here.",
+      "revId": "e2e8c6f614cb3a47661f60cfe2eb87c57038b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9592a210_594863a6",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T21:43:32Z",
+      "side": 1,
+      "message": "nit: extra tab after #define",
+      "revId": "e2e8c6f614cb3a47661f60cfe2eb87c57038b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9592a210_f93cd709",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T21:43:32Z",
+      "side": 1,
+      "message": "nit: extra tab after \u0026",
+      "revId": "e2e8c6f614cb3a47661f60cfe2eb87c57038b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

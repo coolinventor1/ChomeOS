@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_fb94a34e",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "30fca4c4_448b4e7b",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_87c7086f",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-10T18:54:33Z",
       "side": 1,
       "message": "hmm... I don\u0027t see where this is happening.",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_3d29f377",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "I\u0027ll remove these comments, as they are clearly misleading.",
+      "parentUuid": "30fca4c4_87c7086f",
       "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_81219ccb",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "10f960d6_868eecba",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_2704d436",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-10T18:54:33Z",
       "side": 1,
       "message": "nit: you could make these unsigned longs and avoid the casts everywhere",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_1d2e3780",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fca4c4_2704d436",
       "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7597ee02_e10f404d",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Ah, you are right. The lock should be held from before the power-up to after the power-down.",
+      "parentUuid": "d038a85e_e71d96d5",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f960d6_c694e4d0",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2014-10-10T18:54:33Z",
       "side": 1,
       "message": "nit: unnecessary tab",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_3b10eb41",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f960d6_c694e4d0",
       "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "351e565a_fd425b36",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fca4c4_877948bc",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f960d6_a61688ec",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_1b152732",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f960d6_a61688ec",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_c7faa0d8",
         "filename": "drivers/iio/adc/cc_10001_adc.c",
         "patchSetId": 1
@@ -149,6 +293,24 @@
       "writtenOn": "2014-10-10T18:54:33Z",
       "side": 1,
       "message": "need to disable adc_clk on failure (and removal)",
+      "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7597ee02_212688e2",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-23T15:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fca4c4_c7faa0d8",
       "revId": "697b0abb6ac6f486c1d19878a8773ce0d773d145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

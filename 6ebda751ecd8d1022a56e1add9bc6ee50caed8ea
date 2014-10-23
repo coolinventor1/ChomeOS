@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9592a210_65a26291",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T16:02:09Z",
+      "side": 1,
+      "message": "No, I don\u0027t really have a better idea of what to do here... it seems like we\u0027re going to have this issue for multiple peripherals.\n\nPerhaps change the name to something like \"available-adc-channels\"?",
+      "parentUuid": "351e565a_fdc7fb4d",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_c75ce0f1",
         "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "It is supplied by a fixed 1.8 V supply. Do you think we need to put a fixed-voltage regulator in the DT?",
       "parentUuid": "30fca4c4_c75ce0f1",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f583dec2_ac584c4b",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T16:02:09Z",
+      "side": 1,
+      "message": "Yes, I think there should be a \"vref-supply\" regulator.",
+      "parentUuid": "f5359ed2_7bd43301",
       "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "9592a210_850206e1",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T16:02:09Z",
+      "side": 1,
+      "message": "Ok, then I don\u0027t think we need to specify it here.",
+      "parentUuid": "f5359ed2_5bd96f35",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fca4c4_449a2e02",
         "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
         "patchSetId": 1
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "As per the clock diagram, I think AUX ADCC CLK OUT is the only one that matters. The other one -auxadccclkinternal- is just one of its parents in the hierarchy, and I don\u0027t see any reason to expose it in the DT.",
       "parentUuid": "30fca4c4_449a2e02",
+      "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f583dec2_8c530831",
+        "filename": "Documentation/devicetree/bindings/iio/adc/cc_10001_adc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-23T16:02:09Z",
+      "side": 1,
+      "message": "Yup, you\u0027re right.",
+      "parentUuid": "f5359ed2_fbc7034e",
       "revId": "6ebda751ecd8d1022a56e1add9bc6ee50caed8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

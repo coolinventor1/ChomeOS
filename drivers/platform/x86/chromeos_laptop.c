@@ -112,6 +112,12 @@ static struct i2c_board_info atmel_224s_tp_device = {
 	.flags		= I2C_CLIENT_WAKE,
 };
 
+static struct i2c_board_info atmel_224t_tp_device = {
+	I2C_BOARD_INFO("atmel_mxt_tp", ATMEL_TS_I2C_ADDR),
+	.platform_data = NULL,
+	.flags		= I2C_CLIENT_WAKE,
+};
+
 static struct i2c_board_info atmel_1664s_device = {
 	I2C_BOARD_INFO("atmel_mxt_ts", ATMEL_TS_I2C_ADDR),
 	.platform_data = NULL,
@@ -352,6 +358,20 @@ static int setup_atmel_224s_tp(enum i2c_adapter_type type)
 	return (!tp) ? -EAGAIN : 0;
 }
 
+static int setup_atmel_224t_tp(enum i2c_adapter_type type)
+{
+	const unsigned short addr_list[] = { ATMEL_TP_I2C_BL_ADDR,
+					     ATMEL_TS_I2C_ADDR,
+					     I2C_CLIENT_END };
+	if (tp)
+		return 0;
+
+	/* add atmel mxt touchpad */
+	tp = add_probed_i2c_device("trackpad", type,
+				   &atmel_224t_tp_device, addr_list);
+	return (!tp) ? -EAGAIN : 0;
+}
+
 static int setup_elantech_tp(enum i2c_adapter_type type)
 {
 	if (tp)
@@ -564,9 +584,7 @@ static struct chromeos_laptop peppy = {
 		/* Light Sensor. */
 		{ .add = setup_isl29018_als, I2C_ADAPTER_I2C1 },
 		/* Touchpad. */
-		{ .add = setup_cyapa_tp, I2C_ADAPTER_I2C0 },
-		/* Elan Touchpad option. */
-		{ .add = setup_elantech_tp, I2C_ADAPTER_I2C0 },
+		{ .add = setup_atmel_224t_tp, I2C_ADAPTER_I2C0 },
 	},
 };
 

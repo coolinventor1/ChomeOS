@@ -1,0 +1,28 @@
+* Imagination Technologies Ltd. Hash Accelerator
+
+The hash accelerator provides hardware hashing acceleration for
+SHA1, SHA224, SHA256 and MD5 hashes
+
+Required properties:
+
+- compatible : "img,img-hash"
+- reg : Offset and length of the register set for the module.
+- interrupts : The designated IRQ line for the hashing module.
+- dmas : DMA specifier as per Documentation/devicetree/bindings/dma/dma.txt
+- dma-names : Should be "tx"
+- bus-addr : The bus address for the input data for hashing block
+- clocks : Clock specifier;
+- clock-names : "hash_clk";
+
+Example:
+
+	hash: hash@18149600 {
+	compatible = "img,img-hash";
+	reg = <0x18149600 0x100>;
+	interrupts = <59 4 2>;
+	dmas = <&dma 8 0xffffffff>;
+	dma-names = "tx";
+	bus-addr = <0x18101100>;
+	clocks = <&osc>;
+	clock-names = "hash_clk";
+	};

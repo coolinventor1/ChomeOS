@@ -206,6 +206,19 @@ config CRYPTO_DEV_HIFN_795X_RNG
 
 source drivers/crypto/caam/Kconfig
 
+config CRYPTO_DEV_IMGTEC_HASH
+	tristate "Imagination Technologies hardware accelerator"
+	select CRYPTO_ALG_API
+	select CRYPTO_MD5
+	select CRYPTO_SHA1
+	select CRYPTO_SHA224
+	select CRYPTO_SHA256
+	select CRYPTO_HASH
+	help
+	  This driver interfaces with the Imagination Technologies
+	  hardware accelerator. Supporting MD5/SHA1/SHA224/SHA256
+	  hashing algorithms.
+
 config CRYPTO_DEV_TALITOS
 	tristate "Talitos Freescale Security Engine (SEC)"
 	select CRYPTO_ALGAPI

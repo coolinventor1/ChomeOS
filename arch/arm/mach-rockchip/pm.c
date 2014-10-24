@@ -29,6 +29,7 @@
 #include <asm/suspend.h>
 
 #include "pm.h"
+#include "embedded/rockchip_resume.h"
 
 /* The function selction of low power mode */
 /* arm is off and logic is in normal sleep mode */
@@ -54,6 +55,20 @@ static struct regmap *sgrf_regmap;
 static u32 rk3288_pmu_pwr_mode_con;
 static u32 rk3288_sgrf_soc_con0;
 
+static inline void rk3288_copy_data_to_sram(void)
+{
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end;
+
+	u32 size = &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end -
+		   &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
+
+	/* move resume code and data to PMU sram */
+	memcpy(rk3288_bootram_base,
+	       &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start,
+	       size);
+}
+
 static inline u32 rk3288_l2_config(void)
 {
 	u32 l2ctlr;
@@ -64,15 +79,20 @@ static inline u32 rk3288_l2_config(void)
 
 static void rk3288_config_bootdata(void)
 {
-	rkpm_bootdata_cpusp = rk3288_bootram_phy + (SZ_4K - 8);
-	rkpm_bootdata_cpu_code = virt_to_phys(cpu_resume);
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
 
-	rkpm_bootdata_l2ctlr_f  = 1;
-	rkpm_bootdata_l2ctlr = rk3288_l2_config();
+	params->cpu_resume = (cpu_resume_t) virt_to_phys(cpu_resume);
+
+	params->l2ctlr_f = 1;
+	params->l2ctlr = rk3288_l2_config();
 }
 
 static void rk3288_slp_mode_set(int level)
 {
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
+
 	u32 mode_set, mode_set1;
 
 	regmap_read(sgrf_regmap, RK3288_SGRF_SOC_CON0, &rk3288_sgrf_soc_con0);
@@ -86,7 +106,7 @@ static void rk3288_slp_mode_set(int level)
 
 	/* booting address of resuming system is from this register value */
 	regmap_write(sgrf_regmap, RK3288_SGRF_FAST_BOOT_ADDR,
-		     rk3288_bootram_phy);
+		     (u32)params->resume_loc);
 
 	regmap_write(pmu_regmap, RK3288_PMU_WAKEUP_CFG1,
 		     PMU_ARMINT_WAKEUP_EN);
@@ -194,10 +214,7 @@ static int rk3288_suspend_iomap(void)
 
 	rk3288_bootram_phy = res.start;
 
-	/* copy resume code and data to bootsram */
-	memcpy(rk3288_bootram_base, rockchip_slp_cpu_resume,
-	       rk3288_bootram_sz);
-
+	rk3288_copy_data_to_sram();
 	rk3288_config_bootdata();
 
 	return 0;

@@ -28,14 +28,13 @@
 #include <asm/suspend.h>
 
 #include "pm.h"
+#include "embedded/rockchip_resume.h"
 
 struct rockchip_pm_device_id {
 	const char *compatible;
 	const struct platform_suspend_ops *ops;
 	int (*init)(void);
 };
-
-static char bootram_save_data[SZ_4K];
 
 static void __iomem *rk3288_bootram_base;
 static phys_addr_t rk3288_bootram_phy;
@@ -45,17 +44,16 @@ static struct regmap *sgrf_regmap;
 
 static inline void rk3288_copy_data_to_sram(void)
 {
-	/* save boot sram data in ddr mem */
-	memcpy(bootram_save_data, rk3288_bootram_base, rk3288_bootram_sz);
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end;
 
-	/* move resume code and data to bootsram */
-	memcpy(rk3288_bootram_base, rockchip_slp_cpu_resume,
-	       rk3288_bootram_sz);
-}
+	u32 size = &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end -
+		   &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
 
-static inline void rk3288_restore_original_sram(void)
-{
-	memcpy(rk3288_bootram_base, bootram_save_data,  rk3288_bootram_sz);
+	/* move resume code and data to PMU sram */
+	memcpy(rk3288_bootram_base,
+	       &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start,
+	       size);
 }
 
 static inline u32 rk3288_l2_config(void)
@@ -68,25 +66,15 @@ static inline u32 rk3288_l2_config(void)
 
 static void rk3288_fill_in_bootram(u32 level)
 {
-	rkpm_bootdata_cpusp = rk3288_bootram_phy + (SZ_4K - 8);
-	rkpm_bootdata_cpu_code = virt_to_phys(cpu_resume);
-
-	rkpm_bootdata_l2ctlr_f  = 1;
-	rkpm_bootdata_l2ctlr = rk3288_l2_config();
-
-	if (level == ROCKCHIP_ARM_OFF_LOGIC_DEEP) {
-		/*
-		* In this mode the SDRAM power domain will be off,
-		* so it need to be resumed,
-		* but now the sdram resume code is not ready.
-		* i have to set "rkpm_bootdata_ddr_code" 0.
-		*/
-		rkpm_bootdata_ddr_code = 0;
-	} else {
-		rkpm_bootdata_ddr_code = 0;
-	}
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
 
 	rk3288_copy_data_to_sram();
+
+	params->cpu_resume = (cpu_resume_t) virt_to_phys(cpu_resume);
+
+	params->l2ctlr_f = 1;
+	params->l2ctlr = rk3288_l2_config();
 }
 
 static u32 rk3288_pmu_pwr_mode_con;
@@ -94,6 +82,9 @@ static u32 rk3288_sgrf_soc_con0;
 
 static void rk3288_slp_mode_set(int level)
 {
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
+
 	u32 mode_set, mode_set1;
 
 	regmap_read(sgrf_regmap, RK3288_SGRF_SOC_CON0, &rk3288_sgrf_soc_con0);
@@ -107,7 +98,7 @@ static void rk3288_slp_mode_set(int level)
 
 	/* booting address of resuming system is from this register value */
 	regmap_write(sgrf_regmap, RK3288_SGRF_FAST_BOOT_ADDR,
-		     rk3288_bootram_phy);
+		     (u32)params->resume_loc);
 
 	regmap_write(pmu_regmap, RK3288_PMU_WAKEUP_CFG1,
 		     PMU_ARMINT_WAKEUP_EN);
@@ -169,8 +160,6 @@ static void rk3288_save_settings(u32 level)
 static void rk3288_restore_settings(void)
 {
 	rk3288_slp_mode_set_resume();
-
-	rk3288_restore_original_sram();
 }
 
 static int rockchip_lpmode_enter(unsigned long arg)

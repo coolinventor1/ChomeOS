@@ -28,6 +28,7 @@
 #include <asm/suspend.h>
 
 #include "pm.h"
+#include "embedded/rockchip_resume.h"
 
 struct rockchip_pm_device_id {
 	const char *compatible;
@@ -41,6 +42,20 @@ static phys_addr_t rk3288_bootram_phy;
 static struct regmap *pmu_regmap;
 static struct regmap *sgrf_regmap;
 
+static inline void rk3288_copy_data_to_sram(void)
+{
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
+	extern char _binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end;
+
+	u32 size = &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end -
+		   &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
+
+	/* move resume code and data to PMU sram */
+	memcpy(rk3288_bootram_base,
+	       &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start,
+	       size);
+}
+
 static inline u32 rk3288_l2_config(void)
 {
 	u32 l2ctlr;
@@ -51,13 +66,15 @@ static inline u32 rk3288_l2_config(void)
 
 static void rk3288_fill_in_bootram(u32 level)
 {
-	rkpm_bootdata_cpusp = rk3288_bootram_phy + (SZ_4K - 8);
-	rkpm_bootdata_cpu_code = virt_to_phys(cpu_resume);
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
 
-	rkpm_bootdata_l2ctlr_f  = 1;
-	rkpm_bootdata_l2ctlr = rk3288_l2_config();
+	rk3288_copy_data_to_sram();
 
-	rkpm_bootdata_ddr_code = 0;
+	params->cpu_resume = (cpu_resume_t) virt_to_phys(cpu_resume);
+
+	params->l2ctlr_f = 1;
+	params->l2ctlr = rk3288_l2_config();
 }
 
 static u32 rk3288_pmu_pwr_mode_con;
@@ -65,6 +82,9 @@ static u32 rk3288_sgrf_soc_con0;
 
 static void rk3288_slp_mode_set(int level)
 {
+	struct rockchip_resume_params *params =
+		(struct rockchip_resume_params *)rk3288_bootram_base;
+
 	u32 mode_set, mode_set1;
 
 	regmap_read(sgrf_regmap, RK3288_SGRF_SOC_CON0, &rk3288_sgrf_soc_con0);
@@ -78,7 +98,7 @@ static void rk3288_slp_mode_set(int level)
 
 	/* booting address of resuming system is from this register value */
 	regmap_write(sgrf_regmap, RK3288_SGRF_FAST_BOOT_ADDR,
-		     rk3288_bootram_phy);
+		     (u32)params->resume_loc);
 
 	regmap_write(pmu_regmap, RK3288_PMU_WAKEUP_CFG1,
 		     PMU_ARMINT_WAKEUP_EN);

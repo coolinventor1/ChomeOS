@@ -111,7 +111,7 @@
 		};
 
 		hdmi@54280000 {
-			compatible = "nvidia,tegra114-hdmi";
+			compatible = "nvidia,tegra124-hdmi";
 			reg = <0x0 0x54280000 0x0 0x00040000>;
 			interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&tegra_car TEGRA124_CLK_HDMI>,

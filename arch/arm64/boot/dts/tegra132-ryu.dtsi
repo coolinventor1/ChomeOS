@@ -156,6 +156,14 @@
 	i2c@7000c700 {
 		status = "okay";
 		clock-frequency = <400000>;
+
+		hdmi-bridge@50 {
+			compatible = "megachips,stdp25xx";
+			reg = <0x50>;
+			avdd12-supply = <&pp1200_dpbridge>;
+			avdd33-supply = <&pp3300_dpbridge>;
+			reset-gpios = <&gpio TEGRA_GPIO(K, 6) GPIO_ACTIVE_LOW>;
+		};
 	};
 
 	// I2C5 (I2C_PMU, PWR_I2C)
@@ -658,6 +666,25 @@
 			regulator-max-microvolt = <1800000>;
 			enable-active-high;
 			gpio = <&gpio TEGRA_GPIO(X, 0) GPIO_ACTIVE_HIGH>;
+		};
+
+		pp1200_dpbridge: fixed-regulator@7 {
+			compatible = "regulator-fixed";
+			reg = <7>;
+			regulator-name = "pp1200-dpbridge";
+			regulator-min-microvolt = <1200000>;
+			regulator-max-microvolt = <1200000>;
+			enable-active-high;
+			gpio = <&gpio TEGRA_GPIO(P, 0) GPIO_ACTIVE_HIGH>;
+		};
+
+		pp3300_dpbridge: fixed-regulator@8 {
+			compatible = "regulator-fixed";
+			reg = <8>;
+			regulator-name = "pp3300-dpbridge";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			enable-active-high;
 		};
 	};
 

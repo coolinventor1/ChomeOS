@@ -15,4 +15,18 @@
         model = "Google Pinky";
         compatible = "google,veyron-pinky-rev2", "google,veyron-pinky",
                      "google,veyron", "rockchip,rk3288";
+
+	dmc: dmc@ff610000 {
+		timings {
+			rockchip,odt-disable-frequency = <333000000>;
+			rockchip,dll-disable-frequency = <333000000>;
+			rockchip,sr_enable_freq = <333000000>;
+			rockchip,pd_enable_freq = <666000000>;
+			rockchip,auto-self-refresh-cnt = <0>;
+			rockchip,auto-power-down-cnt = <64>;
+			rockchip,ddr-speed-bin = <21>;
+			rockchip,trcd = <10>;
+			rockchip,trp = <10>;
+		};
+	};
 };

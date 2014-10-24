@@ -995,13 +995,13 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	struct rk3288_vpu_buf *vpu_buf;
 	int ret = 0;
 
-	/*vpu_debug_enter(); */
+	vpu_debug_enter();
 
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		struct vpu_work_decode dec_in;
 		struct rk3288_vpu_buf *dst_buf;
 
-		uint8_t *in_buf = vb2_plane_vaddr(dst_buf->b, 0);
+		uint8_t *in_buf = NULL;
 		struct vpu_api_store_param store_param;
 		struct rk_vpu_addr_pair strm_addr;
 		struct vpu_api_gen_regs gen_regs;
@@ -1033,7 +1033,8 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		strm_addr.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
 #else
 		{
-			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
+			struct sg_table *sgtbl = NULL;
+			sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
 			strm_addr.phy_addr = (u32)sg_dma_address(sgtbl->sgl);
 		}
 #endif

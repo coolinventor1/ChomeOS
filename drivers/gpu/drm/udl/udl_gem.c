@@ -77,6 +77,9 @@ int udl_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 	vma->vm_flags &= ~VM_PFNMAP;
 	vma->vm_flags |= VM_MIXEDMAP;
 
+	/* mark cacheable because it is accessed only between CPUs */
+	vma->vm_page_prot = vm_get_page_prot(vma->vm_flags);
+
 	return ret;
 }
 

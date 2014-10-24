@@ -28,6 +28,15 @@ menuconfig PWM
 
 if PWM
 
+config IMG_PWM
+	tristate "Imagination Technologies PWM driver"
+	help
+	  Generic PWM framework driver for Imagination Technologies
+	  PWM block which supports 4 channels.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called img-pwm
+
 config PWM_SYSFS
 	bool
 	default y if SYSFS

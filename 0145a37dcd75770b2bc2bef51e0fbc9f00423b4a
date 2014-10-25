@@ -48,6 +48,42 @@
     },
     {
       "key": {
+        "uuid": "7580cec4_60dd5b70",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "I like 0x1000 if it\u0027s all the same.  Matches what should be in the DTS.",
+      "parentUuid": "7580cec4_7dce68c0",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_65590eff",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Wherever I copied it from had the leading dot, but you\u0027re right.  Done.",
+      "parentUuid": "95e0e2b0_d253e263",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95e0e2b0_15f714a1",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
         "patchSetId": 1
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "95e0e2b0_18c8a92e",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e0e2b0_15f714a1",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5d6dada_ba5ab573",
         "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2014-10-25T02:11:29Z",
       "side": 1,
       "message": "nit: why not reorder this so you can avoid the prototype?",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_45588af8",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Because rockchip_resume references rockchip_resume_params and rockchip_resume_params references rockchip_resume.",
+      "parentUuid": "d5d6dada_ba5ab573",
       "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "d5d6dada_e54c1e3c",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7580cec4_dd8bfc25",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7580cec4_5da04cab",
         "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
         "patchSetId": 1
@@ -116,6 +206,23 @@
       "writtenOn": "2014-10-25T02:11:29Z",
       "side": 1,
       "message": "nit: use safe_svcmode_maskall from \u003casm/assembler.h\u003e?",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_054a821d",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Ah, this should be \"rockchip_resume_t\"",
       "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -139,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "95e0e2b0_b8d87dfd",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "Hard to know.  Certainly the SDRAM code needs to be an embedded blob, but there could be reasons to allow a level of indirection here.  I was following the lead of the existing assembly code.\n\nMostly these reasons are around avoiding duplication in these blobs, but maybe the code is small enough it doesn\u0027t matter.  You could imagine having the \"generic\" rockchip blob compiled and also the \"rk3288 DDR3\" blob compiled.  If at runtime you see you\u0027re on rk3288 with DDR3 (vs. LPDDR vs. rk3188) you could pick the right DRAM blob and copy it in too.  Then put in the address.\n\nLet\u0027s defer until we see the SDRAM code?",
+      "parentUuid": "d5d6dada_45f64af4",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95e0e2b0_35b1f8d9",
         "filename": "arch/arm/mach-rockchip/pm.c",
         "patchSetId": 1
@@ -150,6 +275,24 @@
       "writtenOn": "2014-10-25T02:11:29Z",
       "side": 1,
       "message": "nit: Is there a specific reason you pass the stack pointer in from the outside? I would\u0027ve thought it simpler to just define the stack as another region in the linker script.",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e0e2b0_38e6cdc1",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-25T21:25:43Z",
+      "side": 1,
+      "message": "It\u0027s a good idea.  Then we can set a size for it and the linker will help confirm that there\u0027s enough space for it.",
+      "parentUuid": "95e0e2b0_35b1f8d9",
       "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

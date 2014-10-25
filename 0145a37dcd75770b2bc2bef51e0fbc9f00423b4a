@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7580cec4_7dce68c0",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: you can also just write \u00274K\u0027 if you want.",
+      "range": {
+        "startLine": 1,
+        "startChar": 47,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e0e2b0_d253e263",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: .pmu_sram for clarity? (Also, I think this is not a section, does it make sense to use a .leading_dot? Examples in the manual don\u0027t do that.)",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e0e2b0_15f714a1",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: I don\u0027t quite understand this sentence, did you intend to write \"finds\"?",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_ba5ab573",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: why not reorder this so you can avoid the prototype?",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_dd8bfc25",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: not just 32-bit wide, also aligned (and it\u0027s only a problem for write accesses in my experience, reads seem to be fine)",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_5da04cab",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: use safe_svcmode_maskall from \u003casm/assembler.h\u003e?",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_45f64af4",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "Is this really going to be a function pointer from the outside? I would assume it\u0027s another file/function linked into and called directly from the resume blob (but we can defer that decision to when we actually get to see it).",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e0e2b0_35b1f8d9",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-10-25T02:11:29Z",
+      "side": 1,
+      "message": "nit: Is there a specific reason you pass the stack pointer in from the outside? I would\u0027ve thought it simpler to just define the stack as another region in the linker script.",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

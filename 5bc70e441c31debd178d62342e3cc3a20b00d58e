@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351e565a_8e068f0e",
+        "filename": "Documentation/devicetree/bindings/video/dw_hdmi-rockchip.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-26T17:26:00Z",
+      "side": 1,
+      "message": "maybe this should contain a sentence about the expected ordering [vopb as 0, vopl as 1], as you set the hdmi-input in the grf according to this",
+      "revId": "5bc70e441c31debd178d62342e3cc3a20b00d58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351e565a_ae8b8b26",
+        "filename": "Documentation/devicetree/bindings/video/dw_hdmi-rockchip.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-26T17:26:00Z",
+      "side": 1,
+      "message": "indentation with tabs please - also for the rest of the example",
+      "revId": "5bc70e441c31debd178d62342e3cc3a20b00d58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15ccf252_ebde316b",
+        "filename": "Documentation/devicetree/bindings/video/dw_hdmi-rockchip.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-26T17:26:00Z",
+      "side": 1,
+      "message": "\"gpr\" is imx specific, please use our common \"rockchip,grf \u003d \u003c\u0026grf\u003e\" and if necessary split the dt parsing code",
+      "revId": "5bc70e441c31debd178d62342e3cc3a20b00d58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5359ed2_4c8bf3ac",
+        "filename": "Documentation/devicetree/bindings/video/dw_hdmi-rockchip.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-26T17:26:00Z",
+      "side": 1,
+      "message": "I guess these clock names are imx-specific too. As you will need more dt-magic for the grf reference anyway you could also define appropriate rockchip-specific clock names here.",
+      "revId": "5bc70e441c31debd178d62342e3cc3a20b00d58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

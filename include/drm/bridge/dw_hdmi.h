@@ -21,7 +21,7 @@ enum {
 	RES_MAX,
 };
 
-enum imx_hdmi_devtype {
+enum dw_hdmi_devtype {
 	IMX6Q_HDMI,
 	IMX6DL_HDMI,
 };
@@ -62,15 +62,15 @@ struct hdmi_data_info {
 };
 
 
-struct imx_hdmi {
+struct dw_hdmi {
 	struct drm_connector connector;
 	struct drm_encoder encoder;
 
-	enum imx_hdmi_devtype dev_type;
+	enum dw_hdmi_devtype dev_type;
 	struct device *dev;
 
 	struct hdmi_data_info hdmi_data;
-	const struct imx_hdmi_plat_data *plat_data;
+	const struct dw_hdmi_plat_data *plat_data;
 	void *priv;
 
 	int vic;
@@ -87,14 +87,14 @@ struct imx_hdmi {
 	unsigned int sample_rate;
 	int ratio;
 
-	void (*write)(struct imx_hdmi *hdmi, u32 val, int offset);
-	u32 (*read)(struct imx_hdmi *hdmi, int offset);
-	void (*mod)(struct imx_hdmi *hdmi, u32 data, u32 mask, unsigned reg);
-	void (*mask_write)(struct imx_hdmi *hdmi, u32 data, unsigned int reg,
+	void (*write)(struct dw_hdmi *hdmi, u32 val, int offset);
+	u32 (*read)(struct dw_hdmi *hdmi, int offset);
+	void (*mod)(struct dw_hdmi *hdmi, u32 data, u32 mask, unsigned reg);
+	void (*mask_write)(struct dw_hdmi *hdmi, u32 data, unsigned int reg,
 			      u32 shift, u32 mask);
 };
 
-struct imx_hdmi_plat_data {
+struct dw_hdmi_plat_data {
 	void * (*setup)(struct platform_device *pdev);
 	void (*exit)(void *priv);
 	void (*set_crtc_mux)(void *priv, struct drm_encoder *encoder);
@@ -104,11 +104,11 @@ struct imx_hdmi_plat_data {
 					   struct drm_display_mode *mode);
 	const struct mpll_config *mpll_cfg;
 	const struct curr_ctrl *cur_ctr;
-	enum imx_hdmi_devtype dev_type;
+	enum dw_hdmi_devtype dev_type;
 
 };
 
-int imx_hdmi_pltfm_register(struct platform_device *pdev,
-			    const struct imx_hdmi_plat_data *plat_data);
-int imx_hdmi_pltfm_unregister(struct platform_device *pdev);
+int dw_hdmi_pltfm_register(struct platform_device *pdev,
+			    const struct dw_hdmi_plat_data *plat_data);
+int dw_hdmi_pltfm_unregister(struct platform_device *pdev);
 #endif /* __IMX_HDMI_H__ */

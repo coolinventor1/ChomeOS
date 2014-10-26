@@ -292,6 +292,11 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 {
 	unsigned int clk_n, clk_cts;
 
+	if (hdmi->sample_rate == 0) {
+		dev_err(hdmi->dev, "sample_rate is invalid.\n");
+		return;
+	}
+
 	clk_n = hdmi_compute_n(hdmi->sample_rate, pixel_clk,
 			       hdmi->ratio);
 	clk_cts = hdmi_compute_cts(hdmi->sample_rate, pixel_clk,
@@ -620,11 +625,15 @@ static inline void hdmi_phy_test_dout(struct dw_hdmi *hdmi,
 
 static bool hdmi_phy_wait_i2c_done(struct dw_hdmi *hdmi, int msec)
 {
-	while ((hdmi->read(hdmi, HDMI_IH_I2CMPHY_STAT0) & 0x3) == 0) {
+	u32 val;
+
+	while (((val = hdmi->read(hdmi, HDMI_IH_I2CMPHY_STAT0)) & 0x3) == 0) {
 		if (msec-- == 0)
 			return false;
 		udelay(1000);
 	}
+	hdmi->write(hdmi, val, HDMI_IH_I2CMPHY_STAT0);
+
 	return true;
 }
 
@@ -639,7 +648,8 @@ static void __hdmi_phy_i2c_write(struct dw_hdmi *hdmi, unsigned short data,
 		HDMI_PHY_I2CM_DATAO_0_ADDR);
 	hdmi->write(hdmi, HDMI_PHY_I2CM_OPERATION_ADDR_WRITE,
 		HDMI_PHY_I2CM_OPERATION_ADDR);
-	hdmi_phy_wait_i2c_done(hdmi, 1000);
+	if (hdmi_phy_wait_i2c_done(hdmi, 1000) == false)
+		dev_err(hdmi->dev, "hdmi phy write failed\n");
 }
 
 static int hdmi_phy_i2c_write(struct dw_hdmi *hdmi, unsigned short data,
@@ -775,16 +785,19 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	hdmi_phy_i2c_write(hdmi, 0x01ad, 0x0E);  /* VLEVCTRL */
 	/* REMOVE CLK TERM */
 	hdmi_phy_i2c_write(hdmi, 0x8000, 0x05);  /* CKCALCTRL */
+	if (hdmi->dev_type != RK3288_HDMI) {
+		dw_hdmi_phy_enable_power(hdmi, 1);
 
-	dw_hdmi_phy_enable_power(hdmi, 1);
+		/* toggle TMDS enable */
+		dw_hdmi_phy_enable_tmds(hdmi, 0);
+		dw_hdmi_phy_enable_tmds(hdmi, 1);
 
-	/* toggle TMDS enable */
-	dw_hdmi_phy_enable_tmds(hdmi, 0);
-	dw_hdmi_phy_enable_tmds(hdmi, 1);
-
-	/* gen2 tx power on */
-	dw_hdmi_phy_gen2_txpwron(hdmi, 1);
-	dw_hdmi_phy_gen2_pddq(hdmi, 0);
+		/* gen2 tx power on */
+		dw_hdmi_phy_gen2_txpwron(hdmi, 1);
+		dw_hdmi_phy_gen2_pddq(hdmi, 0);
+	} else {
+		hdmi->write(hdmi, 0x6e, HDMI_PHY_CONF0);
+	}
 
 	/*Wait for PHY PLL lock */
 	msec = 5;
@@ -956,7 +969,7 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	vmode->minterlaced = !!(mode->flags & DRM_MODE_FLAG_INTERLACE);
 	vmode->mpixelclock = mode->clock * 1000;
 
-	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
+	dev_dbg(hdmi->dev, "final pixel_clk = %d\n", vmode->mpixelclock);
 
 	/* Set up HDMI_FC_INVIDCONF */
 	inv_val = (hdmi->hdmi_data.hdcp_enable ?
@@ -1072,6 +1085,77 @@ static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 static void hdmi_enable_audio_clk(struct dw_hdmi *hdmi)
 {
 	hdmi->mod(hdmi, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
+static void hdmi_disable_audio_clk(struct dw_hdmi *hdmi)
+{
+	hdmi->mod(hdmi, 0x08, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
+/* dw hdmi audio interface */
+static int __operate_dw_hdmi(struct dw_hdmi **hdmi,
+			      enum dw_hdmi_operate operate)
+{
+	static struct dw_hdmi *__dw_hdmi;
+
+	if ((operate == DW_HDMI_SET) && (*hdmi != NULL))
+		__dw_hdmi = *hdmi;
+	else if ((operate == DW_HDMI_GET) && (__dw_hdmi != NULL))
+		*hdmi = __dw_hdmi;
+	else
+		return -EINVAL;
+
+	return 0;
+}
+
+int set_hdmi_audio_format(const struct hdmi_audio_fmt * const fmt)
+{
+	struct dw_hdmi *hdmi;
+	int ret;
+
+	ret = __operate_dw_hdmi(&hdmi, DW_HDMI_GET);
+	if (ret)
+		return ret;
+
+	hdmi->input_type = fmt->input_type;
+	hdmi->mod(hdmi, hdmi->input_type,
+		  AUDIO_CONF0_INTERFACE_MSK, HDMI_AUD_CONF0);
+
+	hdmi->chan_num = fmt->chan_num;
+	hdmi->mod(hdmi, hdmi->chan_num,
+		  AUDIO_CONF0_I2SINEN_MSK, HDMI_AUD_CONF0);
+
+	hdmi->word_length = fmt->word_length;
+	hdmi->mod(hdmi, hdmi->word_length,
+		  AUDIO_CONF1_DATAWIDTH_MSK, HDMI_AUD_CONF1);
+
+	hdmi->dai_fmt = fmt->dai_fmt;
+	hdmi->mod(hdmi, hdmi->dai_fmt,
+		  AUDIO_CONF1_DATAMODE_MSK, HDMI_AUD_CONF1);
+
+	hdmi->write(hdmi, 0, HDMI_AUD_INPUTCLKFS);
+
+	hdmi->sample_rate = fmt->sample_rate;
+	hdmi_clk_regenerator_update_pixel_clock(hdmi);
+
+	return 0;
+}
+
+int set_hdmi_audio_status(enum hdmi_audio_status status)
+{
+	struct dw_hdmi *hdmi;
+	int ret;
+
+	ret = __operate_dw_hdmi(&hdmi, DW_HDMI_GET);
+	if (ret)
+		return ret;
+
+	if (status == AUDIO_ENABLE)
+		hdmi_enable_audio_clk(hdmi);
+	else
+		hdmi_disable_audio_clk(hdmi);
+
+	return 0;
 }
 
 /* Workaround to clear the overflow condition */
@@ -1520,7 +1604,7 @@ static int dw_hdmi_bind(struct device *dev, struct device *master, void *data)
 		if (!hdmi->ddc) {
 			dev_dbg(hdmi->dev, "failed to read ddc node\n");
 			of_node_put(ddc_node);
-			return _EPROBE_DEFFER;
+			return -EPROBE_DEFER;
 		}
 
 		of_node_put(ddc_node);
@@ -1634,6 +1718,7 @@ int dw_hdmi_pltfm_register(struct platform_device *pdev,
 	hdmi->ratio = 100;
 
 	platform_set_drvdata(pdev, hdmi);
+	__operate_dw_hdmi(&hdmi, DW_HDMI_SET);
 
 	return dw_hdmi_platform_probe(pdev);
 }

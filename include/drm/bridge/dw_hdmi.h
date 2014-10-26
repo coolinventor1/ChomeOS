@@ -12,8 +12,6 @@
 
 #include <drm/drmP.h>
 
-#define HDMI_EDID_LEN           512
-
 enum {
 	RES_8,
 	RES_10,
@@ -21,7 +19,7 @@ enum {
 	RES_MAX,
 };
 
-enum imx_hdmi_devtype {
+enum dw_hdmi_devtype {
 	IMX6Q_HDMI,
 	IMX6DL_HDMI,
 };
@@ -39,76 +37,21 @@ struct curr_ctrl {
 	u16 curr[RES_MAX];
 };
 
-struct hdmi_vmode {
-	bool mdvi;
-	bool mhsyncpolarity;
-	bool mvsyncpolarity;
-	bool minterlaced;
-	bool mdataenablepolarity;
-
-	unsigned int mpixelclock;
-	unsigned int mpixelrepetitioninput;
-	unsigned int mpixelrepetitionoutput;
-};
-
-struct hdmi_data_info {
-	unsigned int enc_in_format;
-	unsigned int enc_out_format;
-	unsigned int enc_color_depth;
-	unsigned int colorimetry;
-	unsigned int pix_repet_factor;
-	unsigned int hdcp_enable;
-	struct hdmi_vmode video_mode;
-};
-
-
-struct imx_hdmi {
-	struct drm_connector connector;
-	struct drm_encoder encoder;
-
-	enum imx_hdmi_devtype dev_type;
-	struct device *dev;
-
-	struct hdmi_data_info hdmi_data;
-	const struct imx_hdmi_plat_data *plat_data;
-	void *priv;
-
-	int vic;
-
-	u8 edid[HDMI_EDID_LEN];
-	bool cable_plugin;
-
-	bool phy_enabled;
-	struct drm_display_mode previous_mode;
-
-	struct i2c_adapter *ddc;
-	void __iomem *regs;
-
-	unsigned int sample_rate;
-	int ratio;
-
-	void (*write)(struct imx_hdmi *hdmi, u32 val, int offset);
-	u32 (*read)(struct imx_hdmi *hdmi, int offset);
-	void (*mod)(struct imx_hdmi *hdmi, u32 data, u32 mask, unsigned reg);
-	void (*mask_write)(struct imx_hdmi *hdmi, u32 data, unsigned int reg,
-			      u32 shift, u32 mask);
-};
-
-struct imx_hdmi_plat_data {
+struct dw_hdmi_plat_data {
 	void * (*setup)(struct platform_device *pdev);
 	void (*exit)(void *priv);
-	void (*set_crtc_mux)(void *priv, struct drm_encoder *encoder);
+	void (*encoder_commit)(void *priv, struct drm_encoder *encoder);
 	void (*encoder_prepare)(struct drm_connector *connector,
 				struct drm_encoder *encoder);
 	enum drm_mode_status (*mode_valid)(struct drm_connector *connector,
 					   struct drm_display_mode *mode);
 	const struct mpll_config *mpll_cfg;
 	const struct curr_ctrl *cur_ctr;
-	enum imx_hdmi_devtype dev_type;
+	enum dw_hdmi_devtype dev_type;
 
 };
 
-int imx_hdmi_pltfm_register(struct platform_device *pdev,
-			    const struct imx_hdmi_plat_data *plat_data);
-int imx_hdmi_pltfm_unregister(struct platform_device *pdev);
+int dw_hdmi_platform_register(struct platform_device *pdev,
+			      const struct dw_hdmi_plat_data *plat_data);
+int dw_hdmi_platform_unregister(struct platform_device *pdev);
 #endif /* __IMX_HDMI_H__ */

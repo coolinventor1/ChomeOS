@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "35cf3649_726f90ee",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-27T16:34:27Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure I can\u0027t use macros like that in this type of assembly...",
+      "parentUuid": "7580cec4_5da04cab",
+      "revId": "0145a37dcd75770b2bc2bef51e0fbc9f00423b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5d6dada_054a821d",
         "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.h",
         "patchSetId": 1

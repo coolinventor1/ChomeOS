@@ -84,6 +84,24 @@
       "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5594aafe_9296cad7",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T16:25:57Z",
+      "side": 1,
+      "message": "SoC (and not board) specific properties which can be determined from the compatible value (in this case, \"pistachio-mdc-dma\") generally don\u0027t belong in the DT.  This is especially true for things like register layout.",
+      "parentUuid": "75ae0e67_466ad2df",
+      "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

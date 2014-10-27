@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f52f5eb3_82745ac4",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T21:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351e565a_a9d825fd",
+      "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351e565a_0900399d",
         "filename": "drivers/dma/img-mdc-dma.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-27T15:28:34Z",
       "side": 1,
       "message": "There is a race condition here where the MDC may move onto the next transfer and the value read from ACTIVE_TRANSFER corresponds to the next node. This could be avoided by looping {read cmds_processed, read active transfer, read cmds_processed} until both of the cmds_processed reads return the same value.",
+      "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_c27dc2a5",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T21:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351e565a_0900399d",
       "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -64,6 +100,24 @@
       "writtenOn": "2014-10-27T15:28:34Z",
       "side": 1,
       "message": "There is a race condition here. If the MDC moves onto the next node after the register read, but before the write, it will not raise a new interrupt after the write clears the existing interrupt until CMDS_DONE changes again (which may not even occur if the increment is the last one). The MDC MeOS driver loops until it reads the CMDS_PROCESSED register and verifies that CMDS_PROCESSED \u003d CMDS_DONE in the register. I suggest a similar approach.",
+      "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_46ce54c0",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T21:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5359ed2_e739a017",
       "revId": "023772709b19dc4b86fa176f3b5c6906e0c00d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

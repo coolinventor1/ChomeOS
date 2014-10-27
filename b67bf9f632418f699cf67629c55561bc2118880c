@@ -70,6 +70,24 @@
       "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5594aafe_3f3f7ae0",
+        "filename": "drivers/input/input-mt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-27T23:29:10Z",
+      "side": 1,
+      "message": "Thank you. Also (and sorry I did not notice it before) I do not believe we should be including hovering events into the total finger count. I.e. if one finger is on the surface and another is hovering we should not be reporting BTN_TOOL_DOUBLETAP.\n\nThanks!",
+      "parentUuid": "d04ee855_b7a4d0c1",
+      "revId": "b67bf9f632418f699cf67629c55561bc2118880c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

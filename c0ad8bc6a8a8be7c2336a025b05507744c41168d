@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35cf3649_f235c0fc",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-27T16:34:39Z",
+      "side": 1,
+      "message": "Julius: hope this is how you thought this would work.  PTAL.",
+      "revId": "c0ad8bc6a8a8be7c2336a025b05507744c41168d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_7370d780",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-27T16:34:39Z",
+      "side": 1,
+      "message": "I killed SDRAM from here for now.  We can put it back in when needed.",
+      "revId": "c0ad8bc6a8a8be7c2336a025b05507744c41168d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

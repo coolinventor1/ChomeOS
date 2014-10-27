@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15a5d282_8c09cbc9",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "two things: 1) no tab after \"#define\" and 2) 0X0140 -\u003e 0x0140",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_36d3106a",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "use lower-case letters for hex constants",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_16ec0c23",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "You can use syscon for this.  Take a look at what I\u0027m doing in the MDC driver: https://chromium-review.googlesource.com/#/c/222018/4/drivers/dma/img-mdc-dma.c",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_c1e02255",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "Instead of checking the name of the attribute, just have separate ops for each attribute (i.e. img_pdm_enable_read and img_pdm_pulse_in_read).",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_21974eae",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "nit: maybe \"available-pdm-channels\" would be better?",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_cc9b4303",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "Do we have to do anything with the rate of this clock?",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_b67a80a9",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-27T23:39:33Z",
+      "side": 1,
+      "message": "Probably should put the SoC name in here since the perip stuff is SoC-specific, e.g. \"img,pistachio-pdm\"",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

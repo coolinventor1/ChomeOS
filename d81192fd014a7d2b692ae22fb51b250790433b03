@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d6dada_a023649c",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-27T05:40:46Z",
+      "side": 1,
+      "message": "There is absolutely no reason no use devm interface here since you manually free the memory at the end of the function.",
+      "revId": "d81192fd014a7d2b692ae22fb51b250790433b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_e0740b40",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-27T05:40:46Z",
+      "side": 1,
+      "message": "This is still not safe with regard to the device or driver removal as memory pointed to by cyapa pointer will be freed there so you can\u0027t check any flags in it.\n\nPlease get rid of async stuff and let\u0027s get the basic functionality in.",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 9
+      },
+      "revId": "d81192fd014a7d2b692ae22fb51b250790433b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_a04853f9",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-27T05:40:46Z",
+      "side": 1,
+      "message": "Why do we do this check only on OF-based systems?",
+      "revId": "d81192fd014a7d2b692ae22fb51b250790433b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35cf3649_ef915d5c",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-27T05:40:46Z",
+      "side": 1,
+      "message": "The regulator support seems to be new for the driver, please split it out into a separate patch. The patch should do one thing, not mix up different topics together.\n\nThe same goes to the devm conversion in the driver.",
+      "revId": "d81192fd014a7d2b692ae22fb51b250790433b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

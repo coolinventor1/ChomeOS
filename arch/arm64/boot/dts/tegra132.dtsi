@@ -841,6 +841,32 @@
 
 		#thermal-sensor-cells = <1>;
 
+		throttle-cfgs {
+			heavy {
+				alarm-filter = <5100000>;
+				alarm-cnt-threshold = <0>;
+				polarity = <1>; /* ACTIVE_LOW */
+				priority = <100>;
+				cpu-throt-level = <2>; /* LEVEL_HIGH */
+			};
+
+			oc1 {
+				alarm-filter = <5100000>;
+				alarm-cnt-threshold = <100>;
+				polarity = <1>; /* ACTIVE_LOW */
+				priority = <50>;
+				cpu-throt-level = <1>; /* LEVEL_MEDIUM */
+			};
+
+			oc4 {
+				alarm-filter = <5100000>;
+				alarm-cnt-threshold = <15>;
+				polarity = <1>; /* ACTIVE_LOW */
+				priority = <50>;
+				cpu-throt-level = <0>; /* LEVEL_LOW */
+			};
+		};
+
 		hw-trips {
 			sensor-groups {
 				cpu {

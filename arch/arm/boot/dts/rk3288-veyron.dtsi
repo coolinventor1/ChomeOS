@@ -273,6 +273,7 @@
 	status = "okay";
 };
 
+#if 0
 &sdio0 {
 	broken-cd;
 	bus-width = <4>;
@@ -289,6 +290,7 @@
 	vmmc-supply = <&vcc33_sys>;
 	vqmmc-supply = <&vcc18_wl>;
 };
+#endif
 
 &sdmmc {
 	bus-width = <4>;

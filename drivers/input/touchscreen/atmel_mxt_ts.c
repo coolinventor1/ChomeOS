@@ -162,6 +162,8 @@
 #define MXT_T100_YSIZE     20
 
 #define MXT_T100_CFG_SWITCHXY	(1 << 5)
+#define MXT_T100_CFG_INVERTY   (1 << 6)
+#define MXT_T100_CFG_INVERTX   (1 << 7)
 
 #define MXT_T100_SRCAUX_NUMRPTTCH	(1 << 0)
 #define MXT_T100_SRCAUX_TCHAREA		(1 << 1)
@@ -407,7 +409,8 @@ struct mxt_data {
 	u8 *T37_buf;
 	size_t T37_buf_size;
 
-	/* Saved T7 configuration
+	/*
+	 * Saved T7 configuration
 	 * [0] = IDLEACQINT
 	 * [1] = ACTVACQINT
 	 * [2] = ACTV2IDLETO
@@ -450,6 +453,10 @@ struct mxt_data {
 
 	/* map for the tracking id currently being used */
 	bool *current_id;
+
+	/* Orientation of the touchscreen */
+	bool orientation_invert_x;
+	bool orientation_invert_y;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -461,6 +468,7 @@ static void mxt_free_object_table(struct mxt_data *data);
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
 static int get_touch_major_pixels(struct mxt_data *data, int touch_channels);
+static int get_touch_angle(struct mxt_data *data, int vector1, int vector2);
 
 static inline bool is_mxt_33x_t(struct mxt_data *data)
 {
@@ -1085,8 +1093,43 @@ static void mxt_input_touchevent(struct mxt_data *data, u8 *message, int id)
 		input_report_abs(input_dev, ABS_MT_POSITION_Y, y);
 		input_report_abs(input_dev, ABS_MT_PRESSURE, pressure);
 		input_report_abs(input_dev, ABS_MT_TOUCH_MAJOR, touch_major);
-		/* TODO: Use vector to report ORIENTATION & TOUCH_MINOR */
 	}
+}
+
+/*
+ * The direction of the touch is an integer number in [-3,+4]
+ * which is computed based on vector1 and vector2.
+ * Vector1<0 indicates that the touch angle is in the range (0,90)
+ * or (180,270) degree.
+ * Vector1=0 if the touch angle is equal to 0, 90, 180, or 270 degree.
+ * Vector1>0 indicates that the touch angle is in the range (90,180)
+ * or (270,390) degree.
+ * Vector2>0 indicates that the touch angle is in the range (45,135)
+ * or (225,315) degree.
+ * Vector2=0 if the touch angle is equal to 45, 135, 225, or 315 degree.
+ * Vector2<0 indicates that the touch angle is in the range (0,45),
+ * (135,225), or (315,360).
+ */
+static int get_touch_angle(struct mxt_data *data, int vector1, int vector2)
+{
+	int direction_table[3][3] = {
+		{3, 2, 1},
+		{4, -4, 0},
+		{-3, -2, -1}
+	};
+
+	int index_1 = (vector1 <= 0) ? (vector1 == 0 ? 1 : 0) : 2;
+	int index_2 = (vector2 <= 0) ? (vector2 == 0 ? 1 : 0) : 2;
+	int touch_angle = direction_table[index_1][index_2];
+
+	if (touch_angle != 4 && data->orientation_invert_x)
+		touch_angle = -touch_angle;
+	if (touch_angle != 4 && data->orientation_invert_y)
+		touch_angle = -touch_angle;
+	if (touch_angle == -4)
+		dev_err(&data->client->dev, "Undefined touch angle");
+
+	return touch_angle;
 }
 
 static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
@@ -1106,6 +1149,7 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 	int vector1 = 0, vector2 = 0;
 	int touch_type;
 	int distance;
+	int touch_angle = 0;
 
 	id = reportid - data->T100_reportid_min - 2;
 
@@ -1121,6 +1165,8 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 		vector1 = (signed)((signed char)values) >> 4;
 		vector2 = (signed)((signed char)(values << 4)) >> 4;
 		next_index += 1;
+
+		touch_angle = get_touch_angle(data, vector1, vector2);
 	}
 
 	if (data->T100_enabled_amplitude) {
@@ -1183,14 +1229,17 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 				input_report_abs(input_dev,
 						 ABS_MT_POSITION_X, x);
 				input_report_abs(input_dev,
-						 ABS_MT_POSITION_Y, y);
+						ABS_MT_POSITION_Y, y);
 				input_report_abs(input_dev,
-						 ABS_MT_PRESSURE, pressure);
+						ABS_MT_PRESSURE, pressure);
 				input_report_abs(input_dev,
-						 ABS_MT_DISTANCE, distance);
+						ABS_MT_DISTANCE, distance);
 				input_report_abs(input_dev,
-						 ABS_MT_TOUCH_MAJOR,
-						 touch_major);
+						ABS_MT_TOUCH_MAJOR,
+						touch_major);
+				input_report_abs(input_dev,
+						ABS_MT_ORIENTATION,
+						touch_angle);
 			}
 		} else {
 			if (event & TOUCH_STATUS_EVENT_UP ||
@@ -1851,6 +1900,15 @@ static int mxt_calc_resolution_T100(struct mxt_data *data)
 
 	data->max_area_pixels = max_x * max_y;
 	data->max_area_channels = xylines[0] * xylines[1];
+
+	data->orientation_invert_x =
+		data->orientation_invert_y = false;
+
+	if (orient & MXT_T100_CFG_INVERTX)
+		data->orientation_invert_x = true;
+	if (orient & MXT_T100_CFG_INVERTY)
+		data->orientation_invert_y = true;
+
 
 	dev_info(&client->dev,
 		 "T100 Config: XSIZE %u, YSIZE %u, XLINE %u, YLINE %u",
@@ -3386,6 +3444,8 @@ static int mxt_input_dev_create(struct mxt_data *data)
 			     0, 255, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_DISTANCE,
 			     DISTANCE_ACTIVE_TOUCH, DISTANCE_HOVERING, 0, 0);
+	input_set_abs_params(input_dev, ABS_MT_ORIENTATION,
+			     -3, 4, 0, 0);
 	input_abs_set_res(input_dev, ABS_MT_POSITION_X, MXT_PIXELS_PER_MM);
 	input_abs_set_res(input_dev, ABS_MT_POSITION_Y, MXT_PIXELS_PER_MM);
 
@@ -3588,7 +3648,8 @@ static void __maybe_unused mxt_suspend_enable_T9(struct mxt_data *data,
 	if (!need_enable && !need_report)
 		return;
 
-	/* If the ENABLE bit is toggled, there will be auto-calibration msg.
+	/*
+	 * If the ENABLE bit is toggled, there will be auto-calibration msg.
 	 * We will have to clear this msg before going into suspend otherwise
 	 * it will wake up the device immediately
 	 */

@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "154a3299_db749340",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T19:50:43Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s probably best just to turn it on in probe() and leave it on.",
+      "parentUuid": "b5b406b1_2e2bf3a8",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5341a09_21974eae",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "available-pdm-channels might be little confusing.  If the string is not too long, what do you think about available-pdm-channels-map?",
       "parentUuid": "d5341a09_21974eae",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "154a3299_fb506fa0",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T19:50:43Z",
+      "side": 1,
+      "message": "Personally I don\u0027t think it\u0027s that confusing as long as the documentation describes it as a bitmap correctly.  Either way is fine I suppose.",
+      "parentUuid": "f55e7e2a_7b853de8",
       "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

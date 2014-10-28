@@ -20,6 +20,8 @@
 #include <dt-bindings/clock/rk3288-cru.h>
 #include "clk.h"
 
+#include <linux/slab.h>
+
 #define RK3288_GRF_SOC_CON(x)	(0x244 + x * 4)
 #define RK3288_GRF_SOC_STATUS1	0x284
 
@@ -485,6 +487,11 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
 	COMPOSITE(SCLK_EMMC, "sclk_emmc", mux_mmc_src_p, 0,
 			RK3288_CLKSEL_CON(12), 14, 2, MFLAGS, 8, 6, DFLAGS,
 			RK3288_CLKGATE_CON(13), 3, GFLAGS),
+
+	MMC_CLOCK(SDMMC, "sdmmc"),
+	MMC_CLOCK(SDIO0, "sdio0"),
+	MMC_CLOCK(SDIO1, "sdio1"),
+	MMC_CLOCK(EMMC, "emmc"),
 
 	COMPOSITE(0, "sclk_tspout", mux_tspout_p, 0,
 			RK3288_CLKSEL_CON(35), 14, 2, MFLAGS, 8, 5, DFLAGS,

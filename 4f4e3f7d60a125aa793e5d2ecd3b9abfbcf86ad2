@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "154a3299_642e8081",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-28T22:20:54Z",
+      "side": 0,
+      "message": "We enable clk here.",
+      "range": {
+        "startLine": 306,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 25
+      },
+      "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "154a3299_c442f436",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-28T22:20:54Z",
+      "side": 0,
+      "message": "So why should er remove this line here?",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 40
+      },
+      "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

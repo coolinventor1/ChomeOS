@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75c52e23_b7396ac6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T17:46:27Z",
+      "side": 1,
+      "message": "This commit message needs more, for example:\n  Why are we doing this?\n\nIt also needs standard labels:\n\nCHROMIUM/FROMLIST/...: \n\nSigned-off-by\n\nBUG\u003d\nTEST\u003d",
+      "revId": "24a674eba9b16e4a326f7037ae4440f2f6212fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_d7c7564e",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T17:46:27Z",
+      "side": 1,
+      "message": "Having special \"32-bit\" functions seems unnecessary.  Calling the register access functions via function pointers destroys their \"static inline\" optimization.\n\nAll of the dw_hdmi registers are really 8-bit, so there is no need to use writel/readl.  writeb/readb is sufficient.  The only difference is that on rockchip, each \"register offset\" is 4 bytes rather than 1.\n\nSo, all you need to do is multiply the given offset by 4 in the original hdmi_xxxxb().  Something like:\n\n  static inline void hdmi_writeb(struct imx_hdmi *hdmi, u8 val, int offset)\n  {\n     offset \u003c\u003c\u003d hdmi-\u003ereg_io_width;\n     writeb(val, hdmi-\u003eregs + (offset \u003c\u003c hdmi-\u003ereg_width));\n  }\n\n\nWhere in probe(), we set hdmi-\u003ereg_io_width based on your new reg-io-width property in dt.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "24a674eba9b16e4a326f7037ae4440f2f6212fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

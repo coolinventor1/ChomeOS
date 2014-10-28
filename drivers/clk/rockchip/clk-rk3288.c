@@ -19,6 +19,8 @@
 #include <dt-bindings/clock/rk3288-cru.h>
 #include "clk.h"
 
+#include <linux/slab.h>
+
 #define RK3288_GRF_SOC_CON(x)	(0x244 + x * 4)
 #define RK3288_GRF_SOC_STATUS1	0x284
 
@@ -764,6 +766,128 @@ static const char *rk3288_critical_clocks[] __initconst = {
 	"hclk_peri",
 };
 
+
+struct clock_phase {
+	struct clk_hw		hw;
+	void __iomem		*reg;
+	//spinlock_t		*lock;
+	int	id;
+};
+
+#define to_phase(_hw) container_of(_hw, struct clock_phase, hw)
+
+static unsigned long recalc_rate_phase(struct clk_hw *hw, unsigned long parent_rate)
+{
+	printk("%p->recalc_rate_phase() parent=%lu\n", hw, parent_rate);
+	return parent_rate/2;
+}
+
+#define DELAY_ELEMENT_LENGTH 60
+
+static int get_phase(struct clk_hw *hw)
+{
+	struct clock_phase *phase = to_phase(hw);
+	u32 raw_value;
+	u16 degrees;
+	unsigned long rate = clk_get_rate(hw->clk);
+
+	//Each fine delay is between 40ps-80ps. Assume each fine delay is 60ps to simplify calculations. 45degs will be betweeen 33deg and 66deg.
+	unsigned long factor = (DELAY_ELEMENT_LENGTH/10) * 36 * (rate / 1000000); //degrees/delaynum*10000
+
+	u8 delay_num = 0;
+
+	raw_value = readl(phase->reg);
+
+	printk("%p->get_phase() rate=%lu reg[0x%x]=0x%x\n", hw, rate, (unsigned int)phase->reg, raw_value);
+
+	degrees = ((raw_value & 0b110) >> 1) * 90;
+
+	if (raw_value & (1 << 11)) {
+
+		delay_num = (raw_value >> 3) & 0xff;
+		degrees += delay_num * factor / 10000;
+		printk("get_phase() fine delay(%d nums) (factor %lu/1000) = %lu degrees\n", delay_num, factor, delay_num * factor / 10000);
+	}
+
+	return degrees % 360;
+}
+
+static int set_phase(struct clk_hw *hw, int degrees)
+{
+	struct clock_phase *phase = to_phase(hw);
+	unsigned long rate = clk_get_rate(hw->clk);
+	u8 ninety, fortyfive;
+	unsigned long delay_num = 0;
+
+	degrees -= degrees % 45; //snap to 45 degrees
+
+	ninety = degrees / 90;
+	fortyfive = degrees % 90;
+
+	if (degrees % 90 == 45) {
+		delay_num = 1000000 / (rate / 1000000) / 8 / DELAY_ELEMENT_LENGTH;
+		if (delay_num > 255)
+			delay_num = 255;
+	}
+
+	printk("%p->set_phase(%d) 90*%u 45?%u delay_nums=%lu\n", hw, degrees, ninety, fortyfive, delay_num);
+	writel(0xffff0000 | (1 << 11) | (delay_num << 3) | (ninety << 1), phase->reg);
+
+	printk("set_phase-> %d\n", get_phase(hw));
+	return 0;
+}
+
+static const struct clk_ops phase_clk_ops = {
+	.recalc_rate	= recalc_rate_phase,
+	.get_phase	= get_phase,
+	.set_phase	= set_phase,
+};
+
+//todo: change to __init
+static void register_phase(struct device_node *cru_node, char* name, char* parent_name, int id, void __iomem *reg)
+{
+	const char *parent_names[1] = { parent_name };
+	struct clk_init_data init = {
+		.num_parents	= 1,
+		.parent_names	= parent_names,
+		.ops		= &phase_clk_ops,
+	};
+
+	struct clock_phase *phase;
+	struct clk *clk;
+
+	phase = kmalloc(sizeof(*phase), GFP_KERNEL);
+	if (!phase)
+		return;
+
+	phase->hw.init = &init;
+// 	init.flags |= CLK_GET_RATE_NOCACHE;
+
+// 	phase->reg = of_iomap(node, 0);
+// 	if (!phase->reg)
+// 		goto err_free;
+	phase->reg = reg;
+
+//	phase->data = data; //TODO
+//	phase->lock = &sun4i_a10_mod0_lock;
+
+	if (name)
+		init.name = name;
+
+	clk = clk_register(NULL, &phase->hw);
+	if (IS_ERR(clk))
+		goto err_unmap;
+
+	rockchip_clk_add_lookup(clk, id);
+
+	return;
+
+err_unmap:
+	//iounmap(phase->reg);
+// err_free:
+	kfree(phase);
+}
+
 static void __init rk3288_clk_init(struct device_node *np)
 {
 	void __iomem *reg_base;
@@ -807,6 +931,15 @@ static void __init rk3288_clk_init(struct device_node *np)
 			mux_armclk_p, ARRAY_SIZE(mux_armclk_p),
 			&rk3288_cpuclk_data, rk3288_cpuclk_rates,
 			ARRAY_SIZE(rk3288_cpuclk_rates));
+
+#define register_phase_short(parent, capitalized) \
+	register_phase(np, parent "_output_phase", parent, SCLK_ ## capitalized ## _OUTPUT_PHASE, reg_base + RK3288_ ## capitalized ## _CON0); \
+	register_phase(np, parent "_sample_phase", parent, SCLK_ ## capitalized ## _SAMPLE_PHASE, reg_base + RK3288_ ## capitalized ## _CON1);
+
+	register_phase_short("sclk_sdmmc", SDMMC);
+	register_phase_short("sclk_sdio0", SDIO0);
+	register_phase_short("sclk_sdio1", SDIO1);
+	register_phase_short("sclk_emmc",  EMMC);
 
 	rockchip_register_softrst(np, 12, reg_base + RK3288_SOFTRST_CON(0),
 				  ROCKCHIP_SOFTRST_HIWORD_MASK);

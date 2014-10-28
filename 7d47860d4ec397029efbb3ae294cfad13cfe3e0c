@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ae0e67_ec507f59",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-28T16:42:17Z",
+      "side": 1,
+      "message": "Is it required to poll this register too? I would expect that after end of conversion bit is set, this register can be safely read.\n\nAnd is this register return strictly a *single* bit? Otherwise we should check the channel bit is set.",
+      "revId": "7d47860d4ec397029efbb3ae294cfad13cfe3e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_5c051d7f",
+        "filename": "drivers/iio/adc/cc_10001_adc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-28T16:42:17Z",
+      "side": 1,
+      "message": "This whole block looks overly complicated. Maybe it can be simplified:\n\n        for (i \u003d 0; i \u003c dev-\u003emasklength; i++) {\n                if (!test_bit(i, dev-\u003eactive_scan_mask))\n                        continue;\n                cc_adc_start(adc_dev, i);\n                cc_adc_poll_done(dev, i, delay_ns);\n                data[j] \u003d val \u0026 CC_10001_ADC_DATA_MASK;\n                j++;\n        }",
+      "revId": "7d47860d4ec397029efbb3ae294cfad13cfe3e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

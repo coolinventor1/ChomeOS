@@ -38,6 +38,7 @@ brcmf_fil_cmd_data(struct brcmf_if *ifp, u32 cmd, void *data, u32 len, bool set)
 {
 	struct brcmf_pub *drvr = ifp->drvr;
 	s32 err;
+	int tries;
 
 	if (drvr->bus_if->state != BRCMF_BUS_DATA) {
 		brcmf_err("bus is down. we have nothing to do.\n");
@@ -46,10 +47,24 @@ brcmf_fil_cmd_data(struct brcmf_if *ifp, u32 cmd, void *data, u32 len, bool set)
 
 	if (data != NULL)
 		len = min_t(uint, len, BRCMF_DCMD_MAXLEN);
-	if (set)
-		err = brcmf_proto_set_dcmd(drvr, ifp->ifidx, cmd, data, len);
-	else
-		err = brcmf_proto_query_dcmd(drvr, ifp->ifidx, cmd, data, len);
+
+	for (tries = 0; tries < 3; tries++) {
+		if (set)
+			err = brcmf_proto_set_dcmd(drvr, ifp->ifidx, cmd,
+						   data, len);
+		else
+			err = brcmf_proto_query_dcmd(drvr, ifp->ifidx, cmd,
+						     data, len);
+		if (err != -ETIMEDOUT)
+			break;
+
+		usleep_range(10, 20);
+	}
+
+	if (tries > 0 || err < 0) {
+		brcmf_err("%s: err is %d after %d tries\n", __func__, err,
+			  tries);
+	}
 
 	if (err >= 0)
 		err = 0;

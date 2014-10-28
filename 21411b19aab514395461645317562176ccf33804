@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b9c2ac_367a66e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "So the change is not just applied to Pixel, so maybe removing \n\"for Pixel\" ? you can mention in the TEST\u003d part this is tested on \nPixel.\n\nAlso please add the prefix\nCHROMIUM: Input: atmel_mxt_ts - \n\nto your header.",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3533b6f6_24367809",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "space between orientation and */",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_867ab05c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "is the switch_xy used anywhere ?",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_4659c8fe",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "Maybe a separate function that compute this the angle with comments describing how the angle is computed from vector1 and vector2 ?",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b9c2ac_366fc61d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "touch_angle \u003d -touch_angle ?",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_e6bc54af",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "please update the TODO.",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_a69b6c4a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "space between /* and Store  also\nbetween Angles and */",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_a6c40c4b",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "the indentation seems wrong ?",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_a6ed2ccb",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-28T20:07:10Z",
+      "side": 1,
+      "message": "this seems duplicate with the one below ?",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

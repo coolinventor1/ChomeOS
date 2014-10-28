@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f52f5eb3_36a670cb",
+        "filename": "drivers/pwm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This should be PWM_IMG and should be sorted alphabetically with the other PWM driver Kconfigs below.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_64dde470",
+        "filename": "drivers/pwm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Most of these have a dependency on the architecture/SoC that has this IP, so perhaps add a \"depends on MACH_PISTACHIO\"?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_f6208891",
+        "filename": "drivers/pwm/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This should be sorted alphabetically.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_24fc7cd2",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This file should be called \"pwm-img.c\" to conform with the other PWM drivers.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_cc8ee38a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Try to match the register names in the TRM.  Also, the names should make it more clear that they\u0027re in different register blocks, e.g.\n\n#define PWM_CTRL_CFG 0x0\n#define PWM0_CFG 0x4\n\n#define CR_PERIP_PWM_PDM_CONTROL 0x140",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_6c656f3d",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "I don\u0027t think the DIV_VAL_* defines add much.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_f6952817",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "You can use syscon for this, take a look at what I did for the MDC driver: https://chromium-review.googlesource.com/#/c/222018/4/drivers/dma/img-mdc-dma.c",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_acd7e775",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Drop the \"inline\"",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_b649e02a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP()?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_7658f8f8",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This message seems unrelated.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75436e81_e116006a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Won\u0027t this overwrite the other dividers and enable bits?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5396603_c33ca80a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This assignment isn\u0027t necessary.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75436e81_41453472",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953e22e9_021a0c8e",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP()?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75436e81_813f3cde",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This clears the other bits in the register.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_f61fe8f3",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75436e81_6144b074",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "This clears the other bits in the register.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_b625604c",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: maybe call this \"img,available-pwm-channels\" instead?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75436e81_01332c18",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "I think all 4 PWM channels should still be exposed so that the DT specifiers match the hardware channel (e.g. so that PWM channel 3 in the DT is actually PWM channel 3) and then provide a custom of_xlate() callback which rejects channels that are unavailable.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_c4ab1095",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_84c2a85f",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Why is this here?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5341a09_e45d7436",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "Should probably include the SoC name in the compatible value, e.g. \"img,pistachio-pwm\".",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_0c439b8e",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: no newline here.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a5d282_ac5a8773",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52f5eb3_f6d888fe",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-28T04:36:53Z",
+      "side": 1,
+      "message": "nit: no newline before module_platform_driver()",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -3,3 +3,9 @@ config DRM_PTN3460
 	depends on DRM
 	select DRM_KMS_HELPER
 	---help---
+
+config DRM_STDP25XX
+	tristate "STDP25xx hdmi/dp bridge driver"
+	depends on DRM && I2C
+	---help---
+	  Adds the driver for the MegaChips STDP25xx hdmi/dp bridge chip

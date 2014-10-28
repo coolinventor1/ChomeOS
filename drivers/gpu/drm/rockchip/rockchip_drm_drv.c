@@ -236,7 +236,7 @@ static int rockchip_drm_sys_suspend(struct device *dev)
 	struct drm_device *drm = dev_get_drvdata(dev);
 	struct drm_connector *connector;
 
-	if (pm_runtime_suspended(dev) || !drm)
+	if (!drm)
 		return 0;
 
 	drm_modeset_lock_all(drm);
@@ -259,17 +259,26 @@ static int rockchip_drm_sys_resume(struct device *dev)
 	struct drm_device *drm = dev_get_drvdata(dev);
 	struct drm_connector *connector;
 
-	if (!pm_runtime_suspended(dev) || !drm)
+	if (!drm)
 		return 0;
 
 	drm_modeset_lock_all(drm);
 	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
+		int old_dpms = connector->dpms;
+
+		/*
+		 * at suspend time, we save dpms to connector->dpms,
+		 * restore the old_dpms, and at current time, the connector
+		 * dpms status must be DRM_MODE_DPMS_OFF.
+		 */
+		connector->dpms = DRM_MODE_DPMS_OFF;
 		if (connector->funcs->dpms)
-			connector->funcs->dpms(connector, connector->dpms);
+			connector->funcs->dpms(connector, old_dpms);
 	}
-	drm_modeset_unlock_all(drm);
 
 	drm_helper_resume_force_mode(drm);
+
+	drm_modeset_unlock_all(drm);
 
 	return 0;
 }

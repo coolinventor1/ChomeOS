@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_dbbc29af",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "OK. Will address this in the next Patch Set.",
+      "parentUuid": "15a5d282_8c09cbc9",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_36d3106a",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-27T23:39:33Z",
       "side": 1,
       "message": "use lower-case letters for hex constants",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_bb8bb5fd",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "OK. Will address this in the next Patch Set.",
+      "parentUuid": "f52f5eb3_36d3106a",
       "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_9b90f12c",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "We have gone through the reference you have given here. Will address this in the next Patch Set.",
+      "parentUuid": "f52f5eb3_16ec0c23",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5341a09_c1e02255",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2
@@ -64,6 +118,41 @@
       "writtenOn": "2014-10-27T23:39:33Z",
       "side": 1,
       "message": "Instead of checking the name of the attribute, just have separate ops for each attribute (i.e. img_pdm_enable_read and img_pdm_pulse_in_read).",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_b7ce4a66",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "Yes. Will address this in the next Patch Set.",
+      "parentUuid": "d5341a09_c1e02255",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_2e2bf3a8",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "I think we should remove the call clk_prepare_enable from here. I think we should call clk_prepare_enable from img_pdm_channel_enable_set. And we should call clk_disable_unprepare from img_pdm_channel_disable_set. And also I think we need to make sure that the pdm clock is enabled before writing-to/reading-from any peripheral registers specific to PDM block.\n\nAndrew Bresticker,\n\nAlternatively, shall we always feed PDM block with the pdm clock by simply calling  clk_prepare_enable(pdm_clk) from the driver probe function ?",
       "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_7b853de8",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "available-pdm-channels might be little confusing.  If the string is not too long, what do you think about available-pdm-channels-map?",
+      "parentUuid": "d5341a09_21974eae",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2
@@ -104,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_6e21ebc8",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "Not really.",
+      "parentUuid": "15a5d282_cc9b4303",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_b67a80a9",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2
@@ -115,6 +240,24 @@
       "writtenOn": "2014-10-27T23:39:33Z",
       "side": 1,
       "message": "Probably should put the SoC name in here since the perip stuff is SoC-specific, e.g. \"img,pistachio-pdm\"",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_0e262fe2",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-28T19:14:00Z",
+      "side": 1,
+      "message": "OK. Will address this in the next Patch Set.",
+      "parentUuid": "f52f5eb3_b67a80a9",
       "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

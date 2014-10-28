@@ -39,6 +39,23 @@
       "revId": "24a674eba9b16e4a326f7037ae4440f2f6212fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55abca56_8e19bf9b",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-28T21:00:43Z",
+      "side": 1,
+      "message": "in an additional _separate_ patch, you might want to make it defer probing, like\n\ndiff --git a/drivers/gpu/drm/bridge/dw_hdmi.c b/drivers/gpu/drm/bridge/dw_hdmi.c\nindex 427de5e..602f56d0 100644\n--- a/drivers/gpu/drm/bridge/dw_hdmi.c\n+++ b/drivers/gpu/drm/bridge/dw_hdmi.c\n@@ -1522,8 +1522,11 @@ static int dw_hdmi_bind(struct device *dev, struct device *master, void *data)\n \tddc_node \u003d of_parse_phandle(np, \"ddc-i2c-bus\", 0);\n \tif (ddc_node) {\n \t\thdmi-\u003eddc \u003d of_find_i2c_adapter_by_node(ddc_node);\n-\t\tif (!hdmi-\u003eddc)\n+\t\tif (!hdmi-\u003eddc) {\n \t\t\tdev_dbg(hdmi-\u003edev, \"failed to read ddc node\\n\");\n+\t\t\tof_node_put(ddc_node);\n+\t\t\treturn -EPROBE_DEFER;\n+\t\t}\n \n \t\tof_node_put(ddc_node);\n \t} else {\n\nbecause for me the drm did probe before the i2c bus we need was available, so the driver should defer probing until it is available. [see drm/tegra/output.c for a similar implementation]",
+      "revId": "24a674eba9b16e4a326f7037ae4440f2f6212fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

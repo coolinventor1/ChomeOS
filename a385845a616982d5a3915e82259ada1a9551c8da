@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5396603_c6b5d6c6",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-28T06:34:11Z",
+      "side": 1,
+      "message": "It is misleading: it is not one object per charger, but an extension to the pd driver to talk to charger devices through its USB port. Does it have to be a separate driver, or an extension to the cros_ec_dev instance of the ec (for Ryu) or the pd (for Samus)?",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953e22e9_22ec70a0",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-28T06:34:11Z",
+      "side": 1,
+      "message": "I see you cut\u0026paste accel code. I am migrating the accel code on top of a cros_ec_dev device, that code will be obsolete.",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953e22e9_e2d8c8fe",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-28T06:34:11Z",
+      "side": 1,
+      "message": "That code will not work on Ryu.\nCan you connect yourself on top of a cros_ec_dev instead of an cros_ec_device? \nEach time a cros_ec_dev is created, we can send a EC_CMD_USB_PD_PORTS command and trigger a mfd object creation.",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

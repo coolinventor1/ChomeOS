@@ -403,6 +403,19 @@
 		status = "disabled";
 	};
 
+	dmc: dmc@ff610000 {
+		compatible = "rockchip,rk3288-dmc";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,sgrf = <&sgrf>;
+		rockchip,noc = <&noc>;
+		reg = <0xff610000 0x3fc
+		       0xff620000 0x294
+		       0xff630000 0x3fc
+		       0xff640000 0x294>;
+	};
+
 	i2c0: i2c@ff650000 {
 		compatible = "rockchip,rk3288-i2c";
 		reg = <0xff650000 0x1000>;
@@ -486,6 +499,10 @@
 		smp-sram@0 {
 			compatible = "rockchip,rk3066-smp-sram";
 			reg = <0x00 0x10>;
+		};
+		ddr-sram@10 {
+			compatible = "rockchip,rk3066-ddr-sram";
+			reg = <0x10 0x17ff0>;
 		};
 	};
 
@@ -650,6 +667,11 @@
 			600000 1250000
 		>;
 		status = "disabled";
+	};
+
+	noc: syscon@ffac0000 {
+		compatible = "rock-chip,rk3288-noc", "syscon";
+		reg = <0xffac0000 0x2000>;
 	};
 
 	gic: interrupt-controller@ffc01000 {

@@ -456,6 +456,12 @@ struct mxt_data {
 
 	bool lid_handler_registered;
 	struct input_handler lid_handler;
+
+	/* orientation, the reported touch angle
+	* is based on the current orientation*/
+	bool orientation_invert_x;
+	bool orientation_invert_y;
+	bool orientation_switch_xy;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -979,6 +985,7 @@ static void mxt_input_touchevent(struct mxt_data *data, u8 *message, int id)
 	int pressure;
 	int touch_major;
 	int vector1, vector2;
+	int touch_angle;
 
 	x = (payload[1] << 4) | ((payload[3] >> 4) & 0xf);
 	y = (payload[2] << 4) | ((payload[3] & 0xf));
@@ -994,6 +1001,29 @@ static void mxt_input_touchevent(struct mxt_data *data, u8 *message, int id)
 	/* The two vector components are 4-bit signed ints (2s complement) */
 	vector1 = (signed)((signed char)payload[6]) >> 4;
 	vector2 = (signed)((signed char)(payload[6] << 4)) >> 4;
+
+	if (vector1 == 0 && vector2 > 0)
+		touch_angle = 0;
+	if (vector1 < 0 && vector2 > 0)
+		touch_angle = 1;
+	if (vector1 < 0 && vector2 == 0)
+		touch_angle = 2;
+	if (vector1 < 0 && vector2 < 0)
+		touch_angle = 3;
+	if (vector1 == 0 && vector2 < 0)
+		touch_angle = 4;
+	if (vector1 > 0 && vector2 < 0)
+		touch_angle = -3;
+	if (vector1 > 0 && vector2 == 0)
+		touch_angle = -2;
+	if (vector1 > 0 && vector2 > 0)
+		touch_angle = -1;
+
+	if (touch_angle != 4 && data->orientation_invert_x)
+		touch_angle *= -1;
+	if (touch_angle != 4 && data->orientation_invert_y)
+		touch_angle *= -1;
+
 
 	dev_dbg(dev,
 		"[%u] %c%c%c%c%c%c%c%c x: %5u y: %5u area: %3u amp: %3u vector: [%d,%d]\n",
@@ -1018,6 +1048,7 @@ static void mxt_input_touchevent(struct mxt_data *data, u8 *message, int id)
 		input_report_abs(input_dev, ABS_MT_POSITION_Y, y);
 		input_report_abs(input_dev, ABS_MT_PRESSURE, pressure);
 		input_report_abs(input_dev, ABS_MT_TOUCH_MAJOR, touch_major);
+		input_report_abs(input_dev, ABS_MT_ORIENTATION, touch_angle);
 		/* TODO: Use vector to report ORIENTATION & TOUCH_MINOR */
 	}
 }
@@ -1827,6 +1858,19 @@ static int mxt_calc_resolution_T9(struct mxt_data *data)
 
 	data->max_area_pixels = max_x * max_y;
 	data->max_area_channels = xylines[0] * xylines[1];
+
+	/*Store the orientation data.
+	* It is used for the detection of the Angles*/
+	data->orientation_switch_xy =
+		data->orientation_invert_x =
+		data->orientation_invert_y = false;
+
+	if (orient & MXT_XY_SWITCH)
+		data->orientation_switch_xy = true;
+	if (orient & MXT_X_INVERT)
+		data->orientation_invert_x = true;
+	if (orient & MXT_Y_INVERT)
+		data->orientation_invert_y = true;
 
 	dev_info(&client->dev,
 		 "T9 Config: XSIZE %u, YSIZE %u, XLINE %u, YLINE %u",
@@ -3110,14 +3154,15 @@ static int mxt_input_dev_create(struct mxt_data *data)
 
 	/* For single touch */
 	input_set_abs_params(input_dev, ABS_X,
-			     0, data->max_x, 0, 0);
+				0, data->max_x, 0, 0);
 	input_set_abs_params(input_dev, ABS_Y,
-			     0, data->max_y, 0, 0);
+				0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_PRESSURE,
-			     0, 255, 0, 0);
+				0, 255, 0, 0);
 	input_abs_set_res(input_dev, ABS_X, MXT_PIXELS_PER_MM);
 	input_abs_set_res(input_dev, ABS_Y, MXT_PIXELS_PER_MM);
-
+	input_set_abs_params(input_dev, ABS_MT_ORIENTATION,
+				-3, 4, 0, 0);
 	/* For multi touch */
 	error = input_mt_init_slots(input_dev, data->num_touchids, 0);
 	if (error)
@@ -3133,6 +3178,8 @@ static int mxt_input_dev_create(struct mxt_data *data)
 			     0, data->max_y, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_PRESSURE,
 			     0, 255, 0, 0);
+	input_set_abs_params(input_dev, ABS_MT_ORIENTATION,
+				-3, 4, 0, 0);
 	input_abs_set_res(input_dev, ABS_MT_POSITION_X, MXT_PIXELS_PER_MM);
 	input_abs_set_res(input_dev, ABS_MT_POSITION_Y, MXT_PIXELS_PER_MM);
 

@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "5594aafe_b5972bac",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-28T20:32:21Z",
+      "side": 1,
+      "message": "Right, a separate function would be better. And instead of using bunch of conditionals a static 2-dimensional array containing orientation angles would be faster I think.",
+      "parentUuid": "55402a75_4659c8fe",
+      "revId": "21411b19aab514395461645317562176ccf33804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95b9c2ac_366fc61d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1

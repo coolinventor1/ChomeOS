@@ -45,6 +45,30 @@
       "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b552464f_787461c3",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-28T22:48:14Z",
+      "side": 0,
+      "message": "I posted a fix for this at CL:226094",
+      "parentUuid": "154a3299_c442f436",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 40
+      },
+      "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

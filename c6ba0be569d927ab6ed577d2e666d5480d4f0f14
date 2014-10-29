@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3533b6f6_67b122d9",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "See the \"Chapter 8: Commenting\" of\nhttps://www.kernel.org/doc/Documentation/CodingStyle",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3533b6f6_a775ca71",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "Using [-3, 4] so that it is clear that it is inclusive ?",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b9c2ac_fc9b4d49",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "Can we just make these a table like\nvector1       vector2        angle    orientation_value\n    0             +           90                0\n\nthe angle value is depending on how you count 0 degree is.",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_2c90db2a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "please fix the commenting format.",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_4c356780",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "should [0][2] \u003d 1 ?",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b9c2ac_7cd99d35",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "int index_1 \u003d vector1 \u003c\u003d 0 ? (vector1 \u003d\u003d 0 ? 1 : 0) : 2;",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b9c2ac_3c156532",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "please fix the commenting format.",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3533b6f6_87852eeb",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "this line should be indented more ?",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55402a75_0ceb5fb5",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "why changing the indentation ?",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b9c2ac_3ca005ab",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T00:25:51Z",
+      "side": 1,
+      "message": "can you move this below with other ABS_MT_XXX params ?",
+      "revId": "c6ba0be569d927ab6ed577d2e666d5480d4f0f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

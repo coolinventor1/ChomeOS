@@ -158,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_27a68220",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-29T18:08:26Z",
+      "side": 1,
+      "message": "Andrew Bresticker, I am sorry. I think I am missing something in this context.\n\nDo you suggest us to remove these macros and use the hardcoded values (1, 8, 64 \u0026 512) in the code while computing timebase steps inside the following function ?\n\nint img_pwm_get_div_and_tmbase()",
+      "parentUuid": "956b82dc_1d10816f",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_f6952817",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1

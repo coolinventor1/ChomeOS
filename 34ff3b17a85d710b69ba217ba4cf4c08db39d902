@@ -248,6 +248,23 @@
     },
     {
       "key": {
+        "uuid": "55abca56_ae103bbe",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-29T12:20:55Z",
+      "side": 1,
+      "message": "Andrew Bresticker, Ezequiel,\n\nPlease review the following approach and let me know your comments.\n\n\nRegarding Channel Request API:\n\nIf we have to provide channel request API to the driver consumers, after careful consideration, I am thinking of implementing an API similar to the following.\n\nPlease note that I am planning to move the pointer pdm_dev from the img_pdm_probe function and make it global to the file. I am planning to access the global pdm device pointer (pdm_dev) from my proposed Channel Request and Channel Free APIs.\n\n\n/*\n * Move the pdm_dev pointer from driver probe function and make it\n * global to the file. Use the pointer from the proposed Channel Request\n * and Channel Free APIs.\n */\n\nstatic struct img_pdm_device *pdm_dev \u003d NULL;\n\nint img_pdm_channel_request(unsigned int ch_num)\n{\n        /* Channel requested before the probe called */\n        if (pdm_dev \u003d\u003d NULL)\n                return -ENOMEM;\n\n        if(ch_num \u003e\u003d NUM_PDM)\n                return -EINVAL;\n\n        /* See if hardware restricted access to this channel */\n        if (!test_bit(i, \u0026pdm_dev-\u003echannel_map))\n                return -EBUSY;\n\n        /* See if channel is already requested by other users */\n        if (test_bit(ch_num, \u0026pdm_dev-\u003epdm_request_map))\n                return -EBUSY;\n\n        set_bit(ch_num, \u0026pdm_dev-\u003epdm_request_map);\n\n        return ch_num;\n}\n\nint img_pdm_channel_free(unsigned int ch_num)\n{\n        /* Channel requested before the probe called */\n        if (pdm_dev \u003d\u003d NULL)\n                return -ENOMEM;\n\n        if(ch_num \u003e\u003d NUM_PDM)\n                return -EINVAL;\n\n        /* See if hardware restricted access to this channel */\n        if (!test_bit(i, \u0026pdm_dev-\u003echannel_map))\n                return -EBUSY;\n\n        clear_bit(ch_num, \u0026pdm_dev-\u003epdm_request_map);\n\n        return ch_num;\n}",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2

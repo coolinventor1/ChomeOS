@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "354d76af_1ff26730",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address this in the next patch set.",
+      "parentUuid": "15a5d282_cc8ee38a",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_6c656f3d",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -98,6 +116,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "I don\u0027t think the DIV_VAL_* defines add much.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75ae0e67_9a049d3a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "Shall We keep the macros with hard coded values.",
+      "parentUuid": "15a5d282_6c656f3d",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_ba015929",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address this in the next patch set.",
+      "parentUuid": "f52f5eb3_f6952817",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_acd7e775",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -132,6 +186,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "Drop the \"inline\"",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_5fecef4e",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "15a5d282_acd7e775",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +227,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_7a21a1c8",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "f52f5eb3_b649e02a",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_7658f8f8",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -166,6 +256,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "This message seems unrelated.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_9fddd799",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "f52f5eb3_7658f8f8",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "354d76af_ffda1b9d",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "75436e81_e116006a",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5396603_c33ca80a",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -200,6 +326,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "This assignment isn\u0027t necessary.",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_dfd75f75",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "b5396603_c33ca80a",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +367,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_1a266de2",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "75436e81_41453472",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953e22e9_021a0c8e",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -234,6 +396,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "DIV_ROUND_UP()?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55abca56_8ef45f68",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "953e22e9_021a0c8e",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +437,24 @@
     },
     {
       "key": {
+        "uuid": "55abca56_aef11b77",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "75436e81_813f3cde",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_f61fe8f3",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -268,6 +466,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55abca56_4e0c27de",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "f52f5eb3_f61fe8f3",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +507,24 @@
     },
     {
       "key": {
+        "uuid": "354d76af_1f9707ae",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "75436e81_6144b074",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_b625604c",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -302,6 +536,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "nit: maybe call this \"img,available-pwm-channels\" instead?",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55abca56_6e11e3f6",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "f52f5eb3_b625604c",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +577,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_da0f754d",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "75436e81_01332c18",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5341a09_c4ab1095",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -336,6 +606,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55abca56_0e162ff0",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "d5341a09_c4ab1095",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +647,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_9a19fd9b",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "d5341a09_84c2a85f",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5341a09_e45d7436",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -370,6 +676,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "Should probably include the SoC name in the compatible value, e.g. \"img,pistachio-pwm\".",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_7f9c4bce",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "d5341a09_e45d7436",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +717,24 @@
     },
     {
       "key": {
+        "uuid": "55abca56_ceffb73b",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "15a5d282_0c439b8e",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_ac5a8773",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -410,6 +752,24 @@
     },
     {
       "key": {
+        "uuid": "354d76af_5fa18f06",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "15a5d282_ac5a8773",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_f6d888fe",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1
@@ -421,6 +781,24 @@
       "writtenOn": "2014-10-28T04:36:53Z",
       "side": 1,
       "message": "nit: no newline before module_platform_driver()",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d76af_bfa53315",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119104
+      },
+      "writtenOn": "2014-10-29T12:36:08Z",
+      "side": 1,
+      "message": "OK. Will address in the next patch set.",
+      "parentUuid": "f52f5eb3_f6d888fe",
       "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

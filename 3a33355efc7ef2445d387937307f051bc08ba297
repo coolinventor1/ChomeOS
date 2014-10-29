@@ -16,6 +16,24 @@
       "revId": "3a33355efc7ef2445d387937307f051bc08ba297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b507a651_365a00cd",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-10-29T21:51:04Z",
+      "side": 1,
+      "message": "Yep. I\u0027ll eventually make a macro for this ala COMPOSITE().",
+      "parentUuid": "75ae0e67_1575def6",
+      "revId": "3a33355efc7ef2445d387937307f051bc08ba297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

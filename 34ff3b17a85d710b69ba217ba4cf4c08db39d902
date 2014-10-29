@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "354d76af_dfa2bf37",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-29T10:23:34Z",
+      "side": 1,
+      "message": "We have used \"cosmic,adc-available-channels\" for the ADC driver, so I think it\u0027s best to be consistent and use \"img,available-pdm-channels\" here.",
+      "parentUuid": "154a3299_fb506fa0",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2

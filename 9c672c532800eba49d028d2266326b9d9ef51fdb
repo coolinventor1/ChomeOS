@@ -176,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "d5bfba8a_f28e198a",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-29T19:50:47Z",
+      "side": 1,
+      "message": "Yes, please use the hard-coded values.",
+      "parentUuid": "f55e7e2a_27a68220",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_f6952817",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1

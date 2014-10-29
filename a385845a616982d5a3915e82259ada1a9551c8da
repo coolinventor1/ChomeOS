@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "75436e81_e41f2ef4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T02:37:18Z",
+      "side": 1,
+      "message": "Moved this to the cros_ec_dev.c as discussed.",
+      "parentUuid": "b5396603_c6b5d6c6",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953e22e9_22ec70a0",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "95b9c2ac_fc602dab",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T02:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953e22e9_22ec70a0",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953e22e9_e2d8c8fe",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-28T06:34:11Z",
       "side": 1,
       "message": "That code will not work on Ryu.\nCan you connect yourself on top of a cros_ec_dev instead of an cros_ec_device? \nEach time a cros_ec_dev is created, we can send a EC_CMD_USB_PD_PORTS command and trigger a mfd object creation.",
+      "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953e22e9_68f657f4",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T02:37:18Z",
+      "side": 1,
+      "message": "TODO take care of!",
+      "parentUuid": "953e22e9_e2d8c8fe",
       "revId": "a385845a616982d5a3915e82259ada1a9551c8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -265,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "75ae0e67_5ad4e500",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-29T12:48:42Z",
+      "side": 1,
+      "message": "You are not strictly protecting anything, as users can still collide by calling the functions without actually requesting them.\n\nI think the request() should return an opaque handler or cookie (just some struct pointer?). This handler is then used to control the PDM, and also to release it.\n\nAnd you\u0027ll probably need a mutex to avoid races.\n\nAlso, can\u0027t we do some virtual to hardware PDM channel mapping, as we are doing for the PWM? I don\u0027t see the point of exposing a channel that\u0027s forbidden because of hardware wiring.",
+      "parentUuid": "55abca56_ae103bbe",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2

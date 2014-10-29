@@ -69,6 +69,24 @@
       "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_7796a2da",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-29T00:19:41Z",
+      "side": 0,
+      "message": "Tuomas told me He saw unbalance clk_enable/disable, so he fixed that and squashed into this one. I have not reproduced the issue. I will ask him send another fix to upstream, not squash into this one. Thanks.",
+      "parentUuid": "b552464f_787461c3",
+      "revId": "4f4e3f7d60a125aa793e5d2ecd3b9abfbcf86ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

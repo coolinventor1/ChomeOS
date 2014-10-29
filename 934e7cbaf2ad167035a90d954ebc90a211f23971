@@ -16,6 +16,24 @@
       "revId": "934e7cbaf2ad167035a90d954ebc90a211f23971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35665637_d7161e6a",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-storm.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-10-29T16:57:27Z",
+      "side": 1,
+      "message": "I thought about that when I did it actually, yes. Agree it\u0027s better. It\u0027ll probably also initialize it later, which is good as it will avoid briding WAN with LAN for too a couple of seconds.\nI\u0027ll push an update.",
+      "parentUuid": "756c4e15_1921efc9",
+      "revId": "934e7cbaf2ad167035a90d954ebc90a211f23971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

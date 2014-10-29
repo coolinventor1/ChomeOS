@@ -19,7 +19,7 @@
 
 	soc {
 		pinmux@800000 {
-			pinctrl-0 = <&rgmii0_pinmux>;
+			pinctrl-0 = <&rgmii0_pinmux &switch_reset>;
 			pinctrl-names = "default";
 
 			sdcc1_pins: sdcc1_pinmux {
@@ -111,6 +111,13 @@
 				clk {
 					pins = "gpio21";
 					drive-strength = <12>;
+				};
+			};
+
+			switch_reset: switch_reset {
+				mux {
+					pins = "gpio26";
+					output-low;
 				};
 			};
 		};
@@ -355,6 +362,7 @@
 			compatible = "qca8337-lite";
 			mdiobus = <&mdio0>;
 		};
+
 		watchdog@208a038 {
 			compatible = "qcom,kpss-wdt-ipq8064";
 			reg = <0x0208a038 0x40>;

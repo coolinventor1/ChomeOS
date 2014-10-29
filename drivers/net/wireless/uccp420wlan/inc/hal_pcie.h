@@ -42,8 +42,8 @@ extern "C"
 /* Include files */
 
 #define MAX_RX_BUF_PTR_PER_CMD (16)
-#define   MAX_DATA_SIZE_12K    12*1024
-#define   MAX_DATA_SIZE_2K     2*1024
+#define MAX_DATA_SIZE_12K    12*1024
+#define MAX_DATA_SIZE_2K     2*1024
 
 #ifdef CONFIG_UCCP_DMA_ZONE
 struct buf_info {
@@ -112,6 +112,7 @@ struct hal_priv {
 	
 	spinlock_t              uccp_off_lock;
 };
+
 struct hal_hdr {
 	/*! 0xffffffff - hal command or hal event
 	 *  0x0 - lmac command or lmac event 
@@ -151,11 +152,6 @@ struct event_hal {
 int _uccp420wlan_80211if_init(void);
 void _uccp420wlan_80211if_exit(void);
 
-#define HAL_HOST_WIFI_T0_BASE         0xF6000000
-#define HAL_HOST_WIFI_T0_LEN          0x01000000
-#define HAL_HOST_WIFI_T1_BASE         0xF2030000
-#define HAL_HOST_WIFI_T1_LEN          0x00001000
-
 /*Porting information:
  *
  * HAL_HOST_UCCP_BASE: This is physical address as in the host memory map corresponding to the UCCP register region starting from  0x02000400
@@ -172,24 +168,22 @@ void _uccp420wlan_80211if_exit(void);
  * can be changed by IMG in future software releases.
  */
 /*
+#define HAL_HOST_WIFI_T0_BASE         0xF6000000
+#define HAL_HOST_WIFI_T1_BASE         0xF2030000
+#define HAL_HOST_WIFI_T1_LEN          0x00001000
+
 #define HAL_HOST_UCCP_BASE             0x02000400
 #define HAL_HOST_GRAM_BASE             HAL_HOST_WIFI_T0_BASE
 #define HAL_HOST_UCCP_LEN              0x0000007c
 #define HAL_HOST_GRAM_LEN   	       0x00066CC0
 #define HAL_UCCP_GRAM_BASE	       		0xB7000000
-*/
-
-#define HAL_HOST_UCCP_BASE             0x02000400
-#define HAL_HOST_GRAM_BASE             HAL_HOST_WIFI_T0_BASE
-#define HAL_HOST_UCCP_LEN              	0x0000007c
-#define HAL_HOST_GRAM_LEN   	       	0x00066CC0
-#define HAL_UCCP_GRAM_BASE	       		0xB7000000
-
-
 #define HAL_HOST_UCCP_BASE_PCIE_OFFSET	0x00e00000			
 #define HAL_HOST_GRAM_BASE_PCIE_OFFSET	0x00800000
 #define HAL_UCCP_GRAM_BASE_PCIE_OFFSET	0x00c00000
+*/
 
+#define HAL_UCCP_GRAM_BASE	      0xB7000000
+#define HAL_HOST_WIFI_T0_LEN          0x01000000
 
 /* Register HOST_TO_UCCP_CORE_CMD */
 #define HOST_TO_UCCP_CORE_CMD        0x0030
@@ -234,6 +228,14 @@ void _uccp420wlan_80211if_exit(void);
 #define TCF_INT_MASTER_CLEAR_SHIFT    	31
 #define TCF_INT_CLEAR_SHIFT    		13
 
+#define TCF_TEST_CTRL			0x98
+#define TCF_TEST_CTRL_ADDR	        ((hpriv->tcf_reg_base_addr) + TCF_TEST_CTRL)
+#define TCF_TEST_CTRL_ADDRESS_FORCE	0
+#define TCF_TEST_CTRL_PCI_TEST_MODE	6
+#define TCF_TEST_CTRL_HOST_ONLY_MODE	7
+#define TCF_TEST_CTRL_HOST_PHY_MODE	8
+
+
 /******************************************************************************************************/
 #define HAL_SHARED_MEM_OFFSET           0x45ffc
 #define HAL_SHARED_MEM_MAX_MSG_SIZE		60
@@ -266,8 +268,9 @@ void _uccp420wlan_80211if_exit(void);
 #ifdef CONFIG_PALLADIUM
 #define HAL_HOST_UCCP_RAM_START        0x5c000000
 #else /* CONFIG_PALLADIUM */
-#define HAL_HOST_UCCP_RAM_START        DDR_PHYS_WLN_BASE /* target */
+#define HAL_HOST_UCCP_RAM_START        0x03C00000 //DDR_PHYS_WLN_BASE /* target */
 #endif /* CONFIG_PALLADIUM */
+
 #ifdef BB_LOOPBACK
 #define HAL_HOST_UCCP_RAM_LEN		20 * 1024 * 1024		/* for loopback test */
 #else /* BB_LOOPBACK */
@@ -283,8 +286,10 @@ void _uccp420wlan_80211if_exit(void);
 #define WIFI_T1_WLN_CGN_OFFSET_ADDR    ((hpriv->wifi_t1_addr) + WIFI_T1_WLN_CGN_OFFSET)
 
 /* Each valid offset is set to wifi_T1 */
+#if 0
 #define WLN_CGN_HOST_TO_SYSBUS_PARAM   (HAL_HOST_UCCP_BASE      & 0xFF000000)
 #define WLN_CGN_HOST_TO_GRAM_PARAM     (HAL_UCCP_GRAM_BASE      & 0xFF000000)
+#endif
 
 /* Shift the amount of movement of each the offset */
 #define WLN_CGN_HOST_SYS_ADDR_SHIFT    (24)  /* 32bit - valid offset 8bit  - start pos 0bit	*/

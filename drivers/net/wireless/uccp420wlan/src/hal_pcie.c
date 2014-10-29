@@ -167,6 +167,7 @@ static unsigned long rx_cnt = 0;
 //#define CHECK_SRC_PTR(x, y) ((x) >= (y) && (x) <= (y) + HAL_HOST_UCCP_RAM_LEN)
 #define CHECK_PKT_DESC(x) ((x) >= 0 && (x) < 80)//MAX_RX_BUFS
 
+#if 0
 static void
 set_host_sys_addr_offset(unsigned long offset)
 {
@@ -178,6 +179,7 @@ set_host_sys_addr_offset(unsigned long offset)
 	/* Offset switched */
 	writel(val, (void __iomem *)(WIFI_T1_WLN_CGN_OFFSET_ADDR));
 }
+#endif
 
 
 int reset_hal_params(void)
@@ -225,14 +227,13 @@ static void tx_tasklet_fn(unsigned long data)
 	//	printk(KERN_DEBUG "%s: xmit dump\n", hal_name);
 //		print_hex_dump(KERN_DEBUG, " ", DUMP_PREFIX_NONE, 16, 1, skb->data, skb->len, 1);
 #endif
-
 		/* getting current time */
 		do_gettimeofday(&tv_start);
 		while (!hal_ready(priv)) {
 			/* acquisition of the elapsed time */
 			do_gettimeofday(&tv_now);
 			
-	printk(KERN_DEBUG "tx_tasklet_fn: getting Current time\n");
+	                printk(KERN_DEBUG "tx_tasklet_fn: getting Current time\n");
 			if ((tv_now.tv_sec - tv_start.tv_sec) == 0) {
 				usec_diff = tv_now.tv_usec - tv_start.tv_usec;
 			} else {
@@ -241,13 +242,12 @@ static void tx_tasklet_fn(unsigned long data)
 			}
 			/* checking the 1st Milestone & time-out(1000000usec) */
 			if (usec_diff > 1000 * 1000) { 
-	printk(KERN_DEBUG "tx_tasklet_fn: usec_diff > 5000 * 1000\n");
+	                        printk(KERN_DEBUG "tx_tasklet_fn: usec_diff > 5000 * 1000\n");
 				break;
 			}
-
 		}
 #if 1
-	printk(KERN_DEBUG "tx_tasklet_fn: calling second hal_ready\n");
+	        printk(KERN_DEBUG "tx_tasklet_fn: calling second hal_ready\n");
 		if (!hal_ready(priv)) {
 			printk(KERN_ERR "%s: Interface not ready for 1000 * 1000 us, dropping command.\n", hal_name);
 			printk(KERN_DEBUG "%s: Interface not ready for 1000 * 1000 us, dropping command.\n", hal_name);
@@ -286,9 +286,9 @@ static void tx_tasklet_fn(unsigned long data)
 
 		spin_unlock_irqrestore(&priv->uccp_off_lock, flags);
 		/* JANA Adding this code for debug */
-	value =  readl((void __iomem *)(HOST_TO_UCCP_CORE_CMD_ADDR));
-	printk(KERN_DEBUG "tx_tasklet_fn: HOST_TO_UCCP_CORE_CMD_ADDR 0x%x and Value is: 0x%x \n", (unsigned int)HOST_TO_UCCP_CORE_CMD_ADDR , (unsigned int)value);
-  /* JANA added above is only for dbeug */
+	        value =  readl((void __iomem *)(HOST_TO_UCCP_CORE_CMD_ADDR));
+	        printk(KERN_DEBUG "tx_tasklet_fn: HOST_TO_UCCP_CORE_CMD_ADDR 0x%x and Value is: 0x%x \n", (unsigned int)HOST_TO_UCCP_CORE_CMD_ADDR , (unsigned int)value);
+                /* JANA added above is only for dbeug */
  	
 		value = (unsigned int) (priv->cmd_cnt);
 		value |= 0x7fff0000;
@@ -373,12 +373,11 @@ static void  hal_send(void      *nwb,
 		spin_unlock_irqrestore(&hpriv->uccp_off_lock, flags);
 	} 
 	hostport_send(hpriv, nwb);
-
 }
 
 static void rx_tasklet_fn(unsigned long data)
 {
-		struct hal_priv *priv = (struct hal_priv *)data;
+	struct hal_priv *priv = (struct hal_priv *)data;
 	struct sk_buff  *skb;
 	unsigned char *buf;
 	unsigned long temp;
@@ -405,10 +404,9 @@ static void rx_tasklet_fn(unsigned long data)
 	int result = -1;
 #endif
         //long test = 0x62;
-		printk(KERN_DEBUG "%s: rx_tasklet_fn\n",hal_name);
+	printk(KERN_DEBUG "%s: rx_tasklet_fn\n",hal_name);
 
 	while ((skb = skb_dequeue(&priv->rxq))) {
-	
 		event_addr = (unsigned int)*((unsigned int *)(skb->cb));
 		event_status_addr =  (unsigned int)*((unsigned int *)(skb->cb + 8));
 		event_len = (unsigned int)*(unsigned int *)(skb->cb + 4); 
@@ -495,7 +493,6 @@ static void rx_tasklet_fn(unsigned long data)
 
 				src_ptr = (void __iomem *)phys_to_virt(rx_buf_info->dma_buf);
 #else
-
 				src_ptr = hpriv->rx_base_addr_uccp_host_ram + 
 					  (pkt_desc * max_data_size);
 
@@ -507,7 +504,6 @@ static void rx_tasklet_fn(unsigned long data)
 				printk(KERN_DEBUG "%s: src_ptr dump : size=200\n", hal_name);
 				print_hex_dump(KERN_DEBUG, " ", DUMP_PREFIX_NONE, 16, 1, src_ptr, 200, 1);
 #endif
-
 				/*offset in UMAC_LMAC_MSG_HDR, points to payload_length*/
 				payload_length = *(((unsigned int *) src_ptr) + 3); /* 802.11hdr + payload Len*/
 				length = *(((unsigned int *)src_ptr) + 5); /* Control Info Len*/
@@ -539,16 +535,14 @@ static void rx_tasklet_fn(unsigned long data)
 						cmd_rx.rx_pkt_data.rx_pkt[count].rx_pkt_ptr  = dma_buf;
 						continue;
 				}
-				
 #ifdef CONFIG_UCCP_DMA_ZONE
 				if(rx_buf_info->dma_buf_priv) {
 					if (rx_buf_info->skb) {
 						rx_skb = rx_buf_info->skb;
 
-						memcpy(skb_put(rx_skb, 
-							       data_length), 
-						       src_ptr, 
-						       data_length);
+						memcpy(skb_put(rx_skb, data_length), 
+                                                       src_ptr, 
+                                                       data_length);
 					} 
 					else {
 						alloc_skb_priv_runtime++;
@@ -655,9 +649,8 @@ static void rx_tasklet_fn(unsigned long data)
 	return;
 }
 
-
 static void hal_register_callback(msg_handler        handler,
-				unsigned char      mod_id)
+				  unsigned char      mod_id)
 {
 	hpriv->rcv_handler = handler;
 }
@@ -675,30 +668,30 @@ static void int_tasklet_fn(unsigned long data)
 	//int isError=0;
 
 	spurious = 0;
-		printk(KERN_DEBUG "%s: interrupt tasklet handler\n",hal_name);
-//		printk(KERN_INFO "interrupt tasklet handler\n");
+	printk(KERN_DEBUG "%s: interrupt tasklet handler\n",hal_name);
+//	printk(KERN_INFO "interrupt tasklet handler\n");
 #if 1
-		value = readl((void __iomem *)(UCCP_CORE_TO_HOST_CMD_ADDR));
-		if(!(value & 0x80000000))
-		{
-			printk(KERN_DEBUG "%s: No Interrupt from MCCP\n",hal_name);
+	value = readl((void __iomem *)(UCCP_CORE_TO_HOST_CMD_ADDR));
+	if(!(value & 0x80000000))
+	{
+		printk(KERN_DEBUG "%s: No Interrupt from MCCP\n",hal_name);
 #ifdef IMG_PCIE_USE_POLLING
-			int_poll_timer.expires = jiffies + 3 * HZ;
-			add_timer(&int_poll_timer);
+		int_poll_timer.expires = jiffies + 3 * HZ;
+		add_timer(&int_poll_timer);
 #endif
-		  	return ;
-		}
+	  	return ;
+	}
 	value = 0;
 	value =  readl((void __iomem *)(TCF_INT_STATUS_ADDR ));
 	printk(KERN_DEBUG "int_tasklet_handler tcf_int-status value: 0x%08x\n", value);
-		printk(KERN_DEBUG "%s: >>>>>>>>>>>>>>>>>>>>>>  Interrupt rcvd from MCCP\n",hal_name);
-		value = 0x80000000;
-		writel(*((unsigned long *)&(value)), (void __iomem *)(HOST_TO_UCCP_CORE_ACK_ADDR ));
+	printk(KERN_DEBUG "%s: >>>>>>>>>>>>>>>>>>>>>>  Interrupt rcvd from MCCP\n",hal_name);
+	value = 0x80000000;
+	writel(*((unsigned long *)&(value)), (void __iomem *)(HOST_TO_UCCP_CORE_ACK_ADDR ));
 #ifdef IMG_PCIE_USE_POLLING
-		add_timer(&int_poll_timer);
+	add_timer(&int_poll_timer);
 #endif
 #endif
-   return;
+        return;
 }
 #endif
 
@@ -730,7 +723,6 @@ static irqreturn_t hal_irq_handler(unsigned long data)
 static irqreturn_t hal_irq_handler(int irq, void  *p)
 #endif
 {
-
 	unsigned int         value;
 	/*JANA changed from unsigned long tounsigned int - need to comeup with clear fix */
 	unsigned int        event_addr, event_status_addr, event_len;
@@ -803,7 +795,7 @@ static irqreturn_t hal_irq_handler(int irq, void  *p)
 		printk(KERN_DEBUG "%s: event len = %d\n", hal_name, (int)event_len);
 #endif
 		if(!isError){
-		skb = dev_alloc_skb(event_len);
+		        skb = dev_alloc_skb(event_len);
 		}
 		if (!skb) {
 			printk(KERN_ERR "%s: out of memory\n", hal_name);
@@ -818,7 +810,7 @@ static irqreturn_t hal_irq_handler(int irq, void  *p)
 		}
 		priv->event_cnt++;
 	} else {
-			spurious = 1;
+		spurious = 1;
 	}
 
 	if (!spurious) {
@@ -836,10 +828,10 @@ static irqreturn_t hal_irq_handler(int irq, void  *p)
 	do_gettimeofday(&tv_now);
 
 	if ((tv_now.tv_sec - tv_start.tv_sec) == 0) {
-			usec_diff = tv_now.tv_usec - tv_start.tv_usec;
+		usec_diff = tv_now.tv_usec - tv_start.tv_usec;
 	} else {
-			/* exceeding the second */
-			usec_diff = tv_now.tv_usec + (((1000 * 1000) - tv_start.tv_usec) + 1);
+		/* exceeding the second */
+		usec_diff = tv_now.tv_usec + (((1000 * 1000) - tv_start.tv_usec) + 1);
 	}
 	spin_lock_irqsave(&timing_lock, flags);
 	irq_timestamp[irq_ts_index] = usec_diff;
@@ -877,7 +869,7 @@ static void hal_enable_int(void  *p)
 	value |= BIT(UCCP_CORE_INT_IRQ_ENAB_SHIFT);
 	writel(*((unsigned long   *)&(value)), (void __iomem *)(UCCP_CORE_INT_ENAB_ADDR));
 
-	/* JANA NOTE: bellow code to read and display */
+	/* JANA NOTE: below code to read and display */
 	value = 0;
 	value =  readl((void __iomem *)(UCCP_CORE_INT_ENAB_ADDR));
 	printk(KERN_DEBUG "hal_enable_int: UCCP_CORE_INT_ENAB_ADDR 0x%x and Value is: 0x%x \n", (unsigned int)UCCP_CORE_INT_ENAB_ADDR , (unsigned int)value);
@@ -887,12 +879,11 @@ static void hal_enable_int(void  *p)
 	value = BIT(UCCP_CORE_INT_EN_SHIFT);
 	writel(*((unsigned long *)&(value)), (void __iomem *)(UCCP_CORE_INT_ENABLE_ADDR));
 
-	/* JANA NOTE: bellow code to read and display to confirm */
+	/* JANA NOTE: below code to read and display to confirm */
 	value = 0;
 	value =  readl((void __iomem *)(UCCP_CORE_INT_ENABLE_ADDR));
 	printk(KERN_DEBUG "hal_enable_int: UCCP_CORE_INT_ENABLE_ADDR0x%x and Value is: 0x%x \n", (unsigned int)UCCP_CORE_INT_ENABLE_ADDR, (unsigned int)value);
 	/* JANA NOTE - END */
-
 
 	spin_unlock_irqrestore(&hpriv->uccp_off_lock, flags);
 
@@ -1042,7 +1033,7 @@ int hal_start(struct proc_dir_entry *main_dir_entry)
 #endif
 	hal_proc_init(main_dir_entry);	
 
-	/* JANA NOTE: bellow code to enable PCIE interrupt */
+	/* JANA NOTE: below code to enable PCIE interrupt */
 	/* Enable PCIE Interrupts  by enabling TCF interrupt control registers*/
 #if 1
 	value = 0;
@@ -1062,7 +1053,8 @@ int hal_start(struct proc_dir_entry *main_dir_entry)
 	return 0;
 }
 
-int hal_stop(struct proc_dir_entry *main_dir_entry) {
+int hal_stop(struct proc_dir_entry *main_dir_entry) 
+{
 	printk(KERN_DEBUG "%s: hal_stop START\n",__func__);
 	/*This is created in hal_start*/
 	remove_proc_entry("hal_stats", main_dir_entry);
@@ -1072,15 +1064,8 @@ int hal_stop(struct proc_dir_entry *main_dir_entry) {
 }
 
 /*unmap and release all resoruces*/
-static int cleanup_all_resources(void) {
-
-	/* unmap UCCP memory */
-	//iounmap((void __iomem *)hpriv->uccp_mem_addr);
-	//release_mem_region(HAL_HOST_UCCP_BASE, HAL_HOST_UCCP_LEN);
-	/* unmap GRAM */
-	//iounmap((void __iomem *)hpriv->gram_mem_addr);
-	//release_mem_region(HAL_WLAN_GRAM_START, HAL_WLAN_GRAM_LEN);
-	/* unmap UCCP Host RAM */
+static int cleanup_all_resources(void) 
+{
 	printk(KERN_DEBUG "%s: cleanup_all_resources START\n",__func__);
 #ifdef CONFIG_UCCP_DMA_ZONE
 	if (hpriv->base_addr_uccp_host_ram) {
@@ -1088,10 +1073,9 @@ static int cleanup_all_resources(void) {
 		hpriv->base_addr_uccp_host_ram = NULL;
 	}
 #else
-	//iounmap(hpriv->base_addr_uccp_host_ram);
-	//release_mem_region(HAL_HOST_UCCP_RAM_START, HAL_HOST_UCCP_RAM_LEN);
+	iounmap(hpriv->base_addr_uccp_host_ram);
+	release_mem_region(HAL_HOST_UCCP_RAM_START, HAL_HOST_UCCP_RAM_LEN);
 #endif
-	//iounmap(hal_pcie_base_addr);
 	hpriv->base_addr_uccp_host_ram = NULL;
 	kfree(hpriv);
 	return 0;
@@ -1112,7 +1096,6 @@ static int hal_deinit(struct pci_dev *pdev)
 	tasklet_kill(&hpriv->rx_tasklet);
 	tasklet_kill(&hpriv->int_tasklet);
 
-
 	while ((skb = skb_dequeue(&hpriv->rxq)))
 		dev_kfree_skb_any(skb);
 	while ((skb = skb_dequeue(&hpriv->txq)))
@@ -1129,14 +1112,16 @@ static int hal_init(struct pci_dev *pdev)
 {
 	printk(KERN_DEBUG "%s: hal_init START\n",__func__);
 
-
 	hpriv->shm_offset =  shm_offset;
 
 	if (hpriv->shm_offset != HAL_SHARED_MEM_OFFSET)
 		printk(KERN_DEBUG "%s: Using shared memory offset 0x%lx\n", hal_name, hpriv->shm_offset);
-		printk(KERN_DEBUG "hal_init: uccp_mem_addr 0x%lx\n",hpriv->uccp_mem_addr);
-		printk(KERN_DEBUG "hal_init: gram_mem_addr 0x%lx\n",hpriv->gram_mem_addr);
-		printk(KERN_DEBUG "hal_init: tcf_reg_base_addr 0x%lx\n",hpriv->tcf_reg_base_addr);
+
+#if 0
+	printk(KERN_DEBUG "hal_init: uccp_mem_addr 0x%lx\n",hpriv->uccp_mem_addr);
+	printk(KERN_DEBUG "hal_init: gram_mem_addr 0x%lx\n",hpriv->gram_mem_addr);
+	printk(KERN_DEBUG "hal_init: tcf_reg_base_addr 0x%lx\n",hpriv->tcf_reg_base_addr);
+#endif
 
 #ifdef CONFIG_UCCP_DMA_ZONE
 	printk(KERN_DEBUG "%s: hal_init CONFIG_UCCP_DMA_ZONE\n");
@@ -1147,20 +1132,45 @@ static int hal_init(struct pci_dev *pdev)
 	if (!hpriv->base_addr_uccp_host_ram) {
 		printk(KERN_ERR "%s: Alloc for UCCP DMA area failed\n",
 		       __func__);
-		iounmap((void __iomem *)hpriv->uccp_mem_addr);
-		//release_mem_region(HAL_HOST_UCCP_BASE, HAL_HOST_UCCP_LEN);
-		iounmap((void __iomem *)hpriv->gram_mem_addr);
-		//release_mem_region(HAL_WLAN_GRAM_START, HAL_WLAN_GRAM_LEN);
 		kfree(hpriv);
 		return -ENOMEM;
 	} 
+#else
 
+ 	/* Map the reserved  Host RAM for UCCP */
+	if (!request_mem_region(HAL_HOST_UCCP_RAM_START,HAL_HOST_UCCP_RAM_LEN,  "host_uccp_ram")) {
+		printk(KERN_ERR "%s: request_mem_region failed for UCCP Host ram.\n", hal_name);
+		kfree(hpriv);
+		return -ENOMEM;
+	}
+
+	hpriv->base_addr_uccp_host_ram = ioremap_nocache(HAL_HOST_UCCP_RAM_START, HAL_HOST_UCCP_RAM_LEN);	
+
+	if (hpriv->base_addr_uccp_host_ram == 0) {
+		printk(KERN_ERR"%s: ioremap failed\n",__func__);
+		release_mem_region(HAL_HOST_UCCP_RAM_START, HAL_HOST_UCCP_RAM_LEN);
+		kfree(hpriv);
+		return -ENOMEM;
+	} 
+	printk(KERN_DEBUG"%s: ioremap success: %p an phy: 0x%x\n",__func__,
+	       hpriv->base_addr_uccp_host_ram, (unsigned int)virt_to_phys(hpriv->base_addr_uccp_host_ram));
+
+        {
+                //Test whether mapping is really working - the pattern written here should be visible from CS memory window
+                unsigned int addr;
+                unsigned int *base;
+
+                base = (unsigned int *)hpriv->base_addr_uccp_host_ram;
+                for(addr=0x0; addr < 0x200; addr += 4)
+                {
+                        *base = (0xA5A50000 + addr);
+                        base++;
+                }
+        }
 #endif
 
 	/* Register irq handler */
-#ifdef IMG_PCIE_USE_POLLING
-#else
-	//printk(KERN_DEBUG "hal_int request_irq :Irq number: %d\n",pcie_int_line);
+#ifndef IMG_PCIE_USE_POLLING
 	printk(KERN_DEBUG "hal_int request_irq :Irq number: %d\n",pdev->irq);
 	if (request_irq(pdev->irq, hal_irq_handler, IRQF_SHARED, "wlan", hpriv) != 0) {
 		printk(KERN_ERR "%s: Unable to register the Interrupt handler with kernel\n", hal_name);
@@ -1169,8 +1179,7 @@ static int hal_init(struct pci_dev *pdev)
 	}
 #endif
 	/*Allocate space do update data pointers to DCP*/
-	hpriv->hal_tx_data = kzalloc((NUM_TX_DESC * NUM_FRAMES_IN_TX_DESC * sizeof(struct hal_tx_data)), 
-			     GFP_KERNEL);
+	hpriv->hal_tx_data = kzalloc((NUM_TX_DESC * NUM_FRAMES_IN_TX_DESC * sizeof(struct hal_tx_data)), GFP_KERNEL);
 	/* Intialize HAL tasklets */
 	tasklet_init(&hpriv->tx_tasklet, tx_tasklet_fn, (unsigned long)hpriv);
 	tasklet_init(&hpriv->rx_tasklet, rx_tasklet_fn, (unsigned long)hpriv);
@@ -1198,7 +1207,6 @@ static int hal_init(struct pci_dev *pdev)
 #endif
 	printk(KERN_DEBUG "%s: hal_init END\n",__func__);
 	return 0;
-
 }
 
 static void hal_deinit_bufs(void)
@@ -1521,174 +1529,120 @@ __devinit
 #endif
 img_pcie_probe (struct pci_dev *pdev, const struct pci_device_id *ent)
 {
-        //const unsigned int region = fp_cfg_info[ent->driver_data].region;
-        //struct img_private *imgpriv;
-	//unsigned long vmem_addr_start = 0;
 	void __iomem *vmem_addr_start[2] = {NULL, NULL};
 	int rc;
-        //volatile unsigned int *addr;
-        //volatile unsigned int data;
         unsigned int mem_start[2], mem_end[2],mem_len[2];
-        //io_start, io_end,io_len;
-	unsigned int   value = 0;
+	unsigned int value = 0;
 
-        printk("\nImg_pci_probe - START"); 
+        printk("Img_pci_probe - START\n"); 
         
         rc = pci_enable_device(pdev);
         if(rc < 0)
         {
-          printk("\n PCIE dev enable failure");
-          goto err_out_free_dev;
+        	printk("PCIE dev enable failure\n");
+          	goto err_out_free_dev;
         }
-        printk("\n PCIE device enabled"); 
 
         mem_start[0] = pci_resource_start(pdev, 0);
-        printk("\n TCF Local Registers start address:%x ",mem_start[0]); 
-
         mem_end[0] = pci_resource_end(pdev, 0);
-        printk("\n TCF Local Registers end address:%x ",mem_end[0]); 
-
         mem_len[0] = pci_resource_len(pdev, 0);
-        printk("\n TCF Local Registers memory length :%x ",mem_len[0]); 
+
+        printk("TCF Local Registers start address:%x\n",mem_start[0]); 
+        printk("TCF Local Registers end address:%x\n",mem_end[0]); 
+        printk("TCF Local Registers memory length :%x\n",mem_len[0]); 
 
         if(!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM))
         {
-          printk("\n cann't read TCF Local Register Address Bar0");
-          goto err_out_disable_pdev;
+        	printk("Error: Can't read TCF Local Register Address Bar0\n");
+        	goto err_out_disable_pdev;
         }
-        printk("\n TCF Local registers read as MEM mapped");
 
-        
         mem_start[1] = pci_resource_start(pdev, 1);
-        printk("\n VOLT Base addres (Bar1) :%x ",mem_start[1]); 
-
         mem_end[1] = pci_resource_end(pdev, 1);
-        printk("\n VOLT End AddresS:%x ",mem_end[1]); 
-
         mem_len[1] = pci_resource_len(pdev, 1);
-        printk("\n VOLT Address Bar length:%x ",mem_len[1]); 
+
+        printk("VOLT Base addres (Bar1) :%x\n",mem_start[1]); 
+        printk("VOLT End AddresS:%x\n",mem_end[1]); 
+        printk("VOLT Address Bar length:%x\n",mem_len[1]); 
 
         if(!(pci_resource_flags(pdev, 1) & IORESOURCE_MEM))
         {
-          printk("\n cann't read VOLT PCIE resource flags");
-          goto err_out_disable_pdev;
+        	printk("Error: Can't read VOLT PCIE resource flags\n");
+        	goto err_out_disable_pdev;
         }
-        printk("\n VOLT PCIE resource flags read as MEM mapped");
 
-        if((rc = pci_request_regions(pdev, DRV_NAME))){
-          printk("\n Cann't obtain PCIE resources");
-          goto err_out_disable_pdev;
+        if((rc = pci_request_regions(pdev, DRV_NAME)))
+	{
+        	printk("Error: Can't obtain PCIE resources\n");
+        	goto err_out_disable_pdev;
         }
-	printk("\n PCIE acquired regions");
-        if((!pci_dma_supported(pdev, 0x00ffffff))){//DMA_32BIT_MASK
-	
-          printk("\n No DMA supported");
-          goto err_out_free_res;
+        if((!pci_dma_supported(pdev, 0x00ffffff)))//DMA_32BIT_MASK
+	{
+        	printk("No DMA supported\n");
+        	goto err_out_free_res;
 	}
 
-        if((rc = pci_set_dma_mask(pdev, 0x00ffffff))){//DMA_32BIT_MASK
-          printk("\n No usable DMA configuration");
-          goto err_out_free_res;
+        if((rc = pci_set_dma_mask(pdev, 0x00ffffff)))//DMA_32BIT_MASK
+	{
+        	printk("No usable DMA configuration\n");
+          	goto err_out_free_res;
         }
+
 	hpriv = kzalloc(sizeof(struct hal_priv), GFP_KERNEL);
 	if (!hpriv) {
           	goto err_out_free_res;
 	}
 
 	vmem_addr_start[0] = ioremap_nocache(mem_start[0], mem_len[0]);
-    	printk("\n vmem_addr_start - TCF:0x%x ",(unsigned int)vmem_addr_start[0]  ); 
+	vmem_addr_start[1] = ioremap_nocache(mem_start[1], mem_len[1]);
 
 	hpriv->tcf_reg_base_addr = (unsigned int)vmem_addr_start[0];
+    	printk("priv->tcf_reg_base_addr:0x%lx\n",hpriv->tcf_reg_base_addr ); 
         
-	vmem_addr_start[1] = ioremap_nocache(mem_start[1], mem_len[1]);
-    	printk("\n vmem_addr_start VOLT address base:0x%x ",(unsigned int)vmem_addr_start[1]  ); 
 
 	hpriv->uccp_mem_addr = ((unsigned int)(vmem_addr_start[1] + 0xe00400));
 	hpriv->gram_mem_addr = ((unsigned int)(vmem_addr_start[1] + shm_offset +0xc00000));
 	hpriv->wifi_t0_addr = hpriv->gram_mem_addr ;
 	
-    	printk("\n priv->uccp_mem_addr:0x%lx ",hpriv->uccp_mem_addr ); 
-    	printk("\n priv->gram_mem_addr:0x%lx ",hpriv->gram_mem_addr ); 
-	#if 0
-    	printk("\n priv->tcf_reg_base_addr:0x%lx ",hpriv->tcf_reg_base_addr ); 
-	printk("\n priv->wifi_t0_addr:0x%lx ",hpriv->wifi_t0_addr); 
-	#endif
-    	printk("\n value at priv->gram_mem_addr:0x%lx is 0x%x ",hpriv->gram_mem_addr,*(unsigned int*)hpriv->gram_mem_addr ); 
+    	printk("vmem_addr_start VOLT address base:0x%x\n",(unsigned int)vmem_addr_start[1]  ); 
+    	printk("priv->uccp_mem_addr:0x%lx\n",hpriv->uccp_mem_addr ); 
+    	printk("priv->gram_mem_addr:0x%lx\n",hpriv->gram_mem_addr ); 
+	printk("priv->wifi_t0_addr:0x%lx\n",hpriv->wifi_t0_addr); 
+
+    	printk("value at priv->gram_mem_addr:0x%lx is 0x%x\n",hpriv->gram_mem_addr,*(unsigned int*)hpriv->gram_mem_addr); 
 
         if(pci_read_config_byte(pdev, PCI_INTERRUPT_LINE, &pcie_int_line))
 	{
-		printk("\nInterrupt line reading Error");
+		printk("Interrupt line reading Error\n");
         	goto err_out_free_res;
 	}
-	printk("\nPCIE Interrupt line int_line : %d", pcie_int_line);
-	printk("\nPCIE Interrupt line pdev->irq : %d", pdev->irq);
+	printk("PCIE Interrupt line pdev->irq : %d\n", pdev->irq);
 
-    printk("\n write and read the PCIE memory space");
-#if 0
-    	addr = (unsigned int *)(hpriv->uccp_mem_addr); 
-	data = 0x1234567;
-    printk("DEBUG: Write: \n data value write at 0x%x is  0x%x ", addr, data); 
-	*addr = data ;
-	data = 0;
-    	data = (unsigned int)(*addr);
-    printk("DEBUG: Read: \n data value read at 0x%x is  0x%x ", addr, data); 
+#if 1
+	//value = (1<<TCF_TEST_CTRL_ADDRESS_FORCE);
+
+	//Setup UMA mode 
+	value = (1<<TCF_TEST_CTRL_HOST_ONLY_MODE);
+	writel(value, (void __iomem *)(TCF_TEST_CTRL_ADDR));
+
+        printk("%s: TCF Test CTRL Reg Addr:%lx, Val: 0x%x\n", 
+                __func__,
+                (unsigned long)TCF_TEST_CTRL_ADDR,
+                readl((void __iomem *)(TCF_TEST_CTRL_ADDR)));
 #endif
-	/* JANA bellow prints are only for debug */
-	value =0;
-	value =  readl((void __iomem *)(hpriv->tcf_reg_base_addr + 0x00c8));
-	printk(KERN_DEBUG "probe: 0xC8 Value is: 0x%x \n", (unsigned int)value);
-	value =0;
-	value =0;
-	value =  readl((void __iomem *)(hpriv->tcf_reg_base_addr + 0x00d0));
-	printk(KERN_DEBUG "probe: 0xD0 Value is: 0x%x \n", (unsigned int)value);
-	value =0;
-	value =  readl((void __iomem *)(hpriv->tcf_reg_base_addr + 0x00d8));
-	printk(KERN_DEBUG "probe: 0xD8 Value is: 0x%x \n", (unsigned int)value);
-	value =0;
-	value =  readl((void __iomem *)(hpriv->tcf_reg_base_addr + 0x00e0));
-	printk(KERN_DEBUG "probe: 0xE0 Value is: 0x%x \n", (unsigned int)value);
 
-#if 0
-    	pci_read_config_dword(pdev, 0x0, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: ---------------------------------------- \n" );
-    	pci_read_config_dword(pdev, 0x000, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: config 0x0 value is: 0x%x \n",pcie_config_word );
-	pcie_config_word = 0;
-    	pci_read_config_dword(pdev, 0x004, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: config 0x004 value is: 0x%x \n",pcie_config_word );
-	pcie_config_word |= (1<< 10);
-    	pci_write_config_dword(pdev, 0x004, pcie_config_word);
-	pcie_config_word = 0;
-    	pci_read_config_dword(pdev, 0x004, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: config after write:  0x004 value is: 0x%x \n",pcie_config_word );
-	pcie_config_word = 0;
-    	pci_read_config_dword(pdev, 0x050, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: config 0x050 value is: 0x%x \n",pcie_config_word );
-	pcie_config_word |= (1<< 16);
-    	pci_write_config_dword(pdev, 0x050, pcie_config_word);
-	pcie_config_word = 0;
-    	pci_read_config_dword(pdev, 0x050, &pcie_config_word);
-	printk(KERN_DEBUG "pcie_probe: config after write:  0x050 value is: 0x%x \n",pcie_config_word );
-	printk(KERN_DEBUG "pcie_probe: ---------------------------------------- \n" );
+        printk("sizeof: int:%u, long:%u, ptr:%u\n", sizeof(int), sizeof(long), sizeof(int *));
 
-	/* JANA - enable pcie interrupts */
-	pci_set_master(pdev);
-	value = pci_enable_msi(pdev);	
-	printk(KERN_DEBUG "pcie_probe: MSI enable function result %d \n", value );
-#endif
 	/* Initialize the rest of the layer */
 	hal_ops.init(pdev);
 	return 0;
 
 err_out_free_res:
-  pci_release_regions(pdev);
+	pci_release_regions(pdev);
 err_out_disable_pdev:
-  pci_disable_device(pdev);
+  	pci_disable_device(pdev);
 err_out_free_dev:
-
-
 	return 0;
-	
 }
 
 void

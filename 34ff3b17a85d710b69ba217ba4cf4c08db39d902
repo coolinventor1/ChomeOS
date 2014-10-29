@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_679c7ace",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-10-29T17:57:53Z",
+      "side": 1,
+      "message": "Yes. I agree with your first comment. I think I can take the following as a reference for my pdm_channel_request function implementation.\n\nhttp://lxr.free-electrons.com/source/arch/arm/plat-pxa/pwm.c?v\u003d3.5#L46\n\nRegarding your second comment, virtual to hardware channel mapping will be done even in this driver.",
+      "parentUuid": "75ae0e67_5ad4e500",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2

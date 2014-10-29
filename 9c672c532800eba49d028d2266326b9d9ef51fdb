@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "956b82dc_1d10816f",
+        "filename": "drivers/pwm/img-pwm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-29T16:24:34Z",
+      "side": 1,
+      "message": "No, the macros don\u0027t add anything in this case.",
+      "parentUuid": "75ae0e67_9a049d3a",
+      "revId": "9c672c532800eba49d028d2266326b9d9ef51fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52f5eb3_f6952817",
         "filename": "drivers/pwm/img-pwm.c",
         "patchSetId": 1

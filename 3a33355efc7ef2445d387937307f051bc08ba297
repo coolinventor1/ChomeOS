@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ae0e67_1575def6",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-29T21:42:44Z",
+      "side": 1,
+      "message": "I\u0027d like the registering to move to the common branch-list - ideally next to the mmc clocks themselfs. You could for example introduce a new branch-type for this.\n\nReason is that we do not sprinkle clock definitions all over the clock driver :-)",
+      "revId": "3a33355efc7ef2445d387937307f051bc08ba297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

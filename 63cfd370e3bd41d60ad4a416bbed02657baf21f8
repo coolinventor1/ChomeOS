@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55690a05_f50998c8",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2014-10-29T16:20:01Z",
+      "side": 1,
+      "message": "you can put the declaration and initialization together.",
+      "revId": "63cfd370e3bd41d60ad4a416bbed02657baf21f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

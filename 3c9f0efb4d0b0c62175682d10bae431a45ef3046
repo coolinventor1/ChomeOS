@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "75f1aea1_746ac00d",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Potentially, but figuring out the ACPI plumbing is going to be a bit tricky.  One thought I\u0027ve had is to write an  ACPI gpiochip driver that demuxes the ACPI notifications into interrupts that can are then delivered to a variety of drivers.",
+      "parentUuid": "d5bfba8a_9ec1e9ba",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "756c4e15_bce1c930",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4
@@ -47,6 +65,24 @@
       "writtenOn": "2014-10-29T18:41:26Z",
       "side": 1,
       "message": "you don\u0027t need ec_device field. Use ec_dev-\u003eec_dev",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f1aea1_37f79af3",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Yes. However, I was finding using ec_dev to represent cros_ec_dev and ec_dev-\u003eec_dev to represent cros_ec_device confusing.  I added the field in the charger structure to keep the naming easier to follow at the cost of burning one extra field in that structure.\n\nMaybe we should rename ec_dev\u0027s ec_dev field to ec_device as a separate refactor?",
+      "parentUuid": "756c4e15_bce1c930",
       "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "55690a05_fb1347c9",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "f5fd9e73_32069010",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35665637_da3925c6",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4
@@ -81,6 +135,24 @@
       "writtenOn": "2014-10-29T18:41:26Z",
       "side": 1,
       "message": "WARN() we are in big trouble.",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55690a05_1b244321",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "35665637_da3925c6",
       "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "b507a651_1611bcf7",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Yes, storage of one pointer is the intent since this driver has to loop over all the power supplies (the EC doesn\u0027t send per port events currently).\n\nYes, I don\u0027t like the deep linking either.  The ideal implementation is to write the acpi gpiochip driver and register an irq handler with that driver.  When EC sends the charge update event, the irq handler in this driver will get called.",
+      "parentUuid": "35665637_1a90bd2a",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35665637_fa98614f",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4
@@ -115,6 +205,24 @@
       "writtenOn": "2014-10-29T18:41:26Z",
       "side": 1,
       "message": "no cleanup of ec_device-\u003echarger?",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "950c6279_d52f2ca6",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-29T21:45:59Z",
+      "side": 1,
+      "message": "Good point. Will do.",
+      "parentUuid": "35665637_fa98614f",
       "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

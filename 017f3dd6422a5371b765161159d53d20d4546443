@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d5e601_46a606cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-30T15:03:33Z",
+      "side": 1,
+      "message": "Should have been chrome-os-partner:33322.  Doh.",
+      "revId": "017f3dd6422a5371b765161159d53d20d4546443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -301,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "952542f1_4dd3ad96",
+        "filename": "drivers/misc/img-pdm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-30T00:31:55Z",
+      "side": 1,
+      "message": "\u003e Also, can\u0027t we do some virtual to hardware PDM channel mapping, as we are doing for the PWM? I don\u0027t see the point of exposing a channel that\u0027s forbidden because of hardware wiring.\n\nI actually would prefer we do *not* do the virtual to hardware mapping and instead just reject requests to map the reserved channels.  I think I made a similar comment in the PWM driver.  The device-tree (or platform data or whatever) should describe the hardware, and thus should refer to the actual hardware channel and not use some software-defined mapping.",
+      "parentUuid": "75ae0e67_5ad4e500",
+      "revId": "34ff3b17a85d710b69ba217ba4cf4c08db39d902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15a5d282_cc9b4303",
         "filename": "drivers/misc/img-pdm.c",
         "patchSetId": 2

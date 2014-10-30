@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_b1950218",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "If cpu run in low frequency,the time of implement dmc_set_rate_in_sram is too long.It may beyond vblank time.So we need set cpu frequency to maximum.\nI will leave this out of the patch,and add a new patch to do it.",
+      "parentUuid": "953e22e9_628af8f8",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5396603_66fcca81",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "This completion is unused.",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_3d69db66",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "I will remove it.",
+      "parentUuid": "b5396603_66fcca81",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_71754a6f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "PMU stuff do not use in this file.I will remove it.",
+      "parentUuid": "75436e81_6134b082",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75436e81_c1282424",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "#defines inline with code should be avoided.",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_5d9147df",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "I will leave it out of function.",
+      "parentUuid": "75436e81_c1282424",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_715f8abc",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "I will leave it out.",
+      "parentUuid": "953e22e9_627f984e",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75436e81_01232c46",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "Inline #defines",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_e7774a42",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "I will leave it out.",
+      "parentUuid": "75436e81_01232c46",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "75c52e23_fd8b5377",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "First,I will break up this function,and divided into 3 functions(about DDR type).But DD3/LPDDR2/LPDDR3\u0027s AC timing is different,I think it\u0027s difficult to use helper functions.",
+      "parentUuid": "75436e81_415a54cd",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5396603_a6ed32cb",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "Should we go to max frequency on suspend? It would probably be best to put this in the devfreq driver though.",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_715eaae9",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "I will remove it.",
+      "parentUuid": "b5396603_a6ed32cb",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_7111caf6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "OK,I will remove it.",
+      "parentUuid": "75436e81_81645c92",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5396603_e6e73ae7",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "This is a little hacked up to fix the deadlocks out. I think we should just throw this part away and move over to pausing the CPUs in the vblank notifier. This will need a change to kernel/smp.c to allow us to grab the call locks before we wait for the vblank, but it lowers the actual time when all of the other CPUs are paused by a couple orders of magnitude.",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_d128b623",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "sorry,I don\u0027t know how to do it about change to kernel/smp.c.Can you tell me more about it,thanks.",
+      "parentUuid": "b5396603_e6e73ae7",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "b5b406b1_315832f8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "OK,I will leave it out.",
+      "parentUuid": "b5396603_86ac6e81",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75436e81_a16a3857",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2014-10-28T06:29:37Z",
       "side": 1,
       "message": "Dylan suggested using a hardware breakpoint here. Is that applicable?",
+      "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_477f364e",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-10-30T02:57:45Z",
+      "side": 1,
+      "message": "Sorry,what is the purpose of using a hardware breakpoint here?Debug?",
+      "parentUuid": "75436e81_a16a3857",
       "revId": "8fc2bbc4d19039c74620cef9c669d7aabe7baf0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

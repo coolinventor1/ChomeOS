@@ -126,7 +126,7 @@ static int rk3288_vpu_open(struct file *filp)
 	return ret;
 	/* Deinit when failure occured */
 err_queue_init:
-	
+
 err_bad_node:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
@@ -254,11 +254,16 @@ static const struct v4l2_file_operations rk3288_vpu_fops = {
 /* VPU V4L2 probe function */
 static int rk3288_vpu_probe(struct platform_device *pdev)
 {
-	struct rk3288_vpu_dev *dev;
+	struct rk3288_vpu_dev *dev = NULL;
 	struct video_device *vfd;
 	int ret;
 
 	vpu_debug_enter();
+
+	if (!pdev) {
+		dev_err(NULL, "No platform data specified\n");
+		return -ENODEV;
+	}
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev) {
@@ -267,24 +272,20 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	}
 
 	dev->plat_dev = pdev;
-	if (!dev->plat_dev) {
-		dev_err(&pdev->dev, "No platform data specified\n");
-		return -ENODEV;
-	}
+	mutex_init(&dev->vpu_mutex);
+	mutex_lock(&dev->vpu_mutex);
 
-	if (0 > vcodec_hw_probe(pdev))
-		goto err_res;
+	ret = vcodec_hw_probe(pdev);
+	if (ret) {
+		dev_err(&pdev->dev, "vcodec_hw_probe failed\n");
+		goto err_hw_probe;
+	}
 
 	dev->alloc_ctx = vb2_dma_contig_init_ctx(&pdev->dev);
 	if (IS_ERR(dev->alloc_ctx)) {
 		ret = PTR_ERR(dev->alloc_ctx);
-		goto err_res;
+		goto err_dma_contig;
 	}
-
-	mutex_init(&dev->vpu_mutex);
-
-	if (mutex_lock_interruptible(&dev->vpu_mutex))
-		return -ERESTARTSYS;
 
 	ret = v4l2_device_register(&pdev->dev, &dev->v4l2_dev);
 	if (ret)
@@ -297,7 +298,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	if (!vfd) {
 		v4l2_err(&dev->v4l2_dev, "Failed to allocate video device\n");
 		ret = -ENOMEM;
-		mutex_unlock(&dev->vpu_mutex);
 		goto err_enc_alloc;
 	}
 
@@ -313,7 +313,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	if (ret) {
 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
 		video_device_release(vfd);
-		mutex_unlock(&dev->vpu_mutex);
 		goto err_enc_reg;
 	}
 
@@ -333,7 +332,11 @@ err_enc_alloc:
 	v4l2_device_unregister(&dev->v4l2_dev);
 err_v4l2_dev_reg:
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
-err_res:
+err_dma_contig:
+	vcodec_hw_remove(pdev);
+err_hw_probe:
+	mutex_unlock(&dev->vpu_mutex);
+	devm_kfree(&pdev->dev, dev);
 	pr_debug("%s-- with error\n", __func__);
 	return ret;
 }
@@ -345,13 +348,17 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	vpu_debug_enter();
 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
 
-	vcodec_hw_remove(pdev);
+	mutex_lock(&dev->vpu_mutex);
 
 	video_unregister_device(dev->vfd_enc);
-	video_unregister_device(dev->vfd_dec);
+	video_device_release(dev->vfd_enc);
 	v4l2_device_unregister(&dev->v4l2_dev);
 
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
+	vcodec_hw_remove(pdev);
+
+	mutex_unlock(&dev->vpu_mutex);
+	devm_kfree(&pdev->dev, dev);
 
 	return 0;
 }

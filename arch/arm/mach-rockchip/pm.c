@@ -101,7 +101,6 @@ static void rk3288_slp_mode_set(int level)
 
 		mode_set1 |= BIT(PMU_CLR_ALIVE) | BIT(PMU_CLR_BUS) |
 			     BIT(PMU_CLR_PERI) | BIT(PMU_CLR_DMA);
-
 	} else {
 		/*
 		 * arm off, logic normal
@@ -158,7 +157,7 @@ static int rk3288_suspend_enter(suspend_state_t state)
 {
 	local_fiq_disable();
 
-	rk3288_save_settings(ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
+	rk3288_save_settings(ROCKCHIP_ARM_OFF_LOGIC_DEEP);
 
 	cpu_suspend(0, rockchip_lpmode_enter);
 

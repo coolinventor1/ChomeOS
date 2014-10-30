@@ -34,6 +34,24 @@
       "revId": "728a9d24c01ba69d6f449fcf25f54f34dd2e05eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55174a8b_e5eb960a",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-30T00:16:31Z",
+      "side": 1,
+      "message": "He means the \"bridge-\u003efuncs \u003d funcs;\".  I don\u0027t think this will even compile?",
+      "parentUuid": "55402a75_fca22037",
+      "revId": "728a9d24c01ba69d6f449fcf25f54f34dd2e05eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1822,6 +1822,8 @@ err:
 	if (psrv->irq_dec > 0)
 		devm_free_irq(&pdev->dev, psrv->irq_dec, (void *)psrv);
 
+	devm_kfree(dev, psrv);
+
 	return -EPROBE_DEFER;
 }
 
@@ -1838,6 +1840,7 @@ void vcodec_hw_remove(struct platform_device *pdev)
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	devm_release_mem_region(&pdev->dev, res->start, resource_size(res));
 	vcodec_put_clk(psrv);
+	devm_kfree(&pdev->dev, psrv);
 }
 
 static void get_hw_info(struct vcodec_srv_inf *psrv)

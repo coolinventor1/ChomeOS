@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d5b97ad9_dfd1f30b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-30T17:30:29Z",
+      "side": 1,
+      "message": "Instead of renaming cros_ec_dev, I would suggest renaming ec_dev\u0027s ec_dev field to ec_device (since the field name then becomes similar to the struct name that it points to).",
+      "parentUuid": "f5b4bedf_dd6d7fa1",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5fd9e73_32069010",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "But are you sure linking to the last psy only is the right thing to do? I think the keyboard event should be forwarded to all known psy.",
       "parentUuid": "b507a651_1611bcf7",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5b4bedf_fdf16376",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-30T17:30:29Z",
+      "side": 1,
+      "message": "Linking to any of psys works.  cros_usb_pd_charger_power_changed gets a pointer to the charger from the psy and then loops through all associated psys.",
+      "parentUuid": "f5b4bedf_3d5e7be8",
       "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

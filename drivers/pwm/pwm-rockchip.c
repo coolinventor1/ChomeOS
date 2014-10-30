@@ -11,6 +11,7 @@
 
 #include <linux/clk.h>
 #include <linux/io.h>
+#include <linux/list.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
@@ -28,6 +29,7 @@
 
 #define PWM_ENABLE		(1 << 0)
 #define PWM_CONTINUOUS		(1 << 1)
+#define PWM_MODE_MASK		(3 << 1)
 #define PWM_DUTY_POSITIVE	(1 << 3)
 #define PWM_DUTY_NEGATIVE	(0 << 3)
 #define PWM_INACTIVE_NEGATIVE	(0 << 4)
@@ -40,6 +42,8 @@ struct rockchip_pwm_chip {
 	struct clk *clk;
 	const struct rockchip_pwm_data *data;
 	void __iomem *base;
+
+	struct list_head link;
 };
 
 struct rockchip_pwm_regs {
@@ -56,7 +60,11 @@ struct rockchip_pwm_data {
 
 	void (*set_enable)(struct pwm_chip *chip,
 			   struct pwm_device *pwm, bool enable);
+	bool (*get_enable)(struct rockchip_pwm_chip *pc);
 };
+
+/* A list of all Rockchip PWMs enabled by firmware */
+static LIST_HEAD(rockchip_fw_enabled_pwm_list);
 
 static inline struct rockchip_pwm_chip *to_rockchip_pwm_chip(struct pwm_chip *c)
 {
@@ -80,6 +88,14 @@ static void rockchip_pwm_set_enable_v1(struct pwm_chip *chip,
 	writel_relaxed(val, pc->base + pc->data->regs.ctrl);
 }
 
+static bool rockchip_pwm_get_enable_v1(struct rockchip_pwm_chip *pc)
+{
+	u32 val = readl_relaxed(pc->base + pc->data->regs.ctrl);
+
+	return (val & (PWM_CTRL_OUTPUT_EN | PWM_CTRL_TIMER_EN)) ==
+		      (PWM_CTRL_OUTPUT_EN | PWM_CTRL_TIMER_EN);
+}
+
 static void rockchip_pwm_set_enable_v2(struct pwm_chip *chip,
 				       struct pwm_device *pwm, bool enable)
 {
@@ -101,6 +117,14 @@ static void rockchip_pwm_set_enable_v2(struct pwm_chip *chip,
 		val &= ~enable_conf;
 
 	writel_relaxed(val, pc->base + pc->data->regs.ctrl);
+}
+
+static bool rockchip_pwm_get_enable_v2(struct rockchip_pwm_chip *pc)
+{
+	u32 val = readl_relaxed(pc->base + pc->data->regs.ctrl);
+
+	return (val & (PWM_ENABLE | PWM_MODE_MASK)) ==
+		      (PWM_ENABLE | PWM_CONTINUOUS);
 }
 
 static int rockchip_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
@@ -135,6 +159,45 @@ static int rockchip_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
 	writel(0, pc->base + pc->data->regs.cntr);
 
 	clk_disable(pc->clk);
+
+	return 0;
+}
+
+static int rockchip_pwm_handle_fw_settings(struct rockchip_pwm_chip *pc)
+{
+	unsigned long clk_rate;
+	u64 period, duty;
+	int ret;
+
+	ret = clk_enable(pc->clk);
+	if (ret) {
+		dev_err(pc->chip.dev, "Enable clock failed: %d", ret);
+		return ret;
+	}
+
+	if (!pc->data->get_enable(pc)) {
+		clk_disable(pc->clk);
+		return 0;
+	}
+
+	clk_rate = clk_get_rate(pc->clk);
+
+	period = readl(pc->base + pc->data->regs.period);
+	period *= pc->data->prescaler * NSEC_PER_SEC;
+	do_div(period, clk_rate);
+	pc->chip.pwms[0].period = period;
+
+	duty = readl(pc->base + pc->data->regs.duty);
+	duty *= pc->data->prescaler * NSEC_PER_SEC;
+	do_div(duty, clk_rate);
+	pc->chip.pwms[0].duty_cycle = duty;
+
+	list_add(&pc->link, &rockchip_fw_enabled_pwm_list);
+
+	dev_dbg(pc->chip.dev, "FW left duty=%u, period=%u, %d%%\n",
+		pc->chip.pwms[0].duty_cycle,
+		pc->chip.pwms[0].period,
+		100 * pc->chip.pwms[0].duty_cycle / pc->chip.pwms[0].period);
 
 	return 0;
 }
@@ -200,6 +263,7 @@ static const struct rockchip_pwm_data pwm_data_v1 = {
 	.prescaler = 2,
 	.ops = &rockchip_pwm_ops_v1,
 	.set_enable = rockchip_pwm_set_enable_v1,
+	.get_enable = rockchip_pwm_get_enable_v1,
 };
 
 static const struct rockchip_pwm_data pwm_data_v2 = {
@@ -212,6 +276,7 @@ static const struct rockchip_pwm_data pwm_data_v2 = {
 	.prescaler = 1,
 	.ops = &rockchip_pwm_ops_v2,
 	.set_enable = rockchip_pwm_set_enable_v2,
+	.get_enable = rockchip_pwm_get_enable_v2,
 };
 
 static const struct rockchip_pwm_data pwm_data_vop = {
@@ -224,6 +289,7 @@ static const struct rockchip_pwm_data pwm_data_vop = {
 	.prescaler = 1,
 	.ops = &rockchip_pwm_ops_v2,
 	.set_enable = rockchip_pwm_set_enable_v2,
+	.get_enable = rockchip_pwm_get_enable_v2,
 };
 
 static const struct of_device_id rockchip_pwm_dt_ids[] = {
@@ -301,12 +367,39 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
 
 	ret = pwmchip_add(&pc->chip);
 	if (ret < 0) {
-		clk_unprepare(pc->clk);
 		dev_err(&pdev->dev, "pwmchip_add() failed: %d\n", ret);
+		goto err_clk_prepared;
 	}
+
+	ret = rockchip_pwm_handle_fw_settings(pc);
+	if (ret < 0)
+		goto err_pwmchip_added;
+
+	return ret;
+
+err_pwmchip_added:
+	pwmchip_remove(&pc->chip);
+err_clk_prepared:
+	clk_unprepare(pc->clk);
 
 	return ret;
 }
+
+static int rockchip_pwm_init_late(void)
+{
+	struct rockchip_pwm_chip *pc;
+
+	/*
+	 * If nobody has claimed our FW-enabled PWM by the time of late
+	 * initcall then we can let the clock get disabled.
+	 */
+	pr_info("DOUG: PWM clocks gone now\n");
+	list_for_each_entry(pc, &rockchip_fw_enabled_pwm_list, link)
+		clk_disable(pc->clk);
+
+	return 0;
+}
+late_initcall_sync(rockchip_pwm_init_late);
 
 static int rockchip_pwm_remove(struct platform_device *pdev)
 {

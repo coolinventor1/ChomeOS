@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f5b4bedf_dd6d7fa1",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-30T17:12:35Z",
+      "side": 1,
+      "message": "Yes. or rename *ec_dev *ec  to avoid the duplication.\nHow do you suggest I rename cros_ec_dev?",
+      "parentUuid": "756c4e15_bce1c930",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5fd9e73_32069010",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "Yes, storage of one pointer is the intent since this driver has to loop over all the power supplies (the EC doesn\u0027t send per port events currently).\n\nYes, I don\u0027t like the deep linking either.  The ideal implementation is to write the acpi gpiochip driver and register an irq handler with that driver.  When EC sends the charge update event, the irq handler in this driver will get called.",
       "parentUuid": "35665637_1a90bd2a",
+      "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5b4bedf_3d5e7be8",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-30T17:12:35Z",
+      "side": 1,
+      "message": "But are you sure linking to the last psy only is the right thing to do? I think the keyboard event should be forwarded to all known psy.",
+      "parentUuid": "b507a651_1611bcf7",
       "revId": "3c9f0efb4d0b0c62175682d10bae431a45ef3046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

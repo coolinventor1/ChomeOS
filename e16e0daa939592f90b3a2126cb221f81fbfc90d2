@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d5e601_a0ffba3b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-10-30T03:12:52Z",
+      "side": 1,
+      "message": "I did an experiment, and tried running this with the thread priority for the memory driver task set to 1 (highest priority). The time from the vblank notifier start to the thread waking up after the completion was only around 40 us, so we should be able to move to that.\n\nI also found a potential deadlock with the solution for pausing the other cpus in the vblank notifier, so we can\u0027t do that.\n\nIf we grab a bh spinlock on CPU0, then get a vblank irq, we can deadlock if a soft irq on another CPU is waiting for that spinlock.\n\nWe should be able to pause all of the cpus after waking up from the vblank completion. It took about 290 us on average to go from the start of the vblank notifier to being done with changing the memory.",
+      "revId": "e16e0daa939592f90b3a2126cb221f81fbfc90d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

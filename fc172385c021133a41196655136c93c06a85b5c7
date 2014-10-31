@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35b576f8_3c373125",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-10-31T22:30:56Z",
+      "side": 1,
+      "message": "Lets change the prefix to \"CHROMIUM\" instead and update it to \"UPSTREAM\" once the patch lands in an upstream tree (at that point will want to add the git hash to this commit message also).",
+      "revId": "fc172385c021133a41196655136c93c06a85b5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

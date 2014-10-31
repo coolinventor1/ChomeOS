@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d59c1a86_243a7cba",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-10-31T16:01:20Z",
+      "side": 1,
+      "message": "Not sure if it makes sense to allow !CONFIG_OF. Maybe we could select CONFIG_OF or depend on CONFIG_OF in the Kconfig.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

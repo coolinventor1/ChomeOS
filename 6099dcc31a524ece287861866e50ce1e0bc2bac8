@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35b576f8_7cac99ad",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-31T21:30:08Z",
+      "side": 1,
+      "message": "Moved global_pwroff to a hog and put your ddr ones here too.  To make it work it needs to be listed in both the default and sleep places.\n\nNote that I don\u0027t put ddr1_retention here since that\u0027s not hooked up on pinky-rev2 (right??)",
+      "revId": "6099dcc31a524ece287861866e50ce1e0bc2bac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

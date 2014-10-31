@@ -51,13 +51,14 @@ static inline u32 rk3288_l2_config(void)
 
 static void rk3288_fill_in_bootram(u32 level)
 {
-	rkpm_bootdata_cpusp = rk3288_bootram_phy + (SZ_4K - 8);
-	rkpm_bootdata_cpu_code = virt_to_phys(cpu_resume);
+	long offset = (unsigned long *)rk3288_bootram_base -
+		(unsigned long *)rockchip_slp_cpu_resume;
 
-	rkpm_bootdata_l2ctlr_f  = 1;
-	rkpm_bootdata_l2ctlr = rk3288_l2_config();
+	*(&rkpm_bootdata_cpusp + offset) = rk3288_bootram_phy + (SZ_4K - 8);
+	*(&rkpm_bootdata_cpu_code + offset) = virt_to_phys(cpu_resume);
 
-	rkpm_bootdata_ddr_code = 0;
+	*(&rkpm_bootdata_l2ctlr_f + offset) = 1;
+	*(&rkpm_bootdata_l2ctlr + offset) = rk3288_l2_config();
 }
 
 static u32 rk3288_pmu_pwr_mode_con;

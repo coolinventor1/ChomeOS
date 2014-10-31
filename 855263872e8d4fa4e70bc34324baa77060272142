@@ -34,6 +34,24 @@
       "revId": "855263872e8d4fa4e70bc34324baa77060272142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5573ca23_e8a26b37",
+        "filename": "include/linux/pm_qos.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-10-31T09:39:52Z",
+      "side": 1,
+      "message": "How about PM_QOS_CPU_POWER_MAX_MW_DEFAULT_VALUE",
+      "parentUuid": "9581c219_a7dd0a99",
+      "revId": "855263872e8d4fa4e70bc34324baa77060272142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

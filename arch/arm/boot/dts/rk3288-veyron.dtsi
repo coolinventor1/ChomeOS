@@ -112,7 +112,7 @@
 		priority = /bits/ 8 <200>;
 	};
 
-	sound {
+	sound: sound {
 		compatible = "rockchip,rockchip-audio-max98090";
 		rockchip,model = "ROCKCHIP-I2S";
 		rockchip,i2s-controller = <&i2s>;

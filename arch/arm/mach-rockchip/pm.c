@@ -22,6 +22,7 @@
 #include <linux/suspend.h>
 #include <linux/mfd/syscon.h>
 #include <linux/regulator/machine.h>
+#include <linux/moduleparam.h>
 
 #include <asm/cacheflush.h>
 #include <asm/tlbflush.h>
@@ -40,6 +41,10 @@ struct rockchip_pm_data {
 	const struct platform_suspend_ops *ops;
 	int (*init)(struct device_node *np);
 };
+
+static bool deep_sleep;
+module_param(deep_sleep, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(deep_sleep, "Go into deep sleep");
 
 static void __iomem *rk3288_bootram_base;
 static phys_addr_t rk3288_bootram_phy;
@@ -160,7 +165,9 @@ static int rk3288_suspend_enter(suspend_state_t state)
 {
 	local_fiq_disable();
 
-	rk3288_slp_mode_set(ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
+	rk3288_slp_mode_set(deep_sleep ?
+			    ROCKCHIP_ARM_OFF_LOGIC_DEEP :
+			    ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
 
 	cpu_suspend(0, rockchip_lpmode_enter);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f582fe17_91a11b0a",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-31T20:39:10Z",
+      "side": 1,
+      "message": "Actually, nothing in this function changes.  I\u0027ll rev to only do this once at bootup.",
+      "revId": "8f82e702d6688e31929d92a09ebef2e58af5e336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

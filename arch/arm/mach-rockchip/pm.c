@@ -49,15 +49,17 @@ static inline u32 rk3288_l2_config(void)
 	return l2ctlr;
 }
 
-static void rk3288_fill_in_bootram(u32 level)
+static void rk3288_fill_in_bootram(void)
 {
 	rkpm_bootdata_cpusp = rk3288_bootram_phy + (SZ_4K - 8);
 	rkpm_bootdata_cpu_code = virt_to_phys(cpu_resume);
 
-	rkpm_bootdata_l2ctlr_f  = 1;
+	rkpm_bootdata_l2ctlr_f = 1;
 	rkpm_bootdata_l2ctlr = rk3288_l2_config();
 
-	rkpm_bootdata_ddr_code = 0;
+	/* copy resume code and data to bootsram */
+	memcpy(rk3288_bootram_base, rockchip_slp_cpu_resume,
+	       rk3288_bootram_sz);
 }
 
 static u32 rk3288_pmu_pwr_mode_con;
@@ -124,24 +126,6 @@ static void rk3288_slp_mode_set_resume(void)
 		     rk3288_sgrf_soc_con0 | BIT(SGRF_FAST_BOOT_EN + 16));
 }
 
-/*
- * level: used to control the level of sleep mode.
- * ROCKCHIP_ARM_OFF_LOGIC_NORMAL : arm is off and logic is in normal
- * sleep mode.
- * ROCKCHIP_ARM_OFF_LOGIC_DEEP : arm is off and logic is in deep sleep mode
- */
-static void rk3288_save_settings(u32 level)
-{
-	rk3288_fill_in_bootram(level);
-
-	rk3288_slp_mode_set(level);
-}
-
-static void rk3288_restore_settings(void)
-{
-	rk3288_slp_mode_set_resume();
-}
-
 static int rockchip_lpmode_enter(unsigned long arg)
 {
 	flush_cache_all();
@@ -157,11 +141,11 @@ static int rk3288_suspend_enter(suspend_state_t state)
 {
 	local_fiq_disable();
 
-	rk3288_save_settings(ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
+	rk3288_slp_mode_set(ROCKCHIP_ARM_OFF_LOGIC_NORMAL);
 
 	cpu_suspend(0, rockchip_lpmode_enter);
 
-	rk3288_restore_settings();
+	rk3288_slp_mode_set_resume();
 
 	local_fiq_enable();
 
@@ -203,10 +187,6 @@ static int rk3288_suspend_iomap(void)
 
 	rk3288_bootram_phy = res.start;
 
-	/* copy resume code and data to bootsram */
-	memcpy(rk3288_bootram_base, rockchip_slp_cpu_resume,
-	       rk3288_bootram_sz);
-
 	return 0;
 }
 
@@ -231,6 +211,10 @@ static int rk3288_suspend_init(void)
 	}
 
 	ret = rk3288_suspend_iomap();
+	if (ret)
+		return ret;
+
+	rk3288_fill_in_bootram();
 
 	return ret;
 }

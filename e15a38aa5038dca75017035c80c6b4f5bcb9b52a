@@ -2,6 +2,142 @@
   "comments": [
     {
       "key": {
+        "uuid": "f582fe17_19e717c1",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "No need to initialize this.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d587ba27_d2de356b",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "You need to mask out the divider value first to clear any previously set bits.  Also, although PWM_STRIDE is the right value, it\u0027s completely unrelated.  Call that shift something else.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f582fe17_f9432306",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "Same as above.  The bits need to be masked out first.  You could also just write duty_steps | tmbase_steps directly, since I don\u0027t think we care about the previous contents of that register.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f582fe17_19fd5780",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "nit: what\u0027s the point in initializing all of these?",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d587ba27_7e1e35cf",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "Maybe make this a static inline helper? e.g.\n\nstatic inline struct img_pwm_chip to_img_pwm(struct pwm_chip *pwm)\n{\n    return container_of(pwm, struct img_pwm_chip, chip);\n}",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f582fe17_39a69bcb",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "nit: use the BIT() macro:\n\nval |\u003d BIT(pwm-\u003ehwpwm);",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f582fe17_79a013ac",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything.  You want to mask out the bit:\n\nval \u0026\u003d ~BIT(pwm-\u003ehwpwm * PWM_STRIDE);",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f582fe17_19063710",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "Same comment as above.  This doesn\u0027t clear the bit.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d59c1a86_243a7cba",
         "filename": "drivers/pwm/pwm-img.c",
         "patchSetId": 2
@@ -13,6 +149,41 @@
       "writtenOn": "2014-10-31T16:01:20Z",
       "side": 1,
       "message": "Not sure if it makes sense to allow !CONFIG_OF. Maybe we could select CONFIG_OF or depend on CONFIG_OF in the Kconfig.",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d587ba27_5ec8912f",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "d59c1a86_243a7cba",
+      "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d587ba27_3eecbda0",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-31T17:10:39Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be possible.",
       "revId": "e15a38aa5038dca75017035c80c6b4f5bcb9b52a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

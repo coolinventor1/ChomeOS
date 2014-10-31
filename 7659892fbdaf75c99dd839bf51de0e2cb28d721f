@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5975e5c_4578dc31",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-31T19:19:50Z",
+      "side": 1,
+      "message": "the naming of these are somewhat off ... similarly to the dw_hdmi_rockchip_*, these should probably be named dw_hdmi_imx_* .\n\nIt seems they were named already dw_hdmi_imx_* in a previous patch version and only renamed recently - any reason for that?\n\n[this of course applies to all imx_hdmi_imx_* things in here]",
+      "revId": "7659892fbdaf75c99dd839bf51de0e2cb28d721f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

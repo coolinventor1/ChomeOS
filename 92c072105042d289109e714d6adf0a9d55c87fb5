@@ -16,6 +16,23 @@
       "revId": "92c072105042d289109e714d6adf0a9d55c87fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75ab6e9e_81437c3b",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-03T16:29:49Z",
+      "side": 1,
+      "message": "This is already in the base.config.  Why would you need it here?\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/92c072105042d289109e714d6adf0a9d55c87fb5/chromeos/config/base.config",
+      "revId": "92c072105042d289109e714d6adf0a9d55c87fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

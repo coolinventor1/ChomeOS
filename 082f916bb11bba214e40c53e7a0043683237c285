@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55d10a3e_09f799f2",
+        "filename": "drivers/pwm/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-03T22:13:23Z",
+      "side": 1,
+      "message": "Should also depend on MFD_SYSCON.",
+      "revId": "082f916bb11bba214e40c53e7a0043683237c285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55d10a3e_69084d4d",
+        "filename": "drivers/pwm/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-03T22:13:23Z",
+      "side": 1,
+      "message": "Please put this in alphabetical order, i.e. right before pwm-imx.c",
+      "revId": "082f916bb11bba214e40c53e7a0043683237c285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15b23212_3a304809",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-03T22:13:23Z",
+      "side": 1,
+      "message": "Given the discussion in the DT binding patch, I think this property can be dropped.  This means you also don\u0027t need to supply an -\u003eof_xlate() callback since the default of_pwm_simple_xlate() can be used.",
+      "revId": "082f916bb11bba214e40c53e7a0043683237c285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

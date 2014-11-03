@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5975e5c_ab7e594f",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-11-03T23:04:46Z",
+      "side": 1,
+      "message": "I enquired about the active transfer size register and it seems reading a value equal to (MDC_MAX_TRANSFER_SIZE - 1) could mean either max bytes or 0 bytes remaining. I think maybe the solution is to restrict the size of each node to (MDC_MAX_TRANSFER_SIZE - largest width). Then, reading this value can only mean 0 bytes left for the current node.",
+      "revId": "3bdf67f3026d7608ddeca4125f99b8f2fbcdf714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

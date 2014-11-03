@@ -112,14 +112,12 @@ static struct snd_soc_jack_gpio hp_jack_gpio = {
 	.name			= "hp-gpio",
 	.report			= SND_JACK_HEADPHONE,
 	.debounce_time		= 200,
-	.invert			= 0,
 };
 
 static struct snd_soc_jack_gpio mic_jack_gpio = {
 	.name			= "mic-gpio",
 	.report			= SND_JACK_MICROPHONE,
 	.debounce_time		= 200,
-	.invert			= 1,
 };
 
 static int rk_init(struct snd_soc_pcm_runtime *runtime)
@@ -210,13 +208,25 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 	if (!drv)
 		return -ENOMEM;
 
-	hp_jack_gpio.gpio = of_get_named_gpio(np, "rockchip,hp-det-gpios", 0);
-	if (hp_jack_gpio.gpio == -EPROBE_DEFER)
-		return -EPROBE_DEFER;
+	if (np) {
+		enum of_gpio_flags flags;
 
-	mic_jack_gpio.gpio = of_get_named_gpio(np, "rockchip,mic-det-gpios", 0);
-	if (mic_jack_gpio.gpio == -EPROBE_DEFER)
-		return -EPROBE_DEFER;
+		hp_jack_gpio.gpio = of_get_named_gpio_flags(np,
+							    "rockchip,hp-det-gpios",
+							    0,
+							    &flags);
+		hp_jack_gpio.invert = !!(flags & OF_GPIO_ACTIVE_LOW);
+		if (hp_jack_gpio.gpio == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		mic_jack_gpio.gpio = of_get_named_gpio_flags(np,
+							     "rockchip,mic-det-gpios",
+							     0,
+							     &flags);
+		mic_jack_gpio.invert = !!(flags & OF_GPIO_ACTIVE_LOW);
+		if (mic_jack_gpio.gpio == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+	}
 
 	/* register the soc card */
 	card->dev = &pdev->dev;

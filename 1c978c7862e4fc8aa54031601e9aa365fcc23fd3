@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5573ca23_6e52032c",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-03T07:19:37Z",
+      "side": 1,
+      "message": "rock-chip, pls remove the \u0027-\u0027",
+      "revId": "1c978c7862e4fc8aa54031601e9aa365fcc23fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

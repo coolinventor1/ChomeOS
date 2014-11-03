@@ -16,6 +16,24 @@
       "revId": "3bdf67f3026d7608ddeca4125f99b8f2fbcdf714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5c5fa79_ec2586d5",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-03T23:18:00Z",
+      "side": 1,
+      "message": "What do you mean by largest width?  The MDC bus width?",
+      "parentUuid": "f5975e5c_ab7e594f",
+      "revId": "3bdf67f3026d7608ddeca4125f99b8f2fbcdf714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

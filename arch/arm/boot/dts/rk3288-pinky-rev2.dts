@@ -17,6 +17,10 @@
                      "google,veyron", "rockchip,rk3288";
 };
 
+&sdmmc {
+	wp-inverted;                    /* AKA active low */
+};
+
 &sound {
 	rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH 1>;
 	rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_LOW 1>;

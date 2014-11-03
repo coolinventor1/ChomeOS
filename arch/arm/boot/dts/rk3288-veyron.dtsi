@@ -309,7 +309,6 @@
 	vmmc-supply = <&vcc33_sd>;
 	vqmmc-supply = <&vccio_sd>;
 	wp-gpios = <&gpio7 10 GPIO_ACTIVE_LOW>;
-	wp-inverted;					/* AKA active low */
 };
 
 &spi0 {

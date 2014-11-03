@@ -29,6 +29,15 @@ static void __init rockchip_dt_init(void)
 	l2x0_of_init(0, ~0UL);
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
 	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
+
+	/* disable tsadc controller gate */
+	void *grf = ioremap(0xff760000, 0x10000);
+	if (!grf)
+		pr_warn("%s: Counldn't map GPF", __func__);
+
+	writel(0xffff0000 | BIT(7), grf+0x0168);
+	writel(0xffff0000 | BIT(2), grf+0x017c);
+	iounmap(grf);
 }
 
 static const char * const rockchip_board_dt_compat[] = {

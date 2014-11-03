@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15b23212_7da36a0f",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-03T23:57:47Z",
+      "side": 1,
+      "message": "Yeah, using path names is fragile.\n\nAlso, this binding is, er, not entirely traditional. Usually the devicetree describes properties of the system, which these actions aren\u0027t.",
+      "parentUuid": "d5b97ad9_dfdad39d",
+      "revId": "b0e8fe8f77cd5601e5e453023dd43117ba8f38cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5b4bedf_dd881f7e",
         "filename": "arch/arm64/boot/dts/tegra132.dtsi",
         "patchSetId": 2

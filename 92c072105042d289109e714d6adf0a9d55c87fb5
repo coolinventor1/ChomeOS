@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b57c06f2_8b3c9109",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2014-11-03T02:31:32Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:33449",
+      "revId": "92c072105042d289109e714d6adf0a9d55c87fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

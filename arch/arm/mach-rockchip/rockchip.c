@@ -23,6 +23,7 @@
 #include <asm/mach/map.h>
 #include <asm/hardware/cache-l2x0.h>
 #include "core.h"
+#include "pm.h"
 
 static void __init rockchip_dt_init(void)
 {
@@ -38,6 +39,7 @@ static void __init rockchip_dt_init(void)
 	writel(0xffff0000 | BIT(7), grf+0x0168);
 	writel(0xffff0000 | BIT(2), grf+0x017c);
 	iounmap(grf);
+	rockchip_suspend_init();
 }
 
 static const char * const rockchip_board_dt_compat[] = {

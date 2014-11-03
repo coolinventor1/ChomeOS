@@ -16,6 +16,24 @@
       "revId": "7659892fbdaf75c99dd839bf51de0e2cb28d721f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75ab6e9e_1e346d1c",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-03T08:26:01Z",
+      "side": 1,
+      "message": "to make the least modification here for better review(rename here will case lots of differences, so i just make logic modification here, all the struct and function use origin name ), I  put the rename to next patch(patch#1, which move imx-hdmi to bridge/dw-hdmi and do all the rename)",
+      "parentUuid": "f5975e5c_4578dc31",
+      "revId": "7659892fbdaf75c99dd839bf51de0e2cb28d721f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

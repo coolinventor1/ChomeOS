@@ -28,3 +28,8 @@
 		};
 	};
 };
+
+&sound {
+	rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH 0>;
+	rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_LOW 1>;
+};

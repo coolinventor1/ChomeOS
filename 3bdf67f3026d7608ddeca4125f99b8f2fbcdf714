@@ -34,6 +34,24 @@
       "revId": "3bdf67f3026d7608ddeca4125f99b8f2fbcdf714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95bf02de_773dd002",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-11-03T23:22:25Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "d5c5fa79_ec2586d5",
+      "revId": "3bdf67f3026d7608ddeca4125f99b8f2fbcdf714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

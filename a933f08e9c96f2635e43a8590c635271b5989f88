@@ -309,6 +309,40 @@
     },
     {
       "key": {
+        "uuid": "75d9ae6e_03ce5cbe",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T23:12:17Z",
+      "side": 1,
+      "message": "I thought about this, and I think that the cleanest way to do this is to have three op functions for dmc that can be registered. drm can register its own set of ops. The first would block any state change for the display. The second would sync with vblank. The third would unblock any state change on the display. I think get, sync, and put are good names for the ops.\n\nThis also allows us to turn off ddr freq if we have more than one display on. If other displays have their own set of ops, we can just go to max freq for ddr if there are 2 or more sets of ops registered. We can also unregister the ops if the display turns off. This way, we can still use ddr freq if we have an external display plugged in, but the internal display is turned off.\n\nWe should be able to keep all of this in Rockchip specific code, so we don\u0027t have to worry about adding anything to generic drm or hdmi code.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75d9ae6e_e33350eb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T23:12:17Z",
+      "side": 1,
+      "message": "There are several pretty subtle reasons we need to do everything we do here. It\u0027s not entirely obvious, so I\u0027ll write up a comment that explains all of the race conditions/deadlocks we avoid here.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_f8607ef2",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -320,6 +354,23 @@
       "writtenOn": "2014-11-04T07:34:41Z",
       "side": 1,
       "message": "Is there a reason we can\u0027t have one boolean for whether the cpus should pause and an atomic int that keeps track of the number of cpus currently paused?",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e59e1c_ef4d76b9",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T23:12:17Z",
+      "side": 1,
+      "message": "Okay, pause_cpu is run on the other cpus in a hardware irq context. It was confusing when you use the fucntion gic_raise_softirq to cause an IPI on the other cpus. It seems there\u0027s a software interrupt definition for hardware that is actually a hard irq.\n\nWe should change preempt_disable/enable to local_bh_disable/enable. The deadlock for bottom half handlers doesn\u0027t seem to apply to this case.",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

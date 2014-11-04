@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "75d44e2e_56b53452",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-04T11:18:54Z",
+      "side": 1,
+      "message": "macros that are only used in one file, should generally also stay there. A header is only necessary when more than one file uses them.",
+      "parentUuid": "758d2e44_bd918b5d",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_e157e01a",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -478,6 +496,40 @@
     },
     {
       "key": {
+        "uuid": "95f462d2_af9ad978",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-04T11:18:54Z",
+      "side": 1,
+      "message": "what are all these GRF_ registers necessary for? The code only uses one soc_con and one soc_status register",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75d44e2e_79e26335",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-04T11:18:54Z",
+      "side": 1,
+      "message": "The comment says \"SCTL\", so the constants should probably be named SCTL_INIT_STATE and so on to make the describe where they are used and also making the comment itself unnecessary",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_b26a9857",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -574,6 +626,40 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "reorder 1, 2, 3...",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75d44e2e_d9d29764",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-04T11:18:54Z",
+      "side": 1,
+      "message": "here we are again at handling functions in sram ... this looks like something coming from the old 3.0 kernel used for the cortex-a9 rockchip socs.\n\nHere we are again at the junction between the PIE stuff and Doug\u0027s suspend in C patch I think",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5975e5c_abd2d990",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-04T11:18:54Z",
+      "side": 1,
+      "message": "for everything starting from major_cpu:\nas these functions are not static, they need clear names so that they don\u0027t conflict with other parts of the kernel / other architectures.",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

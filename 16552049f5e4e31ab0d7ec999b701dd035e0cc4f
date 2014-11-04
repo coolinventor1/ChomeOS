@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5e59e1c_3814f1b1",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-04T01:15:57Z",
+      "side": 1,
+      "message": "Wei, you add yourself as author at the bottom but not here. Seems inconsistent?",
+      "revId": "16552049f5e4e31ab0d7ec999b701dd035e0cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e59e1c_78a6f920",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-04T01:15:57Z",
+      "side": 1,
+      "message": "This should just be a check for NULL.",
+      "revId": "16552049f5e4e31ab0d7ec999b701dd035e0cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e59e1c_d87f25d6",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-04T01:15:57Z",
+      "side": 1,
+      "message": "This should just be a check for IS_ERR().",
+      "revId": "16552049f5e4e31ab0d7ec999b701dd035e0cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 #include <linux/pm.h>
 #include <linux/pm_clock.h>
 #include <linux/clk.h>
+#include <linux/clkdev.h>
 #include <linux/slab.h>
 #include <linux/err.h>
 
@@ -89,6 +90,10 @@ static int __pm_clk_add(struct device *dev, const char *con_id,
 			return -ENOMEM;
 		}
 	} else {
+		if (!__clk_get(clk)) {
+			kfree(ce);
+			return -ENOENT;
+		}
 		ce->clk = clk;
 	}
 

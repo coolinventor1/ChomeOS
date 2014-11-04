@@ -162,6 +162,8 @@
 	};
 
 	sdmmc: dwmmc@ff0c0000 {
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
 		compatible = "rockchip,rk3288-dw-mshc";
 		clocks = <&cru HCLK_SDMMC>, <&cru SCLK_SDMMC>;
 		clock-names = "biu", "ciu";
@@ -172,6 +174,8 @@
 	};
 
 	sdio0: dwmmc@ff0d0000 {
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
 		compatible = "rockchip,rk3288-dw-mshc";
 		clocks = <&cru HCLK_SDIO0>, <&cru SCLK_SDIO0>;
 		clock-names = "biu", "ciu";
@@ -182,6 +186,8 @@
 	};
 
 	sdio1: dwmmc@ff0e0000 {
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
 		compatible = "rockchip,rk3288-dw-mshc";
 		clocks = <&cru HCLK_SDIO1>, <&cru SCLK_SDIO1>;
 		clock-names = "biu", "ciu";
@@ -192,6 +198,8 @@
 	};
 
 	emmc: dwmmc@ff0f0000 {
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
 		compatible = "rockchip,rk3288-dw-mshc";
 		clocks = <&cru HCLK_EMMC>, <&cru SCLK_EMMC>;
 		clock-names = "biu", "ciu";
@@ -532,7 +540,7 @@
 	};
 
 	cru: clock-controller@ff760000 {
-		compatible = "rockchip,rk3288-cru";
+		compatible = "rockchip,rk3288-cru", "syscon";
 		reg = <0xff760000 0x1000>;
 		rockchip,grf = <&grf>;
 		#clock-cells = <1>;
@@ -868,6 +876,21 @@
 			bias-disable;
 		};
 
+		pcfg_drv8_pull_up: pcfg-drv8-pull-up {
+			bias-pull-up;
+			drive-strength = <8>;
+		};
+
+		pcfg_drv8_pull_down: pcfg-drv8-pull-down {
+			bias-pull-down;
+			drive-strength = <8>;
+		};
+
+		pcfg_drv8_pull_none: pcfg-drv8-pull-none {
+			bias-disable;
+			drive-strength = <8>;
+		};
+
 		sleep {
 			global_pwroff: global-pwroff {
 				rockchip,pins = <0 0 RK_FUNC_1 &pcfg_pull_none>;
@@ -1048,37 +1071,37 @@
 
 		emmc {
 			emmc_clk: emmc-clk {
-				rockchip,pins = <3 18 RK_FUNC_2 &pcfg_pull_none>;
+				rockchip,pins = <3 18 RK_FUNC_2 &pcfg_drv8_pull_none>;
 			};
 
 			emmc_cmd: emmc-cmd {
-				rockchip,pins = <3 16 RK_FUNC_2 &pcfg_pull_up>;
+				rockchip,pins = <3 16 RK_FUNC_2 &pcfg_drv8_pull_up>;
 			};
 
 			emmc_pwr: emmc-pwr {
-				rockchip,pins = <3 9 RK_FUNC_2 &pcfg_pull_up>;
+				rockchip,pins = <3 9 RK_FUNC_2 &pcfg_drv8_pull_up>;
 			};
 
 			emmc_bus1: emmc-bus1 {
-				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_pull_up>;
+				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_drv8_pull_up>;
 			};
 
 			emmc_bus4: emmc-bus4 {
-				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_pull_up>,
-						<3 1 RK_FUNC_2 &pcfg_pull_up>,
-						<3 2 RK_FUNC_2 &pcfg_pull_up>,
-						<3 3 RK_FUNC_2 &pcfg_pull_up>;
+				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 1 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 2 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 3 RK_FUNC_2 &pcfg_drv8_pull_up>;
 			};
 
 			emmc_bus8: emmc-bus8 {
-				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_pull_up>,
-						<3 1 RK_FUNC_2 &pcfg_pull_up>,
-						<3 2 RK_FUNC_2 &pcfg_pull_up>,
-						<3 3 RK_FUNC_2 &pcfg_pull_up>,
-						<3 4 RK_FUNC_2 &pcfg_pull_up>,
-						<3 5 RK_FUNC_2 &pcfg_pull_up>,
-						<3 6 RK_FUNC_2 &pcfg_pull_up>,
-						<3 7 RK_FUNC_2 &pcfg_pull_up>;
+				rockchip,pins = <3 0 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 1 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 2 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 3 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 4 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 5 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 6 RK_FUNC_2 &pcfg_drv8_pull_up>,
+						<3 7 RK_FUNC_2 &pcfg_drv8_pull_up>;
 			};
 		};
 

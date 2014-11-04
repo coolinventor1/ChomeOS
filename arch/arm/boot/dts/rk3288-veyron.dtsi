@@ -265,6 +265,9 @@
 	cap-mmc-highspeed;
 	disable-wp;
 	non-removable;
+	mmc-hs200-1_8v;
+	clock-frequency = <100000000>;
+	clock-freq-min-max = <400000 100000000>;
 	num-slots = <1>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_clk &emmc_cmd &emmc_bus8 &emmc_deassert_reset>;
@@ -276,6 +279,8 @@
 	bus-width = <4>;
 	cap-sd-highspeed;
 	card-external-vcc-supply = <&wifi_regulator>;
+	clock-frequency = <150000000>;
+	clock-freq-min-max = <400000 150000000>;
 	clocks = <&cru HCLK_SDIO0>, <&cru SCLK_SDIO0>, <&rk808 RK808_CLKOUT1>;
 	clock-names = "biu", "ciu", "card_ext_clock";
 	keep-power-in-suspend;
@@ -293,6 +298,8 @@
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
 	card-detect-delay = <200>;
+	clock-frequency = <150000000>;
+	clock-freq-min-max = <400000 150000000>;
 	cd-gpios = <&gpio7 5 GPIO_ACTIVE_LOW>;
 	num-slots = <1>;
 	pinctrl-names = "default";
@@ -300,6 +307,7 @@
 		     &sdmmc_wp_gpio &sdmmc_bus4>;
 	status = "okay";
 	vmmc-supply = <&vcc33_sd>;
+	vqmmc-supply = <&vccio_sd>;
 	wp-gpios = <&gpio7 10 GPIO_ACTIVE_LOW>;
 	wp-inverted;					/* AKA active low */
 };

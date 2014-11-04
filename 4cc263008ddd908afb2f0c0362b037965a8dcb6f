@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b57c06f2_718aeaf8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T04:11:54Z",
+      "side": 1,
+      "message": "why this blob?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "4cc263008ddd908afb2f0c0362b037965a8dcb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5573ca23_34bdbedf",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T04:11:54Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 3
+      },
+      "revId": "4cc263008ddd908afb2f0c0362b037965a8dcb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

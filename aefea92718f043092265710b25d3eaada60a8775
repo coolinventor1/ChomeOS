@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75c52e23_11ce4eed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "Please change commit messages for all chromium-only kernel patches in this set to the format:\n\n\n CHROMIUM: xxxx: subject\n\n Commit Message body. \n\n BUG\u003dchromium:425481\n TEST\u003dHow you tested your patch\n\n Signed-off-by: Name \u003cemail@address\u003e\n\n Change-Id: Innnnn...",
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_96456975",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "other entries use only spaces",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_e0361b27",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "The name for this array usually ends in:\n  _of_match\n\nor\n\n  _dt_ids\n\n(not just \"_ids\")",
+      "range": {
+        "startLine": 93,
+        "startChar": 33,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_60434b8e",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "Please just spell out \"platform\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55e7e2a_003a4f0b",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "This usually needs of_match_ptr(), unless you can guarantee that CONFIG_OF is always selected (perhaps it is for imx-drm, I didn\u0027t check).",
+      "range": {
+        "startLine": 129,
+        "startChar": 20,
+        "endLine": 129,
+        "endChar": 35
+      },
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_a8acbbfb",
+        "filename": "drivers/staging/imx-drm/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:48:16Z",
+      "side": 1,
+      "message": "I\u0027m not an expert here, but perhaps this should be \"GPL v2\" to match the header on the top of this file.  Although, a quick grep shows both are used throughout the kernel.",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "aefea92718f043092265710b25d3eaada60a8775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

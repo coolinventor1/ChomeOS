@@ -16,6 +16,108 @@
       "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75028e8e_262df6ff",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "This is named \"gen8_init_workarounds\" in the original commit",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "950d42be_27ecda22",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "Not present in the original patch",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75028e8e_a6cd66f1",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "Not present in the original patch",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b50886ac_88f5d7e7",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "This entire hunk isn\u0027t added in the original patch, just the \"ring-\u003einit_context \u003d gen8_init_workarounds;\" line",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b50886ac_680bc34b",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "Not added in the original patch",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75028e8e_86d26a91",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2014-11-04T23:38:24Z",
+      "side": 1,
+      "message": "Not added in the original patch",
+      "revId": "cda43297791bc2d1f78440c018f8f1e23c5a266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

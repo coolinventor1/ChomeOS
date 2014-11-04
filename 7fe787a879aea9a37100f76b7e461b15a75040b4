@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9581c219_ed436106",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "This commit message needs:\n\nA label before commit message, like FROMLIST: or CHROMIUM:\n XXXXXX: imx-drm: hdmi: split imx soc specific code from imx-hdmi\n\nSigned-Off-By: \n\n BUG\u003dchrome-os-partner:33478\n TEST\u003d\u003chow you tested your patch set\u003e",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b57c06f2_b15382ab",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "/*\n * On rk3288, only (32-bit) word accesses are permitted for\n * hdmi registers.  Byte width access (writeb, readb)\n * generate an imprecise external abort.\n */",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15b23212_a929b427",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "Rather than creating these functions, just define read and write function pointers:\n\n  hdmi-\u003eread_reg \u003d readl; (or readb)\n  hdmi-\u003ewrite_reg \u003d writel; (or writeb)\n  hdmi-\u003ereg_offset_shift \u003d 2; (or 0)\n\nThen, in the original static inline functions, just use them like this:\n\n hdmi-\u003eread_reg(hdmi-\u003eregs + offset \u003c\u003c hdmi-\u003ereg_offset_shift);\n\n hdmi-\u003ewrite_reg(val, hdmi-\u003eregs + offset \u003c\u003c hdmi-\u003ereg_offset_shift);\n\nStill use u8 the hdmi_*b() static inline function parameters and return types.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 1
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_4dc8ed2f",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "If it is part of the original code, just put the else back",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 28
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_6dcdb13e",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "just leave this for this patch",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 24
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5573ca23_140c42dd",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "just leave all of these things in this patch...\n\nIf you want to make checkpatch happy, fix all of these things in a separate preparatory patch.",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 3
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b57c06f2_7142ead9",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "Just add the array size as a field of mpll_config.",
+      "range": {
+        "startLine": 746,
+        "startChar": 40,
+        "endLine": 746,
+        "endChar": 46
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5573ca23_94ff523c",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "encoder_commit",
+      "range": {
+        "startLine": 1365,
+        "startChar": 22,
+        "endLine": 1365,
+        "endChar": 34
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_2dec99a0",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "fix this in a different patch.",
+      "range": {
+        "startLine": 1473,
+        "startChar": 13,
+        "endLine": 1474,
+        "endChar": 39
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5573ca23_94283223",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "in a separate patch",
+      "range": {
+        "startLine": 1523,
+        "startChar": 3,
+        "endLine": 1524,
+        "endChar": 24
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b57c06f2_51b24690",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "bind/unbind instead of setup/exi",
+      "range": {
+        "startLine": 1548,
+        "startChar": 32,
+        "endLine": 1548,
+        "endChar": 37
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_edd8c1fe",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T06:49:10Z",
+      "side": 1,
+      "message": "Just spell out platform",
+      "range": {
+        "startLine": 1621,
+        "startChar": 13,
+        "endLine": 1621,
+        "endChar": 18
+      },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

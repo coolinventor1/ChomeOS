@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f533de7c_e51ef0cf",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-04T23:55:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you have a pinctrl for this?",
+      "revId": "8c974a9c288d0fb7cbe595d86ab13c115bcb8aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

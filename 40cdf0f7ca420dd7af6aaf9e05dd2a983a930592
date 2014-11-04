@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5975e5c_964dfc37",
+        "filename": "include/linux/img_pdm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2014-11-04T15:57:25Z",
+      "side": 1,
+      "message": "Sorry. We will remove tab between define and macro in the next Patch Set. We will replace tab with space. This applies to all the similar errors in this file.",
+      "revId": "40cdf0f7ca420dd7af6aaf9e05dd2a983a930592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

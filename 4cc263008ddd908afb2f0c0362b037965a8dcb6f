@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5573ca23_b49b6e4a",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-04T05:28:01Z",
+      "side": 1,
+      "message": "tab, not spaces; here and everywhere",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 8
+      },
+      "revId": "4cc263008ddd908afb2f0c0362b037965a8dcb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5573ca23_34bdbedf",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 12

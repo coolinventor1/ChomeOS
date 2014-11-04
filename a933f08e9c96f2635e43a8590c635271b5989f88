@@ -189,6 +189,23 @@
     },
     {
       "key": {
+        "uuid": "35ce56a4_d47ffcd5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "If the comment is one line, don\u0027t use 3 lines. Please use this with all of the comments. This code is already long enough. Also, some of these comments don\u0027t really help. I don\u0027t know what \"tDLLK,0\" means, but LPDDR2_TDLLK is defined as 2...\n\nIf the comment is just the name of the variable and the value you are setting it to, just remove the comment. The reader can look up the value where it is defined. As long as the #define names are descriptive enough, there doesn\u0027t need to be a comment for it.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_215ee831",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -274,6 +291,57 @@
     },
     {
       "key": {
+        "uuid": "758d2e44_f8607ef2",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "Is there a reason we can\u0027t have one boolean for whether the cpus should pause and an atomic int that keeps track of the number of cpus currently paused?",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35ce56a4_b47480fb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "Remove this line of code.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35973656_d57e2e06",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "We should probably remove this function. We can just call dmc_set_rate_single_cpu directly.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_52641491",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -302,6 +370,23 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "if we can get the device struct, use dev_err instead of pr_err. dev_err(dev, ...)",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35ce56a4_947984f3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "You can cut out all of this code. We shouldn\u0027t be defining sysfs debug attributes directly in the clk driver.",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -376,6 +461,23 @@
     },
     {
       "key": {
+        "uuid": "35973656_75057a7f",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "Some of these are not used. Just #define the ones that are needed.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_b26a9857",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -387,6 +489,23 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "seems kernel don\u0027t use bit operation in this way any more?",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35973656_f57b2a13",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "It looks like you are reinterpreting memory as this struct and others. It\u0027s pretty standard in the kernel to use writel and readl with an offset from a base. This way, you don\u0027t define unused variables and it\u0027s obvious that you are writing or reading to config registers instead of some struct in plain memory.\n\nI\u0027d be more comfortable if writel/readl were used. Helper functions an be programmed to limit the same operation on a registers to one line.",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -421,6 +540,23 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "use (0x3f \u003c\u003c16) instead of ((0x3 \u003c\u003c 20) | (0x3 \u003c\u003c 18) | (0x1 \u003c\u003c 17) |(0x1 \u003c\u003c 16))))",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35ce56a4_548c0c90",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-04T07:34:41Z",
+      "side": 1,
+      "message": "Some of these are likely duplicating functionality needed for suspend/resume. We should try to consolidate the two code bases together.",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -416,6 +416,17 @@ void tegra_pd_add_sd(struct generic_pm_domain *sd)
 }
 EXPORT_SYMBOL(tegra_pd_add_sd);
 
+void tegra_pd_remove_sd(struct generic_pm_domain *sd)
+{
+	struct generic_pm_domain *master = tegra_pd_get_domain(sd->name);
+
+	if (!master)
+		return;
+
+	pm_genpd_remove_subdomain(master, sd);
+}
+EXPORT_SYMBOL(tegra_pd_remove_sd);
+
 void tegra_ape_pd_add_device(struct device *dev)
 {
 	pm_genpd_add_device(&tegra_ape.gpd, dev);

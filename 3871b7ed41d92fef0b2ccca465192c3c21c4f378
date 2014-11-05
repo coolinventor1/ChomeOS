@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e07212_a8b8824c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-05T17:41:15Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of the \"err \u003d \" here.  According to dtor nobody checks this error and the old code didn\u0027t check it.",
+      "revId": "3871b7ed41d92fef0b2ccca465192c3c21c4f378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5811e4d_7254f893",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-05T18:31:13Z",
+      "side": 1,
+      "message": "page_cache_release inside of vgem_gem_put_pages would take care of this, right?",
+      "parentUuid": "55ff4ab8_45a34a0f",
+      "revId": "98415cf66027a08f1feb26af799a064d2db04da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f50e7eb4_ed058103",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-05T04:21:57Z",
       "side": 1,
       "message": "if you fail in the middle of the for() loop above, you will call vgem_gem_put_pages which will release everything up to num_pages, which could be uninitialized. I don\u0027t think that\u0027ll work.",
+      "revId": "98415cf66027a08f1feb26af799a064d2db04da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d586da64_b1890005",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-05T18:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50e7eb4_ed058103",
       "revId": "98415cf66027a08f1feb26af799a064d2db04da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

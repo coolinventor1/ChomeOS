@@ -1295,6 +1295,9 @@ static void dw_mci_request_end(struct dw_mci *host, struct mmc_request *mrq)
 			host->state = STATE_IDLE;
 	}
 
+	if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+		printk("]");
+
 	spin_unlock(&host->lock);
 	mmc_request_done(prev_mmc, mrq);
 	spin_lock(&host->lock);
@@ -1400,6 +1403,10 @@ static void dw_mci_tasklet_func(unsigned long priv)
 
 	do {
 		prev_state = state;
+
+
+		if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+			printk("t%d ", state);
 
 		switch (state) {
 		case STATE_IDLE:

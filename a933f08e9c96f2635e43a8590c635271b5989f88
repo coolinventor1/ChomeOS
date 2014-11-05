@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "9542a2da_5fe20b35",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T00:15:41Z",
+      "side": 1,
+      "message": "We can get rid of this. devfreq will have functionality by default for setting the freq from userspace, etc.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_bd918b5d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4

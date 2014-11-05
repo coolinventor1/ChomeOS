@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b50886ac_6b7e1da2",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-05T20:00:51Z",
+      "side": 1,
+      "message": "I was going to say that you never free dev_priv, but then I noticed that you never use it either. Should we even allocate it?",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "950d42be_876ee61d",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-05T20:00:51Z",
+      "side": 1,
+      "message": "isn\u0027t bpp in bits for the dumb create ioctl? That means you\u0027re allocating 8 times what you need?\n\nYou\u0027ll also probably want to ROUND_UP() to the next byte (for example if bpp is 12, like for YUV surfaces or such)",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b50886ac_cb57491b",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-05T20:00:51Z",
+      "side": 1,
+      "message": "this interface is gone upstream, no big deal but I guess we should consider working on a more recent kernel.",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

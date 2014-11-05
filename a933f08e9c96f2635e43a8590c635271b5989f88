@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15e07212_b7fb4389",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T01:37:32Z",
+      "side": 1,
+      "message": "Working on that right now. I put that work off since we had to figure out the deadlocks first. The memory driver is fine for validating ddr freq. The comment was about what we should have as a final driver.",
+      "parentUuid": "9542a2da_22ecd022",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_bd918b5d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4

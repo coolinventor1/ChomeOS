@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5572ea58_a1c76620",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T23:35:36Z",
+      "side": 1,
+      "message": "You can store the notifier_block in the dmc struct. This way, you use container_of to get a pointer to the dmc struct and from there, access information from a cpufreq_dmc_device struct also stored in the dmc struct.",
+      "revId": "f2d6ac43271552b6ee98d44354e67f0b75f89362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5572ea58_61b89e4c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T23:35:36Z",
+      "side": 1,
+      "message": "Is this needed? cpufreq_verify_within_limits will only set policy-\u003emin if it is less than min. Also, cpufreq_update_policy will set policy-\u003emin to policy-\u003euser_policy.min before calling this notifier. It seems this will be handled by cpufreq_verify_within_limits.",
+      "revId": "f2d6ac43271552b6ee98d44354e67f0b75f89362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

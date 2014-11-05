@@ -1731,6 +1731,13 @@ void __clk_reparent(struct clk *clk, struct clk *new_parent)
 	clk_debug_reparent(clk, new_parent);
 	__clk_recalc_accuracies(clk);
 	__clk_recalc_rates(clk, POST_RATE_CHANGE);
+
+	if (clk->prepare_count) {
+		__clk_prepare(new_parent);
+
+		if (clk->enable_count)
+			clk_enable(new_parent);
+	}
 }
 
 /**

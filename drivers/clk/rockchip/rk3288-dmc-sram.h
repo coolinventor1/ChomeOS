@@ -164,6 +164,11 @@ struct dmc_oftiming {
 	u32 trp;
 };
 
+struct cpufreq_dmc_device {
+	bool flag;
+	unsigned long cpufreq_val;
+};
+
 struct rk3288_dmc {
 	struct platform_device *pdev;
 	struct device *dev;
@@ -172,6 +177,8 @@ struct rk3288_dmc {
 	struct clk *armclk;
 	struct completion *vblank_completion;
 	spinlock_t set_rate_lock;
+	/* notify_table passes value to the CPUFREQ_ADJUST callback function. */
+	struct cpufreq_dmc_device *cpufreq_notify_device;
 
 	u32 cur_freq;
 	u32 target_freq;

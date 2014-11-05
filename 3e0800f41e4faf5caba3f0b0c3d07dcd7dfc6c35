@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "154eb20c_de9141ba",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T19:44:36Z",
+      "side": 1,
+      "message": "I never understood why we need different stack locations depending on which cpu is not paused. Are we using sram that\u0027s used for something else?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f51cbefc_5d8f6f86",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T19:44:36Z",
+      "side": 1,
+      "message": "We should unpause the other cpus instead of just returning. We also leave softirqs disabled. I\u0027d put a goto in here to handle everything.",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3551f6a8_62b652d3",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-05T19:44:36Z",
+      "side": 1,
+      "message": "Since we\u0027re doing a lot of these operations, we can reduce code size by writing some helper functions to mask/or/and bits in a register.",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9542a2da_22ecd022",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-05T01:10:16Z",
+      "side": 1,
+      "message": "Derek, would you rebase  Jeff\u0027s clock driver(next version maybe) with your devfreq? and then Jeff can abandon his test patch for this patch, and all of us can get both latest clock driver and devfreq for test.",
+      "parentUuid": "9542a2da_5fe20b35",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_bd918b5d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4

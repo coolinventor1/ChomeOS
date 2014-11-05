@@ -16,6 +16,23 @@
       "revId": "40cdf0f7ca420dd7af6aaf9e05dd2a983a930592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5217a32_7954c793",
+        "filename": "include/linux/img_pdm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119495
+      },
+      "writtenOn": "2014-11-05T13:18:04Z",
+      "side": 1,
+      "message": "Change the above as the following.\n\n#define PDM_CHANNEL_REQUESTD  0\n#define PDM_CHANNEL_ENABLED    1",
+      "revId": "40cdf0f7ca420dd7af6aaf9e05dd2a983a930592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

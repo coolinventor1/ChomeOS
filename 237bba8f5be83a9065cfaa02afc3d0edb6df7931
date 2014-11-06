@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75f36e1b_de7ec550",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T05:01:29Z",
+      "side": 1,
+      "message": "that is going to round the number of pages down and then the end of your object is not backed by any page if it isn\u0027t aligned. Please use ROUND_UP for that. I know you align obj size up to the next page on creation, but I\u0027m not sure that applies to imported objects for example.",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5083edb_bdb78b00",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T05:01:29Z",
+      "side": 1,
+      "message": "can we free(obj) here? It would make it feel more symmetrical with the allocation. And it won\u0027t break in case obj-\u003ebase doesn\u0027t reside at the beginning of obj",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f36e1b_3e6409be",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T05:01:29Z",
+      "side": 1,
+      "message": "what if bpp \u003d\u003d 12 ? Use DIV_ROUND_UP",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5083edb_9dbc47e4",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T05:01:29Z",
+      "side": 1,
+      "message": "some cleanup here probably?",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

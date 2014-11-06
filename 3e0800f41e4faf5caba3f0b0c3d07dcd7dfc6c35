@@ -71,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_861a2e8d",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "HEVC",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_a66e52ef",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "do not zero-init these local variables.",
+      "range": {
+        "startLine": 554,
+        "startChar": 14,
+        "endLine": 554,
+        "endChar": 27
+      },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "559e6ad1_2de22d34",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "Does the \u0027register\u0027 actually help here?",
+      "range": {
+        "startLine": 554,
+        "startChar": 1,
+        "endLine": 554,
+        "endChar": 9
+      },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5083edb_5a34751d",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -82,6 +151,52 @@
       "writtenOn": "2014-11-06T04:01:17Z",
       "side": 1,
       "message": "do we need a separate dsb()? can we use writel instead?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_e6433a6b",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "You could combine these loops... but that may actually be slower if it forces a bunch of barriers that would not be present in the read-only and write-only loops.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 59
+      },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_4354984c",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "Please use a better name for this variable.  Only use single-letter names like i and j for loop iterators.",
+      "range": {
+        "startLine": 571,
+        "startChar": 1,
+        "endLine": 571,
+        "endChar": 2
+      },
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +220,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_02744cc1",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "I assume you get the HANG down in the while on line 593?\n\nDo you get the ACK? (is PMU_IDLE_ST.idle_ack_gpu \u003d\u003d 1?)\n\nI don\u0027t know why the GPU bus would never go idle....\n\nCould it be that the GPU regulator is not enabled?  So, even though the power domain is enabled, and the clock is on, the GPU is still off, and can\u0027t completely idle.",
+      "parentUuid": "75f36e1b_be0bf9c5",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fd76e9_bcfca184",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -116,6 +249,52 @@
       "writtenOn": "2014-11-06T04:01:17Z",
       "side": 1,
       "message": "make a helper function for read-modify-write operation may be better",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_a26e40ef",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "restore, not \"resume\"",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 595,
+        "endChar": 9
+      },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_6630ca0a",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T07:39:29Z",
+      "side": 1,
+      "message": "inline is not needed here.  Let the compiler choose this for you.",
+      "range": {
+        "startLine": 602,
+        "startChar": 7,
+        "endLine": 602,
+        "endChar": 13
+      },
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

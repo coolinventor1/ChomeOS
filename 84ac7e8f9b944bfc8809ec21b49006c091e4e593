@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "559e6ad1_ad69fdeb",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T08:11:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t compile.    Can you just remove this blob from this patch.   It seems unrelated to HDMI.\n\nERROR (duplicate_label): Duplicate label \u0027otp_out\u0027 on /pinctrl/reboot/otp-out and /pinctrl/tsadc/otp-out\nERROR: Input tree has errors, aborting (use -f to force output)\nmake[2]: *** [arch/arm/boot/dts/rk3288-pinky-rev1.dtb] Error 2",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "84ac7e8f9b944bfc8809ec21b49006c091e4e593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a872f3_eb3e51e1",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-06T08:11:44Z",
+      "side": 1,
+      "message": "This blob too, unrelated.  Please remove.",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 0
+      },
+      "revId": "84ac7e8f9b944bfc8809ec21b49006c091e4e593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -321,6 +321,7 @@ struct s5p_mfc_priv_buf {
  * @bank1:		address of the beginning of bank 1 memory
  * @bank2:		address of the beginning of bank 2 memory
  * @hw_lock:		used for hardware locking
+ * @hw_lock_flag:	flag used to ensure using the hw_lock correctly
  * @ctx:		array of driver contexts
  * @curr_ctx:		number of the currently running context
  * @ctx_work_bits:	used to mark which contexts are waiting for hardware
@@ -363,7 +364,8 @@ struct s5p_mfc_dev {
 	void *fw_virt_addr;
 	dma_addr_t bank1;
 	dma_addr_t bank2;
-	unsigned long hw_lock;
+	struct semaphore hw_lock;
+	unsigned long hw_lock_flag;
 	struct s5p_mfc_ctx *ctx[MFC_NUM_CONTEXTS];
 	int curr_ctx;
 	unsigned long ctx_work_bits;
@@ -750,6 +752,10 @@ void clear_work_bit(struct s5p_mfc_ctx *ctx);
 void set_work_bit(struct s5p_mfc_ctx *ctx);
 void clear_work_bit_irqsave(struct s5p_mfc_ctx *ctx);
 void set_work_bit_irqsave(struct s5p_mfc_ctx *ctx);
+
+int s5p_mfc_hw_lock(struct s5p_mfc_dev *dev);
+void s5p_mfc_hw_unlock(struct s5p_mfc_dev *dev);
+int s5p_mfc_hw_trylock(struct s5p_mfc_dev *dev);
 
 #define HAS_VARIANT(dev) ((dev) && ((dev)->variant))
 #define HAS_PORTNUM(dev) (HAS_VARIANT(dev) && ((dev)->variant->port_num))

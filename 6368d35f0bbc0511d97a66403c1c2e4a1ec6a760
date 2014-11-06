@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3572d691_9aec6d53",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-06T19:39:14Z",
+      "side": 1,
+      "message": "Is this the lowest speed we can get to on DDR3? I seem to remember it getting set to a lower value before, plus we seem to set it to 666 right now.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_d6ffa20c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-06T19:39:14Z",
+      "side": 1,
+      "message": "Please set an error value.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_567f1202",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-06T19:39:14Z",
+      "side": 1,
+      "message": "Can we use something that works through drivers/clk/rockchip/clk.c like the armclk? It seems we already have mux_ddrphy_p defined which looks like what we want to use. If it isn\u0027t, please add it there.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

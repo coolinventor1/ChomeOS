@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7578ce6f_d6ab2467",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109369
+      },
+      "writtenOn": "2014-11-06T23:26:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "f5491e4e_7b5ed332",
+      "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c152c3_123af20b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-06T23:03:08Z",
       "side": 1,
       "message": "in general it would be good to have a more concrete test, including repro steps",
+      "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "956382c3_97e604c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1109369
+      },
+      "writtenOn": "2014-11-06T23:26:26Z",
+      "side": 1,
+      "message": "sure ; I did put steps in crbug.com/430897",
+      "parentUuid": "15c152c3_123af20b",
       "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f5d67e81_0a4abb1d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "In next patch I will let it goto leave softirqs disabled and restore mult-CPU if happen time out,",
+      "parentUuid": "f51cbefc_5d8f6f86",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5e9662d_861a2e8d",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -88,6 +106,24 @@
         "endLine": 53,
         "endChar": 21
       },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "559e6ad1_4d217993",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e9662d_861a2e8d",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -140,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "15a872f3_cb51d527",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e9662d_a66e52ef",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5083edb_5a34751d",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -151,6 +205,24 @@
       "writtenOn": "2014-11-06T04:01:17Z",
       "side": 1,
       "message": "do we need a separate dsb()? can we use writel instead?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5d67e81_aa344f85",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "I think ,if use writel instead in all this file,the time of implement dmc_set_rate_in_sram will longer than use __raw_writel",
+      "parentUuid": "f5083edb_5a34751d",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -180,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "f5d67e81_107b0cb1",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e9662d_e6433a6b",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5e9662d_4354984c",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -197,6 +287,24 @@
         "endLine": 571,
         "endChar": 2
       },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a872f3_aba0c9af",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e9662d_4354984c",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -273,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "15a872f3_eb79316b",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fd76e9_bcfca184",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95ee2233_a26e40ef",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -290,6 +416,24 @@
         "endLine": 595,
         "endChar": 9
       },
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a872f3_eb9ad179",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ee2233_a26e40ef",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -319,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "f5d67e81_ea9be7d4",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e9662d_6630ca0a",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3551f6a8_62b652d3",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5
@@ -330,6 +492,24 @@
       "writtenOn": "2014-11-05T19:44:36Z",
       "side": 1,
       "message": "Since we\u0027re doing a lot of these operations, we can reduce code size by writing some helper functions to mask/or/and bits in a register.",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a872f3_8b74ed74",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3551f6a8_62b652d3",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

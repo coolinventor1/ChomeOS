@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "75f36e1b_7ed21111",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T04:01:17Z",
+      "side": 1,
+      "message": "Seems not like what other people do here, \nwould you like to use patman to manage the patch set?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "154eb20c_de9141ba",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 5
@@ -19,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "35fd76e9_3cc8915d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T04:01:17Z",
+      "side": 1,
+      "message": "there are two sram in rk3288, I think the bootrom will use fist 16byte of bus_initmem@ff700000 named as smp-sram, and s2r use another sram named sram@ff720000, ddr freq is the third module that use the sram AFAIK.",
+      "parentUuid": "154eb20c_de9141ba",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f51cbefc_5d8f6f86",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 5
@@ -30,6 +65,40 @@
       "writtenOn": "2014-11-05T19:44:36Z",
       "side": 1,
       "message": "We should unpause the other cpus instead of just returning. We also leave softirqs disabled. I\u0027d put a goto in here to handle everything.",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5083edb_5a34751d",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T04:01:17Z",
+      "side": 1,
+      "message": "do we need a separate dsb()? can we use writel instead?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd76e9_bcfca184",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T04:01:17Z",
+      "side": 1,
+      "message": "make a helper function for read-modify-write operation may be better",
       "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

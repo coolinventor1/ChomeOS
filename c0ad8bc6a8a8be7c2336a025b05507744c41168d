@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "35c496d1_8474e674",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T17:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b23212_04d3f769",
+      "revId": "c0ad8bc6a8a8be7c2336a025b05507744c41168d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b23212_a4d203e0",
         "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
         "patchSetId": 2
@@ -71,6 +89,24 @@
       "writtenOn": "2014-11-03T20:44:41Z",
       "side": 1,
       "message": "Careful, _c is not grabbing the asynchronous abort mask bit (8), which might cause you weirdness and possible debugging nightmares later if you leave it on. Looks like Rk3288 actually has it set on boot, not sure what it does on resume. We use \"msr cpsr_cxf, #0xdf\" in coreboot (would be 0xd3 in your case) to make sure everything is in a known good state.",
+      "revId": "c0ad8bc6a8a8be7c2336a025b05507744c41168d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_8374de74",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T17:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b23212_a4d203e0",
       "revId": "c0ad8bc6a8a8be7c2336a025b05507744c41168d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

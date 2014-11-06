@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5491e4e_7b5ed332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2014-11-06T23:03:08Z",
+      "side": 1,
+      "message": "CHROMEOS: hid-logitech-dj...",
+      "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_123af20b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2014-11-06T23:03:08Z",
+      "side": 1,
+      "message": "in general it would be good to have a more concrete test, including repro steps",
+      "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_f242b688",
+        "filename": "drivers/hid/hid-logitech-dj.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2014-11-06T23:03:08Z",
+      "side": 1,
+      "message": "can you indent this line? or move \u003d\u003d to previous?",
+      "revId": "412aea51e86063adb12d6b1000db1319bfe0b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

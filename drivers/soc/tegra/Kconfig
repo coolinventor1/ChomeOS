@@ -18,3 +18,5 @@ config TEGRA_CPU_EDP
 	  Limit maximum CPU frequency based on temperature and number
 	  of on-line CPUs to keep CPU rail current within power supply
 	  capabilities.
+
+source "drivers/soc/tegra/sysedp/Kconfig"

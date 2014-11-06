@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "75f36e1b_be0bf9c5",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T06:24:06Z",
+      "side": 1,
+      "message": "Test this patch on TOT of 3.14, system get HANG with this GPU idle port operation,  any one get idea?",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fd76e9_bcfca184",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5

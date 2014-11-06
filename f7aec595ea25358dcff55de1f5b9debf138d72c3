@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5083edb_9d57271c",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T04:53:22Z",
+      "side": 1,
+      "message": "this is already called by get_pages in the error cases, so shouldn\u0027t be needed?",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5083edb_dd519f27",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T04:53:22Z",
+      "side": 1,
+      "message": "here I would propagate ret as ERR_PTR(ret)",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5083edb_bd52eb2b",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T04:53:22Z",
+      "side": 1,
+      "message": "drm_prime_pages_to_sg can fail. If you fail, you need to do vgem_gem_put_pages().",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd76e9_9ca605a1",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T04:53:22Z",
+      "side": 1,
+      "message": "don\u0027t we need to call drm_gem_dmabuf_release or is that just upstream?",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f36e1b_9e743d75",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-06T04:53:22Z",
+      "side": 1,
+      "message": "I expect to see dma_buf_put() somewhere in the error path?",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b50886ac_6b7e1da2",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 2

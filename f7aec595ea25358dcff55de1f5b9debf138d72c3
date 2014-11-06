@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15c152c3_2cb8774b",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T21:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5083edb_9d57271c",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5083edb_dd519f27",
         "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-06T04:53:22Z",
       "side": 1,
       "message": "here I would propagate ret as ERR_PTR(ret)",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_1cc8595d",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T21:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5083edb_dd519f27",
       "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "156f92ad_5cebb1b4",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T21:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5083edb_bd52eb2b",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fd76e9_9ca605a1",
         "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3572d691_e8dd9b22",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T21:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fd76e9_9ca605a1",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75f36e1b_9e743d75",
         "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2014-11-06T04:53:22Z",
       "side": 1,
       "message": "I expect to see dma_buf_put() somewhere in the error path?",
+      "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3572d691_a8a1e38c",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T21:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f36e1b_9e743d75",
       "revId": "f7aec595ea25358dcff55de1f5b9debf138d72c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

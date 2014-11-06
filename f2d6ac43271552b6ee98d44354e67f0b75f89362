@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5d67e81_90d25c63",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:48:38Z",
+      "side": 1,
+      "message": "I store the cpufreq_dmc_device struct in the dmc struct.In the function of cpufreq_apply_set_min also need to access information from a cpufreq_dmc_device struct.This function don\u0027t have notifier_block,it can\u0027t use container_of to get a pointer to the dmc struct.I use platform_get_drvdata instead.",
+      "parentUuid": "5572ea58_a1c76620",
+      "revId": "f2d6ac43271552b6ee98d44354e67f0b75f89362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5572ea58_61b89e4c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-05T23:35:36Z",
       "side": 1,
       "message": "Is this needed? cpufreq_verify_within_limits will only set policy-\u003emin if it is less than min. Also, cpufreq_update_policy will set policy-\u003emin to policy-\u003euser_policy.min before calling this notifier. It seems this will be handled by cpufreq_verify_within_limits.",
+      "revId": "f2d6ac43271552b6ee98d44354e67f0b75f89362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "559e6ad1_2d850d97",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T14:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5572ea58_61b89e4c",
       "revId": "f2d6ac43271552b6ee98d44354e67f0b75f89362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

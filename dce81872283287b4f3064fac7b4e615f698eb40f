@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_ff9a9f79",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:20:58Z",
+      "side": 1,
+      "message": "Yes,this is uesd by the ddr clock type.Update DPLL and DMC timing must implement in sram area.I think I need add it back in a future DDRfreq patch.",
+      "parentUuid": "75f36e1b_dedc0577",
+      "revId": "dce81872283287b4f3064fac7b4e615f698eb40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75752e3d_7dc5a344",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 7

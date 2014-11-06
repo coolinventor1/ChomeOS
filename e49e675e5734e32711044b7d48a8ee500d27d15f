@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5572ea58_bc79cdf2",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-06T00:37:13Z",
+      "side": 1,
+      "message": "Can we set the clock in the dts? I think the ddr clk is DPLL?",
+      "revId": "e49e675e5734e32711044b7d48a8ee500d27d15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

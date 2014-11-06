@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5572ea58_b9c1da5e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-06T19:29:04Z",
+      "side": 1,
+      "message": "Okay, I understand what\u0027s going on here now. Please add a comment above the cpu_stack_idx definition saying that we need to change the stacks so the dmc_set_rate_in_sram stack doesn\u0027t clobber the pause_cpu stacks.",
+      "parentUuid": "35fd76e9_3cc8915d",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f51cbefc_5d8f6f86",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 5

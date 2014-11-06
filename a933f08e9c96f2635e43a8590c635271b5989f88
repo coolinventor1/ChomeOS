@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_1f0dc354",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_0153ec32",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9542a2da_5fe20b35",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Working on that right now. I put that work off since we had to figure out the deadlocks first. The memory driver is fine for validating ddr freq. The comment was about what we should have as a final driver.",
       "parentUuid": "9542a2da_22ecd022",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_a0575a1b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9542a2da_5fe20b35",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -124,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_004d6687",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_e157e01a",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_9d94cf4e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -135,6 +189,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "use ERROR type in errno.h instead of -1, -2, -3, -4",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_7f1a0f90",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_9d94cf4e",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -158,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "d5e41a53_41101271",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_f21fc0f3",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_7da003ac",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -169,6 +259,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "Comment  for parameters, I think it is better to comment then in struct definition instead of source code.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_5f174b66",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_7da003ac",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -192,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_2064ea04",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_125a8ccc",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_c14ce48d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -203,6 +329,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "use helper function like this?\n#define get_min_value(m, n) if( m \u003c n) m \u003d n;\ntmp \u003d get_min_value(tmp, 4);",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_bf449777",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_c14ce48d",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -226,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_9f49d38f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_325f88bd",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_6164f005",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -237,6 +399,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "if(1)? then you need to delete the \u0027else\u0027 section",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_605ef232",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_6164f005",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -260,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_c0b7feff",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_4161f4f3",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35ce56a4_d47ffcd5",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -271,6 +469,24 @@
       "writtenOn": "2014-11-04T07:34:41Z",
       "side": 1,
       "message": "If the comment is one line, don\u0027t use 3 lines. Please use this with all of the comments. This code is already long enough. Also, some of these comments don\u0027t really help. I don\u0027t know what \"tDLLK,0\" means, but LPDDR2_TDLLK is defined as 2...\n\nIf the comment is just the name of the variable and the value you are setting it to, just remove the comment. The reader can look up the value where it is defined. As long as the #define names are descriptive enough, there doesn\u0027t need to be a comment for it.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5e41a53_811a1a8d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ce56a4_d47ffcd5",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -311,6 +527,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_ff3e1fe1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_01b88cee",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_dd8e5738",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -322,6 +556,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "rockchip,dll-disable-freq",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_00c28661",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_dd8e5738",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -345,6 +597,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_df435b6b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_fd8b1325",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "758d2e44_1d061f10",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -356,6 +626,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "don\u0027t need a separate line here.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_3f39a7f8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_1d061f10",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -447,6 +735,24 @@
     },
     {
       "key": {
+        "uuid": "d5e41a53_c1442279",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ce56a4_b47480fb",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_d57e2e06",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -458,6 +764,24 @@
       "writtenOn": "2014-11-04T07:34:41Z",
       "side": 1,
       "message": "We should probably remove this function. We can just call dmc_set_rate_single_cpu directly.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_80b696fd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_d57e2e06",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -481,6 +805,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_60b3920f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_52641491",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_72691066",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -492,6 +834,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "if we can get the device struct, use dev_err instead of pr_err. dev_err(dev, ...)",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_1f366308",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_72691066",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -515,6 +875,24 @@
     },
     {
       "key": {
+        "uuid": "d5e41a53_a1491e8f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ce56a4_947984f3",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_e1bc80e4",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -532,6 +910,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_c0a09eb1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_e1bc80e4",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_c1c1845e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 4
@@ -543,6 +939,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "I think this comment is not needed, we can know that in the following source code.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95ee2233_7f332f18",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_c1c1845e",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -583,6 +997,24 @@
     },
     {
       "key": {
+        "uuid": "b5e9662d_a0a59abf",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758d2e44_5d10a742",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_75057a7f",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -594,6 +1026,24 @@
       "writtenOn": "2014-11-04T07:34:41Z",
       "side": 1,
       "message": "Some of these are not used. Just #define the ones that are needed.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e9662d_009ba67f",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_75057a7f",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -617,6 +1067,24 @@
     },
     {
       "key": {
+        "uuid": "559e6ad1_6db6f500",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f462d2_af9ad978",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75d44e2e_79e26335",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -628,6 +1096,24 @@
       "writtenOn": "2014-11-04T11:18:54Z",
       "side": 1,
       "message": "The comment says \"SCTL\", so the constants should probably be named SCTL_INIT_STATE and so on to make the describe where they are used and also making the comment itself unnecessary",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5e41a53_013f2adf",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d44e2e_79e26335",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -651,6 +1137,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_5f30eb09",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_b26a9857",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35973656_f57b2a13",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -668,6 +1172,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_bf6937ec",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_f57b2a13",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ab6e9e_a1c67872",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -679,6 +1201,24 @@
       "writtenOn": "2014-11-03T14:44:26Z",
       "side": 1,
       "message": "use writel, the same in all this file.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5e41a53_e143266b",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab6e9e_a1c67872",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -736,6 +1276,24 @@
     },
     {
       "key": {
+        "uuid": "95ee2233_9f6ef3ef",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35973656_d2772442",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75d44e2e_d9d29764",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.h",
         "patchSetId": 4
@@ -764,6 +1322,24 @@
       "writtenOn": "2014-11-04T11:18:54Z",
       "side": 1,
       "message": "for everything starting from major_cpu:\nas these functions are not static, they need clear names so that they don\u0027t conflict with other parts of the kernel / other architectures.",
+      "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5d67e81_4ae833b7",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-06T08:36:30Z",
+      "side": 1,
+      "message": "this function(call_with_stack) implementation in ./arch/arm/lib/call_with_stack.S",
+      "parentUuid": "f5975e5c_abd2d990",
       "revId": "a933f08e9c96f2635e43a8590c635271b5989f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

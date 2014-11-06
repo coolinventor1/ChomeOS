@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "357f3623_fb33dbea",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T00:05:11Z",
+      "side": 1,
+      "message": "Not used by this series...",
+      "revId": "dce81872283287b4f3064fac7b4e615f698eb40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75752e3d_7dc5a344",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T00:05:11Z",
+      "side": 1,
+      "message": "nit: sort order is wrong.  Should be sorted by reg.",
+      "revId": "dce81872283287b4f3064fac7b4e615f698eb40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

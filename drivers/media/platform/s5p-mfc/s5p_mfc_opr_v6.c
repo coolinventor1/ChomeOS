@@ -1761,7 +1761,7 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 	}
 
 	/* Check whether hardware is not running */
-	if (test_and_set_bit(0, &dev->hw_lock) != 0) {
+	if (s5p_mfc_hw_trylock(dev)) {
 		/* This is perfectly ok, the scheduled ctx should wait */
 		mfc_debug(1, "Couldn't lock HW.\n");
 		return;
@@ -1773,11 +1773,7 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 		/* No contexts to run */
 		if (test_and_clear_bit(0, &dev->clk_flag))
 			s5p_mfc_clock_off(dev);
-		if (test_and_clear_bit(0, &dev->hw_lock) == 0) {
-			mfc_err("Failed to unlock hardware.\n");
-			return;
-		}
-
+		s5p_mfc_hw_unlock(dev);
 		mfc_debug(1, "No ctx is scheduled to be run.\n");
 		return;
 	}
@@ -1867,8 +1863,7 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 
 	if (ret) {
 		/* Free hardware lock */
-		if (test_and_clear_bit(0, &dev->hw_lock) == 0)
-			mfc_err("Failed to unlock hardware.\n");
+		s5p_mfc_hw_unlock(dev);
 
 		/* This is in deed imporant, as no operation has been
 		 * scheduled, reduce the clock count as no one will

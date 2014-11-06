@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35fd76e9_1c0dd554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "OK，I will done next",
+      "parentUuid": "9581c219_ed436106",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b57c06f2_b15382ab",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -36,6 +54,24 @@
         "endLine": 80,
         "endChar": 2
       },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f36e1b_9e49dd8f",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "I will take this",
+      "parentUuid": "b57c06f2_b15382ab",
       "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "35fd76e9_bc44a177",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "OK，the new upstream patch have aready fix it",
+      "parentUuid": "9581c219_4dc8ed2f",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9581c219_6dcdb13e",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -111,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "f5083edb_3a43813d",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9581c219_6dcdb13e",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5573ca23_140c42dd",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -128,6 +200,24 @@
         "endLine": 514,
         "endChar": 3
       },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd76e9_fc3e29e1",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5573ca23_140c42dd",
       "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -180,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "f5083edb_5a3ab5ba",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5573ca23_94ff523c",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9581c219_2dec99a0",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -197,6 +305,24 @@
         "endLine": 1474,
         "endChar": 39
       },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd76e9_3c39b1f8",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9581c219_2dec99a0",
       "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -226,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "75f36e1b_fe3e21e1",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5573ca23_94283223",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b57c06f2_51b24690",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -249,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "75f36e1b_de43656b",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "b57c06f2_51b24690",
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9581c219_edd8c1fe",
         "filename": "drivers/staging/imx-drm/imx-hdmi.c",
         "patchSetId": 11
@@ -266,6 +428,24 @@
         "endLine": 1621,
         "endChar": 18
       },
+      "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd76e9_1c367508",
+        "filename": "drivers/staging/imx-drm/imx-hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-06T01:42:08Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9581c219_edd8c1fe",
       "revId": "7fe787a879aea9a37100f76b7e461b15a75040b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

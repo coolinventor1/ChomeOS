@@ -16,6 +16,24 @@
       "revId": "aa93796a1ca4dcdd4da75719cd9daeb976cc6328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55f02a0f_83eb42b4",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T02:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f02a0f_dd89ab04",
+      "revId": "aa93796a1ca4dcdd4da75719cd9daeb976cc6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

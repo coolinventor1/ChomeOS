@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "15c152c3_c6b0a4d8",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T18:13:20Z",
+      "side": 1,
+      "message": "obj can\u0027t be NULL and if it were, other parts of this would fail. Removed this condition.",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75f36e1b_de7ec550",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 4
@@ -13,6 +30,24 @@
       "writtenOn": "2014-11-06T05:01:29Z",
       "side": 1,
       "message": "that is going to round the number of pages down and then the end of your object is not backed by any page if it isn\u0027t aligned. Please use ROUND_UP for that. I know you align obj size up to the next page on creation, but I\u0027m not sure that applies to imported objects for example.",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_83f17e2e",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T18:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f36e1b_de7ec550",
       "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -36,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "35c496d1_0451165c",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T18:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5083edb_bdb78b00",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75f36e1b_3e6409be",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 4
@@ -53,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f57bde5d_e2b1468c",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T18:13:20Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP does that exact same thing as this, but I\u0027ll use it for clarity sake.",
+      "parentUuid": "75f36e1b_3e6409be",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5083edb_9dbc47e4",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 4
@@ -64,6 +135,24 @@
       "writtenOn": "2014-11-06T05:01:29Z",
       "side": 1,
       "message": "some cleanup here probably?",
+      "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3572d691_f451f826",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T18:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5083edb_9dbc47e4",
       "revId": "237bba8f5be83a9065cfaa02afc3d0edb6df7931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

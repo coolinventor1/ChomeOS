@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15c152c3_23540a4c",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T17:38:36Z",
+      "side": 1,
+      "message": "Names for pincontrol should be based on schematic.  I see this pin named \"FW_WP_AP\" in the schematic.",
+      "revId": "9ff660545a9fe09f7e1b854df823c41616b6feeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

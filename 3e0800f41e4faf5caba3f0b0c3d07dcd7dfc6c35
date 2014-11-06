@@ -238,6 +238,24 @@
     },
     {
       "key": {
+        "uuid": "75f36e1b_5ea3d53c",
+        "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-06T07:59:12Z",
+      "side": 1,
+      "message": "Forgot to mention, when Jeff test this patch with older graphic drivers, this works OK, but Jeff can\u0027t figure out which version of graphic driver began to have this problem. In fact we always test this driver with a game playing on screen, which means the GPU is on (power domain and clock and regulator should be on)?",
+      "parentUuid": "95ee2233_02744cc1",
+      "revId": "3e0800f41e4faf5caba3f0b0c3d07dcd7dfc6c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fd76e9_bcfca184",
         "filename": "drivers/clk/rockchip/rk3288-dmc-sram.c",
         "patchSetId": 5

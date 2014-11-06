@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5572ea58_d6dcb576",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T02:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b564069b_2bada5f6",
+      "revId": "ac8fa410030e4d05df8eae0527828345429334a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b564069b_8b8a91a7",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-06T02:04:20Z",
       "side": 1,
       "message": "I think we should just use plain ARRAY_SIZE.",
+      "revId": "ac8fa410030e4d05df8eae0527828345429334a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5572ea58_16d31d6a",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-06T02:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b564069b_8b8a91a7",
       "revId": "ac8fa410030e4d05df8eae0527828345429334a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

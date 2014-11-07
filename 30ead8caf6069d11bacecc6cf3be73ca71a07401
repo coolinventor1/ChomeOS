@@ -16,6 +16,24 @@
       "revId": "30ead8caf6069d11bacecc6cf3be73ca71a07401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_9a345186",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-07T00:30:08Z",
+      "side": 1,
+      "message": "I think these are the configs we need, but maybe I should wait until grant\u0027s renormalize change lands and rebase on top of that.",
+      "parentUuid": "f51cbefc_ba2a51a2",
+      "revId": "30ead8caf6069d11bacecc6cf3be73ca71a07401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -17,6 +17,14 @@ if ARCH_QCOM
 
 menu "Qualcomm SoC Selection"
 
+config ARCH_IPQ806X
+	bool "Enable support for IPQ806X"
+	select CLKSRC_QCOM
+        help
+	  Support for Qualcomm's LPASS block in IPQ806X SOC-based systems.
+          Say Y if you want to use Audio devices that will for these boards.
+          Does this make it go.
+
 config ARCH_MSM8X60
 	bool "Enable support for MSM8X60"
 	select CLKSRC_QCOM

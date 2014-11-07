@@ -1775,6 +1775,7 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "could not map NOC registers\n");
 		return -ENOMEM;
 	}
+	#if 0
 	node = of_find_compatible_node(NULL, NULL, "rockchip,rk3066-ddr-sram");
 	if (!node) {
 		dev_err(&pdev->dev, "%s: could not find sram dt node\n",
@@ -1789,7 +1790,6 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	#if 0
 	dmc->sram = of_iomap(node, 0);
 	if (!dmc->sram) {
 		dev_err(&pdev->dev, "%s: could not map pmu registers\n",

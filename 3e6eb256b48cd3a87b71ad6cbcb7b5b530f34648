@@ -16,6 +16,24 @@
       "revId": "3e6eb256b48cd3a87b71ad6cbcb7b5b530f34648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753d2e9e_77bfc231",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_prime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_efa00c06",
+      "revId": "3e6eb256b48cd3a87b71ad6cbcb7b5b530f34648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

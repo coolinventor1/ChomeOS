@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "958aa29b_b4a1368d",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-07T23:43:09Z",
+      "side": 1,
+      "message": "CPU-EDP-cap?",
+      "revId": "09523018c1a949fcd27168be0398ed542c03259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b585e68b_86e96e15",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-07T23:43:09Z",
+      "side": 1,
+      "message": "Either \"there may be a margin\" or \"they may have a margin\".  What is the margin supposed to be?",
+      "revId": "09523018c1a949fcd27168be0398ed542c03259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

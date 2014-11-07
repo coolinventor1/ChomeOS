@@ -882,6 +882,33 @@ static const struct v4l2_ctrl_ops rk3288_vpu_enc_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_enc_s_ctrl,
 };
 
+static int rk3288_vpu_enc_s_vp8_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE: {
+		break;
+	}
+	}
+
+	return ret;
+}
+
+static const struct v4l2_ctrl_ops rk3288_vpu_enc_vp8_ctrl_ops = {
+	.s_ctrl = rk3288_vpu_enc_s_vp8_ctrl,
+};
+
+#define MAX_SLICES_PER_FRAME 16
+static struct v4l2_ctrl_config vp8_enc_controls[] = {
+	{
+	       .ops = &rk3288_vpu_enc_vp8_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE,
+	},
+};
+
 static int vidioc_s_parm(struct file *file, void *priv,
 			 struct v4l2_streamparm *a)
 {
@@ -1153,7 +1180,7 @@ static int rk3288_vpu_queue_setup(struct vb2_queue *vq,
 		case V4L2_PIX_FMT_YUV420M:
 			psize[0] = ctx->luma_size;
 			psize[1] = ctx->chroma_size;
-			psize[3] = ctx->chroma_size_cr;
+			psize[2] = ctx->chroma_size_cr;
 			allocators[0] = ctx->dev->alloc_ctx;
 			allocators[1] = ctx->dev->alloc_ctx;
 			allocators[2] = ctx->dev->alloc_ctx;
@@ -1205,6 +1232,10 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 		i = vb->v4l2_buf.index;
 		ctx->dst_bufs[i].b = vb;
 		ctx->dst_bufs_cnt++;
+
+		/*list_add_tail(&ctx->dst_bufs[i].list, &ctx->dst_queue);
+		ctx->dst_queue_cnt++;
+		tsem_up(&ctx->dst_queue_sem);*/
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		ret = check_vb_with_fmt(ctx->src_fmt, vb);
 		if (ret < 0)
@@ -1461,49 +1492,38 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		/*spin_lock_irqsave(&dev->irqlock, flags); */
 		list_add_tail(&vpu_buf->list, &ctx->dst_queue);
 		ctx->dst_queue_cnt++;
+		tsem_up(&ctx->dst_queue_sem);
 		/*spin_unlock_irqrestore(&dev->irqlock, flags); */
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-#if 0
-		struct vpu_work_encode enc_in;
+		struct rk3288_vpu_buf *dst_buf;
+		/* wait for output buffer ready event */
+		tsem_timed_down(&ctx->dst_queue_sem, 1000);
 
-		memset(&enc_in, 0, sizeof(struct vpu_work_encode));
+		if (!list_empty(&ctx->dst_queue)) {
+			int i;
+			dst_buf = list_entry(ctx->dst_queue.next,
+					     struct rk3288_vpu_buf, list);
+			list_del_init(&dst_buf->list);
+			ctx->dst_queue_cnt--;
 
-		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
-		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
-		/*spin_lock_irqsave(&dev->irqlock, flags); */
-		/*list_add_tail(&vpu_buf->list, &ctx->src_queue);
-		   ctx->src_queue_cnt++; */
-		/*spin_unlock_irqrestore(&dev->irqlock, flags); */
-
-		if (vb->v4l2_buf.memory == V4L2_MEMORY_USERPTR) {
-			for (i = 0; i < vb->num_planes; i++) {
-				enc_in.planes[i].cookie.strm
-				    = vb2_plane_vaddr(vpu_buf->b, i);
-				enc_in.planes[i].len
-				    = vpu_buf->b->v4l2_planes[i].bytesused;
-			}
-
-			enc_in.type = RK_VIDEO_IO_TYPE_VIRT;
-			enc_in.priv_in = vpu_buf->b;
-		} else if (vb->v4l2_buf.memory == V4L2_MEMORY_MMAP) {
-			for (i = 0; i < vb->num_planes; i++) {
-				enc_in.planes[i].cookie.phy_addr
-				    =
-				    vb2_dma_contig_plane_dma_addr(vpu_buf->b,
-								  i);
-				enc_in.planes[i].len =
-				    vpu_buf->b->v4l2_planes[i].bytesused;
-			}
-
-			enc_in.type = RK_VIDEO_IO_TYPE_PHYS;
-			enc_in.priv_in = vpu_buf->b;
+			/* test only */
+			for (i = 0; i < dst_buf->b->num_planes; i++)
+				vb2_set_plane_payload(dst_buf->b, i, 0); 
+			vb2_buffer_done(dst_buf->b, VB2_BUF_STATE_DONE);
+		} else {
+			vpu_err("empty destination buffer queue\n");
+			return;
 		}
 
-		if (vpu_buf->b->v4l2_planes[0].bytesused > 0) {
-			rk3288_vpu_srv_call(dev->vpu_ops_impl,
-					    send_work, &ctx->vpu_ctx, &enc_in);
-		} else {
-			vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
+		/* test only */
+		vb2_set_plane_payload(vb, 0, 10240);
+		vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
+
+#if 0
+		if (0 > v4l2_ctrl_apply_store(&ctx->vp8e_ctrl_handler,
+					      vb->v4l2_buf.config_store)) {
+			vpu_err("call v4l2_ctrl_apply_store failed\n");
+			return;
 		}
 #endif
 	} else {
@@ -1570,6 +1590,14 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 		vpu_err("v4l2_ctrl_handler_init failed\n");
 		return ctx->ctrl_handler.error;
 	}
+
+	v4l2_ctrl_handler_init(&ctx->vp8e_ctrl_handler,
+				ARRAY_SIZE(vp8_enc_controls));
+	if (ctx->vp8e_ctrl_handler.error) {
+		vpu_err("v4l2_ctrl_handler_init failed\n");
+		return ctx->vp8e_ctrl_handler.error;
+	}
+
 	for (i = 0; i < NUM_CTRLS; i++) {
 		if (IS_VPU_PRIV(controls[i].id)) {
 			memset(&cfg, 0, sizeof(struct v4l2_ctrl_config));

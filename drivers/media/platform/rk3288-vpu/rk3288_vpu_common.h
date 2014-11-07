@@ -19,6 +19,7 @@
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
 #include "vpu/vpu_global.h"
+#include "vpu/tsemaphore.h"
 
 /* Offset base used to differentiate between CAPTURE and OUTPUT
 *  while mmaping */
@@ -78,6 +79,7 @@ struct rk3288_vpu_ctx {
 
 	unsigned int src_queue_cnt;
 	unsigned int dst_queue_cnt;
+	struct tsem_t dst_queue_sem;
 
 	/* Image parameters */
 	int img_width;
@@ -117,9 +119,10 @@ struct rk3288_vpu_ctx {
 	struct v4l2_ctrl *ctrls[VPU_MAX_CTRLS];
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl_handler h264_ctrl_handler;
+	struct v4l2_ctrl_handler vp8e_ctrl_handler;
 
 	struct rk_vcodec_ctx vpu_ctx;
-	struct vpu_display_mem_pool *pool;
+	struct vpu_mem_pool *pool;
 
 	uint8_t *enc_init_buf;
 	uint32_t enc_init_bytesused;

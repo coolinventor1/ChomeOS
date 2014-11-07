@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5809a7b_e4cdd4f0",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-07T21:36:07Z",
+      "side": 1,
+      "message": "I don\u0027t follow this comment?",
+      "revId": "02e313a512c9535399b59633641cf0ed150346df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

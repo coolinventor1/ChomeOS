@@ -14,6 +14,22 @@
 	};
 
 	pinctrl@11400000 {
+		sd0_clk: sd0-clk {
+			samsung,pin-drv = <0>;
+		};
+
+                sd0_cmd: sd0-cmd {
+			samsung,pin-drv = <0>;
+		};
+
+		sd0_bus4: sd0-bus-width4 {
+			samsung,pin-drv = <0>;
+		};
+
+		sd0_bus8: sd0-bus-width8 {
+			samsung,pin-drv = <0>;
+		};
+
 		sd3_clk: sd3-clk {
 			samsung,pin-drv = <0>;
 		};

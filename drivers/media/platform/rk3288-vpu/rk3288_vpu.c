@@ -60,6 +60,7 @@ static int rk3288_vpu_open(struct file *filp)
 	INIT_LIST_HEAD(&ctx->dst_queue);
 	ctx->src_queue_cnt = 0;
 	ctx->dst_queue_cnt = 0;
+	tsem_init(&ctx->dst_queue_sem, 0);
 
 	if (vdev == dev->vfd_enc) {
 		/* only for encoder */
@@ -149,6 +150,8 @@ static int rk3288_vpu_release(struct file *filp)
 	vb2_queue_release(&ctx->vq_src);
 	vb2_queue_release(&ctx->vq_dst);
 
+	tsem_deinit(&ctx->dst_queue_sem);
+
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 
@@ -173,6 +176,8 @@ static unsigned int rk3288_vpu_poll(struct file *filp,
 	unsigned int rc = 0;
 	unsigned long flags;
 
+	vpu_debug_enter();
+
 	mutex_lock(&dev->vpu_mutex);
 	src_q = &ctx->vq_src;
 	dst_q = &ctx->vq_dst;
@@ -183,6 +188,8 @@ static unsigned int rk3288_vpu_poll(struct file *filp,
 	 */
 	if ((!src_q->streaming || list_empty(&src_q->queued_list)) &&
 	    (!dst_q->streaming || list_empty(&dst_q->queued_list))) {
+		pr_err("src q streaming %d, dst q streaming %d, src list empty(%d), dst list empty(%d)\n",
+			src_q->streaming, dst_q->streaming, list_empty(&src_q->queued_list), list_empty(&dst_q->queued_list));
 		rc = POLLERR;
 		goto end;
 	}

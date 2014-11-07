@@ -124,6 +124,11 @@ struct dw_hdmi {
 	struct i2c_adapter *ddc;
 	void __iomem *regs;
 
+	unsigned int input_type;
+	unsigned int dai_fmt;
+	unsigned int chan_num;
+	unsigned int word_length;
+	unsigned int sample_rate;
 	unsigned int sample_rate;
 	int ratio;
 	void (*write)(u8 val, void __iomem *addr);
@@ -188,6 +193,9 @@ static void hdmi_set_clock_regenerator_n(struct dw_hdmi *hdmi,
 
 static void hdmi_regenerate_cts(struct dw_hdmi *hdmi, unsigned int cts)
 {
+	/* N & CTS will be atomic update */
+	hdmi->mod(hdmi, 0, HDMI_AUD_N3_NCTS_ATOMIC_WRITE_MSK, HDMI_AUD_N3);
+
 	/* Must be set/cleared first */
 	hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
 
@@ -328,6 +336,7 @@ static unsigned int hdmi_compute_cts(unsigned int freq, unsigned long pixel_clk,
 	default:
 		break;
 	}
+
 	if (ratio == 100)
 		return cts;
 	return (cts * ratio) / 100;
@@ -337,6 +346,11 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 	unsigned long pixel_clk)
 {
 	unsigned int clk_n, clk_cts;
+
+	if (hdmi->sample_rate == 0) {
+		dev_err(hdmi->dev, "sample_rate is invalid.\n");
+		return;
+	}
 
 	clk_n = hdmi_compute_n(hdmi->sample_rate, pixel_clk,
 			       hdmi->ratio);
@@ -353,8 +367,8 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 		__func__, hdmi->sample_rate, hdmi->ratio,
 		pixel_clk, clk_n, clk_cts);
 
-	hdmi_set_clock_regenerator_n(hdmi, clk_n);
 	hdmi_regenerate_cts(hdmi, clk_cts);
+	hdmi_set_clock_regenerator_n(hdmi, clk_n);
 }
 
 static void hdmi_init_clk_regenerator(struct dw_hdmi *hdmi)
@@ -1000,7 +1014,7 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	vmode->minterlaced = !!(mode->flags & DRM_MODE_FLAG_INTERLACE);
 	vmode->mpixelclock = mode->clock * 1000;
 
-	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
+	dev_dbg(hdmi->dev, "final pixel_clk = %d\n", vmode->mpixelclock);
 
 	/* Set up HDMI_FC_INVIDCONF */
 	inv_val = (hdmi->hdmi_data.hdcp_enable ?
@@ -1116,6 +1130,77 @@ static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 static void hdmi_enable_audio_clk(struct dw_hdmi *hdmi)
 {
 	hdmi_modb(hdmi, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
+static void hdmi_disable_audio_clk(struct dw_hdmi *hdmi)
+{
+	hdmi->mod(hdmi, 1, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
+/* imx hdmi audio interface */
+static int __operate_imx_hdmi(struct dw_hdmi **hdmi,
+			      enum dw_hdmi_operate operate)
+{
+	static struct dw_hdmi *__imx_hdmi;
+
+	if ((operate == DW_HDMI_SET) && (*hdmi != NULL))
+		__imx_hdmi = *hdmi;
+	else if ((operate == DW_HDMI_GET) && (__imx_hdmi != NULL))
+		*hdmi = __imx_hdmi;
+	else
+		return -EINVAL;
+
+	return 0;
+}
+
+int set_hdmi_audio_format(const struct hdmi_audio_fmt * const fmt)
+{
+	struct dw_hdmi *hdmi;
+	int ret;
+
+	ret = __operate_imx_hdmi(&hdmi, DW_HDMI_GET);
+	if (ret)
+		return ret;
+
+	hdmi->input_type = fmt->input_type;
+	hdmi->mod(hdmi, hdmi->input_type,
+		  AUDIO_CONF0_INTERFACE_MSK, HDMI_AUD_CONF0);
+
+	hdmi->chan_num = fmt->chan_num;
+	hdmi->mod(hdmi, hdmi->chan_num,
+		  AUDIO_CONF0_I2SINEN_MSK, HDMI_AUD_CONF0);
+
+	hdmi->word_length = fmt->word_length;
+	hdmi->mod(hdmi, hdmi->word_length,
+		  AUDIO_CONF1_DATAWIDTH_MSK, HDMI_AUD_CONF1);
+
+	hdmi->dai_fmt = fmt->dai_fmt;
+	hdmi->mod(hdmi, hdmi->dai_fmt,
+		  AUDIO_CONF1_DATAMODE_MSK, HDMI_AUD_CONF1);
+
+	hdmi->write(hdmi, 0, HDMI_AUD_INPUTCLKFS);
+
+	hdmi->sample_rate = fmt->sample_rate;
+	hdmi_clk_regenerator_update_pixel_clock(hdmi);
+
+	return 0;
+}
+
+int set_hdmi_audio_status(enum hdmi_audio_status status)
+{
+	struct dw_hdmi *hdmi;
+	int ret;
+
+	ret = __operate_imx_hdmi(&hdmi, DW_HDMI_GET);
+	if (ret)
+		return ret;
+
+	if (status == AUDIO_ENABLE)
+		hdmi_enable_audio_clk(hdmi);
+	else
+		hdmi_disable_audio_clk(hdmi);
+
+	return 0;
 }
 
 /* Workaround to clear the overflow condition */

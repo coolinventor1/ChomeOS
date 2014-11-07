@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15c152c3_e2a02306",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:02:51Z",
+      "side": 1,
+      "message": "Okay then, what\u0027s the lowest speed we can get on DDR3L? It would be nice to have a frequency and voltage table for DDR3L. Can you or someone at Rockchip provide that?",
+      "parentUuid": "758feead_fe43a16a",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_d6ffa20c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "sorry.Do do you mean return error value here?",
       "parentUuid": "156f92ad_d6ffa20c",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_5a08244d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:02:51Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "758feead_de7345da",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

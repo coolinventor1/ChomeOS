@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "758feead_fe43a16a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-07T02:04:49Z",
+      "side": 1,
+      "message": "In this,we define ddr3_trc_tfaw for different DDR3 speed bin(from DDR3 SDRAM Specification).\nDDR3_800D (5-5-5) \u003d Speed Bin（CL-nRCD-nRP）,maximum frequency 400Mhz",
+      "parentUuid": "3572d691_9aec6d53",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_d6ffa20c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-06T19:39:14Z",
       "side": 1,
       "message": "Please set an error value.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758feead_de7345da",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-07T02:04:49Z",
+      "side": 1,
+      "message": "sorry.Do do you mean return error value here?",
+      "parentUuid": "156f92ad_d6ffa20c",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

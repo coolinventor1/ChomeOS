@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "558caab9_43991a0a",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-07T01:46:14Z",
+      "side": 1,
+      "message": "where are you using driver_priv? It seems not at all, in which case we could remove it.",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "558caab9_0342b2d8",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-07T01:46:14Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need to call this, it should be done for you if you set DRIVER_PRIME (which you do).",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f564bec9_9d7aa7e7",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-07T01:46:14Z",
+      "side": 1,
+      "message": "not needed (DRIVER_PRIME)",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f564bec9_5db00f53",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-07T01:46:14Z",
+      "side": 1,
+      "message": "If you\u0027re destroying the file private, this would be postclose() material not preclose(). Otherwise the shutdown logic might call some of your entry points and you end up doing use after free.\n\nBut anyway, I suspect driver_priv isn\u0027t needed at all and you can remove this kfree. Which means you can remove preclose() incidentally.",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f564bec9_7d5b137a",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-07T01:46:14Z",
+      "side": 1,
+      "message": "we should create the mmap offset at mmap time, not object creation time",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

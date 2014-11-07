@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9558e21b_d5730cda",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558caab9_43991a0a",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "558caab9_0342b2d8",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-07T01:46:14Z",
       "side": 1,
       "message": "you shouldn\u0027t need to call this, it should be done for you if you set DRIVER_PRIME (which you do).",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "553aeaa9_5061f2f3",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558caab9_0342b2d8",
       "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "558caab9_ccd2b764",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f564bec9_9d7aa7e7",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f564bec9_5db00f53",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9558e21b_f57810b7",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f564bec9_5db00f53",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f564bec9_7d5b137a",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 7
@@ -81,6 +153,24 @@
       "writtenOn": "2014-11-07T01:46:14Z",
       "side": 1,
       "message": "we should create the mmap offset at mmap time, not object creation time",
+      "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1544f239_ee1aff10",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-07T18:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f564bec9_7d5b137a",
       "revId": "0eb3c8c0dd3681773dcb303ee69f19a8cfc98b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

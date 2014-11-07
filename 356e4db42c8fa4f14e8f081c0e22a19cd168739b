@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da152730_594ba388",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "Remove this after moving notifier_block to rk3288_dmc.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da152730_d979f3b6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "nit: remove this comment",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0f2f24_37eeb81c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "The first dimension of a statically sized 2D array doesn\u0027t need to be declared. Remove it.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a025ff8_9b924b2a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "You don\u0027t need size for a statically initialized array.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0f2f24_1714d431",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "Make sram_stack a variable in rk3288_dmc.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0f2f24_17a174b0",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "Make the proper changes so the prints in this function are dev_err/info instead of pr_err/info.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da152730_f966f7c7",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T23:36:46Z",
+      "side": 1,
+      "message": "Can we have this as a handle in the node for this device like noc, pmu, grf, etc?",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -436,6 +436,12 @@
 		       0xff620000 0x294
 		       0xff630000 0x3fc
 		       0xff640000 0x294>;
+		clocks = <&cru ARMCLK>, <&cru PCLK_DDRUPCTL0>,
+			 <&cru PCLK_PUBL0>, <&cru PCLK_DDRUPCTL1>,
+			 <&cru PCLK_PUBL1>;
+		clock-names = "arm_clk", "pclk_ddrupctl0",
+			      "pclk_publ0", "pclk_ddrupctl1",
+			      "pclk_publ1";
 	};
 
 	i2c0: i2c@ff650000 {

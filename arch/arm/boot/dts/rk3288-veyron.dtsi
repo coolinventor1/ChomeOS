@@ -132,6 +132,13 @@
 		pinctrl-0 = <&mic_det>, <&hp_det>;
 	};
 
+	sound-hdmi {
+		compatible = "rockchip,rk3288-audio-hdmi";
+		cpu-node = <&i2s>;
+		codec-name = "dw-hdmi-audio";
+		codec-dai-name = "dw-hdmi-hifi";
+	};
+
 	/* A non-regulated voltage from power supply or battery */
 	vccsys: vccsys {
 		compatible = "regulator-fixed";

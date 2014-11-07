@@ -868,9 +868,8 @@
 			device_type = "cpu";
 			compatible = "nvidia,denver", "arm,armv8";
 			reg = <0x0 0x0>;
-			enable-method = "spin-table";
-			cpu-release-addr = <0x0 0x80000008>;
-			power-states = <&power_states>;
+			enable-method = "psci";
+			cpu-idle-states = <&CC4 &CC6>;
 
 			clocks = <&ccplex_clock TEGRA132_CCPLEX_CCLK_G>,
 				 <&ccplex_clock TEGRA132_PLL_X>,
@@ -885,10 +884,41 @@
 			device_type = "cpu";
 			compatible = "nvidia,denver", "arm,armv8";
 			reg = <0x0 0x1>;
-			enable-method = "spin-table";
-			cpu-release-addr = <0x0 0x80000008>;
-			power-states = <&power_states>;
+			enable-method = "psci";
+			cpu-idle-states = <&CC4 &CC6>;
 		};
+	};
+
+	idle-states {
+		entry-method = "arm,psci";
+
+		CC4: retention-cc4 {
+			compatible = "arm,idle-state";
+			arm,psci-suspend-param = <0x00000009>;
+			entry-latency-us = <20>;
+			exit-latency-us = <500>;
+			min-residency-us = <2000>;
+			idle-state-name = "cc4";
+			status = "okay";
+		};
+
+		CC6: retention-cc6 {
+			compatible = "arm,idle-state";
+			arm,psci-suspend-param = <0x00000010>;
+			entry-latency-us = <20>;
+			exit-latency-us = <180>;
+			min-residency-us = <16000>;
+			idle-state-name = "cc6";
+			status = "disabled";
+		};
+	};
+
+	psci {
+		compatible = "arm,psci";
+		method = "smc";
+		cpu_suspend = <0xc4000001>;
+		cpu_off = <0xc4000002>;
+		cpu_on = <0xc4000003>;
 	};
 
 	usb@7d000000 {
@@ -991,33 +1021,6 @@
 		nvidia,hsdiscon-level = <5>;
 		nvidia,xcvr-hsslew = <12>;
 		status = "disabled";
-	};
-
-	power_states: denver_power_states {
-		compatible = "nvidia,denver";
-
-		c1 {
-			state-name = "Clock gated";
-			latency = <1>;
-			residency = <1>;
-			power = <70>;
-			pmstate = <0x0>;
-		};
-		cc4 {
-			state-name = "Retention";
-			latency = <100>;
-			residency = <10>;
-			power = <19>;
-			pmstate = <0x0>;
-		};
-		cc6 {
-			state-name = "Virtual Retention";
-			latency = <100>;
-			residency = <16000>;
-			power = <1>;
-			pmstate = <0x0>;
-		};
-
 	};
 
 	timer {

@@ -55,6 +55,74 @@
     },
     {
       "key": {
+        "uuid": "753d2e9e_91a7de4e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:37:31Z",
+      "side": 1,
+      "message": "How much of these structs don\u0027t change? It seems we can init some of these values during probe.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_423db702",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:37:31Z",
+      "side": 1,
+      "message": "Put this right above the platform_driver definition.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_0243bf8e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:37:31Z",
+      "side": 1,
+      "message": "Make this local to dmc_set_rate_single_cpu",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753d2e9e_b1acda31",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:37:31Z",
+      "side": 1,
+      "message": "Make this static const.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_d6ffa20c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -119,6 +187,23 @@
       "writtenOn": "2014-11-06T19:39:14Z",
       "side": 1,
       "message": "Can we use something that works through drivers/clk/rockchip/clk.c like the armclk? It seems we already have mux_ddrphy_p defined which looks like what we want to use. If it isn\u0027t, please add it there.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753d2e9e_119ccefa",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T06:37:31Z",
+      "side": 1,
+      "message": "Please free memory, put clks, unregister notifiers, etc.",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

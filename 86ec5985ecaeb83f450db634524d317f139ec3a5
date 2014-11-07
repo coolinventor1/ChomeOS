@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35473640_120bec4b",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-07T18:25:00Z",
+      "side": 1,
+      "message": "maybe instead define a macro like this:\n\n#define CR_PWM_CH_CFG(ch) (0x4 + (ch) * 4)",
+      "revId": "86ec5985ecaeb83f450db634524d317f139ec3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753d2e9e_429cc242",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-11-07T18:25:00Z",
+      "side": 1,
+      "message": "these should be #define\u0027d next to the register that contains the field, like you\u0027ve done for PWM_CH_DIV_SHIFT",
+      "revId": "86ec5985ecaeb83f450db634524d317f139ec3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

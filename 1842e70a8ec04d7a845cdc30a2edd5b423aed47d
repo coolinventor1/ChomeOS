@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3599f6f9_df733fda",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "Maybe we can even do this without hdmi-\u003ereg_shift...\n\n  union dw_reg_ptr {\n    u32 __iomem *p32;\n    u8 __iomem *p8;\n  }\n\n  struct dw_hdmi {\n    ...\n    union dw_reg_ptr *regs;\n  }\n\n  static inline void hdmi_writeb(struct dw_hdmi *hdmi, u8 val, int offset)\n  {\n    hdmi-\u003ewrite(val, hdmi-\u003eregs.p8 + offset);\n  }\n\n  static inline void hdmi_writel(struct dw_hdmi *hdmi, u8 val, int offset)\n  {\n    hdmi-\u003ewrite(val, hdmi-\u003eregs.p32 + offset);\n  }",
+      "range": {
+        "startLine": 156,
+        "startChar": 18,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b55ec6fb_2154144c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 164,
+        "startChar": 54,
+        "endLine": 164,
+        "endChar": 57
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3599f6f9_7f178b66",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 164,
+        "startChar": 44,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3599f6f9_bf49138f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 172,
+        "startChar": 51,
+        "endLine": 172,
+        "endChar": 54
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b55ec6fb_016f101c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3599f6f9_df3edfe1",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 173,
+        "startChar": 18,
+        "endLine": 173,
+        "endChar": 22
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b55ec6fb_a14824ab",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-07T10:33:12Z",
+      "side": 1,
+      "message": "Perhaps be a bit more strict:\n\n  int ret;\n  u32 reg_io_width;\n\n  ret \u003d of_property_read_u32(np, \"reg-io-width\", \u0026reg_io_width);\n  if (ret \u003d\u003d -EINVAL) {\n    /* reg-io-width is optional, if not present use 1-byte access */\n    reg_io_width \u003d 1;\n  } else if (ret)\n    dev_err(dev, \"reg-io-width property must have a value\\n\");\n    return ret;\n  }\n\n  switch (reg_io_width) {\n  case 1:\n    ...\n    break;\n  case 4:\n    ...\n    break;\n   default:\n    dev_err(dev, \"reg-io-width must be 1 or 4\\n\");\n    return -EINVAL;\n  }",
+      "range": {
+        "startLine": 1528,
+        "startChar": 1,
+        "endLine": 1528,
+        "endChar": 53
+      },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

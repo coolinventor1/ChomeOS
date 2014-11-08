@@ -22,12 +22,11 @@
 #include <dt-bindings/power-domain/rk3288.h>
 
 struct rockchip_domain_info {
-	u32 id;
-	int pwr_shift;
-	int status_shift;
-	int req_shift;
-	int idle_shift;
-	int ack_shift;
+	int pwr_mask;
+	int status_mask;
+	int req_mask;
+	int idle_mask;
+	int ack_mask;
 };
 
 struct rockchip_pmu_info {
@@ -53,120 +52,114 @@ struct rockchip_pmu {
 	struct device *dev;
 	struct regmap *regmap;
 	const struct rockchip_pmu_info *info;
-	struct mutex mutex; /* mutex lock for dev_list */
-	int num_domains;
-	struct rockchip_pm_domain *domains[];
+	struct mutex mutex;
+	struct genpd_onecell_data genpd_data;
+	struct generic_pm_domain *domains[];
 };
 
 #define to_rockchip_pd(gpd) container_of(gpd, struct rockchip_pm_domain, genpd)
 
-#define DOMAIN(_id, _pwr_s, _status_s, _req_s, _idle_s, _ack_s)	\
-{								\
-	.id = _id,						\
-	.pwr_shift = _pwr_s,					\
-	.status_shift = _status_s,				\
-	.req_shift = _req_s,					\
-	.idle_shift = _idle_s,					\
-	.ack_shift = _ack_s,					\
+#define DOMAIN(pwr, status, req, idle, ack)	\
+{						\
+	.pwr_mask = BIT(pwr),			\
+	.status_mask = BIT(status),		\
+	.req_mask = BIT(req),			\
+	.idle_mask = BIT(idle),			\
+	.ack_mask = BIT(ack),			\
 }
 
-#define DOMAIN_RK3288(_id, _pwr_s, _status_s, _req_s) \
-	DOMAIN(_id, _pwr_s, _status_s, _req_s, _req_s, (_req_s) + 16)
+#define DOMAIN_RK3288(pwr, status, req)		\
+	DOMAIN(pwr, status, req, req, (req) + 16)
+
+static bool rockchip_pmu_domain_is_idle(struct rockchip_pm_domain *pd)
+{
+	struct rockchip_pmu *pmu = pd->pmu;
+	const struct rockchip_domain_info *pd_info = pd->info;
+	unsigned int val;
+
+	regmap_read(pmu->regmap, pmu->info->idle_offset, &val);
+	return (val & pd_info->idle_mask) == pd_info->idle_mask;
+}
 
 static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
 					 bool idle)
 {
-	struct rockchip_pmu *pmu = pd->pmu;
 	const struct rockchip_domain_info *pd_info = pd->info;
-	const struct rockchip_pmu_info *pmu_info = pmu->info;
-	u32 idle_mask = BIT(pd_info->idle_shift);
-	u32 idle_target = idle << (pd_info->idle_shift);
-	u32 ack_mask = BIT(pd_info->ack_shift);
-	u32 ack_target = idle << (pd_info->ack_shift);
-	unsigned int mask = BIT(pd_info->req_shift);
-	unsigned int val = (idle) ? mask : 0;
+	struct rockchip_pmu *pmu = pd->pmu;
+	unsigned int val;
 
-	regmap_update_bits(pmu->regmap, pmu_info->req_offset, mask, val);
+	regmap_update_bits(pmu->regmap, pmu->info->req_offset,
+			   pd_info->req_mask, idle ? -1U : 0);
 
 	dsb();
 
 	do {
-		regmap_read(pmu->regmap, pmu_info->ack_offset, &val);
-	} while ((val & ack_mask) != ack_target);
+		regmap_read(pmu->regmap, pmu->info->ack_offset, &val);
+	} while ((val & pd_info->ack_mask) != (idle ? pd_info->ack_mask : 0));
 
-	do {
-		regmap_read(pmu->regmap, pmu_info->idle_offset, &val);
-	} while ((val & idle_mask) != idle_target);
+	while (rockchip_pmu_domain_is_idle(pd) != idle)
+		cpu_relax();
 
 	return 0;
 }
 
-static bool rockchip_pmu_power_domain_is_on(struct rockchip_pm_domain *pd)
+static bool rockchip_pmu_domain_is_on(struct rockchip_pm_domain *pd)
 {
 	struct rockchip_pmu *pmu = pd->pmu;
-	const struct rockchip_domain_info *pd_info = pd->info;
-	const struct rockchip_pmu_info *pmu_info = pmu->info;
 	unsigned int val;
 
-	regmap_read(pmu->regmap, pmu_info->status_offset, &val);
+	regmap_read(pmu->regmap, pmu->info->status_offset, &val);
 
 	/* 1'b0: power on, 1'b1: power off */
-	return !(val & BIT(pd_info->status_shift));
+	return !(val & pd->info->status_mask);
 }
 
-static void rockchip_pmu_set_power_domain(struct rockchip_pm_domain *pd,
-					  bool on)
+static void rockchip_do_pmu_set_power_domain(struct rockchip_pm_domain *pd,
+					     bool on)
 {
 	struct rockchip_pmu *pmu = pd->pmu;
-	const struct rockchip_domain_info *pd_info = pd->info;
-	const struct rockchip_pmu_info *pmu_info = pmu->info;
-	unsigned int mask = BIT(pd_info->pwr_shift);
-	unsigned int val;
 
-	val = (on) ? 0 : mask;
-	regmap_update_bits(pmu->regmap, pmu_info->pwr_offset, mask, val);
+	regmap_update_bits(pmu->regmap, pmu->info->pwr_offset,
+			   pd->info->pwr_mask, on ? 0 : -1U);
 
 	dsb();
 
-	do {
-		regmap_read(pmu->regmap, pmu_info->status_offset, &val);
-	} while ((val & BIT(pd_info->status_shift)) == on);
+	while (rockchip_pmu_domain_is_on(pd) != on)
+		cpu_relax();
 }
 
 static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 {
-	struct rockchip_pmu *pmu = pd->pmu;
 	int i;
 
-	dev_dbg(pmu->dev, "requesting transition for PM domain %s: %s\n",
-		pd->genpd.name, power_on ? "on" : "off");
+	mutex_lock(&pd->pmu->mutex);
 
-	mutex_lock(&pmu->mutex);
+	if (rockchip_pmu_domain_is_on(pd) != power_on) {
 
-	if (rockchip_pmu_power_domain_is_on(pd) != power_on) {
 		for (i = 0; i < pd->num_clks; i++)
 			clk_enable(pd->clks[i]);
 
 		if (!power_on) {
 			/* FIXME: add code to save AXI_QOS */
-			/* if power down, idle request to NIU first */
+
+			/* if powering down, idle request to NIU first */
 			rockchip_pmu_set_idle_request(pd, true);
 		}
 
-		rockchip_pmu_set_power_domain(pd, power_on);
+		rockchip_do_pmu_set_power_domain(pd, power_on);
 
 		if (power_on) {
-			/* if power up, idle request release to NIU */
+			/* if powering up, leave idle mode */
 			rockchip_pmu_set_idle_request(pd, false);
+
 			/* FIXME: add code to restore AXI_QOS */
 		}
 
-		for (i = pd->num_clks; i >= 0; i--)
+		for (i = pd->num_clks - 1; i >= 0; i--)
 			clk_disable(pd->clks[i]);
 	}
 
-	mutex_unlock(&pmu->mutex);
-
+	mutex_unlock(&pd->pmu->mutex);
 	return 0;
 }
 
@@ -239,38 +232,6 @@ static int rockchip_pd_stop_dev(struct device *dev)
 	return pm_clk_suspend(dev);
 }
 
-struct generic_pm_domain *
-of_rockchip_pd_xlate(struct of_phandle_args *spec, void *data)
-{
-	struct  rockchip_pmu *pmu = data;
-	struct rockchip_pm_domain *pd;
-	int i;
-
-	if (spec->args_count != 1)
-		return ERR_PTR(-EINVAL);
-
-	for (i = 0; i < pmu->num_domains; i++) {
-		pd = pmu->domains[i];
-		if (pd->info->id == spec->args[0])
-			return &pd->genpd;
-	}
-
-	return ERR_PTR(-EINVAL);
-}
-
-static const struct rockchip_domain_info *
-rockchip_find_domain_info(const struct rockchip_pmu_info *pmu_info, u32 id)
-{
-	int i;
-
-	for (i = 0; i < pmu_info->num_domains; i++) {
-		if (pmu_info->domain_info[i].id == id)
-			return &pmu_info->domain_info[i];
-	}
-
-	return NULL;
-}
-
 static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 				      struct device_node *node)
 {
@@ -280,18 +241,27 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	int clk_cnt;
 	int i;
 	u32 id;
+	bool is_on;
 	int error;
 
 	error = of_property_read_u32(node, "reg", &id);
 	if (error) {
-		dev_err(pmu->dev, "failed to retrieve domain id (reg): %d\n",
-			error);
+		dev_err(pmu->dev,
+			"%s: failed to retrieve domain id (reg): %d\n",
+			node->name, error);
 		return -EINVAL;
 	}
 
-	pd_info = rockchip_find_domain_info(pmu->info, id);
+	if (id >= pmu->info->num_domains) {
+		dev_err(pmu->dev, "%s: invalid domain id %d\n",
+			node->name, id);
+		return -EINVAL;
+	}
+
+	pd_info = &pmu->info->domain_info[id];
 	if (!pd_info) {
-		dev_err(pmu->dev, "invalid domain id %d\n", id);
+		dev_err(pmu->dev, "%s: undefined domain id %d\n",
+			node->name, id);
 		return -EINVAL;
 	}
 
@@ -309,35 +279,40 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	pd->genpd.detach_dev = rockchip_pd_detach_dev;
 	pd->genpd.dev_ops.start = rockchip_pd_start_dev;
 	pd->genpd.dev_ops.stop = rockchip_pd_stop_dev;
-	pm_genpd_init(&pd->genpd, NULL, false);
 
 	pd->info = pd_info;
 	pd->pmu = pmu;
 	pd->num_clks = clk_cnt;
+
+	is_on = rockchip_pmu_domain_is_on(pd);
+	pm_genpd_init(&pd->genpd, NULL, is_on);
 
 	for (i = 0; i < clk_cnt; i++) {
 		clk = of_clk_get(node, i);
 		if (IS_ERR(clk)) {
 			error = PTR_ERR(clk);
 			dev_err(pmu->dev,
-				"failed to get clk (index %d): %d\n",
-				i, error);
+				"%s: failed to get clk %s (index %d): %d\n",
+				node->name, __clk_get_name(clk), i, error);
 			goto err_out;
 		}
 
 		error = clk_prepare(clk);
 		if (error) {
 			dev_err(pmu->dev,
-				"failed to prepare clk (index %d): %d\n",
-				i, error);
+				"%s: failed to prepare clk %s (index %d): %d\n",
+				node->name, __clk_get_name(clk), i, error);
 			clk_put(clk);
 			goto err_out;
 		}
 
 		pd->clks[i] = clk;
+
+		dev_dbg(pmu->dev, "added clock '%s' to domain '%s'\n",
+			__clk_get_name(clk), node->name);
 	}
 
-	pmu->domains[pmu->num_domains++] = pd;
+	pmu->genpd_data.domains[id] = &pd->genpd;
 	return 0;
 
 err_out:
@@ -360,26 +335,49 @@ static void rockchip_pm_remove_one_domain(struct rockchip_pm_domain *pd)
 	/* devm will free our memory */
 }
 
-static const struct of_device_id rockchip_pm_domain_dt_match[];
+static void rockchip_pm_domain_cleanup(struct rockchip_pmu *pmu)
+{
+	struct generic_pm_domain *genpd;
+	struct rockchip_pm_domain *pd;
+	int i;
+
+	for (i = 0; i < pmu->genpd_data.num_domains; i++) {
+		genpd = pmu->genpd_data.domains[i];
+		if (genpd) {
+			pd = to_rockchip_pd(genpd);
+			rockchip_pm_remove_one_domain(pd);
+		}
+	}
+
+	/* devm will free our memory */
+}
 
 static int rockchip_pm_domain_probe(struct platform_device *pdev)
 {
-	struct device_node *np = pdev->dev.of_node, *node;
+	struct device *dev = &pdev->dev;
+	struct device_node *np = dev->of_node;
+	struct device_node *node;
 	struct rockchip_pmu *pmu;
 	const struct of_device_id *match;
-	int num_domains;
+	const struct rockchip_pmu_info *pmu_info;
 	int error;
 
 	if (!np) {
-		dev_err(&pdev->dev, "device tree node not found\n");
+		dev_err(dev, "device tree node not found\n");
 		return -ENXIO;
 	}
 
-	num_domains = of_get_available_child_count(np);
+	match = of_match_device(dev->driver->of_match_table, dev);
+	if (!match || !match->data) {
+		dev_err(dev, "missing pmu data\n");
+		return -EINVAL;
+	}
 
-	pmu = devm_kzalloc(&pdev->dev,
+	pmu_info = match->data;
+
+	pmu = devm_kzalloc(dev,
 			   sizeof(*pmu) +
-				num_domains * sizeof(pmu->domains[0]),
+				pmu_info->num_domains * sizeof(pmu->domains[0]),
 			   GFP_KERNEL);
 	if (!pmu)
 		return -ENOMEM;
@@ -387,45 +385,50 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 	pmu->dev = &pdev->dev;
 	mutex_init(&pmu->mutex);
 
-	match = of_match_node(rockchip_pm_domain_dt_match, np);
-	pmu->info = (const struct rockchip_pmu_info *)match->data;
+	pmu->info = pmu_info;
+
+	pmu->genpd_data.domains = pmu->domains;
+	pmu->genpd_data.num_domains = pmu_info->num_domains;
 
 	node = of_parse_phandle(np, "rockchip,pmu", 0);
 	pmu->regmap = syscon_node_to_regmap(node);
 	of_node_put(node);
 	if (IS_ERR(pmu->regmap)) {
 		error = PTR_ERR(pmu->regmap);
-		dev_err(&pdev->dev, "failed to get PMU regmap: %d\n", error);
+		dev_err(dev, "failed to get PMU regmap: %d\n", error);
 		return error;
 	}
+
+	error = -ENXIO;
 
 	for_each_available_child_of_node(np, node) {
 		error = rockchip_pm_add_one_domain(pmu, node);
 		if (error) {
-			dev_err(&pdev->dev, "failed to handle node %s: %d\n",
+			dev_err(dev, "failed to handle node %s: %d\n",
 				node->name, error);
 			goto err_out;
 		}
 	}
 
-	BUG_ON(pmu->num_domains != num_domains);
+	if (error) {
+		dev_dbg(dev, "no power domains defined\n");
+		goto err_out;
+	}
 
-	__of_genpd_add_provider(np, of_rockchip_pd_xlate, pmu);
+	of_genpd_add_provider_onecell(np, &pmu->genpd_data);
 
 	return 0;
 
 err_out:
-	while (--pmu->num_domains >= 0)
-		rockchip_pm_remove_one_domain(pmu->domains[pmu->num_domains]);
-
+	rockchip_pm_domain_cleanup(pmu);
 	return error;
 }
 
 static const struct rockchip_domain_info rk3288_pm_domains[] = {
-	DOMAIN_RK3288(RK3288_PD_GPU, 9, 9, 2),
-	DOMAIN_RK3288(RK3288_PD_VIO, 7, 7, 4),
-	DOMAIN_RK3288(RK3288_PD_VIDEO, 8, 8, 3),
-	DOMAIN_RK3288(RK3288_PD_HEVC, 14, 10, 9),
+	[RK3288_PD_GPU]		= DOMAIN_RK3288(9, 9, 2),
+	[RK3288_PD_VIO]		= DOMAIN_RK3288(7, 7, 4),
+	[RK3288_PD_VIDEO]	= DOMAIN_RK3288(8, 8, 3),
+	[RK3288_PD_HEVC]	= DOMAIN_RK3288(14, 10, 9),
 };
 
 static const struct rockchip_pmu_info rk3288_pmu = {

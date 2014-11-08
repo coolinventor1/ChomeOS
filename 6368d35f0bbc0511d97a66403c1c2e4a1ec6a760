@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7a243ba4_b633e813",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "In rockchip android platform,the lowest ddr frequency is 200Mhz.I will provide frequency and voltage table to you on monday.",
+      "parentUuid": "15c152c3_e2a02306",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753d2e9e_91a7de4e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "writtenOn": "2014-11-07T06:37:31Z",
       "side": 1,
       "message": "How much of these structs don\u0027t change? It seems we can init some of these values during probe.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a243ba4_d604243d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753d2e9e_91a7de4e",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "5a213794_d592dc5c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_423db702",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c152c3_0243bf8e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -106,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "5a213794_b58f6037",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_0243bf8e",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753d2e9e_b1acda31",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -117,6 +189,24 @@
       "writtenOn": "2014-11-07T06:37:31Z",
       "side": 1,
       "message": "Make this static const.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a213794_958c6443",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753d2e9e_b1acda31",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -176,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "3a1e435a_b433e013",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54eda55_5a08244d",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_567f1202",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -193,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "7a243ba4_566ed4f5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "sorry,it is fault way and only for test to use clk_register_clkdev(clk, \"ddr_test\", NULL) to register ddr clock.I think I need some suggestions about the correct way to register DDR clock into clock tree form someone at google and heiko.",
+      "parentUuid": "156f92ad_567f1202",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753d2e9e_119ccefa",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6
@@ -204,6 +330,24 @@
       "writtenOn": "2014-11-07T06:37:31Z",
       "side": 1,
       "message": "Please free memory, put clks, unregister notifiers, etc.",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a243ba4_7669d0eb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753d2e9e_119ccefa",
       "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

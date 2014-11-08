@@ -70,6 +70,74 @@
     },
     {
       "key": {
+        "uuid": "da152730_c21218c4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-08T02:56:14Z",
+      "side": 1,
+      "message": "Use the max function instead.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1b3f6c_d6c7824e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-08T02:56:14Z",
+      "side": 1,
+      "message": "bl is always 8, in this code. Is the setting of bl incomplete or can we remove this condition?",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a025ff8_cf95ad15",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-08T02:56:14Z",
+      "side": 1,
+      "message": "nit: Fix indenting for 8 space tabs (standard in the kernel).",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1b3f6c_560372e7",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-08T02:56:14Z",
+      "side": 1,
+      "message": "nit: Fix indenting",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a0f2f24_1714d431",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7

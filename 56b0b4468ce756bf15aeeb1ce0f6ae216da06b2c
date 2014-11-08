@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a025ff8_01f80e59",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-08T00:54:24Z",
+      "side": 1,
+      "message": "I realize that since you\u0027re rounding the size up to the next page in vgem_gem_create, you\u0027re not returning the allocated size here. I think that\u0027s what this \"size\" value is for in the ioctl parameters (actual size vs requested size).",
+      "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da152730_ffb497c7",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-08T00:54:24Z",
+      "side": 1,
+      "message": "aren\u0027t we supposed to use drm_vma_node_offset_addr here instead? This is kinda very hacky",
+      "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

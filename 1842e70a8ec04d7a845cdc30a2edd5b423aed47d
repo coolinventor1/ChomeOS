@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "baf15352_831f8083",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-08T03:26:44Z",
+      "side": 1,
+      "message": "these looks so cool，but I got some compile err when try this：\ndrivers/gpu/drm/bridge/dw_hdmi.c: In function ‘dw_hdmi_writel’:\ndrivers/gpu/drm/bridge/dw_hdmi.c:145:24: error: request for member ‘p32’ in something not a structure or union\n  writel(val, hdmi-\u003eregs.p32 + offset);\n                        ^\n/mnt/host/source/src/third_party/kernel/3.14/arch/arm/include/asm/io.h:305:71: note: in definition of macro ‘writel_relaxed’\n #define writel_relaxed(v,c) __raw_writel((__force u32) cpu_to_le32(v),c)\n                                                                       ^\ndrivers/gpu/drm/bridge/dw_hdmi.c:145:2: note: in expansion of macro ‘writel’\n  writel(val, hdmi-\u003eregs.p32 + offset);\n  ^\ndrivers/gpu/drm/bridge/dw_hdmi.c: In function ‘dw_hdmi_readl’:\ndrivers/gpu/drm/bridge/dw_hdmi.c:150:43: error: macro \"readl\" passed 2 arguments, but takes just 1\n  return readl(val, hdmi-\u003eregs.p32 + offset);\n                                           ^\ndrivers/gpu/drm/bridge/dw_hdmi.c:150:9: error: ‘readl’ undeclared (first use in this function)\n  return readl(val, hdmi-\u003eregs.p32 + offset);\n\nI will go on try",
+      "parentUuid": "3599f6f9_df733fda",
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b55ec6fb_2154144c",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fae74b92_22e66efa",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-08T03:26:44Z",
+      "side": 1,
+      "message": "OK ， this will be fix next version",
+      "parentUuid": "b55ec6fb_2154144c",
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3599f6f9_bf49138f",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2
@@ -88,6 +124,24 @@
         "endLine": 172,
         "endChar": 54
       },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fae74b92_02cb6a5e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-08T03:26:44Z",
+      "side": 1,
+      "message": "will  be fixed in next version",
+      "parentUuid": "3599f6f9_bf49138f",
       "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -140,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "fae74b92_e2c7664e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-08T03:26:44Z",
+      "side": 1,
+      "message": "will be fixed next version",
+      "parentUuid": "b55ec6fb_016f101c",
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b55ec6fb_a14824ab",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2
@@ -157,6 +229,24 @@
         "endLine": 1528,
         "endChar": 53
       },
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5af85738_7d4097d3",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-08T03:26:44Z",
+      "side": 1,
+      "message": "I got the similar suggestion on upstream, I will fix it next version",
+      "parentUuid": "b55ec6fb_a14824ab",
       "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

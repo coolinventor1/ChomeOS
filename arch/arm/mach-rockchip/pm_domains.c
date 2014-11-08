@@ -240,6 +240,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	int clk_cnt;
 	int i;
 	u32 id;
+	bool is_on;
 	int error;
 
 	error = of_property_read_u32(node, "reg", &id);
@@ -282,7 +283,8 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	pd->pmu = pmu;
 	pd->num_clks = clk_cnt;
 
-	pm_genpd_init(&pd->genpd, NULL, false);
+	is_on = rockchip_pmu_domain_is_on(pd);
+	pm_genpd_init(&pd->genpd, NULL, !is_on);
 
 	for (i = 0; i < clk_cnt; i++) {
 		clk = of_clk_get(node, i);

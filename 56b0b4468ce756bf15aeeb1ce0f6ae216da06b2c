@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a1b3f6c_7378c0ee",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-08T01:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a025ff8_01f80e59",
+      "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da152730_ffb497c7",
         "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-08T00:54:24Z",
       "side": 1,
       "message": "aren\u0027t we supposed to use drm_vma_node_offset_addr here instead? This is kinda very hacky",
+      "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1b3f6c_f3e17058",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-08T01:55:35Z",
+      "side": 1,
+      "message": "drm_vma_node_offset_addr does not exist in 3.8. This is exactly how exynos, i915, and udl return the offset.",
+      "parentUuid": "da152730_ffb497c7",
       "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

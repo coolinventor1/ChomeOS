@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a1e435a_9430e407",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da152730_594ba388",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da152730_d979f3b6",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-07T23:36:46Z",
       "side": 1,
       "message": "nit: remove this comment",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a243ba4_367358da",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da152730_d979f3b6",
       "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a213794_350fd025",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0f2f24_37eeb81c",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a025ff8_9b924b2a",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-07T23:36:46Z",
       "side": 1,
       "message": "You don\u0027t need size for a statically initialized array.",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a243ba4_16785cb2",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a025ff8_9b924b2a",
       "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5a213794_1514d431",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da152730_c21218c4",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a1b3f6c_d6c7824e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-08T02:56:14Z",
       "side": 1,
       "message": "bl is always 8, in this code. Is the setting of bl incomplete or can we remove this condition?",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a243ba4_f67cc0a8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1b3f6c_d6c7824e",
       "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5a213794_f5183868",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a025ff8_cf95ad15",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a1b3f6c_560372e7",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -132,6 +258,24 @@
       "writtenOn": "2014-11-08T02:56:14Z",
       "side": 1,
       "message": "nit: Fix indenting",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a1e435a_7469c8eb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1b3f6c_560372e7",
       "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3a1e435a_546eccf5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0f2f24_1714d431",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a0f2f24_17a174b0",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "3a1e435a_347350da",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0f2f24_17a174b0",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da152730_f966f7c7",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 7
@@ -183,6 +363,24 @@
       "writtenOn": "2014-11-07T23:36:46Z",
       "side": 1,
       "message": "Can we have this as a handle in the node for this device like noc, pmu, grf, etc?",
+      "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a213794_b522c098",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T11:19:04Z",
+      "side": 1,
+      "message": "remove it,and we will upload new patch about compile ddr code in sram next week.It will refer to the CL https://chromium-review.googlesource.com/#/c/227366/6.",
+      "parentUuid": "da152730_f966f7c7",
       "revId": "356e4db42c8fa4f14e8f081c0e22a19cd168739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

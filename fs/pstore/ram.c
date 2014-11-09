@@ -416,7 +416,7 @@ of_ramoops_platform_data(struct device *dev)
 	struct ramoops_platform_data *pdata;
 	const __be32 *addrp;
 	u64 size;
-	u32 val;
+	struct property *record_size_prop;
 
 	pdata = devm_kzalloc(dev, sizeof(*pdata), GFP_KERNEL);
 	if (pdata == NULL)
@@ -428,12 +428,28 @@ of_ramoops_platform_data(struct device *dev)
 	pdata->mem_address = of_translate_address(node, addrp);
 	pdata->mem_size = size;
 
-	if (of_property_read_u32(node, "record-size", &val))
+	record_size_prop = of_find_property(node, "record-size", NULL);
+
+	if (record_size_prop == NULL)
 		return NULL;
-	pdata->record_size = val;
+
+	if (record_size_prop->length == 8) {
+		u64 val;
+
+		if (of_property_read_u64(node, "record-size", &val))
+			return NULL;
+		pdata->record_size = val;
+	} else if (record_size_prop->length == 4) {
+		u32 val;
+
+		if (of_property_read_u32(node, "record-size", &val))
+			return NULL;
+		pdata->record_size = val;
+	} else
+		return NULL;
 
 	/* TODO(bfreed): add a console-size of property. */
-	pdata->console_size = val;
+	pdata->console_size = pdata->record_size;
 
 	if (of_get_property(node, "dump-oops", NULL))
 		pdata->dump_oops = 1;

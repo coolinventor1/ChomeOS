@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a33a3f6_6c1fdb84",
+        "filename": "drivers/staging/imx-drm/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-09T11:01:16Z",
+      "side": 1,
+      "message": "I prefer these to be named:\n\n  imx-hdmi.c -\u003e the imx specific stuff\n  dw_hdmi.c -\u003e Generic DesignWare hdmi driver",
+      "range": {
+        "startLine": 12,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "26bbc3706819b42e1eed4057abaab946aa2d02b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

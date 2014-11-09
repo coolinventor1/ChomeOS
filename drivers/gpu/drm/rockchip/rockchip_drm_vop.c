@@ -90,9 +90,6 @@ struct vop_context {
 	int connector_type;
 	int connector_out_mode;
 
-	struct workqueue_struct *vsync_wq;
-	struct work_struct vsync_work;
-
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
 	bool vsync_work_pending;
@@ -1008,10 +1005,9 @@ static const struct drm_crtc_funcs rockchip_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static void rockchip_vsync_worker(struct work_struct *work)
+static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
 {
-	struct vop_context *ctx = container_of(work, struct vop_context,
-					       vsync_work);
+	struct vop_context *ctx = data;
 	struct drm_device *drm = ctx->drm_dev;
 	struct drm_crtc *crtc = &ctx->crtc;
 	struct rockchip_plane *rockchip_plane;
@@ -1019,6 +1015,9 @@ static void rockchip_vsync_worker(struct work_struct *work)
 	uint32_t yrgb_mst;
 
 	mutex_lock(&ctx->vsync_mutex);
+
+	if (!ctx->vsync_work_pending)
+		goto done;
 
 	ctx->vsync_work_pending = false;
 
@@ -1063,7 +1062,10 @@ static void rockchip_vsync_worker(struct work_struct *work)
 			rockchip_drm_crtc_finish_pageflip(crtc);
 	}
 
+done:
 	mutex_unlock(&ctx->vsync_mutex);
+
+	return IRQ_HANDLED;
 }
 
 static irqreturn_t rockchip_vop_isr(int irq, void *data)
@@ -1096,10 +1098,8 @@ static irqreturn_t rockchip_vop_isr(int irq, void *data)
 	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
-	if (ctx->vsync_work_pending)
-		queue_work(ctx->vsync_wq, &ctx->vsync_work);
 
-	return IRQ_HANDLED;
+	return (ctx->vsync_work_pending) ? IRQ_WAKE_THREAD : IRQ_HANDLED;
 }
 
 static int vop_create_crtc(struct vop_context *ctx)
@@ -1313,22 +1313,14 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	spin_lock_init(&ctx->reg_lock);
 	spin_lock_init(&ctx->irq_lock);
 
-	ctx->vsync_wq = create_singlethread_workqueue("vsync");
-	if (!ctx->vsync_wq) {
-		dev_err(dev, "failed to create workqueue\n");
-		return -EINVAL;
-	}
-	INIT_WORK(&ctx->vsync_work, rockchip_vsync_worker);
-
 	mutex_init(&ctx->vsync_mutex);
 	pm_runtime_enable(&pdev->dev);
 
-	ret = devm_request_irq(dev, ctx->irq, rockchip_vop_isr,
-			       IRQF_SHARED, dev_name(dev), ctx);
-	if (ret) {
-		dev_err(dev, "cannot requeset irq%d - err %d\n", ctx->irq, ret);
+	ret = devm_request_threaded_irq(dev, ctx->irq, rockchip_vop_isr,
+					rockchip_vsync_isr_thread, IRQF_SHARED,
+					dev_name(dev), ctx);
+	if (ret)
 		return ret;
-	}
 
 	return vop_create_crtc(ctx);
 }

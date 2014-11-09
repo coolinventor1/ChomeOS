@@ -148,6 +148,8 @@
 #define DSP_LINE_NUM(x)			(((x) & 0x1fff) << 12)
 #define DSP_LINE_NUM_MASK		(0x1fff << 12)
 
+#define INTR_CLR_SHIFT			8
+
 /* src alpha ctrl define */
 #define SRC_FADING_VALUE(x)		(((x) & 0xff) << 24)
 #define SRC_GLOBAL_ALPHA(x)		(((x) & 0xff) << 16)

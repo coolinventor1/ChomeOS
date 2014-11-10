@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "151dd24d_c69a847a",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T06:02:42Z",
+      "side": 1,
+      "message": "can you run checkpatch across these?  This indentation isn\u0027t quite right.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151dd24d_86b7ac00",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1

@@ -424,29 +424,29 @@ of_ramoops_platform_data(struct device *dev)
 
 	addrp = of_get_address(node, 0, &size, NULL);
 	if (addrp == NULL)
-		return NULL;
+		goto err;
 	pdata->mem_address = of_translate_address(node, addrp);
 	pdata->mem_size = size;
 
 	record_size_prop = of_find_property(node, "record-size", NULL);
 
 	if (record_size_prop == NULL)
-		return NULL;
+		goto err;
 
 	if (record_size_prop->length == 8) {
 		u64 val;
 
 		if (of_property_read_u64(node, "record-size", &val))
-			return NULL;
+			goto err;
 		pdata->record_size = val;
 	} else if (record_size_prop->length == 4) {
 		u32 val;
 
 		if (of_property_read_u32(node, "record-size", &val))
-			return NULL;
+			goto err;
 		pdata->record_size = val;
 	} else
-		return NULL;
+		goto err;
 
 	/* TODO(bfreed): add a console-size of property. */
 	pdata->console_size = pdata->record_size;
@@ -455,6 +455,9 @@ of_ramoops_platform_data(struct device *dev)
 		pdata->dump_oops = 1;
 
 	return pdata;
+err:
+	devm_kfree(dev, pdata);
+	return NULL;
 }
 #else
 #define of_ramoops_platform_data(dev) NULL
@@ -487,7 +490,7 @@ static int ramoops_probe(struct platform_device *pdev)
 			!pdata->ftrace_size)) {
 		pr_err("The memory size and the record/console size must be "
 			"non-zero\n");
-		goto fail_out;
+		goto free_pdata;
 	}
 
 	if (pdata->record_size && !is_power_of_2(pdata->record_size))
@@ -511,7 +514,7 @@ static int ramoops_probe(struct platform_device *pdev)
 	dump_mem_sz = cxt->size - cxt->console_size - cxt->ftrace_size;
 	err = ramoops_init_przs(dev, cxt, &paddr, dump_mem_sz);
 	if (err)
-		goto fail_out;
+		goto free_pdata;
 
 	err = ramoops_init_prz(dev, cxt, &cxt->cprz, &paddr,
 			       cxt->console_size, 0);
@@ -568,7 +571,8 @@ static int ramoops_probe(struct platform_device *pdev)
 		cxt->size, (unsigned long long)cxt->phys_addr,
 		cxt->ecc_info.ecc_size, cxt->ecc_info.block_size);
 
-	return 0;
+	err = 0;
+	goto free_pdata;
 
 fail_buf:
 	kfree(cxt->pstore.buf);
@@ -581,6 +585,9 @@ fail_init_fprz:
 	kfree(cxt->cprz);
 fail_init_cprz:
 	ramoops_free_przs(cxt);
+free_pdata:
+	if (!pdev->dev.platform_data && pdev->dev.of_node)
+		devm_kfree(dev, pdata);
 fail_out:
 	return err;
 }

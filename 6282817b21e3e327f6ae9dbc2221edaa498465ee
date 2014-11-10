@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "3a4c838a_187895b2",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-10T20:28:17Z",
+      "side": 1,
+      "message": "The comment for devfreq_recommended_opp says the dev_pm_opp is only valid as long as rcu_read_lock is held.",
+      "parentUuid": "baf15352_29a1b5b0",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae74b92_85e424bd",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2
@@ -65,6 +83,24 @@
         "endLine": 156,
         "endChar": 57
       },
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a497f7c_e908519a",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-10T20:28:17Z",
+      "side": 1,
+      "message": "The registers for both channels are sequential in memory. The first iteration reads for channel 0 and the second reads for channel 1.",
+      "parentUuid": "fae74b92_85e424bd",
       "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -94,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "1a497f7c_299b09d7",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-10T20:28:17Z",
+      "side": 1,
+      "message": "We should probably read this from hardware, but I asked Rockchip about this since they multiplied by 4 too. This has to do with the burst length for DDR3. It\u0027s set to 8 which translates to 4 tCK according to Jeff (4 ticks I think). I\u0027m still working this out, so I just left the multiplication by 4 in for now.",
+      "parentUuid": "1a497f7c_464f54b5",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6367f0_a95dbd36",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2
@@ -111,6 +165,24 @@
         "endLine": 199,
         "endChar": 24
       },
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_8ed1df08",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-10T20:28:17Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll do that for the final draft (see comment).",
+      "parentUuid": "da6367f0_a95dbd36",
       "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

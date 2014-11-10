@@ -319,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "ba3f93b4_131bcedd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-10T05:11:30Z",
+      "side": 1,
+      "message": "I\u0027ll look into this.",
+      "parentUuid": "7a243ba4_566ed4f5",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753d2e9e_119ccefa",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6

@@ -16,6 +16,24 @@
       "revId": "02e313a512c9535399b59633641cf0ed150346df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a309fe8_514b9488",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-10T08:16:43Z",
+      "side": 1,
+      "message": "Sorry, will remove it.",
+      "parentUuid": "d5809a7b_e4cdd4f0",
+      "revId": "02e313a512c9535399b59633641cf0ed150346df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

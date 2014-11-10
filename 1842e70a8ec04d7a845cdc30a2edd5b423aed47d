@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "baf15352_a683b228",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1116764
+      },
+      "writtenOn": "2014-11-10T01:50:15Z",
+      "side": 1,
+      "message": "Hi Dan：\nI got it work now：\n\ndiff --git a/drivers/gpu/drm/bridge/dw_hdmi.c b/drivers/gpu/drm/bridge/dw_hdmi.c\nindex cbc1dacb..31417ea 100644\n--- a/drivers/gpu/drm/bridge/dw_hdmi.c\n+++ b/drivers/gpu/drm/bridge/dw_hdmi.c\n@@ -99,6 +99,11 @@ struct hdmi_data_info {\n        struct hdmi_vmode video_mode;\n };\n \n+union dw_reg_ptr {\n+       u32 __iomem *p32;\n+       u8 __iomem *p8;\n+};\n+\n struct dw_hdmi {\n        struct drm_connector connector;\n        struct drm_encoder *encoder;\n@@ -122,7 +127,7 @@ struct dw_hdmi {\n \n        struct regmap *regmap;\n        struct i2c_adapter *ddc;\n-       void __iomem *regs;\n+       union dw_reg_ptr regs;\n \n        unsigned int input_type;\n        unsigned int dai_fmt;\n@@ -130,42 +135,42 @@ struct dw_hdmi {\n        unsigned int word_length;\n        unsigned int sample_rate;\n        int ratio;\n-       void (*write)(u8 val, void __iomem *addr);\n-       u8 (*read)(void __iomem *addr);\n+       void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);\n+       u8 (*read)(struct dw_hdmi *hdmi, int offset);\n        int reg_shift;\n };\n \n-static void dw_hdmi_writel(u8 val, void __iomem *addr)\n+static void dw_hdmi_writel(struct dw_hdmi *hdmi, u8 val, int offset)\n {\n-       writel(val, addr);\n+       writel(val, hdmi-\u003eregs.p32 + offset);\n }\n \n-static u8 dw_hdmi_readl(void __iomem *addr)\n+static u8 dw_hdmi_readl(struct dw_hdmi *hdmi, int offset)\n+static u8 dw_hdmi_readl(struct dw_hdmi *hdmi, int offset)\n {\n-       return readl(addr);\n+       return readl(hdmi-\u003eregs.p32 + offset);\n }\n \n-static void dw_hdmi_writeb(u8 val, void __iomem *addr)\n+static void dw_hdmi_writeb(struct dw_hdmi *hdmi, u8 val, int offset)\n {\n-       writeb(val, addr);\n+       writeb(val, hdmi-\u003eregs.p8 + offset);\n }\n \n-static u8 dw_hdmi_readb(void __iomem *addr)\n+static u8 dw_hdmi_readb(struct dw_hdmi *hdmi, int offset)\n {\n-       return readb(addr);\n+       return readb(hdmi-\u003eregs.p8 + offset);\n }\n \n static inline void hdmi_writeb(struct dw_hdmi *hdmi, u8 val, int offset)\n {\n-       hdmi-\u003ewrite(val, hdmi-\u003eregs + (offset \u003c\u003c hdmi-\u003ereg_shift));\n+       hdmi-\u003ewrite(hdmi, val, offset);\n }\n \n static inline u8 hdmi_readb(struct dw_hdmi *hdmi, int offset)\n {\n-       return hdmi-\u003eread(hdmi-\u003eregs + (offset \u003c\u003c hdmi-\u003ereg_shift));\n+       return hdmi-\u003eread(hdmi, offset);\n }\n \n+       of_property_read_u32(np, \"reg-io-width\", \u0026val);\n+\n+       switch (val) {\n+       case 4:\n+               hdmi-\u003ewrite \u003d dw_hdmi_writel;\n+               hdmi-\u003eread \u003d dw_hdmi_readl;\n+               break;\n+       case 1:\n                hdmi-\u003ewrite \u003d dw_hdmi_writeb;\n                hdmi-\u003eread \u003d dw_hdmi_readb;\n-               hdmi-\u003ereg_shift \u003d 0;\n+               break;\n+       default:\n+               dev_err(dev, \"reg-io-width must be 1 or 4\\n\");\n+               return -EINVAL;\n        }\n\n        ddc_node \u003d of_parse_phandle(np, \"ddc-i2c-bus\", 0);\n@@ -1658,9 +1660,9 @@ int dw_hdmi_bind(struct device *dev, struct device *master,\n                return ret;\n \n        iores \u003d platform_get_resource(pdev, IORESOURCE_MEM, 0);\n-       hdmi-\u003eregs \u003d devm_ioremap_resource(dev, iores);\n-       if (IS_ERR(hdmi-\u003eregs))\n-               return PTR_ERR(hdmi-\u003eregs);\n+       hdmi-\u003eregs.p32 \u003d devm_ioremap_resource(dev, iores);\n+       if (IS_ERR(hdmi-\u003eregs.p32))\n+               return PTR_ERR(hdmi-\u003eregs.p32);\n\n\n\n\nhow do you think about these？\nif these are ok ， I will apply to next version",
+      "parentUuid": "baf15352_831f8083",
+      "revId": "1842e70a8ec04d7a845cdc30a2edd5b423aed47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b55ec6fb_2154144c",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2

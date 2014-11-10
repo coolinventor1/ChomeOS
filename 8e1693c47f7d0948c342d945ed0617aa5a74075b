@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf15352_c6eb56b6",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T05:49:06Z",
+      "side": 1,
+      "message": "this should be (c) by the author or his employer, 2014.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_86b7ac00",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T05:49:06Z",
+      "side": 1,
+      "message": "Is there not a helper for this?  If not maybe there should be, it seems odd to open code it here.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_26a9989d",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T05:49:06Z",
+      "side": 1,
+      "message": "Can this and all the code it depends on be removed from the initial submission?\n\nAlso what is this doing?  bit_div is \u003e\u003d 1, which is more like a multiple.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baf15352_26fd627c",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T05:49:06Z",
+      "side": 1,
+      "message": "capture can\u0027t do 32?",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baf15352_06f25eaa",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T05:49:06Z",
+      "side": 1,
+      "message": "I think a 2 would be better here than a local define. Same for an 8 above.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

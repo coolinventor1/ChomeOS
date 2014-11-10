@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_192bfb73",
+        "filename": "kernel/power/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-11-10T21:52:42Z",
+      "side": 1,
+      "message": "Do we need this?  powerd should be able to get what it need by reading dark_resume_state.  Since we\u0027re probably not going to backport this to older kernels, I\u0027d rather not have to maintain two separate ways of querying the same information in powerd.",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_d492ca5c",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T22:28:53Z",
+      "side": 1,
+      "message": "separate from this CL, but we could alignment fault in this path on armv8 depending on pos and count.",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

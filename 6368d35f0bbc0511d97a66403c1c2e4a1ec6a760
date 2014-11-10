@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "1a309fe8_5455c20f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-10T12:31:43Z",
+      "side": 1,
+      "message": "\u0026clk_ddr_dvfs_table { \n    operating-points \u003d \u003c \n        /* KHz uV */ \n        264000 1075000 \n        324000 1100000 \n        528000 1150000 \n        648000 1250000 \n    \u003e;",
+      "parentUuid": "7a243ba4_b633e813",
+      "revId": "6368d35f0bbc0511d97a66403c1c2e4a1ec6a760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753d2e9e_91a7de4e",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 6

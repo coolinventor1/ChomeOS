@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_79ee6f4f",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-11-10T22:04:20Z",
+      "side": 0,
+      "message": "I\u0027d like to see this attribute stay so that we don\u0027t need to make any powerd changes.",
+      "revId": "d8d0854bf40641857cfb647eb2a15c19b0f5c877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

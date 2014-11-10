@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa5e6b2a_0aa03b03",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-10T08:25:11Z",
+      "side": 1,
+      "message": "Will add it.",
+      "parentUuid": "958aa29b_b4a1368d",
+      "revId": "09523018c1a949fcd27168be0398ed542c03259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b585e68b_86e96e15",
         "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-07T23:43:09Z",
       "side": 1,
       "message": "Either \"there may be a margin\" or \"they may have a margin\".  What is the margin supposed to be?",
+      "revId": "09523018c1a949fcd27168be0398ed542c03259a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a309fe8_9130dc07",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-10T08:25:11Z",
+      "side": 1,
+      "message": "It\u0027s so sorry, will change it.\n\nNormally we defined the CPU EDP trip temperature in the tegra-cpu-edp-trips.h, we calculated CPU EDP table and the system triggered the thermal event base on these temperatures. But to insure to protect the system, we set a margin for these temperature, it mean the system can trigger the thermal event with lower trip temperature.",
+      "parentUuid": "b585e68b_86e96e15",
       "revId": "09523018c1a949fcd27168be0398ed542c03259a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

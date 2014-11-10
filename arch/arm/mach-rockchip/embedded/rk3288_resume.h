@@ -11,6 +11,8 @@
 #ifndef __MACH_ROCKCHIP_RK3288_RESUME_H
 #define __MACH_ROCKCHIP_RK3288_RESUME_H
 
+#include "../ddr.h"
+
 /**
  * rk3288_resume_params - Parameter space for the resume code
  *
@@ -28,6 +30,8 @@
  * @l2ctlr_f:		If non-zero we'll set l2ctlr at resume time.
  * @l2ctlr:		The value to set l2ctlr to at resume time.
  *
+ * @ddr_resume_f	True if we should resume DDR.
+ *
  * @cpu_resume:		The function to jump to when we're all done.
  */
 struct rk3288_resume_params {
@@ -38,6 +42,8 @@ struct rk3288_resume_params {
 	u32 l2ctlr_f;		/* u32 not bool to avoid 8-bit SRAM access */
 	u32 l2ctlr;
 
+	u32 ddr_resume_f;	/* u32 not bool to avoid 8-bit SRAM access */
+	struct ddr_save ddr_save;
 	__noreturn void (*cpu_resume)(void);
 };
 

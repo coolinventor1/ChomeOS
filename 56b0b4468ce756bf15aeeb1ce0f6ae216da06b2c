@@ -69,6 +69,24 @@
       "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a497f7c_cc223e9a",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-11T00:30:19Z",
+      "side": 1,
+      "message": "Whoa, that\u0027s pretty nasty. No need to change that the, but I\u0027m glad it\u0027s gone in later kernels.",
+      "parentUuid": "1a1b3f6c_f3e17058",
+      "revId": "56b0b4468ce756bf15aeeb1ce0f6ae216da06b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "dabfe78a_69a6c5a5",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-11T18:41:25Z",
+      "side": 1,
+      "message": "nit: nonuser isn\u0027t very intuitive.  Change this to \"system\" or \"automatic\" etc.?",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a6bafdc_fa360505",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-11T18:41:25Z",
+      "side": 1,
+      "message": "What is the intended difference between invalid type vs unknown type?  Please add comment explaining the difference between the two if they are both needed.",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a80bbc4_f9ab7396",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-11T18:41:25Z",
+      "side": 1,
+      "message": "why is plat_data needed in this function?  Since it is returned by platform_wakeup_ops (via get) and used only by platform_wakeup_ops-\u003ematch, can it be handled internally by platform_wakeup_ops?",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4f777e_192bfb73",
         "filename": "kernel/power/main.c",
         "patchSetId": 2

@@ -252,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "5a4f777e_f13a7309",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-11T04:25:32Z",
+      "side": 1,
+      "message": "I\u0027ll comment these better.",
+      "parentUuid": "5a4f777e_085967fb",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a497f7c_439746d2",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2
@@ -269,6 +287,24 @@
         "endLine": 217,
         "endChar": 51
       },
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a4c838a_da5d4a36",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-11T04:25:32Z",
+      "side": 1,
+      "message": "We could. Stopping just stops the hardware counters from incrementing anymore.",
+      "parentUuid": "1a497f7c_439746d2",
       "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

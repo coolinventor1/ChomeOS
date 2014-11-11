@@ -31,7 +31,7 @@ static int rockchip_fbdev_mmap(struct fb_info *info,
 	struct drm_fb_helper *helper = info->par;
 	struct rockchip_drm_private *private = to_drm_private(helper);
 
-	return rockchip_gem_mmap_buf(private->fbdev_bo, vma);
+	return rockchip_gem_prime_mmap(private->fbdev_bo, vma);
 }
 
 static struct fb_ops rockchip_drm_fbdev_ops = {

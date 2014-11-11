@@ -461,6 +461,10 @@ static void rockchip_power_off(struct drm_crtc *crtc)
 
 	drm_vblank_off(crtc->dev, ctx->pipe);
 
+	/*
+	 * TODO: Since standby doesn't take effect until the next vblank,
+	 * when we turn off dclk below, the vop is probably still active.
+	 */
 	spin_lock(&ctx->reg_lock);
 
 	VOP_CTRL_SET(ctx, standby, 1);

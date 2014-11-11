@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7ac51b23_97eb0eb7",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-11T04:35:17Z",
+      "side": 1,
+      "message": "Only i is getting multiplied by 16. i will only be 0 or 1.",
+      "parentUuid": "5a4f777e_e4dd0f6f",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a497f7c_464f54b5",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2

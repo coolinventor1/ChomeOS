@@ -445,6 +445,8 @@ static void rockchip_power_on(struct drm_crtc *crtc)
 
 	spin_unlock(&ctx->reg_lock);
 
+	enable_irq(ctx->irq);
+
 	return;
 
 err_disable_aclk:
@@ -459,8 +461,7 @@ static void rockchip_power_off(struct drm_crtc *crtc)
 {
 	struct vop_context *ctx = to_vop_ctx(crtc);
 
-	drm_vblank_off(crtc->dev, ctx->pipe);
-
+	disable_irq(ctx->irq);
 	/*
 	 * TODO: Since standby doesn't take effect until the next vblank,
 	 * when we turn off dclk below, the vop is probably still active.
@@ -1325,6 +1326,9 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 					dev_name(dev), ctx);
 	if (ret)
 		return ret;
+
+	/* IRQ is initially disabled; it is enabled in power_on */
+	disable_irq(ctx->irq);
 
 	return vop_create_crtc(ctx);
 }

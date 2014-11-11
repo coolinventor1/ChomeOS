@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_333eca00",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-11T22:42:27Z",
+      "side": 1,
+      "message": "This binding doesn\u0027t seem to be documented anywhere, but it\u0027s expected to use only one cell for record-size. Why are some device trees using two?",
+      "revId": "6cd1acc9b1400b464856548273cd7ab5339eee00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

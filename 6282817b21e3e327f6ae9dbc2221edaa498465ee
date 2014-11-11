@@ -83,6 +83,23 @@
     },
     {
       "key": {
+        "uuid": "7ac51b23_b7440a12",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-11T05:23:30Z",
+      "side": 1,
+      "message": "A question for Rockchip engineers. Do we need to have 0xe000e000 for LPDDR memory? It seems as long as we don\u0027t touch the values for bits 12 and 13, we don\u0027t have to write to then again.",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae74b92_85e424bd",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2

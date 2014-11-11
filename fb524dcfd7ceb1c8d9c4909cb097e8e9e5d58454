@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da88c7e4_44040085",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-11-11T15:25:11Z",
+      "side": 1,
+      "message": "The src_maxburst and dst_maxburst values correspond to the number of transfers to/from the peripheral in a burst, not the number of bytes in the burst. The values need to be multiplied by the dst_addr_width and src_addr_width respectively.",
+      "revId": "fb524dcfd7ceb1c8d9c4909cb097e8e9e5d58454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da88c7e4_e408b49a",
+        "filename": "drivers/dma/img-mdc-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-11-11T15:25:11Z",
+      "side": 1,
+      "message": "The src_maxburst and dst_maxburst values correspond to the number of transfers to/from the peripheral in a burst, not the number of bytes in the burst. The values need to be multiplied by the dst_addr_width and src_addr_width respectively.",
+      "revId": "fb524dcfd7ceb1c8d9c4909cb097e8e9e5d58454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

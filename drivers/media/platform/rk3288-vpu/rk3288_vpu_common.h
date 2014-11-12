@@ -150,6 +150,8 @@ struct vpu_control {
 	__u8 name[32];		/* Whatever */
 	__s32 minimum;		/* Note signedness */
 	__s32 maximum;
+	__s32 max_stores;
+	__s32 elem_size;
 	__s32 step;
 	__u32 menu_skip_mask;
 	__s32 default_value;

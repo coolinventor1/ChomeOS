@@ -29,6 +29,9 @@
 #include "rk3288_vpu_enc.h"
 #include "vpu/vpu_global.h"
 
+#define VPU_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0xf000)
+#define V4L2_CID_CUSTOM_VP8_ENC		(VPU_CID_CUSTOM_BASE | V4L2_CTRL_CLASS_MPEG + 0)
+
 #define DEF_SRC_FMT_ENC	V4L2_PIX_FMT_NV12M
 #define DEF_DST_FMT_ENC	V4L2_PIX_FMT_H264
 
@@ -111,6 +114,13 @@ static struct rk3288_vpu_fmt *find_format(struct v4l2_format *f, enum vpu_fmt_ty
 }
 
 static struct vpu_control controls[] = {
+	{
+		.id = V4L2_CID_CUSTOM_VP8_ENC,
+		.name = "V4L2_CID_CUSTOM_VP8_ENC",
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.elem_size = 2048,//sizeof(struct *xx)
+		.max_stores = VIDEO_MAX_FRAME,
+	},
 	{
 		.id = V4L2_CID_MPEG_VIDEO_GOP_SIZE,
 		.type = V4L2_CTRL_TYPE_INTEGER,
@@ -823,6 +833,15 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	vpu_debug(4, "ctrl id %d\n", ctrl->id);
 
 	switch (ctrl->id) {
+	case V4L2_CID_CUSTOM_VP8_ENC: {
+		//struct xx* xx = (struct* xx)ctrl->p_new.p;
+		int size = 0;
+		void* data = (void* )ctrl->p_new.p;
+		if (data)
+			size = ((int* )data)[0];
+		printk("got vp8 enc ctrl data: %p, %x\n", data, size);
+		break;
+	}
 	case V4L2_CID_MPEG_VIDEO_GOP_SIZE:
 		/*parm->intra_pic_rate = ctrl->val;*/
 		break;
@@ -880,33 +899,6 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 
 static const struct v4l2_ctrl_ops rk3288_vpu_enc_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_enc_s_ctrl,
-};
-
-static int rk3288_vpu_enc_s_vp8_ctrl(struct v4l2_ctrl *ctrl)
-{
-	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
-	struct rk3288_vpu_dev *dev = ctx->dev;
-	int ret = 0;
-
-	switch (ctrl->id) {
-	case V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE: {
-		break;
-	}
-	}
-
-	return ret;
-}
-
-static const struct v4l2_ctrl_ops rk3288_vpu_enc_vp8_ctrl_ops = {
-	.s_ctrl = rk3288_vpu_enc_s_vp8_ctrl,
-};
-
-#define MAX_SLICES_PER_FRAME 16
-static struct v4l2_ctrl_config vp8_enc_controls[] = {
-	{
-	       .ops = &rk3288_vpu_enc_vp8_ctrl_ops,
-	       .id = V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE,
-	},
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,
@@ -1000,82 +992,6 @@ static int vidioc_s_crop(struct file *file, void *priv,
 	return 0;
 }
 
-static int vidioc_s_ext_ctrls(struct file *file, void *priv,
-			      struct v4l2_ext_controls *ctrls)
-{
-	struct rk3288_vpu_ctx *ctx = fh_to_ctx(priv);
-	struct rk3288_vpu_dev *dev = ctx->dev;
-	/*struct vpu_enc_param *parm = &ctx->enc_parms;*/
-	int ret = 0;
-	int i;
-
-	vpu_debug_enter();
-
-	for (i = 0; i < ctrls->count; i++) {
-		struct v4l2_ext_control *ctrl = &ctrls->controls[i];
-		switch (ctrl->id) {
-		case V4L2_CID_MPEG_VIDEO_GOP_SIZE:
-			/*parm->intra_pic_rate = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_BITRATE:
-			/*parm->bit_per_second = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_MAX_QP:
-			/*parm->qp_max = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_MIN_QP:
-			/*parm->qp_min = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE:
-			/*parm->pic_rc = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_MB_RC_ENABLE:
-			/*parm->mb_rc = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_PROFILE:
-			/*switch (ctrl->value) {
-			case V4L2_MPEG_VIDEO_H264_PROFILE_MAIN:
-			case V4L2_MPEG_VIDEO_H264_PROFILE_HIGH:
-			case V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE:
-				parm->profile_idc = h264_profile(ctrl->value);
-				break;
-			default:
-				ret = -EINVAL;
-				goto fail;
-			}*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_LEVEL:
-			/*parm->level = h264_level(ctrl->value);
-			if (parm->level < 0) {
-				vpu_err("LEVEL number is wrong\n");
-				ret = parm->level;
-				goto fail;
-			}*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM:
-			/*parm->trans8x8 = ctrl->value;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_CPB_SIZE:
-			/*parm->cpb_size = ctrl->value * 1000;*/
-			break;
-		case V4L2_CID_MPEG_VIDEO_H264_SEI_FRAME_PACKING:
-			/*parm->sei = ctrl->value;*/
-			break;
-			/* following ctrl can not be supported by rk vpu,
-			   just for unittest */
-		default:
-			v4l2_err(&dev->v4l2_dev,
-				 "Invalid control, id=%d, val=%d\n",
-				 ctrl->id, ctrl->value);
-			/*ret = -EINVAL; */
-		}
-	}
-
-	vpu_debug_leave();
-
-	return ret;
-}
-
 static int vidioc_subscribe_event(struct v4l2_fh *fh,
 				  const struct v4l2_event_subscription *sub)
 {
@@ -1111,7 +1027,6 @@ static const struct v4l2_ioctl_ops rk3288_vpu_enc_ioctl_ops = {
 	.vidioc_s_parm = vidioc_s_parm,
 	.vidioc_g_parm = vidioc_g_parm,
 	.vidioc_s_crop = vidioc_s_crop,
-	.vidioc_s_ext_ctrls = vidioc_s_ext_ctrls,
 	.vidioc_encoder_cmd = vidioc_encoder_cmd,
 	.vidioc_subscribe_event = vidioc_subscribe_event,
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
@@ -1591,13 +1506,6 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 		return ctx->ctrl_handler.error;
 	}
 
-	v4l2_ctrl_handler_init(&ctx->vp8e_ctrl_handler,
-				ARRAY_SIZE(vp8_enc_controls));
-	if (ctx->vp8e_ctrl_handler.error) {
-		vpu_err("v4l2_ctrl_handler_init failed\n");
-		return ctx->vp8e_ctrl_handler.error;
-	}
-
 	for (i = 0; i < NUM_CTRLS; i++) {
 		if (IS_VPU_PRIV(controls[i].id)) {
 			memset(&cfg, 0, sizeof(struct v4l2_ctrl_config));
@@ -1608,6 +1516,8 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 			cfg.def = controls[i].default_value;
 			cfg.name = controls[i].name;
 			cfg.type = controls[i].type;
+			cfg.max_stores = controls[i].max_stores;
+			cfg.elem_size = controls[i].elem_size;
 			cfg.flags = 0;
 
 			if (cfg.type == V4L2_CTRL_TYPE_MENU) {

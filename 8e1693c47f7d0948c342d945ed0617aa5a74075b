@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5a7db79e_8aa777c7",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-12T03:35:11Z",
+      "side": 1,
+      "message": "It\u0027s your code so you can pass the copyright to the Linux foundation I guess, obviously I\u0027m not a lawyer.  I think it is very odd to pre-date the code unless it has existed since 2010.",
+      "parentUuid": "5a7db79e_f8928d5c",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151dd24d_c69a847a",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fa2f4bb3_4263723c",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7db79e_8aa777c7",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151dd24d_c69a847a",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2014-11-10T06:02:42Z",
       "side": 1,
       "message": "can you run checkpatch across these?  This indentation isn\u0027t quite right.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2f4bb3_02868a72",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151dd24d_c69a847a",
       "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "7a80bbc4_fc0fe14e",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151dd24d_86b7ac00",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151dd24d_26a9989d",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1
@@ -100,6 +154,24 @@
       "writtenOn": "2014-11-10T05:49:06Z",
       "side": 1,
       "message": "Can this and all the code it depends on be removed from the initial submission?\n\nAlso what is this doing?  bit_div is \u003e\u003d 1, which is more like a multiple.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a6bafdc_dd121b76",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Enabled I2S clock control.  Multiple sample rates now supported.",
+      "parentUuid": "151dd24d_26a9989d",
       "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -123,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "fa2f4bb3_e282865c",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "baf15352_26fd627c",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baf15352_06f25eaa",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1
@@ -134,6 +224,24 @@
       "writtenOn": "2014-11-10T05:49:06Z",
       "side": 1,
       "message": "I think a 2 would be better here than a local define. Same for an 8 above.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a80bbc4_9c1cad8a",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:36:38Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "baf15352_06f25eaa",
       "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

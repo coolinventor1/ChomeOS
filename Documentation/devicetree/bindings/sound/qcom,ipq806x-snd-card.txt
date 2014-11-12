@@ -1,0 +1,27 @@
+* Qualcomm IPQ806x SoundCard
+
+This node models the Qualcomm IPQ806x LPASS Audio SoundCard,
+with a connection between the CPU MI2S DAI and the MAX98357A codec.
+
+Required properties:
+- compatible    : "qcom,ipq806x-snd-card"
+- qcom,model    : The user-visible name of this sound card
+- pinctrl-0     : The default state of the MI2S pins
+- pinctrl-names : The name of the default state
+- reg           : Address space for the LPASS clock registers
+- reg-names     : The name of the LPASS clock register address space
+- clocks        : Phandles to the LPASS AHB bus clocks
+- clock-names   : The names of the LPASS AHB bus clocks
+
+Example:
+
+sound {
+	compatible = "qcom,ipq806x-snd-card";
+	model = "ipq806x-snd-card";
+	pinctrl-0 = <&mi2s_pins>;
+	pinctrl-names = "default";
+	reg = <0x28000000 0x1000>;
+	reg-names = "ipq-lpass-clk";
+	clocks = <&lcc AHBIX_CLK>, <&lcc AHBEX_CLK>;
+	clock-names = "ahbix_clk", "ahbex_clk";
+};

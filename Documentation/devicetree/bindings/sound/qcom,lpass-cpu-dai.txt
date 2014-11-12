@@ -1,0 +1,16 @@
+* Qualcomm IPQ806x LPASS DAI
+
+This node models the Qualcomm IPQ806x LPASS I2S DAI port.
+
+Required properties:
+- compatible  : "qcom,lpass-cpu-dai"
+- clocks      : Phandles to I2S bus clocks
+- clock-names : Names of the I2S bus clocks
+
+Example:
+
+lpass-cpu-dai {
+	compatible = "qcom,lpass-cpu-dai";
+	clocks = <&lcc MI2S_OSR_CLK>, <&lcc MI2S_BIT_CLK>;
+	clock-names = "mi2s_osr_clk", "mi2s_bit_clk";
+};

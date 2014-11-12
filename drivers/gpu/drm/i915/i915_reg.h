@@ -601,6 +601,17 @@
 #define VLV_TX_DW14(ch) _PORT(ch, _VLV_TX_DW14_CH0, _VLV_TX_DW14_CH1)
 
 /*
+ * DISPIO GTTMMADR Registers
+ */
+#define DISPIO_CR_DFX_LOOP_BACK		0x6c024
+#define   TX_TERM_DISABLE_EDP1		(1 << 26)
+#define   TX_TERM_DISABLE_DDI1		(1 << 27)
+#define   TX_TERM_DISABLE_DDI2		(1 << 28)
+#define   TX_TERM_DISABLE_DDI3		(1 << 29)
+#define   TX_TERM_DISABLE_EDP2		(1 << 30)
+#define   TX_TERM_DISABLE_MASK		(0x1f << 26)
+
+/*
  * Fence registers
  */
 #define FENCE_REG_830_0			0x2000

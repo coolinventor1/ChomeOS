@@ -1289,6 +1289,14 @@ static void intel_enable_ddi(struct intel_encoder *intel_encoder)
 		I915_WRITE(DDI_BUF_CTL(port),
 			   intel_dig_port->saved_port_bits |
 			   DDI_BUF_CTL_ENABLE);
+
+		tmp = I915_READ(DISPIO_CR_DFX_LOOP_BACK);
+		tmp |= TX_TERM_DISABLE_DDI1;
+		I915_WRITE(DISPIO_CR_DFX_LOOP_BACK, tmp);
+		msleep(20);
+		tmp &= ~TX_TERM_DISABLE_DDI1;
+		I915_WRITE(DISPIO_CR_DFX_LOOP_BACK, tmp);
+
 	} else if (type == INTEL_OUTPUT_EDP) {
 		struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 

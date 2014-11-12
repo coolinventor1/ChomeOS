@@ -62,6 +62,9 @@
 #define VOP_CTRL_SET(x, name, v) \
 		REG_SET(x, 0, (x)->data->ctrl->name, v, NORMAL)
 
+#define VOP_WIN_GET(x, win, name) \
+		vop_read_reg(x, win->base, &win->phy->name)
+
 #define VOP_WIN_GET_YRGBADDR(ctx, win) \
 		vop_readl(ctx, win->base + win->phy->yrgb_mst.offset)
 
@@ -331,6 +334,12 @@ static inline void vop_writel(struct vop_context *ctx,
 static inline uint32_t vop_readl(struct vop_context *ctx, uint32_t offset)
 {
 	return readl(ctx->regs + offset);
+}
+
+static inline uint32_t vop_read_reg(struct vop_context *ctx, uint32_t base,
+				    const struct vop_reg *reg)
+{
+	return (vop_readl(ctx, base + reg->offset) >> reg->shift) & reg->mask;
 }
 
 static inline void vop_cfg_done(struct vop_context *ctx)
@@ -1027,6 +1036,16 @@ static const struct drm_crtc_funcs rockchip_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
+static bool vop_plane_is_disabled(struct drm_plane *plane)
+{
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
+	struct drm_crtc *crtc = plane->crtc;
+	struct vop_context *ctx = to_vop_ctx(crtc);
+
+	/* check enable bit to tell if plane is now disabled */
+	return (VOP_WIN_GET(ctx, rockchip_plane->win, enable) == 0);
+}
+
 static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
 {
 	struct vop_context *ctx = data;
@@ -1052,6 +1071,19 @@ static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
 			continue;
 		if (!rockchip_plane->enabled && !rockchip_plane->front_fb)
 			continue;
+
+		if (!rockchip_plane->enabled) {
+			if (!vop_plane_is_disabled(plane)) {
+				/* plane is still enabled */
+				ctx->vsync_work_pending = true;
+				continue;
+			}
+
+			drm_framebuffer_unreference(rockchip_plane->front_fb);
+			rockchip_plane->front_fb = NULL;
+			continue;
+		}
+
 		/*
 		 * make sure the yrgb_mst take effect, so that
 		 * we can unreference the old framebuffer.

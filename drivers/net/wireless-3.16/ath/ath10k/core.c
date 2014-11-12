@@ -264,8 +264,9 @@ static int ath10k_download_cal_dt_base64(struct ath10k *ar)
 	if (!of_get_property(node, "qcom,ath10k-calibration-data-base64",
 			     &data_len)) {
 		ath10k_warn(ar,
-	    "failed to get calibration data (base64) length from DT: %d\n",
-			    ret);
+		    "failed to get calibration data (base64) length from DT\n"
+			    );
+		ret = -ENOENT;
 		goto out;
 	}
 

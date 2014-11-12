@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa582b71_dac125ba",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:41:18Z",
+      "side": 1,
+      "message": "I don\u0027t think \"system\" is very intuitive either. \"automatic\" might work. I\u0027d like to shorten it to auto though.",
+      "parentUuid": "dabfe78a_69a6c5a5",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6bafdc_fa360505",
         "filename": "drivers/base/power/wakeup.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-11T18:41:25Z",
       "side": 1,
       "message": "What is the intended difference between invalid type vs unknown type?  Please add comment explaining the difference between the two if they are both needed.",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa582b71_7a6d7926",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:41:18Z",
+      "side": 1,
+      "message": "Unknown is just not set. You shouldn\u0027t get invalid for a specific device, but the initial wakeup type of the system is invalid (since we haven\u0027t actually had a wakeup yet). I\u0027ll put the documentation with the enum definition.",
+      "parentUuid": "9a6bafdc_fa360505",
       "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a693705_9bde9391",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:41:18Z",
+      "side": 1,
+      "message": "I might be a little cautious here. I initially designed this around calling the acpi methods a minimum number of times since calling those functions has some unknown overhead. I can switch to getting the wakeup data once per match, or create a typedef form wakeup_data_t which will just be the platform struct for wakeup data. This way we could use stack memory here instead of kmalloc in the get. We could also get rid of the put with that.",
+      "parentUuid": "7a80bbc4_f9ab7396",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4f777e_192bfb73",
         "filename": "kernel/power/main.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-10T21:52:42Z",
       "side": 1,
       "message": "Do we need this?  powerd should be able to get what it need by reading dark_resume_state.  Since we\u0027re probably not going to backport this to older kernels, I\u0027d rather not have to maintain two separate ways of querying the same information in powerd.",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aa8035b_f93a7b09",
+        "filename": "kernel/power/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:41:18Z",
+      "side": 1,
+      "message": "I would like to not rely on anything that won\u0027t make it upstream if possible. We already have the powerd change which is pretty simple.",
+      "parentUuid": "5a4f777e_192bfb73",
       "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

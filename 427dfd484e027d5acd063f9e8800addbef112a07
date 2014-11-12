@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a80bbc4_bc308907",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-11-12T15:58:49Z",
+      "side": 1,
+      "message": "Duplicate with line 146?",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

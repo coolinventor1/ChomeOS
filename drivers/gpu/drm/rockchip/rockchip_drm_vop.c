@@ -1036,14 +1036,61 @@ static const struct drm_crtc_funcs rockchip_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static bool vop_plane_is_disabled(struct drm_plane *plane)
+static bool vop_plane_state_is_active(struct drm_plane *plane)
 {
 	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
 	struct drm_crtc *crtc = plane->crtc;
 	struct vop_context *ctx = to_vop_ctx(crtc);
+	bool active = false;
 
-	/* check enable bit to tell if plane is now disabled */
-	return (VOP_WIN_GET(ctx, rockchip_plane->win, enable) == 0);
+	if (rockchip_plane->enabled && rockchip_plane->pending_fb) {
+		dma_addr_t yrgb_mst;
+
+		/* check yrgb_mst to tell if pending_fb is now front */
+		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win);
+
+		active = (yrgb_mst == rockchip_plane->pending_yrgb_mst);
+	} else if (!rockchip_plane->enabled && rockchip_plane->front_fb) {
+		bool enabled;
+
+		/* if enable bit is clear, plane is now disabled */
+		enabled = VOP_WIN_GET(ctx, rockchip_plane->win, enable);
+
+		active = (enabled == 0);
+	}
+
+	return active;
+}
+
+static void vop_plane_update_state(struct drm_plane *plane)
+{
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
+	struct drm_crtc *crtc = plane->crtc;
+
+	/* Check if any pending states are now active */
+	if (!vop_plane_state_is_active(plane))
+		return;
+
+	if (rockchip_plane->front_fb)
+		drm_framebuffer_unreference(rockchip_plane->front_fb);
+	rockchip_plane->front_fb = rockchip_plane->pending_fb;
+	rockchip_plane->pending_fb = NULL;
+
+	/* If primary plane flip complete, send event to userspace */
+	if (plane == crtc->primary)
+		rockchip_drm_crtc_finish_pageflip(crtc);
+}
+
+static bool vop_plane_has_pending_state(struct drm_plane *plane)
+{
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
+
+	if (rockchip_plane->enabled && !rockchip_plane->pending_fb)
+		return false;
+	if (!rockchip_plane->enabled && !rockchip_plane->front_fb)
+		return false;
+
+	return true;
 }
 
 static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
@@ -1051,9 +1098,7 @@ static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
 	struct vop_context *ctx = data;
 	struct drm_device *drm = ctx->drm_dev;
 	struct drm_crtc *crtc = &ctx->crtc;
-	struct rockchip_plane *rockchip_plane;
 	struct drm_plane *plane;
-	uint32_t yrgb_mst;
 
 	mutex_lock(&ctx->vsync_mutex);
 
@@ -1063,57 +1108,12 @@ static irqreturn_t rockchip_vsync_isr_thread(int irq, void *data)
 	ctx->vsync_work_pending = false;
 
 	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
-		rockchip_plane = to_rockchip_plane(plane);
-
 		if (plane->crtc != crtc)
 			continue;
-		if (rockchip_plane->enabled && !rockchip_plane->pending_fb)
-			continue;
-		if (!rockchip_plane->enabled && !rockchip_plane->front_fb)
-			continue;
 
-		if (!rockchip_plane->enabled) {
-			if (!vop_plane_is_disabled(plane)) {
-				/* plane is still enabled */
-				ctx->vsync_work_pending = true;
-				continue;
-			}
-
-			drm_framebuffer_unreference(rockchip_plane->front_fb);
-			rockchip_plane->front_fb = NULL;
-			continue;
-		}
-
-		/*
-		 * make sure the yrgb_mst take effect, so that
-		 * we can unreference the old framebuffer.
-		 */
-		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win);
-		if (rockchip_plane->pending_yrgb_mst != yrgb_mst) {
-			/*
-			 * some plane no complete, unref at next vblank
-			 */
+		vop_plane_update_state(plane);
+		if (vop_plane_has_pending_state(plane))
 			ctx->vsync_work_pending = true;
-			continue;
-		}
-
-		/*
-		 * drm_framebuffer_unreference maybe call iommu unmap,
-		 * and iommu not allow unmap buffer at irq context,
-		 * so we do drm_framebuffer_unreference at queue_work.
-		 */
-		if (rockchip_plane->front_fb)
-			drm_framebuffer_unreference(rockchip_plane->front_fb);
-
-		rockchip_plane->front_fb = rockchip_plane->pending_fb;
-		rockchip_plane->pending_fb = NULL;
-
-		/*
-		 * if primary plane flip complete, sending the event to
-		 * userspace
-		 */
-		if (&rockchip_plane->base == crtc->primary)
-			rockchip_drm_crtc_finish_pageflip(crtc);
 	}
 
 done:

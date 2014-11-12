@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "5a693705_7ef8c58c",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:53:47Z",
+      "side": 1,
+      "message": "devfreq doesn\u0027t have this right now, but we could add it.",
+      "parentUuid": "baf15352_e9c74d4e",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baf15352_29a1b5b0",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 2
@@ -112,6 +130,24 @@
       "side": 1,
       "message": "we need set bit 13 to 1\u0027b1 for LPDDR2/LPDDR3 memory,and set bits 14 and 15 to 1\u0027b1 for start ddr channel 0 and channel  1 monitor.",
       "parentUuid": "7ac51b23_b7440a12",
+      "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_76c55069",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-12T21:53:47Z",
+      "side": 1,
+      "message": "Can we set bit 13 to 1 during probe and leave it instead of having this branch every time we start the hardware counters?",
+      "parentUuid": "badb1305_362ee0bb",
       "revId": "6282817b21e3e327f6ae9dbc2221edaa498465ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

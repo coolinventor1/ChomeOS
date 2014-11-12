@@ -563,7 +563,6 @@ static int rockchip_update_plane_event(struct drm_plane *plane,
 
 	rk_obj = to_rockchip_obj(obj);
 
-	yrgb_mst = rk_obj->dma_addr;
 	actual_w = (src.x2 - src.x1) >> 16;
 	actual_h = (src.y2 - src.y1) >> 16;
 	crtc_x = max(0, crtc_x);
@@ -574,14 +573,32 @@ static int rockchip_update_plane_event(struct drm_plane *plane,
 
 	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
 	offset += (src.y1 >> 16) * fb->pitches[0];
+	yrgb_mst = rk_obj->dma_addr + offset;
 
 	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
+
+	/*
+	 * Because the buffer set to vop take effect at frame start time,
+	 * we need make sure old buffer is not in use before we release
+	 * it.
+	 * reference the framebuffer, and unference it when it swap out of vop.
+	 */
+	mutex_lock(&ctx->vsync_mutex);
+	if (fb != rockchip_plane->front_fb) {
+		drm_framebuffer_reference(fb);
+		if (rockchip_plane->pending_fb)
+			drm_framebuffer_unreference(rockchip_plane->pending_fb);
+		rockchip_plane->pending_fb = fb;
+		rockchip_plane->pending_yrgb_mst = yrgb_mst;
+		ctx->vsync_work_pending = true;
+	}
+	rockchip_plane->enabled = true;
+	mutex_unlock(&ctx->vsync_mutex);
 
 	spin_lock(&ctx->reg_lock);
 
 	VOP_WIN_SET(ctx, win, format, format);
 	VOP_WIN_SET(ctx, win, yrgb_vir, y_vir_stride);
-	yrgb_mst += offset;
 	VOP_WIN_SET(ctx, win, yrgb_mst, yrgb_mst);
 	val = (actual_h - 1) << 16;
 	val |= (actual_w - 1) & 0xffff;
@@ -606,29 +623,6 @@ static int rockchip_update_plane_event(struct drm_plane *plane,
 
 	VOP_WIN_SET(ctx, win, enable, 1);
 
-	spin_unlock(&ctx->reg_lock);
-
-	mutex_lock(&ctx->vsync_mutex);
-
-	/*
-	 * Because the buffer set to vop take effect at frame start time,
-	 * we need make sure old buffer is not in use before we release
-	 * it.
-	 * reference the framebuffer, and unference it when it swap out of vop.
-	 */
-	if (fb != rockchip_plane->front_fb) {
-		drm_framebuffer_reference(fb);
-		if (rockchip_plane->pending_fb)
-			drm_framebuffer_unreference(rockchip_plane->pending_fb);
-		rockchip_plane->pending_fb = fb;
-		rockchip_plane->pending_yrgb_mst = yrgb_mst;
-		ctx->vsync_work_pending = true;
-	}
-	rockchip_plane->enabled = true;
-
-	mutex_unlock(&ctx->vsync_mutex);
-
-	spin_lock(&ctx->reg_lock);
 	vop_cfg_done(ctx);
 	spin_unlock(&ctx->reg_lock);
 
@@ -671,28 +665,24 @@ static int rockchip_disable_plane(struct drm_plane *plane)
 		return 0;
 
 	ctx = to_vop_ctx(plane->crtc);
-	spin_lock(&ctx->reg_lock);
-
-	VOP_WIN_SET(ctx, win, enable, 0);
-	vop_cfg_done(ctx);
-
-	spin_unlock(&ctx->reg_lock);
-
-	mutex_lock(&ctx->vsync_mutex);
 
 	/*
-	* clear the pending framebuffer and set vsync_work_pending true,
-	* so that the framebuffer will unref at the next vblank.
-	*/
+	 * clear the pending framebuffer and set vsync_work_pending true,
+	 * so that the framebuffer will unref at the next vblank.
+	 */
+	mutex_lock(&ctx->vsync_mutex);
 	if (rockchip_plane->pending_fb) {
 		drm_framebuffer_unreference(rockchip_plane->pending_fb);
 		rockchip_plane->pending_fb = NULL;
 	}
-
 	rockchip_plane->enabled = false;
 	ctx->vsync_work_pending = true;
-
 	mutex_unlock(&ctx->vsync_mutex);
+
+	spin_lock(&ctx->reg_lock);
+	VOP_WIN_SET(ctx, win, enable, 0);
+	vop_cfg_done(ctx);
+	spin_unlock(&ctx->reg_lock);
 
 	return 0;
 }

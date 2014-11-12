@@ -969,9 +969,10 @@ static int rockchip_drm_crtc_page_flip(struct drm_crtc *crtc,
 		crtc->primary->fb = old_fb;
 
 		spin_lock_irq(&dev->event_lock);
-		drm_vblank_put(dev, pipe);
 		ctx->event = NULL;
 		spin_unlock_irq(&dev->event_lock);
+
+		drm_vblank_put(dev, pipe);
 	}
 
 	return ret;

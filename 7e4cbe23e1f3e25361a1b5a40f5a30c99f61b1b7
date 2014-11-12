@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a6bafdc_bd308707",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-11-12T15:54:50Z",
+      "side": 1,
+      "message": "Is this \"8\" related to the \"8\" in DSP_HOLD_VALID_INTR_CLR?  It looks like it is the same.  I\u0027d consider something like:\n\n#define INTR_CLR_SHIFT            (8)\n#define DSP_HOLD_VALID_INTR_CLR     (1 \u003c\u003c INTR_CLR_SHIFT)\n#define FS_INTR_CLR                                 (1 \u003c\u003c (INTR_CLR_SHIFT + 1))\netc..",
+      "revId": "7e4cbe23e1f3e25361a1b5a40f5a30c99f61b1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

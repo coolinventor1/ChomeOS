@@ -1350,6 +1350,7 @@ static int std_validate(const struct v4l2_ctrl *ctrl, u32 idx,
 	case V4L2_CTRL_TYPE_H264_SCALING_MATRIX:
 	case V4L2_CTRL_TYPE_H264_SLICE_PARAM:
 	case V4L2_CTRL_TYPE_H264_DECODE_PARAM:
+	case V4L2_CTRL_TYPE_PRIVATE:
 		return 0;
 
 	default:

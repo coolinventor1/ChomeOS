@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7adfdb23_fed881a5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-11-13T07:41:21Z",
+      "side": 1,
+      "message": "drm_framebuffer_unreference can\u0027t do at irq context.\nso that we create a queue to do vsync handler.\n\nbut I see the armada drm driver, it use a queue_fb_unref_work to unref framebuffer, so other things we can direct do at irq context, I think it would be faster. \n\nor see my changes: https://chromium-review.googlesource.com/#/c/229459/1",
+      "range": {
+        "startLine": 1008,
+        "startChar": 19,
+        "endLine": 1008,
+        "endChar": 44
+      },
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1a7bb5_097d2dde",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1

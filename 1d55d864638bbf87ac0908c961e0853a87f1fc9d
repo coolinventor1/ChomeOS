@@ -50,6 +50,24 @@
       "revId": "1d55d864638bbf87ac0908c961e0853a87f1fc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a17778b_e539d6c5",
+        "filename": "drivers/gpu/drm/drm_atomic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T03:47:35Z",
+      "side": 1,
+      "message": "Yes... which was already true in the (!is_primary_helper(plane)) case...  So, perhaps this - we just skip calling \"disable_plane\", but still do the plane_reset:\n\n  if (is_primary_helper(plane)) {\n     old_fb \u003d NULL;\n     ret \u003d 0;\n  } else  {\n    if (!is_plane_disabled(plane))\n      ret \u003d plane-\u003efuncs-\u003edisable_plane(plane);\n    reset_plane(plane, pstate);\n  }",
+      "parentUuid": "5adcd72f_fd6de7a2",
+      "revId": "1d55d864638bbf87ac0908c961e0853a87f1fc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

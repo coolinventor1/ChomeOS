@@ -19,6 +19,8 @@
 
 #include "internal.h"
 
+#define REGMAP_ALLOW_WRITE_DEBUGFS
+
 struct regmap_debugfs_node {
 	struct regmap *map;
 	const char *name;

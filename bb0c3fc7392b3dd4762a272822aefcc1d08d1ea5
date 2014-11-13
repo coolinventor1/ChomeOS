@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa313b2_13cd2ec5",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1117364
+      },
+      "writtenOn": "2014-11-13T23:14:17Z",
+      "side": 1,
+      "message": "I wish there was a way to get module name of the i2s controller node (codec_dai-\u003ecpu_of_node). Or better tell the depmod to initialize i2s-controller before the platform driver module.\n\nBut I do not see anything like this. Thus hardcode the name here.",
+      "revId": "bb0c3fc7392b3dd4762a272822aefcc1d08d1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

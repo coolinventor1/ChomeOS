@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a1a7bb5_097d2dde",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-13T04:23:51Z",
+      "side": 1,
+      "message": "I think that\u0027s what IRQF_ONESHOT is for?",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1a7bb5_497725fc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-13T04:23:51Z",
+      "side": 1,
+      "message": "aren\u0027t you supposed to grab the mode_config.mutex here before iterating mode_config?",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a80bbc4_bc308907",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
         "patchSetId": 1

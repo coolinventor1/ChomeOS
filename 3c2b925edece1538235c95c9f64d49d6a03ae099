@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a17778b_25bdae8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "prefix with \"CHROMIUM:\".\n\nThis also applies for 5250. Right?",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a17778b_e5f1d674",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "remove the comment",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad0c711_21a1ee8b",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "Remove the code directly. Don\u0027t just comment it out. You can revert when the encoder completes.",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "facbcb63_65e8603f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2546,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad0c711_41a6f2a4",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a17778b_c5ee5a96",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-11-13T05:18:16Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

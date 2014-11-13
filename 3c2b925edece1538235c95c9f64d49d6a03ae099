@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a17778b_e5239644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2014-11-13T07:56:28Z",
+      "side": 1,
+      "message": "Will add the prefix. Both the decoder and encoder work on 5250-snow. It is only on 542x that the encoder is not working.",
+      "parentUuid": "5a17778b_25bdae8f",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a17778b_e5f1d674",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-13T05:18:16Z",
       "side": 1,
       "message": "remove the comment",
+      "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad0c711_6119361c",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2014-11-13T07:56:28Z",
+      "side": 1,
+      "message": "Considering we have the encoder working on 5250, I will add a check based on the JPEG variant version. We can then do without removing the code.",
+      "parentUuid": "5a17778b_e5f1d674",
       "revId": "3c2b925edece1538235c95c9f64d49d6a03ae099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

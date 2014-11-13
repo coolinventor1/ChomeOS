@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aabf756_0544d294",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-11-13T01:43:36Z",
+      "side": 1,
+      "message": "convert obj to drm_vgem_gem_object first",
+      "revId": "4fc64d18f65bea5eace5e6e0bef5faf4e4333b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

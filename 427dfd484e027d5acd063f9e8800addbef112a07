@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a17778b_c5d81aa6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T07:54:13Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to do more work in the hardirq - it may send the \"vblank event\" to userspace slightly faster, but it isn\u0027t fair to the rest of the hard irqs in the system.\n\nAlso, as marcheu mentions below, we should really be grabbing the mode_config.mutex when iterating over the plane_list - so, we can\u0027t do that in hard irq context.",
+      "parentUuid": "7adfdb23_fed881a5",
+      "range": {
+        "startLine": 1008,
+        "startChar": 19,
+        "endLine": 1008,
+        "endChar": 44
+      },
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1a7bb5_097d2dde",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1

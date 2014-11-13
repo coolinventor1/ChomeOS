@@ -20,6 +20,7 @@
 #include <drm/drm_rect.h>
 
 #include <linux/kernel.h>
+#include <linux/kfifo.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>
 #include <linux/of.h>
@@ -74,8 +75,19 @@ struct rockchip_plane {
 	const struct vop_win *win;
 
 	uint32_t pending_yrgb_mst;
+
+	/*
+	 * we know drm_plane has crtc point, but we should find
+	 * which crtc the plane attach at irq context, drm_plane->crtc
+	 * sometime free unexpected, use drm_plane->crtc at irq context would
+	 * cause unexpected things.
+	 */
+	struct drm_crtc *crtc;
 	struct drm_framebuffer *front_fb;
 	struct drm_framebuffer *pending_fb;
+	wait_queue_head_t wait_fb_pending;
+	atomic_t pending_event;
+
 	bool enabled;
 };
 
@@ -94,9 +106,9 @@ struct vop_context {
 
 	struct workqueue_struct *vsync_wq;
 	struct work_struct vsync_work;
+	struct work_struct fb_unref_work;
+	DECLARE_KFIFO(fb_unref, struct drm_framebuffer *, 16);
 
-	/* mutex vsync_ work */
-	struct mutex vsync_mutex;
 	bool vsync_work_pending;
 
 	struct vop_driver_data *data;
@@ -111,6 +123,8 @@ struct vop_context {
 	spinlock_t reg_lock;
 	/* lock vop irq reg */
 	spinlock_t irq_lock;
+	/* lock vop irq reg */
+	spinlock_t vsync_lock;
 
 	unsigned int irq;
 
@@ -450,6 +464,8 @@ static void rockchip_power_on(struct drm_crtc *crtc)
 
 	spin_unlock(&ctx->reg_lock);
 
+	drm_vblank_on(ctx->drm_dev, ctx->pipe);
+
 	return;
 
 err_disable_aclk:
@@ -497,6 +513,7 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	struct drm_gem_object *obj;
 	struct rockchip_gem_object *rk_obj;
 	unsigned long offset;
+	unsigned long flags;
 	unsigned int actual_w;
 	unsigned int actual_h;
 	unsigned int dsp_stx;
@@ -527,6 +544,8 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	};
 	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
 
+	BUG_ON(ctx->dpms != DRM_MODE_DPMS_ON);
+
 	ret = drm_plane_helper_check_update(plane, crtc, fb,
 					    &src, &dest, &clip,
 					    DRM_PLANE_HELPER_NO_SCALING,
@@ -551,7 +570,20 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	rk_obj = to_rockchip_obj(obj);
 
-	yrgb_mst = rk_obj->dma_addr;
+	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
+	offset += (src.y1 >> 16) * fb->pitches[0];
+
+	yrgb_mst = rk_obj->dma_addr + offset;
+
+	if (rockchip_plane->pending_fb &&
+	    !wait_event_timeout(rockchip_plane->wait_fb_pending,
+				atomic_read(&rockchip_plane->pending_event),
+				msecs_to_jiffies(25))) {
+			DRM_ERROR("%s %d wait timeout\n",__func__,__LINE__);
+			return -EBUSY;
+	}
+	BUG_ON(rockchip_plane->pending_fb);
+
 	actual_w = (src.x2 - src.x1) >> 16;
 	actual_h = (src.y2 - src.y1) >> 16;
 	crtc_x = max(0, crtc_x);
@@ -560,16 +592,12 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	dsp_stx = crtc_x + crtc->mode.htotal - crtc->mode.hsync_start;
 	dsp_sty = crtc_y + crtc->mode.vtotal - crtc->mode.vsync_start;
 
-	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
-	offset += (src.y1 >> 16) * fb->pitches[0];
-
 	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
 
 	spin_lock(&ctx->reg_lock);
 
 	VOP_WIN_SET(ctx, win, format, format);
 	VOP_WIN_SET(ctx, win, yrgb_vir, y_vir_stride);
-	yrgb_mst += offset;
 	VOP_WIN_SET(ctx, win, yrgb_mst, yrgb_mst);
 	val = (actual_h - 1) << 16;
 	val |= (actual_w - 1) & 0xffff;
@@ -596,7 +624,10 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	spin_unlock(&ctx->reg_lock);
 
-	mutex_lock(&ctx->vsync_mutex);
+	spin_lock_irqsave(&ctx->vsync_lock, flags);
+
+	if (rockchip_plane->crtc != crtc)
+		rockchip_plane->crtc = crtc;
 
 	/*
 	 * Because the buffer set to vop take effect at frame start time,
@@ -606,19 +637,30 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	 */
 	if (fb != rockchip_plane->front_fb) {
 		drm_framebuffer_reference(fb);
-		if (rockchip_plane->pending_fb)
-			drm_framebuffer_unreference(rockchip_plane->pending_fb);
 		rockchip_plane->pending_fb = fb;
 		rockchip_plane->pending_yrgb_mst = yrgb_mst;
+
+		atomic_set(&rockchip_plane->pending_event, 0);
+		ret = drm_vblank_get(ctx->drm_dev, ctx->pipe);
+			if (ret) {
+				DRM_ERROR("failed to acquire vblank counter %d\n", ret);
+				drm_framebuffer_unreference(fb);
+				rockchip_plane->pending_fb = NULL;
+				spin_unlock_irqrestore(&ctx->vsync_lock, flags);
+				return ret;
+		}
+
+		rockchip_plane->enabled = true;
 		ctx->vsync_work_pending = true;
 	}
-	rockchip_plane->enabled = true;
-
-	mutex_unlock(&ctx->vsync_mutex);
 
 	spin_lock(&ctx->reg_lock);
+
 	vop_cfg_done(ctx);
+
 	spin_unlock(&ctx->reg_lock);
+
+	spin_unlock_irqrestore(&ctx->vsync_lock, flags);
 
 	return 0;
 }
@@ -639,12 +681,18 @@ static int rockchip_disable_plane(struct drm_plane *plane)
 {
 	struct rockchip_plane *rockchip_plane = to_rockchip_plane(plane);
 	const struct vop_win *win = rockchip_plane->win;
+	unsigned long flags;
 	struct vop_context *ctx;
+	int ret;
 
 	if (!plane->crtc || !rockchip_plane->enabled)
 		return 0;
 
 	ctx = to_vop_ctx(plane->crtc);
+
+	if (ctx->dpms != DRM_MODE_DPMS_ON)
+		return -EPERM;
+
 	spin_lock(&ctx->reg_lock);
 
 	VOP_WIN_SET(ctx, win, enable, 0);
@@ -652,21 +700,19 @@ static int rockchip_disable_plane(struct drm_plane *plane)
 
 	spin_unlock(&ctx->reg_lock);
 
-	mutex_lock(&ctx->vsync_mutex);
+	spin_lock_irqsave(&ctx->vsync_lock, flags);
 
-	/*
-	* clear the pending framebuffer and set vsync_work_pending true,
-	* so that the framebuffer will unref at the next vblank.
-	*/
-	if (rockchip_plane->pending_fb) {
-		drm_framebuffer_unreference(rockchip_plane->pending_fb);
-		rockchip_plane->pending_fb = NULL;
+	if (rockchip_plane->front_fb) {
+		/*
+		 * set vsync_work_pending true,
+		 * so that the framebuffer will unref at the next vblank.
+		 */
+		ctx->vsync_work_pending = true;
 	}
 
 	rockchip_plane->enabled = false;
-	ctx->vsync_work_pending = true;
 
-	mutex_unlock(&ctx->vsync_mutex);
+	spin_unlock_irqrestore(&ctx->vsync_lock, flags);
 
 	return 0;
 }
@@ -705,8 +751,9 @@ static struct drm_plane *rockchip_plane_init(struct vop_context *ctx,
 		return ERR_PTR(-ENOMEM);
 
 	win = vop_data->win[index];
-	rockchip_plane->id = index;
 	rockchip_plane->win = win;
+	init_waitqueue_head(&rockchip_plane->wait_fb_pending);
+	atomic_set(&rockchip_plane->pending_event, 1);
 
 	err = drm_universal_plane_init(ctx->drm_dev, &rockchip_plane->base,
 				       possible_crtcs, &rockchip_plane_funcs,
@@ -772,7 +819,9 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	if (ctx->dpms != DRM_MODE_DPMS_ON)
 		return;
 	spin_lock_irqsave(&ctx->irq_lock, flags);
+
 	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(0));
+
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
 }
 
@@ -826,6 +875,7 @@ static int rockchip_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 
 	crtc->x = x;
 	crtc->y = y;
+	crtc->primary->crtc = crtc;
 
 	ret = rockchip_update_primary_plane(crtc);
 	if (ret < 0) {
@@ -939,19 +989,12 @@ static int rockchip_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct vop_context *ctx = to_vop_ctx(crtc);
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
-	int pipe = ctx->pipe;
 	int ret;
 
 	/* when the page flip is requested, crtc's dpms should be on */
 	if (ctx->dpms > DRM_MODE_DPMS_ON) {
 		DRM_DEBUG("failed page flip request at dpms[%d].\n", ctx->dpms);
 		return 0;
-	}
-
-	ret = drm_vblank_get(dev, pipe);
-	if (ret) {
-		DRM_DEBUG("failed to acquire vblank counter\n");
-		return ret;
 	}
 
 	spin_lock_irq(&dev->event_lock);
@@ -971,7 +1014,6 @@ static int rockchip_drm_crtc_page_flip(struct drm_crtc *crtc,
 		crtc->primary->fb = old_fb;
 
 		spin_lock_irq(&dev->event_lock);
-		drm_vblank_put(dev, pipe);
 		atomic_set(&ctx->wait_vsync_event, 0);
 		ctx->event = NULL;
 		spin_unlock_irq(&dev->event_lock);
@@ -990,7 +1032,6 @@ static void rockchip_drm_crtc_finish_pageflip(struct drm_crtc *crtc)
 
 	if (ctx->event) {
 		drm_send_vblank_event(drm, -1, ctx->event);
-		drm_vblank_put(drm, ctx->pipe);
 		atomic_set(&ctx->wait_vsync_event, 0);
 		wake_up(&ctx->wait_vsync_queue);
 		ctx->event = NULL;
@@ -1011,35 +1052,57 @@ static const struct drm_crtc_funcs rockchip_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static void rockchip_vsync_worker(struct work_struct *work)
+static void rockchip_unref_work(struct work_struct *work)
 {
 	struct vop_context *ctx = container_of(work, struct vop_context,
-					       vsync_work);
+					       fb_unref_work);
+	struct drm_framebuffer *fb;
+
+	while (kfifo_get(&ctx->fb_unref, &fb))
+		drm_framebuffer_unreference(fb);
+}
+
+static void rockchip_queue_unref(struct vop_context *ctx,
+				 struct drm_framebuffer *fb)
+{
+	WARN_ON(!kfifo_put(&ctx->fb_unref, fb));
+	schedule_work(&ctx->fb_unref_work);
+}
+
+static void rockchip_vsync_handler(struct vop_context *ctx)
+{
 	struct drm_device *drm = ctx->drm_dev;
 	struct drm_crtc *crtc = &ctx->crtc;
-	struct rockchip_plane *rockchip_plane;
+	struct rockchip_plane *rk_plane;
 	struct drm_plane *plane;
 	uint32_t yrgb_mst;
+	unsigned long flags;
 
-	mutex_lock(&ctx->vsync_mutex);
+	spin_lock_irqsave(&ctx->vsync_lock, flags);
 
 	ctx->vsync_work_pending = false;
 
 	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
-		rockchip_plane = to_rockchip_plane(plane);
+		rk_plane = to_rockchip_plane(plane);
 
-		if (plane->crtc != crtc)
+		if (rk_plane->crtc != crtc)
 			continue;
-		if (rockchip_plane->enabled && !rockchip_plane->pending_fb)
-			continue;
-		if (!rockchip_plane->enabled && !rockchip_plane->front_fb)
-			continue;
+
+		if (!rk_plane->pending_fb) {
+			if (rk_plane->enabled)
+				continue;
+			/*
+			 * if rk_plane is disabled, unref the front_fb.
+			 */
+			if (!rk_plane->front_fb)
+				continue;
+		}
 		/*
 		 * make sure the yrgb_mst take effect, so that
 		 * we can unreference the old framebuffer.
 		 */
-		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win);
-		if (rockchip_plane->pending_yrgb_mst != yrgb_mst) {
+		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rk_plane->win);
+		if (rk_plane->pending_yrgb_mst != yrgb_mst) {
 			/*
 			 * some plane no complete, unref at next vblank
 			 */
@@ -1052,21 +1115,33 @@ static void rockchip_vsync_worker(struct work_struct *work)
 		 * and iommu not allow unmap buffer at irq context,
 		 * so we do drm_framebuffer_unreference at queue_work.
 		 */
-		if (rockchip_plane->front_fb)
-			drm_framebuffer_unreference(rockchip_plane->front_fb);
+		if (rk_plane->front_fb)
+			rockchip_queue_unref(ctx, rk_plane->front_fb);
 
-		rockchip_plane->front_fb = rockchip_plane->pending_fb;
-		rockchip_plane->pending_fb = NULL;
+		if (!rk_plane->enabled) {
+			if (rk_plane->pending_fb)
+				rockchip_queue_unref(ctx, rk_plane->pending_fb);
+			rk_plane->front_fb = NULL;
+		} else {
+			rk_plane->front_fb = rk_plane->pending_fb;
+		}
+
+		if (rk_plane->pending_fb) {
+			rk_plane->pending_fb = NULL;
+			atomic_set(&rk_plane->pending_event, 1);
+			wake_up(&rk_plane->wait_fb_pending);
+			drm_vblank_put(drm, ctx->pipe);
+		}
 
 		/*
 		 * if primary plane flip complete, sending the event to
 		 * userspace
 		 */
-		if (&rockchip_plane->base == crtc->primary)
+		if (&rk_plane->base == crtc->primary)
 			rockchip_drm_crtc_finish_pageflip(crtc);
 	}
 
-	mutex_unlock(&ctx->vsync_mutex);
+	spin_unlock_irqrestore(&ctx->vsync_lock, flags);
 }
 
 static irqreturn_t rockchip_vop_isr(int irq, void *data)
@@ -1085,8 +1160,9 @@ static irqreturn_t rockchip_vop_isr(int irq, void *data)
 	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
+
 	if (ctx->vsync_work_pending)
-		queue_work(ctx->vsync_wq, &ctx->vsync_work);
+		rockchip_vsync_handler(ctx);
 
 	return IRQ_HANDLED;
 }
@@ -1301,6 +1377,7 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	spin_lock_init(&ctx->reg_lock);
 	spin_lock_init(&ctx->irq_lock);
+	spin_lock_init(&ctx->vsync_lock);
 
 	init_waitqueue_head(&ctx->wait_vsync_queue);
 	atomic_set(&ctx->wait_vsync_event, 0);
@@ -1310,9 +1387,10 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 		dev_err(dev, "failed to create workqueue\n");
 		return -EINVAL;
 	}
-	INIT_WORK(&ctx->vsync_work, rockchip_vsync_worker);
 
-	mutex_init(&ctx->vsync_mutex);
+	INIT_WORK(&ctx->fb_unref_work, rockchip_unref_work);
+	INIT_KFIFO(ctx->fb_unref);
+
 	pm_runtime_enable(&pdev->dev);
 
 	ret = devm_request_irq(dev, ctx->irq, rockchip_vop_isr,

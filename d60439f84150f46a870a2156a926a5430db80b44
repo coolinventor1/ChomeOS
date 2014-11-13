@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab4abdf_e0b8d6ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "clk: rockchip: Add support for the mmc clock phases using the framework",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae6dfff_e15d4236",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "spaces around \"/\"",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae9e3cf_3f9663ae",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "I think they could use a ROCKCHIP_ prefix ... We don\u0027t want a conflict with some future generic mmc define :-)",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae6dfff_c16046f5",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "All the other foo_PER_SEC are defined as signed (http://lxr.free-electrons.com/source/include/linux/time64.h#L22) might be nice to follow along, if this should move there sometime in the future.",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae9e3cf_5f9b2fd5",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "(DELAY_ELEMENT_PSEC/10) is missing spaces around the \"/\"",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae6dfff_015b0e41",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "delay_num \u003d min(delay, 255);",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae9e3cf_7fa0eb04",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "pr_debug",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae6dfff_21bbaaec",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "unnecessary blank line",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae6dfff_41c0b65a",
+        "filename": "drivers/clk/rockchip/clk.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-11-13T22:10:40Z",
+      "side": 1,
+      "message": "these need each a tab more, placing them under the 0x values above",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -26,6 +26,11 @@
 
 static void __init rockchip_dt_init(void)
 {
+	void __iomem *grf = ioremap(0xff770000, 0x1000);
+	
+	/* bit1 = 1: burst level request */
+	writel((3 << 17)|(1 << 1), grf + 0x2e0);
+
 	l2x0_of_init(0, ~0UL);
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
 	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);

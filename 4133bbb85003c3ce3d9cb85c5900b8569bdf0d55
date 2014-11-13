@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad0c711_c40f704f",
+        "filename": "sound/soc/codecs/rockchip_hdmi_codec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T08:20:36Z",
+      "side": 1,
+      "message": "checkpatch complains about this mixed-case constants. Please just use ALL CAPS.",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "4133bbb85003c3ce3d9cb85c5900b8569bdf0d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7adfdb23_842baa71",
+        "filename": "Documentation/devicetree/bindings/edp/tegra_cpu_edp.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-13T17:56:38Z",
+      "side": 1,
+      "message": "I\u0027m still not happy with this binding. It\u0027s using a separate node to describe what is really a property of the CPU regulator.\n\nThere is already a \"regulator-max-microamp\" for the regulator. Instead, the EDP node should refer to the regulator such that that property can be found out from there.",
+      "revId": "dd48cf643b090be34269b0c76e60cf2aa59aee5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

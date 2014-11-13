@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a17778b_c50f7a9d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T07:03:59Z",
+      "side": 1,
+      "message": "No, ONESHOT is to keep the irq disabled until the isr_thread has had a chance to run.  This allows the threaded isr to decide whether it has work or not irregardless of when and how it was scheduled.  Usually there is 1:1 hard irq -\u003e thread.  But, this isn\u0027t guaranteed.  It is theoretically possible for one threaded isr call to handle multiple hard irqs if the system is heavily loaded and/or hard or soft irq are significantly delayed.\n\nBut, perhaps I don\u0027t understand your question.",
+      "parentUuid": "7a1a7bb5_097d2dde",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1a7bb5_497725fc",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dad0c711_811b9adb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T07:03:59Z",
+      "side": 1,
+      "message": "Yes, good point!  That was one of the reasons we are running in a thread and not hard irq context afterall! \n\nWill fix in next version. :-)",
+      "parentUuid": "7a1a7bb5_497725fc",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a80bbc4_bc308907",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-11-12T15:58:49Z",
       "side": 1,
       "message": "Duplicate with line 146?",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad0c711_c12cc20a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T07:03:59Z",
+      "side": 1,
+      "message": "indeed.  thanks!",
+      "parentUuid": "7a80bbc4_bc308907",
       "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

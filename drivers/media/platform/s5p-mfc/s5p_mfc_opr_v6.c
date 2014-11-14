@@ -1343,17 +1343,13 @@ static int s5p_mfc_init_decode_v6(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
-static inline void s5p_mfc_set_flush(struct s5p_mfc_ctx *ctx, int flush)
-{
+static void s5p_mfc_flush_dpb_v6(struct s5p_mfc_ctx *ctx) {
 	struct s5p_mfc_dev *dev = ctx->dev;
-	const struct s5p_mfc_regs *mfc_regs = dev->mfc_regs;
 
-	if (flush) {
-		dev->curr_ctx = ctx->num;
-		WRITEL(ctx->inst_no, mfc_regs->instance_id);
-		s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
-				S5P_FIMV_H2R_CMD_FLUSH_V6, NULL);
-	}
+	dev->curr_ctx = ctx->num;
+	WRITEL(ctx->inst_no, dev->mfc_regs->instance_id);
+	s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
+			S5P_FIMV_H2R_CMD_FLUSH_V6, NULL);
 }
 
 /* Decode a single frame */
@@ -1793,7 +1789,24 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 
 	s5p_mfc_clean_ctx_int_flags(ctx);
 
-	if (ctx->type == MFCINST_DECODER) {
+	if (ctx->type == MFCINST_DECODER && ctx->dpb_flush_flag) {
+		/* The mfc will report an error if flush_dpb is issued while
+		 * resolution changing. Instead, we change the state to
+		 * RES_CHANGE_END so that no more DPBs will be returned. */
+		if (ctx->state == MFCINST_RES_CHANGE_INIT ||
+			ctx->state == MFCINST_RES_CHANGE_FLUSH) {
+			ctx->capture_state = QUEUE_FREE;
+			ctx->state = MFCINST_RES_CHANGE_END;
+		}
+		if (ctx->state == MFCINST_RES_CHANGE_END) {
+			ctx->dpb_flush_flag = 0;
+			clear_work_bit_irqsave(ctx);
+			ret = -EAGAIN;
+		} else {
+			s5p_mfc_flush_dpb_v6(ctx);
+			ret = 0;
+		}
+	} else if (ctx->type == MFCINST_DECODER) {
 		switch (ctx->state) {
 		case MFCINST_FINISHING:
 			s5p_mfc_run_dec_last_frames(ctx);
@@ -1815,9 +1828,6 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 		case MFCINST_HEAD_PARSED:
 			ret = s5p_mfc_run_init_dec_buffers(ctx);
 			break;
-		case MFCINST_FLUSH:
-			s5p_mfc_set_flush(ctx, ctx->dpb_flush_flag);
-			break;
 		case MFCINST_RES_CHANGE_INIT:
 			s5p_mfc_run_dec_last_frames(ctx);
 			break;
@@ -1826,7 +1836,6 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 			break;
 		case MFCINST_RES_CHANGE_END:
 			mfc_debug(2, "Finished remaining frames after resolution change.\n");
-			ctx->capture_state = QUEUE_FREE;
 			mfc_debug(2, "Will re-init the codec`.\n");
 			ret = s5p_mfc_run_init_dec(ctx);
 			break;

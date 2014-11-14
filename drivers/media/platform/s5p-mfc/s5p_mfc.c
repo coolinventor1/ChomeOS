@@ -396,6 +396,7 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 	if (dst_frame_status == S5P_FIMV_DEC_STATUS_DECODING_EMPTY) {
 		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
 			s5p_mfc_handle_frame_all_extracted(ctx);
+			ctx->capture_state = QUEUE_FREE;
 			ctx->state = MFCINST_RES_CHANGE_END;
 			goto leave_handle_frame;
 		} else {
@@ -701,6 +702,7 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 	case S5P_MFC_R2H_CMD_ERR_RET:
 		if (s5p_mfc_handle_irq_error(dev, ctx, reason, err)) {
 			/* Couldn't recover from this error. */
+			ctx->dpb_flush_flag = 0;
 			s5p_mfc_fatal_error(dev, ctx);
 			wake_up_ctx(ctx, reason, err);
 			s5p_mfc_hw_unlock(dev);
@@ -766,8 +768,8 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 		break;
 
 	case S5P_MFC_R2H_CMD_DPB_FLUSH_RET:
+		ctx->dpb_flush_flag = 0;
 		clear_work_bit(ctx);
-		ctx->state = MFCINST_RUNNING;
 		wake_up(&ctx->queue);
 		goto irq_cleanup_hw;
 

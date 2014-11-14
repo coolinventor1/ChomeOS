@@ -33,6 +33,7 @@
 #include <media/videobuf2-dma-contig.h>
 #include "rk3288_vpu_common.h"
 #include "rk3288_vpu_enc.h"
+#include "vpu/vcodec_service.h"
 
 #define RK3288_VPU_NAME		"rk3288-vpu"
 #define RK3288_VPU_DEC_NAME	"rk3288-vpu-dec"
@@ -337,9 +338,11 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	mutex_init(&dev->vpu_mutex);
 	spin_lock_init(&dev->irqlock);
 
-	/*
-	 * TODO: Obtain hardware resources here
-	 */
+	ret = vcodec_hw_probe(pdev);
+	if (ret) {
+		dev_err(&pdev->dev, "vcodec_hw_probe failed\n");
+		goto err_hw_probe;
+	}
 
 	dev->alloc_ctx = vb2_dma_contig_init_ctx(&pdev->dev);
 	if (IS_ERR(dev->alloc_ctx)) {
@@ -370,9 +373,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	snprintf(vfd->name, sizeof(vfd->name), "%s", RK3288_VPU_ENC_NAME);
 	dev->vfd_enc = vfd;
 
-	v4l2_info(&dev->v4l2_dev,
-		  "encoder registered as /dev/video%d\n", vfd->num);
-
 	video_set_drvdata(vfd, dev);
 	platform_set_drvdata(pdev, dev);
 
@@ -383,7 +383,9 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		goto err_enc_reg;
 	}
 
-	v4l2_info(&dev->v4l2_dev, "Rockchip v4l2 devices register success\n");
+	v4l2_info(&dev->v4l2_dev,
+		"Rockchip v4l2 devices /dev/video%d register success\n",
+		vfd->num);
 
 	vpu_debug_leave();
 
@@ -396,7 +398,8 @@ err_enc_alloc:
 err_v4l2_dev_reg:
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
 err_dma_contig:
-
+	vcodec_hw_remove(pdev);
+err_hw_probe:
 	pr_debug("%s-- with error\n", __func__);
 	vpu_debug_leave();
 
@@ -415,6 +418,7 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	video_unregister_device(dev->vfd_enc);
 	v4l2_device_unregister(&dev->v4l2_dev);
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
+	vcodec_hw_remove(pdev);
 
 	vpu_debug_leave();
 

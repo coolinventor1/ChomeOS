@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa313b2_97458373",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4506,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-11-14T16:28:28Z",
+      "side": 1,
+      "message": "Why this part was not sent upstream? Ideally the codec should be the same both in chromeos and upstream. Eventually we want to use upstream kernel code with minimum out-of-tree patches.",
+      "revId": "894631506f8d8cbe8932e0803d17ac56662d2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

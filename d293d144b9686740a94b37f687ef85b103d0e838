@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa82eb17_6a4f5783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-14T18:54:53Z",
+      "side": 1,
+      "message": "Wrong commit hash. This looks like  d14c0f10e71c174cc312fb77832450bd02171be5",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "d293d144b9686740a94b37f687ef85b103d0e838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

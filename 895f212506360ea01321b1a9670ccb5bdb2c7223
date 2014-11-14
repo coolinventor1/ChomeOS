@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac8bb75_9c2f8dfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-14T07:23:20Z",
+      "side": 1,
+      "message": "This patch hasn\u0027t been sent upstream yet, so commit message subject should be something like:\n\n CHROMIUM: ARM: dts: ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "895f212506360ea01321b1a9670ccb5bdb2c7223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a17778b_abca0d57",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-14T07:23:20Z",
+      "side": 1,
+      "message": "We usually sort these by address.  So:\n (a) move video-codec above its iommu\n (b) move both of them above the gpu",
+      "range": {
+        "startLine": 681,
+        "startChar": 16,
+        "endLine": 681,
+        "endChar": 24
+      },
+      "revId": "895f212506360ea01321b1a9670ccb5bdb2c7223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a17778b_ebeb65b5",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-14T07:23:20Z",
+      "side": 1,
+      "message": "Perhaps:\n  \"vpu_enc\", \"vpu_dec\"\n\nThe \"irq\" is a bit redundant.",
+      "range": {
+        "startLine": 694,
+        "startChar": 20,
+        "endLine": 694,
+        "endChar": 41
+      },
+      "revId": "895f212506360ea01321b1a9670ccb5bdb2c7223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac8bb75_7c1b91dc",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-14T07:23:20Z",
+      "side": 1,
+      "message": "Now that CL:223464 has landed, you probably need a power-domain node, too:\n \n power-domains \u003d \u003c\u0026power RK3288_PD_VIDEO\u003e;",
+      "revId": "895f212506360ea01321b1a9670ccb5bdb2c7223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,7 @@
 #include <linux/cpu.h>
 #include <linux/cpumask.h>
 #include <linux/cpufreq.h>
+#include <linux/freezer.h>
 #include <linux/module.h>
 #include <linux/rwsem.h>
 #include <linux/sched.h>
@@ -425,13 +426,17 @@ static int cpufreq_interactive_updown_task(void *data)
 	unsigned long flags;
 	struct cpufreq_interactive_cpuinfo *pcpu;
 
+	set_freezable();
+
 	while (1) {
 		set_current_state(TASK_INTERRUPTIBLE);
+
 		spin_lock_irqsave(&updown_state_lock, flags);
 
 		if (cpumask_empty(&updown_cpumask)) {
 			spin_unlock_irqrestore(&updown_state_lock, flags);
 			schedule();
+			try_to_freeze();
 
 			if (kthread_should_stop())
 				break;

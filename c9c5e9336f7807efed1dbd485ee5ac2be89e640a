@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a972356_af887580",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-14T18:47:42Z",
+      "side": 1,
+      "message": "Minor nit...\n\nYou don\u0027t need CHERRY-PICK: here.\nAlso, drop CHROMIUM:. Replace it with UPSTREAM:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "c9c5e9336f7807efed1dbd485ee5ac2be89e640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

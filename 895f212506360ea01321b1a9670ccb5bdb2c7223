@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "dad0c711_27e49ebb",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-14T07:56:50Z",
+      "side": 1,
+      "message": "Or even better, to match the TRM:\n\n \"vepu\", \"vdpu\"",
+      "parentUuid": "5a17778b_ebeb65b5",
+      "range": {
+        "startLine": 694,
+        "startChar": 20,
+        "endLine": 694,
+        "endChar": 41
+      },
+      "revId": "895f212506360ea01321b1a9670ccb5bdb2c7223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ac8bb75_7c1b91dc",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 1

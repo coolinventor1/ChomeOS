@@ -152,6 +152,23 @@
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1a7bb5_35ee7a4e",
+        "filename": "include/dt-bindings/clock/rk3288-cru.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-14T01:12:31Z",
+      "side": 1,
+      "message": "nit: missing tab",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

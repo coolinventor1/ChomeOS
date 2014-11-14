@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a8d1b44_e2336e12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fab4abdf_e0b8d6ea",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae6dfff_e15d4236",
         "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-13T22:10:40Z",
       "side": 1,
       "message": "spaces around \"/\"",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8d1b44_62c5be69",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae6dfff_e15d4236",
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7a8d1b44_22bbb6ec",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae9e3cf_3f9663ae",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae6dfff_c16046f5",
         "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-13T22:10:40Z",
       "side": 1,
       "message": "All the other foo_PER_SEC are defined as signed (http://lxr.free-electrons.com/source/include/linux/time64.h#L22) might be nice to follow along, if this should move there sometime in the future.",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa82eb17_4d30ed8b",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Darn, I would put it there now, but we don\u0027t even have that file in 3.14.",
+      "parentUuid": "1ae6dfff_c16046f5",
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3a972356_526df425",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae9e3cf_5f9b2fd5",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae6dfff_015b0e41",
         "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
         "patchSetId": 12
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-13T22:10:40Z",
       "side": 1,
       "message": "delay_num \u003d min(delay, 255);",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8d1b44_62f85e8d",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae6dfff_015b0e41",
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "fa82eb17_cd7f7d00",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae9e3cf_7fa0eb04",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae6dfff_21bbaaec",
         "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
         "patchSetId": 12
@@ -132,6 +258,24 @@
       "writtenOn": "2014-11-13T22:10:40Z",
       "side": 1,
       "message": "unnecessary blank line",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa82eb17_ed7c410e",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae6dfff_21bbaaec",
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "fa82eb17_0d1c35d6",
+        "filename": "drivers/clk/rockchip/clk.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae6dfff_41c0b65a",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1a7bb5_35ee7a4e",
         "filename": "include/dt-bindings/clock/rk3288-cru.h",
         "patchSetId": 12
@@ -166,6 +328,24 @@
       "writtenOn": "2014-11-14T01:12:31Z",
       "side": 1,
       "message": "nit: missing tab",
+      "revId": "d60439f84150f46a870a2156a926a5430db80b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8d1b44_e2be0ea5",
+        "filename": "include/dt-bindings/clock/rk3288-cru.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-11-14T20:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1a7bb5_35ee7a4e",
       "revId": "d60439f84150f46a870a2156a926a5430db80b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

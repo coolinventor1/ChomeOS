@@ -30,6 +30,7 @@
  * register I/O on a specific device.
  */
 #undef LOG_DEVICE
+#define LOG_DEVICE "i2c-RT5677CE:00"
 
 static int _regmap_update_bits(struct regmap *map, unsigned int reg,
 			       unsigned int mask, unsigned int val,
@@ -1355,7 +1356,7 @@ int _regmap_write(struct regmap *map, unsigned int reg,
 
 #ifdef LOG_DEVICE
 	if (strcmp(dev_name(map->dev), LOG_DEVICE) == 0)
-		dev_info(map->dev, "%x <= %x\n", reg, val);
+		dev_info(map->dev, "%02x <= %04x\n", reg, val);
 #endif
 
 	trace_regmap_reg_write(map->dev, reg, val);
@@ -1832,8 +1833,13 @@ static int _regmap_read(struct regmap *map, unsigned int reg,
 
 	if (!map->cache_bypass) {
 		ret = regcache_read(map, reg, val);
-		if (ret == 0)
+		if (ret == 0) {
+#ifdef LOG_DEVICE
+			if (map->dev && strcmp(dev_name(map->dev), LOG_DEVICE) == 0)
+				dev_info(map->dev, "%02x => %04x [cache]\n", reg, *val);
+#endif
 			return 0;
+		}
 	}
 
 	if (map->cache_only)
@@ -1846,7 +1852,7 @@ static int _regmap_read(struct regmap *map, unsigned int reg,
 	if (ret == 0) {
 #ifdef LOG_DEVICE
 		if (strcmp(dev_name(map->dev), LOG_DEVICE) == 0)
-			dev_info(map->dev, "%x => %x\n", reg, *val);
+			dev_info(map->dev, "%02x => %04x\n", reg, *val);
 #endif
 
 		trace_regmap_reg_read(map->dev, reg, *val);

@@ -18,3 +18,21 @@ config QCOM_TCSR
         help
           Say y here to enable TCSR support.  The TCSR provides control
           functions for various peripherals.
+
+config QCOM_PM
+	bool "Qualcomm Power Management"
+	depends on ARCH_QCOM && !ARM64
+	help
+	  QCOM Platform specific power driver to manage cores and L2 low power
+	  modes. It interface with various system drivers to put the cores in
+	  low power modes.
+
+config QCOM_RESTART_REASON
+        bool "Write restart reason on reboot"
+        depends on ARCH_QCOM
+        help
+          Say y here to enable writing restart reason. This adds a reboot handler
+          to write the restart reason command to distinguish between normal and
+          abnormal reboots. This also registers for panic notification so that
+          magic cookies can be set for download mode.
+          If unsure, say N

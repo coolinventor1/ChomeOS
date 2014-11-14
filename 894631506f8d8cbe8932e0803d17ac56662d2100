@@ -16,6 +16,24 @@
       "revId": "894631506f8d8cbe8932e0803d17ac56662d2100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa313b2_d74aab1f",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4506,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-11-14T17:11:02Z",
+      "side": 1,
+      "message": "Oh, the whole \"asrc_en\" block is not upstream.",
+      "parentUuid": "baa313b2_97458373",
+      "revId": "894631506f8d8cbe8932e0803d17ac56662d2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a256ff1_0d4b7589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-14T05:19:18Z",
+      "side": 1,
+      "message": "Please don\u0027t do this.  See my comments in issue 32110.  If we change our minds later we can do it later.",
+      "revId": "120b4028f426af0c66d99921dd11751d82667dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

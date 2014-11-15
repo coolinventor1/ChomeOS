@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9af48fd2_0f1a058d",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-15T15:05:32Z",
+      "side": 1,
+      "message": "GPU may be unable to deidle if it\u0027s changing from power domain on to off.",
+      "parentUuid": "baba33ec_7b96db53",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "7ad99b6e_0e1a0b8d",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-15T15:05:32Z",
+      "side": 1,
+      "message": "The time of the while loop what is wait for gpu power domain status change from on to off is too long(about 1ms).In the function of deidle_port,GPU may be unable to deidle if it\u0027s changing from power domain on to off.\n\nI upload CL：Id32b5 that is a temporary workaround for developing ddr freq,it use spin_lock_irqsave/spin_unlock_irqrestore isteads of mutex_lock/mutex_unlock in the function of rockchip_pd_power.\n\nwe need correct way to instead of it.",
+      "parentUuid": "9af48fd2_afd65952",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4f777e_b3bd1a91",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 9
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "7ad99b6e_ae2897af",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-15T15:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4f777e_b3bd1a91",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ab9efac_07d7f651",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 9
@@ -118,6 +172,24 @@
       "writtenOn": "2014-11-11T22:21:38Z",
       "side": 1,
       "message": "return and error instead of while (1)",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_2f1dc984",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-15T15:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab9efac_07d7f651",
       "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

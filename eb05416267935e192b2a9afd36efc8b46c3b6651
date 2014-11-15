@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad69740_8d44c175",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "CHROMIUM: s5p-mfc:",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_2d34adfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "This does not explain the issue nor how this patch improves things.",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_4d37f901",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "We should try to make kernel messages more generic, kernel is not Chromium-specific. Please at least point to the full URL.\n\nAlso, if it only partially fixes the issue, how does it help, why doesn\u0027t it fix it fully and what do we do to fully fix it?",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_6d3ab5ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "Sign-off",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_cef883e0",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "Kernel coding style requires braces on all branches if one has them.",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_4f05ad35",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:01:40Z",
+      "side": 1,
+      "message": "What if we are in GOT_INST, but haven\u0027t queued any inputs that would give us format yet?",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

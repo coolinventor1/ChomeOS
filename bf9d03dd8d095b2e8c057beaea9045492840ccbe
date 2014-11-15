@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dac5277a_3c23bda0",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-15T02:42:10Z",
+      "side": 1,
+      "message": "But OF does not automatically imply OF_ADDRESS, right? I\u0027m not sure if it makes sense to build a system with OF\u003dy and OF_ADDRESS\u003dn, but I think according to the Kconfig rules it would be possible, and then this doesn\u0027t link (since of_iomap() is guarded by the latter).",
+      "parentUuid": "baba33ec_98cbf52e",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_37775842",
         "filename": "drivers/firmware/google/memconsole-of.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-15T02:04:46Z",
       "side": 1,
       "message": "I think this deserves a comment, something along the lines of \"we know for sure we have memconsole on any coreboot system that also supports OF\".",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_1affd9c1",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-15T02:42:10Z",
+      "side": 1,
+      "message": "We don\u0027t, actually... it can be configured out. We do know for sure that any system with a \"coreboot\" compatible node also has its coreboot table exposed through the \"reg\" property (that\u0027s required by the DT binding which I guess hasn\u0027t been ported to 3.14 yet). If the system doesn\u0027t have a memconsole, the coreboot table won\u0027t have a CB_TAG_CBMEM_CONSOLE entry and memconsole_find() will just return false.",
+      "parentUuid": "9abf2fde_37775842",
       "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

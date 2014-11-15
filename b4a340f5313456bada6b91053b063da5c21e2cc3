@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "baba33ec_7b96db53",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-15T07:09:15Z",
+      "side": 1,
+      "message": "This might might be what\u0027s hanging since the GPU may be unable to deidle if it\u0027s power domain is not on.",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "I am looking into it.I found that system get HANG by the GPU idle port operation in the functions of idle_port/deidle_port.I will work in it.",
       "parentUuid": "9abf2fde_3a4e1d04",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_5d7aebab",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-15T07:09:15Z",
+      "side": 1,
+      "message": "Ah, I remember the gpu thing now (I never ran into it). You just need to comment out \"power-domains\" for the gpu dts node in rk3288.dtsi. You don\u0027t get a proper UI if you do this, so you also have to comment out the pd_gpu node in the power-controller node.\n\nThis is of course a temporary workaround for developing ddr freq.",
+      "parentUuid": "7ac8bb75_7f72a304",
       "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -20,6 +20,7 @@
 #define PLL_GPLL		4
 #define PLL_NPLL		5
 #define ARMCLK			6
+#define DMCCLK			7
 
 /* sclk gates (special clocks) */
 #define SCLK_GPU		64
@@ -141,6 +142,10 @@
 #define PCLK_VIO2_H2P		361
 #define PCLK_CPU		362
 #define PCLK_PERI		363
+#define PCLK_DDRUPCTL0		364
+#define PCLK_PUBL0		365
+#define PCLK_DDRUPCTL1		366
+#define PCLK_PUBL1		367
 
 /* hclk gates */
 #define HCLK_GPS		448

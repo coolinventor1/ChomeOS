@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "baba33ec_98cbf52e",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-15T02:04:46Z",
+      "side": 1,
+      "message": "It\u0027s more common to make it depend on just OF",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_37775842",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-15T02:04:46Z",
+      "side": 1,
+      "message": "I think this deserves a comment, something along the lines of \"we know for sure we have memconsole on any coreboot system that also supports OF\".",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac5277a_b96c7f2b",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-15T02:04:46Z",
+      "side": 1,
+      "message": "Should this be a module_initcall instead? Does it have to be that early?",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4f777e_d492ca5c",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 8

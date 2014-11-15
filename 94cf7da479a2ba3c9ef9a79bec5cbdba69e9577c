@@ -1,0 +1,282 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9af48fd2_0fffa5c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Prefixes",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_2f02692f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Please give a more detailed description of what was wrong and how this is fixing it.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_ed68e5ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Signoff",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_ef1ea186",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "QUEUE_FREE indicates no buffers are allocated. Here we don\u0027t free buffers, just return them to userspace.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_cf23ddd2",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "I don\u0027t like this. Could the caller call try_run instead (perhaps with a new state to identify this situation)?",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_aeed3720",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Please don\u0027t use Chromium-style TODO with owner\u0027s name.\n\nAlso, which wait_for?",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_cd6d29f9",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "This comment is not helpful to anyone but you I\u0027m afraid, there is not enough information...",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_0effabc1",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Can we have a state and try_run for this whole sequence instead?",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_6e086f51",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Please use error codes.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_4e05b335",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "report an error",
+      "range": {
+        "startLine": 1062,
+        "startChar": 18,
+        "endLine": 1062,
+        "endChar": 31
+      },
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_af2899af",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "So MFC returned an error at this point?\n\nAlso, streamoff mandates that all buffers are returned to the userspace so this must be ensured.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_8ef27bfa",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "QUEUE_FREE means no buffers allocated.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_8f2dd5bf",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "Not enough information in this comment.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_4f100d6d",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "We are duplicating code from try_run here. And require this to be run under hw lock. This is too irregular. Can we use try_run for this operation?",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_2e02672f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "The convention is that functions in this file shouldn\u0027t wait, but we wait instead at calling site.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_6f13d17b",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T14:18:04Z",
+      "side": 1,
+      "message": "This function always returns success. And you never check it either.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

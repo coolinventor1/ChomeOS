@@ -16,6 +16,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/pm.h>
 #include <linux/delay.h>
 #include <linux/init.h>
 #include <linux/slab.h>
@@ -340,8 +341,9 @@ static void vcodec_service_power_off(struct vcodec_srv_inf *psrv)
 	}
 
 	pr_info("%s: power off...", dev_name(psrv->dev));
-	udelay(10);
 
+	psrv->dev->pm_domain->ops.runtime_suspend(psrv->dev);
+	udelay(10);
 	clk_disable_unprepare(psrv->hclk_vcodec);
 	clk_disable_unprepare(psrv->aclk_vcodec);
 
@@ -388,8 +390,8 @@ static void vcodec_service_power_on(struct vcodec_srv_inf *pservice)
 
 	clk_prepare_enable(pservice->aclk_vcodec);
 	clk_prepare_enable(pservice->hclk_vcodec);
-
 	udelay(10);
+	pservice->dev->pm_domain->ops.runtime_resume(pservice->dev);
 }
 
 static struct vcodec_reg *reg_init(struct vcodec_srv_inf *psrv,
@@ -815,6 +817,8 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	INIT_DELAYED_WORK(&psrv->power_off_work, vcodec_power_off_work);
 
+	dev_pm_domain_attach(dev, true);
+
 	vcodec_service_power_on(psrv);
 
 	mdelay(1);
@@ -907,6 +911,7 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	return 0;
 err:
 	vcodec_service_power_off(psrv);
+	dev_pm_domain_attach(dev, false);
 	return -EPROBE_DEFER;
 }
 
@@ -923,6 +928,7 @@ void vcodec_hw_remove(struct platform_device *pdev)
 #endif
 
 	vcodec_service_power_off(psrv);
+	dev_pm_domain_detach(psrv->dev, false);
 	g_vpu_service = NULL;
 }
 

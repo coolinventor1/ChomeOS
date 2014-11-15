@@ -22,6 +22,30 @@
       "revId": "26d640f13b0688f23a521ffdfc427010da9d2e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac5277a_9ce529ef",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-15T02:40:40Z",
+      "side": 0,
+      "message": "No, it\u0027s caused by someone not running kernelconfig after disabling DEBUG_LL, it\u0027s expected and normal.",
+      "parentUuid": "baba33ec_3824e94c",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "26d640f13b0688f23a521ffdfc427010da9d2e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

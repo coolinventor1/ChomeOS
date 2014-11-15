@@ -53,6 +53,7 @@ struct rockchip_pmu {
 	struct regmap *regmap;
 	const struct rockchip_pmu_info *info;
 	struct mutex mutex; /* mutex lock for pmu */
+	spinlock_t spin_lock;
 	struct genpd_onecell_data genpd_data;
 	struct generic_pm_domain *domains[];
 };
@@ -131,8 +132,10 @@ static void rockchip_do_pmu_set_power_domain(struct rockchip_pm_domain *pd,
 static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 {
 	int i;
+	unsigned long flags;
 
-	mutex_lock(&pd->pmu->mutex);
+	/*mutex_lock(&pd->pmu->mutex);*/
+	spin_lock_irqsave(&pd->pmu->spin_lock, flags);
 
 	if (rockchip_pmu_domain_is_on(pd) != power_on) {
 		for (i = 0; i < pd->num_clks; i++)
@@ -158,7 +161,9 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 			clk_disable(pd->clks[i]);
 	}
 
-	mutex_unlock(&pd->pmu->mutex);
+	/*mutex_unlock(&pd->pmu->mutex);*/
+	spin_unlock_irqrestore(&pd->pmu->spin_lock, flags);
+
 	return 0;
 }
 

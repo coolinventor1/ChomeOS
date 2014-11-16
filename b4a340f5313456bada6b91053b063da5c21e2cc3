@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9abf2fde_2031500b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-16T07:22:06Z",
+      "side": 1,
+      "message": "The GPU should have idled before changing the state from on to off though. Does the GPU need access to memory after it idled but before it has powered down?",
+      "parentUuid": "9af48fd2_0f1a058d",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Are we able to idle the gpu then turn off the power domain? If the gpu doesn\u0027t need to access memory when its power domain is being turned off, this should be fairly simple. We can idle the gpu with irqs disabled then proceed to turn off the gpu. When we idle/deidle everything, we can just make sure to ignore anything that was already idle. We only seem to partially do this right now in this file.",
       "parentUuid": "7ad99b6e_0e1a0b8d",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_c07294d4",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-16T07:22:06Z",
+      "side": 1,
+      "message": "This seems to be what is done right now.",
+      "parentUuid": "fa974b5c_8596e450",
       "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

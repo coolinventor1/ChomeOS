@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9af48fd2_8fa035ae",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-16T08:34:32Z",
+      "side": 1,
+      "message": "Is the problem that there could already be an on-\u003eoff transition in progress for some of these power domains?  So, some of the power domains that appear \"on\" here actually turn off while we are waiting for them to \"de-idle\" on line 591?",
+      "range": {
+        "startLine": 570,
+        "startChar": 1,
+        "endLine": 570,
+        "endChar": 50
+      },
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baba33ec_7b96db53",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9
@@ -48,6 +71,24 @@
       "writtenOn": "2014-11-16T07:22:06Z",
       "side": 1,
       "message": "The GPU should have idled before changing the state from on to off though. Does the GPU need access to memory after it idled but before it has powered down?",
+      "parentUuid": "9af48fd2_0f1a058d",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_adf77d9b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-16T08:34:32Z",
+      "side": 1,
+      "message": "* Is it really this loop that is hanging?  Or is it line 590 (pd de-idle loop)?\n\n * Is this SRAM code executing in a special single-cpu hard irq context?  So all other tasks/cpus are now frozen?\n\n * Is the theory that it is sometimes racing with rockchip_pd_power() which has started powering on/off a domain that we were trying to idle/de-idle?\n\n\nIf the above are true, then it should be possible to make this work without needing any spin locks.  We just need to:\n\n  (a) In idle_port(), no need to read PMU_PWRDN_ST.  Just unconditionally idle niu for all domains; if a domain is idle already, this is a no-op.  If an idle request is in progress, then our request will just finish faster.  Whenever a power transition is in progress, we are guaranteed that the niu will already be idle. ** if a de-idle request is in progress, I don\u0027t know what will happen, but hopefully our new idle request will just cancel the on-going de-idle request.\n\n  idle_req \u003d IDLE_REQ_DMA_CFG | IDLE_REQ_PERI_CFG | \\\n        IDLE_REQ_VIDEO_CFG | IDLE_REQ_GPU_CFG | \\\n        IDLE_REQ_HEVC_CFG | IDLE_REQ_VIO_CFG;\n  while (!(__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 idle_req))\n    continue;\n\n  \n (b) In deidle_port(), read PMU_PWRDN_ST while waiting for our de-idle request to complete; if PMU_PWRDN_ST.PD_XXX_PWR_ST -\u003e 1, then stop waiting for the corresponding idle request to complete.\n\n  /*\n   * Wait for all powered-on nocs to de-idle.\n   * If a noc powers off while we wait, stop trying to\n   * de-idle its noc.\n   */ \n  do {\n    pwrdn_st \u003d __raw_readl(p_pmu_reg + PMU_PWRDN_ST);\n\n    idle_req \u003d IDLE_REQ_DMA_CFG;\n    if ((pwrdn_st \u0026 PD_PERI_PWR_ST) \u003d\u003d 0)\n      idle_req |\u003d IDLE_REQ_PERI_CFG;\n    if ((pwrdn_st \u0026 PD_VIDEO_PWR_ST) \u003d\u003d 0)\n      idle_req |\u003d IDLE_REQ_VIDEO_CFG;\n    if ((pwrdn_st \u0026 PD_GPU_PWR_ST) \u003d\u003d 0)\n      idle_req |\u003d IDLE_REQ_GPU_CFG;\n    if ((pwrdn_st \u0026 PD_HEVC_PWR_ST) \u003d\u003d 0)\n      idle_req |\u003d IDLE_REQ_HEVC_CFG;\n    if ((pwrdn_st \u0026 PD_VIO_PWR_ST) \u003d\u003d 0)\n      idle_req |\u003d IDLE_REQ_VIO_CFG;\n    dmc_io_and(~idle_req, p_pmu_reg + PMU_IDLE_REQ);\n  while (__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 idle_req);",
       "parentUuid": "9af48fd2_0f1a058d",
       "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

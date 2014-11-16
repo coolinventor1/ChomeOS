@@ -45,6 +45,24 @@
       "revId": "ccd19e82b129d66beb058c1effb43ec46397cbcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac5277a_df95d3a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002059
+      },
+      "writtenOn": "2014-11-16T17:45:27Z",
+      "side": 1,
+      "message": "It was tested in a previous CL. They just forgot to update pinctrl.",
+      "parentUuid": "da9c4786_07abfa1e",
+      "revId": "ccd19e82b129d66beb058c1effb43ec46397cbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

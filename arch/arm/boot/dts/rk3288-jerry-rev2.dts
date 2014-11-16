@@ -57,7 +57,7 @@
 &pinctrl {
 	buck-5v {
 		drv_5v: drv-5v {
-			rockchip,pins = <7 26 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <7 21 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

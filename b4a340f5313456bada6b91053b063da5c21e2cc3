@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "baa153bc_c0f73e9b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-17T09:20:14Z",
+      "side": 1,
+      "message": "Thanks,you are right,we can make this work without needing any spin locks.But in the above do-while loop,we need wait GPU power down finish(PMU_PWRDN_ST.pd_gpu_pwr_st-\u003e0). \n\nAs you know,in this SRAM code executing in a specical single-cpu and all other irqs/tasks/cpus are frozen,I think we need complete and return it as quickly as possible.\n\nCan I do it like this before we have better way to instead of it.\n\n(a)we get g_idle_req as global variable to save which port need to do idle operation\n\nu32 g_idle_req;\n\nstatic void idle_port(void)\n{\n\n(b)In idle_port(),read PMU_PWRDN_ST and PMU_IDLE_ST.If PMU_PWRDN_ST.pd_xxx_pwr_st\u003d0 and PMU_IDLE_ST.IDLE_xxx\u003d0,we set bit to g_idle_req to do idle operation.\n\tpwrdn_st \u003d __raw_readl(p_pmu_reg + PMU_PWRDN_ST);\n\tidle_st \u003d __raw_readl(p_pmu_reg + PMU_IDLE_ST);\n\tg_idle_req \u003d IDLE_REQ_DMA_CFG;\n\n\tif (((pwrdn_st \u0026 PD_PERI_PWR_ST) \u003d\u003d 0) \u0026\u0026\n\t    ((idle_st \u0026 IDLE_PERI_ST) \u003d\u003d 0))\n\t\tg_idle_req |\u003d IDLE_REQ_PERI_CFG;\n\n\tif (((pwrdn_st \u0026 PD_VIDEO_PWR_ST) \u003d\u003d 0) \u0026\u0026\n\t    ((idle_st \u0026 IDLE_VIDEO_ST) \u003d\u003d 0))\n\t\tg_idle_req |\u003d IDLE_REQ_VIDEO_CFG;\n\n\tif (((pwrdn_st \u0026 PD_GPU_PWR_ST) \u003d\u003d 0) \u0026\u0026\n\t    ((idle_st \u0026 IDLE_GPU_ST) \u003d\u003d 0))\n\t\tg_idle_req |\u003d IDLE_REQ_GPU_CFG;\n\n\tif (((pwrdn_st \u0026 PD_HEVC_PWR_ST) \u003d\u003d 0) \u0026\u0026\n\t    ((idle_st \u0026 IDLE_HEVC_ST) \u003d\u003d 0))\n\t\tg_idle_req |\u003d IDLE_REQ_HEVC_CFG;\n\n\tif (((pwrdn_st \u0026 PD_VIO_PWR_ST) \u003d\u003d 0) \u0026\u0026\n\t    ((idle_st \u0026 IDLE_VIO_ST) \u003d\u003d 0))\n\t\tg_idle_req |\u003d IDLE_REQ_VIO_CFG;\n\n\tdmc_io_or(g_idle_req, p_pmu_reg + PMU_IDLE_REQ);\n\tdsb();\n\n\twhile ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 g_idle_req) !\u003d\n\t       g_idle_req)\n\t\t;\n\n(c)In deidle_port(),we ues g_idle_req  to do deidle operation.\n\tdmc_io_and(~g_idle_req, p_pmu_reg + PMU_IDLE_REQ);\n\tdsb();\n\twhile ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 g_idle_req) !\u003d 0)",
+      "parentUuid": "5ad69740_adf77d9b",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9

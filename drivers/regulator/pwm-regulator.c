@@ -105,6 +105,7 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 	struct property *prop;
 	struct regulator_dev *regulator;
 	struct regulator_config config = { };
+	struct regulator_init_data *init_data;
 	struct device_node *np = pdev->dev.of_node;
 	int length, ret;
 
@@ -149,10 +150,18 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	config.init_data = of_get_regulator_init_data(&pdev->dev, np);
-	if (!config.init_data)
+	init_data = of_get_regulator_init_data(&pdev->dev, np);
+	if (!init_data)
 		return -ENOMEM;
 
+	/*
+	 * No matter what they say in the device tree we have no way to disable
+	 * so force this device to always on.
+	 */
+	init_data->constraints.valid_ops_mask &= ~REGULATOR_CHANGE_STATUS;
+	init_data->constraints.always_on = true;
+
+	config.init_data = init_data;
 	config.of_node = np;
 	config.dev = &pdev->dev;
 	config.driver_data = drvdata;

@@ -91,25 +91,21 @@ void s5p_mfc_release_priv_buf(struct device *dev, struct s5p_mfc_priv_buf *b)
 static inline int s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
 {
 	unsigned long flags;
+	u64 work_bits;
 	int new_ctx;
-	int cnt;
 
 	spin_lock_irqsave(&dev->condlock, flags);
-	mfc_debug(2, "Previos context: %d (bits %08lx)\n", dev->curr_ctx,
-							dev->ctx_work_bits);
-	new_ctx = (dev->curr_ctx + 1) % MFC_NUM_CONTEXTS;
-	cnt = 0;
-	while (!test_bit(new_ctx, &dev->ctx_work_bits)) {
-		new_ctx = (new_ctx + 1) % MFC_NUM_CONTEXTS;
-		cnt++;
-		if (cnt > MFC_NUM_CONTEXTS) {
-			/* No contexts to run */
-			spin_unlock_irqrestore(&dev->condlock, flags);
-			return -EAGAIN;
-		}
-	}
+	work_bits = dev->ctx_work_bits;
 	spin_unlock_irqrestore(&dev->condlock, flags);
-	return new_ctx;
+	mfc_debug(2, "Previos context: %d (bits %08lx)\n",
+		dev->curr_ctx, (unsigned long)work_bits);
+	if (work_bits == 0)
+		return -EAGAIN;
+
+	// Move the current working bit to MSB and find the last set bit.
+	work_bits = ror64(work_bits, dev->curr_ctx + 1);
+	new_ctx = fls64(work_bits) + dev->curr_ctx;
+	return new_ctx >= 64 ? new_ctx - 64 : new_ctx;
 }
 
 /* Try running an operation on hardware */

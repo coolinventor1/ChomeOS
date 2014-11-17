@@ -21,7 +21,7 @@
 
 void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
 				void *dst, size_t dst_size,
-				struct v4l2_priv_ctrl_rk3288_dst_hdr *header)
+				const u8 *header)
 {
 	/* TODO */
 }

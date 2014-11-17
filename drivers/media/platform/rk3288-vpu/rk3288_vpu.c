@@ -73,6 +73,25 @@ static int rk3288_vpu_open(struct file *filp)
 	INIT_LIST_HEAD(&ctx->dst_queue);
 	ctx->src_queue_cnt = 0;
 	ctx->dst_queue_cnt = 0;
+	ctx->run.data.cpu_parameters = ctx->reg_params;
+
+	ctx->priv_src = dma_alloc_coherent(&dev->plat_dev->dev,
+						RK3288_HW_PARAMS_SIZE,
+						&ctx->run.data.priv_src_buf,
+						GFP_KERNEL);
+	if (!ctx->priv_src) {
+		vpu_err("Failed to allocate private source buffer.\n");
+		goto err_priv_src;
+	}
+
+	ctx->priv_dst = dma_alloc_coherent(&dev->plat_dev->dev,
+						RK3288_RET_PARAMS_SIZE,
+						&ctx->run.data.priv_dst_buf,
+						GFP_KERNEL);
+	if (!ctx->priv_dst) {
+		vpu_err("Failed to allocate private destination buffer.\n");
+		goto err_priv_dst;
+	}
 
 	if (vdev == dev->vfd_enc) {
 		/* only for encoder */
@@ -140,6 +159,12 @@ err_queue_init:
 err_bad_node:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
+	dma_free_coherent(&dev->plat_dev->dev, RK3288_RET_PARAMS_SIZE,
+				ctx->priv_dst, ctx->run.data.priv_dst_buf);
+err_priv_dst:
+	dma_free_coherent(&dev->plat_dev->dev, RK3288_HW_PARAMS_SIZE,
+				ctx->priv_src, ctx->run.data.priv_src_buf);
+err_priv_src:
 	kfree(ctx);
 err_alloc:
 	mutex_unlock(&dev->vpu_mutex);
@@ -164,6 +189,11 @@ static int rk3288_vpu_release(struct file *filp)
 
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
+
+	dma_free_coherent(&dev->plat_dev->dev, RK3288_RET_PARAMS_SIZE,
+				ctx->priv_dst, ctx->run.data.priv_dst_buf);
+	dma_free_coherent(&dev->plat_dev->dev, RK3288_HW_PARAMS_SIZE,
+				ctx->priv_src, ctx->run.data.priv_src_buf);
 
 	kfree(ctx);
 

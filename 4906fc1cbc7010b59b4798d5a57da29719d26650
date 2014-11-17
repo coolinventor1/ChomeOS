@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a47dbec_c113a44a",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-17T22:32:55Z",
+      "side": 1,
+      "message": "Do you need to check if idx_to_sensor_num() returned reasonable data?",
+      "revId": "4906fc1cbc7010b59b4798d5a57da29719d26650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -127,7 +127,6 @@ struct rk3288_vpu_ctx;
 struct rk3288_vpu_run {
 	struct rk3288_vpu_run_data data;
 
-	struct rk3288_vpu_ctx *ctx;
 	struct vb2_buffer *src_buf;
 	struct vb2_buffer *dst_buf;
 

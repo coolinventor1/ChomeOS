@@ -1064,7 +1064,25 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
 				   struct rk3288_vpu_ctx *ctx,
 				   struct rk3288_vpu_run *run)
 {
-	/* TODO: Fill in run. */
+	struct vb2_buffer *src, *dst;
+
+	src = list_entry(ctx->src_queue.next, struct rk3288_vpu_buf, list);
+	dst = list_entry(ctx->dst_queue.next, struct rk3288_vpu_buf, list);
+
+	list_del(&src->list);
+	list_del(&dst->list);
+
+	--ctx->src_queue_cnt;
+	--ctx->dst_queue_cnt;
+
+	run->src_buf = src;
+	run->dst_buf = dst;
+
+	run->data.src_buf = vb2_plane_cookie(src, 0);
+	run->data.dst_buf = vb2_plane_cookie(dst, 0);
+
+	run->data.src_size = vb2_plane_size(src, 0);
+	run->data.dst_size = vb2_plane_size(dst, 0);
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
@@ -1133,7 +1151,7 @@ void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
 
 	clear_bit(VPU_RUNNING, &dev->state);
 
-	ctx = run->ctx;
+	ctx = container_of(run, struct rk3288_vpu_ctx, run);
 	__rk3288_vpu_try_context_locked(dev, ctx);
 
 	spin_unlock_irqrestore(&dev->irqlock, flags);

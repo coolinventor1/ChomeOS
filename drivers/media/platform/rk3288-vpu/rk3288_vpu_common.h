@@ -43,6 +43,11 @@
 #define VPU_MAX_CTRLS		70
 #define VPU_MAX_PLANES		3
 
+#define RK3288_HEADER_SIZE	128
+#define RK3288_REG_PARAMS_SIZE	656
+#define RK3288_HW_PARAMS_SIZE	5487
+#define RK3288_RET_PARAMS_SIZE	488
+
 /**
  * enum rk3288_mfc_queue_state - The state of buffer queue.
  */
@@ -95,7 +100,6 @@ struct rk3288_vpu_dev {
  * @dst_buf:		DMA address of destination data
  * @src_size:		Size of source buffer
  * @dst_size:		Size of destination buffer
- * @hdr_size:		Size of header
  * @cpu_parameters:	Parameters for hardware-part to program the registers
  */
 struct rk3288_vpu_run_data {
@@ -108,23 +112,7 @@ struct rk3288_vpu_run_data {
 	size_t src_size;
 	size_t dst_size;
 
-	size_t hdr_size;
-
-	u32 *cpu_parameters;
-};
-
-enum rk3288_dst_header_type {
-	RK3288_KEYFRAME_HDR,
-	RK3288_PFRAME_HDR,
-};
-
-struct v4l2_priv_ctrl_rk3288_dst_hdr {
-	u32 type; /* enum rk3288_dst_header_type */
-	union {
-		struct rk3288_keyframe_hdr *keyfrm_hdr;
-		struct rk3288_pframe_hdr *pframe_hdr;
-		u8 reserved[255];
-	};
+	const u8 *cpu_parameters;
 };
 
 struct rk3288_vpu_ctx;
@@ -187,15 +175,10 @@ struct rk3288_vpu_ctx {
 	struct rk3288_vpu_run run;
 
 	/* Control values */
-	int slice_interface;
-	int loop_filter_mpeg4;
-	int display_delay;
-	int display_delay_enable;
-	int after_packed_pb;
-	int sei_fp_parse;
-
-	int pb_count;
-	int total_dpb_count;
+	u8 header[RK3288_HEADER_SIZE];
+	u8 reg_params[RK3288_REG_PARAMS_SIZE];
+	void *priv_src;
+	void *priv_dst;
 
 	struct v4l2_ctrl *ctrls[VPU_MAX_CTRLS];
 	struct v4l2_ctrl_handler ctrl_handler;
@@ -221,26 +204,29 @@ struct rk3288_vpu_fmt {
 };
 
 /**
- * struct mfc_control -	structure used to store information about MFC controls
- *			it is used to initialize the control framework.
+ * struct rk3288_vpu_control -	structure used to store information about
+ *				 controls. It is used to initialize the
+ *				 control framework.
  */
 struct rk3288_vpu_control {
-	__u32 id;
+	u32 id;
 	enum v4l2_ctrl_type type;
-	__u8 name[32];		/* Whatever */
-	__s32 minimum;		/* Note signedness */
-	__s32 maximum;
-	__s32 step;
-	__u32 menu_skip_mask;
-	__s32 default_value;
-	__u32 flags;
-	__u32 reserved[2];
-	__u8 is_volatile;
+	u8 name[32];		/* Whatever */
+	s32 minimum;		/* Note signedness */
+	s32 maximum;
+	s32 step;
+	u32 menu_skip_mask;
+	s32 default_value;
+	u32 flags;
+	u32 elem_size;
+	bool is_volatile:1;
+	bool is_read_only:1;
+	bool can_store:1;
 };
 
 void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
 				void *dst, size_t dst_size,
-				struct v4l2_priv_ctrl_rk3288_dst_hdr *header);
+				const u8 *header);
 
 void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
 		    struct rk3288_vpu_run_data *data);

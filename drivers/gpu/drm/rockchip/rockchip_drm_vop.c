@@ -40,7 +40,6 @@
 #include "rockchip_drm_fb.h"
 #include "rockchip_drm_vop.h"
 
-#define VOP_DEFAULT_FRAMERATE	60
 #define VOP_MAX_WIN_SUPPORT	5
 #define VOP_DEFAULT_PRIMARY	0
 #define VOP_DEFAULT_CURSOR	1

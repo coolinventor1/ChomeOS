@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baba33ec_fefd397f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-17T05:37:39Z",
+      "side": 1,
+      "message": "I\u0027m looking at how to integrate this into clk-rk3288.c\n\nI think it might be too much of an overhaul to move everything in there. Plus there\u0027s a lot of ddr controller specific things that would just complicate the cru node in the device tree. I think we can still register the clk through clk-rk3288.c, but a lot of the settings needed to actually change the ddr clk will not be loaded until we parse the dmc dts node.\n\nI think this would be acceptable to upstream versus creating the clk here.",
+      "revId": "3c59324325cff1a882bce56687618ab128907e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

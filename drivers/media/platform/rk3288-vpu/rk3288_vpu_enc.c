@@ -47,6 +47,11 @@
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
+#define V4L2_CID_PRIVATE_RK3288_HEADER		(V4L2_CID_PRIVATE_BASE + 0)
+#define V4L2_CID_PRIVATE_RK3288_REG_PARAMS	(V4L2_CID_PRIVATE_BASE + 1)
+#define V4L2_CID_PRIVATE_RK3288_HW_PARAMS	(V4L2_CID_PRIVATE_BASE + 2)
+#define V4L2_CID_PRIVATE_RK3288_RET_PARAMS	(V4L2_CID_PRIVATE_BASE + 3)
+
 static char *fmt2str(u32 fmt, char *str)
 {
 	char a = fmt & 0xFF;
@@ -218,6 +223,32 @@ static struct rk3288_vpu_control controls[] = {
 		.maximum = 1,
 		.step = 1,
 		.default_value = 0,
+	},
+	/* Private, per-frame controls. */
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_HEADER,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.elem_size = RK3288_HEADER_SIZE,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_REG_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.elem_size = RK3288_REG_PARAMS_SIZE,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_HW_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.elem_size = RK3288_HW_PARAMS_SIZE,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_RET_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.is_volatile = true,
+		.is_read_only = true,
+		.elem_size = RK3288_RET_PARAMS_SIZE,
 	},
 	/* follow ctrl can not be supported by rk vpu,
 	   just for pass the unit test */
@@ -788,6 +819,23 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		/* FIXME: Ignore these controls for now. */
 		break;
 
+	case V4L2_CID_PRIVATE_RK3288_HEADER:
+		memcpy(ctx->header, ctrl->ptr, sizeof(ctx->header));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_REG_PARAMS:
+		memcpy(ctx->reg_params, ctrl->ptr,
+			sizeof(ctx->reg_params));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:
+		memcpy(ctx->priv_src, ctrl->ptr, sizeof(ctx->priv_src));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
+		memcpy(ctrl->ptr, ctx->priv_dst, sizeof(ctx->priv_dst));
+		break;
+
 	default:
 		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
 			 ctrl->id, ctrl->val);
@@ -931,6 +979,23 @@ static int vidioc_s_ext_ctrls(struct file *file, void *priv,
 		case V4L2_CID_MPEG_VIDEO_B_FRAMES:
 		case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
 			/* FIXME: Ignore these controls for now. */
+			break;
+
+		case V4L2_CID_PRIVATE_RK3288_HEADER:
+			memcpy(ctx->header, ctrl->ptr, sizeof(ctx->header));
+			break;
+
+		case V4L2_CID_PRIVATE_RK3288_REG_PARAMS:
+			memcpy(ctx->reg_params, ctrl->ptr,
+				sizeof(ctx->reg_params));
+			break;
+
+		case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:
+			memcpy(ctx->priv_src, ctrl->ptr, sizeof(ctx->priv_src));
+			break;
+
+		case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
+			memcpy(ctrl->ptr, ctx->priv_dst, sizeof(ctx->priv_dst));
 			break;
 
 		default:
@@ -1251,6 +1316,7 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 {
 	struct vb2_queue *vq = vb->vb2_queue;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
+	void *dst;
 	int ret;
 	int i;
 
@@ -1271,6 +1337,15 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 			vpu_err("plane size is too small for capture\n");
 			ret = -EINVAL;
 		}
+
+		v4l2_ctrl_apply_store(ctx->ctrl_handler,
+					vb->v4l2_buf.config_store);
+
+		rk3288_vpu_prepare_destination(ctx->dev,
+						vb2_plane_vaddr(vb, 0),
+						vb2_plane_size(vb, 0),
+						ctx->header);
+
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
@@ -1482,6 +1557,7 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 			cfg.def = controls[i].default_value;
 			cfg.name = controls[i].name;
 			cfg.type = controls[i].type;
+			cfg.elem_size = controls[i].elem_size;
 			cfg.flags = 0;
 
 			if (cfg.type == V4L2_CTRL_TYPE_MENU) {
@@ -1525,6 +1601,10 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 
 		if (controls[i].is_volatile && ctx->ctrls[i])
 			ctx->ctrls[i]->flags |= V4L2_CTRL_FLAG_VOLATILE;
+		if (controls[i].is_read_only && ctx->ctrls[i])
+			ctx->ctrls[i]->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+		if (controls[i].can_store && ctx->ctrls[i])
+			ctx->ctrls[i]->flags |= V4L2_CTRL_FLAG_CAN_STORE;
 	}
 
 	v4l2_ctrl_handler_setup(&ctx->ctrl_handler);

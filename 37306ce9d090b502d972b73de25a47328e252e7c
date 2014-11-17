@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a47dbec_e4a02e8a",
+        "filename": "sound/soc/qcom/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-17T23:45:12Z",
+      "side": 1,
+      "message": "drop line 30",
+      "revId": "37306ce9d090b502d972b73de25a47328e252e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba16b3da_f85d31c2",
+        "filename": "sound/soc/qcom/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-17T23:45:12Z",
+      "side": 1,
+      "message": "s/their boards/IPQ806x and similar SoCs.",
+      "revId": "37306ce9d090b502d972b73de25a47328e252e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba16b3da_b867b994",
+        "filename": "sound/soc/qcom/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-17T23:45:12Z",
+      "side": 1,
+      "message": "drop line 45",
+      "revId": "37306ce9d090b502d972b73de25a47328e252e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

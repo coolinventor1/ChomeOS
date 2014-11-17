@@ -31,8 +31,6 @@
 #define FUSE_SOC_SPEEDO_1	0x38
 #define FUSE_SOC_SPEEDO_2	0x3c
 #define FUSE_CPU_IDDQ		0x18
-#define FUSE_SOC_IDDQ		0x40
-#define FUSE_GPU_IDDQ		0x128
 #define FUSE_FT_REV		0x28
 
 enum {
@@ -95,7 +93,6 @@ static void __init rev_sku_to_speedo_ids(struct tegra_sku_info *sku_info,
 void __init tegra132_init_speedo_data(struct tegra_sku_info *sku_info)
 {
 	int i, threshold, soc_speedo_0_value;
-	int cpu_iddq_value, gpu_iddq_value, soc_iddq_value;
 
 	BUILD_BUG_ON(ARRAY_SIZE(cpu_process_speedos) !=
 			THRESHOLD_INDEX_COUNT);
@@ -111,10 +108,6 @@ void __init tegra132_init_speedo_data(struct tegra_sku_info *sku_info)
 
 	soc_speedo_0_value = tegra30_fuse_readl(FUSE_SOC_SPEEDO_0);
 
-	cpu_iddq_value = tegra30_fuse_readl(FUSE_CPU_IDDQ);
-	soc_iddq_value = tegra30_fuse_readl(FUSE_SOC_IDDQ);
-	gpu_iddq_value = tegra30_fuse_readl(FUSE_GPU_IDDQ);
-
 	if (sku_info->cpu_speedo_value == 0 ||
 		sku_info->gpu_speedo_value == 0) {
 		pr_warn("Tegra Warning: Speedo value not fused.\n");
@@ -124,7 +117,7 @@ void __init tegra132_init_speedo_data(struct tegra_sku_info *sku_info)
 
 	rev_sku_to_speedo_ids(sku_info, &threshold);
 
-	sku_info->cpu_iddq_value = tegra30_fuse_readl(FUSE_CPU_IDDQ);
+	sku_info->cpu_iddq_value = tegra30_fuse_readl(FUSE_CPU_IDDQ) << 1;
 
 	for (i = 0; i < PROCESS_CORNERS; i++)
 		if (sku_info->gpu_speedo_value <

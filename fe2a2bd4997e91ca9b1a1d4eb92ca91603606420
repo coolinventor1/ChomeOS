@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fae58b1c_553d3eb0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-11-17T05:55:02Z",
+      "side": 1,
+      "message": "I think there is another method to do like this:\nhttps://chromium-review.googlesource.com/#/c/229516/\n\nwe can call drm_vblank_off() to disable irq, and call drm_vblank_on() at power on to restore the vblank ref_count.\n\nalso, we can do with enable_irq/disable_irq.",
+      "range": {
+        "startLine": 464,
+        "startChar": 1,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "fe2a2bd4997e91ca9b1a1d4eb92ca91603606420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa2f4bb3_451ffc83",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1

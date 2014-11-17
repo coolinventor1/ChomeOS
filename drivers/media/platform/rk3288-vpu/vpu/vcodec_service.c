@@ -344,8 +344,8 @@ static void vcodec_service_power_off(struct vcodec_srv_inf *psrv)
 	pr_info("%s: power off...", dev_name(psrv->dev));
 
 	udelay(10);
-	clk_disable_unprepare(psrv->hclk_vcodec);
-	clk_disable_unprepare(psrv->aclk_vcodec);
+	//clk_disable_unprepare(psrv->hclk_vcodec);
+	//clk_disable_unprepare(psrv->aclk_vcodec);
 
 	pr_info("done\n");
 }

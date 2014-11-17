@@ -16,6 +16,24 @@
       "revId": "4906fc1cbc7010b59b4798d5a57da29719d26650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a44d7e8_80b8384b",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-17T22:59:07Z",
+      "side": 1,
+      "message": "As of today, the angle is not available via a MOTIONSENSE_CMD_DUMP command. Let me add a check to set data to 0.",
+      "parentUuid": "7a47dbec_c113a44a",
+      "revId": "4906fc1cbc7010b59b4798d5a57da29719d26650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

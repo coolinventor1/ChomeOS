@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ace43a4_b7c6c224",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-11-17T06:39:01Z",
+      "side": 1,
+      "message": "I think we can do at another way:\nuse a list to handle vsync work.\nstruct rockchip_plane {\n    ...\n    struct list_head head;\n}\nstruct vop {\n    ...\n    struct list_head vsync_handle_list;\n}\n\nupdate_plane or disable_plane:\n    list_add_tail(\u0026rockchip_plane-\u003ehead, \u0026vop-\u003evsync_handle_list);\n\nvop_vsync_worker():\n    list_for_each...(rockchip_plane, \u0026vop-\u003evsync_handle_list, head) {\n     ...\n     so vop_win-\u003evop is no needed.\n     and vsync work will be faster, only handle the pending win.\n}\n     \nvop_isr():\n\tif (vop-\u003evsync_work_pending)\n\t\tqueue_work(vop-\u003evsync_wq, \u0026vop-\u003evsync_work);\n----\u003e\n     if (!list_empty(..))\n             queue_work(vop-\u003evsync_wq, \u0026vop-\u003evsync_work);\n     and vsync_work_pending is not needed.",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 13
+      },
+      "revId": "cc57af24051925a7659d6000f61ace85bb023376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -44,6 +44,8 @@ struct sym_term {
 };
 
 struct dw_hdmi_plat_data {
+	enum drm_mode_status (*mode_valid)(struct drm_connector *connector,
+			      struct drm_display_mode *mode);
 	const struct mpll_config *mpll_cfg;
 	const struct curr_ctrl *cur_ctr;
 	const struct sym_term *sym_term;

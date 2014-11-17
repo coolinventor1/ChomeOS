@@ -114,6 +114,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_af72d5d2",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-17T09:49:53Z",
+      "side": 1,
+      "message": "First of all, g_idle_req doesn\u0027t need to be global.  Both idle_port and deidle_port are called just once by dmc_set_rate_in_sram(), so just declare a local in dmc_set_rate_in_sram(), and pass it to both functions.\n\nHowever, if I understand the problem correctly, though, g_idle_req doesn\u0027t help.  You are just trading one race condition for another (albeit shorter) one.\n\nidle_st   __,__|-----\n            | A\nidle_req  --+ |\n              |\nidle_port ----+\n\nConsider the case where another thread had just issued an idle_req().  Then we interrupt it before idle_st changes from 0 -\u003e 1.  Our idle_port() will read idle_st \u003d 0.\n\nSo, we will decide we need to do an idle.  We save that\ndecision, and then in deidle(), we undo our idle request:\n\nidle_st    --,--|__________\n             |        A \ndeidle_req --+        |\n                      |\noriginal_idle_req  ---+  \u003c- hangs waiting for idle_st \u003d\u003e 1\n\nEventually we return to the original idle_req that we interrupted.  This request will hang forever, since we have already de-idled the idle request that it was waiting for.\n\n\n\nI think we want to do what I suggested.  Poll the PWRDN in the waiting-for-deidle loop.  This is to ensure that EITHER (a) the niu is deidled OR (b) the power domain is off.\n\nPerhaps this is too painful because power transitions take too long, and we do not want to wait for them in special \u00271-cpu all no-irq\u0027 mode.  Then perhaps our only choice is to make the two operations (pwr down power down and ddr freq adjust) mutually exclusive (which is what Derek is proposing) - but make sure we wait for exclusive access before entering the \u00271-cpu all no-irq\u0027 mode!",
+      "parentUuid": "baa153bc_c0f73e9b",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9

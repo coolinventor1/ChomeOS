@@ -132,6 +132,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_56f54a5f",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-17T10:10:42Z",
+      "side": 1,
+      "message": "jeffy, actually your idea might work if we saved the initial \"idle_req\", not the \"idle_st\"!\n\n u32 idle_port()\n {\n   u32 deidle_req \u003d _raw_readl(p_pmu_reg + PMU_IDLE_REQ);\n   u32 idle_req \u003d IDLE_REQ_DMA_CFG | IDLE_REQ_PERI_CFG | \\\n        IDLE_REQ_VIDEO_CFG | IDLE_REQ_GPU_CFG | \\\n        IDLE_REQ_HEVC_CFG | IDLE_REQ_VIO_CFG;\n   dmc_io_or(idle_req, p_pmu_reg + PMU_IDLE_REQ);\n   dsb();\n   while (!(__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 idle_req))\n     continue;\n   return deidle_req;\n }\n\n /* restore any niu that were not idel */\n void deidle_port(u32 deidle_req)\n {\n   dmc_io_and(~deidle_req, p_pmu_reg + PMU_IDLE_REQ);\n   dsb();\n   while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) \u0026 g_idle_req) !\u003d 0)\n     continue;\n }\n￼\n dmc_set_rate_in_sram()\n {\n   u32 deidle_req;\n\n   ...\n   deidle_req \u003d idle_port();\n   // do fun stuff\n   deidle_port(deidle_req);\n   ...\n }",
+      "parentUuid": "3ae3a320_af72d5d2",
+      "revId": "b4a340f5313456bada6b91053b063da5c21e2cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_3a4e1d04",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 9

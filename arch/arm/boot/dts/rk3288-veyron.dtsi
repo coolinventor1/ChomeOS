@@ -200,6 +200,14 @@
 		vin-supply = <&vccsys>;
 	};
 
+	hdmi_regulator: hdmi-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "hdmi_regulator";
+		regulator-always-on;
+		regulator-boot-on;
+		vin-supply = <&vcc_5v>;
+	};
+
 	/* This turns on vbus for host1 (dwc2) */
 	vcc5_host1: vcc5-host1-regulator {
 		compatible = "regulator-fixed";

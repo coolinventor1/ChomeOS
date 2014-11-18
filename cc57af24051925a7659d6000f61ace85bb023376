@@ -22,6 +22,30 @@
       "revId": "cc57af24051925a7659d6000f61ace85bb023376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4edf0c_de9141df",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-18T15:39:51Z",
+      "side": 1,
+      "message": "The problem with queueing vop_win onto a unified vsync_handle_list, is I would like to allow tracking multiple state changes per window.  Thus, I really want per-window lists.  This allows us to handle some common scenarios, like a mode_set immediately followed by a page flip - or a disable_plane right after a page_flip.  Using the per-window pending state list, we can handle these combinations in a single vsync instead of two.",
+      "parentUuid": "3ace43a4_b7c6c224",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 13
+      },
+      "revId": "cc57af24051925a7659d6000f61ace85bb023376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

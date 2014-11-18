@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "fa1cabfc_9ac66d25",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-18T04:47:29Z",
+      "side": 1,
+      "message": "Ok, I see no real loss from removing the hardirq handler.\n  * the vblank time will be slightly less accurate\n  * iommu faults will be handled in thread instead of hardirq\n  * every irq requires scheduling the thread, not just when we have work to do.\n\nThe advantages of going thread-only are:\n  * less complexity\n  * can use mutex instead of spin_locks+disabling_irq for data/regs shared by irq \u0026 task context\n\nThe only concern was whether disable_irq() could still be used to ensure both hardirq and irq_thread have completed.  We checked, and in both chromeos-3.14 and v3.18-rc3, irq_diable does in fact call synchronize_irq().",
+      "parentUuid": "9a0d6fbe_e72b6274",
+      "revId": "427dfd484e027d5acd063f9e8800addbef112a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1a7bb5_497725fc",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1

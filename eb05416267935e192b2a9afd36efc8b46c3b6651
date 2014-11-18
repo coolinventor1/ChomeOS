@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_cc3acf6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_8d44c175",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad69740_2d34adfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-15T14:01:40Z",
       "side": 1,
       "message": "This does not explain the issue nor how this patch improves things.",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_cf5d1dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "You\u0027re right. Just update it and explain it in more details.",
+      "parentUuid": "5ad69740_2d34adfa",
       "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_13ffd4c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "mmm.... I just removed the comment. I just wanted to be clear that this patch won\u0027t fix the whole issue. But it seems make the reader more confused.",
+      "parentUuid": "5ad69740_4d37f901",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad69740_6d3ab5ed",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-15T14:01:40Z",
       "side": 1,
       "message": "Sign-off",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_f31e8886",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_6d3ab5ed",
       "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_ec58ebd4",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad99b6e_cef883e0",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_4f05ad35",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-15T14:01:40Z",
       "side": 1,
       "message": "What if we are in GOT_INST, but haven\u0027t queued any inputs that would give us format yet?",
+      "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_0c745739",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:10Z",
+      "side": 1,
+      "message": "This is how we handled it for the beginning of the video. In v4l2_vda, it will make sure queuing some buffer before querying the format. We also have this discussed with Nvidia, I think that\u0027s why they use res change event to indicate the format is ready for reading.\n\nI think you\u0027re right, if we call g_fmt just in this timing (due to res change) then we could be blocked.\n\nI changed it to do the wait only for the beginning of the video, so that we still return the previous format/control in this state.",
+      "parentUuid": "9af48fd2_4f05ad35",
       "revId": "eb05416267935e192b2a9afd36efc8b46c3b6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

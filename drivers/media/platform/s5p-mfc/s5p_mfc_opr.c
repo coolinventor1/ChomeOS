@@ -88,23 +88,12 @@ void s5p_mfc_release_priv_buf(struct device *dev, struct s5p_mfc_priv_buf *b)
 	memset(b, 0, sizeof(*b));
 }
 
-static inline int s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
+static inline int s5p_mfc_get_new_ctx(u64 work_bits, int curr_ctx)
 {
-	unsigned long flags;
-	u64 work_bits;
 	int new_ctx;
 
-	spin_lock_irqsave(&dev->condlock, flags);
-	work_bits = dev->ctx_work_bits;
-	spin_unlock_irqrestore(&dev->condlock, flags);
-	mfc_debug(2, "Previos context: %d (bits %08lx)\n",
-		dev->curr_ctx, (unsigned long)work_bits);
-	if (work_bits == 0)
-		return -EAGAIN;
-
-	// Move the current working bit to MSB and find the last set bit.
-	work_bits = ror64(work_bits, dev->curr_ctx + 1);
-	new_ctx = fls64(work_bits) + dev->curr_ctx;
+	work_bits = ror64(work_bits, curr_ctx + 1);
+	new_ctx = fls64(work_bits) + curr_ctx;
 	return new_ctx >= 64 ? new_ctx - 64 : new_ctx;
 }
 
@@ -112,60 +101,71 @@ static inline int s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
 static void s5p_mfc_try_run(struct s5p_mfc_dev *dev)
 {
 	struct s5p_mfc_ctx *ctx;
-	int new_ctx;
+	unsigned long flags;
+	u64 work_bits;
 
 	mfc_debug(1, "Try run dev: %p\n", dev);
 
-	if (test_bit(0, &dev->enter_suspend)) {
-		mfc_debug(1, "Entering suspend so do not schedule any jobs\n");
-		if (test_and_clear_bit(0, &dev->clk_flag))
-			s5p_mfc_clock_off(dev);
-		return;
+	for (;;) {
+		spin_lock_irqsave(&dev->condlock, flags);
+		work_bits = dev->ctx_work_bits;
+		spin_unlock_irqrestore(&dev->condlock, flags);
+
+		/* Others may request the the work_bit and call try_run, it
+		 * will fail if someone already take the hw_lock. To ensure no
+		 * request is missed, the hw_lock's owner is responsible to
+		 * check the condition again after release the hw_lock. */
+		if (work_bits == 0) {
+			mfc_debug(1, "No ctx is scheduled to be run.\n");
+			break;
+		}
+
+		if (test_bit(0, &dev->enter_suspend)) {
+			mfc_debug(1, "Entering suspend so do not "
+				     "schedule any jobs\n");
+			break;
+		}
+
+		/* Check whether hardware is not running */
+		if (s5p_mfc_hw_trylock(dev)) {
+			/* This is perfectly ok, the scheduled ctx should
+			 * wait */
+			mfc_debug(1, "Couldn't lock HW.\n");
+			return;
+		}
+
+		if (test_and_set_bit(0, &dev->clk_flag) == 0)
+			s5p_mfc_clock_on(dev);
+
+		/* Choose the context to run */
+		mfc_debug(2, "Previos context: %d (bits %08lx)\n",
+			dev->curr_ctx, (unsigned long) work_bits);
+		dev->curr_ctx = s5p_mfc_get_new_ctx(work_bits, dev->curr_ctx);
+
+		mfc_debug(1, "New context: %d\n", dev->curr_ctx);
+		ctx = dev->ctx[dev->curr_ctx];
+		mfc_debug(1, "Seting new context to %p\n", ctx);
+		/* Got context to run in ctx */
+		mfc_debug(1, "ctx->dst_queue_cnt=%d ctx->dpb_count=%d "
+			"ctx->src_queue_cnt=%d\n",
+			ctx->dst_queue_cnt, ctx->dpb_count, ctx->src_queue_cnt);
+		mfc_debug(1, "ctx->state=%d\n", ctx->state);
+
+		s5p_mfc_clean_ctx_int_flags(ctx);
+
+		if (!s5p_mfc_hw_call(dev->mfc_ops, try_run_internal, ctx))
+			return;
+
+		/* Command fail, clear the work bit and try next ctx. */
+		clear_work_bit_irqsave(ctx);
+		s5p_mfc_hw_unlock(dev);
 	}
 
-	/* Check whether hardware is not running */
-	if (s5p_mfc_hw_trylock(dev)) {
-		/* This is perfectly ok, the scheduled ctx should wait */
-		mfc_debug(1, "Couldn't lock HW.\n");
-		return;
-	}
-
-	/* Choose the context to run */
-	new_ctx = s5p_mfc_get_new_ctx(dev);
-	if (new_ctx < 0) {
-		/* No contexts to run */
+	/* If no one is using the hw, turn the clock off. */
+	if (!s5p_mfc_hw_trylock(dev)) {
 		if (test_and_clear_bit(0, &dev->clk_flag))
 			s5p_mfc_clock_off(dev);
 		s5p_mfc_hw_unlock(dev);
-		mfc_debug(1, "No ctx is scheduled to be run.\n");
-		return;
-	}
-
-	mfc_debug(1, "New context: %d\n", new_ctx);
-	ctx = dev->ctx[new_ctx];
-	mfc_debug(1, "Seting new context to %p\n", ctx);
-	/* Got context to run in ctx */
-	mfc_debug(1, "ctx->dst_queue_cnt=%d ctx->dpb_count=%d ctx->src_queue_cnt=%d\n",
-		ctx->dst_queue_cnt, ctx->dpb_count, ctx->src_queue_cnt);
-	mfc_debug(1, "ctx->state=%d\n", ctx->state);
-	/* Last frame has already been sent to MFC
-	 * Now obtaining frames from MFC buffer */
-
-	if (test_and_set_bit(0, &dev->clk_flag) == 0)
-		s5p_mfc_clock_on(dev);
-
-	s5p_mfc_clean_ctx_int_flags(ctx);
-
-	if (s5p_mfc_hw_call(dev->mfc_ops, try_run_internal, ctx)) {
-		/* Free hardware lock */
-		s5p_mfc_hw_unlock(dev);
-
-		/* This is in deed imporant, as no operation has been
-		 * scheduled, reduce the clock count as no one will
-		 * ever do this, because no interrupt related to this try_run
-		 * will ever come from hardware */
-		if (test_and_clear_bit(0, &dev->clk_flag))
-			s5p_mfc_clock_off(dev);
 	}
 }
 

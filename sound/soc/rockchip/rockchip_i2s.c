@@ -27,6 +27,7 @@ struct rk_i2s_dev {
 	struct device *dev;
 
 	struct clk *hclk;
+	struct clk *oclk;
 	struct clk *mclk;
 
 	struct snd_dmaengine_dai_dma_data capture_dma_data;
@@ -47,7 +48,7 @@ static int i2s_runtime_suspend(struct device *dev)
 {
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 
-	clk_disable_unprepare(i2s->mclk);
+	clk_disable_unprepare(i2s->oclk);
 
 	return 0;
 }
@@ -57,12 +58,11 @@ static int i2s_runtime_resume(struct device *dev)
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 	int ret;
 
-	ret = clk_prepare_enable(i2s->mclk);
+	ret = clk_prepare_enable(i2s->oclk);
 	if (ret) {
-		dev_err(i2s->dev, "clock enable failed %d\n", ret);
+		dev_err(i2s->dev, "clkout enable failed %d\n", ret);
 		return ret;
 	}
-
 	return 0;
 }
 
@@ -286,9 +286,9 @@ static int rockchip_i2s_set_sysclk(struct snd_soc_dai *cpu_dai, int clk_id,
 	struct rk_i2s_dev *i2s = to_info(cpu_dai);
 	int ret;
 
-	ret = clk_set_rate(i2s->mclk, freq);
+	ret = clk_set_rate(i2s->oclk, freq);
 	if (ret)
-		dev_err(i2s->dev, "Fail to set mclk %d\n", ret);
+		dev_err(i2s->dev, "Fail to set clkout %d\n", ret);
 
 	return ret;
 }
@@ -425,16 +425,31 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Can't retrieve i2s bus clock\n");
 		return PTR_ERR(i2s->hclk);
 	}
+
+	i2s->mclk = devm_clk_get(&pdev->dev, "i2s_clkm");
+	if (IS_ERR(i2s->mclk)) {
+		dev_err(&pdev->dev, "Can't retrieve i2s master clock\n");
+		return PTR_ERR(i2s->mclk);
+	}
+
+	i2s->oclk = devm_clk_get(&pdev->dev, "i2s_clko");
+	if (IS_ERR(i2s->oclk)) {
+		dev_err(&pdev->dev, "Can't retrieve i2s controller clock\n");
+		return PTR_ERR(i2s->oclk);
+	}
+
+	/* fixed enable hclk for i2s BUS */
 	ret = clk_prepare_enable(i2s->hclk);
 	if (ret) {
 		dev_err(i2s->dev, "hclock enable failed %d\n", ret);
 		return ret;
 	}
 
-	i2s->mclk = devm_clk_get(&pdev->dev, "i2s_clk");
-	if (IS_ERR(i2s->mclk)) {
-		dev_err(&pdev->dev, "Can't retrieve i2s master clock\n");
-		return PTR_ERR(i2s->mclk);
+	/* fixed enable mclk for i2s controller */
+	ret = clk_prepare_enable(i2s->mclk);
+	if (ret) {
+		dev_err(i2s->dev, "mclk enable failed %d\n", ret);
+		return ret;
 	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
@@ -505,6 +520,7 @@ static int rockchip_i2s_remove(struct platform_device *pdev)
 
 	clk_disable_unprepare(i2s->mclk);
 	clk_disable_unprepare(i2s->hclk);
+	clk_disable_unprepare(i2s->oclk);
 	snd_dmaengine_pcm_unregister(&pdev->dev);
 	snd_soc_unregister_component(&pdev->dev);
 

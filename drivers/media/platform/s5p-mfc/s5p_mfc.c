@@ -212,13 +212,6 @@ static enum s5p_mfc_node_type s5p_mfc_get_node_type(struct file *file)
 	return MFCNODE_INVALID;
 }
 
-static void s5p_mfc_clear_int_flags(struct s5p_mfc_dev *dev)
-{
-	mfc_write(dev, 0, S5P_FIMV_RISC_HOST_INT);
-	mfc_write(dev, 0, S5P_FIMV_RISC2HOST_CMD);
-	mfc_write(dev, 0xffff, S5P_FIMV_SI_RTN_CHID);
-}
-
 static void s5p_mfc_handle_frame_all_extracted(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_buf *dst_buf;
@@ -367,10 +360,6 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 	if (res_change == S5P_FIMV_RES_INCREASE ||
 		res_change == S5P_FIMV_RES_DECREASE) {
 		ctx->state = MFCINST_RES_CHANGE_INIT;
-		s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-		wake_up_ctx(ctx, reason, err);
-		s5p_mfc_hw_unlock(dev);
-		s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		return;
 	}
 	if (ctx->dpb_flush_flag)
@@ -432,11 +421,6 @@ leave_handle_frame:
 		|| (ctx->dst_queue_cnt < ctx->dpb_count
 		&& ctx->state != MFCINST_RES_CHANGE_END))
 		clear_work_bit(ctx);
-	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-	wake_up_ctx(ctx, reason, err);
-	s5p_mfc_hw_unlock(dev);
-
-	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 }
 
 static void s5p_mfc_fatal_error(struct s5p_mfc_dev *dev,
@@ -511,9 +495,6 @@ static int s5p_mfc_handle_irq_error(struct s5p_mfc_dev *dev,
 					VB2_BUF_STATE_DONE);
 		}
 		spin_unlock_irqrestore(&dev->irqlock, flags);
-		s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-		wake_up_ctx(ctx, reason, err);
-		s5p_mfc_hw_unlock(dev);
 		return 0;
 
 	case ERR_WARNING:
@@ -585,11 +566,7 @@ static void s5p_mfc_handle_seq_done(struct s5p_mfc_ctx *ctx,
 			ctx->head_processed = 1;
 		}
 	}
-	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
 	clear_work_bit(ctx);
-	s5p_mfc_hw_unlock(dev);
-	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
-	wake_up_ctx(ctx, reason, err);
 }
 
 /* Header parsing interrupt handling */
@@ -603,10 +580,6 @@ static void s5p_mfc_handle_init_buffers(struct s5p_mfc_ctx *ctx,
 	if (ctx == NULL)
 		return;
 	dev = ctx->dev;
-	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-	ctx->int_type = reason;
-	ctx->int_err = err;
-	ctx->int_cond = 1;
 	clear_work_bit(ctx);
 	if (err == 0) {
 		ctx->state = MFCINST_RUNNING;
@@ -624,16 +597,9 @@ static void s5p_mfc_handle_init_buffers(struct s5p_mfc_ctx *ctx,
 		} else {
 			ctx->dpb_flush_flag = 0;
 		}
-		s5p_mfc_hw_unlock(dev);
-		wake_up(&ctx->queue);
-		s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 	} else {
-		s5p_mfc_hw_unlock(dev);
-
-		if (test_and_clear_bit(0, &dev->clk_flag))
-			s5p_mfc_clock_off(dev);
-
-		wake_up(&ctx->queue);
+		mfc_err("failed to parse headers: %d\n", err);
+		ctx->state = MFCINST_ERROR;
 	}
 }
 
@@ -645,9 +611,6 @@ static void s5p_mfc_handle_stream_complete(struct s5p_mfc_ctx *ctx,
 
 	mfc_debug(2, "Stream completed\n");
 
-	s5p_mfc_clear_int_flags(dev);
-	ctx->int_type = reason;
-	ctx->int_err = err;
 	ctx->state = MFCINST_FINISHED;
 
 	spin_lock(&dev->irqlock);
@@ -660,11 +623,7 @@ static void s5p_mfc_handle_stream_complete(struct s5p_mfc_ctx *ctx,
 		vb2_buffer_done(mb_entry->b, VB2_BUF_STATE_DONE);
 	}
 	spin_unlock(&dev->irqlock);
-
 	clear_work_bit(ctx);
-	s5p_mfc_hw_unlock(dev);
-	wake_up(&ctx->queue);
-	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 }
 
 /* Interrupt processing */
@@ -683,19 +642,17 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 	reason = s5p_mfc_hw_call(dev->mfc_ops, get_int_reason, dev);
 	err = s5p_mfc_hw_call(dev->mfc_ops, get_int_err, dev);
 	mfc_debug(1, "Int reason: %d (err: %08x)\n", reason, err);
+
+	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
+
 	switch (reason) {
 	case S5P_MFC_R2H_CMD_ERR_RET:
 		if (s5p_mfc_handle_irq_error(dev, ctx, reason, err)) {
 			/* Couldn't recover from this error. */
 			ctx->dpb_flush_flag = 0;
 			s5p_mfc_fatal_error(dev, ctx);
-			wake_up_ctx(ctx, reason, err);
-			s5p_mfc_hw_unlock(dev);
-			s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-			if (test_and_clear_bit(0, &dev->clk_flag))
-				s5p_mfc_clock_off(dev);
-			wake_up_dev(dev, reason, err);
 			clear_bit(0, &dev->enter_suspend);
+			wake_up_dev(dev, reason, err);
 		}
 		break;
 
@@ -705,10 +662,6 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 		if (ctx->c_ops->post_frame_start) {
 			if (ctx->c_ops->post_frame_start(ctx))
 				mfc_err("post_frame_start() failed\n");
-			s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-			wake_up_ctx(ctx, reason, err);
-			s5p_mfc_hw_unlock(dev);
-			s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		} else {
 			s5p_mfc_handle_frame(ctx, reason, err);
 		}
@@ -723,14 +676,14 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 		ctx->state = MFCINST_GOT_INST;
 		clear_work_bit(ctx);
 		wake_up(&ctx->queue);
-		goto irq_cleanup_hw;
+		break;
 
 	case S5P_MFC_R2H_CMD_CLOSE_INSTANCE_RET:
 		ctx->inst_no = MFC_NO_INSTANCE_SET;
 		ctx->state = MFCINST_FREE;
 		clear_work_bit(ctx);
 		wake_up(&ctx->queue);
-		goto irq_cleanup_hw;
+		break;
 
 	case S5P_MFC_R2H_CMD_SYS_INIT_RET:
 	case S5P_MFC_R2H_CMD_FW_STATUS_RET:
@@ -738,11 +691,11 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 	case S5P_MFC_R2H_CMD_WAKEUP_RET:
 		if (ctx)
 			clear_work_bit(ctx);
-		s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
 		wake_up_dev(dev, reason, err);
-		s5p_mfc_hw_unlock(dev);
 		clear_bit(0, &dev->enter_suspend);
-		break;
+		s5p_mfc_hw_unlock(dev);
+		mfc_debug_leave();
+		return IRQ_HANDLED;
 
 	case S5P_MFC_R2H_CMD_INIT_BUFFERS_RET:
 		s5p_mfc_handle_init_buffers(ctx, reason, err);
@@ -755,24 +708,17 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 	case S5P_MFC_R2H_CMD_DPB_FLUSH_RET:
 		ctx->dpb_flush_flag = 0;
 		clear_work_bit(ctx);
-		wake_up(&ctx->queue);
-		goto irq_cleanup_hw;
+		break;
 
 	default:
 		mfc_debug(2, "Unknown int reason\n");
-		s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
 	}
-	mfc_debug_leave();
-	return IRQ_HANDLED;
-irq_cleanup_hw:
-	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
-	ctx->int_type = reason;
-	ctx->int_err = err;
-	ctx->int_cond = 1;
-	s5p_mfc_hw_unlock(dev);
 
+	if (ctx)
+		wake_up_ctx(ctx, reason, err);
+	s5p_mfc_hw_unlock(dev);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
-	mfc_debug(2, "Exit via irq_cleanup_hw\n");
+	mfc_debug_leave();
 	return IRQ_HANDLED;
 }
 

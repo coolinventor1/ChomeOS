@@ -52,6 +52,42 @@
       "revId": "3c59324325cff1a882bce56687618ab128907e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0d6fbe_47646ebe",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-18T03:26:34Z",
+      "side": 1,
+      "message": "Yes, we can remove that branch node, and use rockchip_clk_register_ddrclk in rk3288_clk_init instead.",
+      "parentUuid": "7a47dbec_27bff8a2",
+      "revId": "3c59324325cff1a882bce56687618ab128907e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0d6fbe_878146d7",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-18T03:26:34Z",
+      "side": 1,
+      "message": "We can do what armclk do in clk-rk3288.c.",
+      "parentUuid": "baba33ec_fefd397f",
+      "revId": "3c59324325cff1a882bce56687618ab128907e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

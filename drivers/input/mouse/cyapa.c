@@ -6,7 +6,7 @@
  *   Daniel Kurtz <djkurtz@chromium.org>
  *   Benson Leung <bleung@chromium.org>
  *
- * Copyright (C) 2011-2012 Cypress Semiconductor, Inc.
+ * Copyright (C) 2011-2014 Cypress Semiconductor, Inc.
  * Copyright (C) 2011-2012 Google, Inc.
  *
  * This file is subject to the terms and conditions of the GNU General Public
@@ -553,11 +553,11 @@ static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
 		cmd = cyapa_smbus_cmds[cmd_idx].cmd;
 		len = cyapa_smbus_cmds[cmd_idx].len;
 		return cyapa_smbus_read_block(cyapa, cmd, len, values);
-	} else {
-		cmd = cyapa_i2c_cmds[cmd_idx].cmd;
-		len = cyapa_i2c_cmds[cmd_idx].len;
-		return cyapa_i2c_reg_read_block(cyapa, cmd, len, values);
 	}
+
+	cmd = cyapa_i2c_cmds[cmd_idx].cmd;
+	len = cyapa_i2c_cmds[cmd_idx].len;
+	return cyapa_i2c_reg_read_block(cyapa, cmd, len, values);
 }
 
 /*
@@ -649,28 +649,29 @@ error:
  */
 static int cyapa_poll_state(struct cyapa *cyapa, unsigned int timeout)
 {
-	int ret;
+	int error;
 	int tries = timeout / 100;
 	bool debug_prev = cyapa->debug;
+
 	cyapa_dbg(cyapa, "======< cyapa_poll_state >======");
 
-	ret = cyapa_get_state(cyapa);
-	if (ret) {
-		dev_err(&cyapa->client->dev, "poll state first trial"
-				" failed\n");
+	error = cyapa_get_state(cyapa);
+	if (error) {
+		dev_err(&cyapa->client->dev,
+			"poll state first trial failed\n");
 		cyapa->debug = true;
 	}
 
-	while ((ret || cyapa->state >= CYAPA_STATE_BL_BUSY) && tries--) {
+	while ((error || cyapa->state >= CYAPA_STATE_BL_BUSY) && tries--) {
 		msleep(100);
-		ret = cyapa_get_state(cyapa);
-		if (ret)
+		error = cyapa_get_state(cyapa);
+		if (error)
 			cyapa->debug = true;
 	}
-	if (ret == 0 && debug_prev != cyapa->debug)
+	if (error == 0 && debug_prev != cyapa->debug)
 		cyapa->debug = debug_prev;
 
-	return (ret == -EAGAIN || ret == -ETIMEDOUT) ? -ETIMEDOUT : ret;
+	return (error == -EAGAIN || error == -ETIMEDOUT) ? -ETIMEDOUT : error;
 }
 
 static const char *cyapa_state_to_string(struct cyapa *cyapa)
@@ -701,7 +702,8 @@ static const char *cyapa_state_to_string(struct cyapa *cyapa)
  */
 static int cyapa_bl_enter(struct cyapa *cyapa)
 {
-	int ret;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_bl_enter >======");
 
 	if (cyapa->input) {
@@ -710,9 +712,9 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 		cyapa->input = NULL;
 	}
 
-	ret = cyapa_poll_state(cyapa, 500);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 500);
+	if (error < 0)
+		return error;
 	if (cyapa->state == CYAPA_STATE_BL_IDLE) {
 		cyapa_dbg(cyapa, "Already in BL_IDLE. Skipping exit.\n");
 		return 0;
@@ -726,18 +728,18 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 	}
 
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
-	ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, 0x01);
-	if (ret < 0) {
+	error = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, 0x01);
+	if (error) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_enter cyapa_write_byte failed, %d\n",
-			  ret);
+			  error);
 		return -EIO;
 	}
 
 	usleep_range(25000, 50000);
-	ret = cyapa_poll_state(cyapa, 500);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 500);
+	if (error)
+		return error;
 	if ((cyapa->state != CYAPA_STATE_BL_IDLE) ||
 		(cyapa->status[REG_BL_STATUS] & BL_STATUS_WATCHDOG)) {
 		cyapa->debug = true;
@@ -751,23 +753,24 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 
 static int cyapa_bl_activate(struct cyapa *cyapa)
 {
-	int ret;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_bl_activate >======");
 
-	ret = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_activate),
+	error = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_activate),
 					bl_activate);
-	if (ret < 0) {
+	if (error) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_activate i2c_reg_write failed, %d\n",
-			  ret);
-		return ret;
+			  error);
+		return error;
 	}
 
 	/* Wait for bootloader to activate; takes between 2 and 12 seconds */
 	msleep(2000);
-	ret = cyapa_poll_state(cyapa, 11000);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 11000);
+	if (error)
+		return error;
 	if (cyapa->state != CYAPA_STATE_BL_ACTIVE) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_activate failed. Now in state %s.\n",
@@ -780,23 +783,24 @@ static int cyapa_bl_activate(struct cyapa *cyapa)
 
 static int cyapa_bl_deactivate(struct cyapa *cyapa)
 {
-	int ret;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_bl_deactivate >======");
 
-	ret = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_deactivate),
+	error = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_deactivate),
 					bl_deactivate);
-	if (ret < 0) {
+	if (error) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_deactivate i2c_reg_write failed, %d\n",
-			  ret);
-		return ret;
+			  error);
+		return error;
 	}
 
 	/* wait for bootloader to switch to idle state; should take < 100ms */
 	msleep(100);
-	ret = cyapa_poll_state(cyapa, 500);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 500);
+	if (error)
+		return error;
 	if (cyapa->state != CYAPA_STATE_BL_IDLE) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_deactivate failed. Now in state %s.\n",
@@ -821,14 +825,15 @@ static int cyapa_bl_deactivate(struct cyapa *cyapa)
  */
 static int cyapa_bl_exit(struct cyapa *cyapa)
 {
-	int ret;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_bl_exit >======");
 
-	ret = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_exit), bl_exit);
-	if (ret < 0) {
+	error = cyapa_i2c_reg_write_block(cyapa, 0, sizeof(bl_exit), bl_exit);
+	if (error) {
 		cyapa->debug = true;
-		cyapa_dbg(cyapa, "bl_exit i2c_reg_write failed, %d\n", ret);
-		return ret;
+		cyapa_dbg(cyapa, "bl_exit i2c_reg_write failed, %d\n", error);
+		return error;
 	}
 
 	/*
@@ -842,15 +847,14 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
 	 * can take up to an additional 2 seconds. If the device power is
 	 * running low, this may take even longer.
 	 */
-	ret = cyapa_poll_state(cyapa, 4000);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 4000);
+	if (error < 0)
+		return error;
 	if (cyapa->state != CYAPA_STATE_OP) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_exit failed. Now in state %s.\n",
 			  cyapa_state_to_string(cyapa));
-		cyapa_dbg(cyapa, "status registers ="
-				" [0x%02x, 0x%02x, 0x%02x]\n",
+		cyapa_dbg(cyapa, "status registers = 0x%02x, 0x%02x, 0x%02x]\n",
 				cyapa->status[REG_OP_STATUS],
 				cyapa->status[REG_BL_STATUS],
 				cyapa->status[REG_BL_ERROR]);
@@ -890,6 +894,7 @@ static u8 cyapa_sleep_time_to_pwr_cmd(u16 sleep_time)
 static u16 cyapa_pwr_cmd_to_sleep_time(u8 pwr_mode)
 {
 	u8 encoded_time = pwr_mode >> 2;
+
 	return (encoded_time < 10) ? encoded_time * 10
 				   : (encoded_time - 5) * 20;
 }
@@ -940,6 +945,7 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 	u8 power;
 	int tries = SET_POWER_MODE_TRIES;
 	u16 sleep_time;
+
 	cyapa_dbg(cyapa, "======< cyapa_set_power_mode >======");
 
 	if (cyapa->state != CYAPA_STATE_OP)
@@ -981,8 +987,8 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);
 	}
 	if (ret < 0) {
-		dev_err(dev, "set_power_mode failed to set power mode"
-				" 0x%02x err = %d\n", power_mode, ret);
+		dev_err(dev, "set_power_mode failed, mode: 0x%02x, err: %d\n",
+				power_mode, ret);
 		cyapa->debug = true;
 	}
 	/*
@@ -999,6 +1005,7 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 {
 	u8 query_data[QUERY_DATA_SIZE];
 	int ret;
+
 	cyapa_dbg(cyapa, "======< cyapa_get_query_data >======");
 
 	if (cyapa->state != CYAPA_STATE_OP)
@@ -1054,26 +1061,27 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 {
 	struct device *dev = &cyapa->client->dev;
 	static const char unique_str[] = "CYTRA";
-	int ret;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_check_is_operational >======");
 
-	ret = cyapa_poll_state(cyapa, 4000);
-	if (ret < 0)
-		return ret;
+	error = cyapa_poll_state(cyapa, 4000);
+	if (error)
+		return error;
 	switch (cyapa->state) {
 	case CYAPA_STATE_BL_ACTIVE:
-		ret = cyapa_bl_deactivate(cyapa);
-		if (ret) {
-			dev_err(dev, "failed to bl_deactivate. %d\n", ret);
-			return ret;
+		error = cyapa_bl_deactivate(cyapa);
+		if (error) {
+			dev_err(dev, "failed to bl_deactivate. %d\n", error);
+			return error;
 		}
 
 	/* Fallthrough state */
 	case CYAPA_STATE_BL_IDLE:
-		ret = cyapa_bl_exit(cyapa);
-		if (ret) {
-			dev_err(dev, "failed to bl_exit. %d\n", ret);
-			return ret;
+		error = cyapa_bl_exit(cyapa);
+		if (error) {
+			dev_err(dev, "failed to bl_exit. %d\n", error);
+			return error;
 		}
 
 	/* Fallthrough state */
@@ -1082,15 +1090,15 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 		 * Reading query data before going back to the full mode
 		 * may cause problems, so we set the power mode first here.
 		 */
-		ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-		if (ret) {
-			dev_err(dev, "check_is_operational active power"
-					" failed, %d\n", ret);
+		error = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+		if (error) {
+			dev_err(dev, "%s: set active power failed, %d\n",
+					__func__, error);
 			cyapa->debug = true;
 		}
-		ret = cyapa_get_query_data(cyapa);
-		if (ret < 0)
-			return ret;
+		error = cyapa_get_query_data(cyapa);
+		if (error < 0)
+			return error;
 
 		/* only support firmware protocol gen3 */
 		if (cyapa->gen != CYAPA_GEN3) {
@@ -1134,23 +1142,24 @@ static u16 cyapa_csum(const u8 *buf, size_t count)
  */
 static int cyapa_write_buffer(struct cyapa *cyapa, const u8 *buf, size_t len)
 {
-	int ret;
+	int error;
 	size_t i;
 	unsigned char cmd[CYAPA_CMD_LEN + 1];
 	size_t cmd_len;
 
 	for (i = 0; i < len; i += CYAPA_CMD_LEN) {
 		const u8 *payload = &buf[i];
+
 		cmd_len = (len - i >= CYAPA_CMD_LEN) ? CYAPA_CMD_LEN : len - i;
 		cmd[0] = i;
 		memcpy(&cmd[1], payload, cmd_len);
 
-		ret = cyapa_i2c_reg_write_block(cyapa, 0, cmd_len + 1, cmd);
-		if (ret < 0) {
+		error = cyapa_i2c_reg_write_block(cyapa, 0, cmd_len + 1, cmd);
+		if (error < 0) {
 			cyapa->debug = true;
-			cyapa_dbg(cyapa, "write_buffer i2c_reg_write"
-					" failed, %d\n", ret);
-			return ret;
+			cyapa_dbg(cyapa, "%s: i2c_reg_write failed, %d\n",
+					__func__, error);
+			return error;
 		}
 	}
 	return 0;
@@ -1201,8 +1210,8 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 
 	ret = cyapa_write_buffer(cyapa, cmd, sizeof(cmd));
 	if (ret) {
-		cyapa_dbg(cyapa, "write_fw_block write_buffer"
-				" failed, %d\n", ret);
+		cyapa_dbg(cyapa, "%s: write_buffer failed, %d\n",
+				__func__, ret);
 		return ret;
 	}
 
@@ -1215,8 +1224,8 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 					       BL_STATUS_SIZE, status);
 		if (ret != BL_STATUS_SIZE) {
 			cyapa->debug = true;
-			cyapa_dbg(cyapa, "write_fw_block i2c_reg_read"
-					" failed, %d\n", ret);
+			cyapa_dbg(cyapa, "%s: i2c_reg_read failed, %d\n",
+					__func__, ret);
 			return (ret < 0) ? ret : -EIO;
 		}
 	} while ((status[1] & BL_STATUS_BUSY) && --tries);
@@ -1237,8 +1246,7 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 
 	if (ret) {
 		cyapa->debug = true;
-		cyapa_dbg(cyapa, "status registers ="
-				" [0x%02x, 0x%02x, 0x%02x]\n",
+		cyapa_dbg(cyapa, "status registers = 0x%02x, 0x%02x, 0x%02x]\n",
 				status[REG_OP_STATUS], status[REG_BL_STATUS],
 				status[REG_BL_ERROR]);
 	}
@@ -1259,22 +1267,22 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
  */
 static int cyapa_read_fw_bytes(struct cyapa *cyapa, u16 addr, u8 *data)
 {
-	int ret;
 	u8 cmd[] = { 0xff, 0x3c, 0, 1, 2, 3, 4, 5, 6, 7, addr >> 8, addr };
+	int ret, error;
 
-	ret = cyapa_write_buffer(cyapa, cmd, sizeof(cmd));
-	if (ret) {
-		cyapa_dbg(cyapa, "read_fw_bytes write_buffer"
-				" failed, %d\n", ret);
-		return ret;
+	error = cyapa_write_buffer(cyapa, cmd, sizeof(cmd));
+	if (error) {
+		cyapa_dbg(cyapa, "%s: write_buffer failed, %d\n",
+				__func__, error);
+		return error;
 	}
 
 	/* read data buffer starting from offset 16 */
 	ret = cyapa_i2c_reg_read_block(cyapa, 16, CYAPA_FW_READ_SIZE, data);
 	if (ret != CYAPA_FW_READ_SIZE) {
 		cyapa->debug = true;
-		cyapa_dbg(cyapa, "read_fw_bytes i2c_reg_read failed, %d\n",
-				ret);
+		cyapa_dbg(cyapa, "%s: i2c_reg_read failed, %d\n",
+				__func__, ret);
 		return (ret < 0) ? ret : -EIO;
 	}
 
@@ -1314,8 +1322,8 @@ static int cyapa_check_fw(struct cyapa *cyapa, const struct firmware *fw)
 	csum_expected = (fw->data[0] << 8) | fw->data[1];
 	csum = cyapa_csum(&fw->data[2], CYAPA_FW_HDR_SIZE - 2);
 	if (csum != csum_expected) {
-		dev_err(dev, "invalid firmware header checksum = %04x,"
-			       " expected: %04x\n", csum, csum_expected);
+		dev_err(dev, "invalid header checksum = %04x, expected: %04x\n",
+				csum, csum_expected);
 		return -EINVAL;
 	}
 
@@ -1324,8 +1332,8 @@ static int cyapa_check_fw(struct cyapa *cyapa, const struct firmware *fw)
 			 fw->data[CYAPA_FW_HDR_SIZE - 1];
 	csum = cyapa_csum(&fw->data[CYAPA_FW_HDR_SIZE], CYAPA_FW_DATA_SIZE);
 	if (csum != csum_expected) {
-		dev_err(dev, "invalid firmware header checksum = %04x,"
-			       " expected: %04x\n", csum, csum_expected);
+		dev_err(dev, "invalid header checksum = %04x, expected: %04x\n",
+				csum, csum_expected);
 		return -EINVAL;
 	}
 	return 0;
@@ -1340,6 +1348,7 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	int i;
 	int ret;
 	int num_fingers;
+
 	cyapa_dbg(cyapa, "======< cyapa_irq >======");
 
 	pm_runtime_get_sync(dev);
@@ -1462,8 +1471,9 @@ static int cyapa_uninhibit(struct input_dev *input)
 static int cyapa_create_input_dev(struct cyapa *cyapa)
 {
 	struct device *dev = &cyapa->client->dev;
-	int ret;
 	struct input_dev *input;
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_create_input_dev >======");
 
 	if (!cyapa->physical_size_x || !cyapa->physical_size_y)
@@ -1511,52 +1521,56 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		__set_bit(INPUT_PROP_BUTTONPAD, input->propbit);
 
 	/* handle pointer emulation and unused slots in core */
-	ret = input_mt_init_slots(input, CYAPA_MAX_MT_SLOTS,
+	error = input_mt_init_slots(input, CYAPA_MAX_MT_SLOTS,
 				  INPUT_MT_POINTER | INPUT_MT_DROP_UNUSED);
-	if (ret) {
-		dev_err(dev, "allocate memory for MT slots failed, %d\n", ret);
+	if (error) {
+		dev_err(dev, "allocate memory for MT slots failed, %d\n",
+				error);
 		goto err_free_device;
 	}
 
 	/* Register the device in input subsystem */
-	ret = input_register_device(input);
-	if (ret) {
-		dev_err(dev, "input device register failed, %d\n", ret);
+	error = input_register_device(input);
+	if (error) {
+		dev_err(dev, "input device register failed, %d\n", error);
 		goto err_free_device;
 	}
+
 	return 0;
 
 err_free_device:
 	input_free_device(input);
 	cyapa->input = NULL;
-	return ret;
+	return error;
 }
 
 static void cyapa_detect(struct cyapa *cyapa)
 {
 	struct device *dev = &cyapa->client->dev;
-	char *envp[] = {"ERROR=1", NULL};
-	int ret;
+	char *envp[2] = {"ERROR=1", NULL};
+	int error;
+
 	cyapa_dbg(cyapa, "======< cyapa_detect >======");
 
-	ret = cyapa_check_is_operational(cyapa);
-	if (ret == -ETIMEDOUT) {
-		dev_err(dev, "no device detected, %d\n", ret);
-	} else if (ret) {
-		dev_err(dev, "device detected, but not operational, %d\n", ret);
+	error = cyapa_check_is_operational(cyapa);
+	if (error == -ETIMEDOUT) {
+		dev_err(dev, "no device detected, %d\n", error);
+	} else if (error) {
+		dev_err(dev, "device detected, but not operational, %d\n",
+				error);
 	}
 
-	if (ret) {
+	if (error) {
 		kobject_uevent_env(&dev->kobj, KOBJ_CHANGE, envp);
 		return;
 	}
 
 	cyapa->debug = false;
-	if (!cyapa->input && ret == 0) {
-		ret = cyapa_create_input_dev(cyapa);
-		if (ret)
+	if (!cyapa->input && error == 0) {
+		error = cyapa_create_input_dev(cyapa);
+		if (error)
 			dev_err(dev, "create input_dev instance failed, %d\n",
-				ret);
+				error);
 
 		enable_irq(cyapa->irq);
 		/*
@@ -1569,29 +1583,30 @@ static void cyapa_detect(struct cyapa *cyapa)
 		 * Handle this by always forcing full power here, when a
 		 * device is first detected to be in operational mode.
 		 */
-		ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-		if (ret)
-			dev_warn(dev, "set active power failed, %d\n", ret);
+		error = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+		if (error)
+			dev_warn(dev, "set active power failed, %d\n", error);
 	}
 }
 
 static int cyapa_firmware(struct cyapa *cyapa, const char *fw_name)
 {
 	struct device *dev = &cyapa->client->dev;
-	int ret;
+	int error;
 	const struct firmware *fw;
 	int i;
+
 	cyapa_dbg(cyapa, "======< cyapa_firmware >======");
 
-	ret = request_firmware(&fw, fw_name, dev);
-	if (ret) {
+	error = request_firmware(&fw, fw_name, dev);
+	if (error) {
 		dev_err(dev, "Could not load firmware from %s, %d\n",
-			fw_name, ret);
-		return ret;
+			fw_name, error);
+		return error;
 	}
 
-	ret = cyapa_check_fw(cyapa, fw);
-	if (ret) {
+	error = cyapa_check_fw(cyapa, fw);
+	if (error) {
 		dev_err(dev, "Invalid CYAPA firmware image: %s\n", fw_name);
 		goto done;
 	}
@@ -1603,12 +1618,12 @@ static int cyapa_firmware(struct cyapa *cyapa, const char *fw_name)
 	 */
 	pm_runtime_get_sync(dev);
 
-	ret = cyapa_bl_enter(cyapa);
-	if (ret)
+	error = cyapa_bl_enter(cyapa);
+	if (error)
 		goto err_detect;
 
-	ret = cyapa_bl_activate(cyapa);
-	if (ret)
+	error = cyapa_bl_activate(cyapa);
+	if (error)
 		goto err_detect;
 
 	cyapa_dbg(cyapa, "Start writing firmware\n");
@@ -1618,9 +1633,10 @@ static int cyapa_firmware(struct cyapa *cyapa, const char *fw_name)
 		size_t addr = (i + CYAPA_FW_HDR_BLOCK_COUNT) *
 				CYAPA_FW_BLOCK_SIZE;
 		const u8 *data = &fw->data[addr];
-		ret = cyapa_write_fw_block(cyapa, block, data);
-		if (ret) {
-			dev_err(dev, "FW update aborted, %d\n", ret);
+
+		error = cyapa_write_fw_block(cyapa, block, data);
+		if (error) {
+			dev_err(dev, "FW update aborted, %d\n", error);
 			goto err_detect;
 		}
 	}
@@ -1631,9 +1647,10 @@ static int cyapa_firmware(struct cyapa *cyapa, const char *fw_name)
 		size_t block = CYAPA_FW_HDR_BLOCK_START + i;
 		size_t addr = i * CYAPA_FW_BLOCK_SIZE;
 		const u8 *data = &fw->data[addr];
-		ret = cyapa_write_fw_block(cyapa, block, data);
-		if (ret) {
-			dev_err(dev, "FW update aborted, %d\n", ret);
+
+		error = cyapa_write_fw_block(cyapa, block, data);
+		if (error) {
+			dev_err(dev, "FW update aborted, %d\n", error);
 			goto err_detect;
 		}
 	}
@@ -1644,7 +1661,7 @@ err_detect:
 
 done:
 	release_firmware(fw);
-	return ret;
+	return error;
 }
 
 /*
@@ -1659,28 +1676,28 @@ done:
  */
 static int cyapa_read_fw(struct cyapa *cyapa)
 {
-	int ret;
+	int error;
 	int addr;
 
 	if (cyapa->read_fw_image)
 		return 0;
 
-	ret = cyapa_bl_enter(cyapa);
-	if (ret)
+	error = cyapa_bl_enter(cyapa);
+	if (error)
 		goto err_detect;
 
 	cyapa->read_fw_image = kmalloc(CYAPA_FW_SIZE, GFP_KERNEL);
 	if (!cyapa->read_fw_image) {
-		ret = -ENOMEM;
+		error = -ENOMEM;
 		goto err_detect;
 	}
 
 	for (addr = 0; addr < CYAPA_FW_SIZE; addr += CYAPA_FW_READ_SIZE) {
-		ret = cyapa_read_fw_bytes(cyapa, CYAPA_FW_HDR_START + addr,
+		error = cyapa_read_fw_bytes(cyapa, CYAPA_FW_HDR_START + addr,
 					  &cyapa->read_fw_image[addr]);
-		if (ret) {
-			cyapa_dbg(cyapa, "read_fw failed at addr = %d,"
-					" ret = %d\n", addr, ret);
+		if (error) {
+			cyapa_dbg(cyapa, "%s: failed at addr: %d, error: %d\n",
+					__func__, addr, error);
 			kfree(cyapa->read_fw_image);
 			cyapa->read_fw_image = NULL;
 			break;
@@ -1689,7 +1706,7 @@ static int cyapa_read_fw(struct cyapa *cyapa)
 
 err_detect:
 	cyapa_detect(cyapa);
-	return ret;
+	return error;
 }
 
 /*
@@ -1700,17 +1717,17 @@ err_detect:
 static int cyapa_debugfs_open(struct inode *inode, struct file *file)
 {
 	struct cyapa *cyapa = inode->i_private;
-	int ret;
+	int error;
 
 	if (!cyapa)
 		return -ENODEV;
 
-	ret = mutex_lock_interruptible(&cyapa->debugfs_mutex);
-	if (ret)
-		return ret;
+	error = mutex_lock_interruptible(&cyapa->debugfs_mutex);
+	if (error)
+		return error;
 
 	if (!kobject_get(&cyapa->client->dev.kobj)) {
-		ret = -ENODEV;
+		error = -ENODEV;
 		goto out;
 	}
 
@@ -1720,24 +1737,24 @@ static int cyapa_debugfs_open(struct inode *inode, struct file *file)
 	 * If firmware hasn't been read yet, read it all in one pass.
 	 * Subsequent opens will reuse the data in this same buffer.
 	 */
-	ret = cyapa_read_fw(cyapa);
+	error = cyapa_read_fw(cyapa);
 
 out:
 	mutex_unlock(&cyapa->debugfs_mutex);
-	return ret;
+	return error;
 }
 
 static int cyapa_debugfs_release(struct inode *inode, struct file *file)
 {
 	struct cyapa *cyapa = file->private_data;
-	int ret;
+	int error;
 
 	if (!cyapa)
 		return 0;
 
-	ret = mutex_lock_interruptible(&cyapa->debugfs_mutex);
-	if (ret)
-		return ret;
+	error = mutex_lock_interruptible(&cyapa->debugfs_mutex);
+	if (error)
+		return error;
 	file->private_data = NULL;
 	kobject_put(&cyapa->client->dev.kobj);
 	mutex_unlock(&cyapa->debugfs_mutex);
@@ -1873,6 +1890,7 @@ static ssize_t cyapa_update_rt_suspend_scanrate(struct device *dev,
 {
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 	u16 time;
+
 	cyapa_dbg(cyapa, "======< cyapa_update_rt_suspend_scanrate >======");
 
 	if (buf == NULL || count == 0 || kstrtou16(buf, 10, &time)) {
@@ -1910,6 +1928,7 @@ static ssize_t cyapa_show_fm_ver(struct device *dev,
 				 struct device_attribute *attr, char *buf)
 {
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	return scnprintf(buf, PAGE_SIZE, "%d.%d\n", cyapa->fw_maj_ver,
 			 cyapa->fw_min_ver);
 }
@@ -1918,6 +1937,7 @@ static ssize_t cyapa_show_product_id(struct device *dev,
 				     struct device_attribute *attr, char *buf)
 {
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	return scnprintf(buf, PAGE_SIZE, "%s\n", cyapa->product_id);
 }
 
@@ -1927,7 +1947,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 {
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 	const char *fw_name;
-	int ret;
+	int error;
 
 	/* Do not allow paths that step out of /lib/firmware  */
 	if (strstr(buf, "../") != NULL)
@@ -1936,13 +1956,13 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 	fw_name = !strncmp(buf, "1", count) ||
 		  !strncmp(buf, "1\n", count) ? CYAPA_FW_NAME : buf;
 
-	ret = cyapa_firmware(cyapa, fw_name);
-	if (ret)
-		dev_err(dev, "firmware update failed, %d\n", ret);
+	error = cyapa_firmware(cyapa, fw_name);
+	if (error)
+		dev_err(dev, "firmware update failed, %d\n", error);
 	else
 		dev_dbg(dev, "firmware update succeeded\n");
 
-	return ret ? ret : count;
+	return error ? error : count;
 }
 
 static ssize_t cyapa_calibrate_store(struct device *dev,
@@ -1952,6 +1972,7 @@ static ssize_t cyapa_calibrate_store(struct device *dev,
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 	int tries = 20;  /* max recalibration timeout 2s. */
 	int ret;
+
 	cyapa_dbg(cyapa, "======< cyapa_calibrate_store >======");
 
 	disable_irq(cyapa->irq);
@@ -2013,6 +2034,7 @@ static ssize_t cyapa_show_baseline(struct device *dev,
 	int max_baseline, min_baseline;
 	int tries = 3;
 	int ret;
+
 	cyapa_dbg(cyapa, "======< cyapa_show_baseline >======");
 
 	disable_irq(cyapa->irq);
@@ -2102,6 +2124,7 @@ static const struct attribute_group cyapa_sysfs_group = {
 static void cyapa_start_runtime(struct cyapa *cyapa)
 {
 	struct device *dev = &cyapa->client->dev;
+
 	cyapa_dbg(cyapa, "======< cyapa_start_runtime >======");
 
 	cyapa->runtime_suspend_power_mode = PWR_MODE_IDLE;
@@ -2128,11 +2151,11 @@ static void cyapa_detect_and_start(void *data, async_cookie_t cookie)
 static int cyapa_probe(struct i2c_client *client,
 		       const struct i2c_device_id *dev_id)
 {
-	int ret;
 	u8 adapter_func;
 	struct cyapa *cyapa;
 	struct device *dev = &client->dev;
 	union i2c_smbus_data dummy;
+	int error;
 
 	adapter_func = cyapa_check_adapter_functionality(client);
 	if (adapter_func == CYAPA_ADAPTER_FUNC_NONE) {
@@ -2146,10 +2169,8 @@ static int cyapa_probe(struct i2c_client *client,
 		return -ENODEV;
 
 	cyapa = kzalloc(sizeof(struct cyapa), GFP_KERNEL);
-	if (!cyapa) {
-		dev_err(dev, "allocate memory for cyapa failed\n");
+	if (!cyapa)
 		return -ENOMEM;
-	}
 
 	cyapa->debug = false;
 	cyapa->gen = CYAPA_GEN3;
@@ -2166,14 +2187,14 @@ static int cyapa_probe(struct i2c_client *client,
 
 	cyapa->irq = client->irq;
 
-	ret = request_threaded_irq(cyapa->irq,
+	error = request_threaded_irq(cyapa->irq,
 				   NULL,
 				   cyapa_irq,
 				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				   "cyapa",
 				   cyapa);
-	if (ret) {
-		dev_err(dev, "IRQ request failed: %d\n, ", ret);
+	if (error) {
+		dev_err(dev, "IRQ request failed: %d\n, ", error);
 		goto err_unregister_device;
 	}
 	disable_irq(cyapa->irq);
@@ -2198,7 +2219,7 @@ err_unregister_device:
 		input_unregister_device(cyapa->input);
 	kfree(cyapa);
 
-	return ret;
+	return error;
 }
 
 static int cyapa_remove(struct i2c_client *client)
@@ -2218,10 +2239,8 @@ static int cyapa_remove(struct i2c_client *client)
 
 	free_irq(cyapa->irq, cyapa);
 
-	if (cyapa->dentry_dev) {
-		debugfs_remove_recursive(cyapa->dentry_dev);
-		mutex_destroy(&cyapa->debugfs_mutex);
-	}
+	debugfs_remove_recursive(cyapa->dentry_dev);
+	mutex_destroy(&cyapa->debugfs_mutex);
 
 	input_unregister_device(cyapa->input);
 	cyapa_set_power_mode(cyapa, PWR_MODE_OFF);
@@ -2233,9 +2252,10 @@ static int cyapa_remove(struct i2c_client *client)
 #ifdef CONFIG_PM_SLEEP
 static int cyapa_suspend(struct device *dev)
 {
-	int ret;
+	int error;
 	u8 power_mode;
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	cyapa_dbg(cyapa, "======< cyapa_suspend >======");
 
 	/* Skip the following steps if device is already powered off. */
@@ -2250,20 +2270,20 @@ static int cyapa_suspend(struct device *dev)
 	 */
 	power_mode = device_may_wakeup(dev) ? cyapa->suspend_power_mode
 					    : PWR_MODE_OFF;
-	ret = cyapa_set_power_mode(cyapa, power_mode);
-	if (ret < 0)
-		dev_err(dev, "suspend set power mode failed, %d\n", ret);
+	error = cyapa_set_power_mode(cyapa, power_mode);
+	if (error)
+		dev_err(dev, "suspend set power mode failed, %d\n", error);
 
 	if (device_may_wakeup(dev))
 		cyapa->irq_wake = (enable_irq_wake(cyapa->irq) == 0);
 	return 0;
 }
-#endif /* CONFIG_PM_SLEEP */
 
 static int cyapa_resume(struct device *dev)
 {
-	int ret;
+	int error;
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	cyapa_dbg(cyapa, "======< cyapa_resume >======");
 
 	/* If inhibited, defer activation until later. */
@@ -2281,41 +2301,45 @@ static int cyapa_resume(struct device *dev)
 
 	cyapa_detect(cyapa);
 
-	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-	if (ret)
-		dev_warn(dev, "set_power_mode after resume failed, %d\n", ret);
+	error = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	if (error)
+		dev_warn(dev, "set_power_mode after resume failed, %d\n",
+				error);
 
 	enable_irq(cyapa->irq);
 	pm_runtime_enable(dev);
 
 	return 0;
 }
+#endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_PM_RUNTIME
 static int cyapa_runtime_suspend(struct device *dev)
 {
-	int ret;
+	int error;
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	cyapa_dbg(cyapa, "======< cyapa_runtime_suspend >======");
 
 	/* set trackpad device to idle mode */
-	ret = cyapa_set_power_mode(cyapa, cyapa->runtime_suspend_power_mode);
-	if (ret)
-		dev_err(dev, "runtime suspend failed, %d\n", ret);
-	return ret;
+	error = cyapa_set_power_mode(cyapa, cyapa->runtime_suspend_power_mode);
+	if (error)
+		dev_err(dev, "runtime suspend failed, %d\n", error);
+	return error;
 }
 
 static int cyapa_runtime_resume(struct device *dev)
 {
-	int ret;
+	int error;
 	struct cyapa *cyapa = dev_get_drvdata(dev);
+
 	cyapa_dbg(cyapa, "======< cyapa_runtime_resume >======");
 
 	/* resume to full active mode */
-	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-	if (ret)
-		dev_err(dev, "runtime resume failed, %d\n", ret);
-	return ret;
+	error = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	if (error)
+		dev_err(dev, "runtime resume failed, %d\n", error);
+	return error;
 }
 #endif /* CONFIG_PM_RUNTIME */
 
@@ -2332,7 +2356,7 @@ MODULE_DEVICE_TABLE(i2c, cyapa_id_table);
 
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id cyapa_acpi_id[] = {
-	{ "CYAP0000", 0 },
+	{ "CYAP0000", 0 },  /* Gen3 trackpad with 0x67 I2C address. */
 	{ }
 };
 MODULE_DEVICE_TABLE(acpi, cyapa_acpi_id);
@@ -2355,26 +2379,25 @@ static struct i2c_driver cyapa_driver = {
 
 static int __init cyapa_init(void)
 {
-	int ret;
+	int error;
 
 	/* Create a global debugfs root for all cyapa devices */
 	cyapa_debugfs_root = debugfs_create_dir("cyapa", NULL);
 	if (cyapa_debugfs_root == ERR_PTR(-ENODEV))
 		cyapa_debugfs_root = NULL;
 
-	ret = i2c_add_driver(&cyapa_driver);
-	if (ret) {
+	error = i2c_add_driver(&cyapa_driver);
+	if (error) {
 		pr_err("cyapa driver register FAILED.\n");
-		return ret;
+		return error;
 	}
 
-	return ret;
+	return 0;
 }
 
 static void __exit cyapa_exit(void)
 {
-	if (cyapa_debugfs_root)
-		debugfs_remove_recursive(cyapa_debugfs_root);
+	debugfs_remove_recursive(cyapa_debugfs_root);
 
 	i2c_del_driver(&cyapa_driver);
 }

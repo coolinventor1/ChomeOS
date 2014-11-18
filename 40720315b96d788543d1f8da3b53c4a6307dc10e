@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da21a732_a228e4af",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-11-18T10:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4edf0c_7ec82d60",
+      "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1cabfc_1d2337a0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-18T10:00:10Z",
       "side": 1,
       "message": "Not sure what is this change for.",
+      "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4edf0c_5eb531c0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-11-18T10:56:39Z",
+      "side": 1,
+      "message": "This error log is the same to the previous.\nCan not distinguish between these two.",
+      "parentUuid": "fa1cabfc_1d2337a0",
       "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fa1cabfc_7dc83360",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-11-18T10:56:39Z",
+      "side": 1,
+      "message": "yes, I will revert this.\nOriginally I add a temp variable to debug. after remove variable forget to remove this.",
+      "parentUuid": "da21a732_9f6c1b2c",
+      "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da21a732_df629338",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fa1cabfc_1dd577f3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-11-18T10:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da21a732_df629338",
+      "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da21a732_5f8c4394",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2014-11-18T10:00:10Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary. All code paths end up with ret initialized.",
+      "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1cabfc_3dd2bb0c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-11-18T10:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da21a732_5f8c4394",
       "revId": "40720315b96d788543d1f8da3b53c4a6307dc10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

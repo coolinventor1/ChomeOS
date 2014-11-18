@@ -72,6 +72,8 @@ static int rk3288_vpu_open(struct file *filp)
 	ctx->dev = dev;
 	INIT_LIST_HEAD(&ctx->src_queue);
 	INIT_LIST_HEAD(&ctx->dst_queue);
+	INIT_LIST_HEAD(&ctx->list);
+	init_completion(&ctx->complete);
 	ctx->src_queue_cnt = 0;
 	ctx->dst_queue_cnt = 0;
 	ctx->run.data.cpu_parameters = ctx->reg_params;

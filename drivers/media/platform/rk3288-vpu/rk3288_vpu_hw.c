@@ -127,6 +127,11 @@ static void dma_free(struct rk3288_vpu_dev *dev, size_t size,
 		       addr->dma_addr, &attrs);
 }
 
+void rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
+				    void *dst, size_t dst_size)
+{
+	/* TODO */
+}
 
 void rk3288_vpu_prepare_destination(struct rk3288_vpu_ctx *ctx,
 				    void *dst, size_t dst_size,

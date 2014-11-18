@@ -1385,6 +1385,20 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 	return ret;
 }
 
+static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
+{
+	struct vb2_queue *vq = vb->vb2_queue;
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
+
+	vpu_debug_enter();
+
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+		rk3288_vpu_process_destination(ctx, vb2_plane_vaddr(vb, 0),
+						vb2_plane_size(vb, 0));
+
+	vpu_debug_leave();
+}
+
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	int ret = 0;
@@ -1508,6 +1522,7 @@ static struct vb2_ops rk3288_vpu_enc_qops = {
 	.wait_finish = rk3288_vpu_lock,
 	.buf_init = rk3288_vpu_buf_init,
 	.buf_prepare = rk3288_vpu_buf_prepare,
+	.buf_finish = rk3288_vpu_buf_finish,
 	.start_streaming = rk3288_vpu_start_streaming,
 	.stop_streaming = rk3288_vpu_stop_streaming,
 	.buf_queue = rk3288_vpu_buf_queue,

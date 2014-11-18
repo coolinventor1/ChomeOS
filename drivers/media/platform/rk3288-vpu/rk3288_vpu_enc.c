@@ -47,10 +47,11 @@
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
-#define V4L2_CID_PRIVATE_RK3288_HEADER		(V4L2_CID_PRIVATE_BASE + 0)
-#define V4L2_CID_PRIVATE_RK3288_REG_PARAMS	(V4L2_CID_PRIVATE_BASE + 1)
-#define V4L2_CID_PRIVATE_RK3288_HW_PARAMS	(V4L2_CID_PRIVATE_BASE + 2)
-#define V4L2_CID_PRIVATE_RK3288_RET_PARAMS	(V4L2_CID_PRIVATE_BASE + 3)
+#define V4L2_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0x1000)
+#define V4L2_CID_PRIVATE_RK3288_HEADER		(V4L2_CID_CUSTOM_BASE + 0)
+#define V4L2_CID_PRIVATE_RK3288_REG_PARAMS	(V4L2_CID_CUSTOM_BASE + 1)
+#define V4L2_CID_PRIVATE_RK3288_HW_PARAMS	(V4L2_CID_CUSTOM_BASE + 2)
+#define V4L2_CID_PRIVATE_RK3288_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 3)
 
 static char *fmt2str(u32 fmt, char *str)
 {
@@ -228,24 +229,28 @@ static struct rk3288_vpu_control controls[] = {
 	{
 		.id = V4L2_CID_PRIVATE_RK3288_HEADER,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Header",
 		.elem_size = RK3288_HEADER_SIZE,
 		.can_store = true,
 	},
 	{
 		.id = V4L2_CID_PRIVATE_RK3288_REG_PARAMS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Reg Params",
 		.elem_size = RK3288_REG_PARAMS_SIZE,
 		.can_store = true,
 	},
 	{
 		.id = V4L2_CID_PRIVATE_RK3288_HW_PARAMS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Hw Params",
 		.elem_size = RK3288_HW_PARAMS_SIZE,
 		.can_store = true,
 	},
 	{
 		.id = V4L2_CID_PRIVATE_RK3288_RET_PARAMS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Ret Params",
 		.is_volatile = true,
 		.is_read_only = true,
 		.elem_size = RK3288_RET_PARAMS_SIZE,
@@ -1549,7 +1554,8 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 	}
 
 	for (i = 0; i < NUM_CTRLS; i++) {
-		if (IS_VPU_PRIV(controls[i].id)) {
+		if (IS_VPU_PRIV(controls[i].id) ||
+				controls[i].id >= V4L2_CID_CUSTOM_BASE) {
 			memset(&cfg, 0, sizeof(struct v4l2_ctrl_config));
 			cfg.ops = &rk3288_vpu_enc_ctrl_ops;
 			cfg.id = controls[i].id;

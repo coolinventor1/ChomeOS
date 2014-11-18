@@ -50,6 +50,7 @@ static const phys_addr_t size_bytes = CMA_SIZE_MBYTES * SZ_1M;
 static phys_addr_t size_cmdline = -1;
 static phys_addr_t base_cmdline;
 static phys_addr_t limit_cmdline;
+static unsigned long cma_total_pages;
 
 static int __init early_cma(char *p)
 {
@@ -172,8 +173,14 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
 	/* Architecture specific contiguous memory fixup. */
 	dma_contiguous_early_fixup(cma_get_base(*res_cma),
 				cma_get_size(*res_cma));
+	cma_total_pages += ((unsigned long)size / PAGE_SIZE);
 
 	return 0;
+}
+
+unsigned long cma_get_total_pages(void)
+{
+	return cma_total_pages;
 }
 
 /**

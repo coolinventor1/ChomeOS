@@ -34,6 +34,24 @@
       "revId": "3c59324325cff1a882bce56687618ab128907e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4edf0c_1b71fb7b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-18T03:11:24Z",
+      "side": 1,
+      "message": "I think,that is right.DDRPHY have two parents(dpll_ddr and gpll_ddr),actually we only use DPLL now.",
+      "parentUuid": "7a47dbec_27bff8a2",
+      "revId": "3c59324325cff1a882bce56687618ab128907e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

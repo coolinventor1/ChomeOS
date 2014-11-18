@@ -45,6 +45,7 @@ struct cma {
 static struct cma cma_areas[MAX_CMA_AREAS];
 static unsigned cma_area_count;
 static DEFINE_MUTEX(cma_mutex);
+static unsigned long cma_total_pages;
 
 phys_addr_t cma_get_base(struct cma *cma)
 {
@@ -184,6 +185,7 @@ int __init cma_init_reserved_mem(phys_addr_t base, phys_addr_t size,
 	cma = &cma_areas[cma_area_count];
 	cma->base_pfn = PFN_DOWN(base);
 	cma->count = size >> PAGE_SHIFT;
+	cma_total_pages += cma->count;
 	cma->order_per_bit = order_per_bit;
 	*res_cma = cma;
 	cma_area_count++;
@@ -315,6 +317,18 @@ int __init cma_declare_contiguous(phys_addr_t base,
 err:
 	pr_err("Failed to reserve %ld MiB\n", (unsigned long)size / SZ_1M);
 	return ret;
+}
+
+/**
+ * cma_get_total_pages() - return total count of CMA pages in all CMA areas.
+ *
+ * Total CMA pages can be computed by iterating over all the CMA areas.
+ * But we don't want to iterate over and over again especially if this
+ * function is meant to be called in a critical path.
+ */
+unsigned long cma_get_total_pages(void)
+{
+	return cma_total_pages;
 }
 
 /**

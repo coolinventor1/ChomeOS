@@ -79,12 +79,8 @@ struct vop {
 	int connector_type;
 	int connector_out_mode;
 
-	struct workqueue_struct *vsync_wq;
-	struct work_struct vsync_work;
-
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
-	bool vsync_work_pending;
 
 	const struct vop_data *data;
 
@@ -95,9 +91,9 @@ struct vop {
 	uint32_t len;
 
 	/* one time only one process allowed to config the register */
-	spinlock_t reg_lock;
+	struct mutex reg_lock;
 	/* lock vop irq reg */
-	spinlock_t irq_lock;
+	struct mutex irq_lock;
 
 	unsigned int irq;
 
@@ -407,11 +403,11 @@ static void vop_enable(struct drm_crtc *crtc)
 		goto err_disable_aclk;
 	}
 
-	spin_lock(&vop->reg_lock);
+	mutex_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 0);
 
-	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->reg_lock);
 
 	enable_irq(vop->irq);
 
@@ -439,11 +435,11 @@ static void vop_disable(struct drm_crtc *crtc)
 	 * TODO: Since standby doesn't take effect until the next vblank,
 	 * when we turn off dclk below, the vop is probably still active.
 	 */
-	spin_lock(&vop->reg_lock);
+	mutex_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 1);
 
-	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->reg_lock);
 	/*
 	 * disable dclk to stop frame scan, so we can safely detach iommu,
 	 */
@@ -538,7 +534,7 @@ static int vop_update_plane_event(struct drm_plane *plane,
 
 	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
 
-	spin_lock(&vop->reg_lock);
+	mutex_lock(&vop->reg_lock);
 
 	VOP_WIN_SET(vop, win, format, format);
 	VOP_WIN_SET(vop, win, yrgb_vir, y_vir_stride);
@@ -567,7 +563,7 @@ static int vop_update_plane_event(struct drm_plane *plane,
 
 	VOP_WIN_SET(vop, win, enable, 1);
 
-	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->reg_lock);
 
 	mutex_lock(&vop->vsync_mutex);
 
@@ -583,15 +579,14 @@ static int vop_update_plane_event(struct drm_plane *plane,
 			drm_framebuffer_unreference(vop_win->pending_fb);
 		vop_win->pending_fb = fb;
 		vop_win->pending_yrgb_mst = yrgb_mst;
-		vop->vsync_work_pending = true;
 	}
 	vop_win->enabled = true;
 
 	mutex_unlock(&vop->vsync_mutex);
 
-	spin_lock(&vop->reg_lock);
+	mutex_lock(&vop->reg_lock);
 	vop_cfg_done(vop);
-	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->reg_lock);
 
 	return 0;
 }
@@ -631,26 +626,22 @@ static int vop_disable_plane(struct drm_plane *plane)
 		return 0;
 
 	vop = to_vop(plane->crtc);
-	spin_lock(&vop->reg_lock);
+	mutex_lock(&vop->reg_lock);
 
 	VOP_WIN_SET(vop, win, enable, 0);
 	vop_cfg_done(vop);
 
-	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->reg_lock);
 
 	mutex_lock(&vop->vsync_mutex);
 
-	/*
-	* clear the pending framebuffer and set vsync_work_pending true,
-	* so that the framebuffer will unref at the next vblank.
-	*/
+	/* clear the pending_fb so framebuffer will unref at next vblank */
 	if (vop_win->pending_fb) {
 		drm_framebuffer_unreference(vop_win->pending_fb);
 		vop_win->pending_fb = NULL;
 	}
 
 	vop_win->enabled = false;
-	vop->vsync_work_pending = true;
 
 	mutex_unlock(&vop->vsync_mutex);
 
@@ -697,16 +688,15 @@ static struct vop *vop_from_pipe(struct drm_device *drm, int pipe)
 int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 {
 	struct vop *vop = vop_from_pipe(dev, pipe);
-	unsigned long flags;
 
 	if (vop->dpms != DRM_MODE_DPMS_ON)
 		return -EPERM;
 
-	spin_lock_irqsave(&vop->irq_lock, flags);
+	mutex_lock(&vop->irq_lock);
 
 	vop_mask_write(vop, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(1));
 
-	spin_unlock_irqrestore(&vop->irq_lock, flags);
+	mutex_unlock(&vop->irq_lock);
 
 	return 0;
 }
@@ -714,13 +704,12 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 {
 	struct vop *vop = vop_from_pipe(dev, pipe);
-	unsigned long flags;
 
 	if (vop->dpms != DRM_MODE_DPMS_ON)
 		return;
-	spin_lock_irqsave(&vop->irq_lock, flags);
+	mutex_lock(&vop->irq_lock);
 	vop_mask_write(vop, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(0));
-	spin_unlock_irqrestore(&vop->irq_lock, flags);
+	mutex_unlock(&vop->irq_lock);
 }
 
 static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
@@ -887,7 +876,6 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
 	int pipe = vop->pipe;
 	int ret;
-	unsigned long flags;
 
 	/* when the page flip is requested, crtc's dpms should be on */
 	if (vop->dpms > DRM_MODE_DPMS_ON) {
@@ -901,15 +889,15 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 		return ret;
 	}
 
-	spin_lock_irqsave(&dev->event_lock, flags);
+	spin_lock(&dev->event_lock);
 	if (vop->event) {
-		spin_unlock_irq(&dev->event_lock);
+		spin_unlock(&dev->event_lock);
 		drm_vblank_put(dev, pipe);
 		DRM_ERROR("already pending flip!\n");
 		return -EBUSY;
 	}
 	vop->event = event;
-	spin_unlock_irqrestore(&dev->event_lock, flags);
+	spin_unlock(&dev->event_lock);
 
 	crtc->primary->fb = fb;
 
@@ -917,9 +905,9 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 	if (ret) {
 		crtc->primary->fb = old_fb;
 
-		spin_lock_irqsave(&dev->event_lock, flags);
+		spin_lock(&dev->event_lock);
 		vop->event = NULL;
-		spin_unlock_irqrestore(&dev->event_lock, flags);
+		spin_unlock(&dev->event_lock);
 
 		drm_vblank_put(dev, pipe);
 	}
@@ -931,9 +919,8 @@ static void vop_finish_pageflip(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
 	struct drm_device *drm = vop->drm_dev;
-	unsigned long flags;
 
-	spin_lock_irqsave(&drm->event_lock, flags);
+	spin_lock(&drm->event_lock);
 
 	if (vop->event) {
 		drm_send_vblank_event(drm, -1, vop->event);
@@ -941,7 +928,7 @@ static void vop_finish_pageflip(struct drm_crtc *crtc)
 		vop->event = NULL;
 	}
 
-	spin_unlock_irqrestore(&drm->event_lock, flags);
+	spin_unlock(&drm->event_lock);
 }
 
 static void vop_crtc_destroy(struct drm_crtc *crtc)
@@ -956,17 +943,14 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static void vop_vsync_worker(struct work_struct *work)
+static void vop_process_pending(struct vop *vop)
 {
-	struct vop *vop = container_of(work, struct vop, vsync_work);
 	struct drm_crtc *crtc = &vop->crtc;
 	const struct vop_data *vop_data = vop->data;
 	uint32_t yrgb_mst;
 	unsigned int i;
 
 	mutex_lock(&vop->vsync_mutex);
-
-	vop->vsync_work_pending = false;
 
 	for (i = 0; i < vop_data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
@@ -982,13 +966,8 @@ static void vop_vsync_worker(struct work_struct *work)
 		 * we can unreference the old framebuffer.
 		 */
 		yrgb_mst = VOP_WIN_GET_YRGBADDR(vop, vop_win->data);
-		if (vop_win->pending_yrgb_mst != yrgb_mst) {
-			/*
-			 * some plane no complete, unref at next vblank
-			 */
-			vop->vsync_work_pending = true;
+		if (vop_win->pending_yrgb_mst != yrgb_mst)
 			continue;
-		}
 
 		/*
 		 * drm_framebuffer_unreference maybe call iommu unmap,
@@ -1016,20 +995,19 @@ static irqreturn_t vop_isr(int irq, void *data)
 {
 	struct vop *vop = data;
 	uint32_t intr0_reg, active_irqs;
-	unsigned long flags;
 
 	/*
 	 * INTR_CTRL0 register has interrupt status, enable and clear bits, we
 	 * must hold irq_lock to avoid a race with enable/disable_vblank().
 	*/
-	spin_lock_irqsave(&vop->irq_lock, flags);
+	mutex_lock(&vop->irq_lock);
 	intr0_reg = vop_readl(vop, INTR_CTRL0);
 	active_irqs = intr0_reg & INTR_MASK;
 	/* Clear all active interrupt sources */
 	if (active_irqs)
 		vop_writel(vop, INTR_CTRL0,
 			   intr0_reg | (active_irqs << INTR_CLR_SHIFT));
-	spin_unlock_irqrestore(&vop->irq_lock, flags);
+	mutex_unlock(&vop->irq_lock);
 
 	/* This is expected for vop iommu irqs, since the irq is shared */
 	if (!active_irqs)
@@ -1042,8 +1020,8 @@ static irqreturn_t vop_isr(int irq, void *data)
 	}
 
 	drm_handle_vblank(vop->drm_dev, vop->pipe);
-	if (vop->vsync_work_pending)
-		queue_work(vop->vsync_wq, &vop->vsync_work);
+
+	vop_process_pending(vop);
 
 	return IRQ_HANDLED;
 }
@@ -1320,24 +1298,16 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 		return vop->irq;
 	}
 
-	spin_lock_init(&vop->reg_lock);
-	spin_lock_init(&vop->irq_lock);
-
-	vop->vsync_wq = create_singlethread_workqueue("vsync");
-	if (!vop->vsync_wq) {
-		dev_err(dev, "failed to create workqueue\n");
-		return -EINVAL;
-	}
-	INIT_WORK(&vop->vsync_work, vop_vsync_worker);
+	mutex_init(&vop->reg_lock);
+	mutex_init(&vop->irq_lock);
 
 	mutex_init(&vop->vsync_mutex);
 
-	ret = devm_request_irq(dev, vop->irq, vop_isr, IRQF_SHARED,
-			       dev_name(dev), vop);
-	if (ret) {
-		dev_err(dev, "cannot requeset irq%d - err %d\n", vop->irq, ret);
+	ret = devm_request_threaded_irq(dev, vop->irq, NULL, vop_isr,
+					IRQF_SHARED | IRQF_ONESHOT,
+					dev_name(dev), vop);
+	if (ret)
 		return ret;
-	}
 
 	/* IRQ is initially disabled; it gets enabled in power_on */
 	disable_irq(vop->irq);

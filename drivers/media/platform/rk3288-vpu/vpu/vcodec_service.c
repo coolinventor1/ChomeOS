@@ -1124,7 +1124,7 @@ void vcodec_set_client_type(int type, int work_session)
 	session->type = (enum VPU_CLIENT_TYPE) type;
 }
 
-int vcodec_set_reg(struct vpu_req *req, int work_session)
+int vcodec_set_reg(struct memory_area *regs, int work_session)
 {
 	struct vcodec_srv_inf *pservice = g_vpu_service;
 	struct vcodec_reg *reg;
@@ -1141,7 +1141,7 @@ int vcodec_set_reg(struct vpu_req *req, int work_session)
 		return -EINVAL;
 	}
 
-	reg = reg_init(pservice, session, req->req, req->size);
+	reg = reg_init(pservice, session, regs->data, regs->size);
 	if (NULL == reg) {
 		return -EFAULT;
 	} else {
@@ -1153,7 +1153,7 @@ int vcodec_set_reg(struct vpu_req *req, int work_session)
 	return 0;
 }
 
-int vcodec_get_reg(struct vpu_req *req, int work_session)
+int vcodec_get_reg(struct memory_area *regs, int work_session)
 {
 	struct vcodec_srv_inf *pservice = g_vpu_service;
 	struct vcodec_reg *reg;
@@ -1216,7 +1216,7 @@ int vcodec_get_reg(struct vpu_req *req, int work_session)
 		reg =
 		    list_entry(session->done.next, struct vcodec_reg,
 			       session_link);
-		return_reg(pservice, reg, req->req);
+		return_reg(pservice, reg, regs->data);
 	} else {
 		pr_err("done queue empty\n");
 	}

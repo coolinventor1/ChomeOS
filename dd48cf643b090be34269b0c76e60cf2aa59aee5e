@@ -16,6 +16,24 @@
       "revId": "dd48cf643b090be34269b0c76e60cf2aa59aee5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1cabfc_7dacb3af",
+        "filename": "Documentation/devicetree/bindings/edp/tegra_cpu_edp.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-18T09:24:13Z",
+      "side": 1,
+      "message": "This value is platform dependent, so should not set it to the regulator node. I think the \"regulator-ma\" caused some confusion, so it\u0027s better to named it as \"nvidia,edp-limit\".\n\nBTW I also check the \"regulator-max-microamp\", it seems some regulator device doesn\u0027t support it, such as palmas, and no common interface to export this value.",
+      "parentUuid": "7adfdb23_842baa71",
+      "revId": "dd48cf643b090be34269b0c76e60cf2aa59aee5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

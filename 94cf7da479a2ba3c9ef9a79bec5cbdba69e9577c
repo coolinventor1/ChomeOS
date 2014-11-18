@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_935864f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48fd2_0fffa5c1",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_2f02692f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "Please give a more detailed description of what was wrong and how this is fixing it.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_d3c14c10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48fd2_2f02692f",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_cc208f11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_ed68e5ea",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_ef1ea186",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "QUEUE_FREE indicates no buffers are allocated. Here we don\u0027t free buffers, just return them to userspace.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_33dbf0fb",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Please see my reply in s5p_mfc_dec.c",
+      "parentUuid": "9af48fd2_ef1ea186",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_ecc6abd7",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "The problem is setting the state we lose the information what\u0027s the original state was and we cannot return it back.\n\nHow about adding a new member \"flush_state\" to ctx, and set it to REQUEST in stop_streamming.\nIn try_run, set it to FLUSHING and issue the command.\nand reset it to FLUSHED when it is done.\n\nCan you be more specific why you don\u0027t like this ? Doing this is more straightforward. I don\u0027t see much benefit of previous proposal.",
+      "parentUuid": "9af48fd2_cf23ddd2",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad99b6e_aeed3720",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "Please don\u0027t use Chromium-style TODO with owner\u0027s name.\n\nAlso, which wait_for?",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_d38cac19",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Acknowledged. the following s5p_mfc_wait_for_done_ctx().",
+      "parentUuid": "7ad99b6e_aeed3720",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_b38120e0",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Yes, I am going to remove these TODO and just keep it locally.",
+      "parentUuid": "5ad69740_cd6d29f9",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad99b6e_0effabc1",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 1
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_f3720886",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Thanks. I found we actually has a flag for this, dpb_flush_flag.\nSo I used it and do the flush in try_run().",
+      "parentUuid": "7ad99b6e_0effabc1",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad99b6e_6e086f51",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 1
@@ -149,6 +293,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "Please use error codes.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_d3770c74",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad99b6e_6e086f51",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -178,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_acd0a388",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad99b6e_4e05b335",
+      "range": {
+        "startLine": 1062,
+        "startChar": 18,
+        "endLine": 1062,
+        "endChar": 31
+      },
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_af2899af",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 1
@@ -189,6 +375,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "So MFC returned an error at this point?\n\nAlso, streamoff mandates that all buffers are returned to the userspace so this must be ensured.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_affe590f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "The MFC returned error after we issue the command. So we got an error in s5p_mfc_irq.\nYes, that\u0027s why I am not sure if we need until the decoder_init was complete.",
+      "parentUuid": "9af48fd2_af2899af",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -212,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_d35eece5",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Right, that\u0027s how Exynos work now. So, it will wait until new buffer get allocated. We have discussed this. Let\u0027s fix it later, we agree doing this is incorrect. But let\u0027s me fix it later.\n\nActually, I didn\u0027t change any thing here. I just move it from try_run to here. This should to be done when with the state change. (Instead of in try_run).",
+      "parentUuid": "7ad99b6e_8ef27bfa",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_8f2dd5bf",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 1
@@ -223,6 +445,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "Not enough information in this comment.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_b35360dc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Keep this TODO local.",
+      "parentUuid": "9af48fd2_8f2dd5bf",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -246,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_8cd5e778",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48fd2_4f100d6d",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad99b6e_2e02672f",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
         "patchSetId": 1
@@ -263,6 +521,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_b32fe02e",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Move it to try_run.",
+      "parentUuid": "7ad99b6e_2e02672f",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_6f13d17b",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
         "patchSetId": 1
@@ -274,6 +550,24 @@
       "writtenOn": "2014-11-15T14:18:04Z",
       "side": 1,
       "message": "This function always returns success. And you never check it either.",
+      "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_6cbbdb48",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:31:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9af48fd2_6f13d17b",
       "revId": "94cf7da479a2ba3c9ef9a79bec5cbdba69e9577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

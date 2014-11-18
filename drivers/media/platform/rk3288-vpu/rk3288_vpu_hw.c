@@ -26,6 +26,12 @@ void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
 	/* TODO */
 }
 
+void rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
+				    void *dst, size_t dst_size)
+{
+	/* TODO */
+}
+
 void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
 		    struct rk3288_vpu_run_data *data)
 {

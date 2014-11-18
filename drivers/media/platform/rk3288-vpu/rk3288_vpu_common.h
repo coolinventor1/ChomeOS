@@ -227,6 +227,9 @@ void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
 				void *dst, size_t dst_size,
 				const u8 *header);
 
+void rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
+				    void *dst, size_t dst_size);
+
 void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
 		    struct rk3288_vpu_run_data *data);
 

@@ -64,6 +64,9 @@ RK3288_VPU_REG_DECLARE(ENC_STARET_OFFSET, 0x094, 0x1f800000, 23);
 /* output ctrl buf, hw put output buffers' sizes in this */
 RK3288_VPU_REG_DECLARE(ENC_BASE_CONTROL, 0x018, 0xffffffff, 0);
 
+/* output vp8 prob count buf */
+RK3288_VPU_REG_DECLARE(ENC_BASE_VP8_PROBCOUNT, 0x068, 0xffffffff, 0);
+
 /* output mv buf */
 RK3288_VPU_REG_DECLARE(ENC_BASE_MV_WRITE, 0x0d0, 0xffffffff, 0);
 
@@ -320,6 +323,8 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx,
 
 	rk3288_vpu_update_reg(regs, &ENC_BASE_CONTROL,
 			      hw_ctx->ctrl_buf.dma_addr);
+	rk3288_vpu_update_reg(regs, &ENC_BASE_VP8_PROBCOUNT,
+			      data->priv_dst_buf);
 	rk3288_vpu_update_reg(regs, &ENC_BASE_MV_WRITE,
 			      hw_ctx->mv_buf.dma_addr);
 

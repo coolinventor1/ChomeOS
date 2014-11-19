@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad07389_c84eef85",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-19T18:56:20Z",
+      "side": 1,
+      "message": "My question still stands: where is this documented in the TRM?",
+      "revId": "a748b7a41bd744c26caff33479e8424e938e25f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

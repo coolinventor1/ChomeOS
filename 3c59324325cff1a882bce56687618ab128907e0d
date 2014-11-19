@@ -123,6 +123,24 @@
       "revId": "3c59324325cff1a882bce56687618ab128907e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0d27eb_1cdf998f",
+        "filename": "include/linux/platform_data/memory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-19T14:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1baf06_1abfb9a2",
+      "revId": "3c59324325cff1a882bce56687618ab128907e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

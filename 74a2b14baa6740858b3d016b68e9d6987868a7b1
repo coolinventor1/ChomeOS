@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fad66b81_d0fcd481",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-19T19:28:23Z",
+      "side": 1,
+      "message": "l2_clk belongs together with \"krait_l2_*\" defines below.\nPlease move and rename to krait_l2_clk.",
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad66b81_b045e075",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-19T19:28:23Z",
+      "side": 1,
+      "message": "If we fail to set cpu_clk, we shouldn\u0027t need to update L2 clock. Right?\n\nI\u0027m thinking should just \"return ret\" here after printing the error.\n\nI also suspect if this fails once, it will fail everytime after that. Maybe change this to WARN_ONCE() type of output?\nPlease ask others at Qualcom if my guess is reasonable or not.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad66b81_90d1bc5f",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-19T19:28:23Z",
+      "side": 1,
+      "message": "The use of \"l2_rate\" is a bit confusing...can you please rename \"l2_rate\" to cpu_freq or max_cpu_freq?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad66b81_9009bc22",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-19T19:28:23Z",
+      "side": 1,
+      "message": "Move the clk_set_rate() call up to the for() loop where we discover cpu_freq is greater than krait_l2_points[].cpu_freq and remove line 123.",
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad66b81_70388811",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-19T19:28:23Z",
+      "side": 1,
+      "message": "Setting l2_clk to NULL is a good idea.\n\nBut this never gets tested in the code that uses l2_clk or sets things up to use l2_clk. Please restructure the code here to parse cache IFF l2_clk is found.\n\nkrait_l2_clk \u003d of_clk_get(cache, 0);\nif (IS_ERR(krait_l2_clk)) {\n    ret\u003dkrait_l2_clk;\n    krait_l2_clk\u003dNULL;\n    WARN_ONCE(\"Krait L2 clock not found! (%d)\", ret);\n} else {\n    /* parse cache */\n}\n\nAnd then make sure krait_l2_clk is not null before attempting to program it in krait_set_target().",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

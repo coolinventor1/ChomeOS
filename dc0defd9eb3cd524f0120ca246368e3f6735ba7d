@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0d27eb_994a9b83",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-19T01:45:21Z",
+      "side": 1,
+      "message": "I changed my mind on these again...  dev-\u003eevent_lock is shared with all of drm, not just the vop.  So, I think it is still safer to do the spin_lock_irqsave() flavor when grabbing the event_lock.  WDYT?",
+      "range": {
+        "startLine": 892,
+        "startChar": 1,
+        "endLine": 892,
+        "endChar": 29
+      },
+      "revId": "dc0defd9eb3cd524f0120ca246368e3f6735ba7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a4edf0c_db6873eb",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2014-11-19T03:44:28Z",
+      "side": 1,
+      "message": "ok, I\u0027ll remove the cpu/soc/gpu_iddq_value here.",
+      "parentUuid": "fa974b5c_a59fa8bf",
+      "revId": "93da15847c84274a33572b4866c92e56cf0db91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da9c4786_d525bc9e",
         "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-17T18:20:52Z",
       "side": 1,
       "message": "Where is this documented?  I don\u0027t see it in 13.3 in the TRM.",
+      "revId": "93da15847c84274a33572b4866c92e56cf0db91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa082bdb_7ad5f9f2",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2014-11-19T03:44:28Z",
+      "side": 1,
+      "message": "The value needs to be shifted left 1 position for alignment. I\u0027ll update the commit msg and the code here.",
+      "parentUuid": "da9c4786_d525bc9e",
       "revId": "93da15847c84274a33572b4866c92e56cf0db91b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

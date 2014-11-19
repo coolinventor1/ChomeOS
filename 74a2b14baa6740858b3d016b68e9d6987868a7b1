@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bad07389_c8138f4a",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-11-19T19:56:44Z",
+      "side": 1,
+      "message": "Hm.. it\u0027s up here in the clock area. Renaming to krait_l2_clk sounds fine.",
+      "parentUuid": "fad66b81_d0fcd481",
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fad66b81_b045e075",
         "filename": "drivers/cpufreq/cpufreq-krait.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
         "endLine": 112,
         "endChar": 8
       },
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bad07389_28198b6b",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-11-19T19:56:44Z",
+      "side": 1,
+      "message": "Correct, we should return earlier and not try to set l2 rates.",
+      "parentUuid": "fad66b81_b045e075",
       "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -82,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "bad07389_08164739",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-11-19T19:56:44Z",
+      "side": 1,
+      "message": "AH thanks, brain must have been tired.",
+      "parentUuid": "fad66b81_9009bc22",
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fad66b81_70388811",
         "filename": "drivers/cpufreq/cpufreq-krait.c",
         "patchSetId": 5
@@ -99,6 +153,24 @@
         "endLine": 210,
         "endChar": 9
       },
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bad07389_6823839f",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-11-19T19:56:44Z",
+      "side": 1,
+      "message": "The clock framework already takes care of the NULL check so we shouldn\u0027t litter drivers with NULL checks before calling clk APIs. Why are we optimizing the error path? Now we\u0027ll need to set krait_l2_clk to NULL in two places instead of one, so I fail to see how this is better.",
+      "parentUuid": "fad66b81_70388811",
       "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

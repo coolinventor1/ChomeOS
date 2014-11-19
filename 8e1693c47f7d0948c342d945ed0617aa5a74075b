@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "da6fe774_72106e6d",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-19T22:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a73f723_cbbe89a5",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8d1b44_b8ca7657",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1
@@ -230,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "1a7c1f2d_6bef21c5",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-19T22:12:25Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7a8d1b44_b8ca7657",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab25f12_5b6a035e",
         "filename": "sound/soc/qcom/lpass-cpu-dai.c",
         "patchSetId": 1
@@ -241,6 +277,24 @@
       "writtenOn": "2014-11-14T23:52:16Z",
       "side": 1,
       "message": "is there a reason to keep #if 0 code around?\nA comment to the effect of \"if clk is enabled, need to call double-negative function\" would work too.",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7c1f2d_abfc2980",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-19T22:12:25Z",
+      "side": 1,
+      "message": "Removed #if 0",
+      "parentUuid": "1ab25f12_5b6a035e",
       "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -328,6 +382,24 @@
       "writtenOn": "2014-11-14T23:52:16Z",
       "side": 1,
       "message": "Please add MODULE_VERSION",
+      "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7c1f2d_8bf7ed9b",
+        "filename": "sound/soc/qcom/lpass-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-19T22:12:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab25f12_3ba9771f",
       "revId": "8e1693c47f7d0948c342d945ed0617aa5a74075b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

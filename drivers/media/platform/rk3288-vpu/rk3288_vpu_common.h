@@ -112,6 +112,8 @@ struct rk3288_vpu_run_data {
 	size_t src_size[3];
 	size_t dst_size;
 
+	u8 keyframe;
+
 	const u8 *cpu_parameters;
 };
 

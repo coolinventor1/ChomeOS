@@ -70,6 +70,9 @@ RK3288_VPU_REG_DECLARE(ENC_BASE_VP8_PROBCOUNT, 0x068, 0xffffffff, 0);
 /* output mv buf */
 RK3288_VPU_REG_DECLARE(ENC_BASE_MV_WRITE, 0x0d0, 0xffffffff, 0);
 
+/* input request picture type(keyframe) */
+RK3288_VPU_REG_DECLARE(ENC_PICTURE_TYPE, 0x038, 0x00000018, 3);
+
 /* input cabac table */
 RK3288_VPU_REG_DECLARE(ENC_BASE_CABAC_CTX, 0x0cc, 0xffffffff, 0);
 
@@ -356,6 +359,8 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx,
 			      cabac_ctx_addr);
 	rk3288_vpu_update_reg(regs, &ENC_BASE_VP8_SEGMENT_MAP,
 			      cabac_ctx_addr + VP8_CABAC_CTX_SIZE);
+
+	data->keyframe = rk3288_vpu_get_reg(regs, &ENC_PICTURE_TYPE) & 0x01;
 }
 
 static void rockchip_vpu_task_func(struct work_struct *work)

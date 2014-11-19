@@ -1441,6 +1441,9 @@ static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
 							vb2_plane_vaddr(vb, 0),
 							vb2_plane_size(vb, 0));
 		vb2_set_plane_payload(vb, 0, length);
+
+		if (ctx->run.data.keyframe)
+			vb->v4l2_buf.flags |= V4L2_BUF_FLAG_KEYFRAME;
 	}
 
 	vpu_debug_leave();

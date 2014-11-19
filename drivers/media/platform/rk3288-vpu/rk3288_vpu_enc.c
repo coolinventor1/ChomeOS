@@ -516,17 +516,14 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			  pix_fmt_mp->width, mb_height);
 
 		for (i = 0; i < fmt->num_planes; ++i) {
-			u16 bytesperline =
 			pix_fmt_mp->plane_fmt[i].bytesperline =
 				ALIGN(pix_fmt_mp->width, MB_DIM)
 				* fmt->depth[i] / 8;
-			if (i == 0) {
-				pix_fmt_mp->plane_fmt[i].sizeimage =
-					bytesperline * mb_height * MB_SIZE;
-			} else {
-				pix_fmt_mp->plane_fmt[i].sizeimage =
-					bytesperline * mb_height * MB_SIZE / 2;
-			}
+			pix_fmt_mp->plane_fmt[i].sizeimage =
+				pix_fmt_mp->plane_fmt[i].bytesperline
+				* mb_height * MB_DIM;
+			if (i != 0)
+				pix_fmt_mp->plane_fmt[i].sizeimage /= 2;
 		}
 
 		memcpy(&ctx->src_fmt, pix_fmt_mp, sizeof(ctx->src_fmt));

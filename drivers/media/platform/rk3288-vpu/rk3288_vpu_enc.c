@@ -1395,14 +1395,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 			vpu_err("plane size is too small for capture\n");
 			ret = -EINVAL;
 		}
-
-		v4l2_ctrl_apply_store(&ctx->ctrl_handler,
-					vb->v4l2_buf.config_store);
-
-		rk3288_vpu_prepare_destination(ctx, vb2_plane_vaddr(vb, 0),
-						vb2_plane_size(vb, 0),
-						ctx->header);
-
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
@@ -1425,6 +1417,9 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 		if (i != ctx->vpu_src_fmt->num_planes)
 			ret = -EINVAL;
+
+		v4l2_ctrl_apply_store(&ctx->ctrl_handler,
+					vb->v4l2_buf.config_store);
 		break;
 
 	default:

@@ -26,10 +26,17 @@
 
 #include "rk3288_vpu_common.h"
 
-#define ASSERT(x)		WARN_ON(!(x))
+#define ASSERT(x)			WARN_ON(!(x))
 
-#define VP8_CABAC_CTX_OFFSET	192
-#define VP8_CABAC_CTX_SIZE	((55 + 96) << 3)
+#define VP8_CABAC_CTX_OFFSET		192
+#define VP8_CABAC_CTX_SIZE		((55 + 96) << 3)
+
+#define VP8_KEY_FRAME_HDR_SIZE		10
+#define VP8_INTER_FRAME_HDR_SIZE	3
+
+#define FIX_SIZE(w, h)			(round_up(w, 16) * round_up(h, 16))
+
+#define U32_ELEM(array, offset)		(((u32 *)array)[(offset) >> 2])
 
 struct rk3288_vpu_hw_work {
 	struct work_struct work;
@@ -94,10 +101,6 @@ RK3288_VPU_REG_DECLARE(ENC_BASE_IN_LUM, 0x02c, 0xffffffff, 0);
 RK3288_VPU_REG_DECLARE(ENC_BASE_IN_CB, 0x030, 0xffffffff, 0);
 RK3288_VPU_REG_DECLARE(ENC_BASE_IN_CR, 0x034, 0xffffffff, 0);
 
-#define FIX_SIZE(w, h)			(round_up(w, 16) * round_up(h, 16))
-
-#define U32_ELEM(array, offset)		(((u32 *)array)[(offset) >> 2])
-
 static u32 rk3288_vpu_get_reg(struct memory_area *regs,
 			      const struct rk3288_vpu_reg *reg)
 {
@@ -126,7 +129,7 @@ static void rk3288_vpu_update_reg(struct memory_area *regs,
 	U32_ELEM(regs->data, reg->base) = new_val;
 }
 
-static int dma_alloc(struct rk3288_vpu_dev *dev, size_t size,
+static inline int dma_alloc(struct rk3288_vpu_dev *dev, size_t size,
 		     struct dma_addr *addr)
 {
 	addr->vir_addr = dma_alloc_coherent(&dev->plat_dev->dev, size,
@@ -134,19 +137,11 @@ static int dma_alloc(struct rk3288_vpu_dev *dev, size_t size,
 	return addr->vir_addr == NULL ? -1 : 0;
 }
 
-static void dma_free(struct rk3288_vpu_dev *dev, size_t size,
+static inline void dma_free(struct rk3288_vpu_dev *dev, size_t size,
 		     struct dma_addr *addr)
 {
 	dma_free_coherent(&dev->plat_dev->dev, size, addr->vir_addr,
 			  addr->dma_addr);
-}
-
-void rk3288_vpu_prepare_destination(struct rk3288_vpu_ctx *ctx,
-				    void *dst, size_t dst_size,
-				    const u8 *header)
-{
-	ASSERT(dst_size >= RK3288_HEADER_SIZE);
-	memcpy(dst, (void *)header, RK3288_HEADER_SIZE);
 }
 
 int rk3288_vpu_init(struct rk3288_vpu_ctx *ctx)
@@ -261,20 +256,28 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 				    void *dst, size_t dst_size)
 {
 	struct rk3288_vpu_hw_ctx *hw_ctx = &ctx->hw_ctx;
+	struct rk3288_vpu_run_data *data = &ctx->run.data;
 
-	/* hardware will pass output sizes through this */
+	/* hardware will pass output parts' sizes through this */
 	u32 *size_array = (u32 *)hw_ctx->ctrl_buf.vir_addr;
 	size_t ext_hdr_size = size_array[0];
 	size_t data_size = size_array[1];
 
-	/***
-	 * From:
+	struct vp8_frame_tag *tag =
+		(struct vp8_frame_tag *)ctx->header;
+	size_t tag_size = data->keyframe? VP8_KEY_FRAME_HDR_SIZE :
+		VP8_INTER_FRAME_HDR_SIZE;
+
+	/**
+	 * move dct partition
+	 *
+	 * from:
 	 * |<--hdr-->|<--ext hdr-->|<-gap->|<---dct part---
 	 * |<-------dct part offset------->|
 	 *
-	 * To:
+	 * to:
 	 * |<--hdr-->|<--ext hdr-->|<---dct part---
-	 ***/
+	 */
 	void *move_dst = dst + hw_ctx->hdr_size + ext_hdr_size;
 	void *move_src = dst + hw_ctx->dct_partition_offset;
 
@@ -287,6 +290,17 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 		__func__, hw_ctx->hdr_size, ext_hdr_size, data_size);
 
 	memmove(move_dst, move_src, data_size);
+
+	/**
+	 * patch frame tag
+	 *
+	 * |<--hdr size-->|<--ext hdr-->|<---dct part---
+	 * |<-tag->|<---length in tag-->|
+	 */
+	tag->length = hw_ctx->hdr_size + ext_hdr_size - tag_size;
+	tag->frame_type = !data->keyframe;
+
+	memcpy(dst, ctx->header, hw_ctx->hdr_size);
 
 	return hw_ctx->hdr_size + ext_hdr_size + data_size;
 }
@@ -303,29 +317,27 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx,
 
 	dma_addr_t cabac_ctx_addr = data->priv_src_buf +
 				    VP8_CABAC_CTX_OFFSET;
-
 	dma_addr_t rec_buf = hw_ctx->ext_buf.dma_addr +
 			     ((hw_ctx->ref_buf == hw_ctx->ext_buf.dma_addr) ?
 			     ref_size : 0);
 
-	/* userspace will pass hdr size through this  */
-	size_t hdr_size = rk3288_vpu_get_reg(regs, &ENC_BASE_STREAM);
+	size_t aligned_size = rk3288_vpu_get_reg(regs, &ENC_BASE_STREAM);
+	size_t start_offset = rk3288_vpu_get_reg(regs, &ENC_STARET_OFFSET);
+	dma_addr_t dst_addr = data->dst_buf + aligned_size;
 
-	/***
-	 * stream addr-->|
-	 * align 64bits->|<-start offset->|
-	 * |<---------header size-------->|<---dst buf---
-	 ***/
-	dma_addr_t dst_buf = data->dst_buf + hdr_size;
-	dma_addr_t stream_addr = round_down(dst_buf, 8);
-	u32 start_offset = (dst_buf - stream_addr) << 3;
-	hw_ctx->hdr_size = hdr_size;
+	/**
+         * Userspace will pass 8 bytes aligned size(round_down) to us,
+         * so we need to plus start offset to get real header size.
+         *
+         * |<-aligned size->|<-start offset->|
+         * |<----------header size---------->|
+	 */
+	hw_ctx->hdr_size = aligned_size + (start_offset >> 3);
 
 	/* 1 / 10 for header, rest for dct partion */
 	hw_ctx->dct_partition_offset = round_up(data->dst_size / 10, 8);
 
-	rk3288_vpu_update_reg(regs, &ENC_BASE_STREAM, stream_addr);
-	rk3288_vpu_update_reg(regs, &ENC_STARET_OFFSET, start_offset);
+	rk3288_vpu_update_reg(regs, &ENC_BASE_STREAM, dst_addr);
 
 	memset(hw_ctx->ctrl_buf.vir_addr, 0, CTRL_BUF_SIZE);
 	rk3288_vpu_update_reg(regs, &ENC_BASE_CONTROL,

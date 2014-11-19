@@ -191,7 +191,7 @@ struct rk3288_vpu_ctx {
 	unsigned long state;
 };
 
-/*
+/**
  * struct rk3288_vpu_fmt - structure used to store information about
  * pixelformats used by the VPU
  */
@@ -225,10 +225,6 @@ struct rk3288_vpu_control {
 	bool is_read_only:1;
 	bool can_store:1;
 };
-
-void rk3288_vpu_prepare_destination(struct rk3288_vpu_ctx *ctx,
-				    void *dst, size_t dst_size,
-				    const u8 *header);
 
 int rk3288_vpu_init(struct rk3288_vpu_ctx *ctx);
 

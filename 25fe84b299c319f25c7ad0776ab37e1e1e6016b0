@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a55ffac_988bc1af",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11438,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T00:10:23Z",
+      "side": 1,
+      "message": "so in the dark resume case, we\u0027re going to turn dpms off. Which means on the next resume, we\u0027re resuming to dpms off and only turn things on when user space kicks in. That would resume is slow, wouldn\u0027t it?",
+      "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -80,6 +80,23 @@
       "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a55ffac_42ac77fd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-19T07:07:29Z",
+      "side": 1,
+      "message": "Why do we need to enable these clks? Do we expect them to be disabled? It seems to me that ddr just wouldn\u0027t work if these were disabled.",
+      "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

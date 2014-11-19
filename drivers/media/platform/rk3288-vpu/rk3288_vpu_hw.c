@@ -377,10 +377,14 @@ static void rockchip_vpu_task_func(struct work_struct *work)
 
 	u32 codec_mode = ctx->vpu_dst_fmt->codec_mode;
 
+	u8 regs_buf[RK3288_REG_PARAMS_SIZE];
+
 	struct memory_area regs = {
-		.data = (void *)data->cpu_parameters,
-		.size = RK3288_REG_PARAMS_SIZE
+		.data = (void *)regs_buf,
+		.size = sizeof(regs_buf),
 	};
+
+	memcpy(regs.data, data->cpu_parameters, regs.size);
 
 	switch (codec_mode) {
 	case RK_VPU_CODEC_H264D:

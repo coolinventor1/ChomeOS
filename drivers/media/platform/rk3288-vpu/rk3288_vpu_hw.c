@@ -324,6 +324,7 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx,
 	rk3288_vpu_update_reg(regs, &ENC_BASE_STREAM, stream_addr);
 	rk3288_vpu_update_reg(regs, &ENC_STARET_OFFSET, start_offset);
 
+	memset(hw_ctx->ctrl_buf.vir_addr, 0, CTRL_BUF_SIZE);
 	rk3288_vpu_update_reg(regs, &ENC_BASE_CONTROL,
 			      hw_ctx->ctrl_buf.dma_addr);
 	rk3288_vpu_update_reg(regs, &ENC_BASE_VP8_PROBCOUNT,

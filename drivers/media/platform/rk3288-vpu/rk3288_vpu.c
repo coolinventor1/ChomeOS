@@ -366,6 +366,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		goto err_enc_alloc;
 	}
 
+	INIT_LIST_HEAD(&dev->ready_ctxs);
 	vfd->fops = &rk3288_vpu_fops;
 	vfd->ioctl_ops = get_enc_v4l2_ioctl_ops();
 	vfd->release = video_device_release;

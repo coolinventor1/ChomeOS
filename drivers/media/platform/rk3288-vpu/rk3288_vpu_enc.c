@@ -402,11 +402,11 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 
 	switch (f->type) {
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		memcpy(&f->fmt.pix_mp, &ctx->src_fmt, sizeof(f->fmt.pix_mp));
+		memcpy(&f->fmt.pix_mp, &ctx->dst_fmt, sizeof(f->fmt.pix_mp));
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		memcpy(&f->fmt.pix_mp, &ctx->dst_fmt, sizeof(f->fmt.pix_mp));
+		memcpy(&f->fmt.pix_mp, &ctx->src_fmt, sizeof(f->fmt.pix_mp));
 		break;
 
 	default:

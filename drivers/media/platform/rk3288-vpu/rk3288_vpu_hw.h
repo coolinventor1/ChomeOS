@@ -83,14 +83,14 @@ struct dma_addr {
 
 struct rk3288_vpu_hw_ctx {
 
-	/* maybe replace it with a gloable work_queue in rk3288_vpu_dev*/
+	/* maybe replace it with a globle work_queue in rk3288_vpu_dev*/
 	struct workqueue_struct *work_queue;
 
 	uint32_t session_id;
 	uint32_t dct_partition_offset;
 	uint32_t hdr_size;
 
-	/* for hardware to store output bufs' sizes */
+	/* for hardware to store output parts' sizes */
 	struct dma_addr ctrl_buf;
 
 	/* mv buffer for encode */
@@ -99,8 +99,31 @@ struct rk3288_vpu_hw_ctx {
 	/* ref & rec bufs */
 	struct dma_addr ext_buf;
 
-	/* reference buffer */
+	/* current ref buffer */
 	dma_addr_t ref_buf;
+};
+
+/**
+ * struct vp8_frame_tag - 	Common tag of each vp8 frame(needs 7 extra
+ * 				bytes for keyframe)
+ *
+ * @frame_type:	Frame type(1 bit)
+ * 		0 for key frames, 1 for inter-frame.
+ * @level:	Version number(3 bits)
+ * 		0 - 3 are defined as four different profiles with different
+ * 		decoding complexity; other values for future use.
+ * @show_frame:	Show frame tag(1 bit)
+ * 		0 – current frame not for display
+ * 		1 - current frame is for display.
+ * @length:	Length(19 bits)
+ * 		Containing the size of the hdr size(expect tag size) in bytes.
+ */
+struct vp8_frame_tag {
+    u32 frame_type: 1;
+    u32 level: 3;
+    u32 show_frame: 1;
+    u32 length: 19;
+    u8 extra_bytes[0];
 };
 
 #endif /*_RK3288_VPU_HW_*/

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad56f7b_4d27ad21",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/vcodec_service.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-19T19:47:40Z",
+      "side": 1,
+      "message": "The drivers normally call pm_runtime_get[_sync] and pm_runtime_put[_sync] instead of pm_runtime_suspend and pm_runtime_resume, which are normally done by core/bus code.\n\nIn fact, the whole code power off business should probably be converted to runtime autosuspend.",
+      "revId": "f10bf0a95f940fdfbac7465ace1001afd252756c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a99e3f9_6224524e",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/vcodec_service.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-19T19:47:40Z",
+      "side": 1,
+      "message": "You also need pm_runtime_set_active() here.",
+      "revId": "f10bf0a95f940fdfbac7465ace1001afd252756c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

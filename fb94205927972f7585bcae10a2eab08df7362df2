@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "9aee4f33_c5f42e34",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-19T14:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa082bdb_fac4696f",
+      "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae44753_047d7854",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 11
@@ -60,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "9aee4f33_a5f92a2c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-19T14:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa082bdb_3a642107",
+      "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0d27eb_d9441377",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 11
@@ -83,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "9aee4f33_e503327c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-19T14:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0d27eb_d9441377",
+      "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a55ffac_42ac77fd",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 11
@@ -94,6 +148,24 @@
       "writtenOn": "2014-11-19T07:07:29Z",
       "side": 1,
       "message": "Why do we need to enable these clks? Do we expect them to be disabled? It seems to me that ddr just wouldn\u0027t work if these were disabled.",
+      "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aee4f33_c51b8ede",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-19T14:15:53Z",
+      "side": 1,
+      "message": "The clocks of pclk_ddrupctl0/1 and pclk_publ0/1 are only use for support clock to access ddr control and PHY\u0027s registers.If we don\u0027t read/write ddr registers,we don\u0027t need it.Because clk-rk3288.c disable them now，so we need use the function of dmc_pclk_ptcl_publ_enable to enable them before change ddr pctl and PHY.When finish ddr change frequency use the function of dmc_pclk_ptcl_publ_disable to restore them.",
+      "parentUuid": "1a55ffac_42ac77fd",
       "revId": "fb94205927972f7585bcae10a2eab08df7362df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1418,6 +1418,12 @@ static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
 	    && test_bit(VPU_CTX_OUT_STREAMING, &ctx->state)) {
+		ret = rk3288_vpu_init(ctx);
+		if (ret < 0) {
+			vpu_err("rk3288_vpu_init failed\n");
+			return ret;
+		}
+
 		set_bit(VPU_CTX_STREAMING, &ctx->state);
 		rk3288_vpu_try_context(dev, ctx);
 	}
@@ -1461,6 +1467,10 @@ static void rk3288_vpu_stop_streaming(struct vb2_queue *q)
 
 	if (test_bit(VPU_CTX_ACTIVE, &ctx->state))
 		wait_for_completion(&ctx->complete);
+
+	if (!test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
+	    && !test_bit(VPU_CTX_OUT_STREAMING, &ctx->state))
+		rk3288_vpu_deinit(ctx);
 
 	vpu_debug_leave();
 }

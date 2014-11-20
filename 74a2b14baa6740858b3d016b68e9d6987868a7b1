@@ -174,6 +174,24 @@
       "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe73d92_e283e692",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-20T17:22:07Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at the clock framework - if clock framework will not call set_target with clk \u003d\u003d NULL, then I agree set_target doesn\u0027t need to check - ignore that part of my previous comment.\n\nI was reducing the \"error path code length\" to have less code to think about in the error case. When reviewing the code, I\u0027m looking at the duration that \"IS_ERR(krait_l2_clk)\" is true and making sure code didn\u0027t make assumptions about krait_l2_clk. Restructuring the code makes it easier to review.",
+      "parentUuid": "bad07389_6823839f",
+      "revId": "74a2b14baa6740858b3d016b68e9d6987868a7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

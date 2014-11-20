@@ -323,6 +323,7 @@ struct s5p_mfc_priv_buf {
  * @ctx:		array of driver contexts
  * @curr_ctx:		number of the currently running context
  * @ctx_work_bits:	used to mark which contexts are waiting for hardware
+ * @ctx_work_reqs:	used to mark which contexts are requested for hardware
  * @watchdog_cnt:	counter for the watchdog
  * @watchdog_workqueue:	workqueue for the watchdog
  * @watchdog_work:	worker for the watchdog
@@ -367,6 +368,7 @@ struct s5p_mfc_dev {
 	struct s5p_mfc_ctx *ctx[MFC_NUM_CONTEXTS];
 	int curr_ctx;
 	unsigned long ctx_work_bits;
+	unsigned long ctx_work_reqs;
 	atomic_t watchdog_cnt;
 	struct timer_list watchdog_timer;
 	struct workqueue_struct *watchdog_workqueue;
@@ -746,10 +748,14 @@ struct mfc_control {
 #define ctrl_to_ctx(__ctrl) \
 	container_of((__ctrl)->handler, struct s5p_mfc_ctx, ctrl_handler)
 
+/* Helper functions for interrupt processing */
+
+/* Remove from hw execution round robin */
 void clear_work_bit(struct s5p_mfc_ctx *ctx);
-void set_work_bit(struct s5p_mfc_ctx *ctx);
 void clear_work_bit_irqsave(struct s5p_mfc_ctx *ctx);
-void set_work_bit_irqsave(struct s5p_mfc_ctx *ctx);
+
+/* Add to hw execution round robin */
+void request_work_bit_irqsave(struct s5p_mfc_ctx *ctx);
 
 int s5p_mfc_hw_lock(struct s5p_mfc_dev *dev);
 void s5p_mfc_hw_unlock(struct s5p_mfc_dev *dev);

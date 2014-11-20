@@ -755,7 +755,7 @@ static int enc_post_seq_start(struct s5p_mfc_ctx *ctx)
 	if (!IS_MFCV6(dev)) {
 		ctx->state = MFCINST_RUNNING;
 		if (s5p_mfc_ctx_ready(ctx))
-			set_work_bit_irqsave(ctx);
+			request_work_bit_irqsave(ctx);
 		s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 	} else {
 		ctx->dpb_count = s5p_mfc_hw_call(dev->mfc_ops,
@@ -1179,7 +1179,7 @@ static int vidioc_reqbufs(struct file *file, void *priv,
 				vb2_reqbufs(&ctx->vq_src, reqbufs);
 				return -ENOMEM;
 			}
-			set_work_bit_irqsave(ctx);
+			request_work_bit_irqsave(ctx);
 			s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		}
 
@@ -1783,7 +1783,7 @@ int vidioc_encoder_cmd(struct file *file, void *priv,
 			mfc_debug(2, "EOS: empty src queue, entering finishing state\n");
 			ctx->state = MFCINST_FINISHING;
 			if (s5p_mfc_ctx_ready(ctx))
-				set_work_bit_irqsave(ctx);
+				request_work_bit_irqsave(ctx);
 			spin_unlock_irqrestore(&dev->irqlock, flags);
 			s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		} else {
@@ -2014,7 +2014,7 @@ static int s5p_mfc_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	/* If context is ready then dev = work->data;schedule it to run */
 	if (s5p_mfc_ctx_ready(ctx))
-		set_work_bit_irqsave(ctx);
+		request_work_bit_irqsave(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
@@ -2098,7 +2098,7 @@ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
 		mfc_err("unsupported buffer type (%d)\n", vq->type);
 	}
 	if (s5p_mfc_ctx_ready(ctx))
-		set_work_bit_irqsave(ctx);
+		request_work_bit_irqsave(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 }
 

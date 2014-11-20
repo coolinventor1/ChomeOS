@@ -52,9 +52,6 @@ int debug;
 module_param(debug, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(debug, "Debug level - higher value produces more verbose messages");
 
-/* Helper functions for interrupt processing */
-
-/* Remove from hw execution round robin */
 void clear_work_bit(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
@@ -64,17 +61,6 @@ void clear_work_bit(struct s5p_mfc_ctx *ctx)
 	spin_unlock(&dev->condlock);
 }
 
-/* Add to hw execution round robin */
-void set_work_bit(struct s5p_mfc_ctx *ctx)
-{
-	struct s5p_mfc_dev *dev = ctx->dev;
-
-	spin_lock(&dev->condlock);
-	__set_bit(ctx->num, &dev->ctx_work_bits);
-	spin_unlock(&dev->condlock);
-}
-
-/* Remove from hw execution round robin */
 void clear_work_bit_irqsave(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
@@ -85,14 +71,13 @@ void clear_work_bit_irqsave(struct s5p_mfc_ctx *ctx)
 	spin_unlock_irqrestore(&dev->condlock, flags);
 }
 
-/* Add to hw execution round robin */
-void set_work_bit_irqsave(struct s5p_mfc_ctx *ctx)
+void request_work_bit_irqsave(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
 	unsigned long flags;
 
 	spin_lock_irqsave(&dev->condlock, flags);
-	__set_bit(ctx->num, &dev->ctx_work_bits);
+	__set_bit(ctx->num, &dev->ctx_work_reqs);
 	spin_unlock_irqrestore(&dev->condlock, flags);
 }
 

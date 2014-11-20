@@ -566,7 +566,7 @@ static int reqbufs_capture(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx,
 		ctx->capture_state = QUEUE_BUFS_MMAPED;
 
 		if (s5p_mfc_ctx_ready(ctx))
-			set_work_bit_irqsave(ctx);
+			request_work_bit_irqsave(ctx);
 		s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		s5p_mfc_wait_for_done_ctx(ctx, S5P_MFC_R2H_CMD_INIT_BUFFERS_RET,
 					  0);
@@ -824,7 +824,7 @@ int vidioc_decoder_cmd(struct file *file, void *priv,
 			mfc_err("EOS: empty src queue, entering finishing state");
 			ctx->state = MFCINST_FINISHING;
 			if (s5p_mfc_ctx_ready(ctx))
-				set_work_bit_irqsave(ctx);
+				request_work_bit_irqsave(ctx);
 			spin_unlock_irqrestore(&dev->irqlock, flags);
 			s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 		} else {
@@ -1029,7 +1029,7 @@ static int s5p_mfc_start_streaming(struct vb2_queue *q, unsigned int count)
 		ctx->state = MFCINST_RUNNING;
 	/* If context is ready then dev = work->data;schedule it to run */
 	if (s5p_mfc_ctx_ready(ctx))
-		set_work_bit_irqsave(ctx);
+		request_work_bit_irqsave(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 	return 0;
 }
@@ -1066,7 +1066,7 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 
 	s5p_mfc_hw_unlock(dev);
 	if (ctx->dpb_flush_flag)
-		set_work_bit_irqsave(ctx);
+		request_work_bit_irqsave(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 	return 0;
 }
@@ -1099,7 +1099,7 @@ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
 		mfc_err("Unsupported buffer type (%d)\n", vq->type);
 	}
 	if (s5p_mfc_ctx_ready(ctx))
-		set_work_bit_irqsave(ctx);
+		request_work_bit_irqsave(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
 }
 

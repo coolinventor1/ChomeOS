@@ -21,7 +21,10 @@
 #include <linux/irqchip.h>
 #include <asm/mach/arch.h>
 #include <asm/mach/map.h>
+#include <asm/tlbflush.h>
+#include <asm/cacheflush.h>
 #include <asm/hardware/cache-l2x0.h>
+#include <soc/rockchip/memory.h>
 #include "core.h"
 #include "pm.h"
 
@@ -32,6 +35,22 @@ static void __init rockchip_dt_init(void)
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
 	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
 }
+
+static struct map_desc rk3288_sram_desc[] __initdata = {
+	{
+	.virtual = (unsigned long)RK3288_SRAM_BASE,
+	.pfn = __phys_to_pfn(RK3288_SRAM_PHYS),
+	.length = RK3288_SRAM_SIZE,
+	.type = MT_MEMORY_RWX_NONCACHED,
+	}
+};
+
+static __init void rk3288_io_init(void)
+{
+	iotable_init(rk3288_sram_desc, ARRAY_SIZE(rk3288_sram_desc));
+	debug_ll_io_init();
+}
+
 
 static const char * const rockchip_board_dt_compat[] = {
 	"rockchip,rk2928",
@@ -44,5 +63,6 @@ static const char * const rockchip_board_dt_compat[] = {
 
 DT_MACHINE_START(ROCKCHIP_DT, "Rockchip Cortex-A9 (Device Tree)")
 	.init_machine	= rockchip_dt_init,
+	.map_io		= rk3288_io_init,
 	.dt_compat	= rockchip_board_dt_compat,
 MACHINE_END

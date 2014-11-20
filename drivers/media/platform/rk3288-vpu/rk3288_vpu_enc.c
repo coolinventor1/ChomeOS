@@ -851,9 +851,30 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		memcpy(ctx->priv_src, ctrl->p_new.p, RK3288_HW_PARAMS_SIZE);
 		break;
 
-	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
 
-		memcpy(ctrl->p_new.p, ctx->priv_dst, RK3288_RET_PARAMS_SIZE);
+	vpu_debug_leave();
+
+	return ret;
+}
+
+static int rk3288_vpu_enc_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
+		memcpy(ctrl->p_cur.p, ctx->priv_dst, RK3288_RET_PARAMS_SIZE);
 		break;
 
 	default:
@@ -869,6 +890,7 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 
 static const struct v4l2_ctrl_ops rk3288_vpu_enc_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_enc_s_ctrl,
+	.g_volatile_ctrl = rk3288_vpu_enc_g_volatile_ctrl,
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,

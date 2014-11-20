@@ -34,6 +34,24 @@
       "revId": "dd48cf643b090be34269b0c76e60cf2aa59aee5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff84938_03081296",
+        "filename": "Documentation/devicetree/bindings/edp/tegra_cpu_edp.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-20T23:02:08Z",
+      "side": 1,
+      "message": "Ok, a rename might be a good approach here then.",
+      "parentUuid": "fa1cabfc_7dacb3af",
+      "revId": "dd48cf643b090be34269b0c76e60cf2aa59aee5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

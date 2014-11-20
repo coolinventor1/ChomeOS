@@ -34,6 +34,24 @@
       "revId": "1e12629dcefa9cd700a93d8db08e8b05058de448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffb4d34_1e718dff",
+        "filename": "drivers/gpu/drm/udl/udl_dmabuf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-20T20:28:39Z",
+      "side": 1,
+      "message": "The whole driver (and really, the whole drm) is using ret like that though, changing it will make that inconsistent.",
+      "parentUuid": "ffe73d92_0b9ee5f2",
+      "revId": "1e12629dcefa9cd700a93d8db08e8b05058de448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

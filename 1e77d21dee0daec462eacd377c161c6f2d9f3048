@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "7a26fb9d_89041d09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-20T17:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f582fe17_7e7f194e",
+      "revId": "1e77d21dee0daec462eacd377c161c6f2d9f3048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1594f24f_da3c99b8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ba2cf37b_eb866df4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-20T17:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1594f24f_da3c99b8",
+      "revId": "1e77d21dee0daec462eacd377c161c6f2d9f3048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f582fe17_7ee639c2",
         "filename": "chromeos/config/x86_64/common.config",
         "patchSetId": 1
@@ -65,6 +101,24 @@
         "endLine": 248,
         "endChar": 28
       },
+      "revId": "1e77d21dee0daec462eacd377c161c6f2d9f3048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a26fb9d_a909d921",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-20T17:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f582fe17_7ee639c2",
       "revId": "1e77d21dee0daec462eacd377c161c6f2d9f3048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

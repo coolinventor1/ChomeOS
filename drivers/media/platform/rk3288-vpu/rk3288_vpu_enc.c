@@ -1068,6 +1068,7 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
 				   struct rk3288_vpu_run *run)
 {
 	struct rk3288_vpu_buf *src, *dst;
+	int i;
 
 	src = list_entry(ctx->src_queue.next, struct rk3288_vpu_buf, list);
 	dst = list_entry(ctx->dst_queue.next, struct rk3288_vpu_buf, list);
@@ -1081,11 +1082,13 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
 	run->src_buf = src->b;
 	run->dst_buf = dst->b;
 
-	run->data.src_buf = vb2_dma_contig_plane_dma_addr(src->b, 0);
 	run->data.dst_buf = vb2_dma_contig_plane_dma_addr(dst->b, 0);
-
-	run->data.src_size = vb2_plane_size(src->b, 0);
 	run->data.dst_size = vb2_plane_size(dst->b, 0);
+
+	for (i = 0; i < src->b->num_planes; ++i) {
+		run->data.src_buf[i] = vb2_dma_contig_plane_dma_addr(src->b, i);
+		run->data.src_size[i] = vb2_plane_size(src->b, i);
+	}
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)

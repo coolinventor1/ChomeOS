@@ -106,10 +106,10 @@ struct rk3288_vpu_run_data {
 	dma_addr_t priv_src_buf;
 	dma_addr_t priv_dst_buf;
 
-	dma_addr_t src_buf;
+	dma_addr_t src_buf[3];
 	dma_addr_t dst_buf;
 
-	size_t src_size;
+	size_t src_size[3];
 	size_t dst_size;
 
 	const u8 *cpu_parameters;

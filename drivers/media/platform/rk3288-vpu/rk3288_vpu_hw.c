@@ -341,24 +341,10 @@ static void vp8_patch_regs(struct rk3288_vpu_ctx *ctx,
 			      rec_buf + FIX_SIZE(width, height));
 	hw_ctx->ref_buf = rec_buf;
 
-#if 0
-	/* TODO:set src bufs */
-	/* set src bufs */
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_LUM,
-			      data->src_buf_lum);
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CB,
-			      data->src_buf_cb);
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CR,
-			      data->src_buf_cr);
-#else
-	/* just for test */
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_LUM,
-			      data->src_buf);
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CB,
-			      data->src_buf);
-	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CR,
-			      data->src_buf);
-#endif
+	/* set src buf */
+	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_LUM, data->src_buf[0]);
+	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CB, data->src_buf[1]);
+	rk3288_vpu_update_reg(regs, &ENC_BASE_IN_CR, data->src_buf[2]);
 
 	/* these two tables are stored in contiguous space */
 	rk3288_vpu_update_reg(regs, &ENC_BASE_CABAC_CTX,

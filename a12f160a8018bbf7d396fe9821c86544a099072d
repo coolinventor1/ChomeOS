@@ -16,6 +16,24 @@
       "revId": "a12f160a8018bbf7d396fe9821c86544a099072d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffb4d34_212d48bd",
+        "filename": "drivers/gpu/drm/udl/udl_dmabuf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-11-20T20:30:04Z",
+      "side": 1,
+      "message": "yes except that udl_gem_get_pages is a static function... I can call it if I predeclare it in udl_drv.h",
+      "parentUuid": "7ffb4d34_c1e90417",
+      "revId": "a12f160a8018bbf7d396fe9821c86544a099072d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

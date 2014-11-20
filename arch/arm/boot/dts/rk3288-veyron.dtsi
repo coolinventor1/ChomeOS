@@ -308,6 +308,8 @@
 	vqmmc-supply = <&vccio_sd>;
 	wp-gpios = <&gpio7 10 GPIO_ACTIVE_LOW>;
 	wp-inverted;
+	default-sample-phase = <90>;
+	default-drv-phase = <270>;
 };
 
 &spi0 {

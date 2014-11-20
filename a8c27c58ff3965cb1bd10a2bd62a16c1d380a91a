@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "5ff84938_7da09788",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-20T20:59:30Z",
+      "side": 1,
+      "message": "That line should just deidle the domain again. It\u0027s good to remove redundant code though.",
+      "parentUuid": "3a472340_4cbf9fa1",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8acf9b_1fb5a3c1",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12

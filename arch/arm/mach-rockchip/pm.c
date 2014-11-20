@@ -163,29 +163,46 @@ static void rk3288_suspend_finish(void)
 		pr_warn("suspend finish failed\n");
 }
 
-static int rk3288_suspend_iomap(void)
+static int rk3288_suspend_init(void)
 {
-	struct device_node *node;
+	struct device_node *sram_np;
 	struct resource res;
+	int ret;
 
-	node = of_find_compatible_node(NULL, NULL, "rockchip,rk3288-pmu-sram");
-	if (!node) {
-		pr_err("%s: could not find bootram dt node\n", __func__);
-		return -1;
+	pmu_regmap = syscon_regmap_lookup_by_compatible(
+				"rockchip,rk3288-pmu");
+	if (IS_ERR(pmu_regmap)) {
+		pr_err("%s: could not find pmu regmap\n", __func__);
+		return PTR_ERR(pmu_regmap);
 	}
 
-	rk3288_bootram_base = of_iomap(node, 0);
+	sgrf_regmap = syscon_regmap_lookup_by_compatible(
+				"rockchip,rk3288-sgrf");
+	if (IS_ERR(sgrf_regmap)) {
+		pr_err("%s: could not find sgrf regmap\n", __func__);
+		return PTR_ERR(pmu_regmap);
+	}
+
+	sram_np = of_find_compatible_node(NULL, NULL,
+					  "rockchip,rk3288-pmu-sram");
+	if (!sram_np) {
+		pr_err("%s: could not find bootram dt node\n", __func__);
+		return -ENODEV;
+	}
+
+	rk3288_bootram_base = of_iomap(sram_np, 0);
 	if (!rk3288_bootram_base) {
 		pr_err("%s: could not map bootram base\n", __func__);
-		return -1;
+		return -EINVAL;
 	}
 
-	if (of_address_to_resource(node, 0, &res)) {
+	if (of_address_to_resource(sram_np, 0, &res)) {
 		pr_err("%s: could not get bootram phy addr\n", __func__);
-		return -1;
+		return -EINVAL;
 	}
-
 	rk3288_bootram_phy = res.start;
+
+	of_node_put(sram_np);
 
 	rk3288_config_bootdata();
 
@@ -194,31 +211,6 @@ static int rk3288_suspend_iomap(void)
 	       rk3288_bootram_sz);
 
 	return 0;
-}
-
-static int rk3288_suspend_init(void)
-{
-	int ret;
-
-	pmu_regmap = syscon_regmap_lookup_by_compatible(
-				"rockchip,rk3288-pmu");
-
-	if (IS_ERR(pmu_regmap)) {
-		pr_err("%s: could not find pmu regmap\n", __func__);
-		return -1;
-	}
-
-	sgrf_regmap = syscon_regmap_lookup_by_compatible(
-				"rockchip,rk3288-sgrf");
-
-	if (IS_ERR(sgrf_regmap)) {
-		pr_err("%s: could not find sgrf regmap\n", __func__);
-		return -1;
-	}
-
-	ret = rk3288_suspend_iomap();
-
-	return ret;
 }
 
 static const struct platform_suspend_ops rk3288_suspend_ops = {

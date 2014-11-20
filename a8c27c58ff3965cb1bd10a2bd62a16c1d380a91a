@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "5a3a17aa_edaf6574",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64abc9_fa4809ac",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac483d1_c4fc1e82",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 12
@@ -42,6 +60,24 @@
         "endLine": 554,
         "endChar": 27
       },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3a17aa_4dbf99a1",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac483d1_c4fc1e82",
       "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3a472340_4cbf9fa1",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8acf9b_bf8cb718",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8acf9b_1fb5a3c1",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12
@@ -82,6 +136,24 @@
       "writtenOn": "2014-11-20T03:52:23Z",
       "side": 1,
       "message": "nit: \nBlank line between #define and function.  Here and everywhere in this file.",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a472340_ac8c8318",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8acf9b_1fb5a3c1",
       "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "1a441f3a_4bbf85a1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac483d1_04c8f65e",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa64abc9_fa71e9ff",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12
@@ -128,6 +218,24 @@
         "endLine": 365,
         "endChar": 11
       },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a472340_cc81cfdf",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64abc9_fa71e9ff",
       "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "3a472340_ec868bf4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64abc9_1a577d4f",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8acf9b_5fbf2ba1",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12
@@ -174,6 +300,24 @@
         "endLine": 1238,
         "endChar": 20
       },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3a17aa_6d6e15a0",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8acf9b_5fbf2ba1",
       "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -203,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "3a472340_ac772374",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac483d1_a4fda280",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa64abc9_5a61f52c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12
@@ -226,6 +388,24 @@
     },
     {
       "key": {
+        "uuid": "5a3a17aa_adc1dd10",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64abc9_5a61f52c",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ac483d1_e4f79a9a",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 12
@@ -243,6 +423,24 @@
         "endLine": 1533,
         "endChar": 10
       },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3a17aa_8dbc2194",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-20T13:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac483d1_e4f79a9a",
       "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

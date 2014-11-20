@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a441f3a_cb18d51b",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-20T09:09:24Z",
+      "side": 1,
+      "message": "We don\u0027t need to wait until the dpb_flush command getting returned. \n\nThe original code did so because it set ctx-\u003estate to FLUSH to do the dpb_flush command, but the ctx-\u003estate will be overridden to RUNNING in the end of the function. That\u0027s why it need the wait.\n\nIn the MFCv5, the dpb_flush_flag is also set on the next issued command and we didn\u0027t wait on it.",
+      "revId": "b33ea962fecd146bec33ed2623916e4350e6d7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa64abc9_fa4809ac",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "Do you need to idle this one first, and independently of the other domains, or can you just add it to idle_req below?",
+      "range": {
+        "startLine": 532,
+        "startChar": 2,
+        "endLine": 532,
+        "endChar": 56
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac483d1_c4fc1e82",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "nit: const u32 clk_gate[]",
+      "range": {
+        "startLine": 554,
+        "startChar": 24,
+        "endLine": 554,
+        "endChar": 27
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8acf9b_bf8cb718",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "This actually has the original value of IDLE_REQ_CORE_CFG too, if the core was originally idle, you will actual now be enabling it @ line 564.",
+      "range": {
+        "startLine": 558,
+        "startChar": 14,
+        "endLine": 558,
+        "endChar": 24
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8acf9b_1fb5a3c1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "nit: \nBlank line between #define and function.  Here and everywhere in this file.",
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac483d1_04c8f65e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "why noinline?  Can\u0027t we just let the compiler decide?",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 15
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa64abc9_fa71e9ff",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "First: you should be using real linux error codes, not -1.\n\nSecond: this function actually returns u32.  If you need to return error codes, make the return type int.",
+      "range": {
+        "startLine": 365,
+        "startChar": 8,
+        "endLine": 365,
+        "endChar": 11
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa64abc9_1a577d4f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "-4 ?",
+      "range": {
+        "startLine": 402,
+        "startChar": 8,
+        "endLine": 402,
+        "endChar": 10
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8acf9b_5fbf2ba1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "Hey look, you don\u0027t even check the return values...",
+      "range": {
+        "startLine": 1238,
+        "startChar": 2,
+        "endLine": 1238,
+        "endChar": 20
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac483d1_a4fda280",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "these callback functions can be static too, right?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 0,
+        "endLine": 1259,
+        "endChar": 13
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa64abc9_5a61f52c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "convert (some other places, too)",
+      "range": {
+        "startLine": 1504,
+        "startChar": 4,
+        "endLine": 1504,
+        "endChar": 10
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac483d1_e4f79a9a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T03:52:23Z",
+      "side": 1,
+      "message": "calculate",
+      "range": {
+        "startLine": 1533,
+        "startChar": 2,
+        "endLine": 1533,
+        "endChar": 10
+      },
+      "revId": "a8c27c58ff3965cb1bd10a2bd62a16c1d380a91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

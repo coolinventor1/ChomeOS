@@ -42,6 +42,7 @@ static inline int cpumask_ran_on_only(const struct cpumask *mask, unsigned int c
 	return (mask->bits[0] & ~(1 << cpu) ? 0 : 1);
 }
 
+#define FLUSH_TLB_ALL_THRESHOLD (128 << (PAGE_SHIFT - 12))
 
 /*
  *	TLB Management
@@ -134,15 +135,27 @@ static inline void flush_tlb_range(struct vm_area_struct *vma,
 	start = asid | (start >> 12);
 	end = asid | (end >> 12);
 
-	dsb(ishst);
 	if (cpumask_ran_on_only(mm_cpumask(vma->vm_mm), smp_processor_id())) {
-		for (addr = start; addr < end; addr += 1 << (PAGE_SHIFT - 12))
-			asm("tlbi vae1, %0" : : "r"(addr));
+		if (end - start > FLUSH_TLB_ALL_THRESHOLD) {
+			local_flush_tlb_all();
+		} else {
+			dsb(ishst);
+			for (addr = start; addr < end;
+					addr += 1 << (PAGE_SHIFT - 12))
+				asm("tlbi vae1, %0" : : "r"(addr));
+			dsb(ish);
+		}
 	} else {
-		for (addr = start; addr < end; addr += 1 << (PAGE_SHIFT - 12))
-			asm("tlbi vae1is, %0" : : "r"(addr));
+		if (end - start > FLUSH_TLB_ALL_THRESHOLD) {
+			flush_tlb_all();
+		} else {
+			dsb(ishst);
+			for (addr = start; addr < end;
+					addr += 1 << (PAGE_SHIFT - 12))
+				asm("tlbi vae1is, %0" : : "r"(addr));
+			dsb(ish);
+		}
 	}
-	dsb(ish);
 }
 
 static inline void flush_tlb_kernel_range(unsigned long start, unsigned long end)
@@ -151,10 +164,14 @@ static inline void flush_tlb_kernel_range(unsigned long start, unsigned long end
 	start >>= 12;
 	end >>= 12;
 
-	dsb(ishst);
-	for (addr = start; addr < end; addr += 1 << (PAGE_SHIFT - 12))
-		asm("tlbi vaae1is, %0" : : "r"(addr));
-	dsb(ish);
+	if (end - start > FLUSH_TLB_ALL_THRESHOLD) {
+		flush_tlb_all();
+	} else {
+		dsb(ishst);
+		for (addr = start; addr < end; addr += 1 << (PAGE_SHIFT - 12))
+			asm("tlbi vaae1is, %0" : : "r"(addr));
+		dsb(ish);
+	}
 }
 
 /*

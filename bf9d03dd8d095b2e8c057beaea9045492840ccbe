@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "da69a7a3_6e2a73ed",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-11-20T19:59:46Z",
+      "side": 1,
+      "message": "of_iomap is guarded by CONFIG_OF as well. So updated this to depends on OF as Olof mentioned.",
+      "parentUuid": "dac5277a_3c23bda0",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_37775842",
         "filename": "drivers/firmware/google/memconsole-of.c",
         "patchSetId": 8
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ba5eb3fb_fb864bf4",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-11-20T19:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abf2fde_1affd9c1",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac5277a_b96c7f2b",
         "filename": "drivers/firmware/google/memconsole-of.c",
         "patchSetId": 8
@@ -83,6 +119,24 @@
       "writtenOn": "2014-11-15T02:04:46Z",
       "side": 1,
       "message": "Should this be a module_initcall instead? Does it have to be that early?",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad56f7b_30056937",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-11-20T19:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac5277a_b96c7f2b",
       "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

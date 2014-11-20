@@ -77,19 +77,6 @@ static inline void mc_writel(struct tegra_mc *mc, u32 value, unsigned long offse
 	writel(value, mc->regs + offset);
 }
 
-struct tegra_smmu {
-	void __iomem *regs;
-	struct device *dev;
-
-	struct tegra_mc *mc;
-	const struct tegra_smmu_soc *soc;
-
-	unsigned long *asids;
-	struct mutex lock;
-
-	struct list_head list;
-};
-
 struct tegra_smmu_as {
 	struct iommu_domain *domain;
 	struct tegra_smmu *smmu;
@@ -98,6 +85,26 @@ struct tegra_smmu_as {
 	struct page *pd;
 	unsigned id;
 	u32 attr;
+};
+
+struct tegra_smmu_swgroup_asid {
+	struct list_head list;
+	unsigned swgroup_id;
+	unsigned asid;
+};
+
+struct tegra_smmu {
+	void __iomem *regs;
+	struct device *dev;
+
+	struct tegra_mc *mc;
+	const struct tegra_smmu_soc *soc;
+
+	unsigned long *asids;
+	struct tegra_smmu_as **as;
+	struct mutex lock;
+
+	struct list_head swgroup_asid_list;
 };
 
 static inline void smmu_writel(struct tegra_smmu *smmu, u32 value,
@@ -431,6 +438,8 @@ static int tegra_smmu_as_prepare(struct tegra_smmu *smmu,
 	as->smmu = smmu;
 	as->use_count++;
 
+	printk("MARKZ: AS: %d allocated.\n", as->id);
+	smmu->as[as->id] = as;
 	return 0;
 }
 
@@ -441,6 +450,8 @@ static void tegra_smmu_as_unprepare(struct tegra_smmu *smmu,
 		return;
 
 	tegra_smmu_free_asid(smmu, as->id);
+	printk("MARKZ: AS: %d de-allocated.\n", as->id);
+	smmu->as[as->id] = NULL;
 	as->smmu = NULL;
 }
 
@@ -453,6 +464,7 @@ static int tegra_smmu_attach_dev(struct iommu_domain *domain,
 	struct of_phandle_args args;
 	unsigned int index = 0;
 	int err = 0;
+	struct tegra_smmu_swgroup_asid *sa = NULL;
 
 	while (!of_parse_phandle_with_args(np, "iommus", "#iommu-cells", index,
 					   &args)) {
@@ -466,6 +478,14 @@ static int tegra_smmu_attach_dev(struct iommu_domain *domain,
 			return err;
 
 		tegra_smmu_enable(smmu, swgroup, as->id);
+
+		sa = kzalloc(sizeof(struct tegra_smmu_swgroup_asid),
+				GFP_KERNEL);
+		INIT_LIST_HEAD(&sa->list);
+		sa->swgroup_id = swgroup;
+		sa->asid = as->id;
+		list_add_tail(&sa->list, &smmu->swgroup_asid_list);
+
 		index++;
 	}
 
@@ -482,6 +502,7 @@ static void tegra_smmu_detach_dev(struct iommu_domain *domain, struct device *de
 	struct tegra_smmu *smmu = as->smmu;
 	struct of_phandle_args args;
 	unsigned int index = 0;
+	struct tegra_smmu_swgroup_asid *sa = NULL;
 
 	while (of_parse_phandle_with_args(np, "iommus", "#iommu-cells", index,
 					  &args)) {
@@ -489,6 +510,13 @@ static void tegra_smmu_detach_dev(struct iommu_domain *domain, struct device *de
 
 		if (args.np != smmu->dev->of_node)
 			continue;
+
+		list_for_each_entry(sa, &smmu->swgroup_asid_list, list) {
+			if (sa->asid == as->id && sa->swgroup_id == swgroup)
+				break;
+		}
+		list_del(&sa->list);
+		kfree(sa);
 
 		tegra_smmu_disable(smmu, swgroup, as->id);
 		tegra_smmu_as_unprepare(smmu, as);
@@ -738,7 +766,14 @@ static struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 	if (!smmu->asids)
 		return ERR_PTR(-ENOMEM);
 
+	smmu->as = devm_kzalloc(dev,
+				sizeof(struct tegra_smmu_as *) * soc->num_asids,
+				GFP_KERNEL);
+	if (!smmu->as)
+		return ERR_PTR(-ENOMEM);
+
 	mutex_init(&smmu->lock);
+	INIT_LIST_HEAD(&smmu->swgroup_asid_list);
 
 	smmu->regs = mc->regs;
 	smmu->soc = soc;
@@ -1041,6 +1076,61 @@ static int tegra_mc_probe(struct platform_device *pdev)
 	return 0;
 }
 
+
+#ifdef CONFIG_PM
+static int tegra_mc_suspend(struct platform_device *pdev, pm_message_t state)
+{
+	return 0;
+}
+
+static int tegra_mc_resume(struct platform_device *pdev)
+{
+#ifdef CONFIG_TEGRA_IOMMU_SMMU
+	struct tegra_mc *mc = platform_get_drvdata(pdev);
+	struct tegra_smmu *smmu = mc->smmu;
+	struct tegra_smmu_as *as = NULL;
+	unsigned int bit;
+	u32 value;
+	struct tegra_smmu_swgroup_asid *sa = NULL;
+
+	for_each_set_bit(bit, smmu->asids, smmu->soc->num_asids) {
+		as = smmu->as[bit];
+		smmu->soc->ops->flush_dcache(as->pd, 0, SMMU_SIZE_PD);
+
+		smmu_writel(smmu, as->id & 0x7f, SMMU_PTB_ASID);
+		value = SMMU_PTB_DATA_VALUE(as->pd, as->attr);
+		smmu_writel(smmu, value, SMMU_PTB_DATA);
+	}
+
+	list_for_each_entry(sa, &smmu->swgroup_asid_list, list)
+		tegra_smmu_enable(smmu, sa->swgroup_id, sa->asid);
+
+	value = SMMU_PTC_CONFIG_ENABLE | SMMU_PTC_CONFIG_INDEX_MAP(0x3f);
+
+	if (smmu->soc->supports_request_limit)
+		value |= SMMU_PTC_CONFIG_REQ_LIMIT(8);
+
+	smmu_writel(smmu, value, SMMU_PTC_CONFIG);
+
+	value = SMMU_TLB_CONFIG_HIT_UNDER_MISS |
+		SMMU_TLB_CONFIG_ACTIVE_LINES(0x20);
+
+	if (smmu->soc->supports_round_robin_arbitration)
+		value |= SMMU_TLB_CONFIG_ROUND_ROBIN_ARBITRATION;
+
+	smmu_writel(smmu, value, SMMU_TLB_CONFIG);
+
+	smmu_flush_ptc(smmu, NULL, 0);
+	smmu_flush_tlb(smmu);
+	smmu_writel(smmu, SMMU_CONFIG_ENABLE, SMMU_CONFIG);
+	smmu_flush(smmu);
+
+	tegra_smmu_ahb_enable();
+#endif
+	return 0;
+}
+#endif
+
 static struct platform_driver tegra_mc_driver = {
 	.driver = {
 		.name = "tegra-mc",
@@ -1049,6 +1139,10 @@ static struct platform_driver tegra_mc_driver = {
 	},
 	.prevent_deferred_probe = true,
 	.probe = tegra_mc_probe,
+#ifdef CONFIG_PM
+	.suspend = tegra_mc_suspend,
+	.resume = tegra_mc_resume,
+#endif
 };
 
 static int tegra_mc_init(void)

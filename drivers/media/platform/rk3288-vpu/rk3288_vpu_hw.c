@@ -271,7 +271,11 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 	 ***/
 	void *move_dst = dst + hw_ctx->hdr_size + ext_hdr_size;
 	void *move_src = dst + hw_ctx->dct_partition_offset;
-	ASSERT((dst_size - hw_ctx->dct_partition_offset) > data_size);
+
+	if (WARN_ON(hw_ctx->hdr_size + ext_hdr_size + data_size > dst_size))
+		return 0;
+	if (WARN_ON(hw_ctx->dct_partition_offset + data_size > dst_size))
+		return 0;
 
 	memmove(move_dst, move_src, data_size);
 

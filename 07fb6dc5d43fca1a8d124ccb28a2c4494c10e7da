@@ -22,6 +22,30 @@
       "revId": "07fb6dc5d43fca1a8d124ccb28a2c4494c10e7da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffb4d34_2450b61e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-11-20T21:07:48Z",
+      "side": 1,
+      "message": "Change commit message back to CHROMIUM in patch #5",
+      "parentUuid": "9ff64148_a84b7ff0",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "07fb6dc5d43fca1a8d124ccb28a2c4494c10e7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9ff64148_88f43b34",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-20T20:25:18Z",
+      "side": 1,
+      "message": "Technically they might be using the internal OF_ADDRESS, but that doesn\u0027t mean that external parts of the kernel should. I.e:\n\nconfig OF_ADDRESS\n        def_bool y\n        depends on !SPARC\n\nand sparc provides their own of_iomap.\n\nSo, CONFIG_OF is the right guard here.",
+      "parentUuid": "da69a7a3_6e2a73ed",
+      "revId": "bf9d03dd8d095b2e8c057beaea9045492840ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9abf2fde_37775842",
         "filename": "drivers/firmware/google/memconsole-of.c",
         "patchSetId": 8

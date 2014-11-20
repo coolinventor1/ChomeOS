@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a26fb9d_aca647c9",
+        "filename": "drivers/gpu/drm/udl/udl_dmabuf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-11-20T20:02:58Z",
+      "side": 1,
+      "message": "Calling it ret is a bit misleading.  Reads as if this might be returned from the function",
+      "revId": "1e12629dcefa9cd700a93d8db08e8b05058de448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

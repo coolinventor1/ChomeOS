@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe73d92_42185217",
+        "filename": "drivers/net/ethernet/atheros/qca8337-lite/qca8337-lite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-20T17:06:11Z",
+      "side": 1,
+      "message": "please add documentation for qca,vlan-portmap",
+      "revId": "5717b27741f6e48cc56b84cc7811e62ae1109003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

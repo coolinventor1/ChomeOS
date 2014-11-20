@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff64148_a84b7ff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-20T20:21:05Z",
+      "side": 1,
+      "message": "This looks like it was never accepted, and many of the changes were in a different file anyway (sdhci-pltfm.c)\n\nWould it make sense to make this a CHROMIUM patch and just mention that it was adapted from this from list patch?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "07fb6dc5d43fca1a8d124ccb28a2c4494c10e7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

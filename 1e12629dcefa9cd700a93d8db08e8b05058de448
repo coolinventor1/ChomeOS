@@ -16,6 +16,24 @@
       "revId": "1e12629dcefa9cd700a93d8db08e8b05058de448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffe73d92_0b9ee5f2",
+        "filename": "drivers/gpu/drm/udl/udl_dmabuf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-11-20T20:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a26fb9d_aca647c9",
+      "revId": "1e12629dcefa9cd700a93d8db08e8b05058de448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

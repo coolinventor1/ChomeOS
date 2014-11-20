@@ -171,6 +171,8 @@ struct rk3288_dmcclk {
 	struct clk *pclk_publ1;
 	struct clk *arm_clk;
 	struct notifier_block cpufreq_policy_notifier_block;
+	/* notify_table passes value to the CPUFREQ_ADJUST callback function. */
+	struct cpufreq_dmc_device *cpufreq_notify_device;
 
 	u32 cur_freq;
 	u32 target_freq;

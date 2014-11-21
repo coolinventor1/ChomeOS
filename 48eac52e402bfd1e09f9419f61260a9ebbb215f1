@@ -16,6 +16,57 @@
       "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff84938_f76280b3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T04:41:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be done to land the CL, but with the way we calculate clkod, clkr, and clkf, we can\u0027t get 666 speed for the memory (only 648). We should probably add a rate table with these rates properly set. The rates for the clk would be limited to these.",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff84938_77779077",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T04:41:33Z",
+      "side": 1,
+      "message": "I can\u0027t find this register in the TRM. Please document.",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff84938_577c9457",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T04:41:33Z",
+      "side": 1,
+      "message": "Please document how the PMU_SYS_REG2 is set.",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

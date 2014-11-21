@@ -16,6 +16,24 @@
       "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_0d2df1bc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T11:07:07Z",
+      "side": 1,
+      "message": "If you flip to the same buffer, this check will always pass.\nIn this case, there is no way for the irq handler to distinguish between the original buffer and the new buffer.\n\nIn other words, the vop_vsync_worker will complete the completion the first time it acquires the mutex after the vop_win_queue() releases it.\n\nThis may be one vblank \u0027too early\u0027, but: \n\n (a) I don\u0027t know how to avoid this (can you think of a way?)\n (b) It shouldn\u0027t matter - the synchronization will still work, the same buffer will be on screen, its ref count will decrease by 1 (w/out iommu fault), the vblank event will still be sent to userspace, and future flips will can still be scheduled.\n\n\nmodetest does not test this case (at least I couldn\u0027t find an option that does); it creates two buffers and alternates between them.  However, I hacked it up to test, and it works fine.\n\nlocalhost tracing # modetest -s 30@19:1366x768 -v\ntrying to open device \u0027rockchip\u0027...success.\nsetting mode 1366x768-60Hz@XR24 on connectors 30, crtc 19\ndrmModePageFlip(19, 24549)\nframe: 24676 sec: 9536 usec: 878827 fb: 24549-\u003e24549\nframe: 24677 sec: 9536 usec: 895980 fb: 24549-\u003e24549\nframe: 24678 sec: 9536 usec: 913132 fb: 24549-\u003e24549\nframe: 24679 sec: 9536 usec: 930285 fb: 24549-\u003e24549\nframe: 24680 sec: 9536 usec: 947438 fb: 24549-\u003e37\nframe: 24681 sec: 9536 usec: 964631 fb: 37-\u003e37\nframe: 24682 sec: 9536 usec: 981754 fb: 37-\u003e37\nframe: 24683 sec: 9536 usec: 998911 fb: 37-\u003e37\nframe: 24684 sec: 9537 usec: 16060 fb: 37-\u003e24549",
+      "parentUuid": "ff101d40_9a6c8da6",
+      "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

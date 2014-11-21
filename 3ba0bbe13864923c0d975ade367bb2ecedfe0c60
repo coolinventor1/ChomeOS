@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff101d40_9a6c8da6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-21T04:54:25Z",
+      "side": 1,
+      "message": "what happens if I page flip to the same buffer? isn\u0027t there a risk that we will mess up synchronization?\n\nbtw I think modetest does exactly that, so it\u0027d be easy to test",
+      "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

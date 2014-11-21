@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf586542_3c7c6957",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "DTS changes need to be in a separate CL.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_dc99cd51",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "DTS changes need to be in a separate CL.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f97cd02_47888400",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Config changes have to be in a separate CL.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_bcecd9ce",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Why do we need to forcibly select this one? Users can have different preferences. I see Exynos selects it, but that is not necessarily right.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_1ce525ee",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Why do we need this lock?",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_dc142d34",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "dev_info or dev_dbg please.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f97cd02_87dbec2c",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f97cd02_e7175036",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "#define for 4?",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_1f1d1707",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Nit: make all registers in form of 0xMN to align better.\n\nSpaces around +\n() in the 2nd argument are not needed.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_7ca301be",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Can it be const? Apparently not... Too bad.",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_1cc9a584",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "__maybe_unused",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_9fd6a7cf",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "__maybe_unused",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_7cbae1e7",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "static SIMPLE_DEV_PM_OPS(rk3288_dmcfreq_pm, rk3288_dmcfreq_suspend, rk3288_dmcfreq_resume);",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_bc85f930",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "I\u0027d make it devm_of_iomap() and make it a separate CL.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_dc0e6d53",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Prefer\n\nif (!dmc)",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_dfef7fc2",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "Why are we explicitly freeing devm-managed resources?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 22
+      },
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_7fa09388",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-21T21:37:15Z",
+      "side": 1,
+      "message": "I\u0027d add\n\n/* The rest of resources are managed ones and will be freed automatically. */",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

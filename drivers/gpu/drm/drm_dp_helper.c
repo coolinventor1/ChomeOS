@@ -726,6 +726,7 @@ static const struct i2c_algorithm drm_dp_i2c_algo = {
  */
 int drm_dp_aux_register_i2c_bus(struct drm_dp_aux *aux)
 {
+	printk("%s: sonny starting\n", __func__);
 	aux->ddc.algo = &drm_dp_i2c_algo;
 	aux->ddc.algo_data = aux;
 	aux->ddc.retries = 3;
@@ -738,6 +739,7 @@ int drm_dp_aux_register_i2c_bus(struct drm_dp_aux *aux)
 	strlcpy(aux->ddc.name, aux->name ? aux->name : dev_name(aux->dev),
 		sizeof(aux->ddc.name));
 
+	printk("%s: sonny finishing and calling i2c_add_adapter()\n", __func__);
 	return i2c_add_adapter(&aux->ddc);
 }
 EXPORT_SYMBOL(drm_dp_aux_register_i2c_bus);

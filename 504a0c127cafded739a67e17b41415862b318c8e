@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1e355a_5ad1555c",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "I think we should change this to include the address, so something like :\n\nnvavp@60001000 {\nreg \u003d \u003c0x0 0x60001000 0x0 0x1000\u003e /* SEMA base */\n         \u003c0x0 0x6000F000 0x0 0x1000\u003e; /* Reset Vectors base */\n...\n}\n\nAlso, does the avp really vary with the platform ? I.E. is the avp different between T114 vs T124 vs T132? I don\u0027t think we need to qualify the compatible string if not. We could still do something like:\n\ncompatible \u003d \"nvidia,tegra132-nvavp\", \"nvidia-tegra114-nvavp\"; \n\nand just use the generic one for now, that way we CAN specialize it later if we need to.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_d378a6b2",
+        "filename": "drivers/clk/tegra/clk-periph-gate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "NAK. these were removed upstream in favor of using the reset framework. Instead of readding them here, we should use the reset framework as well. \n\nHere are a couple useful links:\n\nremoval of this code:\nhttp://lists.infradead.org/pipermail/linux-arm-kernel/2013-November/211720.html\n\nchanging usb to use reset framework rather than this api:\nhttp://lists.infradead.org/pipermail/linux-arm-kernel/2013-November/211716.html",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff357dd2_15fe1678",
+        "filename": "drivers/clk/tegra/clk-periph.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "NAK. See comments in clk-periph-gate",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_774b0aa9",
+        "filename": "drivers/media/video/tegra/nvavp/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "do we need this? We REALLY shouldn\u0027t .....",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_57500e51",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "We should try to not need iomap. Can we instead pass these addresses or somehow get them through the DT node? I would think we would simply add the address to the nvavp node similar to how the other nodes have them.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_da0e8553",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "#include \u003cinclude/linux/host1x.h\u003e",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff357dd2_f5b392dd",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "i think this is dealing with the new api, so i assume this will simply remove the older version when submitted.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_f3adeaac",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_53a83696",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "? why is this commented out? is it something that will be working in the final patchset or removed?",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_3a7219d6",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "so this is being set in your config patch, but I don\u0027t see it used here, nor is it present in the Kconfig, should it just be removed entirely?",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_5a56f51f",
+        "filename": "include/linux/nvhost.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "compare this to include/linux/host1x.h. Hopefully it has most of what we need. For missing defines and the like, they can either be added to the host1x header (if it makes sense) or potentially moved to an internal header for either host1x or avp. I doubt we need all this stuff though.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1e355a_fa64a10a",
+        "filename": "include/linux/nvmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "do we need this at all?",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_5309561d",
+        "filename": "include/linux/tegra-powergate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-11-21T16:58:03Z",
+      "side": 1,
+      "message": "This should be handled by: include/soc/tegra/pmc.h. Missing things can be added there or somewhere else if there is a more logical choice.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

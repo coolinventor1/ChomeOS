@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf586542_68aa231a",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-21T16:27:23Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_4d6d2df6",
+        "filename": "include/drm/bridge/dw_hdmi.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-21T16:27:23Z",
+      "side": 1,
+      "message": "I don\u0027t think any of these other than 16, 20, and 24 are supported over hdmi.  Why define them?",
+      "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_4d23edd4",
+        "filename": "include/drm/bridge/dw_hdmi.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-21T16:27:23Z",
+      "side": 1,
+      "message": "operation?",
+      "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

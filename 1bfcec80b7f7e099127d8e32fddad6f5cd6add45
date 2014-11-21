@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3f3395f6_ef961d53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T12:21:48Z",
+      "side": 1,
+      "message": "Please add a separate normalized patch for this, too.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f298d84_4e3c1369",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 3

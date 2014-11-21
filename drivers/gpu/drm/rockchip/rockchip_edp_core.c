@@ -16,6 +16,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_of.h>
+#include <drm/drm_dp_helper.h>
 
 #include <linux/component.h>
 #include <linux/clk.h>
@@ -612,6 +613,8 @@ static int rockchip_edp_init(struct rockchip_edp_device *edp)
 	struct resource *res;
 	int ret;
 
+	printk("%s: sonny starting\n", __func__);
+
 	edp->grf = syscon_regmap_lookup_by_phandle(np, "rockchip,grf");
 	if (IS_ERR(edp->grf)) {
 		dev_err(dev,
@@ -676,7 +679,7 @@ static int rockchip_edp_init(struct rockchip_edp_device *edp)
 	edp->dpms_mode = DRM_MODE_DPMS_OFF;
 
 	dev_set_name(edp->dev, "rockchip-edp");
-
+	printk("%s: finished\n", __func__);
 	return 0;
 }
 
@@ -688,6 +691,8 @@ static int rockchip_edp_bind(struct device *dev, struct device *master,
 	struct drm_connector *connector;
 	struct drm_device *drm_dev = data;
 	int ret;
+
+	printk("%s: sonny starting\n", __func__);
 
 	ret = rockchip_edp_init(edp);
 	if (ret < 0)
@@ -743,8 +748,18 @@ static int rockchip_edp_bind(struct device *dev, struct device *master,
 		goto err_free_connector_sysfs;
 	}
 
+	printk("%s: sonny doing drm_dp_aux_register()\n", __func__);
+	ret = drm_dp_aux_register_i2c_bus(&edp->aux);
+	if (ret) {
+		DRM_ERROR("failed to attach connector and encoder\n");
+		goto err_panel_detach;	  
+	}
+
+	printk("%s: sonny finish clean\n", __func__);
 	return 0;
 
+err_panel_detach:
+	drm_panel_detach(edp->panel);
 err_free_connector_sysfs:
 	drm_connector_unregister(connector);
 err_free_connector:
@@ -784,6 +799,9 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 	struct device_node *panel_node;
 	struct rockchip_edp_device *edp;
 
+	printk("%s: starting\n", __func__);
+	dump_stack();
+
 	if (!dev->of_node) {
 		dev_err(dev, "can't find eDP devices\n");
 		return -ENODEV;
@@ -810,8 +828,10 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 	edp->dev = dev;
 	edp->panel = panel;
 	edp->aux.transfer = rockchip_dpaux_transfer;
+	edp->aux.dev = dev;
 	platform_set_drvdata(pdev, edp);
 
+	printk("%s: finishing\n", __func__);
 	return component_add(dev, &rockchip_edp_component_ops);
 }
 

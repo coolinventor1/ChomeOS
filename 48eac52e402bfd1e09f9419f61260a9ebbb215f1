@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bf0a2512_7e5be9f6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-21T10:20:02Z",
+      "side": 1,
+      "message": "The dmcclk\u0027jitter need as small as possible to ensure ddr memory can work well.\nOptimization of the PLL settings for jitter output：\n1)require running the VCO at maximum frequency and dividing down using the clkod divider to get the required Fout, i.e. maximum clkod.\n2)It is better to use a lower value of clkr where possible.",
+      "parentUuid": "5ff84938_f76280b3",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ff84938_77779077",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 14
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "df151930_59cba3df",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-21T10:20:02Z",
+      "side": 1,
+      "message": "sorry,please wait for eddie\u0027s reply.",
+      "parentUuid": "5ff84938_77779077",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ff84938_577c9457",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 14
@@ -64,6 +100,24 @@
       "writtenOn": "2014-11-21T04:41:33Z",
       "side": 1,
       "message": "Please document how the PMU_SYS_REG2 is set.",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff101d40_fa9dc9f6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-21T10:20:02Z",
+      "side": 1,
+      "message": "PMU_SYS_REG2 is a unuse register.In coreboot,it have a ddr config table what define ddr row/bank/col/bw information(decide by hardware).The ddr driver of coreboot write these infomation into PMU_SYS_REG2,and the dmc driver of kernel read from PMU_SYS_REG2 to get these ddr infomation.",
+      "parentUuid": "5ff84938_577c9457",
       "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

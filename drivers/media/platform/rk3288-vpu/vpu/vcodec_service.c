@@ -682,7 +682,7 @@ static irqreturn_t vepu_irq(int irq, void *dev_id);
 static irqreturn_t vepu_isr(int irq, void *dev_id);
 
 #if defined(CONFIG_ROCKCHIP_IOMMU)
-static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
+static int vcodec_iommu_init(struct vcodec_srv_inf *psrv)
 {
 	struct dma_iommu_mapping *mapping;
 	struct device *dev = psrv->dev;
@@ -695,8 +695,11 @@ static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
 		return ret;
 	}
 
-	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
-	dma_set_max_seg_size(dev, 0xffffffffu);
+	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+	if (ret)
+		goto err_release_mapping;
+
+	dma_set_max_seg_size(dev, DMA_BIT_MASK(32));
 
 	ret = arm_iommu_attach_device(dev, mapping);
 	if (ret)
@@ -705,63 +708,18 @@ static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
 	return 0;
 
 err_release_mapping:
-	arm_iommu_release_mapping(dev->archdata.mapping);
+	arm_iommu_release_mapping(mapping);
+
 	return ret;
-}
-
-static int vcodec_iommu_init(struct vcodec_srv_inf *psrv)
-{
-	struct device *dev = psrv->dev;
-	struct device_node *np = dev->of_node;
-	struct platform_device *pd;
-	int count;
-	int ret;
-	struct of_phandle_args args;
-
-	/* Each VPU must have exactly one iommu node, with no args */
-	count = of_count_phandle_with_args(np, "iommus", "#iommu-cells");
-	if (count != 1) {
-		dev_err(dev, "of_count_phandle_with_args(%s) => %d\n",
-			np->full_name, count);
-		return -EINVAL;
-	}
-
-	ret = of_parse_phandle_with_args(np, "iommus", "#iommu-cells", 0,
-					 &args);
-	if (ret) {
-		dev_err(dev, "of_parse_phandle_with_args(%s) => %d\n",
-			np->full_name, ret);
-		return ret;
-	}
-	if (args.args_count != 0) {
-		dev_err(dev, "incorrect number of iommu params found for %s (found %d, expected 0)\n",
-			args.np->full_name, args.args_count);
-		return -EINVAL;
-	}
-
-	pd = (struct platform_device *)of_find_device_by_node(args.np);
-	of_node_put(args.np);
-	if (!pd) {
-		dev_err(dev, "iommu %s not found\n", args.np->full_name);
-		return -EPROBE_DEFER;
-	}
-
-	dev->archdata.iommu = &pd->dev;
-
-	ret = vcodec_iommu_attach_device(psrv);
-	if (ret) {
-		dev_err(dev, "failed to attach to drm dma mapping, %d\n", ret);
-		return ret;
-	}
-
-	return 0;
 }
 
 static void vcodec_iommu_cleanup(struct vcodec_srv_inf *psrv)
 {
 	struct device *dev = psrv->dev;
+	struct dma_iommu_mapping *mapping = dev->archdata.mapping;
+
 	arm_iommu_detach_device(dev);
-	arm_iommu_release_mapping(dev->archdata.mapping);
+	arm_iommu_release_mapping(mapping);
 }
 #endif
 

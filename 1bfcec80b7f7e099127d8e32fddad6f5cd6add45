@@ -1,0 +1,452 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f298d84_4e3c1369",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "maybe we should use a dedicated mutex here, rather than the drm-wide one, since we are only iterating over our own private per-file list of acquires.",
+      "range": {
+        "startLine": 195,
+        "startChar": 18,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_ae0b77c1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "Are we missing list_del here?\n\n\nIf so, can we get rid of the INIT_LIST_HEAD() below it?",
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_8fff99bf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "Is this check is necessary?\nDoes it indicate something has gone wrong, or is there a real possibility that this could be NULL in postclose?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 9
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_8d21e13f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "nit: the indentation looks off by one space...",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 34
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_ee2a9f1b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "Perhaps for consistency, we add three helper functions:\n  \n rockchip_drm_sync_complete() -\u003e rockchip_gem_acquire_complete()\n rockchip_drm_gem_cpu_sync()  -\u003e rockchip_gem_acquire()\n /* see below */              -\u003e rockchip_gem_release()",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 38
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_0e360b89",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "no need to cast from void.",
+      "range": {
+        "startLine": 287,
+        "startChar": 28,
+        "endLine": 287,
+        "endChar": 49
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_6d58f5d1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "nit: indentation (two tabs b/c r_g_o is too long to align with ()",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 16
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_4d5d39c0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "NULL ?  But actually not needed, so just drop.",
+      "range": {
+        "startLine": 295,
+        "startChar": 23,
+        "endLine": 295,
+        "endChar": 24
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_6e58efd1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "A helper function would be nice for fetching the reservation_object from a gem object:\n\n struct reservation_object *drm_gem_get_reservation(struct drm_gem_object *gem)\n {\n   struct dma_buf *dma_buf \u003d gem-\u003edma_buf;\n   return dma_buf ? dma_buf-\u003eresv : NULL;\n }",
+      "range": {
+        "startLine": 297,
+        "startChar": 35,
+        "endLine": 297,
+        "endChar": 71
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_4e5d33c0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "move to line above?  (and line 330)",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 13
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_cf0ec153",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "blank line after #endif",
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_2d62ed87",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "check it out: %#x",
+      "range": {
+        "startLine": 364,
+        "startChar": 31,
+        "endLine": 364,
+        "endChar": 35
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_0d9291e0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "Hmm... why do you need struct_mutex?  You are not iterating any drm structs.  Perhaps we can use a file_priv local lock around its gem_cpu_acquire_list.",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 366,
+        "endChar": 32
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_4fbf71d6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "This driver always supports GEM.  You can drop these checks.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 2
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_ed8625a5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "Perhaps it is a bit silly, but you could simplify the flow if you:\n\n (a) moved this check to rockchip_gem_cpu_acquire()\n (b) still add the \u0027dummy\u0027 acquire to gem_cpu_acquire_list.\n (c) still released them on release or file close.\n\nThen, the acquire/release flow would be the same whether the gem had a backing dma_buf or not.  It would also restrict the #ifdef-ery to just rockchip_gem_acquire() and rockchip_gem_release().",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 43
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_ce5123a3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "I think it would be cleaner to put this inside rockchip_drm_gem_cpu_sync()",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 54
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_8e4b1bf1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 436,
+        "startChar": 5,
+        "endLine": 436,
+        "endChar": 27
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_4d989900",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "The acquire_exclusive check is not necessary here.  An exclusive acquisition also sets acquire_shared_count to 1, so we only need to check sub_and_test.\n\n(same in \"release_sync:\" above)",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 62
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_ce836393",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "rockchip",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_2f9d4570",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T10:20:59Z",
+      "side": 1,
+      "message": "nit: this could be a bit more generic if you used:\n\n struct drm_gem_object *gem;",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "1bfcec80b7f7e099127d8e32fddad6f5cd6add45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

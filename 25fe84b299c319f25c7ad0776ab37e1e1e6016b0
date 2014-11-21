@@ -34,6 +34,24 @@
       "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f0251f8_30db4e7d",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11438,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-21T03:48:40Z",
+      "side": 1,
+      "message": "Sadly I don\u0027t know how to use dark resume otherwise I would instrument the code and actually test it. So let me go over what I think happens over two suspend/resume cycles, with the first one being dark resume (let\u0027s only look at eDP for the sake of simplicity):\n\n[1st resume, dark resume]\n* __i915_drm_thaw\n  * intel_modeset_setup_hw_state\n    * intel_modeset_readout_hw_state (returns dpms off for eDP)\n    * __intel_set_mode (sets dpms to off for eDP)\n      * [at this point the current state for eDP is \"dpms off\"]\n\n[dark suspend]\n* i915_drm_freeze\n  * saves the state for eDP which is \"dpms off\"\n\n[2nd resume, normal resume]\n* __i915_drm_thaw\n  * intel_modeset_setup_hw_state\n    * intel_modeset_readout_hw_state (returns dpms off for eDP)\n    * __intel_set_mode (sets dpms to off for eDP)\n      * [at this point we resume to the previous state, which is \"dpms off\"]\n\n[user space kicks in]\n* chrome wakes up, probes all the displays, does a reconfiguration change\n  * [at this point we finally have display on]\n\n\nAs you see, this will add a lot of extra latency (user space needs to wake up, Chrome needs to probe the displays, and trigger a mode config) before the display is up. Anyway, this is the theory, I can\u0027t check it because I don\u0027t know how to experiment with dark resume.\n\nCompare this to the current path:\n\n[suspend]\n* __i915_drm_freeze\n  * i915 saves the state for eDP which is \"dpms on\"\n\n[normal resume]\n* __i915_drm_thaw\n  * intel_modeset_setup_hw_state\n    * intel_modeset_readout_hw_state (returns dpms off for eDP)\n    * __intel_set_mode (sets dpms to off for eDP)\n      * [at this point we resume to the previous state, which is \"dpms on\", the display is working]\n\n[user space kicks in]\n* chrome wakes up, probes all the displays, does a reconfiguration change\n\nIn the second case, how long until Chrome wakes up doesn\u0027t matter since the display is already on.",
+      "parentUuid": "1a55ffac_78dfe58e",
+      "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

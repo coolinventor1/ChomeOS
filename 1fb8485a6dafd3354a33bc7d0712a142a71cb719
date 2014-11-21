@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf586542_91c0deb6",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T20:55:00Z",
+      "side": 1,
+      "message": "While we debug this, I think we would appreciate dev_debug() output here to tell when this is tripping.",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf586542_111ceed1",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T20:55:00Z",
+      "side": 1,
+      "message": "It\u0027d be better to not duplicate the error message. Maybe \"Can\u0027t dereference cpu-edp phandle\" here.",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5e5d2a_a4aa7edf",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T20:55:00Z",
+      "side": 1,
+      "message": "Not missing as much as can\u0027t lookup.",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f97cd02_448162d4",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T20:55:00Z",
+      "side": 1,
+      "message": "You can do this before doing all the work above. Defer early.",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

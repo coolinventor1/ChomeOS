@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f0251f8_d05e6a30",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T04:13:15Z",
+      "side": 1,
+      "message": "I would rather this didn\u0027t have to be here, but I can\u0027t see a way around it with common clk code that doesn\u0027t involve moving these ops to the dpll directly. I\u0027d rather not do that for what we initially land since it will be a fairly big rework.",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

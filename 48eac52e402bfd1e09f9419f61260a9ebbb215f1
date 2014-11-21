@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ff5e5d2a_510ee327",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T21:55:34Z",
+      "side": 1,
+      "message": "We set the ddr frequency to 666 in the firmware. It works, so I think we should support it in the kernel. If there\u0027s a problem, we should change it in the firmware.",
+      "parentUuid": "bf0a2512_7e5be9f6",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ff84938_77779077",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 14

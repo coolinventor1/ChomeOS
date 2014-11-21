@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "bf586542_7c1d41d1",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-21T21:54:00Z",
+      "side": 1,
+      "message": "Forgot to remove from your last comment.",
+      "parentUuid": "bf586542_1ce525ee",
+      "revId": "783a97af2a58c21903dab980eef99c1a8466a3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf586542_dc142d34",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 10

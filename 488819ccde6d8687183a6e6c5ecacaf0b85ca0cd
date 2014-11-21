@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5e5d2a_1f7877e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T21:46:00Z",
+      "side": 1,
+      "message": "BACKPORT:\n\n(UPSTREAM: is used for clean cherry-picks, this is something that\u0027s been modified so we usually label those backports instead).",
+      "revId": "488819ccde6d8687183a6e6c5ecacaf0b85ca0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f97cd02_a7a7084b",
+        "filename": "drivers/base/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T21:46:00Z",
+      "side": 1,
+      "message": "Seems sensible to have \u0027n\u0027 default here, and fault on the side of being conservative.\n\nAnyway, this is already merged upstream so I\u0027m mostly talking to an empty room. :-)",
+      "revId": "488819ccde6d8687183a6e6c5ecacaf0b85ca0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

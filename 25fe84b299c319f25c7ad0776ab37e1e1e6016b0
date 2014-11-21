@@ -52,6 +52,24 @@
       "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_616d8cf6",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11438,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-11-21T17:01:26Z",
+      "side": 1,
+      "message": "There\u0027s a script called \"activate_short_dark_resume\" which you can run on your DUT to set up dark resumes every 15 seconds. From there, you can use powerd_dbus_suspend to suspend with the lid open and watch the screen.\n\nAlso, I think I get what you\u0027re saying now. However, I skip the modeset in the first dark resume since it didn\u0027t actually seem like it saved much time otherwise.\n\nIt\u0027s possible this has more latency on the full resume and I just haven\u0027t noticed, since it wasn\u0027t the metric I was tracking. I can look into it again today.",
+      "parentUuid": "1f0251f8_30db4e7d",
+      "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

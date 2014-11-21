@@ -26,6 +26,37 @@
 #define GIC_DIST_BASE	0x50041000
 #define GIC_CPU_BASE	0x50042000
 
+#define TEGRA_MC_BASE	0x70019000
+#define MC_SMMU_CONFIG_0 0x10
+#define MC_SMMU_CONFIG_0_SMMU_ENABLE_ENABLE 1
+
+#define MC_SMMU_TLB_CONFIG_0 0x14
+#define MC_SMMU_TLB_CONFIG_0_RESET_VAL 0x20000010
+
+#define MC_SMMU_PTC_CONFIG_0 0x18
+#define MC_SMMU_PTC_CONFIG_0_RESET_VAL 0x2000003f
+
+#define MC_SMMU_TLB_FLUSH_0 0x30
+#define TLB_FLUSH_VA_MATCH_ALL 0
+#define TLB_FLUSH_ASID_MATCH_DISABLE 0
+#define TLB_FLUSH_ASID_MATCH_SHIFT 31
+#define MC_SMMU_TLB_FLUSH_ALL \
+	(TLB_FLUSH_VA_MATCH_ALL | \
+	(TLB_FLUSH_ASID_MATCH_DISABLE << TLB_FLUSH_ASID_MATCH_SHIFT))
+
+#define MC_SMMU_PTC_FLUSH_0 0x34
+#define MC_SMMU_PTC_FLUSH_ALL 0
+
+#define MC_SMMU_ASID_SECURITY_0 0x38
+#define ASID_SECURITY (0)
+
+#define MC_SMMU_TRANSLATION_ENABLE_0_0 0x228
+#define MC_SMMU_TRANSLATION_ENABLE_1_0 0x22c
+#define MC_SMMU_TRANSLATION_ENABLE_2_0 0x230
+#define MC_SMMU_TRANSLATION_ENABLE_3_0 0x234
+
+#define TRANSLATION_ENABLE (~0)
+
 #ifdef CONFIG_PM_SLEEP
 /*
  * void gic_init_secure(DistributorBase);
@@ -80,6 +111,49 @@ ENTRY(gic_init_secure_percpu)
 	ret
 ENDPROC(gic_init_secure_percpu)
 
+/*
+ * tegra_smmu_init - re-init smmu after resuming from LP0
+ */
+ENTRY(tegra_smmu_init)
+	ldr	x0, =TEGRA_MC_BASE
+
+	/*
+	 * Allow translations for all MC engines
+	 */
+	mov	w1, #TRANSLATION_ENABLE
+	str	w1, [x0, MC_SMMU_TRANSLATION_ENABLE_0_0]
+	str	w1, [x0, MC_SMMU_TRANSLATION_ENABLE_1_0]
+	str	w1, [x0, MC_SMMU_TRANSLATION_ENABLE_2_0]
+	str	w1, [x0, MC_SMMU_TRANSLATION_ENABLE_3_0]
+
+	mov	w1, #ASID_SECURITY
+	str	w1, [x0, MC_SMMU_ASID_SECURITY_0]
+
+	ldr	w1, =MC_SMMU_TLB_CONFIG_0_RESET_VAL
+	str	w1, [x0, MC_SMMU_TLB_CONFIG_0]
+
+	ldr	w1, =MC_SMMU_PTC_CONFIG_0_RESET_VAL
+	str	w1, [x0, MC_SMMU_PTC_CONFIG_0]
+
+	/*
+	 * Flush PTC and TLB
+	 */
+	mov	w1, #MC_SMMU_PTC_FLUSH_ALL
+	str	w1, [x0, MC_SMMU_PTC_FLUSH_0]
+	ldr	w1, [x0, MC_SMMU_CONFIG_0]	// read to flush writes
+	mov	w1, #MC_SMMU_TLB_FLUSH_ALL
+	str	w1, [x0, MC_SMMU_TLB_FLUSH_0]
+
+	/*
+	 * Enable SMMU
+	 */
+	mov	w1, #MC_SMMU_CONFIG_0_SMMU_ENABLE_ENABLE
+	str	w1, [x0, MC_SMMU_CONFIG_0]
+	ldr	w1, [x0, MC_SMMU_CONFIG_0]
+
+	ret
+ENDPROC(tegra_smmu_init)
+
 	__HEAD
 /*
  *	tegra_resume
@@ -114,6 +188,8 @@ ENTRY(tegra_resume)
 1:	ldr	x0, =GIC_DIST_BASE
 	ldr	x1, =GIC_CPU_BASE
 	bl	gic_init_secure_percpu
+
+	bl	tegra_smmu_init
 
 	/*
 	 * Prepare the switch to the secure EL2_SP2 mode from EL3

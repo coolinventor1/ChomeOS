@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3fa1d55e_9c0b45c2",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-21T22:37:52Z",
+      "side": 1,
+      "message": "This was discussed in CL:221801, where Jinkun said that he had scoped the DDR clock with our new divisors and confirmed that there was no jitter. For some reason that CL is not accessible anymore... I guess it was deleted (although I didn\u0027t hear about that and couldn\u0027t find a reason for it)? Thankfully, here at Google we value good sportsmanship and don\u0027t want to make it too hard for our friends at A**le and Mi*****ft to track our leaked information, so we still keep a full record of that CL discussion at: https://groups.google.com/a/chromium.org/forum/#!topic/chromium-os-reviews/92cv8WgaOrY",
+      "parentUuid": "ff5e5d2a_510ee327",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ff84938_77779077",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 14
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "sorry,please wait for eddie\u0027s reply.",
       "parentUuid": "5ff84938_77779077",
+      "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff101d40_3a458193",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-21T22:37:52Z",
+      "side": 1,
+      "message": "The SGRF registers were described in the first TRM we ever got, and then removed for some inexplicable reason. You can still find the description in the v0.3 TRM from here: https://drive.google.com/corp/drive/u/0/#folders/0B5EC9zUuRZp7ZWI4MjQxMmUtMWU0OS00ODQyLTkzMzgtYWI0ZWUzZThhYjU5/0B99VQRJ8Mo03MTQ4NmE0ZjItMWZkYS00MzAwLTkzN2ItMDQxNTk3MDk2OTMz/0B4PbDGnMeAOoS1Z4amxvSGpLY2c/0B4PbDGnMeAOoZ0xka2o4ZmtuT28/0BxvBbYiQmU0INEdpakNyTElkWmc\n\n(SGRF + 0x8)[4:0] is \"ddr stride\", which seems to have something to do with how much memory is installed on how many channels (e.g. only channel A is 0x16, only B is 0x17, interleaving with 2GB is 0x9, with 4GB 0xD, etc.).",
+      "parentUuid": "df151930_59cba3df",
       "revId": "48eac52e402bfd1e09f9419f61260a9ebbb215f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

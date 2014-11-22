@@ -52,6 +52,24 @@
       "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_b1bd1aaa",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-22T13:26:20Z",
+      "side": 1,
+      "message": "\u003e user-space might try to recycle too early\n\nIf we are flipping to the same buffer, I don\u0027t understand what you mean by \"user-space might try to recycle too early\".  Could you describe the exact scenario where this can happen?\n\n\u003e wrong timestamp\n\nNo, the registers are not double buffered.\n\nI can think of the following scenario where the timestamp could be wrong:\n\n drmModePageFlip(A)\n  +-\u003e mutex_lock()\n  | \u003d\u003d\u003e vblank_ irq [**]\n  | \u003d\u003d\u003e hard_isr\n  |    -\u003e record ktime @ vblank [*]\n  | \u003d\u003d\u003e soft_isr\n  |   +-\u003e mutex_lock() \u003c- not available\n  |   |\n  +---|-\u003e pending_yrgb_mst \u003d A-\u003eyrgb_mst\n  +---|-\u003e mutex_unlock()\n  |   |\n  |   +-\u003e GET_YRGBADDR() \u003d\u003d pending_yrgb_mst\n  |   +-\u003e drm_send_vblank_event()\n  |   +-\u003e mutex_unlock()\n  |\n  +-----\u003e YRGBADDR() \u003d pending_yrgb_mst\n  +-----\u003e CFG_DONE \u003d 1\n\n..... 16.7 ms later...\n\n   \u003d\u003d\u003e vblank_ irq  // this is the correct vblank\n\n\n[*] note: currently this driver sends -1 to drm_send_vblank_event(), which means the timestamp of the vblank event to userspace is actually the time when we send the event - not the time of the hard irq.  So, the vblank event timestamp would be causally correct in this case (meaning the timestamp would at least be *after* the time of the page_flip request); even thought the vblank actually happened before the request - since there is no change of state, however, I think this doesn\u0027t actually matter; it is essentially identical to if the vblank really did happen just after (or during) the flip request.\n\n\nI can try implementing the following, but can it be a follow on patch?\nYes, we could record the current (soft) vblank counter at queue time, and compare it against the vblank counter just recorded by the (hard) irq.",
+      "parentUuid": "df151930_5fd1435c",
+      "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

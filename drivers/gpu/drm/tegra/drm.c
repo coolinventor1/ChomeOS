@@ -1085,6 +1085,10 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra132-dsi", },
 	{ .compatible = "nvidia,tegra210-dc", },
 	{ .compatible = "nvidia,tegra210-dsi", },
+	{ .compatible = "nvidia,tegra210-vic", },
+	{ .compatible = "nvidia,tegra210-nvenc", },
+	{ .compatible = "nvidia,tegra210-nvjpg", },
+	{ .compatible = "nvidia,tegra210-nvdec", },
 	{ /* sentinel */ }
 };
 
@@ -1134,8 +1138,32 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_gr2d;
 
+	err = platform_driver_register(&tegra_nvenc_driver);
+	if (err < 0)
+		goto unregister_gr3d;
+
+	err = platform_driver_register(&tegra_nvdec_driver);
+	if (err < 0)
+		goto unregister_nvenc;
+
+	err = platform_driver_register(&tegra_nvjpg_driver);
+	if (err < 0)
+		goto unregister_nvdec;
+
+	err = platform_driver_register(&tegra_vic_driver);
+	if (err < 0)
+		goto unregister_nvjpg;
+
 	return 0;
 
+unregister_nvjpg:
+	platform_driver_unregister(&tegra_nvjpg_driver);
+unregister_nvdec:
+	platform_driver_unregister(&tegra_nvdec_driver);
+unregister_nvenc:
+	platform_driver_unregister(&tegra_nvenc_driver);
+unregister_gr3d:
+	platform_driver_unregister(&tegra_gr3d_driver);
 unregister_gr2d:
 	platform_driver_unregister(&tegra_gr2d_driver);
 unregister_dpaux:
@@ -1156,6 +1184,10 @@ module_init(host1x_drm_init);
 
 static void __exit host1x_drm_exit(void)
 {
+	platform_driver_unregister(&tegra_vic_driver);
+	platform_driver_unregister(&tegra_nvjpg_driver);
+	platform_driver_unregister(&tegra_nvdec_driver);
+	platform_driver_unregister(&tegra_nvenc_driver);
 	platform_driver_unregister(&tegra_gr3d_driver);
 	platform_driver_unregister(&tegra_gr2d_driver);
 	platform_driver_unregister(&tegra_dpaux_driver);

@@ -76,6 +76,7 @@
 		status = "okay";
 		power-supply = <&vcc33_lcd>;
 		backlight = <&backlight>;
+		ddc-i2c-bus = <&edp>;
 	};
 
 	gpio_keys: gpio-keys {

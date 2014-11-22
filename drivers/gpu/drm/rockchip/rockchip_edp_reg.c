@@ -293,6 +293,7 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 	writel(val, edp->regs + BUFFER_DATA_CTL);
 
 	if (msg->size < 1) {
+		printk("%s: sonny msg->size < 1\n", __func__);
 		switch (msg->request & ~DP_AUX_I2C_MOT) {
 		case DP_AUX_I2C_WRITE:
 		case DP_AUX_I2C_READ:
@@ -314,6 +315,7 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 
 	switch ((msg->request & ~DP_AUX_I2C_MOT)) {
 	case DP_AUX_I2C_WRITE:
+		printk("%s: sonny DP_AUX_I2C_WRITE\n", __func__);
 		if (msg->request & DP_AUX_I2C_MOT)
 			val = AUX_LENGTH(msg->size) |
 				AUX_TX_COMM_I2C_TRANSACTION |
@@ -328,16 +330,19 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 			writel(*buf++, edp->regs + BUF_DATA_0 + 4 * i);
 		break;
 	case DP_AUX_I2C_READ:
-		if (msg->request & DP_AUX_I2C_MOT)
+		printk("%s: sonny DP_AUX_I2C_READ\n", __func__);
+		if (msg->request & DP_AUX_I2C_MOT) {
+			printk("%s: sonny DP_AUX_I2C_MOT is set\n", __func__);
 			val = AUX_LENGTH(msg->size) |
 				AUX_TX_COMM_I2C_TRANSACTION |
 				AUX_TX_COMM_MOT | AUX_TX_COMM_READ;
-		else
+		} else
 			val = AUX_LENGTH(msg->size) |
 				AUX_TX_COMM_I2C_TRANSACTION |
 				AUX_TX_COMM_READ;
 		break;
 	case DP_AUX_NATIVE_WRITE:
+		printk("%s: sonny DP_AUX_NATIVE_WRITE\n", __func__);
 		val = AUX_LENGTH(msg->size) | AUX_TX_COMM_DP_TRANSACTION |
 			AUX_TX_COMM_WRITE;
 
@@ -346,10 +351,14 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 			writel(*buf++, edp->regs + BUF_DATA_0 + 4 * i);
 		break;
 	case DP_AUX_NATIVE_READ:
+		printk("%s: sonny DP_AUX_NATIVE_READ\n", __func__);
 		val = AUX_LENGTH(msg->size) | AUX_TX_COMM_DP_TRANSACTION |
 			AUX_TX_COMM_READ;
 		break;
+	default:
+		printk("%s: sonny default?!?\n", __func__);
 	}
+
 	writel(val, edp->regs + AUX_CH_CTL_1);
 	/* set dpcd address */
 	val = AUX_ADDR_7_0(msg->address);

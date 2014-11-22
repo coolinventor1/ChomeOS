@@ -490,11 +490,12 @@ int drm_dp_link_probe(struct drm_dp_aux *aux, struct drm_dp_link *link)
 	int err;
 
 	memset(link, 0, sizeof(*link));
-
+	printk("%s: sonny starting\n", __func__);
 	err = drm_dp_dpcd_read(aux, DP_DPCD_REV, values, sizeof(values));
 	if (err < 0)
 		return err;
-
+	printk("%s: sonny DP_DPCD_REV %x %x %x\n", __func__,
+	       values[0], values[1], values[2]);
 	link->revision = values[0];
 	link->rate = drm_dp_bw_code_to_link_rate(values[1]);
 	link->num_lanes = values[2] & DP_MAX_LANE_COUNT_MASK;

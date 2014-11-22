@@ -16,6 +16,24 @@
       "revId": "fbf5269f114c3cd53f14acd1960e66c55b21cd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_cfdfe18c",
+        "filename": "sound/soc/codecs/rockchip_hdmi_codec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-11-22T08:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5e5d2a_ed7bc1ac",
+      "revId": "fbf5269f114c3cd53f14acd1960e66c55b21cd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

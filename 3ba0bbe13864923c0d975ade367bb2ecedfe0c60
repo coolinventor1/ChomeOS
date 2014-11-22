@@ -34,6 +34,24 @@
       "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df151930_5fd1435c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-22T05:01:18Z",
+      "side": 1,
+      "message": "So my first concern with completing the completion one frame early is that user space might try to recycle it too early. But if we only allow one outstanding flip, that can\u0027t happen.\n\nThe other concern is that we send the vblank event with the wrong timestamp.\n\nAre the registers double buffered? If not, you could keep track of the vblank counter: when you queue the flip you write down the vblank counter, and here you can check that the vblank counter is strictly greater than what you queued. However it\u0027s a bit racy at queue flip time.",
+      "parentUuid": "5f2689b6_0d2df1bc",
+      "revId": "3ba0bbe13864923c0d975ade367bb2ecedfe0c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

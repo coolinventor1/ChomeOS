@@ -110,6 +110,37 @@ static int rockchip_edp_clk_disable(struct rockchip_edp_device *edp)
 	return 0;
 }
 
+static void rockchip_edp_check_deferred_panel(struct rockchip_edp_device *edp,
+	struct drm_connector *connector)
+{
+	int ret;
+	struct drm_panel *panel;
+
+	if (edp->panel)
+		return;
+
+	printk("%s: sonny starting connector = %p\n", __func__, connector);
+	dump_stack();
+	if (edp->deferred_panel) {
+		panel = of_drm_find_panel(edp->deferred_panel);
+		if (panel) {
+			printk("%s: sonny found panel\n", __func__);
+			if (connector) {
+				printk("%s: sonny calling drm_panel_attach\n", __func__);
+				ret = drm_panel_attach(panel, connector);
+				if (ret) {
+					DRM_ERROR("failed to attach connector and encoder\n");
+					edp->panel = NULL;
+				} else {
+					of_node_put(edp->deferred_panel);
+					edp->panel = panel;
+					edp->deferred_panel = NULL;
+				}
+			}
+		}
+	}
+}
+
 static int rockchip_edp_pre_init(struct rockchip_edp_device *edp)
 {
 	u32 val;
@@ -145,8 +176,11 @@ static ssize_t rockchip_dpaux_transfer(struct drm_dp_aux *aux,
 
 {
 	int retval;
-
+	printk("%s: sonny starting address 0x%x request 0x%x reply 0x%x size 0x%x\n",
+	       __func__, msg->address, msg->request, msg->reply, msg->size );
 	retval = rockchip_edp_transfer(aux, msg);
+	printk("%s: sonny done retval %d address 0x%x request 0x%x reply 0x%x size 0x%x\n",
+	       __func__, retval, msg->address, msg->request, msg->reply, msg->size );
 	return retval;
 }
 
@@ -421,6 +455,7 @@ static void rockchip_edp_poweron(struct drm_encoder *encoder)
 	if (edp->dpms_mode == DRM_MODE_DPMS_ON)
 		return;
 
+	rockchip_edp_check_deferred_panel(edp, NULL);
 	if (edp->panel)
 		edp->panel->funcs->enable(edp->panel);
 
@@ -450,6 +485,7 @@ static void rockchip_edp_poweroff(struct drm_encoder *encoder)
 	rockchip_edp_reset(edp);
 	rockchip_edp_analog_power_ctr(edp, 0);
 	rockchip_edp_clk_disable(edp);
+	rockchip_edp_check_deferred_panel(edp, NULL);
 	if (edp->panel)
 		edp->panel->funcs->disable(edp->panel);
 }
@@ -457,7 +493,13 @@ static void rockchip_edp_poweroff(struct drm_encoder *encoder)
 static enum drm_connector_status
 rockchip_connector_detect(struct drm_connector *connector, bool force)
 {
-	return connector_status_connected;
+	struct rockchip_edp_device *edp = connector_to_edp(connector);
+	printk("%s: sonny force = %d\n", __func__, force);
+
+	rockchip_edp_check_deferred_panel(edp, connector);
+	if (edp->panel)
+		return connector_status_connected;
+	return connector_status_unknown;
 }
 
 static void rockchip_connector_destroy(struct drm_connector *connector)
@@ -476,9 +518,12 @@ static struct drm_connector_funcs rockchip_connector_funcs = {
 static int rockchip_connector_get_modes(struct drm_connector *connector)
 {
 	struct rockchip_edp_device *edp = connector_to_edp(connector);
-	struct drm_panel *panel = edp->panel;
 
-	return panel->funcs->get_modes(panel);
+	rockchip_edp_check_deferred_panel(edp, connector);
+	if (edp->panel)
+		return edp->panel->funcs->get_modes(edp->panel);
+	else
+		return 0;
 }
 
 static struct drm_encoder *
@@ -741,13 +786,6 @@ static int rockchip_edp_bind(struct device *dev, struct device *master,
 		DRM_ERROR("failed to attach connector and encoder\n");
 		goto err_free_connector_sysfs;
 	}
-
-	ret = drm_panel_attach(edp->panel, connector);
-	if (ret) {
-		DRM_ERROR("failed to attach connector and encoder\n");
-		goto err_free_connector_sysfs;
-	}
-
 	printk("%s: sonny doing drm_dp_aux_register()\n", __func__);
 	ret = drm_dp_aux_register_i2c_bus(&edp->aux);
 	if (ret) {
@@ -755,6 +793,14 @@ static int rockchip_edp_bind(struct device *dev, struct device *master,
 		goto err_panel_detach;	  
 	}
 
+	rockchip_edp_check_deferred_panel(edp, connector);
+	if (edp->panel) {
+		ret = drm_panel_attach(edp->panel, connector);
+		if (ret) {
+			DRM_ERROR("failed to attach connector and encoder\n");
+			goto err_free_connector_sysfs;
+		}
+	}
 	printk("%s: sonny finish clean\n", __func__);
 	return 0;
 
@@ -798,9 +844,15 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 	struct drm_panel *panel;
 	struct device_node *panel_node;
 	struct rockchip_edp_device *edp;
+	static int foobar = 0;
+	struct device_node *deferred = NULL;
 
 	printk("%s: starting\n", __func__);
-	dump_stack();
+
+	if (!foobar) {
+		foobar = 1;
+		return -EPROBE_DEFER;
+	}
 
 	if (!dev->of_node) {
 		dev_err(dev, "can't find eDP devices\n");
@@ -809,18 +861,20 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 
 	panel_node = of_parse_phandle(dev->of_node, "rockchip,panel", 0);
 	if (!panel_node) {
+		printk("%s: sonny skiping panel stuff\n", __func__);
 		DRM_ERROR("failed to find rockchip,panel dt node\n");
 		return -ENODEV;
 	}
-
 	panel = of_drm_find_panel(panel_node);
 	if (!panel) {
 		DRM_ERROR("failed to find panel\n");
+		/* of_node_put(panel_node); */
+		/* return -EPROBE_DEFER; */
+		printk("%s: sonny panel is deferred\n", __func__);
+		deferred = panel_node;		
+	} else {
 		of_node_put(panel_node);
-		return -EPROBE_DEFER;
 	}
-
-	of_node_put(panel_node);
 
 	edp = devm_kzalloc(dev, sizeof(*edp), GFP_KERNEL);
 	if (!edp)
@@ -829,6 +883,7 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 	edp->panel = panel;
 	edp->aux.transfer = rockchip_dpaux_transfer;
 	edp->aux.dev = dev;
+	edp->deferred_panel = deferred;
 	platform_set_drvdata(pdev, edp);
 
 	printk("%s: finishing\n", __func__);

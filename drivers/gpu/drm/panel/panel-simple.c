@@ -210,16 +210,20 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 		panel->backlight = of_find_backlight_by_node(backlight);
 		of_node_put(backlight);
 
-		if (!panel->backlight)
+		if (!panel->backlight) {
+			printk("%s: sonny couldn't find backlight\n", __func__);
 			return -EPROBE_DEFER;
+		}
 	}
 
 	ddc = of_parse_phandle(dev->of_node, "ddc-i2c-bus", 0);
 	if (ddc) {
+		printk("%s: sonny ddc-i2c-bus node found\n", __func__);
 		panel->ddc = of_find_i2c_adapter_by_node(ddc);
 		of_node_put(ddc);
 
 		if (!panel->ddc) {
+			printk("%s: sonny couldn't find panel->ddc\n", __func__);
 			err = -EPROBE_DEFER;
 			goto free_backlight;
 		}

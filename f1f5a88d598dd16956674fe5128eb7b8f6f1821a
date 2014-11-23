@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "df151930_bf485f26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-23T20:41:41Z",
+      "side": 1,
+      "message": "Who assigns the VID/PID?\nare they in the USB space?\nShould they be added in http://www.linux-usb.org/usb-ids.html\nand retrieve/presented by lsusb?",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_2d030580",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-23T20:41:41Z",
+      "side": 1,
+      "message": "this command is a noop if dbg message is not populated. Should the info be presented in sysfs instead?",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_4dfe3912",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-23T20:41:41Z",
+      "side": 1,
+      "message": "id to string mapping in the kernel is not a good idea. Either it comes from the device or the translation is done in user space: you don\u0027t want to have a new kernel patch each time you support a new device.",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_ed04ed85",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-23T20:41:41Z",
+      "side": 1,
+      "message": "where is the model name calculated? in the TODO of discovery_info?",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff6c9df2_7d775377",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1

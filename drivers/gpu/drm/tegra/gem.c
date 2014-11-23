@@ -337,7 +337,7 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
 	if (err < 0)
 		goto release;
 
-	attach = dma_buf_attach(buf, drm->dev);
+	attach = dma_buf_attach(buf, drm->dev->parent);
 	if (IS_ERR(attach)) {
 		err = PTR_ERR(attach);
 		goto free_mmap;
@@ -369,6 +369,8 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
 		bo->paddr = sg_dma_address(bo->sgt->sgl);
 	}
 
+	bo->vaddr = dma_buf_vmap(attach->dmabuf);
+	bo->paddr = sg_dma_address(bo->sgt->sgl);
 	bo->gem.import_attach = attach;
 
 	return bo;
@@ -398,6 +400,7 @@ void tegra_bo_free_object(struct drm_gem_object *gem)
 		tegra_bo_iommu_unmap(tegra, bo);
 
 	if (gem->import_attach) {
+		dma_buf_vunmap(gem->import_attach->dmabuf, bo->vaddr);
 		dma_buf_unmap_attachment(gem->import_attach, bo->sgt,
 					 DMA_TO_DEVICE);
 		drm_prime_gem_destroy(gem, NULL);

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2689b6_b03ab6b6",
+        "filename": "drivers/media/i2c/soc_camera/imx208.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-23T14:33:43Z",
+      "side": 1,
+      "message": "nit: spacing after /*",
+      "revId": "bb5e4d08dc1b3cff531bdf4fe7a5f2df5ae07706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_f09cbe43",
+        "filename": "drivers/media/i2c/soc_camera/imx208.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-23T14:33:43Z",
+      "side": 1,
+      "message": "nit: 0x020E looks better",
+      "revId": "bb5e4d08dc1b3cff531bdf4fe7a5f2df5ae07706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_0f9f29c1",
+        "filename": "drivers/media/i2c/soc_camera/imx208.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-23T14:33:43Z",
+      "side": 1,
+      "message": "nit: Spacing",
+      "revId": "bb5e4d08dc1b3cff531bdf4fe7a5f2df5ae07706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_b16f5a9a",
+        "filename": "drivers/media/i2c/soc_camera/imx208.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-23T14:33:43Z",
+      "side": 1,
+      "message": "nit: IMX208_ANALOGUE_GAIN_{MIN|MAX} are already defined",
+      "revId": "bb5e4d08dc1b3cff531bdf4fe7a5f2df5ae07706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

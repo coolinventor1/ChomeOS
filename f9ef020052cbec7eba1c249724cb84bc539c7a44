@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2689b6_90933a30",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-24T06:55:30Z",
+      "side": 1,
+      "message": "readl RK3288_PLL_CON(5) and RK3288_PLL_CON(4) to dpllcon",
+      "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

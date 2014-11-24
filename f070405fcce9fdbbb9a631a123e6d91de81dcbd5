@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bf3f85b4_45e068de",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T23:35:46Z",
+      "side": 1,
+      "message": "Todd had similar feedback too.  dev_warn actually doesn\u0027t call WARN, only dev_WARN does.  Checkpatch doesn\u0027t like dev_WARN since it is camel case.  Leaving this as WARN.",
+      "parentUuid": "5fc2091f_47673297",
+      "revId": "f070405fcce9fdbbb9a631a123e6d91de81dcbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc2091f_875d1ac3",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 4

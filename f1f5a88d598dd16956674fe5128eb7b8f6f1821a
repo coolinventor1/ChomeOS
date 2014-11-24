@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "7fc50d23_8e3a1bb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T16:29:29Z",
+      "side": 1,
+      "message": "We own VID (Google\u0027s 18d1) and assign PIDs.  While they are in USB space and sent as part of device descriptor (idVendor \u0026 idProduct) not all of our alternate devices have USB 2.0 (DM/DP).  Therefore this info can only be surfaced by this method.\n\nAs for list, we can certainly add these devices closer to shipping.",
+      "parentUuid": "df151930_bf485f26",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe001b1_6f981101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T16:29:29Z",
+      "side": 1,
+      "message": "to -\u003e two?",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_2d030580",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -47,6 +88,29 @@
       "writtenOn": "2014-11-23T20:41:41Z",
       "side": 1,
       "message": "id to string mapping in the kernel is not a good idea. Either it comes from the device or the translation is done in user space: you don\u0027t want to have a new kernel patch each time you support a new device.",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_44fe2e12",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T16:29:29Z",
+      "side": 1,
+      "message": "nit, return get_ec_usb_pd_discovery_info(port);",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 12
+      },
       "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -86,6 +150,29 @@
         "startChar": 2,
         "endLine": 345,
         "endChar": 7
+      },
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3f85b4_24032a80",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T16:29:29Z",
+      "side": 1,
+      "message": "nit, perhaps this will grow in complexity in future but for now,\n\n  return (psp \u003d\u003d POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX) ? 1 : 0;",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
       },
       "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

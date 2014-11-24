@@ -21,12 +21,22 @@
 #include <linux/mfd/syscon.h>
 #include <dt-bindings/power-domain/rk3288.h>
 
+/* Define domains power down/up wait counter */
+enum rockchip_domain_reg {
+	PMU_CORE_PWRDWN_CNT = 0x34,
+	PMU_CORE_PWRUP_CNT = 0x38,
+	PMU_GPU_PWRDWN_CNT = 0x3C,
+	PMU_GPU_PWRUP_CNT = 0x40,
+};
+
 struct rockchip_domain_info {
 	int pwr_mask;
 	int status_mask;
 	int req_mask;
 	int idle_mask;
 	int ack_mask;
+
+	enum rockchip_domain_reg domain_reg;
 };
 
 struct rockchip_pmu_info {
@@ -128,6 +138,19 @@ static void rockchip_do_pmu_set_power_domain(struct rockchip_pm_domain *pd,
 		cpu_relax();
 }
 
+/**
+ * when the gpu/core power domain power up or power down,
+ * it will delay the time defined in the gpu(core)_pwrdn_cnt
+ * and gpu(core)_pwrup_cnt register,now we define 24,delay 24/24M = 1us
+ */
+static void rockchip_configure_pd_cnt(struct rockchip_pm_domain *pd,
+				      enum rockchip_domain_reg domain_reg)
+{
+	struct rockchip_pmu *pmu = pd->pmu;
+
+	regmap_write(pmu->regmap, domain_reg, 24);
+}
+
 static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 {
 	int i;
@@ -139,7 +162,8 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 			clk_enable(pd->clks[i]);
 
 		if (!power_on) {
-			/* FIXME: add code to save AXI_QOS */
+			rockchip_configure_pd_cnt(pd, PMU_CORE_PWRDWN_CNT);
+			rockchip_configure_pd_cnt(pd, PMU_GPU_PWRDWN_CNT);
 
 			/* if powering down, idle request to NIU first */
 			rockchip_pmu_set_idle_request(pd, true);
@@ -148,10 +172,11 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 		rockchip_do_pmu_set_power_domain(pd, power_on);
 
 		if (power_on) {
+			rockchip_configure_pd_cnt(pd, PMU_CORE_PWRUP_CNT);
+			rockchip_configure_pd_cnt(pd, PMU_GPU_PWRUP_CNT);
+
 			/* if powering up, leave idle mode */
 			rockchip_pmu_set_idle_request(pd, false);
-
-			/* FIXME: add code to restore AXI_QOS */
 		}
 
 		for (i = pd->num_clks - 1; i >= 0; i--)

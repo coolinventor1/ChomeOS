@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7fc50d23_e2116e73",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11432,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-11-24T21:03:57Z",
+      "side": 1,
+      "message": "It seems like this check isn\u0027t actually even doing anything. The screen stays off in dark resume without it, if only because we avoid the modeset.\n\nI had thought we needed this because Chrome purports to turn the displays on when the backlight is off right before suspend so that our resume looks faster. However, we never seem to go down this path on resume, so I\u0027m wondering where the connectors get turned back on...",
+      "revId": "25fe84b299c319f25c7ad0776ab37e1e1e6016b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a55ffac_988bc1af",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 2

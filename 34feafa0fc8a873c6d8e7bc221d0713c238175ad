@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fcf1549_d230c45c",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T21:17:23Z",
+      "side": 1,
+      "message": "support",
+      "range": {
+        "startLine": 405,
+        "startChar": 46,
+        "endLine": 405,
+        "endChar": 52
+      },
+      "revId": "34feafa0fc8a873c6d8e7bc221d0713c238175ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fcf1549_52eff448",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-11-24T21:17:23Z",
+      "side": 1,
+      "message": "dev_warn?",
+      "range": {
+        "startLine": 456,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 5
+      },
+      "revId": "34feafa0fc8a873c6d8e7bc221d0713c238175ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_90357a1a",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-24T06:47:32Z",
+      "side": 1,
+      "message": "Sure, will do it.",
+      "parentUuid": "bf586542_91c0deb6",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf586542_111ceed1",
         "filename": "drivers/thermal/tegra_cpu_edp_action.c",
         "patchSetId": 13
@@ -36,6 +60,24 @@
       "writtenOn": "2014-11-21T20:55:00Z",
       "side": 1,
       "message": "It\u0027d be better to not duplicate the error message. Maybe \"Can\u0027t dereference cpu-edp phandle\" here.",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_51f4b619",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-24T06:47:32Z",
+      "side": 1,
+      "message": "yes, you are right, will change it.",
+      "parentUuid": "bf586542_111ceed1",
       "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_53239cd4",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-24T06:47:32Z",
+      "side": 1,
+      "message": "Will change to \"\"Can\u0027t find cpu-edp platform device\"",
+      "parentUuid": "ff5e5d2a_a4aa7edf",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f97cd02_448162d4",
         "filename": "drivers/thermal/tegra_cpu_edp_action.c",
         "patchSetId": 13
@@ -70,6 +130,24 @@
       "writtenOn": "2014-11-21T20:55:00Z",
       "side": 1,
       "message": "You can do this before doing all the work above. Defer early.",
+      "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_132d14bd",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-24T06:47:32Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7f97cd02_448162d4",
       "revId": "1fb8485a6dafd3354a33bc7d0712a142a71cb719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

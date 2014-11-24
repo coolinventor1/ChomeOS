@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5fc2091f_2d50cd1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "Agreed on adding these IDs to  http://www.linux-usb.org/usb-ids.html  as we get closer to shipping (and have real names for them).",
+      "parentUuid": "7fc50d23_8e3a1bb7",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe001b1_6f981101",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -60,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "7fc50d23_b1ff3abf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "WIll fix.",
+      "parentUuid": "9fe001b1_6f981101",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_2d030580",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -77,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "5fc2091f_cdad89ad",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "The TODO below will make this command a noop.",
+      "parentUuid": "bf0a2512_2d030580",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_4dfe3912",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -88,6 +142,24 @@
       "writtenOn": "2014-11-23T20:41:41Z",
       "side": 1,
       "message": "id to string mapping in the kernel is not a good idea. Either it comes from the device or the translation is done in user space: you don\u0027t want to have a new kernel patch each time you support a new device.",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe001b1_158394e8",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "Yup, I had already kicked off a thread with the consumers of these entries (powerd \u0026 chrome) in which I am proposing returning the VID/PIDs from the kernel and having chrome/powerd do the translation based on usb-ids repository (via udev wrappers).  powerd/chrome will potentially need to maintain a small list of these entries till they make it into the global repository.",
+      "parentUuid": "bf0a2512_4dfe3912",
       "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -117,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "9fe001b1_d5650cbe",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "Will change.",
+      "parentUuid": "bf3f85b4_44fe2e12",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_ed04ed85",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -128,6 +218,24 @@
       "writtenOn": "2014-11-23T20:41:41Z",
       "side": 1,
       "message": "where is the model name calculated? in the TODO of discovery_info?",
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fc2091f_edb085d3",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "bf0a2512_ed04ed85",
       "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -174,6 +282,24 @@
         "endLine": 366,
         "endChar": 1
       },
+      "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc50d23_31034a80",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T18:25:07Z",
+      "side": 1,
+      "message": "I wanted to keep the code consistent looking for cros_usb_pd_charger_get_prop, cros_usb_pd_charger_set_prop and this function.",
+      "parentUuid": "bf3f85b4_24032a80",
       "revId": "f1f5a88d598dd16956674fe5128eb7b8f6f1821a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

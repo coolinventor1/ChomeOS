@@ -364,6 +364,7 @@ static int __init tegra_init_pm_domain(void)
 
 	pm_genpd_init(&tegra_ape.gpd, &simple_qos_governor, false);
 	tegra_pd_add_sd(&tegra_ape.gpd);
+	pm_genpd_set_poweroff_delay(&tegra_ape.gpd, 3000);
 	return 0;
 }
 core_initcall(tegra_init_pm_domain);

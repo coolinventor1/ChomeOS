@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "1f77b1c2_f9dfef8b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T22:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcf1549_d230c45c",
+      "revId": "34feafa0fc8a873c6d8e7bc221d0713c238175ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fcf1549_52eff448",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -42,6 +60,24 @@
         "endLine": 456,
         "endChar": 5
       },
+      "revId": "34feafa0fc8a873c6d8e7bc221d0713c238175ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd1fde2_9b5ed72f",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-11-24T22:30:17Z",
+      "side": 1,
+      "message": "Good idea, but I will have to use dev_WARN then.  If I do that checkpatch complains about using camel case :(",
+      "parentUuid": "3fcf1549_52eff448",
       "revId": "34feafa0fc8a873c6d8e7bc221d0713c238175ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

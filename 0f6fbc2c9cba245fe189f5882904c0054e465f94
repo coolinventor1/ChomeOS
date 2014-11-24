@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2689b6_934b44f1",
+        "filename": "drivers/thermal/tegra_cpu_edp_action.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-24T09:23:06Z",
+      "side": 1,
+      "message": "Should be \"return -EPROBE_DEFER;\", will fix it.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "0f6fbc2c9cba245fe189f5882904c0054e465f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfdb0505_d3c9a664",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-24T17:38:40Z",
+      "side": 1,
+      "message": "Please move power up/down info struct rockchip_domain_info and configure them when programming domain. Also, please use them when setting on/off latencies for the domains. You probably want to add a few ns to the number to account for calls to idling the domain before/after transition.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

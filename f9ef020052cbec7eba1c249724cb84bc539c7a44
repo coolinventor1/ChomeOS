@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9fb9e1ac_47f5eee5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-25T08:48:26Z",
+      "side": 1,
+      "message": "It need update now_ns each loop to ensure that if happen cpux cann\u0027t be paused,it also can jump out of here.",
+      "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2689b6_90933a30",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 16

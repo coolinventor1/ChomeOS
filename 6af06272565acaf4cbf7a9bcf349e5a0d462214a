@@ -16,6 +16,24 @@
       "revId": "6af06272565acaf4cbf7a9bcf349e5a0d462214a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4d55af_c29dc6f7",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-11-25T23:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc2091f_bb95c9a3",
+      "revId": "6af06272565acaf4cbf7a9bcf349e5a0d462214a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

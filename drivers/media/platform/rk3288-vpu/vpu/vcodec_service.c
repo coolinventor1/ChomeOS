@@ -624,6 +624,8 @@ static void try_set_reg(struct vcodec_srv_inf *psrv)
 			reg_from_wait_to_run(psrv, reg);
 			reg_copy_to_hw(psrv, reg);
 		}
+	} else {
+		vcodec_service_power_off(psrv);
 	}
 }
 

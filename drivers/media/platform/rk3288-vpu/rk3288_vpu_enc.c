@@ -225,6 +225,15 @@ static struct rk3288_vpu_control controls[] = {
 		.step = 1,
 		.default_value = 0,
 	},
+	{
+		.id = V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE,
+		.type = V4L2_CTRL_TYPE_MENU,
+		.name = "Force frame type",
+		.minimum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
+		.maximum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_NOT_CODED,
+		.default_value = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
+		.menu_skip_mask = 0,
+	},
 	/* Private, per-frame controls. */
 	{
 		.id = V4L2_CID_PRIVATE_RK3288_HEADER,
@@ -827,6 +836,7 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_MFC51_VIDEO_RC_FIXED_TARGET_BIT:
 	case V4L2_CID_MPEG_VIDEO_B_FRAMES:
 	case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
+	case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
 		/* FIXME: Ignore these controls for now. */
 		break;
 
@@ -1020,6 +1030,7 @@ static int vidioc_s_ext_ctrls(struct file *file, void *priv,
 		case V4L2_CID_MPEG_MFC51_VIDEO_RC_FIXED_TARGET_BIT:
 		case V4L2_CID_MPEG_VIDEO_B_FRAMES:
 		case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
+		case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
 			/* FIXME: Ignore these controls for now. */
 			break;
 

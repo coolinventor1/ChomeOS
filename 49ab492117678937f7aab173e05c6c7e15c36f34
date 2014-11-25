@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f3395f6_3bd0e387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-25T10:16:25Z",
+      "side": 1,
+      "message": "BUG and TEST fields",
+      "revId": "49ab492117678937f7aab173e05c6c7e15c36f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

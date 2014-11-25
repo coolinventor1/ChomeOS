@@ -283,6 +283,9 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 	if (WARN_ON(hw_ctx->dct_partition_offset + data_size > dst_size))
 		return 0;
 
+	pr_info("%s: hdr_size = %u, ext_hdr_size = %u, data_size = %u\n",
+		__func__, hw_ctx->hdr_size, ext_hdr_size, data_size);
+
 	memmove(move_dst, move_src, data_size);
 
 	return hw_ctx->hdr_size + ext_hdr_size + data_size;

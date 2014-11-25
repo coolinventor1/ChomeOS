@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc2091f_bb95c9a3",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-25T21:49:57Z",
+      "side": 1,
+      "message": "I\u0027d rather do the hack in the sdhci driver than in the dvfs code at this point -- we can pick that one up temporarily while nvidia debugs what\u0027s actually going on.",
+      "revId": "6af06272565acaf4cbf7a9bcf349e5a0d462214a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

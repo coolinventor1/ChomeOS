@@ -33,6 +33,57 @@
       "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd1fde2_e14e5034",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-25T09:43:46Z",
+      "side": 1,
+      "message": "Move readl to outside the loop (oops on my part).",
+      "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd1fde2_415abcf0",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-25T09:43:46Z",
+      "side": 1,
+      "message": "Please document in a comment what is in sys reg2. Also, use #defines for the constants.",
+      "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd1fde2_014cb439",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-25T09:43:46Z",
+      "side": 1,
+      "message": "Please use #defines for constants.",
+      "revId": "f9ef020052cbec7eba1c249724cb84bc539c7a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

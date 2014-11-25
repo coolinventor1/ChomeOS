@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fcc1153_20e9b041",
+        "filename": "drivers/soc/tegra/fuse/fuse-tegra30.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-25T21:35:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right place for this function. This is tegra30 fuse code. It\u0027s always built today for some reason, but it might not in the future.\n\nEither way, we can pick this up now but it should probably be moved elsewhere for upstream later.",
+      "revId": "f9adc09f4ccb88b86e0df1b8f74c91dcaa5296b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

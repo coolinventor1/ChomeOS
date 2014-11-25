@@ -67,6 +67,9 @@ struct tegra_mc {
 	unsigned long tick;
 };
 
+static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
+			  phys_addr_t paddr, size_t size, int prot);
+
 static inline u32 mc_readl(struct tegra_mc *mc, unsigned long offset)
 {
 	return readl(mc->regs + offset);
@@ -86,6 +89,8 @@ struct tegra_smmu {
 
 	unsigned long *asids;
 	struct mutex lock;
+
+	struct page *avp_vector_page; /*dummy page shared by all AS's */
 
 	struct list_head list;
 };
@@ -444,6 +449,17 @@ static void tegra_smmu_as_unprepare(struct tegra_smmu *smmu,
 	as->smmu = NULL;
 }
 
+static int tegra_smmu_get_avp_swgroup(struct tegra_smmu *smmu)
+{
+	int i;
+
+	for (i = 0; i < smmu->soc->num_clients; i++)
+		if (!strncmp("avpcarm7r", smmu->soc->clients[i].name, 9))
+			return smmu->soc->clients[i].swgroup;
+
+	return 0;
+}
+
 static int tegra_smmu_attach_dev(struct iommu_domain *domain,
 				 struct device *dev)
 {
@@ -453,6 +469,7 @@ static int tegra_smmu_attach_dev(struct iommu_domain *domain,
 	struct of_phandle_args args;
 	unsigned int index = 0;
 	int err = 0;
+	int avp = tegra_smmu_get_avp_swgroup(smmu);
 
 	while (!of_parse_phandle_with_args(np, "iommus", "#iommu-cells", index,
 					   &args)) {
@@ -466,6 +483,22 @@ static int tegra_smmu_attach_dev(struct iommu_domain *domain,
 			return err;
 
 		tegra_smmu_enable(smmu, swgroup, as->id);
+
+		/*
+		 * Reserve "page zero" for AVP vectors using a common dummy
+		 * page.
+		 */
+		if (swgroup == avp) {
+			struct page *page;
+
+			page = smmu->avp_vector_page;
+			err = tegra_smmu_map(domain, 0, page_to_pfn(page),
+					     PAGE_SIZE, 0);
+			if (err)
+				pr_err("Failed to Reserve page for AVP\n");
+
+			pr_info("Reserve \"page zero\" for AVP vectors\n");
+		}
 		index++;
 	}
 
@@ -1032,11 +1065,26 @@ static int tegra_mc_probe(struct platform_device *pdev)
 		return err;
 	}
 
+	mc->smmu->avp_vector_page = alloc_page(GFP_KERNEL);
+	if (!mc->smmu->avp_vector_page){
+		dev_err(&pdev->dev, "failed to alloc avp_vector_page\n");
+		return -ENOMEM;
+	}
+
 	value = MC_INT_DECERR_MTS | MC_INT_SECERR_SEC | MC_INT_DECERR_VPR |
 		MC_INT_INVALID_APB_ASID_UPDATE | MC_INT_INVALID_SMMU_PAGE |
 		MC_INT_ARBITRATION_EMEM | MC_INT_SECURITY_VIOLATION |
 		MC_INT_DECERR_EMEM;
 	mc_writel(mc, value, MC_INTMASK);
+
+	return 0;
+}
+
+static int tegra_mc_remove(struct platform_device *pdev)
+{
+	struct tegra_mc *mc = (struct tegra_mc *)platform_get_drvdata(pdev);
+
+	__free_page(mc->smmu->avp_vector_page);
 
 	return 0;
 }
@@ -1049,6 +1097,7 @@ static struct platform_driver tegra_mc_driver = {
 	},
 	.prevent_deferred_probe = true,
 	.probe = tegra_mc_probe,
+	.remove = tegra_mc_remove,
 };
 
 static int tegra_mc_init(void)

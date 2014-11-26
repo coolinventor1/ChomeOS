@@ -33,6 +33,10 @@
 #define PL330_MAX_IRQS		32
 #define PL330_MAX_PERI		32
 
+/* IP Quirks/flags. */
+/* use BURST mode */
+#define PL330_QUIRK_BROKEN_BURST		BIT(0)
+
 enum pl330_srccachectrl {
 	SCCTRL0,	/* Noncacheable and nonbufferable */
 	SCCTRL1,	/* Bufferable only */
@@ -314,6 +318,8 @@ struct pl330_info {
 	void	*pl330_data;
 	/* Populated by the PL330 core driver during pl330_add */
 	struct pl330_config	pcfg;
+	/* Workaround flags */
+	int	quirks;
 	/*
 	 * If the DMAC has some reset mechanism, then the
 	 * client may want to provide pointer to the method.
@@ -1236,8 +1242,8 @@ static bool _start(struct pl330_thread *thrd)
 	}
 }
 
-static inline int _ldst_memtomem(unsigned dry_run, u8 buf[],
-		const struct _xfer_spec *pxs, int cyc)
+static inline int _ldst_memtomem(struct pl330_info *pi, unsigned dry_run,
+			u8 buf[], const struct _xfer_spec *pxs, int cyc)
 {
 	int off = 0;
 	struct pl330_config *pcfg = pxs->r->cfg->pcfg;
@@ -1260,14 +1266,16 @@ static inline int _ldst_memtomem(unsigned dry_run, u8 buf[],
 	return off;
 }
 
-static inline int _ldst_devtomem(unsigned dry_run, u8 buf[],
-		const struct _xfer_spec *pxs, int cyc)
+static inline int _ldst_devtomem(struct pl330_info *pi, unsigned dry_run,
+			u8 buf[], const struct _xfer_spec *pxs, int cyc)
 {
 	int off = 0;
+	enum pl330_cond cond =
+		(pi->quirks & PL330_QUIRK_BROKEN_BURST) ? BURST : SINGLE;
 
 	while (cyc--) {
-		off += _emit_WFP(dry_run, &buf[off], SINGLE, pxs->r->peri);
-		off += _emit_LDP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
+		off += _emit_LDP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_ST(dry_run, &buf[off], ALWAYS);
 		off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
 	}
@@ -1275,35 +1283,37 @@ static inline int _ldst_devtomem(unsigned dry_run, u8 buf[],
 	return off;
 }
 
-static inline int _ldst_memtodev(unsigned dry_run, u8 buf[],
-		const struct _xfer_spec *pxs, int cyc)
+static inline int _ldst_memtodev(struct pl330_info *pi, unsigned dry_run,
+			u8 buf[], const struct _xfer_spec *pxs, int cyc)
 {
 	int off = 0;
+	enum pl330_cond cond =
+		(pi->quirks & PL330_QUIRK_BROKEN_BURST) ? BURST : SINGLE;
 
 	while (cyc--) {
-		off += _emit_WFP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_LD(dry_run, &buf[off], ALWAYS);
-		off += _emit_STP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_STP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
 	}
 
 	return off;
 }
 
-static int _bursts(unsigned dry_run, u8 buf[],
+static int _bursts(struct pl330_info *pi, unsigned dry_run, u8 buf[],
 		const struct _xfer_spec *pxs, int cyc)
 {
 	int off = 0;
 
 	switch (pxs->r->rqtype) {
 	case MEMTODEV:
-		off += _ldst_memtodev(dry_run, &buf[off], pxs, cyc);
+		off += _ldst_memtodev(pi, dry_run, &buf[off], pxs, cyc);
 		break;
 	case DEVTOMEM:
-		off += _ldst_devtomem(dry_run, &buf[off], pxs, cyc);
+		off += _ldst_devtomem(pi, dry_run, &buf[off], pxs, cyc);
 		break;
 	case MEMTOMEM:
-		off += _ldst_memtomem(dry_run, &buf[off], pxs, cyc);
+		off += _ldst_memtomem(pi, dry_run, &buf[off], pxs, cyc);
 		break;
 	default:
 		off += 0x40000000; /* Scare off the Client */
@@ -1314,7 +1324,7 @@ static int _bursts(unsigned dry_run, u8 buf[],
 }
 
 /* Returns bytes consumed and updates bursts */
-static inline int _loop(unsigned dry_run, u8 buf[],
+static inline int _loop(struct pl330_info *pi, unsigned dry_run, u8 buf[],
 		unsigned long *bursts, const struct _xfer_spec *pxs)
 {
 	int cyc, cycmax, szlp, szlpend, szbrst, off;
@@ -1337,7 +1347,7 @@ static inline int _loop(unsigned dry_run, u8 buf[],
 	}
 
 	szlp = _emit_LP(1, buf, 0, 0);
-	szbrst = _bursts(1, buf, pxs, 1);
+	szbrst = _bursts(pi, 1, buf, pxs, 1);
 
 	lpend.cond = ALWAYS;
 	lpend.forever = false;
@@ -1369,7 +1379,7 @@ static inline int _loop(unsigned dry_run, u8 buf[],
 	off += _emit_LP(dry_run, &buf[off], 1, lcnt1);
 	ljmp1 = off;
 
-	off += _bursts(dry_run, &buf[off], pxs, cyc);
+	off += _bursts(pi, dry_run, &buf[off], pxs, cyc);
 
 	lpend.cond = ALWAYS;
 	lpend.forever = false;
@@ -1392,8 +1402,8 @@ static inline int _loop(unsigned dry_run, u8 buf[],
 	return off;
 }
 
-static inline int _setup_loops(unsigned dry_run, u8 buf[],
-		const struct _xfer_spec *pxs)
+static inline int _setup_loops(struct pl330_info *pi, unsigned dry_run,
+		u8 buf[], const struct _xfer_spec *pxs)
 {
 	struct pl330_xfer *x = pxs->x;
 	u32 ccr = pxs->ccr;
@@ -1402,15 +1412,15 @@ static inline int _setup_loops(unsigned dry_run, u8 buf[],
 
 	while (bursts) {
 		c = bursts;
-		off += _loop(dry_run, &buf[off], &c, pxs);
+		off += _loop(pi, dry_run, &buf[off], &c, pxs);
 		bursts -= c;
 	}
 
 	return off;
 }
 
-static inline int _setup_xfer(unsigned dry_run, u8 buf[],
-		const struct _xfer_spec *pxs)
+static inline int _setup_xfer(struct pl330_info *pi, unsigned dry_run,
+		u8 buf[], const struct _xfer_spec *pxs)
 {
 	struct pl330_xfer *x = pxs->x;
 	int off = 0;
@@ -1421,7 +1431,7 @@ static inline int _setup_xfer(unsigned dry_run, u8 buf[],
 	off += _emit_MOV(dry_run, &buf[off], DAR, x->dst_addr);
 
 	/* Setup Loop(s) */
-	off += _setup_loops(dry_run, &buf[off], pxs);
+	off += _setup_loops(pi, dry_run, &buf[off], pxs);
 
 	return off;
 }
@@ -1437,6 +1447,7 @@ static int _setup_req(unsigned dry_run, struct pl330_thread *thrd,
 	struct pl330_xfer *x;
 	u8 *buf = req->mc_cpu;
 	int off = 0;
+	struct pl330_info *pi = thrd->dmac->pinfo;
 
 	PL330_DBGMC_START(req->mc_bus);
 
@@ -1450,7 +1461,7 @@ static int _setup_req(unsigned dry_run, struct pl330_thread *thrd,
 			return -EINVAL;
 
 		pxs->x = x;
-		off += _setup_xfer(dry_run, &buf[off], pxs);
+		off += _setup_xfer(pi, dry_run, &buf[off], pxs);
 
 		x = x->next;
 	} while (x);
@@ -2657,6 +2668,7 @@ static struct dma_async_tx_descriptor *pl330_prep_dma_cyclic(
 	struct dma_pl330_desc *desc = NULL, *first = NULL;
 	struct dma_pl330_chan *pch = to_pchan(chan);
 	struct dma_pl330_dmac *pdmac = pch->dmac;
+	struct pl330_info *pi = &pch->dmac->pif;
 	unsigned int i;
 	dma_addr_t dst;
 	dma_addr_t src;
@@ -2714,7 +2726,10 @@ static struct dma_async_tx_descriptor *pl330_prep_dma_cyclic(
 		}
 
 		desc->rqcfg.brst_size = pch->burst_sz;
-		desc->rqcfg.brst_len = 1;
+		if (pi->quirks & PL330_QUIRK_BROKEN_BURST)
+			desc->rqcfg.brst_len = pch->burst_len;
+		else
+			desc->rqcfg.brst_len = 1;
 		fill_px(&desc->px, dst, src, period_len);
 
 		if (!first)
@@ -2805,6 +2820,7 @@ pl330_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
 {
 	struct dma_pl330_desc *first, *desc = NULL;
 	struct dma_pl330_chan *pch = to_pchan(chan);
+	struct pl330_info *pi = &pch->dmac->pif;
 	struct scatterlist *sg;
 	int i;
 	dma_addr_t addr;
@@ -2850,7 +2866,10 @@ pl330_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
 		}
 
 		desc->rqcfg.brst_size = pch->burst_sz;
-		desc->rqcfg.brst_len = 1;
+		if (pi->quirks & PL330_QUIRK_BROKEN_BURST)
+			desc->rqcfg.brst_len = pch->burst_len;
+		else
+			desc->rqcfg.brst_len = 1;
 	}
 
 	/* Return the last desc in the chain */
@@ -2886,6 +2905,38 @@ static int pl330_dma_device_slave_caps(struct dma_chan *dchan,
 	return 0;
 }
 
+#ifdef CONFIG_OF
+static struct pl330_of_quirks {
+	char *quirk;
+	int id;
+} of_quirks[] = {
+	{
+		.quirk	= "broken-burst",
+		.id	= PL330_QUIRK_BROKEN_BURST,
+	},
+};
+
+static int dw_mci_parse_dt(struct pl330_info *pi)
+{
+	struct device_node *np = pi->dev->of_node;
+	int idx;
+
+	/* get quirks */
+	for (idx = 0; idx < ARRAY_SIZE(of_quirks); idx++)
+		if (of_get_property(np, of_quirks[idx].quirk, NULL))
+			pi->quirks |= of_quirks[idx].id;
+
+	return 0;
+}
+
+#else /* CONFIG_OF */
+static int dw_mci_parse_dt(struct pl330_info *pi)
+{
+	return 0;
+}
+
+#endif /* CONFIG_OF */
+
 static int
 pl330_probe(struct amba_device *adev, const struct amba_id *id)
 {
@@ -2915,6 +2966,10 @@ pl330_probe(struct amba_device *adev, const struct amba_id *id)
 	pi->dev = &adev->dev;
 	pi->pl330_data = NULL;
 	pi->mcbufsz = pdat ? pdat->mcbuf_sz : 0;
+
+	ret = dw_mci_parse_dt(pi);
+	if (ret)
+		return ret;
 
 	res = &adev->res;
 	pi->base = devm_ioremap_resource(&adev->dev, res);

@@ -36,6 +36,8 @@
 /* IP Quirks/flags. */
 /* use BURST mode */
 #define PL330_QUIRK_BROKEN_BURST		BIT(0)
+/* Do NOT flushp in dev-to-mem and mem-to-dev transmit */
+#define PL330_QUIRK_BROKEN_NO_FLUSHP		BIT(1)
 
 enum pl330_srccachectrl {
 	SCCTRL0,	/* Noncacheable and nonbufferable */
@@ -1277,7 +1279,8 @@ static inline int _ldst_devtomem(struct pl330_info *pi, unsigned dry_run,
 		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_LDP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_ST(dry_run, &buf[off], ALWAYS);
-		off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
+		if (!(pi->quirks & PL330_QUIRK_BROKEN_NO_FLUSHP))
+			off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
 	}
 
 	return off;
@@ -1294,7 +1297,8 @@ static inline int _ldst_memtodev(struct pl330_info *pi, unsigned dry_run,
 		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_LD(dry_run, &buf[off], ALWAYS);
 		off += _emit_STP(dry_run, &buf[off], cond, pxs->r->peri);
-		off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
+		if (!(pi->quirks & PL330_QUIRK_BROKEN_NO_FLUSHP))
+			off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
 	}
 
 	return off;
@@ -2913,6 +2917,9 @@ static struct pl330_of_quirks {
 	{
 		.quirk	= "broken-burst",
 		.id	= PL330_QUIRK_BROKEN_BURST,
+	}, {
+		.quirk	= "broken-no-flushp",
+		.id	= PL330_QUIRK_BROKEN_NO_FLUSHP,
 	},
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fee89c7_b32a801a",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T22:02:45Z",
+      "side": 1,
+      "message": "A few comments here:\n* It feels a little like we should have 4 nodes here, but at the same time the two controllers really need to work in tandem so I\u0027m not convinced that it makes sense.\n* In the very least, it does feel like the PHYs should be in a separate node than the main DMC, even if we have the same bit of code handling both right now.",
+      "revId": "52c2c7828eeef090b2972592927ff243ee0448d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

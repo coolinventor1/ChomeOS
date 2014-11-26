@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ffb9587_12a8ac95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T22:13:55Z",
+      "side": 1,
+      "message": "ARM: dts: rk3288\n\nSend upstream?",
+      "revId": "69a2913dd0dc28f1a2fbfd63920a5e69cf308775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

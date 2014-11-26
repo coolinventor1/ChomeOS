@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4d55af_82aa9e64",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T00:42:18Z",
+      "side": 1,
+      "message": "This sure doesn\u0027t look right to me.  The concept of the \"dmc clock\" really doesn\u0027t belong in the device tree.\n\nIt seems like you should fold the \"dmc\" and \"dmc-clk\" nodes together here.  ...and if the DMC happens to create a clock from Linux\u0027s point of view then great.\n\nAs this is written right now it will make the DDR suspend code break because it\u0027s looking at the DMC node for this.",
+      "revId": "2e1ef2dd41d289cb411302b9df80efe8a7609e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb9e1ac_cd3a5dea",
+        "filename": "sound/soc/intel/bdw-rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-26T23:35:28Z",
+      "side": 1,
+      "message": "do we take this as a direct hit to startup latency?  I think it\u0027s OK for headphone plugging, but is way too much for starting a new playback stream.  We probably have to do this anyways, just want to confirm what is happening.",
+      "revId": "a3aaac69ea39858432f0a5bc29e4a828c16c0fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

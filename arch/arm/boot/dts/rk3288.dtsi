@@ -114,6 +114,7 @@
 			#dma-cells = <1>;
 			clocks = <&cru ACLK_DMAC2>;
 			clock-names = "apb_pclk";
+			broken-burst;
 		};
 
 		dmac_bus_ns: dma-controller@ff600000 {
@@ -124,6 +125,7 @@
 			#dma-cells = <1>;
 			clocks = <&cru ACLK_DMAC1>;
 			clock-names = "apb_pclk";
+			broken-burst;
 			status = "disabled";
 		};
 
@@ -135,6 +137,7 @@
 			#dma-cells = <1>;
 			clocks = <&cru ACLK_DMAC1>;
 			clock-names = "apb_pclk";
+			broken-burst;
 		};
 	};
 

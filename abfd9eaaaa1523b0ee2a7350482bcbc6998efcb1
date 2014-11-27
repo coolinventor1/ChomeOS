@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fee89c7_3cbc9d91",
+        "filename": "sound/soc/qcom/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-27T00:26:22Z",
+      "side": 1,
+      "message": "Please remove lines 29-30.",
+      "revId": "abfd9eaaaa1523b0ee2a7350482bcbc6998efcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

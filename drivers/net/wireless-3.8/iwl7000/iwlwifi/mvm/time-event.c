@@ -146,8 +146,13 @@ static bool iwl_mvm_te_check_disconnect(struct iwl_mvm *mvm,
 {
 	if (vif->type != NL80211_IFTYPE_STATION)
 		return false;
-	if (vif->bss_conf.assoc && vif->bss_conf.dtim_period)
+	if (vif->bss_conf.assoc) {
+		if (!vif->bss_conf.dtim_period) {
+			IWL_ERR(mvm, "%s: Fudging DTIM period\n", __func__);
+			vif->bss_conf.dtim_period = 1;
+		}
 		return false;
+	}
 	if (errmsg)
 		IWL_ERR(mvm, "%s\n", errmsg);
 	ieee80211_connection_loss(vif);

@@ -24,6 +24,15 @@ include/dt-bindings/thermal/tegra-thermal-trips.h.
 For the cpu edp trips, there may be a margin on the trip temperature,
 so we need to set trip as (TEGRA_CPU_EDP_THERMAL_CAP_* - margin).
 
+Tegra DVFS cdev action device.
+** Required properties:
+- compatible : "nvidia,tegra132-core-floor-cdev-action".
+- cdev-type: Name of the cooling device. Valid value is "DVFS-CORE-floor".
+
+Note: for the trips, the corresponding temperatures are defined in the
+include/dt-bindings/thermal/tegra-thermal-trips.h.
+
+
 Example node:
 
 dfll_floor: dfll_cdev_floor {
@@ -36,6 +45,12 @@ cpu_edp_cap: cpu_edp_cdev_cap {
 	compatible = "nvidia,tegra132-cpu-edp-cdev-action";
 	act-dev = <&cpu_edp>;
 	cdev-type = "CPU-EDP-cap";
+	#cooling-cells = <2>; /* min followed by max */
+};
+
+dvfs_core_floor: dvfs_core_cdev_floor {
+	compatible = "nvidia,tegra132-core-floor-cdev-action";
+	cdev-type = "DVFS-CORE-floor";
 	#cooling-cells = <2>; /* min followed by max */
 };
 
@@ -55,6 +70,11 @@ thermal-zones {
 				hysteresis = <1000>;
 				type = "active";
 			};
+			dvfs_core_floor_trip0: dvfs_core_floor_trip0 {
+				temperature = <TEGRA_DVFS_THERMAL_FLOOR_0>; /* millicelsius */
+				hysteresis = <1000>; /* millicelsius */
+				type = "active";
+			}
 		};
 		cooling-maps {
 			map0 {
@@ -64,6 +84,10 @@ thermal-zones {
 			map1 {
 				trip = <&cpu_edp_cap_trip0>;
 				cooling-device = <&cpu_edp_cap 1 1>;
+			};
+			map3 {
+				trip = <&dvfs_core_floor_trip0>
+				cooling-device = <&dvfs_core_floor 1 1>;
 			};
 		};
 	};

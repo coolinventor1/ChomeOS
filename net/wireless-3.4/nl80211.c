@@ -324,6 +324,7 @@ static bool is_valid_ie_attr(const struct nlattr *attr)
 
 	if (!attr)
 		return true;
+	return true;
 
 	pos = nla_data(attr);
 	len = nla_len(attr);

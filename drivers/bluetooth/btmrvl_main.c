@@ -22,6 +22,7 @@
 #include <linux/of.h>
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
+#include <linux/mmc/sdio_func.h>
 
 #include "btmrvl_drv.h"
 #include "btmrvl_sdio.h"
@@ -500,17 +501,16 @@ static int btmrvl_download_cal_data(struct btmrvl_private *priv,
 
 static int btmrvl_cal_data_dt(struct btmrvl_private *priv)
 {
+	struct btmrvl_sdio_card *card = priv->btmrvl_dev.card;
 	struct device_node *dt_node;
 	u8 cal_data[BT_CAL_HDR_LEN + BT_CAL_DATA_SIZE];
-	const char name[] = "btmrvl_caldata";
-	const char property[] = "btmrvl,caldata";
 	int ret;
 
-	dt_node = of_find_node_by_name(NULL, name);
+	dt_node = of_find_compatible_node(NULL, NULL, card->of_compat_str);
 	if (!dt_node)
-		return -ENODEV;
+		return 0;
 
-	ret = of_property_read_u8_array(dt_node, property,
+	ret = of_property_read_u8_array(dt_node, "cal-data",
 					cal_data + BT_CAL_HDR_LEN,
 					BT_CAL_DATA_SIZE);
 	if (ret)

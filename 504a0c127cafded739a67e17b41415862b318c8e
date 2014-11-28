@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f3395f6_8c79dcf3",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "I think the amended patch set 2 addresses this comment.",
+      "parentUuid": "3f1e355a_5ad1555c",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf3f85b4_d378a6b2",
         "filename": "drivers/clk/tegra/clk-periph-gate.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "NAK. these were removed upstream in favor of using the reset framework. Instead of readding them here, we should use the reset framework as well. \n\nHere are a couple useful links:\n\nremoval of this code:\nhttp://lists.infradead.org/pipermail/linux-arm-kernel/2013-November/211720.html\n\nchanging usb to use reset framework rather than this api:\nhttp://lists.infradead.org/pipermail/linux-arm-kernel/2013-November/211716.html",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_096cbe76",
+        "filename": "drivers/clk/tegra/clk-periph-gate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3f85b4_d378a6b2",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_d6965521",
+        "filename": "drivers/clk/tegra/clk-periph.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff357dd2_15fe1678",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1e355a_774b0aa9",
         "filename": "drivers/media/video/tegra/nvavp/Makefile",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "do we need this? We REALLY shouldn\u0027t .....",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_e9685264",
+        "filename": "drivers/media/video/tegra/nvavp/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1e355a_774b0aa9",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_3988eaff",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1e355a_57500e51",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1e355a_da0e8553",
         "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "#include \u003cinclude/linux/host1x.h\u003e",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_199d2e3e",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1e355a_da0e8553",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "7f298d84_d86fa299",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "will clean up the code before final submit.",
+      "parentUuid": "ff357dd2_f5b392dd",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf3f85b4_f3adeaac",
         "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "same here",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_b86cd6a5",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "will clean up the code before final submit",
+      "parentUuid": "bf3f85b4_f3adeaac",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3f3395f6_acaa58df",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "This ioctl is no more used/called from userspace. This is deprecated.",
+      "parentUuid": "bf3f85b4_53a83696",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1e355a_3a7219d6",
         "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "so this is being set in your config patch, but I don\u0027t see it used here, nor is it present in the Kconfig, should it just be removed entirely?",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_f9994251",
+        "filename": "drivers/media/video/tegra/nvavp/nvavp_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "the flag here is just a pseudo flag. It was taken as legacy code in arm32 kernel. Its of no use as we can safely remove this from everywhere. Will remove it from the Kconfig as well eventually.",
+      "parentUuid": "3f1e355a_3a7219d6",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "3f3395f6_6c7eb0db",
+        "filename": "include/linux/nvhost.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1e355a_5a56f51f",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1e355a_fa64a10a",
         "filename": "include/linux/nvmap.h",
         "patchSetId": 1
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "3f3395f6_4c73f411",
+        "filename": "include/linux/nvmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "we dont need this for now so removing this.",
+      "parentUuid": "3f1e355a_fa64a10a",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf3f85b4_5309561d",
         "filename": "include/linux/tegra-powergate.h",
         "patchSetId": 1
@@ -217,6 +433,24 @@
       "writtenOn": "2014-11-21T16:58:03Z",
       "side": 1,
       "message": "This should be handled by: include/soc/tegra/pmc.h. Missing things can be added there or somewhere else if there is a more logical choice.",
+      "revId": "504a0c127cafded739a67e17b41415862b318c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_d9968621",
+        "filename": "include/linux/tegra-powergate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2014-11-28T10:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3f85b4_5309561d",
       "revId": "504a0c127cafded739a67e17b41415862b318c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

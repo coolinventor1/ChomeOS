@@ -88,6 +88,7 @@ struct btmrvl_sdio_card {
 	u32 ioport;
 	const char *helper;
 	const char *firmware;
+	const char *of_compat_str;
 	const struct btmrvl_sdio_card_reg *reg;
 	bool support_pscan_win_report;
 	u16 sd_blksz_fw_dl;
@@ -98,6 +99,7 @@ struct btmrvl_sdio_card {
 struct btmrvl_sdio_device {
 	const char *helper;
 	const char *firmware;
+	const char *of_compat_str;
 	const struct btmrvl_sdio_card_reg *reg;
 	const bool support_pscan_win_report;
 	u16 sd_blksz_fw_dl;

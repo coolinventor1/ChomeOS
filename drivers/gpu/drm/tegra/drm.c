@@ -961,6 +961,7 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra124-hdmi", },
 	{ .compatible = "nvidia,tegra124-vic", },
 	{ .compatible = "nvidia,tegra124-msenc", },
+	{ .compatible = "nvidia,tegra124-isp", },
 	{ /* sentinel */ }
 };
 
@@ -1011,8 +1012,14 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_gr3d;
 
+	err = platform_driver_register(&tegra_isp_driver);
+	if (err < 0)
+		goto unregister_flcn;
+
 	return 0;
 
+unregister_flcn:
+	platform_driver_unregister(&tegra_flcn_driver);
 unregister_gr3d:
 	platform_driver_unregister(&tegra_gr3d_driver);
 unregister_gr2d:

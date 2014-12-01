@@ -2009,10 +2009,8 @@ int vmw_du_connector_fill_modes(struct drm_connector *connector,
 }
 
 int vmw_du_connector_set_property(struct drm_connector *connector,
-				  struct drm_atomic_state *state,
 				  struct drm_property *property,
-				  uint64_t val,
-				  void *blob_data)
+				  uint64_t val)
 {
 	return 0;
 }

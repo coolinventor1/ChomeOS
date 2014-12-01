@@ -221,9 +221,8 @@ nv10_set_params(struct nouveau_plane *plane)
 
 static int
 nv_set_property(struct drm_plane *plane,
-		  struct drm_atomic_state *state,
-		  struct drm_property *property,
-		  uint64_t value, void *blob_data)
+		struct drm_property *property,
+		uint64_t value)
 {
 	struct nouveau_plane *nv_plane = (struct nouveau_plane *)plane;
 

@@ -41,3 +41,4 @@ obj-$(CONFIG_TEGRA132_SOCTHERM)	+= tegra132_soctherm.o
 obj-$(CONFIG_TEGRA_DFLL_THERMAL_REACTION)	+= tegra_dfll_action.o
 obj-$(CONFIG_TEGRA_CPU_EDP_LIMITS)	+= tegra_cpu_edp_action.o
 obj-$(CONFIG_TEGRA_DVFS_THERMAL_RECATION)	+= tegra_dvfs_core_action.o
+obj-$(CONFIG_TEGRA_THERMAL_THROTTLE)	+= tegra_throttle.o

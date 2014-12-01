@@ -133,6 +133,13 @@
 					hysteresis = <1000>; /* millicelsius */
 					type = "active";
 				};
+
+				/* trip point for balanced_cpu throttle */
+				balanced_cpu_trip0: balanced_cpu_trip {
+					temperature = <92000>; /* millicelsius */
+					hysteresis = <1000>; /* millicelsius */
+					type = "passive";
+				};
 			};
 
 			cooling-maps {
@@ -219,6 +226,12 @@
 				map20 {
 					trip = <&dvfs_core_floor_trip0>;
 					cooling-device = <&dvfs_core_floor 1 1>;
+				};
+
+				/* cooling map for balanced_cpu throttle */
+				map21 {
+					trip = <&balanced_cpu_trip0>;
+					cooling-device = <&balanced_cpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 				};
 			};
 		};

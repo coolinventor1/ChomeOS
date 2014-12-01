@@ -111,12 +111,6 @@ static struct drm_driver driver = {
 	.gem_prime_import_sg_table = cirrus_gem_prime_import_sg_table,
 	.gem_prime_vmap = cirrus_gem_prime_vmap,
 	.gem_prime_vunmap = cirrus_gem_prime_vunmap,
-	.atomic_begin     = drm_atomic_begin,
-	.atomic_set_event = drm_atomic_set_event,
-	.atomic_check     = drm_atomic_check,
-	.atomic_commit    = drm_atomic_commit,
-	.atomic_end       = drm_atomic_end,
-	.atomic_funcs     = &drm_atomic_funcs,
 };
 
 static struct pci_driver cirrus_pci_driver = {

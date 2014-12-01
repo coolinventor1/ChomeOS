@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_da5e6130",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2014-12-01T15:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcc1153_1a418166",
+      "revId": "eeb73a7ef5f82126e34cbc1b6f42bb46850a4ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_d9b757f8",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2014-12-01T15:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "eeb73a7ef5f82126e34cbc1b6f42bb46850a4ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc2091f_05aefda8",
         "filename": "drivers/cpufreq/cpufreq-krait.c",
         "patchSetId": 6
@@ -30,6 +65,24 @@
       "writtenOn": "2014-11-25T18:47:06Z",
       "side": 1,
       "message": "please drop the \"if\" and move clk_set_rate() call up into the loop as previously suggested.",
+      "revId": "eeb73a7ef5f82126e34cbc1b6f42bb46850a4ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fc2b557_d7855e30",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2014-12-01T15:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc2091f_05aefda8",
       "revId": "eeb73a7ef5f82126e34cbc1b6f42bb46850a4ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

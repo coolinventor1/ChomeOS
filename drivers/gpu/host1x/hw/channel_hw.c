@@ -57,6 +57,21 @@ static void trace_write_gather(struct host1x_cdma *cdma, struct host1x_bo *bo,
 	}
 }
 
+static inline u32 gather_regnum(u32 word)
+{
+	return (word >> 16) & 0xfff;
+}
+
+static inline  u32 gather_type(u32 word)
+{
+	return (word >> 28) & 1;
+}
+
+static inline u32 gather_count(u32 word)
+{
+	return word & 0x3fff;
+}
+
 static void submit_gathers(struct host1x_job *job)
 {
 	struct host1x_cdma *cdma = &job->channel->cdma;
@@ -64,8 +79,23 @@ static void submit_gathers(struct host1x_job *job)
 
 	for (i = 0; i < job->num_gathers; i++) {
 		struct host1x_job_gather *g = &job->gathers[i];
-		u32 op1 = host1x_opcode_gather(g->words);
-		u32 op2 = g->base + g->offset;
+		u32 op1;
+		u32 op2;
+
+		if (gather_regnum(g->words)) {
+			if (gather_type(g->words))
+				op1 = host1x_opcode_gather_incr(
+						gather_regnum(g->words),
+						gather_count(g->words));
+			else
+				op1 = host1x_opcode_gather_nonincr(
+						gather_regnum(g->words),
+						gather_count(g->words));
+		} else {
+			op1 = host1x_opcode_gather(g->words);
+		}
+		op2 = g->base + g->offset;
+
 		trace_write_gather(cdma, g->bo, g->offset, op1 & 0xffff);
 		host1x_cdma_push(cdma, op1, op2);
 	}

@@ -33,3 +33,14 @@ config TEGRA210_SOCTHERM
 	  (CPU, GPU, MEM, PLLX). Cooling devices can be bound to the thermal
 	  zones to manage temperatures. This option is also required for the
 	  emergency thermal reset (thermtrip) feature to function.
+
+config TEGRA_THERMAL_THROTTLE
+	bool "Enable throttling of Tegra CPU speed on overtemp"
+	depends on THERMAL
+	depends on (ARCH_TEGRA_124_SOC || ARCH_TEGRA_132_SOC || ARCH_TEGRA_210_SOC)
+	default y
+	help
+	  Enable this to add Tegra thermal governors that alter the
+	  CPU/GPU speed and the rates of c3bus, sclk, and emc clocks.
+	  This keeps the temperature and performance stable and prevents
+	  overheating.

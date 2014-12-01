@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fbfb1c3_56f9528e",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-01T17:06:30Z",
+      "side": 1,
+      "message": "This won\u0027t support multiplatform.  Upstream they want to be able to build a single kernel that can support both Rockchip and non-rockchip, so using an ifdef here is not a good idea.\n\nWe need to do something runtime.  Whether we add a new \"rockchip,rk3288-ehci\" compatible type and always do this or we add a device tree property is a question of whether we want to do this always on rk3288 or whether we want to make a board-by-board decision.\n\nI must say that I\u0027m a little confused why the EHCI driver has this distinction.  The difference between \"suspend\" and \"hibernate\" should be whether we store temporary data in RAM or on disk (I thought), so I wouldn\u0027t expect the USB driver to make different decisions for the two cases.  Maybe I\u0027m just mixed up.\n\nJulius: what do you think?",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff99fd83_f56c12a7",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-01T17:38:36Z",
+      "side": 1,
+      "message": "trailing tab?",
+      "revId": "96b22a7d4e7c2f58e4b57013f46fb5d04d8a3dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff99fd83_154196d8",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-01T17:38:36Z",
+      "side": 1,
+      "message": "I\u0027m not seeing this in a later patch. Who is adding vdd_dig-supply? Documentation?\n\nMy guess is something got dropped between upstream and chromeos branch.",
+      "range": {
+        "startLine": 275,
+        "startChar": 33,
+        "endLine": 275,
+        "endChar": 47
+      },
+      "revId": "96b22a7d4e7c2f58e4b57013f46fb5d04d8a3dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

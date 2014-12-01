@@ -304,7 +304,7 @@ static int dw8250_probe_of(struct uart_port *p,
 		p->regshift = val;
 
 	/* clock got configured through clk api, all done */
-	if (p->uartclk)
+	if (p->uartclk && (p->irq != 87))
 		return 0;
 
 	/* try to find out clock frequency from DT as fallback */

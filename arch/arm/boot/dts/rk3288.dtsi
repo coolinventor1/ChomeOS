@@ -311,6 +311,7 @@
 		clocks = <&cru SCLK_UART0>, <&cru PCLK_UART0>;
 		clock-names = "baudclk", "apb_pclk";
 		pinctrl-names = "default";
+		clock-frequency = <48000000>;
 		pinctrl-0 = <&uart0_xfer>;
 		status = "disabled";
 	};

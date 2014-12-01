@@ -787,7 +787,7 @@
 
 	thermal-zones {
 		cpu {
-			polling-delay-passive = <0>;
+			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 
 			thermal-sensors =
@@ -803,15 +803,30 @@
 		};
 
 		gpu {
-			polling-delay-passive = <0>;
+			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 
 			thermal-sensors =
 				<&soctherm TEGRA124_SOCTHERM_SENSOR_GPU>;
+
+			trips {
+				balanced_gpu_trip0: balanced_gpu_trip {
+					temperature = <89000>; /* millicelsius */
+					hysteresis = <1000>; /* millicelsius */
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					trip = <&balanced_gpu_trip0>;
+					cooling-device = <&balanced_gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				};
+			};
 		};
 
 		pllx {
-			polling-delay-passive = <0>;
+			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 
 			thermal-sensors =
@@ -1065,7 +1080,7 @@
 		#cooling-cells = <2>; /* min followed by max */
         };
 
-	balanced_cpu@0 {
+	balanced_cpu: balanced_cpu@0 {
 		compatible = "nvidia,balanced-throttle";
 		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
 			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,
@@ -1077,7 +1092,7 @@
 		#cooling-cells = <2>; /* min followed by max */
 	};
 
-	balanced_gpu@1 {
+	balanced_gpu: balanced_gpu@1 {
 		compatible = "nvidia,balanced-throttle";
 		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
 			<&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,

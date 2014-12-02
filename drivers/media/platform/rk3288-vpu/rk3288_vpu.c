@@ -94,14 +94,13 @@ static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
 
 	set_bit(VPU_CTX_ACTIVE, &ctx->state);
 	reinit_completion(&ctx->complete);
+	rk3288_vpu_prepare_run(dev, ctx);
 
 out:
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
-	if (ctx) {
-		rk3288_vpu_prepare_run(dev, ctx);
+	if (ctx)
 		rk3288_vpu_run(ctx);
-	}
 }
 
 static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,

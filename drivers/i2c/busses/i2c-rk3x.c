@@ -102,6 +102,8 @@ struct rk3x_i2c {
 
 	/* Settings */
 	unsigned int scl_frequency;
+	unsigned int rise_ns;
+	unsigned int fall_ns;
 
 	/* Synchronization & notification */
 	spinlock_t lock;
@@ -435,6 +437,8 @@ out:
  *
  * @clk_rate: I2C input clock rate
  * @scl_rate: Desired SCL rate
+ * @rise_ns: How many ns it takes for signals to rise.
+ * @fall_ns: How many ns it takes for signals to fall.
  * @div_low: Divider output for low
  * @div_high: Divider output for high
  *
@@ -443,12 +447,12 @@ out:
  * too high, we silently use the highest possible rate.
  */
 static int rk3x_i2c_calc_divs(unsigned long clk_rate, unsigned long scl_rate,
+			      unsigned long rise_ns, unsigned long fall_ns,
 			      unsigned long *div_low, unsigned long *div_high)
 {
 	unsigned long spec_min_low_ns, spec_min_high_ns;
 	unsigned long spec_max_data_hold_ns;
 	unsigned long spec_data_hold_buffer_ns;
-	unsigned long spec_max_rise_ns;
 
 	unsigned long min_low_ns, min_high_ns;
 	unsigned long max_low_ns, min_total_ns;
@@ -474,38 +478,28 @@ static int rk3x_i2c_calc_divs(unsigned long clk_rate, unsigned long scl_rate,
 	if (scl_rate <= 100000) {
 		spec_min_low_ns = 4700;
 		spec_min_high_ns = 4000;
-		spec_max_rise_ns = 1000;
 		spec_max_data_hold_ns = 3450;
 		spec_data_hold_buffer_ns = 50;
 	} else {
 		spec_min_low_ns = 1300;
 		spec_min_high_ns = 600;
-		spec_max_rise_ns = 300;
 		spec_max_data_hold_ns = 900;
 		spec_data_hold_buffer_ns = 50;
 	}
 
 	/*
 	 * min_low_ns:  The minimum number of ns we need to hold low.
-	 *		The fall time in RK3X's I2C controller is approximately
-	 *		equal to 0. So min_low_ns = spec_min_low_ns.
-	 * Note: low_ns should be (measured_low_ns + measured_fall_time)
-	 *	 and measured_low_ns must meet I2C spec.
-	 *
+	 *		to meet i2c spec. Should include fall time.
 	 * min_high_ns: The minimum number of ns we need to hold high.
-	 *		The rise time which related to external pull-up resistor
-	 *		can be up to spec_max_rise_ns.
-	 *		So min_high_ns = spec_min_high_ns + spec_max_rise_ns
-	 * Note: high_ns should be (measured_high_ns + measured_rise_time)
-	 *	 and measured_high_ns must meet I2C spec.
+	 *		to meet i2c spec. Should include rise time.
 	 *
 	 * max_low_ns:  The maximum number of ns we can hold low.
 	 * Note: max_low_ns should be (max_data_hold_time * 2 - buffer)
 	 *	 This is because the i2c host on Rockchip holds the data line
 	 *	 for half the low time.
 	 */
-	min_low_ns = spec_min_low_ns;
-	min_high_ns = spec_min_high_ns + spec_max_rise_ns;
+	min_low_ns = spec_min_low_ns + fall_ns;
+	min_high_ns = spec_min_high_ns + rise_ns;
 	max_low_ns = spec_max_data_hold_ns * 2 - spec_data_hold_buffer_ns;
 
 	min_total_ns = min_low_ns + min_high_ns;
@@ -604,8 +598,8 @@ static void rk3x_i2c_adapt_div(struct rk3x_i2c *i2c, unsigned long clk_rate)
 	u64 t_low_ns, t_high_ns;
 	int ret;
 
-	ret = rk3x_i2c_calc_divs(clk_rate, i2c->scl_frequency, &div_low,
-				 &div_high);
+	ret = rk3x_i2c_calc_divs(clk_rate, i2c->scl_frequency, i2c->rise_ns,
+				 i2c->fall_ns, &div_low, &div_high);
 
 	WARN_ONCE(ret != 0, "Could not reach SCL freq %u", i2c->scl_frequency);
 
@@ -649,7 +643,8 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
 	switch (event) {
 	case PRE_RATE_CHANGE:
 		if (rk3x_i2c_calc_divs(ndata->new_rate, i2c->scl_frequency,
-				      &div_low, &div_high) != 0) {
+				       i2c->rise_ns, i2c->fall_ns, &div_low,
+				       &div_high) != 0) {
 			return NOTIFY_STOP;
 		}
 
@@ -874,6 +869,18 @@ static int rk3x_i2c_probe(struct platform_device *pdev)
 			 DEFAULT_SCL_RATE);
 		i2c->scl_frequency = DEFAULT_SCL_RATE;
 	}
+
+	/* Read rise and fall ns; if not there use the default max from spec */
+	if (of_property_read_u32(pdev->dev.of_node, "rise-ns", &i2c->rise_ns))
+		if (i2c->scl_frequency <= 100000)
+			i2c->rise_ns = 1000;
+		else
+			i2c->rise_ns = 300;
+	if (of_property_read_u32(pdev->dev.of_node, "fall-ns", &i2c->fall_ns))
+		i2c->fall_ns = 300;
+
+	dev_info(&pdev->dev, "DOUG: rise_ns = %lu, fall_ns = %lu\n",
+		 i2c->rise_ns, i2c->fall_ns);
 
 	strlcpy(i2c->adap.name, "rk3x-i2c", sizeof(i2c->adap.name));
 	i2c->adap.owner = THIS_MODULE;

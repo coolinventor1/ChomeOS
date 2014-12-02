@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc01d6a_cefd2315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-12-02T18:56:08Z",
+      "side": 1,
+      "message": "Please be more descriptive in your TEST\u003d line. The kernel will boot with or without this patch, so that\u0027s a good indicator that your TEST\u003d line is not proper.\n\nUsually the test fails before the patch, and the fix in the patch makes the test succeed.\n\nIn this case you can do say something like: \"TEST\u003dMeasured I2C lines with an oscilloscope and confirmed that timing meets specs.\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "58b98959106dbdf4e78e6c6ec14c30b0f7377f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

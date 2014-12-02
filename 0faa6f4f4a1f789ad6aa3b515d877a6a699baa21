@@ -16,6 +16,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fd1293e_fe509524",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-02T22:04:22Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t think this is the right approach for the reasons Doug described. We shouldn\u0027t need any platform-specific hacks at all. What you are enforcing here manually should already be triggered by the check for FLAG_CF in ehci_resume(). If the controller loses power (which yours seems to do), all registers including that flag should have been reset to 0. I have confirmed that this register starts at 0 on boot (in firmware), so I guess your controller must somehow be retaining the value even though not enough of it stays active to fully maintain USB state (which is kinda the worst of both worlds).\n\nMaybe we\u0027re just not powering down the USB controller hard enough? Can you try to find something in the PMU settings for that (e.g. are we shutting down PD_PERI through PMU_PWRDN_CON[PD_PERI_DWN_EN])? Or we could gate the clocks to the controller (hclk_host0)... maybe we should adapt this driver to optionally shut down some or all of its clocks during suspend, controlled through device-tree entries.\n\nIf we really need a hack and none of that works, then I guess we need to do it like this, but the distinction should go into  a device tree property instead of an #ifdef (or make it implicit on the compatible string like Doug said, although I\u0027m not sure if it\u0027s really a clean and scalable approach to hardcode platform-specifics in the code like that).",
+      "parentUuid": "1fbfb1c3_56f9528e",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

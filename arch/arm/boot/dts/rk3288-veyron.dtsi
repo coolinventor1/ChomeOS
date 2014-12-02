@@ -346,8 +346,11 @@
 };
 
 &i2c0 {
-	clock-frequency = <400000>;
 	status = "okay";
+
+	clock-frequency = <400000>;
+	fall-ns = <100>;
+	rise-ns = <300>;
 
 	rk808: pmic@1b {
 		compatible = "rockchip,rk808";
@@ -505,6 +508,9 @@
 &i2c1 {
 	status = "okay";
 
+	fall-ns = <100>;
+	rise-ns = <800>;
+
 	tpm: tpm@20 {
 		compatible = "infineon,slb9645tt";
 		reg = <0x20>;
@@ -514,6 +520,9 @@
 
 &i2c2 {
 	status = "okay";
+
+	fall-ns = <100>;
+	rise-ns = <800>;
 
 	max98090: max98090@10 {
 		compatible = "maxim,max98090";
@@ -527,11 +536,17 @@
 
 &i2c3 {
 	status = "okay";
+
+	fall-ns = <100>;
+	rise-ns = <800>;
 };
 
 &i2c4 {
-	clock-frequency = <400000>;
 	status = "okay";
+
+	clock-frequency = <400000>;
+	fall-ns = <100>;
+	rise-ns = <300>;
 
 	trackpad@15 {
 		compatible = "elan,i2c_touchpad";
@@ -556,6 +571,9 @@
 
 &i2c5 {
 	status = "okay";
+
+	fall-ns = <100>;
+	rise-ns = <800>;
 };
 
 &i2s {

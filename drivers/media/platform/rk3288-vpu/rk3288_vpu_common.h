@@ -71,19 +71,19 @@ extern int debug;
 #define vpu_debug(level, fmt, args...)
 #endif
 
-#define vpu_debug_enter()   vpu_debug(0, "enter\n")
+#define vpu_debug_enter()   vpu_debug(7, "enter\n")
 
 #define vpu_debug_enter_t(type)		\
 			do { \
 				if (type == \
 				    V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) { \
-					vpu_debug(0, "enter dst\n"); \
+					vpu_debug(7, "enter dst\n"); \
 				} else { \
-					vpu_debug(0, "enter src\n"); \
+					vpu_debug(7, "enter src\n"); \
 				} \
 			} while (0)
 
-#define vpu_debug_leave() vpu_debug(0, "leave\n")
+#define vpu_debug_leave() vpu_debug(7, "leave\n")
 
 #define vpu_err(fmt, args...)				\
 		pr_err("%s:%d: " fmt, __func__, __LINE__, ##args)

@@ -172,25 +172,25 @@ static int rk3288_vpu_identify(struct rk3288_vpu_dev *vpu)
 
 static void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu)
 {
-	dev_info(vpu->dev, "power on\n");
+	vpu_debug(1, "power on\n");
 
 	/* TODO: Clock gating. */
 
 	pm_runtime_get_sync(vpu->dev);
 
-	dev_info(vpu->dev, "done\n");
+	vpu_debug(1, "done\n");
 }
 
 static void rk3288_vpu_power_off(struct rk3288_vpu_dev *vpu)
 {
-	dev_info(vpu->dev, "power off\n");
+	vpu_debug(1, "power off\n");
 
 	pm_runtime_mark_last_busy(vpu->dev);
 	pm_runtime_put_autosuspend(vpu->dev);
 
 	/* TODO: Clock gating. */
 
-	dev_info(vpu->dev, "done\n");
+	vpu_debug(1, "done\n");
 }
 
 /*
@@ -454,7 +454,7 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 	if (WARN_ON(ctx->hw.vp8e.dct_partition_offset + data_size > dst_size))
 		return 0;
 
-	pr_info("%s: hdr_size = %u, ext_hdr_size = %u, data_size = %u\n",
+	vpu_debug(6, "%s: hdr_size = %u, ext_hdr_size = %u, data_size = %u\n",
 		__func__, ctx->hw.vp8e.hdr_size, ext_hdr_size, data_size);
 
 	memmove(dst + ctx->hw.vp8e.hdr_size + ext_hdr_size,

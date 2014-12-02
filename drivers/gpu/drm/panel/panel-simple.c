@@ -364,6 +364,28 @@ static const struct panel_desc chunghwa_claa101wb01 = {
 	},
 };
 
+static const struct drm_display_mode sdk_klmpk1628tpzz_mode = {
+	.clock = 205000,
+	.vdisplay = 1536,
+	.vsync_start = 1536 + 8,
+	.vsync_end = 1536 + 8 + 8,
+	.vtotal = 1536 + 8 + 8 + 4,
+	.hdisplay = 2048,
+	.hsync_start = 2048 + 48,
+	.hsync_end = 2048 + 48 + 12,
+	.htotal = 2048 + 48 + 12 + 16,
+	.vrefresh = 60,
+};
+
+static const struct panel_desc sdk_klmpk1628tpzz = {
+	.modes = &sdk_klmpk1628tpzz_mode,
+	.num_modes = 1,
+	.size = {
+		.width = 256,
+		.height = 144,
+	},
+};
+
 static const struct drm_display_mode cmn_n116bgeea2_mode = {
 	.clock = 76420,
 	.hdisplay = 1366,
@@ -492,6 +514,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "chunghwa,claa101wb01",
 		.data = &chunghwa_claa101wb01
+	}, {
+		.compatible = "sdk,klmpk1628tpzz",
+		.data = &sdk_klmpk1628tpzz,
 	}, {
 		.compatible = "cnm,n116bgeea2",
 		.data = &cmn_n116bgeea2

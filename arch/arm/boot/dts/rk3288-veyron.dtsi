@@ -555,6 +555,7 @@
 };
 
 &i2c5 {
+	clock-frequency = <95000>;
 	status = "okay";
 };
 

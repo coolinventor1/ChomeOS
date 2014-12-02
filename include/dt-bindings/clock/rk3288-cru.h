@@ -72,6 +72,8 @@
 #define SCLK_HEVC_CABAC		111
 #define SCLK_HEVC_CORE		112
 #define SCLK_I2S0_OUT           113
+#define SCLK_PVTM_CORE		114
+#define SCLK_PVTM_GPU		115
 
 #define DCLK_VOP0		190
 #define DCLK_VOP1		191

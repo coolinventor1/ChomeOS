@@ -830,6 +830,40 @@ ar8236_setup_port(struct ar8xxx_priv *priv, int port, u32 egress, u32 ingress,
 }
 
 static int
+ar8xxx_wait_phy_reset(struct ar8xxx_priv *priv)
+{
+	/* On AR8xxx switch family, PHYs get reset in 20us. Waiting for 10ms
+	 * should be plenty of time. However, 802.3 spec allows for a max wait
+	 * time of 500ms, so we'll keep polling for this time just in case
+	 */
+	unsigned int retries = 50;
+	int reset_pending;
+
+	do {
+		int i, val;
+
+		msleep(10);
+		reset_pending = 0;
+
+		/* PHYs get reset one by one so we iterate over each */
+		for (i = 0; i < 5; i++) {
+			val = mdiobus_read(priv->mii_bus, i, MII_BMCR);
+			if (val < 0)
+				return val;
+			if (val & BMCR_RESET)
+				reset_pending = 1;
+		}
+	} while (reset_pending && --retries);
+
+	if (reset_pending) {
+		pr_err("ar8xxx: PHYs reset timed out\n");
+		return -ETIMEDOUT;
+	}
+
+	return 0;
+}
+
+static int
 ar8236_hw_init(struct ar8xxx_priv *priv)
 {
 	int i;
@@ -846,7 +880,7 @@ ar8236_hw_init(struct ar8xxx_priv *priv)
 			      ADVERTISE_PAUSE_ASYM);
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
-	msleep(1000);
+	ar8xxx_wait_phy_reset(priv);
 
 	priv->initialized = true;
 	return 0;
@@ -921,7 +955,6 @@ ar8316_hw_init(struct ar8xxx_priv *priv)
 		ar8xxx_phy_dbg_write(priv, 4, 0x0, 0x824e);
 		/* tx delay */
 		ar8xxx_phy_dbg_write(priv, 4, 0x5, 0x3d47);
-		msleep(1000);
 	}
 
 	/* Initialize the ports */
@@ -934,7 +967,7 @@ ar8316_hw_init(struct ar8xxx_priv *priv)
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
 
-	msleep(1000);
+	ar8xxx_wait_phy_reset(priv);
 
 out:
 	priv->initialized = true;
@@ -1591,7 +1624,7 @@ ar8327_hw_init(struct ar8xxx_priv *priv)
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
 
-	msleep(1000);
+	ar8xxx_wait_phy_reset(priv);
 
 	return 0;
 }

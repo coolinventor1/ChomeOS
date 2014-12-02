@@ -1319,7 +1319,6 @@ static void rk3288_vpu_stop_streaming(struct vb2_queue *q)
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 
-	clear_bit(VPU_CTX_STREAMING, &ctx->state);
 	list_del_init(&ctx->list);
 
 	spin_unlock_irqrestore(&dev->irqlock, flags);

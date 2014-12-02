@@ -846,7 +846,9 @@ ar8236_hw_init(struct ar8xxx_priv *priv)
 			      ADVERTISE_PAUSE_ASYM);
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
-	msleep(1000);
+	/* Setting BMCR_RESET will reset the switch hw, which only takes about
+	 * 100us (~20us * per port). We double it to be safe */
+	udelay(200);
 
 	priv->initialized = true;
 	return 0;
@@ -921,7 +923,6 @@ ar8316_hw_init(struct ar8xxx_priv *priv)
 		ar8xxx_phy_dbg_write(priv, 4, 0x0, 0x824e);
 		/* tx delay */
 		ar8xxx_phy_dbg_write(priv, 4, 0x5, 0x3d47);
-		msleep(1000);
 	}
 
 	/* Initialize the ports */
@@ -934,7 +935,9 @@ ar8316_hw_init(struct ar8xxx_priv *priv)
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
 
-	msleep(1000);
+	/* Setting BMCR_RESET will reset the switch hw, which only takes about
+	 * 100us (~20us * per port). We double it to be safe */
+	udelay(200);
 
 out:
 	priv->initialized = true;
@@ -1592,7 +1595,9 @@ ar8327_hw_init(struct ar8xxx_priv *priv)
 		mdiobus_write(bus, i, MII_BMCR, BMCR_RESET | BMCR_ANENABLE);
 	}
 
-	msleep(1000);
+	/* Setting BMCR_RESET will reset the switch hw, which only takes about
+	 * 100us (~20us * per port). We double it to be safe */
+	udelay(200);
 
 	return 0;
 }

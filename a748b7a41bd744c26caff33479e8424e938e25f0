@@ -16,6 +16,24 @@
       "revId": "a748b7a41bd744c26caff33479e8424e938e25f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_3d4677f1",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2014-12-02T09:00:00Z",
+      "side": 1,
+      "message": "Hi, we\u0027re updating the TRM. I\u0027ll update the status when it was done. Thanks.",
+      "parentUuid": "bad07389_c84eef85",
+      "revId": "a748b7a41bd744c26caff33479e8424e938e25f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

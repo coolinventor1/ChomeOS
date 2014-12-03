@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fe09112_1146ac1a",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-03T17:43:30Z",
+      "side": 1,
+      "message": "No, not like this. Please add the _desired delay_ as a property of rockchip_domain_info (so it can be made different for different domains) and use it to program the domain. If you need the register offset for the domain you can also put it there.",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fd68940_3391b059",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-03T17:43:30Z",
+      "side": 1,
+      "message": "Why do we program unrelated domain\u0027s counters? What GPU domain has to do with, let\u0027s say, video domain? This needs to be done when you initially program the domain and maybe also at resume, that\u0027s it.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

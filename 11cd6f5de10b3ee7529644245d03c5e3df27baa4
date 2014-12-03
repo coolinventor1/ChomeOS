@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f47cdec_813efcab",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5571,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-12-03T20:05:34Z",
+      "side": 1,
+      "message": "I have never seen the need to control more than enable/disable here, did you talk to upstream about adding mask support?",
+      "revId": "11cd6f5de10b3ee7529644245d03c5e3df27baa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

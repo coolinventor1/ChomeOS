@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc8ad75_4a6d23f6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T07:36:02Z",
+      "side": 1,
+      "message": "this is a non-initialized pointer.\nIt will be a structure or has to be pointed to some true structure.",
+      "range": {
+        "startLine": 1241,
+        "startChar": 37,
+        "endLine": 1241,
+        "endChar": 49
+      },
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_eb5ef92f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T07:36:02Z",
+      "side": 1,
+      "message": "Can we check the dpb buffer only by timestamp?\nI think timestamp is not reliable. The poc is better choice for buffer matching. But rk3288_vpu_buf struct only add timestamp for it. It needs better way to sync the dpb selection between userspace and kernel.\nI think the better design is to ask userspace remember the buffer index for each dpb buffer it is using. This part need to discuss with Pawel for the userspace design.",
+      "range": {
+        "startLine": 1257,
+        "startChar": 0,
+        "endLine": 1262,
+        "endChar": 3
+      },
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_2ba391be",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T07:36:02Z",
+      "side": 1,
+      "message": "the frame rate is 30fps, then the tv_sec could be same for 30 frames. Extend to u64 is better choice.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1282,
+        "endChar": 37
+      },
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

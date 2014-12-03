@@ -299,6 +299,7 @@ struct rk3288_vpu_control {
 	u32 menu_skip_mask;
 	s32 default_value;
 	u32 flags;
+	u32 dims[V4L2_CTRL_MAX_DIMS];
 	u32 elem_size;
 	bool is_volatile:1;
 	bool is_read_only:1;

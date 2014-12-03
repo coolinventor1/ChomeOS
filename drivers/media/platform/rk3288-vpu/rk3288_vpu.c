@@ -223,8 +223,9 @@ int rk3288_vpu_ctrls_setup(struct rk3288_vpu_ctx *ctx,
 	}
 
 	for (i = 0; i < num_ctrls; i++) {
-		if (IS_VPU_PRIV(controls[i].id) ||
-				controls[i].id >= V4L2_CID_CUSTOM_BASE) {
+		if (IS_VPU_PRIV(controls[i].id)
+		    || controls[i].id >= V4L2_CID_CUSTOM_BASE
+		    || controls[i].type == V4L2_CTRL_TYPE_PRIVATE) {
 			memset(&cfg, 0, sizeof(struct v4l2_ctrl_config));
 			cfg.ops = ctrl_ops;
 			cfg.id = controls[i].id;
@@ -236,6 +237,7 @@ int rk3288_vpu_ctrls_setup(struct rk3288_vpu_ctx *ctx,
 			cfg.type = controls[i].type;
 			cfg.elem_size = controls[i].elem_size;
 			cfg.flags = 0;
+			memcpy(cfg.dims, controls[i].dims, sizeof(cfg.dims));
 
 			if (cfg.type == V4L2_CTRL_TYPE_MENU) {
 				cfg.step = 0;

@@ -987,6 +987,51 @@ static void dw_mci_request(struct mmc_host *mmc, struct mmc_request *mrq)
 	spin_unlock_bh(&host->lock);
 }
 
+#define PSECS_PER_SEC 1000000000000LL
+
+static void dw_mci_load_default_phases(struct dw_mci *host,
+                                       unsigned char speed_mode) {
+	if (!IS_ERR(host->drv_clk)) {
+		int rate = clk_get_rate(host->drv_clk);
+		long min_hold_ps, delay_d_ps;
+		u64 period;
+		u64 degree;
+
+		switch(speed_mode) {
+		case MMC_TIMING_LEGACY:		min_hold_ps = 5000;	break; /* min_hold_ps = 5000; */
+		case MMC_TIMING_MMC_HS:		min_hold_ps = 3000;	break;
+// 		case MMC_TIMING_SD_HS:		min_hold_ps = 2500;	break; /*??*/
+		case MMC_TIMING_UHS_SDR12:	min_hold_ps = 5000;	break;
+		case MMC_TIMING_UHS_SDR25:	min_hold_ps = 2000;	break;
+		case MMC_TIMING_UHS_SDR50:	min_hold_ps = 800;	break;
+		case MMC_TIMING_UHS_SDR104:	min_hold_ps = 800;	break;
+		case MMC_TIMING_UHS_DDR50:	min_hold_ps = 800;	break;
+		case MMC_TIMING_MMC_DDR52:	min_hold_ps = 800;	break;
+// 		case MMC_TIMING_MMC_HS200:		break; /*??????????????*/
+		default: dev_err(host->dev, "Not sure what mode %d is", speed_mode); break;
+		}
+
+		delay_d_ps = min_hold_ps + 1400; /*TODO: maybe a dts entry for this, it's just an assumption in the dwc databook */
+
+		period = PSECS_PER_SEC;
+		do_div(period, rate);
+
+		degree = delay_d_ps * 360;
+		do_div(degree, period);
+
+		printk("MODE %d drv_clk = rate %dHz, %llups wavelength, min_hold %ldps, delay_d %ldps, %lludeg\n",
+		       speed_mode, rate, period, min_hold_ps, delay_d_ps, degree);
+
+		clk_set_phase(host->drv_clk, degree);
+	}
+
+	/* Make sure we use phases which we can enumerate with */
+	if (!IS_ERR(host->sample_clk)) {
+		clk_set_phase(host->sample_clk,
+				host->default_sample_phase);
+	}
+}
+
 static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 {
 	struct dw_mci_slot *slot = mmc_priv(mmc);
@@ -1026,15 +1071,7 @@ static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 	if (drv_data && drv_data->set_ios)
 		drv_data->set_ios(slot->host, ios);
 
-	/* Make sure we use phases which we can enumerate with */
-	if (!IS_ERR(slot->host->drv_clk)) {
-		clk_set_phase(slot->host->drv_clk,
-			      slot->host->default_drv_phase);
-	}
-	if (!IS_ERR(slot->host->sample_clk)) {
-		clk_set_phase(slot->host->sample_clk,
-			      slot->host->default_sample_phase);
-	}
+	dw_mci_load_default_phases(slot->host, ios->timing);
 
 	/* Slot specific timing and width adjustment */
 	dw_mci_setup_bus(slot, false);

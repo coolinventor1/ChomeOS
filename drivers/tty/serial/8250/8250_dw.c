@@ -303,6 +303,8 @@ static int dw8250_probe_of(struct uart_port *p,
 	if (!of_property_read_u32(np, "reg-shift", &val))
 		p->regshift = val;
 
+	pr_info("DOUG: %s %d, uartclk is %d\n", __func__, __LINE__, p->uartclk);
+
 	/* clock got configured through clk api, all done */
 	if (p->uartclk)
 		return 0;

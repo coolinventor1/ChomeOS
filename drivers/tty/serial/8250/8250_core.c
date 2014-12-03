@@ -2313,6 +2313,7 @@ serial8250_do_set_termios(struct uart_port *port, struct ktermios *termios,
 				  port->uartclk / 16 / 0xffff,
 				  port->uartclk / 16);
 	quot = serial8250_get_divisor(port, baud);
+	pr_info("DOUG: %s %d, baud = %d, quot=%d\n", __func__, __LINE__, baud, quot);
 
 	/*
 	 * Oxford Semi 952 rev B workaround

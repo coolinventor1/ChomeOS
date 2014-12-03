@@ -132,6 +132,7 @@ enum {
 struct rk3288_vpu_buf {
 	struct list_head list;
 	struct vb2_buffer *b;
+	u32 timestamp;
 
 	int flags;
 };
@@ -242,7 +243,19 @@ struct rk3288_vpu_ctx {
 	dma_addr_t src_buf[VPU_MAX_PLANES];
 	dma_addr_t dst_buf;
 	size_t dst_size;
+	size_t bitstream_size; /* Only for only for decoding. */
 	bool keyframe;
+
+	union {
+		struct {
+			struct v4l2_ctrl_h264_sps *sps;
+			struct v4l2_ctrl_h264_pps *pps;
+			struct v4l2_ctrl_h264_scaling_matrix *scaling_matrix;
+			struct v4l2_ctrl_h264_slice_param *slice_param;
+			struct v4l2_ctrl_h264_decode_param *decode_param;
+			dma_addr_t dpb_buf[16];
+		} h264d;
+	} run;
 
 	/* Context used by hardware programming code */
 	const struct rk3288_vpu_codec_ops *codec_ops;

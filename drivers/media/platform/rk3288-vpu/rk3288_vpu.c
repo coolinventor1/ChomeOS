@@ -46,11 +46,21 @@ module_param(debug, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(debug,
 		 "Debug level - higher value produces more verbose messages");
 
-static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
-				   struct rk3288_vpu_ctx *ctx)
+static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
+{
+	struct vb2_buffer *src = ctx->vb2_src_buf, *dst = ctx->vb2_dst_buf;
+	int i;
+
+	for (i = 0; i < src->num_planes; ++i)
+		ctx->src_buf[i] = vb2_dma_contig_plane_dma_addr(src, i);
+
+	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst, 0);
+	ctx->dst_size = vb2_plane_size(dst, 0);
+}
+
+static void rk3288_vpu_dequeue_run(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_buf *src, *dst;
-	int i;
 
 	src = list_entry(ctx->src_queue.next, struct rk3288_vpu_buf, list);
 	dst = list_entry(ctx->dst_queue.next, struct rk3288_vpu_buf, list);
@@ -63,12 +73,6 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
 
 	ctx->vb2_src_buf = src->b;
 	ctx->vb2_dst_buf = dst->b;
-
-	for (i = 0; i < src->b->num_planes; ++i)
-		ctx->src_buf[i] = vb2_dma_contig_plane_dma_addr(src->b, i);
-
-	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst->b, 0);
-	ctx->dst_size = vb2_plane_size(dst->b, 0);
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
@@ -94,13 +98,15 @@ static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
 
 	set_bit(VPU_CTX_ACTIVE, &ctx->state);
 	reinit_completion(&ctx->complete);
-	rk3288_vpu_prepare_run(dev, ctx);
+	rk3288_vpu_dequeue_run(ctx);
 
 out:
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
-	if (ctx)
+	if (ctx) {
+		rk3288_vpu_prepare_run(ctx);
 		rk3288_vpu_run(ctx);
+	}
 }
 
 static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,

@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_3d86173c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T08:59:43Z",
+      "side": 1,
+      "message": "Yes, I meant to assign ctx-\u003erun.h264d.decode_param to it to shorten the code, but apparently I forgot to. :)\n\nThe following line should be added below v4l2_ctrl_apply_store():\n\ndecode_param \u003d ctx-\u003erun.h264d.decode_param;",
+      "parentUuid": "7fc8ad75_4a6d23f6",
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_eb5ef92f",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_fd509f24",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T08:59:43Z",
+      "side": 1,
+      "message": "We defined the interface this way with Pawel. The timestamp will work as an unique buffer ID in this case and userspace needs to follow this assumption when queuing the buffers and control values.",
+      "parentUuid": "9fb3a1f9_eb5ef92f",
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_2ba391be",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
         "patchSetId": 1
@@ -65,6 +101,24 @@
         "endLine": 1282,
         "endChar": 37
       },
+      "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_0a940b17",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T08:59:43Z",
+      "side": 1,
+      "message": "From how I understand the API which Pawel designed, I believe this won\u0027t be a real time stamp, just some integer to identify the buffer.",
+      "parentUuid": "9fb3a1f9_2ba391be",
       "revId": "6bb640fe8fa875eb1c9cecfb6fa0e073ee42816e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

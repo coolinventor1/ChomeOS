@@ -41,10 +41,7 @@
 #define DEF_SRC_FMT_DEC			V4L2_PIX_FMT_H264
 #define DEF_DST_FMT_DEC			V4L2_PIX_FMT_NV12
 
-#define V4L2_CID_PRIVATE_RK3288_HEADER		(V4L2_CID_CUSTOM_BASE + 0)
-#define V4L2_CID_PRIVATE_RK3288_REG_PARAMS	(V4L2_CID_CUSTOM_BASE + 1)
-#define V4L2_CID_PRIVATE_RK3288_HW_PARAMS	(V4L2_CID_CUSTOM_BASE + 2)
-#define V4L2_CID_PRIVATE_RK3288_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 3)
+#define RK3288_H264_MAX_SLICES_PER_FRAME	60
 
 static struct rk3288_vpu_fmt formats[] = {
 	{
@@ -136,39 +133,47 @@ static struct rk3288_vpu_control controls[] = {
 		.default_value = 1,
 		.is_volatile = 1,
 	},
-	/* Private, per-frame controls. */
+	/* H264 slice-based interface */
 	{
-		.id = V4L2_CID_PRIVATE_RK3288_HEADER,
+		.id = V4L2_CID_MPEG_VIDEO_H264_SPS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
-		.name = "Rk3288 Private Header",
-		.elem_size = RK3288_HEADER_SIZE,
+		.name = "H264 SPS Parameters",
+		.elem_size = sizeof(struct v4l2_ctrl_h264_sps),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
-		.id = V4L2_CID_PRIVATE_RK3288_REG_PARAMS,
+		.id = V4L2_CID_MPEG_VIDEO_H264_PPS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
-		.name = "Rk3288 Private Reg Params",
-		.elem_size = RK3288_REG_PARAMS_SIZE,
+		.name = "H264 PPS Parameters",
+		.elem_size = sizeof(struct v4l2_ctrl_h264_pps),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
-		.id = V4L2_CID_PRIVATE_RK3288_HW_PARAMS,
+		.id = V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
-		.name = "Rk3288 Private Hw Params",
-		.elem_size = RK3288_HW_PARAMS_SIZE,
+		.name = "H264 Scaling Matrix",
+		.elem_size = sizeof(struct v4l2_ctrl_h264_scaling_matrix),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
-		.id = V4L2_CID_PRIVATE_RK3288_RET_PARAMS,
+		.id = V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
-		.name = "Rk3288 Private Ret Params",
-		.is_volatile = true,
-		.is_read_only = true,
+		.name = "H264 Slice Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
-		.elem_size = RK3288_RET_PARAMS_SIZE,
+		.elem_size = sizeof(struct v4l2_ctrl_h264_slice_param),
+		.dims = { RK3288_H264_MAX_SLICES_PER_FRAME, },
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "H264 Decode Parameters",
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
+		.can_store = true,
 	},
 };
 
@@ -664,51 +669,20 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		/* FIXME: Ignore these controls for now. */
 		break;
 
-	case V4L2_CID_PRIVATE_RK3288_HEADER:
-		if (!ctrl->store)
-			return -EINVAL;
-
-		memcpy(ctx->header, ctrl->p_new.p, sizeof(ctx->header));
+	case V4L2_CID_MPEG_VIDEO_H264_SPS:
+		ctx->run.h264d.sps = ctrl->p_cur.p;
 		break;
-
-	case V4L2_CID_PRIVATE_RK3288_REG_PARAMS:
-		if (!ctrl->store)
-			return -EINVAL;
-
-		memcpy(ctx->reg_params, ctrl->p_new.p, sizeof(ctx->reg_params));
+	case V4L2_CID_MPEG_VIDEO_H264_PPS:
+		ctx->run.h264d.pps = ctrl->p_cur.p;
 		break;
-
-	case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:
-		if (!ctrl->store)
-			return -EINVAL;
-
-		memcpy(ctx->priv_src, ctrl->p_new.p, RK3288_HW_PARAMS_SIZE);
+	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
+		ctx->run.h264d.scaling_matrix = ctrl->p_cur.p;
 		break;
-
-	default:
-		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
-			 ctrl->id, ctrl->val);
-		ret = -EINVAL;
-	}
-
-	vpu_debug_leave();
-
-	return ret;
-}
-
-static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
-{
-	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
-	struct rk3288_vpu_dev *dev = ctx->dev;
-	int ret = 0;
-
-	vpu_debug_enter();
-
-	vpu_debug(4, "ctrl id %d\n", ctrl->id);
-
-	switch (ctrl->id) {
-	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
-		memcpy(ctrl->p_cur.p, ctx->priv_dst, RK3288_RET_PARAMS_SIZE);
+	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
+		ctx->run.h264d.slice_param = ctrl->p_cur.p;
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		ctx->run.h264d.decode_param = ctrl->p_cur.p;
 		break;
 
 	default:
@@ -724,7 +698,6 @@ static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 
 static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_dec_s_ctrl,
-	.g_volatile_ctrl = rk3288_vpu_dec_g_volatile_ctrl,
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,
@@ -1099,9 +1072,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 			vpu_err("plane size is too small for output\n");
 			ret = -EINVAL;
 		}
-
-		v4l2_ctrl_apply_store(&ctx->ctrl_handler,
-					vb->v4l2_buf.config_store);
 		break;
 
 	default:
@@ -1266,6 +1236,66 @@ const struct v4l2_ioctl_ops *get_dec_v4l2_ioctl_ops(void)
 	return &rk3288_vpu_dec_ioctl_ops;
 }
 
+static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
+{
+	struct v4l2_ctrl_h264_decode_param *decode_param;
+	int i;
+
+	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
+				ctx->vb2_src_buf->v4l2_buf.config_store);
+
+	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
+		struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
+		struct rk3288_vpu_buf *buf;
+		int b;
+
+		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)) {
+			ctx->run.h264d.dpb_buf[i] = 0;
+			continue;
+		}
+
+		for (b = 0; b < ctx->dst_bufs_cnt; ++b) {
+			if (ctx->dst_bufs[b].timestamp == dpb->timestamp) {
+				buf = &ctx->dst_bufs[b];
+				break;
+			}
+		}
+
+		if (WARN_ON(b == ctx->dst_bufs_cnt)) {
+			ctx->run.h264d.dpb_buf[i] = 0;
+			continue;
+		}
+
+		ctx->run.h264d.dpb_buf[i] =
+				vb2_dma_contig_plane_dma_addr(buf->b, 0);
+	}
+
+	ctx->bitstream_size = vb2_get_plane_payload(ctx->vb2_src_buf, 0);
+}
+
+static void rk3288_vpu_dec_run_done(struct rk3288_vpu_ctx *ctx, int result)
+{
+	struct vb2_buffer *src = ctx->vb2_src_buf;
+	struct vb2_buffer *dst = ctx->vb2_dst_buf;
+
+	ctx->dst_bufs[dst->v4l2_buf.index].timestamp =
+						src->v4l2_buf.timestamp.tv_sec;
+	dst->v4l2_buf.timestamp = src->v4l2_buf.timestamp;
+
+	if (!result) {
+		int i;
+
+		for (i = 0; i < ctx->vb2_dst_buf->num_planes; ++i)
+			vb2_set_plane_payload(ctx->vb2_dst_buf, i,
+					ctx->dst_fmt.plane_fmt[i].sizeimage);
+	}
+}
+
+static const struct rk3288_vpu_run_ops rk3288_vpu_dec_run_ops = {
+	.prepare_run = rk3288_vpu_dec_prepare_run,
+	.run_done = rk3288_vpu_dec_run_done,
+};
+
 int rk3288_vpu_dec_init(struct rk3288_vpu_ctx *ctx)
 {
 	struct v4l2_format f;
@@ -1274,6 +1304,8 @@ int rk3288_vpu_dec_init(struct rk3288_vpu_ctx *ctx)
 	ctx->vpu_src_fmt = find_format(&f, VPU_FMT_RAW);
 	f.fmt.pix_mp.pixelformat = DEF_DST_FMT_DEC;
 	ctx->vpu_dst_fmt = find_format(&f, VPU_FMT_ENC);
+
+	ctx->run_ops = &rk3288_vpu_dec_run_ops;
 
 	return rk3288_vpu_ctrls_setup(ctx, &rk3288_vpu_dec_ctrl_ops,
 					controls, ARRAY_SIZE(controls));

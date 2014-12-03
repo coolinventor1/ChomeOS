@@ -170,6 +170,11 @@ enum rk3288_vpu_ctx_state {
 	VPU_CTX_ACTIVE		= BIT(3),
 };
 
+struct rk3288_vpu_run_ops {
+	void (*prepare_run)(struct rk3288_vpu_ctx *);
+	void (*run_done)(struct rk3288_vpu_ctx *, int);
+};
+
 /**
  * struct rk3288_vpu_ctx - Context (instance) private data.
  *
@@ -229,6 +234,7 @@ struct rk3288_vpu_ctx {
 	unsigned long state;
 
 	/* Current run */
+	const struct rk3288_vpu_run_ops *run_ops;
 	struct vb2_buffer *vb2_src_buf;
 	struct vb2_buffer *vb2_dst_buf;
 	dma_addr_t priv_src_buf;

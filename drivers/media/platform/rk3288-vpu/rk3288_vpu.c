@@ -56,6 +56,9 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 
 	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst, 0);
 	ctx->dst_size = vb2_plane_size(dst, 0);
+
+	if (ctx->run_ops->prepare_run)
+		ctx->run_ops->prepare_run(ctx);
 }
 
 static void rk3288_vpu_dequeue_run(struct rk3288_vpu_ctx *ctx)
@@ -148,8 +151,8 @@ void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx, int result)
 	else
 		status = VB2_BUF_STATE_DONE;
 
-	if (ctx->keyframe)
-		ctx->vb2_dst_buf->v4l2_buf.flags |= V4L2_BUF_FLAG_KEYFRAME;
+	if (ctx->run_ops->run_done)
+		ctx->run_ops->run_done(ctx, result);
 
 	vb2_buffer_done(ctx->vb2_src_buf, status);
 	vb2_buffer_done(ctx->vb2_dst_buf, status);

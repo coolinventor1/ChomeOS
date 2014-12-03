@@ -1429,6 +1429,16 @@ const struct v4l2_ioctl_ops *get_enc_v4l2_ioctl_ops(void)
 	return &rk3288_vpu_enc_ioctl_ops;
 }
 
+static void rk3288_vpu_enc_run_done(struct rk3288_vpu_ctx *ctx, int result)
+{
+	if (ctx->keyframe)
+		ctx->vb2_dst_buf->v4l2_buf.flags |= V4L2_BUF_FLAG_KEYFRAME;
+}
+
+static const struct rk3288_vpu_run_ops rk3288_vpu_enc_run_ops = {
+	.run_done = rk3288_vpu_enc_run_done,
+};
+
 int rk3288_vpu_enc_init(struct rk3288_vpu_ctx *ctx)
 {
 	struct device *dev = ctx->dev->dev;
@@ -1463,6 +1473,8 @@ int rk3288_vpu_enc_init(struct rk3288_vpu_ctx *ctx)
 		vpu_err("Failed to set up controls\n");
 		goto err_priv_dst;
 	}
+
+	ctx->run_ops = &rk3288_vpu_enc_run_ops;
 
 	return 0;
 

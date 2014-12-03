@@ -87,6 +87,8 @@ struct tegra_camera_ops {
 	bool (*port_is_valid)(struct tegra_camera_port *cam_port);
 	int (*capture_frame)(struct tegra_camera *cam,
 			     struct tegra_camera_buffer *buf);
+	long (*private_ioctl)(struct file *file, void *fh, bool valid_prio,
+			      unsigned int cmd, void *arg);
 };
 
 struct tegra_camera {

@@ -53,6 +53,27 @@
 #define MB_DIM				16
 #define MB_SIZE				(MB_DIM*MB_DIM)
 
+#define MAX_REFERENCE_FRAME 17
+#define INVALID_TIMESTAMP  -1
+
+#define MAX_NBR_OF_MB_REF_LF_DELTAS		4
+#define MAX_NBR_OF_MB_MODE_LF_DELTAS		4
+#define MAX_NBR_OF_DCT_PARTITIONS		8
+#define RK3288_VP8_PROB_TABLE_SIZE		1208
+#define VP8_MV_PROBS_PER_COMPONENT		19
+#define VP8_MAX_REFERENCE_BUF
+
+#define V4L2_VP8_MAX_MB_SEGMENTS		4
+#define V4L2_VP8_MB_FEATURE_TREE_PROBS	3
+
+#define V4L2_VP8_FRAME_FLAG_SHOW_FRAME			0x01
+#define V4L2_VP8_FRAME_FLAG_COLOR_SPACE			0x02
+#define V4L2_VP8_FRAME_FLAG_SEGMENTATION_ENABLED	0x04
+/* update_mb_segmentation_map */
+#define V4L2_VP8_FRAME_FLAG_UPDATE_MB_SEG_MAP		0x08
+/* update_segment_feature_data */
+#define V4L2_VP8_FRAME_FLAG_UPDATE_SEG_FEATURE		0x10
+
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
@@ -176,6 +197,86 @@ struct rk3288_vpu_run_ops {
 	void (*run_done)(struct rk3288_vpu_ctx *, int);
 };
 
+struct vp8_entropy {
+	u8 prob_luma_16x16_pred_mode[4];
+	u8 prob_chroma_pred_mode[3];
+	/* mv prob */
+	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
+	/* coeff probs */
+	u8 prob_coeffs[4][8][3][11];
+};
+
+/*
+ * probability table, total 1208 bytes,
+ * 4K page is far enough.
+ */
+struct vp8_prob_tbl {
+	u8 prob_mb_skip_false;
+	u8 prob_intra;
+	u8 prob_ref_last;
+	u8 prob_ref_golden;
+	u8 prob_segment[V4L2_VP8_MB_FEATURE_TREE_PROBS];
+
+	struct vp8_entropy entropy;
+};
+
+struct vp8_hw_params {
+	/* general information */
+	u32 vp_version;
+	u32 coeff_skip_mode;
+	bool keyframe;
+
+	/* loop filter */
+	u32 loop_filter_type;
+	u32 loop_filter_level;
+	u32 loop_filter_sharpness;
+
+	/* segment loop filter */
+	u32 segment_filter_mode;
+	s32 segment_qp[V4L2_VP8_MAX_MB_SEGMENTS];
+	s32 segment_filter[V4L2_VP8_MAX_MB_SEGMENTS];
+
+	/* mode ref loop filter */
+	u32 mode_ref_lf_enabled;
+	s32 mb_ref_lf_delta[MAX_NBR_OF_MB_REF_LF_DELTAS];
+	s32 mb_mode_lf_delta[MAX_NBR_OF_MB_MODE_LF_DELTAS];
+
+	/* quantization parameters */
+	u32 qp_y_ac;
+	u32 qp_y_dc;
+	u32 qp_y2_ac;
+	u32 qp_y2_dc;
+	u32 qp_ch_ac;
+	u32 qp_ch_dc;
+
+	/* mb control partition */
+	u32 control_partition_offset;
+	u32 control_partition_start_bits;
+	size_t control_partition_len;
+
+	/* dct coefficient partitions */
+	u32 offset_to_dct_parts;
+	u32 dct_parts_len;
+	u32 nbr_dct_partitions;
+	u32 dct_partition_offsets[MAX_NBR_OF_DCT_PARTITIONS];
+
+	/* bool decoder status, needed by hw */
+	u32 bool_value;
+	u32 bool_range;
+
+	/* reference frame refresh parameter */
+	u8 ref_sign_bias[2];
+
+	/* v4l2_buffer indices for reference frames for this frame,
+	 * or VIDEO_MAX_FRAME if unused.
+       */
+	u32 golden_ref;
+	u32 alt_ref;
+	u32 last_ref;
+
+	u8 flags;
+} ;
+
 /**
  * struct rk3288_vpu_ctx - Context (instance) private data.
  *
@@ -272,7 +373,28 @@ struct rk3288_vpu_ctx {
 			dma_addr_t mv_buf_dma;
 		} vp8e;
 		struct {
-			/* TODO */
+			/*
+			 * vp8 frame stream layout:
+			 * +-----------+------------+---------------------------------------------+
+			 * | frame tag | frame head |                  mb data                    |
+			 * +-----------+------------+---------------------------------------------+
+			 *                          |
+			 *                          +
+			 *                          v
+			 *              mb_control_partition start
+			 */
+
+			/* segment map buffer */
+			dma_addr_t segment_map_dma;
+			void *segment_map_vir;
+			size_t segment_map_size;
+
+			/* probability table */
+			struct vp8_prob_tbl prob_tbl;
+			dma_addr_t prob_tbl_dma;
+			void *prob_tbl_vir;
+
+			struct vp8_hw_params hw_params;
 		} vp8d;
 		struct {
 			/* TODO */

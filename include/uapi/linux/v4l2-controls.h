@@ -506,6 +506,152 @@ enum v4l2_mpeg_video_h264_hierarchical_coding_type {
 };
 #define V4L2_CID_MPEG_VIDEO_H264_HIERARCHICAL_CODING_LAYER	(V4L2_CID_MPEG_BASE+381)
 #define V4L2_CID_MPEG_VIDEO_H264_HIERARCHICAL_CODING_LAYER_QP	(V4L2_CID_MPEG_BASE+382)
+
+#define V4L2_CID_MPEG_VIDEO_H264_SPS		(V4L2_CID_MPEG_BASE+383)
+struct v4l2_ctrl_h264_sps {
+	u8 profile_idc;
+	u8 constraint_set0_flag:1;
+	u8 constraint_set1_flag:1;
+	u8 constraint_set2_flag:1;
+	u8 constraint_set3_flag:1;
+	u8 constraint_set4_flag:1;
+	u8 constraint_set5_flag:1;
+	u8 level_idc;
+	u8 seq_parameter_set_id;
+	u8 chroma_format_idc;
+	u8 separate_colour_plane_flag:1;
+	u8 bit_depth_luma_minus8;
+	u8 bit_depth_chroma_minus8;
+	u8 qpprime_y_zero_transform_bypass_flag:1;
+	u16 max_frame_num;
+	u8 pic_order_cnt_type;
+	u16 max_pic_order_cnt;
+	u8 delta_pic_order_always_zero_flag:1;
+	s32 offset_for_non_ref_pic;
+	s32 offset_for_top_to_bottom_field;
+	u8 num_ref_frames_in_pic_order_cnt_cycle;
+	s32 offset_for_ref_frame[255];
+	u8 max_num_ref_frames;
+	u8 gaps_in_frame_num_value_allowed_flag:1;
+	u16 pic_width_in_mbs;
+	u16 pic_height_in_map_units;
+	u8 frame_mbs_only_flag:1;
+	u8 mb_adaptive_frame_field_flag:1;
+	u8 direct_8x8_inference_flag:1;
+};
+#define V4L2_CID_MPEG_VIDEO_H264_PPS		(V4L2_CID_MPEG_BASE+384)
+struct v4l2_ctrl_h264_pps {
+	u8 pic_parameter_set_id;
+	u8 seq_parameter_set_id;
+	u8 entropy_coding_mode_flag:1;
+	u8 bottom_field_pic_order_in_frame_present_flag:1;
+	u8 num_slice_groups_minus_1;
+	u8 num_ref_idx_l0_default_active_minus1;
+	u8 num_ref_idx_l1_default_active_minus1;
+	u8 weighted_pred_flag:1;
+	u8 weighted_bipred_idc;
+	s8 pic_init_qp_minus26;
+	s8 pic_init_qs_minus26;
+	s8 chroma_qp_index_offset;
+	u8 deblocking_filter_control_present_flag:1;
+	u8 constrained_intra_pred_flag:1;
+	u8 redundant_pic_cnt_present_flag:1;
+	u8 transform_8x8_mode_flag:1;
+	u8 pic_scaling_matrix_present_flag:1;
+	s8 second_chroma_qp_index_offset;
+};
+#define V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX	(V4L2_CID_MPEG_BASE+385)
+struct v4l2_ctrl_h264_scaling_matrix {
+	u8 scaling_list_4x4[6][16];
+	u8 scaling_list_8x8[6][64];
+};
+#define V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM	(V4L2_CID_MPEG_BASE+386)
+struct v4l2_h264_weight_factors {
+	u8 luma_weight_flag:1;
+	u8 chroma_weight_flag:1;
+	s8 luma_weight[32];
+	s8 luma_offset[32];
+	s8 chroma_weight[32][2];
+	s8 chroma_offset[32][2];
+};
+
+struct v4l2_h264_pred_weight_table {
+	u8 luma_log2_weight_denom;
+	u8 chroma_log2_weight_denom;
+	struct v4l2_h264_weight_factors weight_factors[2];
+};
+
+/*
+ * n-th v4l2_h264_slice_param structure describes n-th slice.
+ * offsets are from the beginning of n-th slice, including slice header.
+ */
+struct v4l2_ctrl_h264_slice_param {
+	/*
+	 * Offset in bytes to slice_data() from the beginning of this slice
+	 * (i.e. from the beginning of slice_header() element of this slice.
+	 */
+	u32 slice_data_offset;
+
+	u16 first_mb_in_slice;
+	u8 slice_type;
+	u8 pic_parameter_set_id;
+	u8 colour_plane_id;
+	u16 frame_num;
+	u8 field_pic_flag:1;
+	u8 bottom_field_flag:1;
+	u16 idr_pic_id;
+	u16 pic_order_cnt_lsb;
+	s32 delta_pic_order_cnt_bottom;
+	s32 delta_pic_order_cnt0;
+	s32 delta_pic_order_cnt1;
+	u8 redundant_pic_cnt;
+	u8 direct_spatial_mv_pred_flag:1;
+
+	struct v4l2_h264_pred_weight_table pred_weight_table;
+
+	u8 cabac_init_idc;
+	s8 slice_qp_delta;
+	u8 sp_for_switch_flag:1;
+	s8 slice_qs_delta;
+	u8 disable_deblocking_filter_idc;
+	s8 slice_alpha_c0_offset_div2;
+	s8 slice_beta_offset_div2;
+	u32 slice_group_change_cycle;
+
+	u8 num_ref_idx_l0_active_minus1;
+	u8 num_ref_idx_l1_active_minus1;
+	/*
+	 * Entries on each list are indices
+	 * into v4l2_h264_decode_param.dpb[].
+	 */
+	u8 ref_pic_list0[32];
+	u8 ref_pic_list1[32];
+};
+#define V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM	(V4L2_CID_MPEG_BASE+387)
+/* If not set, this entry is unused for reference. */
+#define V4L2_H264_DPB_ENTRY_FLAG_ACTIVE		0x0001
+#define V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM	0x0002
+
+struct v4l2_h264_dpb_entry {
+	/*
+	 * Note that field is indicated by v4l2_buffer.field,
+	 * timestamp by v4l2_buffer.timestamp
+	 */
+	u32 timestamp;
+	u16 frame_num;
+	u16 pic_num;
+	u16 top_field_order_cnt;
+	u16 bottom_field_order_cnt;
+	u32 flags; /* V4L2_H264_DPB_ENTRY_FLAG_* */
+};
+
+struct v4l2_ctrl_h264_decode_param {
+	u32 num_slices;
+	u8 idr_pic_flag;
+	u8 nal_ref_idc;
+	struct v4l2_h264_dpb_entry dpb[16];
+};
+
 #define V4L2_CID_MPEG_VIDEO_MPEG4_I_FRAME_QP	(V4L2_CID_MPEG_BASE+400)
 #define V4L2_CID_MPEG_VIDEO_MPEG4_P_FRAME_QP	(V4L2_CID_MPEG_BASE+401)
 #define V4L2_CID_MPEG_VIDEO_MPEG4_B_FRAME_QP	(V4L2_CID_MPEG_BASE+402)

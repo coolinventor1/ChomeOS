@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf0865ac_cec0770e",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-03T18:20:01Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this.  You should be able to get away with just the min/max.",
+      "revId": "88c81913cadac70fb57760d7c2eed99536476708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

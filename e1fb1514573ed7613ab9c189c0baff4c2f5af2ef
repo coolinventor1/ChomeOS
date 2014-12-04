@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f2da928_d836318b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-12-04T18:11:56Z",
+      "side": 1,
+      "message": "signature",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "e1fb1514573ed7613ab9c189c0baff4c2f5af2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2da928_75692866",
         "filename": "drivers/input/mouse/elan_i2c.c",
         "patchSetId": 1

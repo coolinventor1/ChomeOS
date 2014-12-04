@@ -22,6 +22,24 @@
       "revId": "ef4346f3199842c5d59387ae4f89d523fb0c45ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff81fd4c_b2a100b4",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-04T19:12:20Z",
+      "side": 1,
+      "message": "Yes, I think we should drop this change. You could argue that even the performance governor isn\u0027t needed, but there\u0027s really no need to turn on these extra governors to make anything work. We don\u0027t recommend running storm with these governors.",
+      "parentUuid": "1f7c112d_eb9471a7",
+      "revId": "ef4346f3199842c5d59387ae4f89d523fb0c45ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

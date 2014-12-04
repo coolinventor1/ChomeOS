@@ -104,6 +104,124 @@ static struct clk *rockchip_clk_register_branch(const char *name,
 	return clk;
 }
 
+
+static int rk_frac_gate_prepare(struct clk_hw *hw)
+{
+	int ret;
+	char const *name = __clk_get_name(hw->clk);
+	unsigned long old_rate;
+	bool was_enabled;
+	void *virt_addr;
+	void *virt_addr2;
+
+	virt_addr = ioremap(0xff760164, 0x4);
+	virt_addr2 = ioremap(0xff7600a4, 0x4);
+
+	pr_info("DOUG: %s %d: %s, %#06x, frac=%#010x\n", __func__, __LINE__, name, readl(virt_addr), readl(virt_addr2));
+
+	if (clk_fractional_divider_ops.prepare) {
+		ret = clk_fractional_divider_ops.prepare(hw);
+		if (ret) {
+			pr_err("%s: %s superclass prepare fail\n", __func__,
+			       name);
+			return ret;
+		}
+	}
+
+	/* If the clock was enabled nothing to do */
+	was_enabled = __clk_is_enabled(hw->clk);
+	if (was_enabled)
+		return 0;
+
+	ret = clk_enable(hw->clk);
+	if (ret) {
+		pr_err("%s: %s enable fail\n", __func__, name);
+		goto err_superclass_prepared;
+	}
+
+	pr_info("DOUG: %s %d: %s, %#06x, frac=%#010x\n", __func__, __LINE__, name, readl(virt_addr), readl(virt_addr2));
+	old_rate = clk_get_rate(hw->clk);
+	if (old_rate) {
+		/* For now, set the rate to something else so ours takes effect */
+		clk_set_rate(hw->clk, old_rate - 1);
+
+		pr_info("DOUG: %s %d: %s, %#06x, frac=%#010x\n", __func__, __LINE__, name, readl(virt_addr), readl(virt_addr2));
+		ret = clk_set_rate(hw->clk, old_rate);
+		pr_info("DOUG: %s %d: %s, %#06x, frac=%#010x\n", __func__, __LINE__, name, readl(virt_addr), readl(virt_addr2));
+
+		/* Very unexpected, but I guess we'll let it slide? */
+		if (ret)
+			pr_warn("%s: %s: unexpected clk_set_rate fail\n",
+				__func__, name);
+	}
+
+	clk_disable(hw->clk);
+
+	iounmap(virt_addr2);
+	iounmap(virt_addr);
+
+	pr_info("DOUG: %s %d: %s\n", __func__, __LINE__, name);
+	return ret;
+
+err_superclass_prepared:
+	if (clk_fractional_divider_ops.unprepare)
+		clk_fractional_divider_ops.unprepare(hw);
+
+	return ret;
+}
+
+static int rk_frac_gate_enable(struct clk_hw *hw) {
+	char const *name = __clk_get_name(hw->clk);
+	pr_info("DOUG: %s %d: %s\n", __func__, __LINE__, name);
+	return clk_gate_ops.enable(hw);
+}
+
+static void rk_frac_gate_disable(struct clk_hw *hw) {
+	clk_gate_ops.disable(hw);
+}
+
+static int rk_frac_gate_is_enabled(struct clk_hw *hw) {
+	return clk_gate_ops.is_enabled(hw);
+}
+
+const struct clk_ops rk_frac_gate_ops = {
+	.prepare = rk_frac_gate_prepare,
+	.enable = rk_frac_gate_enable,
+	.disable = rk_frac_gate_disable,
+	.is_enabled = rk_frac_gate_is_enabled,
+};
+
+
+/* NOTE: really we probably should do a memcpy() from 
+   _fractional_divider_ops, then just override the ones we want
+
+   We'll probably want to actually override here to stash the rate and 
+   then really apply it in the prepare function.
+ */
+static unsigned long rk_frac_recalc_rate(struct clk_hw *hw,
+					unsigned long parent_rate)
+{
+	return clk_fractional_divider_ops.recalc_rate(hw, parent_rate);
+}
+
+static long rk_frac_round_rate(struct clk_hw *hw, unsigned long rate,
+			      unsigned long *prate)
+{
+	return clk_fractional_divider_ops.round_rate(hw, rate, prate);
+}
+
+static int rk_frac_set_rate(struct clk_hw *hw, unsigned long rate,
+			   unsigned long parent_rate)
+{
+	return clk_fractional_divider_ops.set_rate(hw, rate, parent_rate);
+}
+
+const struct clk_ops rockchip_clk_fractional_divider_ops = {
+	.recalc_rate = rk_frac_recalc_rate,
+	.round_rate = rk_frac_round_rate,
+	.set_rate = rk_frac_set_rate,
+};
+
 static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		const char **parent_names, u8 num_parents, void __iomem *base,
 		int muxdiv_offset, u8 div_flags,
@@ -124,7 +242,7 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		gate->reg = base + gate_offset;
 		gate->bit_idx = gate_shift;
 		gate->lock = lock;
-		gate_ops = &clk_gate_ops;
+		gate_ops = &rk_frac_gate_ops;
 	}
 
 	if (muxdiv_offset < 0)
@@ -141,7 +259,7 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 	div->nshift = 0;
 	div->nmask = 0xffff;
 	div->lock = lock;
-	div_ops = &clk_fractional_divider_ops;
+	div_ops = &rockchip_clk_fractional_divider_ops;
 
 	clk = clk_register_composite(NULL, name, parent_names, num_parents,
 				     NULL, NULL,

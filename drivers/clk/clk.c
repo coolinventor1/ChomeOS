@@ -841,21 +841,25 @@ int __clk_prepare(struct clk *clk)
 	if (!clk)
 		return 0;
 
-	if (clk->prepare_count == 0) {
+	/* Allow clock to enable itself in its prepare function */
+	clk->prepare_count++;
+
+	if (clk->prepare_count == 1) {
 		ret = __clk_prepare(clk->parent);
-		if (ret)
+		if (ret) {
+			clk->prepare_count--;
 			return ret;
+		}
 
 		if (clk->ops->prepare) {
 			ret = clk->ops->prepare(clk->hw);
 			if (ret) {
 				__clk_unprepare(clk->parent);
+				clk->prepare_count--;
 				return ret;
 			}
 		}
 	}
-
-	clk->prepare_count++;
 
 	return 0;
 }

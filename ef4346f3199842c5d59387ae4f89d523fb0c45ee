@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ff81fd4c_7294f849",
+        "filename": "chromeos/config/armel/chromiumos-ipq806x.flavour.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-04T19:12:45Z",
+      "side": 1,
+      "message": "This is still important though, so please just drop the other part of the patch.",
+      "revId": "ef4346f3199842c5d59387ae4f89d523fb0c45ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c112d_eb9471a7",
         "filename": "chromeos/config/armel/common.config",
         "patchSetId": 9

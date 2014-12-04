@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff33bd7c_e91c860c",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "nit: dvs_active_high\n\n...I thought this was whether the GPIO was active",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_784fc1fe",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Can\u0027t you do a regmap_read?  It will be cached anyway...  Then you don\u0027t need this ugly static.",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_d8c88d83",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "By using write instead of update you\u0027re making assumptions about you being the only important thing in this register.  Also: I guess the \"reserved\" bits are guaranteed to be 0?  If you\u0027re really assuming you\u0027re the only thing in the register, you could also get rid of \"sel \u003c\u003c\u003d ffs(rdev-\u003edesc-\u003evsel_mask) - 1;\" above because it\u0027s a noop in all your cases.\n\n...but I\u0027d prefer that you keep this as regmap_update_bits.  It will be fast anyway since we have a cache and it\u0027s the safest.  Then you can get rid of a lot of indentation by adding at the top:\n\n if (!gpio_is_valid(gpio))\n   return regulator_set_voltage_sel_regmap(rdev, sel);\n\nif you really insist on using regmap_write() I won\u0027t complain anymore, though...",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_5db58fee",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Can you provide me with some docs about how dvsok actually works?  When exactly does it go high and when exactly does it go low?\n\nIf I had to guess, I\u0027d say:\n* As soon as rk808 sees a change in one of the DVS pins (either towards the normal VSEL reg or towards the DVS reg) it will set the \"dvsok\" pin low.\n* As soon as the voltage is between 93% and 107% of the target dvsok pin will go high.\n\nDo you know how long rk808 takes to react once you set the GPIO?  I\u0027m worried that we could be so fast that we set change the DVS GPIO and we still see the \"OK\" because the pin hasn\u0027t had a chance to fall yet.  Is that possible?\n\nAlso: if my above description is correct, I agree that we don\u0027t need to wait for the pin to fall.  If we come back in here and try to set the voltage higher again before the pin finishes falling then I assume rk808 will handle things OK, right?",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_5bd11707",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "I think it would be easier to make it an error if someone sets a \"DVS\" pin but doesn\u0027t have dvsok.  You could state this in the bindings.  Someone could later add the code to make it optional.\n\nIf you really want top make dvsok optional then you should probably add a delay yourself in that case.",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_dbfd277c",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Probably don\u0027t need the !\u003d 1",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_5a4c7508",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "You really need to poll so fast?  Can you make a wider range?",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df0d19eb_199b2b03",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Probably worth a printout since this is really unexpected.\n\nI\u0027d also say I\u0027d really rather see a timeout that is based on real times (using time_before or something like that).  Looping a certain number of times always seems a little ugly to me.",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3dc54e_cf4f4980",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "nit: I think there are supposed to be spaces after { and before }",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f69e176_cdf41ded",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "I _think_ using integers for GPIOs is deprecated and you\u0027re supposed to be using the \"gpiod\" variant of this function (and others)",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3dc54e_2f911559",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "optional nit:\n\n pol \u003d flags \u0026 OF_GPIO_ACTIVE_LOW ? GPIOF_OUT_INIT_HIGH : GPIOF_OUT_INIT_LOW",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f69e176_6d0f3150",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Use the devm variant, please.",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f69e176_4d3b4def",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "Too many blank lines?",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3dc54e_ef67ad17",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "I think you should be using \u0026pdev-\u003edev, not \u0026client-\u003edev\n\n...you want your memory freed when the regulator is unloaded, not when the top-level device is unloaded.",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3dc54e_cf7669c8",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:44:54Z",
+      "side": 1,
+      "message": "here too\n\n...you might have to pass the \"np\" in separately then...",
+      "revId": "d3243eb506e6997207d4e7c90b5ff609051a594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

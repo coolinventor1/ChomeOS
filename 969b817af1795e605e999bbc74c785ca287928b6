@@ -93,6 +93,24 @@
       "revId": "969b817af1795e605e999bbc74c785ca287928b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfb999d9_42c1880e",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-04T03:50:56Z",
+      "side": 1,
+      "message": "These counters are only in effect when we try to bring the domains up and down, and it is done under control of this driver. Even if GPU is activated first (which should not happen as power management would be all messed up) nobody will be able to toggle the domain until this driver binds to its device.",
+      "parentUuid": "9fbf21de_00040c07",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

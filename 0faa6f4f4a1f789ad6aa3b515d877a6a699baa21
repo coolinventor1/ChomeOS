@@ -34,6 +34,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_b6f34800",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2014-12-04T06:57:26Z",
+      "side": 1,
+      "message": "Hi Doug \u0026 Julius，\n\n   Thank you very much for your suggestion.\n\n   On rk3288 platform, we power down the USB camera which \nconnectting to EHCI in suspend mode, but we need to power on\nthe EHCI controller, because the host0(EHCI), host1 and otg \nuse the the same power supply, so we can\u0027t to power off EHCI \ncontroller individually.\n   \n   When resume from suspend, the EHCI controller maintaining \nthe USB state(FLAG_CF is 1，Current Connect Status is 1), but \nUSB camera has been disconnected actually. So I need to set \nhibernated value true and enforce it to do \nusb_root_hub_lost_power and ehci_reset in ehci_resume() \nmanually. \n\n   If we only gate the clocks to the EHCI controller, shutdown   \nits clocks during suspend, and open its clocks after resume, \nthe status of the controller registers are not changed, unless \nwe reset the controller.\n\n   I\u0027ll try to make it implicit on the compatible string \n（\"rockchip,rk3288-ehci\"） like Doug said.",
+      "parentUuid": "5fd1293e_fe509524",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

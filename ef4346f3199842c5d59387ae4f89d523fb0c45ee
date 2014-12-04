@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f7c112d_eb9471a7",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T18:13:26Z",
+      "side": 1,
+      "message": "I believe we should not be turning these on for all our ARM systems.  I suspect we do not really even need them for storm.\nDid you just turn them on to verify these governors work?\nIf you recommend we run storm with these governors, please explain.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "ef4346f3199842c5d59387ae4f89d523fb0c45ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

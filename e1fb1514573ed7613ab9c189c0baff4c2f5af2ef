@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2da928_75692866",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-04T17:11:22Z",
+      "side": 1,
+      "message": "\"static const u8 signature[] \u003d { ... };",
+      "revId": "e1fb1514573ed7613ab9c189c0baff4c2f5af2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f750d3d_8e261baa",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-04T17:11:22Z",
+      "side": 1,
+      "message": "sizeof(signature)",
+      "revId": "e1fb1514573ed7613ab9c189c0baff4c2f5af2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df219932_adee9518",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-04T17:11:22Z",
+      "side": 1,
+      "message": "\"signature mismatch (expected %*ph, got %*ph)\"",
+      "revId": "e1fb1514573ed7613ab9c189c0baff4c2f5af2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

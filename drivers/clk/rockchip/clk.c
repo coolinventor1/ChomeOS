@@ -104,6 +104,57 @@ static struct clk *rockchip_clk_register_branch(const char *name,
 	return clk;
 }
 
+
+static unsigned long rockchip_frac_recalc_rate(struct clk_hw *hw,
+					unsigned long parent_rate)
+{
+	return clk_fractional_divider_ops.recalc_rate(hw, parent_rate);
+}
+static long rockchip_frac_round_rate(struct clk_hw *hw, unsigned long rate,
+			      unsigned long *prate)
+{
+	return clk_fractional_divider_ops.round_rate(hw, rate, prate);
+}
+static int rockchip_frac_set_rate(struct clk_hw *hw, unsigned long rate,
+			   unsigned long parent_rate)
+{
+	int ret;
+	void *virt_addr;
+	void *virt_addr2;
+
+	if (strcmp(__clk_get_name(hw->clk), "uart0_frac") != 0)
+		return clk_fractional_divider_ops.set_rate(hw, rate, parent_rate);
+
+	virt_addr = ioremap(0xff760164, 0x4);
+	virt_addr2 = ioremap(0xff7600a4, 0x4);
+	pr_info("DOUG: rockchip_frac_set_rate %s %#06x, frac=%#010x\n", __clk_get_name(hw->clk), readl(virt_addr), readl(virt_addr2));
+
+	ret = clk_prepare_enable(hw->clk);
+	if (ret) {
+		pr_info("DOUG: ERROR rockchip_frac_set_rate %s ret=%d\n", __clk_get_name(hw->clk), ret);
+		return ret;
+	}
+
+	pr_info("DOUG: rockchip_frac_set_rate %s %#06x\n", __clk_get_name(hw->clk), readl(virt_addr));
+
+	ret = clk_fractional_divider_ops.set_rate(hw, rate, parent_rate);
+
+	clk_disable_unprepare(hw->clk);
+
+	pr_info("DOUG: rockchip_frac_set_rate %s %#06x, frac=%#010x\n", __clk_get_name(hw->clk), readl(virt_addr), readl(virt_addr2));
+
+	iounmap(virt_addr2);
+	iounmap(virt_addr);
+
+	return ret;
+}
+
+const struct clk_ops rockchip_clk_fractional_divider_ops = {
+	.recalc_rate = rockchip_frac_recalc_rate,
+	.round_rate = rockchip_frac_round_rate,
+	.set_rate = rockchip_frac_set_rate,
+};
+
 static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		const char **parent_names, u8 num_parents, void __iomem *base,
 		int muxdiv_offset, u8 div_flags,
@@ -141,7 +192,7 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 	div->nshift = 0;
 	div->nmask = 0xffff;
 	div->lock = lock;
-	div_ops = &clk_fractional_divider_ops;
+	div_ops = &rockchip_clk_fractional_divider_ops;
 
 	clk = clk_register_composite(NULL, name, parent_names, num_parents,
 				     NULL, NULL,

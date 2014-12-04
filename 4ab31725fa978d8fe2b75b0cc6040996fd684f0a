@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2da928_3eb5cdef",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "Do we also need a check for krait_l2_points already being used?",
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f750d3d_7415c02c",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "nr is the number of u32s, not the number of tuples.  Right?\nIt looks like the code below assumes it is the number of tuples.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f750d3d_54ca045a",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "Each struct cache_points holds 2 u32s, so I think we are allocating too many structs.",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f7c112d_f16c60fc",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be nr_krait_l2_points \u003d nr / 2?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2da928_7e0fc54f",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "This seems to confirm my suspicion.  We advance through the points list by one as we consume 2 numbers.",
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2da928_deb939f3",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "Not required, but I would prefer a separate line for max_cpu_freq and freq (they can share the declaration line) because they are different from the volt variables.\nThe \u0027i\u0027 below can stay as-is.",
+      "range": {
+        "startLine": 89,
+        "startChar": 39,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2da928_7ec7c550",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "This requires the operating points to be entered in decreasing order.  Is this documented somewhere?",
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f7c112d_f17d40dd",
+        "filename": "drivers/cpufreq/cpufreq-krait.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T19:28:36Z",
+      "side": 1,
+      "message": "We should probably clk_put(krait_l2_clk) before we NULL it.",
+      "revId": "4ab31725fa978d8fe2b75b0cc6040996fd684f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

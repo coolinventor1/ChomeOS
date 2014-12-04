@@ -21,12 +21,22 @@
 #include <linux/mfd/syscon.h>
 #include <dt-bindings/power-domain/rk3288.h>
 
+/* Define domains power down/up wait counter */
+enum rockchip_domain_reg {
+	PMU_CORE_PWRDWN_CNT = 0x34,
+	PMU_CORE_PWRUP_CNT = 0x38,
+	PMU_GPU_PWRDWN_CNT = 0x3C,
+	PMU_GPU_PWRUP_CNT = 0x40,
+};
+
 struct rockchip_domain_info {
 	int pwr_mask;
 	int status_mask;
 	int req_mask;
 	int idle_mask;
 	int ack_mask;
+
+	enum rockchip_domain_reg domain_reg;
 };
 
 struct rockchip_pmu_info {
@@ -36,6 +46,7 @@ struct rockchip_pmu_info {
 	u32 idle_offset;
 	u32 ack_offset;
 
+	int desired_delay;
 	int num_domains;
 	const struct rockchip_domain_info *domain_info;
 };
@@ -356,6 +367,14 @@ static void rockchip_pm_domain_cleanup(struct rockchip_pmu *pmu)
 	/* devm will free our memory */
 }
 
+static void rockchip_configure_pd_cnt(struct rockchip_pmu *pmu,
+				      enum rockchip_domain_reg domain_reg)
+{
+	const struct rockchip_pmu_info *pmu_info = pmu->info;
+
+	regmap_write(pmu->regmap, domain_reg, pmu_info->desired_delay);
+}
+
 static int rockchip_pm_domain_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -403,6 +422,16 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 		return error;
 	}
 
+	/** Only need fix gpu and core power domain
+	 * when the gpu/core power domain power up or power down,
+	 * it will delay the time defined in the gpu(core)_pwrdn_cnt
+	 * and gpu(core)_pwrup_cnt register.
+	 */
+	rockchip_configure_pd_cnt(pmu, PMU_CORE_PWRDWN_CNT);
+	rockchip_configure_pd_cnt(pmu, PMU_GPU_PWRDWN_CNT);
+	rockchip_configure_pd_cnt(pmu, PMU_CORE_PWRUP_CNT);
+	rockchip_configure_pd_cnt(pmu, PMU_GPU_PWRUP_CNT);
+
 	error = -ENXIO;
 
 	for_each_available_child_of_node(np, node) {
@@ -441,6 +470,7 @@ static const struct rockchip_pmu_info rk3288_pmu = {
 	.req_offset = 0x10,
 	.idle_offset = 0x14,
 	.ack_offset = 0x14,
+	.desired_delay = 0x18, /* now we define 0x18,delay 0x18/24M = 1us */
 	.num_domains = ARRAY_SIZE(rk3288_pm_domains),
 	.domain_info = rk3288_pm_domains,
 };

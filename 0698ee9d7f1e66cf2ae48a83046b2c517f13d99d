@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_a04fa080",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "yes, it can bring a higher efficiency, even though the actual ramp is only 6000, \u003chttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d32039\u003e, and we can get a correct delay from dvsok checking.",
+      "parentUuid": "7f47cdec_e8879cf0",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1c9dfc_7d94b349",
         "filename": "drivers/regulator/rk808-regulator.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-04T01:11:07Z",
       "side": 1,
       "message": "Say that this is only for buck1/2\n\nrk808_buck1_2_set_voltage_sel",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_063884bd",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1c9dfc_7d94b349",
       "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_c54be421",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "we don\u0027t need read the regmap_read the register when setting the buck voltage, but regulator_set_voltage_sel_regmap will do it. so I think here we have higher efficiency.",
+      "parentUuid": "1f4ed10c_a4d5484a",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f4ed10c_a4eea818",
         "filename": "drivers/regulator/rk808-regulator.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-12-04T01:11:07Z",
       "side": 1,
       "message": "I\u0027m pretty sure that the regulator core will be waiting a hardcoded value based on what\u0027s in the device tree.  Does this mean we\u0027re getting a double delay (I haven\u0027t checked).",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_c6c68c54",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "yes, it will bring a double check. but I think the dvsok check has a more accurate delay.",
+      "parentUuid": "1f4ed10c_a4eea818",
       "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_4086843c",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1c9dfc_bd2c8bc1",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f4ed10c_c17086fe",
         "filename": "drivers/regulator/rk808-regulator.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_2083902c",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "yes, it\u0027s a problem. if we have not dv-gpio in dts, we should not write 0 here.",
+      "parentUuid": "1f4ed10c_c17086fe",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f47cdec_a863d4b7",
         "filename": "drivers/regulator/rk808-regulator.c",
         "patchSetId": 1
@@ -115,6 +223,24 @@
       "writtenOn": "2014-12-04T01:11:07Z",
       "side": 1,
       "message": "Just return -ENOMEM",
+      "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_26ff4878",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f47cdec_a863d4b7",
       "revId": "0698ee9d7f1e66cf2ae48a83046b2c517f13d99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

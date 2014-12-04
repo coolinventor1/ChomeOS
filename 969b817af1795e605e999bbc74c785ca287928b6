@@ -39,6 +39,24 @@
       "revId": "969b817af1795e605e999bbc74c785ca287928b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_a56508bf",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-04T01:07:03Z",
+      "side": 1,
+      "message": "Can we put  these in arch/arm/mach-rockchip/rockchip.c ? In general, we just make it the default value is more reasonable to repair.",
+      "parentUuid": "5fd68940_3391b059",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

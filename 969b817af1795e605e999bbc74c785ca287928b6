@@ -57,6 +57,24 @@
       "revId": "969b817af1795e605e999bbc74c785ca287928b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1c9dfc_006d0af6",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-04T01:48:31Z",
+      "side": 1,
+      "message": "Why don\u0027t you want to keep it in this driver (but call it from rockchip_pm_add_one_domain())?",
+      "parentUuid": "7fc8ad75_a56508bf",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

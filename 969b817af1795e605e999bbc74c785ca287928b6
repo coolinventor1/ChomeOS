@@ -75,6 +75,24 @@
       "revId": "969b817af1795e605e999bbc74c785ca287928b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_00040c07",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-04T02:16:09Z",
+      "side": 1,
+      "message": "Maybe, some devices(like gpu) has invoked  before load this driver.So I like it put  in rockchip.c or  coreboot.....\n\nAnyway, I still fix it in this driver on today.",
+      "parentUuid": "ff1c9dfc_006d0af6",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

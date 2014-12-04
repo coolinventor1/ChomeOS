@@ -52,6 +52,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f90019b_2f4cc907",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-04T18:48:04Z",
+      "side": 1,
+      "message": "Are you saying that if it wasn\u0027t for the camera the controller driver would already be fine as it is (e.g. if you used the controller for an external port)? I don\u0027t believe that is true, I think this a more general problem. Turning off the camera should look like a normal disconnect to the controller (which can also happen with external ports in suspend) if it were able to handle that it would. It should notice the disconnect and clear the PORTSC[0] (CurrentConnectStatus) and PORTSC[2] (PortEnabled/Disabled) flags. Then the kernel would see that from drivers/usb/core/hub.c:hub_activate() on resume and mark the port for reset/reenumeration.\n\nIt seems to me that your controller instead just freezes its state on suspend and tries to keep going with that after resume, regardless of what happened to the ports in the meantime. This is not correct and cannot work, so we always have to trigger usb_root_hub_lost_power() to recover.\n\nI haven\u0027t looked exactly at the DWC2 controllers, but I would be very surprised if they handled this better than the EHCI (i.e. do you know if they can pick up a disconnect during suspend?). If they share a power supply, why don\u0027t we shut off all of them during suspend? Then they can all go through the lost power path on resume and at least we know that we go back to a known good state from there.",
+      "parentUuid": "7f30ad7e_b6f34800",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

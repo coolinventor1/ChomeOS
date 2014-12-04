@@ -111,6 +111,24 @@
       "revId": "969b817af1795e605e999bbc74c785ca287928b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1ba106_17dd5493",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-04T12:19:57Z",
+      "side": 1,
+      "message": "I think  the rockchip_configure_pd_cnt () should put in probe().",
+      "parentUuid": "dfb999d9_42c1880e",
+      "revId": "969b817af1795e605e999bbc74c785ca287928b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

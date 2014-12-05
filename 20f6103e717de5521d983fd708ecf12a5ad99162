@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041be66b_d684229f",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-05T22:28:13Z",
+      "side": 1,
+      "message": "nit: checking for (dev-\u003eports \u003e 0) would be enough for both pointers",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a43f7ab4_937e9e01",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-05T22:28:13Z",
+      "side": 1,
+      "message": "nit: see above",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041be66b_16029a7b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-05T22:28:13Z",
+      "side": 1,
+      "message": "nit: see above",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

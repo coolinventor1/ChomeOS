@@ -667,7 +667,6 @@ static const struct drm_plane_funcs vop_plane_funcs = {
 	.update_plane = vop_update_plane,
 	.disable_plane = vop_disable_plane,
 	.destroy = vop_plane_destroy,
-	.set_property = drm_atomic_plane_set_property
 };
 
 int rockchip_drm_crtc_mode_config(struct drm_crtc *crtc,
@@ -953,7 +952,6 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_config = drm_crtc_helper_set_config,
 	.page_flip = vop_crtc_page_flip,
 	.destroy = vop_crtc_destroy,
-	.set_property = drm_atomic_crtc_set_property
 };
 
 static void vop_vsync_worker(struct work_struct *work)
@@ -1103,7 +1101,7 @@ static int vop_create_crtc(struct vop *vop)
 	for (i = 0; i < vop_data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 		const struct vop_win_data *win_data = vop_win->data;
-		unsigned long possible_crtcs = 1 << crtc->index;
+		unsigned long possible_crtcs = drm_crtc_mask(crtc);
 
 		if (win_data->type != DRM_PLANE_TYPE_OVERLAY)
 			continue;
@@ -1128,7 +1126,6 @@ static int vop_create_crtc(struct vop *vop)
 	}
 
 	crtc->port = port;
-	vop->pipe = crtc->index;
 
 	return 0;
 

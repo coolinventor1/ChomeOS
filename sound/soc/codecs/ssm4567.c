@@ -22,6 +22,8 @@
 #include <sound/initval.h>
 #include <sound/tlv.h>
 
+#include <soc/tegra/sysedp.h>
+
 #define SSM4567_REG_POWER_CTRL		0x00
 #define SSM4567_REG_AMP_SNS_CTRL		0x01
 #define SSM4567_REG_DAC_CTRL		0x02
@@ -71,6 +73,7 @@
 
 struct ssm4567 {
 	struct regmap *regmap;
+	struct sysedp_consumer *sysedpc;
 };
 
 static const struct reg_default ssm4567_reg_defaults[] = {
@@ -227,11 +230,17 @@ static int ssm4567_set_bias_level(struct snd_soc_codec *codec,
 	case SND_SOC_BIAS_PREPARE:
 		break;
 	case SND_SOC_BIAS_STANDBY:
-		if (codec->dapm.bias_level == SND_SOC_BIAS_OFF)
+		if (codec->dapm.bias_level == SND_SOC_BIAS_OFF) {
+			if (ssm4567->sysedpc)
+				sysedp_set_state(ssm4567->sysedpc,
+					ssm4567->sysedpc->num_states - 1);
 			ret = ssm4567_set_power(ssm4567, true);
+		}
 		break;
 	case SND_SOC_BIAS_OFF:
 		ret = ssm4567_set_power(ssm4567, false);
+		if (ssm4567->sysedpc)
+			sysedp_set_state(ssm4567->sysedpc, 0);
 		break;
 	}
 
@@ -307,9 +316,14 @@ static int ssm4567_i2c_probe(struct i2c_client *i2c,
 	if (ret)
 		return ret;
 
+	ssm4567->sysedpc = sysedp_create_consumer(i2c->dev.of_node,
+						i2c->dev.of_node->name);
 	ret = ssm4567_set_power(ssm4567, false);
 	if (ret)
 		return ret;
+
+	if (ssm4567->sysedpc)
+		sysedp_set_state(ssm4567->sysedpc, 0);
 
 	return snd_soc_register_codec(&i2c->dev, &ssm4567_codec_driver,
 			&ssm4567_dai, 1);
@@ -317,6 +331,9 @@ static int ssm4567_i2c_probe(struct i2c_client *i2c,
 
 static int ssm4567_i2c_remove(struct i2c_client *client)
 {
+	struct ssm4567 *ssm4567 = i2c_get_clientdata(client);
+	sysedp_free_consumer(ssm4567->sysedpc);
+	ssm4567->sysedpc = NULL;
 	snd_soc_unregister_codec(&client->dev);
 	return 0;
 }

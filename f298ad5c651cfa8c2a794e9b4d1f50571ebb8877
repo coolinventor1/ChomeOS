@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c43aaec4_545b824c",
+        "filename": "include/uapi/linux/if.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-05T22:47:27Z",
+      "side": 1,
+      "message": "this is the same value as IFF_MACVLAN, shouldn\u0027t this be 0x400000?",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c43aaec4_b4ce2e6c",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-05T22:47:27Z",
+      "side": 1,
+      "message": "why is NETDEV_TX_OK returned when the mangling fails?",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

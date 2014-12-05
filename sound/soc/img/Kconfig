@@ -1,0 +1,12 @@
+config SND_SOC_IMG
+    bool "Audio support for Imagination Technologies designs"
+    help
+      Audio support for Imagination Technologies audio hardware
+
+config SND_SOC_IMG_PISTACHIO_FPGA
+    tristate "Audio support for Pistachio fpga"
+    depends on SND_SOC_IMG
+    select SND_SOC_PISTACHIO_FPGA
+    help
+      Audio support for Imagination Technologies Pistachio FPGA
+

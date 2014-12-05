@@ -1,0 +1,14 @@
+Pistachio FPGA codec
+
+Required properties:
+
+  - compatible : Compatible list, must contain "img,pistachio-fpga-codec".
+
+  - #sound-dai-cells : Must be equal to 1
+
+Example:
+
+codec: codec {
+	#sound-dai-cells = <1>;
+	compatible = "img,pistachio-fpga-codec";
+};

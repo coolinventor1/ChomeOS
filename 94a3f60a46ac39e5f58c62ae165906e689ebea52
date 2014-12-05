@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff081ddb_230fd850",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T01:39:30Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 291,
+        "startChar": 5,
+        "endLine": 291,
+        "endChar": 9
+      },
+      "revId": "94a3f60a46ac39e5f58c62ae165906e689ebea52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_a15f64e0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T01:39:30Z",
+      "side": 1,
+      "message": "nit: indentation (should be 3 tabs)",
+      "revId": "94a3f60a46ac39e5f58c62ae165906e689ebea52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_638ef03a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T01:39:30Z",
+      "side": 1,
+      "message": "exclusive",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 41
+      },
+      "revId": "94a3f60a46ac39e5f58c62ae165906e689ebea52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_c3bb7c99",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T01:39:30Z",
+      "side": 1,
+      "message": "For symmetry would be nicer to move this into:\n\n rockchip_gem_release()\n\nAlso line 479",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 61
+      },
+      "revId": "94a3f60a46ac39e5f58c62ae165906e689ebea52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

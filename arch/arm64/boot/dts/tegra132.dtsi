@@ -123,6 +123,29 @@
 			nvidia,hpd-gpio =
 				<&gpio TEGRA_GPIO(N, 7) GPIO_ACTIVE_HIGH>;
 		};
+
+                vic@54340000 {
+                        compatible = "nvidia,tegra124-vic";
+                        reg = <0x0 0x54340000 0x0 0x00040000>;
+                        clocks = <&tegra_car TEGRA124_CLK_VIC03>,
+                                 <&tegra_car TEGRA124_CLK_VIC03_EMC>,
+                                 <&tegra_car TEGRA124_CLK_VIC03_CBUS>;
+                        clock-names = "vic03", "emc", "cbus";
+			resets = <&tegra_car TEGRA124_CLK_VIC03>;
+			reset-names = "vic03";
+                };
+
+                msenc@544c0000 {
+                        compatible = "nvidia,tegra124-msenc";
+                        reg = <0x0 0x544c0000 0x0 0x00040000>;
+                        interrupts = <GIC_SPI 68 IRQ_TYPE_LEVEL_HIGH>;
+                        clocks = <&tegra_car TEGRA124_CLK_MSENC>,
+                                 <&tegra_car TEGRA124_CLK_MSENC_EMC>,
+                                 <&tegra_car TEGRA124_CLK_MSENC_CBUS>;
+                        clock-names = "msenc", "emc", "cbus";
+			resets = <&tegra_car TEGRA124_CLK_MSENC>;
+			reset-names = "msenc";
+                };
 	};
 
 	mipi: mipi@700e3000 {

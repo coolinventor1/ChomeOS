@@ -869,13 +869,15 @@ static int rk3x_i2c_probe(struct platform_device *pdev)
 	}
 
 	/* Read rise and fall ns; if not there use the default max from spec */
-	if (of_property_read_u32(pdev->dev.of_node, "rise-ns", &i2c->rise_ns)) {
+	if (of_property_read_u32(pdev->dev.of_node, "i2c-scl-rising-time-ns",
+				 &i2c->rise_ns)) {
 		if (i2c->scl_frequency <= 100000)
 			i2c->rise_ns = 1000;
 		else
 			i2c->rise_ns = 300;
 	}
-	if (of_property_read_u32(pdev->dev.of_node, "fall-ns", &i2c->fall_ns))
+	if (of_property_read_u32(pdev->dev.of_node, "i2c-scl-falling-time-ns",
+				 &i2c->fall_ns))
 		i2c->fall_ns = 300;
 
 	strlcpy(i2c->adap.name, "rk3x-i2c", sizeof(i2c->adap.name));

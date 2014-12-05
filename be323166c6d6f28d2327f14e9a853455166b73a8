@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf0225b9_7bae9bf7",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "bool is_attached; /* master device is attached to iommu domain */",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_3ba42318",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "bool is_powered; /* power domain is on and register clock is enabled */",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_60d1c607",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "Move this to rk_iommu_zap_iova(), and change it to just spin_lock(), since irq would already disabled when we grabbed the iommus_lock.\n\nThen you can put assert_spin_locked() here, like in the other simple hardware helper functions.",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 43
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_a0a75ec7",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "Move this check to rk_iommu_zap_iova with a comment like:\n When the iommu is powered off, don\u0027t zap the IOMMU TLB.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_1e066d44",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "I think the !active check made it harder for me to figure out how this patch works, since it changes the function behavior depending on the current state.\n\nI find it easier to reason about code when there are simple \u0027leaf\u0027 functions that perform some action, and then we put logic about when to call the function at the call site.\n\nPerhaps something like this:\n\n attach_dev()\n   if (iommu-\u003eis_powered)\n     rk_iommu_startup()\n   iommu-\u003eis_attached \u003d true;\n  \n detach_dev()\n   iommu-\u003eis_attached \u003d false;\n   if (iommu-\u003eis_powered) \n     rk_iommu_shutdown();\n\n rk_iommu_genpd_notify(PM_GENPD_POST_POWER_ON)\n   iommu-\u003eis_powered \u003d true;\n   if (iommu-\u003eis_attached)\n     rk_iommu_startup();\n  \n rk_iommu_genpd_notify(PM_GENPD_POWER_OFF_PREPARE)\n   if (iommu-\u003eis_attached)\n     rk_iommu_shutdown();\n   iommu-\u003eis_powered \u003d false;\n\n\n /* if no PM_GENPD_POST_POWER_ON in resume path? */\n resume()\n   if (iommu-\u003eis_attached \u0026\u0026 iommu-\u003eis_powered)\n     rk_iommu_startup();\n\n /* if no PM_GENPD_POST_POWER_OFF_PREPARE in suspend path? */\n suspend()\n   if (iommu-\u003eis_attached \u0026\u0026 iommu-\u003eis_powered)\n     rk_iommu_shutdown();\n\n\n rk_iommu_probe()\n   iommu-\u003eis_powered \u003d true;\n\n\n\nAll of these (except probe()) are done while holding hw_lock(), and _shutdown() and _startup() can have assert_spin_locked(\u0026iommu-\u003ehw_lock);",
+      "range": {
+        "startLine": 556,
+        "startChar": 23,
+        "endLine": 556,
+        "endChar": 37
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f5eedd0_2f192997",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "extra line?",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffdf3d7d_a2459ee5",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "First of all ... this looks wrong since \"dev\" here is actually the master device (ie the device being attached), not the iommu device; I think we should be requesting an irq for the iommu device (my fault!).\n\nAlso, I think this can now be moved to probe() (in a follow-up patch), since this patch now prevents the irq from accessing registers when the iommu\u0027s clocks and power are disabled (that is why we are calling devm_free_irq() in detach_device).",
+      "range": {
+        "startLine": 867,
+        "startChar": 7,
+        "endLine": 867,
+        "endChar": 23
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f7c112d_3a007d25",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "what does this do?\n\nAlso, we probably want to be consistent between using \"dev\" and \"iommu-\u003edev\" in this function.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1131,
+        "endChar": 28
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_fdde23e3",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T00:44:51Z",
+      "side": 1,
+      "message": "Doesn\u0027t the genpd notifier get called if/when the power domain is enabled/disabled at sys suspend/resume?",
+      "range": {
+        "startLine": 1155,
+        "startChar": 11,
+        "endLine": 1155,
+        "endChar": 26
+      },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

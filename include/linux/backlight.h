@@ -12,6 +12,8 @@
 #include <linux/mutex.h>
 #include <linux/notifier.h>
 
+#include <soc/tegra/sysedp.h>
+
 /* Notes on locking:
  *
  * backlight_device->ops_lock is an internal backlight lock protecting the
@@ -106,8 +108,13 @@ struct backlight_device {
 	struct list_head entry;
 
 	struct device dev;
+
+	struct sysedp_consumer *sysedpc;
 };
 
+#ifdef CONFIG_SYSEDP_FRAMEWORK
+void backlight_update_status(struct backlight_device *bd);
+#else
 static inline void backlight_update_status(struct backlight_device *bd)
 {
 	mutex_lock(&bd->update_lock);
@@ -115,6 +122,7 @@ static inline void backlight_update_status(struct backlight_device *bd)
 		bd->ops->update_status(bd);
 	mutex_unlock(&bd->update_lock);
 }
+#endif
 
 extern struct backlight_device *backlight_device_register(const char *name,
 	struct device *dev, void *devdata, const struct backlight_ops *ops,

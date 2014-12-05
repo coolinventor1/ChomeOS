@@ -1114,7 +1114,7 @@ EXPORT_SYMBOL_GPL(unregister_switch);
 static int __init
 swconfig_init(void)
 {
-	int i, err;
+	int err;
 
 	INIT_LIST_HEAD(&swdevs);
 	
@@ -1135,7 +1135,6 @@ swconfig_init(void)
 #endif
 	return 0;
 
-unregister:
 	genl_unregister_family(&switch_fam);
 	return err;
 }

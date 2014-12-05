@@ -172,6 +172,11 @@
 		reg = <0x18148000 0x1000>;
 	};
 
+	codec: codec {
+		#sound-dai-cells = <1>;
+		compatible = "img,pistachio-fpga-codec";
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;

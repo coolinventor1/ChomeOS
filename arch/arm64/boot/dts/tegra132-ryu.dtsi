@@ -536,6 +536,10 @@
 		       <&padctl TEGRA_XUSB_PADCTL_USB3_P0>, /* 1st USB 3.0 */
 		       <&padctl TEGRA_XUSB_PADCTL_USB3_P1>; /* 2nd USB 3.0 */
 		phy-names = "utmi-0", "utmi-2", "usb3-0", "usb3-1";
+		nvidia,pmc-wakeup =
+			<&pmc PMC_WAKE_TYPE_EVENT 39 PMC_TRIGGER_TYPE_HIGH>,
+			<&pmc PMC_WAKE_TYPE_EVENT 41 PMC_TRIGGER_TYPE_HIGH>,
+			<&pmc PMC_WAKE_TYPE_EVENT 58 PMC_TRIGGER_TYPE_HIGH>;
 		avddio-pex-supply = <&vdd_1v05_run>;
 		dvddio-pex-supply = <&vdd_1v05_run>;
 		avdd-usb-supply = <&vdd_3v3_reg>;

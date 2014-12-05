@@ -631,7 +631,7 @@ static int flcn_probe(struct platform_device *pdev)
 			return PTR_ERR(flcn->clk);
 		}
 	}
-	flcn->rst = devm_reset_control_get(&pdev->dev, "msenc");
+	flcn->rst = devm_reset_control_get(&pdev->dev, flcn_config->clock);
 	if (IS_ERR(flcn->rst)) {
 		dev_err(&pdev->dev, "cannot get reset\n");
 		return PTR_ERR(flcn->rst);
@@ -690,6 +690,7 @@ static int flcn_remove(struct platform_device *pdev)
 struct platform_driver tegra_flcn_driver = {
 	.driver = {
 		.name = "tegra-flcn",
+		.owner = THIS_MODULE,
 		.of_match_table = flcn_match,
 	},
 	.probe = flcn_probe,

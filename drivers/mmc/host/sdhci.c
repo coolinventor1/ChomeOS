@@ -30,6 +30,8 @@
 #include <linux/mmc/card.h>
 #include <linux/mmc/slot-gpio.h>
 
+#include <soc/tegra/sysedp.h>
+
 #include "sdhci.h"
 
 #define DRIVER_NAME "sdhci"
@@ -2742,6 +2744,9 @@ int sdhci_runtime_suspend_host(struct sdhci_host *host)
 	host->runtime_suspended = true;
 	spin_unlock_irqrestore(&host->lock, flags);
 
+	if (host->sysedpc)
+		sysedp_set_state(host->sysedpc, 0);
+
 	return ret;
 }
 EXPORT_SYMBOL_GPL(sdhci_runtime_suspend_host);
@@ -2750,6 +2755,9 @@ int sdhci_runtime_resume_host(struct sdhci_host *host)
 {
 	unsigned long flags;
 	int ret = 0, host_flags = host->flags;
+
+	if (host->sysedpc)
+		sysedp_set_state(host->sysedpc, host->sysedpc->num_states - 1);
 
 	if (host_flags & (SDHCI_USE_SDMA | SDHCI_USE_ADMA)) {
 		if (host->ops->enable_dma)
@@ -3289,6 +3297,11 @@ int sdhci_add_host(struct sdhci_host *host)
 
 	sdhci_init(host, 0);
 
+	host->sysedpc = sysedp_create_consumer(mmc_dev(mmc)->of_node,
+						dev_name(mmc_dev(mmc)));
+	if (host->sysedpc)
+		sysedp_set_state(host->sysedpc, host->sysedpc->num_states - 1);
+
 	ret = request_irq(host->irq, sdhci_irq, IRQF_SHARED,
 		mmc_hostname(mmc), host);
 	if (ret) {
@@ -3399,6 +3412,9 @@ void sdhci_remove_host(struct sdhci_host *host, int dead)
 
 	host->adma_desc = NULL;
 	host->align_buffer = NULL;
+
+	sysedp_free_consumer(host->sysedpc);
+	host->sysedpc = NULL;
 }
 
 EXPORT_SYMBOL_GPL(sdhci_remove_host);

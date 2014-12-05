@@ -22,6 +22,24 @@
       "revId": "08ced1c0467d84d6716e847123420a9322df93aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfe43953_01e0cadd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2014-12-05T00:28:21Z",
+      "side": 1,
+      "message": "These patches were originally meant for 3.8 to fix some Haswell crashes reported in chrome-os-partner:32694.  Dylan requested that we port them to the other kernels too, as a preventative measure... even though current Baytrail devices on 3.10 don\u0027t use snd_hda_intel suspend ATM.  Basically, there was no bug on Baytrail devices reported.",
+      "parentUuid": "ff081ddb_7dbe93a5",
+      "revId": "08ced1c0467d84d6716e847123420a9322df93aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

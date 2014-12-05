@@ -1,0 +1,35 @@
+Imagination Technologies I2S Out Controller
+
+Required properties:
+
+  - compatible : Compatible list, must contain "img,i2s-out".
+
+  - #sound-dai-cells : Must be equal to 0
+
+  - reg : Offset and length of the register set for the device.
+
+  - dmas : Generic dma devicetree binding as described in
+  Documentation/devicetree/bindings/dma/dma.txt.
+
+  - dma-names : One name, must be "tx".
+
+  - clocks : Contains an entry for each entry in clock-names.
+
+  - clock-names : Includes the following entries:
+	"sys"	The system clock
+	"ref"	The reference clock
+
+  - max-channels : Maximum number of I2S channels that can be used in the I2S out block
+
+Example:
+
+i2s_out: i2s_out@18100A00 {
+		#sound-dai-cells = <0>;
+		compatible = "img,i2s-out";
+		reg = <0x18100A00 0x200>;
+		dmas = <&mdc 23 0xffffffff 0>;
+		dma-names = "tx";
+		clocks = <&system_clk>,<&clk_audio>;
+		clock-names = "sys","ref";
+		max-channels = <6>;
+	};

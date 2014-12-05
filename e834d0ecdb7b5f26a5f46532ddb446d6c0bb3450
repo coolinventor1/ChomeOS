@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "7f750d3d_34a5f841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T21:48:16Z",
+      "side": 1,
+      "message": "Two English nits:\n\n 1) Capitalize the first letter in a sentence, so \"When\".\n 2) Put a space \u0027 \u0027 after commas \u0027,\u0027.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_80a85a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T21:48:16Z",
+      "side": 1,
+      "message": "The TRM uses \"PWRDWN_CNT\" (not pwrdn)",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df0d19eb_5c22b143",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T21:48:16Z",
+      "side": 1,
+      "message": "lower case \u0027x\u0027",
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_408762a1",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T21:48:16Z",
+      "side": 1,
+      "message": "lower case \u0027c\u0027",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfdb0505_d3c9a664",
         "filename": "arch/arm/mach-rockchip/pm_domains.c",
         "patchSetId": 2
@@ -18,6 +104,29 @@
         "startChar": 0,
         "endLine": 28,
         "endChar": 32
+      },
+      "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041be66b_5399440a",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-05T21:48:16Z",
+      "side": 1,
+      "message": "The register name is \"pwrdwn\"",
+      "range": {
+        "startLine": 372,
+        "startChar": 51,
+        "endLine": 372,
+        "endChar": 56
       },
       "revId": "e834d0ecdb7b5f26a5f46532ddb446d6c0bb3450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

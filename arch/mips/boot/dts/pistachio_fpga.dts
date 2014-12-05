@@ -177,6 +177,28 @@
 		compatible = "img,pistachio-fpga-codec";
 	};
 
+	spdif_out: spdif_out@18100D00 {
+		#sound-dai-cells = <0>;
+		compatible = "img,spdif-out";
+		reg = <0x18100D00 0x100>;
+		dmas = <&mdc 14 0xffffffff 0>;
+		dma-names = "tx";
+		clocks = <&system_clk>,<&clk_audio>;
+		clock-names = "sys","ref";
+	};
+
+	spdif_out_card{
+		compatible = "simple-audio-card";
+
+		simple-audio-card,cpu {
+			sound-dai = <&spdif_out>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&codec 0>;
+		};
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;
@@ -217,5 +239,13 @@
 		#clock-cells = <0>;
 		clock-frequency = <32768>;
 		clock-output-names = "clk_32k";
+	};
+
+	clk_audio: clock@4 {
+		compatible = "fixed-clock";
+		reg = <4>;
+		#clock-cells = <0>;
+		clock-frequency = <12288000>;
+		clock-output-names = "clk_audio";
 	};
 };

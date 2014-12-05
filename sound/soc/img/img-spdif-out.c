@@ -1,0 +1,419 @@
+/*
+ * Copyright (C) 2014, Imagination Technologies
+ * Author: Damien Horsley <Damien.Horsley@imgtec.com>
+ *
+ * Licensed under the GPL-2.
+ */
+
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include <linux/platform_device.h>
+#include <linux/of.h>
+#include <linux/clk.h>
+
+#include <sound/core.h>
+#include <sound/pcm_params.h>
+#include <sound/soc.h>
+#include <sound/initval.h>
+#include <sound/dmaengine_pcm.h>
+#include <linux/reset.h>
+
+
+#define	IMG_SPDIF_OUT_TX_FIFO		0
+
+#define	IMG_SPDIF_OUT_CTL		0x4
+#define	IMG_SPDIF_OUT_CTL_FS_MASK	BIT(4)
+#define	IMG_SPDIF_OUT_CTL_CLK_MASK	BIT(2)
+#define	IMG_SPDIF_OUT_CTL_SRT_MASK	BIT(0)
+
+#define	IMG_SPDIF_OUT_CSL		0x14
+
+#define	IMG_SPDIF_OUT_CSH_UV		0x18
+#define	IMG_SPDIF_OUT_CSH_UV_CSH_SHIFT	0
+#define	IMG_SPDIF_OUT_CSH_UV_CSH_MASK	0xFF
+
+#define	IMG_SPDIF_OUT_SOFT_RESET	0x1C
+#define	IMG_SPDIF_OUT_SOFT_RESET_MASK	BIT(0)
+
+
+struct img_spdif_out {
+	spinlock_t lock;
+	void __iomem *base;
+	struct clk *clk_sys;
+	struct clk *clk_ref;
+	struct snd_dmaengine_dai_dma_data dma_data;
+	struct platform_device *pdev;
+};
+
+
+static inline void img_spdif_out_wr_reg(struct img_spdif_out *spdif,
+				u32 reg, u32 val)
+{
+	writel(val, spdif->base + reg);
+}
+
+
+static inline u32 img_spdif_out_rd_reg(struct img_spdif_out *spdif, u32 reg)
+{
+	return readl(spdif->base + reg);
+}
+
+
+static int img_spdif_out_info(struct snd_kcontrol *kcontrol,
+					struct snd_ctl_elem_info *uinfo)
+{
+	uinfo->type = SNDRV_CTL_ELEM_TYPE_IEC958;
+	uinfo->count = 1;
+	return 0;
+}
+
+
+static int img_spdif_out_get_status_mask(struct snd_kcontrol *kcontrol,
+				       struct snd_ctl_elem_value *ucontrol)
+{
+	ucontrol->value.iec958.status[0] = 0xff;
+	ucontrol->value.iec958.status[1] = 0xff;
+	ucontrol->value.iec958.status[2] = 0xff;
+	ucontrol->value.iec958.status[3] = 0xff;
+	ucontrol->value.iec958.status[4] = 0xff;
+	return 0;
+}
+
+
+static int img_spdif_out_get_status(struct snd_kcontrol *kcontrol,
+				  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_dai *cpu_dai = snd_kcontrol_chip(kcontrol);
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(cpu_dai);
+	u32 reg;
+
+	reg = img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CSL);
+	ucontrol->value.iec958.status[0] = reg & 0xFF;
+	ucontrol->value.iec958.status[1] = (reg >> 8) & 0xFF;
+	ucontrol->value.iec958.status[2] = (reg >> 16) & 0xFF;
+	ucontrol->value.iec958.status[3] = (reg >> 24) & 0xFF;
+	reg = img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CSH_UV);
+	ucontrol->value.iec958.status[4] =
+		(reg & IMG_SPDIF_OUT_CSH_UV_CSH_MASK) >>
+		IMG_SPDIF_OUT_CSH_UV_CSH_SHIFT;
+	return 0;
+}
+
+
+static int img_spdif_out_set_status(struct snd_kcontrol *kcontrol,
+				  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_dai *cpu_dai = snd_kcontrol_chip(kcontrol);
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(cpu_dai);
+
+	img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CSL,
+			((u32)ucontrol->value.iec958.status[3] << 24) |
+			((u32)ucontrol->value.iec958.status[2] << 16) |
+			((u32)ucontrol->value.iec958.status[1] << 8) |
+			(u32)ucontrol->value.iec958.status[0]);
+
+	img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CSH_UV,
+			(img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CSH_UV) &
+			~IMG_SPDIF_OUT_CSH_UV_CSH_MASK) |
+			((u32)ucontrol->value.iec958.status[4] <<
+			IMG_SPDIF_OUT_CSH_UV_CSH_SHIFT));
+
+	return 0;
+}
+
+
+static struct snd_kcontrol_new img_spdif_out_controls[] = {
+	{
+		.access = SNDRV_CTL_ELEM_ACCESS_READ,
+		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
+		.name = SNDRV_CTL_NAME_IEC958("", PLAYBACK, MASK),
+		.info = img_spdif_out_info,
+		.get = img_spdif_out_get_status_mask
+	},
+	{
+		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
+		.name = SNDRV_CTL_NAME_IEC958("", PLAYBACK, DEFAULT),
+		.info = img_spdif_out_info,
+		.get = img_spdif_out_get_status,
+		.put = img_spdif_out_set_status,
+	},
+};
+
+
+static int img_spdif_out_trigger(struct snd_pcm_substream *substream, int cmd,
+			struct snd_soc_dai *dai)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+	unsigned long flags;
+	int ret = 0;
+
+	dev_dbg(&spdif->pdev->dev, "trigger cmd %d\n", cmd);
+
+	spin_lock_irqsave(&spdif->lock, flags);
+	switch (cmd) {
+	case SNDRV_PCM_TRIGGER_START:
+	case SNDRV_PCM_TRIGGER_RESUME:
+	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CTL,
+			img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CTL) |
+			IMG_SPDIF_OUT_CTL_SRT_MASK);
+		break;
+	case SNDRV_PCM_TRIGGER_STOP:
+	case SNDRV_PCM_TRIGGER_SUSPEND:
+	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CTL,
+			img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CTL) &
+			~IMG_SPDIF_OUT_CTL_SRT_MASK);
+		break;
+	default:
+		ret = -EINVAL;
+	}
+	spin_unlock_irqrestore(&spdif->lock, flags);
+
+	return ret;
+}
+
+
+static int img_spdif_out_hw_params(struct snd_pcm_substream *substream,
+	struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+	unsigned int rate = params_rate(params);
+	long pre_div_rate;
+	long diff_a, diff_b;
+	unsigned long best_pre_div_rate;
+	int ret = 0;
+	unsigned long flags;
+
+	dev_dbg(&spdif->pdev->dev, "hw_params rate %u channels %u format %u\n",
+			rate, (unsigned int)params_channels(params),
+			(unsigned int)params_format(params));
+
+	if (params_format(params) != SNDRV_PCM_FORMAT_S32_LE)
+		return -EINVAL;
+
+	if (params_channels(params) != 2)
+		return -EINVAL;
+
+	pre_div_rate = clk_round_rate(spdif->clk_ref, rate*256);
+	if (pre_div_rate < 0)
+		return pre_div_rate;
+
+	best_pre_div_rate = pre_div_rate;
+
+	diff_a = abs((pre_div_rate/256) - (long)rate);
+
+	pre_div_rate = clk_round_rate(spdif->clk_ref, rate*384);
+	if (pre_div_rate < 0)
+		return pre_div_rate;
+
+	diff_b = abs((pre_div_rate/384) - (long)rate);
+
+	spin_lock_irqsave(&spdif->lock, flags);
+	if (diff_a < diff_b)
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CTL,
+			img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CTL) &
+			~IMG_SPDIF_OUT_CTL_CLK_MASK);
+	else {
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CTL,
+			img_spdif_out_rd_reg(spdif, IMG_SPDIF_OUT_CTL) |
+			IMG_SPDIF_OUT_CTL_CLK_MASK);
+		best_pre_div_rate = pre_div_rate;
+	}
+	spin_unlock_irqrestore(&spdif->lock, flags);
+
+	ret = clk_set_rate(spdif->clk_ref, best_pre_div_rate);
+
+	return ret;
+}
+
+
+static int img_spdif_out_dai_probe(struct snd_soc_dai *dai)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+
+	snd_soc_dai_init_dma_data(dai, &spdif->dma_data, NULL);
+
+	snd_soc_add_dai_controls(dai, img_spdif_out_controls,
+			ARRAY_SIZE(img_spdif_out_controls));
+
+	return 0;
+}
+
+
+static int img_spdif_out_startup(struct snd_pcm_substream *substream,
+	struct snd_soc_dai *dai)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+	int ret;
+
+	ret = clk_prepare_enable(spdif->clk_ref);
+
+	return ret;
+}
+
+
+static void img_spdif_out_shutdown(struct snd_pcm_substream *substream,
+	struct snd_soc_dai *dai)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+
+	clk_disable_unprepare(spdif->clk_ref);
+}
+
+
+static int img_spdif_out_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+	dev_dbg(&spdif->pdev->dev, "set format 0x%08X\n", fmt);
+	return 0;
+}
+
+
+static int img_spdif_out_set_sysclk(struct snd_soc_dai *dai,
+		int clk_id, unsigned int freq, int dir)
+{
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(dai);
+	dev_dbg(&spdif->pdev->dev, "set sysclk id %d freq %u dir %d\n",
+			clk_id, freq, dir);
+	return 0;
+}
+
+
+static const struct snd_soc_dai_ops img_spdif_out_dai_ops = {
+	.startup = img_spdif_out_startup,
+	.shutdown = img_spdif_out_shutdown,
+	.trigger = img_spdif_out_trigger,
+	.hw_params = img_spdif_out_hw_params,
+	.set_fmt = img_spdif_out_set_fmt,
+	.set_sysclk = img_spdif_out_set_sysclk
+};
+
+
+static struct snd_soc_dai_driver img_spdif_out_dai = {
+	.probe = img_spdif_out_dai_probe,
+	.playback = {
+		.channels_min = 2,
+		.channels_max = 2,
+		.rates = SNDRV_PCM_RATE_8000_192000,
+		.formats = SNDRV_PCM_FMTBIT_S32_LE,
+	},
+	.ops = &img_spdif_out_dai_ops,
+};
+
+
+static const struct snd_soc_component_driver img_spdif_out_component = {
+	.name = "img-spdif-out",
+};
+
+
+static int img_spdif_out_probe(struct platform_device *pdev)
+{
+	struct img_spdif_out *spdif;
+	struct resource *res;
+	void __iomem *base;
+	int ret;
+	struct reset_control *rst;
+
+	spdif = devm_kzalloc(&pdev->dev, sizeof(*spdif), GFP_KERNEL);
+	if (!spdif)
+		return -ENOMEM;
+
+	platform_set_drvdata(pdev, spdif);
+
+	spdif->pdev = pdev;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	base = devm_ioremap_resource(&pdev->dev, res);
+	if (IS_ERR(base))
+		return PTR_ERR(base);
+
+	spdif->base = base;
+
+	spdif->clk_sys = devm_clk_get(&pdev->dev, "sys");
+	if (IS_ERR(spdif->clk_sys))
+		return PTR_ERR(spdif->clk_sys);
+
+	spdif->clk_ref = devm_clk_get(&pdev->dev, "ref");
+	if (IS_ERR(spdif->clk_ref))
+		return PTR_ERR(spdif->clk_ref);
+
+	ret = clk_prepare_enable(spdif->clk_sys);
+	if (ret)
+		return ret;
+
+	rst = devm_reset_control_get(&pdev->dev, "rst");
+	if (IS_ERR(rst)) {
+		dev_dbg(&pdev->dev, "No top level reset found\n");
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_SOFT_RESET,
+				IMG_SPDIF_OUT_SOFT_RESET_MASK);
+		img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_SOFT_RESET, 0);
+	} else {
+		reset_control_assert(rst);
+		reset_control_deassert(rst);
+	}
+
+	img_spdif_out_wr_reg(spdif, IMG_SPDIF_OUT_CTL,
+			IMG_SPDIF_OUT_CTL_FS_MASK);
+
+	spin_lock_init(&spdif->lock);
+
+	spdif->dma_data.addr = res->start + IMG_SPDIF_OUT_TX_FIFO;
+	spdif->dma_data.addr_width = 4;
+	spdif->dma_data.maxburst = 1;
+
+	ret = devm_snd_soc_register_component(&pdev->dev,
+			&img_spdif_out_component,
+			&img_spdif_out_dai, 1);
+	if (ret)
+		goto err_clk_disable;
+
+	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
+	if (ret)
+		goto err_clk_disable;
+
+	dev_info(&pdev->dev, "Probe successful\n");
+
+	return 0;
+
+err_clk_disable:
+	clk_disable_unprepare(spdif->clk_sys);
+	return ret;
+}
+
+
+static int img_spdif_out_dev_remove(struct platform_device *pdev)
+{
+	struct img_spdif_out *spdif = platform_get_drvdata(pdev);
+
+	clk_disable_unprepare(spdif->clk_sys);
+
+	snd_dmaengine_pcm_unregister(&pdev->dev);
+
+	return 0;
+}
+
+
+static const struct of_device_id img_spdif_out_of_match[] = {
+	{ .compatible = "img,spdif-out"},
+	{},
+};
+MODULE_DEVICE_TABLE(of, img_spdif_of_match);
+
+
+static struct platform_driver img_spdif_out_driver = {
+	.driver = {
+		.name = "img-spdif-out",
+		.owner = THIS_MODULE,
+		.of_match_table = img_spdif_out_of_match,
+	},
+	.probe = img_spdif_out_probe,
+	.remove = img_spdif_out_dev_remove,
+};
+module_platform_driver(img_spdif_out_driver);
+
+
+MODULE_AUTHOR("Damien Horsley <Damien.Horsley@imgtec.com>");
+MODULE_DESCRIPTION("IMG SPDIF OUT driver");
+MODULE_LICENSE("GPL");

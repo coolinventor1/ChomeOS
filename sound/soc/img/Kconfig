@@ -10,3 +10,10 @@ config SND_SOC_IMG_PISTACHIO_FPGA
     help
       Audio support for Imagination Technologies Pistachio FPGA
 
+config SND_SOC_IMG_SPDIF_OUT
+    tristate "Imagination SPDIF Output Device Driver"
+    depends on SND_SOC_IMG
+    select SND_SOC_GENERIC_DMAENGINE_PCM
+    help
+     Say Y or M if you want to add support for SPDIF out driver for
+     Imagination Technologies SPDIF out device.

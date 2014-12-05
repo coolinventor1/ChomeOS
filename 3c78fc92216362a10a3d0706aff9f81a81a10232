@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f8cc9b9_1db4d3c5",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-05T17:45:53Z",
+      "side": 1,
+      "message": "You do not need to specify ETP_FW_SIGNATURE_SIZE, just use [].",
+      "revId": "3c78fc92216362a10a3d0706aff9f81a81a10232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f99d5f9_fc664999",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-05T17:45:53Z",
+      "side": 1,
+      "message": "Please drop (), they are not needed.",
+      "revId": "3c78fc92216362a10a3d0706aff9f81a81a10232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f8fcdad_7e223144",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-05T17:45:53Z",
+      "side": 1,
+      "message": "No need to take \u0027\u0026\u0027 for signature, \u0026signature \u003d\u003d \u0026signature[0] \u003d\u003d signature.",
+      "revId": "3c78fc92216362a10a3d0706aff9f81a81a10232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f8fcdad_be4599e5",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-05T17:45:53Z",
+      "side": 1,
+      "message": "Please use %*ph, we have support for it in 3.10 as far as I can tell:\n\ndev_err(dev, \"signature mismatch (expected %*ph, got %*ph)\\n\", (int)sizeof(signature), signature, (int)sizeof(signature), fw_signature);",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 42
+      },
+      "revId": "3c78fc92216362a10a3d0706aff9f81a81a10232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

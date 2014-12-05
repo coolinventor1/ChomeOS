@@ -143,6 +143,7 @@ config X86
 	select X86_FEATURE_NAMES if PROC_FS
 	select ARCH_HAS_ALT_SYSCALL
 	select HAVE_SUSPEND_VOLATILE
+	select SRCU
 
 config INSTRUCTION_DECODER
 	def_bool y

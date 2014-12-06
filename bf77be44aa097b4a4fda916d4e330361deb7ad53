@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43f7ab4_44f2aeab",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-06T00:06:32Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "bf77be44aa097b4a4fda916d4e330361deb7ad53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

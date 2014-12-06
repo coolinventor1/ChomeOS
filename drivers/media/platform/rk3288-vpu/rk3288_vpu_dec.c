@@ -41,6 +41,11 @@
 #define DEF_SRC_FMT_DEC			V4L2_PIX_FMT_H264
 #define DEF_DST_FMT_DEC			V4L2_PIX_FMT_NV12
 
+#define V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS		(V4L2_CID_CUSTOM_BASE + 6)
+#define V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE	(V4L2_CID_CUSTOM_BASE + 7)
+#define V4L2_CID_PRIVATE_RK3288_VP8D_REFQ		(V4L2_CID_CUSTOM_BASE + 8)
+#define V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 9)
+
 #define RK3288_H264_MAX_SLICES_PER_FRAME	60
 
 static struct rk3288_vpu_fmt formats[] = {
@@ -173,6 +178,39 @@ static struct rk3288_vpu_control controls[] = {
 		.name = "H264 Decode Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Hw Params",
+		.elem_size = sizeof(struct vp8d_hw_params),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Probability Table",
+		.elem_size = sizeof(struct vp8d_prob_table),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_REFQ,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Reference Queue",
+		.elem_size = sizeof(struct v4l2_refq),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	/* TODO */
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Ret Params",
+		.elem_size = RK3288_HW_PARAMS_SIZE,
+		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 };
@@ -401,6 +439,12 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		memcpy(&ctx->dst_fmt, pix_fmt_mp, sizeof(ctx->dst_fmt));
 
 		ctx->dst_bufs_cnt = 0;
+		/* TODO: check if we need deinit */
+		ret = rk3288_vpu_init(ctx);
+		if (ret < 0) {
+			vpu_err("rk3288_vpu_init failed\n");
+			return ret;
+		}
 		break;
 
 	default:
@@ -685,6 +729,55 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		ctx->run.h264d.decode_param = ctrl->p_cur.p;
 		break;
 
+	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p, sizeof(struct vp8d_hw_params));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p, sizeof(struct vp8d_prob_table));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_VP8D_REFQ:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(&ctx->refq, ctrl->p_new.p, sizeof(struct v4l2_refq));
+		break;
+
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
+
+	vpu_debug_leave();
+
+	return ret;
+}
+
+static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS:
+		break;
+
+	case V4L2_CID_MIN_BUFFERS_FOR_CAPTURE:
+		break;
+
 	default:
 		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
 			 ctrl->id, ctrl->val);
@@ -698,6 +791,7 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 
 static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_dec_s_ctrl,
+	.g_volatile_ctrl = rk3288_vpu_dec_g_volatile_ctrl,
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,
@@ -842,6 +936,9 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
 		ret = v4l2_event_subscribe(fh, sub, 2, NULL);
+		break;
+
+	case V4L2_EVENT_RESOLUTION_CHANGE:
 		break;
 
 	default:
@@ -1003,6 +1100,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->src_bufs[i].b = vb;
+		ctx->src_bufs[i].timestamp = INVALID_TIMESTAMP;
 		ctx->src_bufs_cnt++;
 		break;
 
@@ -1013,6 +1111,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->dst_bufs[i].b = vb;
+		ctx->dst_bufs[i].timestamp = INVALID_TIMESTAMP;
 		ctx->dst_bufs_cnt++;
 		break;
 
@@ -1086,7 +1185,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
-	int ret = 0;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 
@@ -1099,11 +1197,6 @@ static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
 	    && test_bit(VPU_CTX_OUT_STREAMING, &ctx->state)) {
-		ret = rk3288_vpu_init(ctx);
-		if (ret < 0) {
-			vpu_err("rk3288_vpu_init failed\n");
-			return ret;
-		}
 
 		set_bit(VPU_CTX_STREAMING, &ctx->state);
 		rk3288_vpu_try_context(dev, ctx);
@@ -1241,8 +1334,11 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	struct v4l2_ctrl_h264_decode_param *decode_param;
 	int i;
 
+	printk("rk3288_vpu_dec_prepare_run\n");
+
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
+	decode_param = ctx->run.h264d.decode_param;
 
 	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
 		struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
@@ -1268,6 +1364,21 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 
 		ctx->run.h264d.dpb_buf[i] =
 				vb2_dma_contig_plane_dma_addr(buf->b, 0);
+	}
+
+	for (i = 0; i < MAX_REFERENCE_FRAME; i ++) {
+		int j;
+
+		if (ctx->refq.queue[i] == INVALID_TIMESTAMP)
+			continue;
+
+		for (j = 0; j < ctx->dst_bufs_cnt; j++) {
+			if (ctx->dst_bufs[j].timestamp == ctx->refq.queue[i]) {
+				ctx->ref_bufs[i] = vb2_dma_contig_plane_dma_addr(ctx->dst_bufs[j].b, 0);
+				printk("ref_buf_%d, set 0x%x, timestamp=%d\n", i,
+					ctx->ref_bufs[i], ctx->refq.queue[i]);
+			}
+		}
 	}
 
 	ctx->bitstream_size = vb2_get_plane_payload(ctx->vb2_src_buf, 0);
@@ -1299,6 +1410,9 @@ static const struct rk3288_vpu_run_ops rk3288_vpu_dec_run_ops = {
 int rk3288_vpu_dec_init(struct rk3288_vpu_ctx *ctx)
 {
 	struct v4l2_format f;
+
+	/* reset reference queue */
+	memset(ctx->refq.queue, INVALID_TIMESTAMP, MAX_REFERENCE_FRAME * sizeof(s32));
 
 	f.fmt.pix_mp.pixelformat = DEF_SRC_FMT_DEC;
 	ctx->vpu_src_fmt = find_format(&f, VPU_FMT_RAW);

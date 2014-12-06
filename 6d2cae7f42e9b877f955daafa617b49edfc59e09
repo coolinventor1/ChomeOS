@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845d1634_ca03437c",
+        "filename": "sound/soc/codecs/dw-hdmi-codec.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-06T02:33:23Z",
+      "side": 1,
+      "message": "checkpatch complains about these mixed case constants.",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "6d2cae7f42e9b877f955daafa617b49edfc59e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

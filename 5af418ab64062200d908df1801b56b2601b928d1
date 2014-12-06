@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43f7ab4_04a2667e",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-06T00:10:37Z",
+      "side": 1,
+      "message": "gpu",
+      "range": {
+        "startLine": 471,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 6
+      },
+      "revId": "5af418ab64062200d908df1801b56b2601b928d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1327,6 +1327,88 @@ int mmc_regulator_set_ocr(struct mmc_host *mmc,
 }
 EXPORT_SYMBOL_GPL(mmc_regulator_set_ocr);
 
+static int mmc_regulator_set_voltage_if_supported(struct regulator *regulator,
+						  int min_uV, int max_uV)
+{
+	/*
+	 * Check if supported first to avoid errors since we may try several
+	 * signal levels during power up and don't want to show errors.
+	 */
+	if (!regulator_is_supported_voltage(regulator, min_uV, max_uV))
+		return -EINVAL;
+
+	return regulator_set_voltage(regulator, min_uV, max_uV);
+}
+
+/**
+ * mmc_regulator_set_vqmmc - Set VQMMC as per the ios
+ *
+ * This will try to set VQMMC to the signal voltage requested in the ios
+ * structure.  It matches the signature for start_signal_voltage_switch() so
+ * could possibly be used to implement that for controllers that don't need any
+ * other fancy stuff.
+ */
+int mmc_regulator_set_vqmmc(struct mmc_host *mmc, struct mmc_ios *ios)
+{
+	int vmmc_mV = regulator_get_voltage(mmc->supply.vmmc);
+	int vqmmc_mV;
+	int i, count;
+
+	/* If no vqmmc supply then we can't change the voltage */
+	if (IS_ERR(mmc->supply.vqmmc))
+		return -EINVAL;
+
+	/*
+	 * For lower voltages we'll just use standard ranges and regulator
+	 * framework will pick the lowest one. Machine constraints can force
+	 * these to be higher easily if there's some type of board compatibility
+	 * issue.
+	 */
+	if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_120) {
+		return mmc_regulator_set_voltage_if_supported(
+			mmc->supply.vqmmc, 1100000, 1300000);
+	} else if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
+		return mmc_regulator_set_voltage_if_supported(
+			mmc->supply.vqmmc, 1700000, 1950000);
+	}
+
+	/*
+	 * Here we're at 3.3V signaling which means that vmmc and vqmmc really
+	 * ought to be the same.  In fact, there are reports that some old
+	 * cards don't behave well if they are different.  Let's try hard to
+	 * make vqmmc and vmmc the same.
+	 */
+
+	count = regulator_count_voltages(mmc->supply.vqmmc);
+
+	/*
+	 * If count failed give one last shot at setting to exactly vmmc.
+	 * Possibly someone has a continuous regulator that can't count.
+	 */
+	if (count <= 0)
+		return mmc_regulator_set_voltage_if_supported(
+			mmc->supply.vqmmc, vmmc_mV, vmmc_mV);
+
+	/*
+	 * Walk through find the highest voltage <= vmmc; we want vqmmc and
+	 * vmmc to match exactly if possible for best compatibility.
+	 */
+	vqmmc_mV = 0;
+	for (i = 0; i < count; i++) {
+		int mV = regulator_list_voltage(mmc->supply.vmmc, i);
+
+		if (mV > vqmmc_mV && mV <= vmmc_mV)
+			vqmmc_mV = mV;
+	}
+
+	if (vqmmc_mV == 0)
+		return -EINVAL;
+
+	return mmc_regulator_set_voltage_if_supported(
+		mmc->supply.vqmmc, vqmmc_mV, vqmmc_mV);
+}
+EXPORT_SYMBOL_GPL(mmc_regulator_set_vqmmc);
+
 int mmc_regulator_get_supply(struct mmc_host *mmc)
 {
 	struct device *dev = mmc_dev(mmc);

@@ -205,25 +205,26 @@ static int rk3288_vpu_identify(struct rk3288_vpu_dev *vpu)
 
 static void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power on\n");
+	vpu_debug(5, "power on\n");
 
 	/* TODO: Clock gating. */
 
 	pm_runtime_get_sync(vpu->dev);
+	udelay(10);
 
-	vpu_debug(1, "done\n");
+	vpu_debug(5, "done\n");
 }
 
 static void rk3288_vpu_power_off(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power off\n");
+	vpu_debug(5, "power off\n");
 
 	pm_runtime_mark_last_busy(vpu->dev);
 	pm_runtime_put_autosuspend(vpu->dev);
 
 	/* TODO: Clock gating. */
 
-	vpu_debug(1, "done\n");
+	vpu_debug(5, "done\n");
 }
 
 /*
@@ -252,8 +253,16 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 	struct rk3288_vpu_dev *vpu = dev_id;
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	u32 status = readl(vpu->dec_base + VPU_REG_DEC_INTERRUPT);
+	u32 i;
+	u32 *regs = (u32 *)vpu->dec_base;
 
-	printk("vdpu_irq, res=0x%x\n", status);
+	vpu_debug(0, "vdpu_irq, res=0x%x\n", status);
+
+	/* dump decode regs */
+	for (i = 0; i < REG_NUM_9190_DEC; i++) {
+		vpu_debug(3, "MARK: get reg[%03d]: %08x\n", i, regs[i]);
+	}
+	vpu_debug(3, "\n");
 
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
@@ -273,6 +282,7 @@ static void rk3288_vpu_watchdog(struct work_struct *work)
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	unsigned long flags;
 
+	printk("rk3288_vpu_watchdog\n");
 	spin_lock_irqsave(&vpu->irqlock, flags);
 
 	memset(vpu->enc_base, 0, vpu->variant->enc_io_size);
@@ -319,11 +329,11 @@ void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 	rk3288_vpu_power_on(vpu);
 
 	/* dump decode regs */
-	vpu_debug(1, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
 	for (p = 0; p < REG_NUM_9190_DEC; p++) {
-		vpu_debug(1, "reg[%03d]: %08x\n", p, regs[p]);
+		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
 	}
-	vpu_debug(1, "\n");
+	vpu_debug(3, "\n");
 
 	/* sizeof(u32) = 0x4 */
 	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
@@ -683,7 +693,13 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.init = rk3288_vpu_vp8d_init,
 		.exit = rk3288_vpu_vp8d_exit,
 		.run = rk3288_vpu_vp8d_run,
-	}
+	},
+
+	[RK_VPU_CODEC_H264D] = {
+		.init = rk3288_vpu_h264d_init,
+		.exit = rk3288_vpu_h264d_exit,
+		.run = rk3288_vpu_h264d_run,
+	},
 };
 
 void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)

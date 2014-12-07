@@ -94,7 +94,7 @@ void rk_vdpu_regs_dump(struct rk_vdpu_regs *reg, uint32_t *addr, int32_t  len)
 		memcpy(addr, reg->regs_base, len);
 	} else {
 		for (i = 0; i < len / sizeof(uint32_t); i++) {
-			pr_err("dump: %2d 0x%.8x\n", i, reg->regs_base[i]);
+			pr_err("dump: %02d 0x%08x\n", i, reg->regs_base[i]);
 		}
 	}
 }

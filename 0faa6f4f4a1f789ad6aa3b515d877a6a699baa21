@@ -70,6 +70,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "043046e8_ab37e9cd",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2014-12-07T10:30:49Z",
+      "side": 1,
+      "message": "Dear Julius,\n     Thank you very much for your reply.\n\n     I have done some tests, and from the results of the tests,\n     it seems that it a general problem，and has something to do\n     with the EHCI controller.\n\n     Test case 1:\n     Use RK3288 ChromeBook，test the USBcamera connectting to internal EHCI.\n     test method：\n     set system in suspend mode--\u003e do ehci_suspend --\u003e power off camera \n     --\u003e wakeup system --\u003e power on camera --\u003e do ehci_resume, resume root hub and port.\n\n     Test case2:\n     Use RK3288 SDK board, test the USB disk connectting to external EHCI.\n     test method:\n     set system in suspend mode--\u003e do ehci_suspend --\u003e plug out USB disk\n     --\u003e plug in USB disk again --\u003e wakeup system --\u003e do ehci_resume, resume root hub and port.\n\n     Test case3:\n     Use RK3288 SDK board, test the USB disk connectting to external DWC2.\n     test method is the same as test case2.\n\n     Test results：\n     （1）The results of the test case1 and test case2 are the same.\n          When I wakeup the system, the usb driver always fails to resume the usb device ,\n          and keeps on resumming the usb device. \n          In this case, the kernel usb driver don\u0027t do reset resume, because the values of\n          the portstatus and portchange are wrong in hub_activate(). In addition, the EHCI \n          controller don\u0027t notice the disconnect and don\u0027t clear the PORTSC[0] and PORTSC[2],\n          because the usb device seems to be in suspend state(D+ is high , D- is low).\n\n          error log:\n\n          hub 1-0:1.0: hub_resume\n          hub 1-0:1.0: port 1: status 0507 change 0000\n          usb 1-1: usb resume\n          ......\n          hub 1-0:1.0: port 1 status 0004.0507 after resume, -19\n          hub 3-0:1.0: cannot reset port 1 (err \u003d -32)\n          hub 3-0:1.0: Cannot enable port 1.  Maybe the USB cable is bad?\n          hub 3-0:1.0: unable to enumerate USB device on port 1\n          ehci-platform ff500000.usb: port 1 resume error -110\n          ehci-platform ff500000.usb: port 1 resume error -110\n\n\n          But occasionally, the kernel usb driver can notice the disconnect, and success to do\n          reset resume. I notice that, in this case the portstatus and portchange are different.\n          \n          ok log:\n               \n          hub 1-0:1.0: hub_resume\n         hub 1-0:1.0: port 1: status 0501 change 0003\n         usb 1-1: finish reset-resume\n          rockchip_ehci_host ff500000.usb: port 1 reset\n          rockchip_ehci_host ff500000.usb: port 1 reset complete, port enabled\n          rockchip_ehci_host ff500000.usb: \n          usb 1-1: reset high-speed USB device number 2 using rockchip_ehci_host\n     \n          I confuse that why there are two different results.\n          Could you give me some suggestion?\n\n     （2）The result of test case3 are different from the test case1 and test case2.\n          I am very surprised that DWC2 handled this better than the EHCI.\n          After resume from suspend, the DWC2 can detect the disconnect:\n\n          hub 3-0:1.0: port 1: status 0000 change 0003 \n \n          and the kernel usb driver disconncet the usb device successfully.\n\n       \n      Now I have no idear to fix this EHCI bug.\n      The only solution I can see is trigger usb_root_hub_lost_power() to recover.\n      Could you give me some suggestion?",
+      "parentUuid": "9f90019b_2f4cc907",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

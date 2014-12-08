@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "040206f8_9e7eb901",
+        "filename": "drivers/tty/serial/msm_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-08T23:02:14Z",
+      "side": 0,
+      "message": "Can you try removing this UART_IMR_RXBREAK_START bit here instead? I wonder if perhaps you\u0027re getting a stray break on the line and that\u0027s causing this interrupt to trigger? From what I can tell the code to handle the rx break start wasn\u0027t cherry-picked into this tree when it was done to resolve the getty issues, so unmasking it here is potentially dangerous.",
+      "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

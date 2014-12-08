@@ -88,6 +88,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_55a6ec1c",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-08T19:35:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure why you only see the problem sometimes but not always in cases 1 and 2, but as long as it\u0027s not reliable it doesn\u0027t really help us that much. The DWC2 suspend/resume is still very new anyway, and it will probably take some time to figure out all the issues in there (even if it looks like it works for now). Either way, keeping the controller on in suspend doesn\u0027t really have much value if it cannot do remote wakeup.\n\nHave you tried just power-gating all controllers in suspend to see if that fixes the EHCI lost power detection? (Maybe the DWC2 breaks from that because it doesn\u0027t call usb_root_hub_lost_power() right now, but then that\u0027s something we should fix there.)",
+      "parentUuid": "043046e8_ab37e9cd",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

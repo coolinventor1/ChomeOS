@@ -16,6 +16,24 @@
       "revId": "0d5173ced32064a006837279c573c56114a25811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_4de76dba",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114251
+      },
+      "writtenOn": "2014-12-08T09:04:06Z",
+      "side": 1,
+      "message": "Yes, I test if rise time and fall time are 1000,  tSU-STA just  is 4.315us",
+      "parentUuid": "6424a2a4_b9163b6d",
+      "revId": "0d5173ced32064a006837279c573c56114a25811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

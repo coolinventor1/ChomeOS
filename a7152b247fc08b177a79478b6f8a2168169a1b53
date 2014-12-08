@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "247aaaaa_14dcf4f1",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-12-08T22:42:21Z",
+      "side": 1,
+      "message": "This should also be tested on pinky and rush_ryu",
+      "revId": "a7152b247fc08b177a79478b6f8a2168169a1b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

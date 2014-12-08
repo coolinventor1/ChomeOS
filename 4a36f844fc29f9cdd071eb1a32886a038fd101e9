@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "840fd623_cb391514",
+        "filename": "drivers/clk/rockchip/clk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T18:18:15Z",
+      "side": 1,
+      "message": "Ah, sounds good.",
+      "parentUuid": "64974203_41dab47f",
+      "revId": "4a36f844fc29f9cdd071eb1a32886a038fd101e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a48dbaf4_23f214ab",
         "filename": "drivers/clk/rockchip/clk.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-08T17:59:56Z",
       "side": 1,
       "message": "what do these do?\n\nIn the gate_ops it\u0027s easy to see, but the rockchip_clk_fractional_divider_ops look like they do exactly the same as the generic ones",
+      "revId": "4a36f844fc29f9cdd071eb1a32886a038fd101e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "840fd623_eb3cd905",
+        "filename": "drivers/clk/rockchip/clk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T18:18:15Z",
+      "side": 1,
+      "message": "They are.  The goal was to actually not pass through to the original ones.  Instead we should keep track of the rate ourselves (also validate and round ourselves).  Then we only apply it once it\u0027s OK to do so.\n\n...because I have that eventual goal, I didn\u0027t remove these.",
+      "parentUuid": "a48dbaf4_23f214ab",
       "revId": "4a36f844fc29f9cdd071eb1a32886a038fd101e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

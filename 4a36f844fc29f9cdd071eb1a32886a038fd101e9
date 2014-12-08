@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64974203_41dab47f",
+        "filename": "drivers/clk/rockchip/clk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-12-08T17:59:56Z",
+      "side": 1,
+      "message": "please keep a consistent prefix with the other clock parts ... in this case rockchip_* instead of rk_*",
+      "revId": "4a36f844fc29f9cdd071eb1a32886a038fd101e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a48dbaf4_23f214ab",
+        "filename": "drivers/clk/rockchip/clk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-12-08T17:59:56Z",
+      "side": 1,
+      "message": "what do these do?\n\nIn the gate_ops it\u0027s easy to see, but the rockchip_clk_fractional_divider_ops look like they do exactly the same as the generic ones",
+      "revId": "4a36f844fc29f9cdd071eb1a32886a038fd101e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

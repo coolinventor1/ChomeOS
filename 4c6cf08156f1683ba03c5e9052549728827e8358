@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "247aaaaa_57f34e48",
+        "filename": "drivers/tty/serial/msm_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1121490
+      },
+      "writtenOn": "2014-12-08T23:33:40Z",
+      "side": 1,
+      "message": "disabling RX here will block us from testing AU+1, as we need console to trigger these tests",
+      "revId": "4c6cf08156f1683ba03c5e9052549728827e8358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

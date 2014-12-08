@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "e45ed22a_eaf5e760",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "It is the other way around, with \"enabled\" (\u003d\u003d\u003d is_attached) implying \"active\" (\u003d\u003d\u003d is_powered).\n\nI agree that your naming is better, though, and comments are useful indeed. Will fix.",
+      "parentUuid": "bf0225b9_7bae9bf7",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0225b9_3ba42318",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e45ed22a_8a1aeb08",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "It does not seem like we need to protect anything under iommus_lock from interrupts. Maybe dropping irqsave from all the locking on this spinlock and keeping it with hw_lock would be better instead?\n\nI agree, though, that rk_iommu_zap_lines() could stay a simple helper function, so locking and status check could be moved up the call stack.",
+      "parentUuid": "ff081ddb_60d1c607",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_a0a75ec7",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -94,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "043046e8_4b0e45dc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "Sounds good, will change it.",
+      "parentUuid": "ff081ddb_a0a75ec7",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0225b9_1e066d44",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -111,6 +165,24 @@
         "endLine": 556,
         "endChar": 37
       },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "043046e8_8b030dab",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "bf0225b9_1e066d44",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e45ed22a_0abcbb5c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "I agree.\n\nOne thing I can see, though, is that we don\u0027t seem to handle clocks in this driver at all. I assume we rely on attached device driver to enable them for us? Is it okay?",
+      "parentUuid": "ffdf3d7d_a2459ee5",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c112d_3a007d25",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -180,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "24a1ca5e_bc03a1aa",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "It makes sure that the state of \"is_powered\" reflects the real state of the power domain. Because, due to the design of genpd, we can\u0027t really assume anything about power state here. The driver needs to explicitly call pm_runtime_get_sync() to make sure that the hardware is actually powered on.\n\nOf course manually power cycling the domain just to figure out its initial state isn\u0027t really the best idea, but I don\u0027t see any reasonable way. Maybe the power domain notification code should call the notifier function at the time of registration to let the user know the initial state?",
+      "parentUuid": "1f7c112d_3a007d25",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_fdde23e3",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -197,6 +305,24 @@
         "endLine": 1155,
         "endChar": 26
       },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_aaaa4f0b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-08T04:10:44Z",
+      "side": 1,
+      "message": "Let me check this. The runtime PM API can be quite inconsistent at the times.",
+      "parentUuid": "ff081ddb_fdde23e3",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

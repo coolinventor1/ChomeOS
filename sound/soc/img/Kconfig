@@ -18,6 +18,14 @@ config SND_IMG_PISTACHIO_FPGA
     help
       Audio support for Imagination Technologies audio hardware
 
+config SND_IMG_SPDIF_IN
+    tristate "Imagination SPDIF Input Device Driver"
+    depends on SND_IMG && CLKDEV_LOOKUP
+    select SND_SOC_GENERIC_DMAENGINE_PCM
+    help
+     Say Y or M if you want to add support for SPDIF input driver for
+     Imagination Technologies SPDIF input device.
+
 config SND_IMG_SPDIF_OUT
     tristate "Imagination SPDIF Output Device Driver"
     depends on SND_IMG && CLKDEV_LOOKUP

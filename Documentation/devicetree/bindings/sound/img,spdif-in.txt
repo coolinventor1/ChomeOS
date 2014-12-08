@@ -1,0 +1,31 @@
+Imagination Technologies SPDIF In Controller
+
+Required properties:
+
+  - compatible : Compatible list, must contain "img,spdif-in".
+
+  - #sound-dai-cells : Must be equal to 0
+
+  - reg : Offset and length of the register set for the device.
+
+  - dmas : Generic dma devicetree binding as described in
+  Documentation/devicetree/bindings/dma/dma.txt.
+
+  - dma-names : One name, must be "rx".
+
+  - clocks : Contains an entry for each entry in clock-names.
+
+  - clock-names : Includes the following entries:
+	"sys"	The system clock
+
+Example:
+
+spdif_in: spdif_in@18100E00 {
+		#sound-dai-cells = <0>;
+		compatible = "img,spdif-in";
+		reg = <0x18100E00 0x100>;
+		dmas = <&mdc 15 0xffffffff 0>;
+		dma-names = "rx";
+		clocks = <&system_clk>;
+		clock-names = "sys";
+	};

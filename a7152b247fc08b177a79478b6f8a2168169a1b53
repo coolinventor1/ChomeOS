@@ -16,6 +16,24 @@
       "revId": "a7152b247fc08b177a79478b6f8a2168169a1b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247aaaaa_344570e3",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2014-12-08T22:52:42Z",
+      "side": 1,
+      "message": "veyron_pinky doesn\u0027t work unfortunately (see pinky paladin). I looked for a working rockchip builder and couldn\u0027t find one.\n\nrush_ryu was an oversight. I\u0027ve added that (and also arm-generic).",
+      "parentUuid": "247aaaaa_14dcf4f1",
+      "revId": "a7152b247fc08b177a79478b6f8a2168169a1b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

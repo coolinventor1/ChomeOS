@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c488eee4_1b141336",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T21:23:59Z",
+      "side": 1,
+      "message": "nit: can you replace with:\n\n if (IS_ERR(gpio) || gpiod_get_value(gpio) \u003d\u003d 0)\n\nI know it\u0027s the same, but the 2nd syntax makes it more obvious that you\u0027re looking for an integer (instead of a bool or an error).",
+      "revId": "9608c63a3e9400f128f9fc39bf12134599bbc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846b56dc_2650e824",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T21:23:59Z",
+      "side": 1,
+      "message": "Can you change to !time_after?  I think you\u0027ll get timeouts otherwise...\n\nUsually there are ~100 jiffies in a second, so 1 jiffy is ~10ms.  This 1ms goes to 1 jiffy.\n\nIf you run your first code right before the jiffy ticks then you\u0027ll timeout immediately.\n\nSee \u003chttps://chromium-review.googlesource.com/#/c/216634/2\u003e",
+      "revId": "9608c63a3e9400f128f9fc39bf12134599bbc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_7b751f6b",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T21:23:59Z",
+      "side": 1,
+      "message": "Probably deserves a comment saying that we handle this using dvsok.",
+      "revId": "9608c63a3e9400f128f9fc39bf12134599bbc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_3b56b7d3",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T21:23:59Z",
+      "side": 1,
+      "message": "nit: \"pdev\" is almost always a struct platform device.  ...just call it \"dev\" here.",
+      "revId": "9608c63a3e9400f128f9fc39bf12134599bbc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846b56dc_668ee015",
+        "filename": "drivers/regulator/rk808-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T21:23:59Z",
+      "side": 1,
+      "message": "Hmm.  I\u0027m a little hesitant here about using devm.  Generally you shouldn\u0027t be using \"struct device\" entries other than your own for devm stuff.  Here you\u0027re using the i2c device which doesn\u0027t really belong to you.\n\nI\u0027d be tempted to just use gpiod_get_index() and manage the GPIOs yourself.\n\n...you\u0027d probably need a .remove function in this driver then, though...",
+      "revId": "9608c63a3e9400f128f9fc39bf12134599bbc7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "845d1634_f60cae60",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-08T18:23:08Z",
+      "side": 1,
+      "message": "I think you are correct - we do not access the iommus_lock protected domain-\u003eiommus list in the irq; that could probably be a mutex instead; and therefore only do the irqsave dance on the hw_lock...  can you do that in another patch after this one?",
+      "parentUuid": "e45ed22a_8a1aeb08",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_a0a75ec7",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -247,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "c488eee4_8ac20f64",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-08T18:23:08Z",
+      "side": 1,
+      "message": "Yes it works (for now).  No it probably isn\u0027t ok :-).\n\nWe do rely on our master device to make sure the iommu register clock is enabled.\n\nNow that you have solved the power problem, we should probably fix clocks too... I guess that means adding clock nodes to dt, and do clock init/prepare in probe, and proper enable/disable in your new power_on / power_off functions.",
+      "parentUuid": "e45ed22a_0abcbb5c",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c112d_3a007d25",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -288,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "846b56dc_3a29dd73",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-08T18:23:08Z",
+      "side": 1,
+      "message": "According to dtor, \"device drivers should be able to assume that their power domain is enabled in probe()\".",
+      "parentUuid": "24a1ca5e_bc03a1aa",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_fdde23e3",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -323,6 +377,24 @@
       "side": 1,
       "message": "Let me check this. The runtime PM API can be quite inconsistent at the times.",
       "parentUuid": "ff081ddb_fdde23e3",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845d1634_d6ad2aa7",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-08T18:23:08Z",
+      "side": 1,
+      "message": "It looks like genpd is called at system resume/suspend ?",
+      "parentUuid": "e45ed22a_aaaa4f0b",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

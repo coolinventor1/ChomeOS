@@ -1334,6 +1334,21 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	vpu_debug_leave();
 }
 
+static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
+{
+	struct vb2_queue *vq = vb->vb2_queue;
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
+	void *buf = vb2_plane_vaddr(vb, 0);
+	size_t size = ctx->dst_fmt.width * ctx->dst_fmt.height * 3 / 2;
+
+#define OUT_FILE "/usr/local/out.nv12"
+
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE
+			&& vb->state == VB2_BUF_STATE_DONE)
+		printk("dump yuv(%s):%d(%d)\n", OUT_FILE,
+				rk3288_vpu_write(OUT_FILE, buf, size), size);
+}
+
 static struct vb2_ops rk3288_vpu_dec_qops = {
 	.queue_setup = rk3288_vpu_queue_setup,
 	.wait_prepare = rk3288_vpu_unlock,
@@ -1343,6 +1358,7 @@ static struct vb2_ops rk3288_vpu_dec_qops = {
 	.start_streaming = rk3288_vpu_start_streaming,
 	.stop_streaming = rk3288_vpu_stop_streaming,
 	.buf_queue = rk3288_vpu_buf_queue,
+	.buf_finish = rk3288_vpu_buf_finish,
 };
 
 struct vb2_ops *get_dec_queue_ops(void)

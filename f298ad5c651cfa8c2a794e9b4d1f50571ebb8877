@@ -19,6 +19,70 @@
     },
     {
       "key": {
+        "uuid": "6424a2a4_1c551d15",
+        "filename": "include/uapi/linux/if.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T02:54:44Z",
+      "side": 1,
+      "message": "Correct. Done.",
+      "parentUuid": "c43aaec4_545b824c",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648022c5_9c534dae",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T02:54:44Z",
+      "side": 1,
+      "message": "rc init at NETDEV_TX_OK",
+      "range": {
+        "startLine": 2548,
+        "startChar": 0,
+        "endLine": 2548,
+        "endChar": 1
+      },
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648022c5_bc5089a1",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T02:54:44Z",
+      "side": 1,
+      "message": "if error, then go to out_kfree_skb",
+      "range": {
+        "startLine": 2603,
+        "startChar": 10,
+        "endLine": 2603,
+        "endChar": 23
+      },
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c43aaec4_b4ce2e6c",
         "filename": "net/core/dev.c",
         "patchSetId": 5
@@ -30,6 +94,41 @@
       "writtenOn": "2014-12-05T22:47:27Z",
       "side": 1,
       "message": "why is NETDEV_TX_OK returned when the mangling fails?",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648022c5_7cb2f18c",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T02:54:44Z",
+      "side": 1,
+      "message": "It looks like NETDEV_TX_OK is returned on error path. This is also done at line 2603. I\u0027m not sure exactly why.\n\nThat said, we should probably replace this line by \"goto out_kfree_skb;\". That would map to the other error cases in that same function. There seems to be a memory leak otherwise.",
+      "parentUuid": "c43aaec4_b4ce2e6c",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6424a2a4_3c50d924",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T02:54:44Z",
+      "side": 1,
+      "message": "here we free the buffer but still return NETDEV_TX_OK",
       "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

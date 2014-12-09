@@ -355,22 +355,13 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, ctx->ref_bufs[REFERANCE_FRAME]);
 	}
 
-	/* TEST */
-	rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, ctx->dst_buf);
-
 	/* set golden reference frame buffer address */
 	rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, ctx->ref_bufs[GOLDEN_FRAME]);
 	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, hw_params->ref_sign_bias[0]);
 
-	/* TEST */
-	rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, ctx->dst_buf);
-
 	/* set alternate reference frame buffer address */
 	rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, ctx->ref_bufs[ALTERNATIVE_FRAME]);
-	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, hw_params->ref_sign_bias[1]);
-
-	/* TEST */
-	rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, ctx->dst_buf);
+	rk_vdpu_regs_write(regs, HWIF_AREF_SIGN_BIAS, hw_params->ref_sign_bias[1]);
 
 	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !hw_params->keyframe);
 	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !hw_params->coeff_skip_mode);

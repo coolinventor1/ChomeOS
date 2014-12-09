@@ -144,7 +144,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 SPS Parameters",
 		.elem_size = sizeof(struct v4l2_ctrl_h264_sps),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	{
@@ -152,7 +152,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 PPS Parameters",
 		.elem_size = sizeof(struct v4l2_ctrl_h264_pps),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	{
@@ -160,14 +160,14 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Scaling Matrix",
 		.elem_size = sizeof(struct v4l2_ctrl_h264_scaling_matrix),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	{
 		.id = V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Slice Parameters",
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.elem_size = sizeof(struct v4l2_ctrl_h264_slice_param),
 		.dims = { RK3288_H264_MAX_SLICES_PER_FRAME, },
 		.can_store = true,
@@ -176,7 +176,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Decode Parameters",
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
 		.can_store = true,
 	},
@@ -185,7 +185,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Hw Params",
 		.elem_size = sizeof(struct vp8d_hw_params),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	{
@@ -193,7 +193,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Probability Table",
 		.elem_size = sizeof(struct vp8d_prob_table),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	{
@@ -201,7 +201,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Reference Queue",
 		.elem_size = sizeof(struct v4l2_refq),
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 	/* TODO */
@@ -210,7 +210,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Ret Params",
 		.elem_size = RK3288_HW_PARAMS_SIZE,
-		.max_stores = VIDEO_MAX_FRAME,
+		.max_stores = INT_MAX,
 		.can_store = true,
 	},
 };
@@ -730,14 +730,14 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
-		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p, sizeof(struct vp8d_hw_params));
+		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p,
+				sizeof(struct vp8d_hw_params));
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
-		if (!ctx->hw.vp8d.prob_table_vir)
-			return -EINVAL;
-
-		memcpy(ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p, sizeof(struct vp8d_prob_table));
+		if (ctx->hw.vp8d.prob_table_vir)
+			memcpy(ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p,
+					sizeof(struct vp8d_prob_table));
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_REFQ:
@@ -1329,11 +1329,13 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	struct v4l2_ctrl_h264_decode_param *decode_param;
 	int i;
 
-	printk("rk3288_vpu_dec_prepare_run\n");
-
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
 	decode_param = ctx->run.h264d.decode_param;
+
+	for (i = 0; i < ctx->dst_bufs_cnt; ++i) {
+		ctx->dst_bufs[i].flags = 0;
+	}
 
 	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
 		struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
@@ -1348,6 +1350,7 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 		for (b = 0; b < ctx->dst_bufs_cnt; ++b) {
 			if (ctx->dst_bufs[b].timestamp == dpb->timestamp) {
 				buf = &ctx->dst_bufs[b];
+				ctx->dst_bufs[b].flags |= V4L2_H264_DPB_ENTRY_FLAG_ACTIVE;
 				break;
 			}
 		}
@@ -1361,6 +1364,7 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 				vb2_dma_contig_plane_dma_addr(buf->b, 0);
 	}
 
+	memset(ctx->ref_bufs, 0, ctx->dst_bufs_cnt * sizeof(ctx->ref_bufs[0]));
 	for (i = 0; i < MAX_REFERENCE_FRAME; i ++) {
 		int j;
 
@@ -1372,7 +1376,12 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 				ctx->ref_bufs[i] = vb2_dma_contig_plane_dma_addr(ctx->dst_bufs[j].b, 0);
 				printk("ref_buf_%d, set 0x%x, timestamp=%d\n", i,
 					ctx->ref_bufs[i], ctx->refq.queue[i]);
+				ctx->dst_bufs[j].flags |= V4L2_VP8_REF_ENTRY_FLAG_ACTIVE;
+				break;
 			}
+		}
+		if (j == ctx->dst_bufs_cnt) {
+			printk("failed to find:%d\n", ctx->refq.queue[i]);
 		}
 	}
 

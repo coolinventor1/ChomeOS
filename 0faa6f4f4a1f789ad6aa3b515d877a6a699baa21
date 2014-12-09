@@ -106,6 +106,24 @@
       "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_fe336912",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2014-12-09T13:46:19Z",
+      "side": 1,
+      "message": "Hi Julius,\n   We can\u0027t power off the EHCI controller right now, because \nnot only the USB(host0, host1, otg) controllers, but also the \nother important modules show the power supply.\n\n   If we want to power off the EHCI controller individually, \nwe have to modify the hardware design.",
+      "parentUuid": "c488eee4_55a6ec1c",
+      "revId": "0faa6f4f4a1f789ad6aa3b515d877a6a699baa21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

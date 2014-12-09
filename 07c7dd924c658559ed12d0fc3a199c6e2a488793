@@ -34,6 +34,24 @@
       "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_edb17051",
+        "filename": "drivers/tty/serial/msm_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-09T00:09:56Z",
+      "side": 0,
+      "message": "Stephen,Are you referring to this upstream commit?\n\ncommit ef8b9ddcb45fa3b1e11acd72be2398001e807d14\nAuthor: Peter Hurley \u003cpeter@hurleysoftware.com\u003e\nDate:   Mon Jun 16 08:10:41 2014 -0400\n\n    serial: Fix IGNBRK handling\n\nI didn\u0027t include it because it touches so many other parts...so I\u0027d rather disable RX_BREAK for now until someone can demonstrate when/where we need it on console.",
+      "parentUuid": "e4d172e3_756a220c",
+      "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

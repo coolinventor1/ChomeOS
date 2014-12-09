@@ -16,6 +16,24 @@
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64ae6267_a6e5c634",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-09T19:59:37Z",
+      "side": 1,
+      "message": "I\u0027ve been wondering about this as well. All the timings we use in coreboot seem to have been generated with that \"default\" bin too, which just seems to assume the worst timings for everything. Surely at least some of the chips we use have better timings? (The Samsung K4B4G1646D-BYK0 we use on Proto2 seems to be a DDR3L-1600 11-11-11, for example, which should make it bin 12.)",
+      "parentUuid": "6424a2a4_3c5699d3",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -631,6 +631,7 @@ struct v4l2_ctrl_h264_slice_param {
 /* If not set, this entry is unused for reference. */
 #define V4L2_H264_DPB_ENTRY_FLAG_ACTIVE		0x0001
 #define V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM	0x0002
+#define V4L2_VP8_REF_ENTRY_FLAG_ACTIVE		0x0004
 
 struct v4l2_h264_dpb_entry {
 	/*

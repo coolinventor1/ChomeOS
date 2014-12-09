@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c4bf0e8b_ace5ab34",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-09T20:01:35Z",
+      "side": 1,
+      "message": "checking for NULL - either in the switch driver itself or in kfree() - assumes that the pointers are initialized with NULL. The ar8216  driver allocates the structure using kzalloc(), so for this driver this holds true, but the switch driver should not rely on this behavior, unless explicitly stated.\n\neither the switch driver needs to initialize portmap and portbuf with NULL when they aren\u0027t used or check for another condition (like dev-\u003eports \u003e 0) before calling kfree()",
+      "parentUuid": "447dde9e_bb1def5b",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e0b6b0_af13597c",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1

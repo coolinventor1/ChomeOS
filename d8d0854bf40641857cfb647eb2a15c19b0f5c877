@@ -16,6 +16,24 @@
       "revId": "d8d0854bf40641857cfb647eb2a15c19b0f5c877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4dbfa04_731eba8e",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-09T01:23:36Z",
+      "side": 0,
+      "message": "The change to powerd is really simple. Plus, it is more inline with what we will upstream, so I\u0027d like to move away from this.",
+      "parentUuid": "5a4f777e_79ee6f4f",
+      "revId": "d8d0854bf40641857cfb647eb2a15c19b0f5c877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

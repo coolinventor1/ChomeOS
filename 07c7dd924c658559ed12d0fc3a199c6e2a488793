@@ -16,6 +16,24 @@
       "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4d172e3_756a220c",
+        "filename": "drivers/tty/serial/msm_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-09T00:05:33Z",
+      "side": 0,
+      "message": "Removing RXBREAK_START seems to work. I\u0027ll update this patch. Can you please send me specific references for the cherry-picks that are missing?",
+      "parentUuid": "040206f8_9e7eb901",
+      "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

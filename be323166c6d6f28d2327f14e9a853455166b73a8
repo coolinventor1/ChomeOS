@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "24a1ca5e_a2d85a03",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45ed22a_eaf5e760",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0225b9_3ba42318",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -60,6 +78,24 @@
         "endLine": 98,
         "endChar": 13
       },
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "043046e8_51b2748c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0225b9_3ba42318",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -125,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "043046e8_31b7e87c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "OK. Let me try to prepare a patch changing this.",
+      "parentUuid": "845d1634_f60cae60",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_a0a75ec7",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -160,6 +214,24 @@
       "side": 1,
       "message": "Sounds good, will change it.",
       "parentUuid": "ff081ddb_a0a75ec7",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_f333a212",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043046e8_4b0e45dc",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -207,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "e45ed22a_d3309e08",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043046e8_8b030dab",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f5eedd0_2f192997",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -218,6 +308,24 @@
       "writtenOn": "2014-12-05T00:44:51Z",
       "side": 1,
       "message": "extra line?",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a1ca5e_c2d566ca",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5eedd0_2f192997",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +391,24 @@
     },
     {
       "key": {
+        "uuid": "24a1ca5e_62e252ac",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Do we know which clocks exactly are needed for IOMMU? All the clocks of video block (like with power domains) or, for example, just one of them in particular?",
+      "parentUuid": "c488eee4_8ac20f64",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c112d_3a007d25",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -342,6 +468,24 @@
     },
     {
       "key": {
+        "uuid": "043046e8_d120a436",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "According to Rafael J. Wysocki and some other upstream guys (I will try to try to find a link to relevant discussion) it\u0027s not and drivers should explicitly get() when they need to access the hardware, even in probe().\n\nI\u0027m not sure if we should stick to our internal assumptions (which sound quiet reasonable and which is the default on machines with reasonable firmware anyway) or try to comply with upstream.",
+      "parentUuid": "846b56dc_3a29dd73",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff081ddb_fdde23e3",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -395,6 +539,24 @@
       "side": 1,
       "message": "It looks like genpd is called at system resume/suspend ?",
       "parentUuid": "e45ed22a_aaaa4f0b",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_73f212fe",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T04:52:39Z",
+      "side": 1,
+      "message": "Yes, it is indeed called.",
+      "parentUuid": "845d1634_d6ad2aa7",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

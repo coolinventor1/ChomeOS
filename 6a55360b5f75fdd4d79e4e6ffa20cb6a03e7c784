@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "e45ed22a_5374aebe",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T05:06:37Z",
+      "side": 1,
+      "message": "Do we have any interest in waiting here for the potential power down to complete?",
+      "parentUuid": "c488eee4_aa91135f",
+      "revId": "6a55360b5f75fdd4d79e4e6ffa20cb6a03e7c784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "846b56dc_3af1ddf4",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
       "writtenOn": "2014-12-08T18:23:52Z",
       "side": 1,
       "message": "Some people like a blank line before return",
+      "revId": "6a55360b5f75fdd4d79e4e6ffa20cb6a03e7c784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45ed22a_d37f7e97",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-09T05:06:37Z",
+      "side": 1,
+      "message": "Some people do, including myself, but I guess that would require some other parts of the driver to be changed as well.\n\nOn the contrary, I believe a blank line between variable declarations and first line of function implementation is actually a kernel coding style requirement (even though it doesn\u0027t seem to be stated in CodingStyle...), so that\u0027s why I changed it.",
+      "parentUuid": "846b56dc_3af1ddf4",
       "revId": "6a55360b5f75fdd4d79e4e6ffa20cb6a03e7c784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

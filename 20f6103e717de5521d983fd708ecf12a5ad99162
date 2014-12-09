@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "447dde9e_bb1def5b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL yourself. kfree() will do it.",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84e0b6b0_af13597c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL. Let kfree() do it.",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a43f7ab4_937e9e01",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -36,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "447dde9e_bbcbaf5b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL.",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "047766c2_9381fc8d",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL.",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041be66b_16029a7b",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -47,6 +115,40 @@
       "writtenOn": "2014-12-05T22:28:13Z",
       "side": 1,
       "message": "nit: see above",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84e0b6b0_2f3f69dc",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL.",
+      "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "447dde9e_7bfd177b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-12-09T00:54:14Z",
+      "side": 1,
+      "message": "Don\u0027t check for NULL.",
       "revId": "20f6103e717de5521d983fd708ecf12a5ad99162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

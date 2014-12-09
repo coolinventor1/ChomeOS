@@ -52,6 +52,24 @@
       "revId": "11cd6f5de10b3ee7529644245d03c5e3df27baa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "040206f8_e184029f",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5571,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2014-12-09T16:27:02Z",
+      "side": 1,
+      "message": "Yes, I see your concern.  Upstream sourcecode probably gets more eyes and system variants tested and covered.  But, the CrOS Integration and Validation teams here at Intel do our best to rigorously test all patches before and after they merge into the codebase, too.\n\nNonetheless, I don\u0027t know much about this area of code/functionality, but I think I could attempt to refactor away the \"mask\" parameter.  Do you have any other recommendation of what you\u0027d rather see?\n\nI\u0027ve also pinged Jesse again to see if he has any input on this patch, too.\n\nThanks.",
+      "parentUuid": "6424a2a4_fceb81b1",
+      "revId": "11cd6f5de10b3ee7529644245d03c5e3df27baa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

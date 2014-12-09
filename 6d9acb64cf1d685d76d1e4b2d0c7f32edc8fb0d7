@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6424a2a4_3c5699d3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-09T06:46:58Z",
+      "side": 1,
+      "message": "We currently just set ddr_speed_bin to 21 in the device tree. Will we ever use any other value? If not, we don\u0027t need elements 0-20 in these arrays.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

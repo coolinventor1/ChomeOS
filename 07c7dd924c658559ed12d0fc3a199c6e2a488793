@@ -52,6 +52,24 @@
       "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648022c5_f92a93e5",
+        "filename": "drivers/tty/serial/msm_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-09T00:10:24Z",
+      "side": 0,
+      "message": "rxbreak start is added to support break detection. See this patch in linux-next 0896d4d4fb162297d7199410bae386a96a2e473b \"tty: serial: msm: Support sysrq on uartDM devices\"",
+      "parentUuid": "e4d172e3_756a220c",
+      "revId": "07c7dd924c658559ed12d0fc3a199c6e2a488793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a4b4dab0_4865ff38",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-09T21:28:07Z",
+      "side": 1,
+      "message": "Using automatic.",
+      "parentUuid": "fa582b71_dac125ba",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6bafdc_fa360505",
         "filename": "drivers/base/power/wakeup.c",
         "patchSetId": 2
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "047766c2_47dabe7f",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-09T21:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa582b71_7a6d7926",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a80bbc4_f9ab7396",
         "filename": "drivers/base/power/wakeup.c",
         "patchSetId": 2
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "I might be a little cautious here. I initially designed this around calling the acpi methods a minimum number of times since calling those functions has some unknown overhead. I can switch to getting the wakeup data once per match, or create a typedef form wakeup_data_t which will just be the platform struct for wakeup data. This way we could use stack memory here instead of kmalloc in the get. We could also get rid of the put with that.",
       "parentUuid": "7a80bbc4_f9ab7396",
+      "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "047766c2_c7fc8ecc",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-09T21:28:07Z",
+      "side": 1,
+      "message": "Added comment explaining why this is done.",
+      "parentUuid": "5a693705_9bde9391",
       "revId": "362bcb6f318eebbb9dcf98e8e2198d5bbe193059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

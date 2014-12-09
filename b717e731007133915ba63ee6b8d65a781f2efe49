@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44ab1e57_881d3705",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-12-09T21:50:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we prevent device wakeup types from being set to invalid? Also, what use would setting the wakeup type to unknown serve?\n\nAlso, this comment doesn\u0027t explain the difference between unknown and invalid, if that was the change request you were intending to address.",
+      "revId": "b717e731007133915ba63ee6b8d65a781f2efe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -471,4 +471,6 @@ static inline char *fmt2str(u32 fmt, char *str)
 	return str;
 }
 
+int rk3288_vpu_write(const char *file, void *buf, size_t size);
+
 #endif /* rk3288_VPU_COMMON_H_ */

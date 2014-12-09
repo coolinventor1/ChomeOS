@@ -17,6 +17,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/fs.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/interrupt.h>
@@ -89,6 +90,33 @@
 
 #define VP8_KEY_FRAME_HDR_SIZE		10
 #define VP8_INTER_FRAME_HDR_SIZE	3
+
+#define DUMP_FILE "/usr/local/vpu.dump"
+
+int rk3288_vpu_write(const char *file, void *buf, size_t size)
+{
+	const char __user *p = (__force const char __user *)buf;
+	struct file *filp = filp_open(file ? file : DUMP_FILE,
+			O_CREAT | O_RDWR | O_APPEND, 0644);
+	mm_segment_t fs;
+	int ret;
+
+	if (IS_ERR(filp)) {
+		printk("open(%s) failed\n", file ? file : DUMP_FILE);
+		return -ENODEV;
+	}
+
+	fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	filp->f_pos = 0;
+	ret = filp->f_op->write(filp, p, size, &filp->f_pos);
+
+	filp_close(filp, NULL);
+	set_fs(fs);
+
+	return ret;
+}
 
 /* FIXME: Do not use bitfields. */
 struct vp8_frame_tag {

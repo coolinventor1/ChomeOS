@@ -730,22 +730,17 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
-		if (!ctrl->store)
-			return -EINVAL;
-
 		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p, sizeof(struct vp8d_hw_params));
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
-		if (!ctrl->store)
+		if (!ctx->hw.vp8d.prob_table_vir)
 			return -EINVAL;
 
 		memcpy(ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p, sizeof(struct vp8d_prob_table));
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_REFQ:
-		if (!ctrl->store)
-			return -EINVAL;
 
 		memcpy(&ctx->refq, ctrl->p_new.p, sizeof(struct v4l2_refq));
 		break;

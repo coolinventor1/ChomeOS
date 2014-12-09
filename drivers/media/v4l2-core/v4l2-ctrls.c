@@ -2980,7 +2980,8 @@ static int try_or_set_cluster(struct v4l2_fh *fh, struct v4l2_ctrl *master,
 	/* Don't set if there is no change */
 	if (ret || !set || !cluster_changed(master))
 		return ret;
-	ret = call_op(master, s_ctrl);
+	if (!store)
+		ret = call_op(master, s_ctrl);
 	if (ret)
 		return ret;
 
@@ -3278,7 +3279,6 @@ int v4l2_ctrl_apply_store(struct v4l2_ctrl_handler *hdl, unsigned store)
 	struct v4l2_ctrl_ref *ref;
 	bool found_store = false;
 	unsigned i;
-
 	if (hdl == NULL || store == 0)
 		return -EINVAL;
 

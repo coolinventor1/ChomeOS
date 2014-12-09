@@ -225,7 +225,7 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	u32 status = readl(vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
-	vpu_debug(1, "vdpu_irq, res=0x%x\n", status);
+	printk("vdpu_irq, res=0x%x\n", status);
 
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 

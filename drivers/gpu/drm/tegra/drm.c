@@ -16,6 +16,8 @@
 #include "drm.h"
 #include "gem.h"
 
+#define CONFIG_DRM_TEGRA_STAGING
+
 #define DRIVER_NAME "tegra"
 #define DRIVER_DESC "NVIDIA Tegra graphics"
 #define DRIVER_DATE "20120330"

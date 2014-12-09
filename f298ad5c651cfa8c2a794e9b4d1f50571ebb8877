@@ -132,6 +132,24 @@
       "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cf0a49_b5a72243",
+        "filename": "net/core/dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-09T17:43:10Z",
+      "side": 1,
+      "message": "Is it \"ok\" because packets can get dropped for _any_ reason? My ancient understanding was higher level protocol is expected to resend.",
+      "parentUuid": "6424a2a4_3c50d924",
+      "revId": "f298ad5c651cfa8c2a794e9b4d1f50571ebb8877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

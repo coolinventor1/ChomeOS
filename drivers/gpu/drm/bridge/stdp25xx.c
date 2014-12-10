@@ -197,6 +197,12 @@ static int stdp25xx_probe(struct i2c_client *client,
 	stdp->bridge.of_node = dev->of_node;
 	stdp->bridge.funcs = &stdp25xx_bridge_funcs;
 
+	if (regulator_enable(stdp->avdd12))
+		DRM_ERROR("Failed to enable avdd12\n");
+	if (regulator_enable(stdp->avdd33))
+		DRM_ERROR("Failed to enable avdd33\n");
+	gpiod_set_value(stdp->reset_gpio, 0);
+
 	return drm_bridge_add(&stdp->bridge);
 
 err:

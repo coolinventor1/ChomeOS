@@ -2,6 +2,363 @@
   "comments": [
     {
       "key": {
+        "uuid": "842516f1_db791333",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange to have macros like this.  Usually if you have a macro for a read-modify-write sequence it\u0027s something like regmap_update_bits().",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_c0559e4c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "nit: comment style",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_604692a2",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "nit: inconsistent spacing",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_a03fbaf8",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "nit: extra spaces before \"#define\"",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_3badcf2b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "hex constants should use lower-case letters",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_6323fccc",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This is pretty ugly.  Is this how a loop-based udelay() must be implemented?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_7bfd8712",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Unnecessary do-while",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_5b9363e9",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Use u64 rather than uint64_t",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_1b1f2bd2",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Don\u0027t use \"register\" unless is really, absolutely 100% necessary (not sure why it would be).",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_437438bf",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "I\u0027m a bit skeptical of the barrier usage throughout this file, but I suppose it doesn\u0027t hurt....",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4205adf_fcefb18b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "comment style",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_038a3040",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Ideally, I think you\u0027d place the secondary CPUs in WFE and then use SEV to wake them up once the DDR frequency change is done.  I suppose this is fine though.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4205adf_1c0e05db",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "nit: newline between declarations and code.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8ea5a_d8169d40",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "newline here",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ab1e57_2eda0b7f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "... and here",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8ea5a_f83a79b7",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "There should be a space following the /* and one before the */.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ab1e57_4e40a765",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "No need for parenthesis around #defines like this.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ab1e57_8e2d3faf",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This is really ugly.  First, there should be spaces around binary operators and second, there\u0027s way too much going on here.  Unfortunately, there\u0027s a lot of macros like this here, so it may not be feasible to go through and clean them all up...",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8ea5a_7899a90a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Use u8/u16/u32 rather than uint*_t.  Also, does it make sense for the table entry to be a struct rather than an array?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45d4e61_59f1a3f3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Maybe make a macro that does all the shifting and oring, so you end up with a table like:\n\nstatic const u8 ddr3_cl_cwl[][7] \u003d {\n        DDR3_TIMING(5, 5, 5, ...),\n        DDR3_TIMING(6, 6, 6, ...),\n        ...\n};",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8ea5a_78b2098d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Same comment as the above table.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6424a2a4_3c5699d3",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -31,6 +388,567 @@
       "side": 1,
       "message": "I\u0027ve been wondering about this as well. All the timings we use in coreboot seem to have been generated with that \"default\" bin too, which just seems to assume the worst timings for everything. Surely at least some of the chips we use have better timings? (The Samsung K4B4G1646D-BYK0 we use on Proto2 seems to be a DDR3L-1600 11-11-11, for example, which should make it bin 12.)",
       "parentUuid": "6424a2a4_3c5699d3",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_20e2caaa",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP()?  I\u0027m seeing this type of thing a lot here...",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_3b030f04",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Why are the tlb flush and isb necessary?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_6023f2cc",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Can\u0027t you scale the current loops_per_jiffy value?  This is really not pretty...",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_3bcb0fb5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This disables preemption I hope?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4205adf_dc890d4d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Instead of all these ktime_get() calls, could you just use jiffies?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_c0b75ec6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "You may want to cpu_relax() here while you\u0027re spinning.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_b006fe8c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "switch() statement?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_da880182",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Maybe pull the container_of(...) into a macro?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_10354a7b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This definitely isn\u0027t right.  parent_rate should be correct upon entry.  If you\u0027re hitting recursive recalc_rate/set_rate issues, you may want to take a look at the Tegra driver which has to deal with a similar issue:\n\nhttps://patchwork.ozlabs.org/patch/412009/",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4205adf_b1dba2a8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be necessary.  \"rate\" has already been rounded by the clock core.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_b0db9ea8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Derek and I discussed this and ideally there would be a single DDR clock that takes the place of DPLL and this clock, much like how the ARMCLK is handled.  It\u0027s likely that this is something upstream would want, but given that ddrfreq is rather urgent, it\u0027s probably fine to skip that for now.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_9bd84fad",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Are you ever going to refer to this clock in the DT?  If so, you should register a clock provider as well.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45d4e61_7c6f351a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_7aa1f502",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This bit is hard to read, maybe split into multiple statements?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_1b1f1fd2",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_3b2ae36b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "The above declarations could be condensed.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_ba3d4db3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "It would be nice if these shifts and masks were defined, but given the size of this driver, that may be excessive.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_7b0d7b2c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Not sure that\u0027s true... this appears to only be called from probe() and resume().",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_fbba2bde",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Since \u0026_binary_arch ... is used multiple times it might be worth it to put it into a less verbosely-named local variable.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_38f3094a",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "nit: Multi-line comment style is:\n\n/*\n * \u003ccomment text\u003e\n */\n\nThis is also incorrect in a bunch of other places in this file.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_d77e1c02",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Put this above with the other clock acquisitions?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_d75f3c69",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "not needed",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_fbceab6c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "There\u0027s only one set of timings right?  Why does it need to be in a child node?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_3b94a3d3",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "It seems like it would be impossible for this to fail.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45d4e61_fc8b457b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Unnecessary parenthesis.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_dbe5a734",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This should be dev_dbg() (or not here at all)",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_d8364d21",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "If remove() does nothing it can be omitted.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_978e648d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "The suspend/resume fields of struct platform_driver are deprecated.  Set the pm field in .driver instead.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45d4e61_9c7fa998",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "No need for .owner anymore.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8457d640_57a68c1c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Not needed.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_fb49772d",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this is used anywhere?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_20c1eac1",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "This struct definition (and any others above which are not used outside the dmc driver) should go in the dmc driver itself.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_1b7a8b5c",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T19:07:22Z",
+      "side": 1,
+      "message": "Please avoid typedefs.",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -409,6 +409,24 @@
     },
     {
       "key": {
+        "uuid": "c45d4e61_1cb2798b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T00:29:40Z",
+      "side": 1,
+      "message": "That is a question for rockchip as they configure the device tree node for each iommu device.\n\nMy guess is that the IOMMU uses both a \u0027register access\u0027 clock (AHB?) and a \u0027memory access\u0027 clock (AXI?).\n\nThe driver needs the register access clock to access registers (is_powered) \u003d\u003e enable in rk_iommu_power_on().\n\nThe iommu itself probably needs some memory access (AXI?) clock to actually do iommu lookups (is_attached \u0026\u0026 is_powered), which we could enable in rk_iommu_startup() if provided.",
+      "parentUuid": "24a1ca5e_62e252ac",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c112d_3a007d25",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 5
@@ -480,6 +498,24 @@
       "side": 1,
       "message": "According to Rafael J. Wysocki and some other upstream guys (I will try to try to find a link to relevant discussion) it\u0027s not and drivers should explicitly get() when they need to access the hardware, even in probe().\n\nI\u0027m not sure if we should stick to our internal assumptions (which sound quiet reasonable and which is the default on machines with reasonable firmware anyway) or try to comply with upstream.",
       "parentUuid": "846b56dc_3a29dd73",
+      "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_9b84cf9e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T00:29:40Z",
+      "side": 1,
+      "message": "Let\u0027s send upstream and see what they say.",
+      "parentUuid": "043046e8_d120a436",
       "revId": "be323166c6d6f28d2327f14e9a853455166b73a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

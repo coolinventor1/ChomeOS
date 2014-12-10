@@ -34,6 +34,24 @@
       "revId": "b717e731007133915ba63ee6b8d65a781f2efe49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b9ced9_79d0078d",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-10T21:37:41Z",
+      "side": 1,
+      "message": "Also, the sysfs function does not allow invalid to be set as the state.",
+      "parentUuid": "c4b9ced9_f97ed701",
+      "revId": "b717e731007133915ba63ee6b8d65a781f2efe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

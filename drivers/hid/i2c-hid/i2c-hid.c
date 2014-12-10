@@ -358,6 +358,15 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 	int ret, ret_size;
 	int size = le16_to_cpu(ihid->hdesc.wMaxInputLength);
 
+#if 1
+	if (size > ihid->bufsize) {
+		dev_err(&ihid->client->dev,
+				"doing a recv of %d with bufsize of %d\n", size,
+				ihid->bufsize);
+		dump_stack();
+	}
+#endif
+
 	ret = i2c_master_recv(ihid->client, ihid->inbuf, size);
 	if (ret != size) {
 		if (ret < 0)
@@ -675,6 +684,10 @@ static int i2c_hid_start(struct hid_device *hid)
 	int ret;
 	unsigned int bufsize = HID_MIN_BUFFER_SIZE;
 
+#if 1
+	pr_info("hid_start called bufsize %u\n", ihid->bufsize);
+#endif
+
 	i2c_hid_find_max_report(hid, HID_INPUT_REPORT, &bufsize);
 	i2c_hid_find_max_report(hid, HID_OUTPUT_REPORT, &bufsize);
 	i2c_hid_find_max_report(hid, HID_FEATURE_REPORT, &bufsize);
@@ -691,6 +704,9 @@ static int i2c_hid_start(struct hid_device *hid)
 	if (!(hid->quirks & HID_QUIRK_NO_INIT_REPORTS))
 		i2c_hid_init_reports(hid);
 
+#if 1
+	pr_info("hid_start finished bufsize %u\n", ihid->bufsize);
+#endif
 	return 0;
 }
 
@@ -846,6 +862,11 @@ static int i2c_hid_fetch_hid_descriptor(struct i2c_hid *ihid)
 	}
 
 	i2c_hid_dbg(ihid, "HID Descriptor: %*ph\n", dsize, ihid->hdesc_buffer);
+#if 1
+	dev_info(&client->dev, "HID Descriptor: %*ph\n", dsize, ihid->hdesc_buffer);
+	dev_info(&client->dev, "HID wMaxInputLength %d\n",
+			le16_to_cpu(hdesc->wMaxInputLength));
+#endif
 
 	return 0;
 }

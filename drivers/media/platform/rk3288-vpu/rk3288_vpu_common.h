@@ -214,22 +214,24 @@ struct rk3288_vpu_run_ops {
  * 4K page is far enough.
  */
 struct vp8d_prob_table {
-	u32 prob_mb_skip_false;
-	u32 prob_intra;
-	u32 prob_ref_last;
-	u32 prob_ref_golden;
-	u32 prob_segment[3];
-	u8 reserved1;
+	u8 prob_mb_skip_false;
+	u8 prob_intra;
+	u8 prob_ref_last;
+	u8 prob_ref_golden;
+	u8 prob_segment[3];
+	u8 packed0;
 
 	u8 prob_luma_16x16_pred_mode[4];
 	u8 prob_chroma_pred_mode[3];
-	u8 reserved2;
+	u8 packed1;
 
 	/* mv prob */
 	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
+	u8 packed2[2];
 
 	/* coeff probs */
 	u8 prob_coeffs[4][8][3][11];
+	u8 packed3[96];
 };
 
 struct vp8d_hw_params {

@@ -62,7 +62,8 @@ speeds of the memory controller. They are always located as subnodes of the emc
 controller node.
 
 Properties:
-- compatible : Should contain "nvidia,tegra12-emc-table".
+- compatible : Should contain "nvidia,tegra12-emc-table" or
+  "nvidia,tegra12-emc-table-derated".
 - clock-frequency : the clock frequency for the EMC at which this
   table should be used (in KHz).
 - nvidia,revision : The revision of emc table

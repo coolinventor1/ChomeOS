@@ -1328,7 +1328,8 @@ int mmc_regulator_set_ocr(struct mmc_host *mmc,
 EXPORT_SYMBOL_GPL(mmc_regulator_set_ocr);
 
 static int mmc_regulator_set_voltage_if_supported(struct regulator *regulator,
-						  int min_uV, int max_uV)
+						  int min_uV, int ideal_uV,
+						  int max_uV)
 {
 	/*
 	 * Check if supported first to avoid errors since we may try several
@@ -1337,75 +1338,42 @@ static int mmc_regulator_set_voltage_if_supported(struct regulator *regulator,
 	if (!regulator_is_supported_voltage(regulator, min_uV, max_uV))
 		return -EINVAL;
 
-	return regulator_set_voltage(regulator, min_uV, max_uV);
+	return regulator_set_ideal_voltage(regulator, min_uV, ideal_uV, max_uV);
 }
 
 /**
  * mmc_regulator_set_vqmmc - Set VQMMC as per the ios
  *
- * This will try to set VQMMC to the signal voltage requested in the ios
- * structure.  It matches the signature for start_signal_voltage_switch() so
- * could possibly be used to implement that for controllers that don't need any
- * other fancy stuff.
+ * For 3.3V signaling, we try to match vqmmc to vmmc as closely as possible.
+ * That will match the behavior of old boards where vqmmc and vmmc were supplied
+ * by the same supply.
+ *
+ * For 1.2V and 1.8V signaling we'll try to get as close as possible to the
+ * requested voltage.  This is definitely a good idea for UHS where there's a
+ * separate regulator on the card that's trying to make 1.8V and it's best if
+ * we match.  It's also probably a good idea for other devices so we're not
+ * quite so close to the edge of specs.
  */
 int mmc_regulator_set_vqmmc(struct mmc_host *mmc, struct mmc_ios *ios)
 {
-	int vmmc_mV = regulator_get_voltage(mmc->supply.vmmc);
-	int vqmmc_mV;
-	int i, count;
-
 	/* If no vqmmc supply then we can't change the voltage */
 	if (IS_ERR(mmc->supply.vqmmc))
 		return -EINVAL;
 
-	/*
-	 * For lower voltages we'll just use standard ranges and regulator
-	 * framework will pick the lowest one. Machine constraints can force
-	 * these to be higher easily if there's some type of board compatibility
-	 * issue.
-	 */
-	if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_120) {
+	switch (ios->signal_voltage) {
+	case MMC_SIGNAL_VOLTAGE_120:
 		return mmc_regulator_set_voltage_if_supported(
-			mmc->supply.vqmmc, 1100000, 1300000);
-	} else if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
+			mmc->supply.vqmmc, 1100000, 1200000, 1300000);
+	case MMC_SIGNAL_VOLTAGE_180:
 		return mmc_regulator_set_voltage_if_supported(
-			mmc->supply.vqmmc, 1700000, 1950000);
-	}
-
-	/*
-	 * Here we're at 3.3V signaling which means that vmmc and vqmmc really
-	 * ought to be the same.  In fact, there are reports that some old
-	 * cards don't behave well if they are different.  Let's try hard to
-	 * make vqmmc and vmmc the same.
-	 */
-
-	count = regulator_count_voltages(mmc->supply.vqmmc);
-
-	/*
-	 * If count failed give one last shot at setting to exactly vmmc.
-	 * Possibly someone has a continuous regulator that can't count.
-	 */
-	if (count <= 0)
+			mmc->supply.vqmmc, 1700000, 1800000, 1950000);
+	case MMC_SIGNAL_VOLTAGE_330:
 		return mmc_regulator_set_voltage_if_supported(
-			mmc->supply.vqmmc, vmmc_mV, vmmc_mV);
-
-	/*
-	 * Walk through find the highest voltage <= vmmc; we want vqmmc and
-	 * vmmc to match exactly if possible for best compatibility.
-	 */
-	vqmmc_mV = 0;
-	for (i = 0; i < count; i++) {
-		int mV = regulator_list_voltage(mmc->supply.vmmc, i);
-
-		if (mV > vqmmc_mV && mV <= vmmc_mV)
-			vqmmc_mV = mV;
-	}
-
-	if (vqmmc_mV == 0)
+			mmc->supply.vqmmc, 2700000,
+			regulator_get_voltage(mmc->supply.vmmc), 3600000);
+	default:
 		return -EINVAL;
-
-	return mmc_regulator_set_voltage_if_supported(
-		mmc->supply.vqmmc, vqmmc_mV, vqmmc_mV);
+	}
 }
 EXPORT_SYMBOL_GPL(mmc_regulator_set_vqmmc);
 

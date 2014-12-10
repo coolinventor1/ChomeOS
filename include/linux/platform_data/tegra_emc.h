@@ -23,6 +23,13 @@
 
 #define TEGRA_EMC_NUM_REGS 46
 
+enum {
+	TEGRA_DRAM_OVER_TEMP_NONE = 0,
+	TEGRA_DRAM_OVER_TEMP_REFRESH_X2,
+	TEGRA_DRAM_OVER_TEMP_REFRESH_X4,
+	TEGRA_DRAM_OVER_TEMP_THROTTLE, /* 4x Refresh + derating. */
+};
+
 struct tegra_emc_table {
 	unsigned long rate;
 	u32 regs[TEGRA_EMC_NUM_REGS];
@@ -47,6 +54,8 @@ void tegra124_emc_timing_invalidate(void);
 bool tegra124_emc_is_ready(void);
 unsigned long tegra124_predict_emc_rate(int millivolts);
 const struct emc_clk_ops *tegra124_emc_get_ops(void);
+int tegra124_emc_get_dram_temp(void);
+int tegra124_emc_set_over_temp_state(unsigned long state);
 #else
 static inline void tegra124_emc_timing_invalidate(void) { return; };
 static inline bool tegra124_emc_is_ready(void) { return true; };
@@ -54,6 +63,9 @@ static inline unsigned long tegra124_predict_emc_rate(int millivolts)
 { return -ENODEV; }
 static inline const struct emc_clk_ops *tegra124_emc_get_ops(void)
 { return NULL; }
+static inline int tegra124_emc_get_dram_temp(void) {return -ENODEV; };
+static inline int tegra124_emc_set_over_temp_state(unsigned long state)
+{ return -ENODEV; }
 #endif
 
 static __maybe_unused unsigned int

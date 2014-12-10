@@ -41,6 +41,7 @@
 #define EMC_CLK_SOURCE_SHIFT			29
 #define EMC_CLK_SOURCE_MASK			(0x7 << EMC_CLK_SOURCE_SHIFT)
 #define EMC_CLK_LOW_JITTER_ENABLE		(0x1 << 31)
+#define EMC_CLK_FORCE_CC_TRIGGER		(0x1 << 27)
 #define EMC_CLK_MC_SAME_FREQ			(0x1 << 16)
 
 #define TEGRA_EMC_TABLE_MAX_SIZE		16
@@ -355,6 +356,7 @@ static ktime_t clkchange_time;
 static int tegra_emc_table_size;
 static int clkchange_delay = 100;
 static int last_round_idx;
+static int last_rate_idx;
 static u32 tegra_dram_dev_num;
 static u32 tegra_dram_type = -1;
 static u32 tegra_ram_code;
@@ -365,8 +367,11 @@ static void __iomem *tegra_clk_base;
 static unsigned long emc_backup_rate;
 static unsigned long emc_max_rate;
 static unsigned long emc_boot_rate;
+static unsigned long dram_over_temp_state = TEGRA_DRAM_OVER_TEMP_NONE;
 static struct emc_stats tegra_emc_stats;
 static struct emc_table *tegra_emc_table;
+static struct emc_table *tegra_emc_table_normal;
+static struct emc_table *tegra_emc_table_derated;
 static struct emc_table *emc_timing;
 static struct emc_table start_timing;
 static struct clk *emc_clk;
@@ -1054,6 +1059,7 @@ static int tegra124_emc_set_rate(unsigned long rate)
 	emc_set_clock(&tegra_emc_table[i], last_timing, clk_setting);
 	clkchange_time = ktime_get();
 	emc_timing = &tegra_emc_table[i];
+	last_rate_idx = i;
 	spin_unlock_irqrestore(&emc_access_lock, flags);
 
 	emc_last_stats_update(i);
@@ -1206,36 +1212,38 @@ static struct device_node *tegra124_emc_find_table(struct device_node *np)
 	return np;
 }
 
-static void tegra124_parse_dt_data(struct platform_device *pdev)
+static struct emc_table *tegra124_parse_emc_tables(struct platform_device *pdev,
+						const char *compat, int *count)
 {
 	struct device_node *iter;
 	struct device_node *tablenode = NULL;
 	int i;
 	u32 prop;
+	struct emc_table *tegra_emc_table;
 	int ret;
 
 	tablenode = tegra124_emc_find_table(pdev->dev.of_node);
 	if (IS_ERR(tablenode))
-		return;
-
-	ret = of_property_read_u32(tablenode, "max-clock-frequency", &prop);
-	if (!ret)
-		emc_max_rate = prop * 1000;
+		return ERR_PTR(-ENODEV);
 
 	i = 0;
 	for_each_child_of_node(tablenode, iter)
-		if (of_device_is_compatible(iter, "nvidia,tegra12-emc-table"))
+		if (of_device_is_compatible(iter, compat))
 			i++;
+
 	if (!i)
-		return;
+		return ERR_PTR(-ENODATA);
 
 	tegra_emc_table = devm_kzalloc(&pdev->dev,
 		sizeof(struct emc_table) * i, GFP_KERNEL);
 	if (!tegra_emc_table)
-		return;
+		return ERR_PTR(-ENOMEM);
 
 	i = 0;
 	for_each_child_of_node(tablenode, iter) {
+		if (!of_device_is_compatible(iter, compat))
+			continue;
+
 		ret = of_property_read_u32(iter, "nvidia,revision",
 			&tegra_emc_table[i].rev);
 		if (ret)
@@ -1351,7 +1359,37 @@ static void tegra124_parse_dt_data(struct platform_device *pdev)
 		tegra_emc_table[i].rate = prop * 1000;
 		i++;
 	}
-	tegra_emc_table_size = i;
+
+	*count = i;
+	return tegra_emc_table;
+}
+
+static void tegra124_parse_dt_data(struct platform_device *pdev)
+{
+	struct device_node *tablenode = NULL;
+	u32 prop;
+	int ret;
+
+	tablenode = tegra124_emc_find_table(pdev->dev.of_node);
+	if (IS_ERR(tablenode))
+		return;
+	ret = of_property_read_u32(tablenode, "max-clock-frequency", &prop);
+	if (!ret)
+		emc_max_rate = prop * 1000;
+
+	tegra_emc_table_normal = tegra124_parse_emc_tables(pdev,
+		"nvidia,tegra12-emc-table", &ret);
+	if (!IS_ERR(tegra_emc_table_normal))
+		tegra_emc_table_size = ret;
+
+	if (tegra_dram_type == DRAM_TYPE_LPDDR2) {
+		tegra_emc_table_derated = tegra124_parse_emc_tables(pdev,
+			"nvidia,tegra12-emc-table-derated", &ret);
+		if (ret != tegra_emc_table_size && tegra_emc_table_derated) {
+			devm_kfree(&pdev->dev, tegra_emc_table_derated);
+			tegra_emc_table_derated = NULL;
+		}
+	}
 }
 
 static int tegra124_init_emc_data(struct platform_device *pdev)
@@ -1406,6 +1444,7 @@ static int tegra124_init_emc_data(struct platform_device *pdev)
 			tegra_emc_table_size);
 		return -EINVAL;
 	}
+	tegra_emc_table = tegra_emc_table_normal;
 
 	old_rate = clk_get_rate(emc_clk);
 
@@ -1555,6 +1594,142 @@ static const struct dev_pm_ops tegra124_emc_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(tegra124_emc_suspend, tegra124_emc_resume)
 };
 
+static inline void set_over_temp_timing(
+	const struct emc_table *next_timing, unsigned long state)
+{
+#define REFRESH_X2      1
+#define REFRESH_X4      2
+#define REFRESH_SPEEDUP(val, speedup)					\
+		(val = ((val) & 0xFFFF0000) | (((val) & 0xFFFF) >> (speedup)))
+
+	u32 ref = next_timing->burst_regs[EMC_REFRESH_INDEX];
+	u32 pre_ref = next_timing->burst_regs[EMC_PRE_REFRESH_REQ_CNT_INDEX];
+	u32 dsr_cntrl = next_timing->burst_regs[EMC_DYN_SELF_REF_CONTROL_INDEX];
+
+	switch (state) {
+	case TEGRA_DRAM_OVER_TEMP_NONE:
+		break;
+	case TEGRA_DRAM_OVER_TEMP_REFRESH_X2:
+		REFRESH_SPEEDUP(ref, REFRESH_X2);
+		REFRESH_SPEEDUP(pre_ref, REFRESH_X2);
+		REFRESH_SPEEDUP(dsr_cntrl, REFRESH_X2);
+		break;
+	case TEGRA_DRAM_OVER_TEMP_REFRESH_X4:
+	case TEGRA_DRAM_OVER_TEMP_THROTTLE:
+		REFRESH_SPEEDUP(ref, REFRESH_X4);
+		REFRESH_SPEEDUP(pre_ref, REFRESH_X4);
+		REFRESH_SPEEDUP(dsr_cntrl, REFRESH_X4);
+		break;
+	default:
+	WARN(1, "%s: Failed to set dram over temp state %lu\n",
+		__func__, state);
+	return;
+	}
+
+	emc_writel(ref, burst_reg_addr[EMC_REFRESH_INDEX]);
+	emc_writel(pre_ref, burst_reg_addr[EMC_PRE_REFRESH_REQ_CNT_INDEX]);
+	emc_writel(dsr_cntrl, burst_reg_addr[EMC_DYN_SELF_REF_CONTROL_INDEX]);
+}
+
+static int emc_read_mrr(int dev, int addr)
+{
+	int ret;
+	u32 val, emc_cfg;
+
+	if (tegra_dram_type != DRAM_TYPE_LPDDR2)
+		return -ENODEV;
+
+	ret = wait_for_update(EMC_STATUS, EMC_STATUS_MRR_DIVLD, false);
+	if (ret)
+		return ret;
+
+	emc_cfg = emc_readl(EMC_CFG);
+	if (emc_cfg & EMC_CFG_DRAM_ACPD) {
+		emc_writel(emc_cfg & ~EMC_CFG_DRAM_ACPD, EMC_CFG);
+		emc_timing_update();
+	}
+
+	val = dev ? DRAM_DEV_SEL_1 : DRAM_DEV_SEL_0;
+	val |= (addr << EMC_MRR_MA_SHIFT) & EMC_MRR_MA_MASK;
+	emc_writel(val, EMC_MRR);
+
+	ret = wait_for_update(EMC_STATUS, EMC_STATUS_MRR_DIVLD, true);
+	if (emc_cfg & EMC_CFG_DRAM_ACPD) {
+		emc_writel(emc_cfg, EMC_CFG);
+		emc_timing_update();
+	}
+	if (ret)
+		return ret;
+
+	val = emc_readl(EMC_MRR) & EMC_MRR_DATA_MASK;
+	return val;
+}
+
+int tegra124_emc_get_dram_temp(void)
+{
+	int mr4 = 0;
+	unsigned long flags;
+
+	spin_lock_irqsave(&emc_access_lock, flags);
+	mr4 = emc_read_mrr(0, 4);
+	spin_unlock_irqrestore(&emc_access_lock, flags);
+
+	if (IS_ERR_VALUE(mr4))
+		return mr4;
+
+	mr4 = (mr4 & LPDDR2_MR4_TEMP_MASK) >> LPDDR2_MR4_TEMP_SHIFT;
+	return mr4;
+}
+
+static struct emc_table *emc_get_table(
+	unsigned long over_temp_state)
+{
+	if ((over_temp_state == TEGRA_DRAM_OVER_TEMP_THROTTLE) &&
+	    (tegra_emc_table_derated != NULL))
+		return tegra_emc_table_derated;
+	else
+		return tegra_emc_table_normal;
+}
+
+int tegra124_emc_set_over_temp_state(unsigned long state)
+{
+	unsigned long flags;
+	struct emc_table *current_table;
+	struct emc_table *new_table;
+
+	if (tegra_dram_type != DRAM_TYPE_LPDDR2 || !emc_timing)
+		return -ENODEV;
+
+	if (state > TEGRA_DRAM_OVER_TEMP_THROTTLE)
+		return -EINVAL;
+
+	if (state == dram_over_temp_state)
+		return 0;
+
+	spin_lock_irqsave(&emc_access_lock, flags);
+
+	current_table = emc_get_table(dram_over_temp_state);
+	new_table = emc_get_table(state);
+	dram_over_temp_state = state;
+
+	if (current_table != new_table) {
+		emc_set_clock(&new_table[last_rate_idx], emc_timing,
+			new_table[last_rate_idx].src_sel_reg |
+			EMC_CLK_FORCE_CC_TRIGGER);
+		emc_timing = &new_table[last_rate_idx];
+		tegra_emc_table = new_table;
+	} else {
+		set_over_temp_timing(emc_timing, state);
+		emc_timing_update();
+		if (state != TEGRA_DRAM_OVER_TEMP_NONE)
+			emc_writel(EMC_REF_FORCE_CMD, EMC_REF);
+	}
+
+	spin_unlock_irqrestore(&emc_access_lock, flags);
+
+	return 0;
+}
+
 static struct of_device_id tegra124_emc_of_match[] = {
 	{ .compatible = "nvidia,tegra124-emc", },
 	{ },
@@ -1612,6 +1787,26 @@ static const struct file_operations emc_stats_fops = {
 	.release	= single_release,
 };
 
+static int dram_temp_get(void *data, u64 *val)
+{
+	*val = tegra124_emc_get_dram_temp();
+	return 0;
+}
+DEFINE_SIMPLE_ATTRIBUTE(dram_temp_fops, dram_temp_get, NULL,
+	"%lld\n");
+
+static int over_temp_state_get(void *data, u64 *val)
+{
+	*val = dram_over_temp_state;
+	return 0;
+}
+static int over_temp_state_set(void *data, u64 val)
+{
+	return tegra124_emc_set_over_temp_state(val);
+}
+DEFINE_SIMPLE_ATTRIBUTE(over_temp_state_fops, over_temp_state_get,
+			over_temp_state_set, "%llu\n");
+
 static int __init tegra_emc_debug_init(void)
 {
 	struct dentry *emc_debugfs_root;
@@ -1630,6 +1825,15 @@ static int __init tegra_emc_debug_init(void)
 	if (!debugfs_create_u32("clkchange_delay", S_IRUGO | S_IWUSR,
 		emc_debugfs_root, (u32 *)&clkchange_delay))
 		goto err_out;
+
+	if (tegra_dram_type == DRAM_TYPE_LPDDR2) {
+		if (!debugfs_create_file("dram_temp", S_IRUGO,
+			emc_debugfs_root, NULL, &dram_temp_fops))
+			goto err_out;
+		if (!debugfs_create_file("over_temp_state", S_IRUGO | S_IWUSR,
+			emc_debugfs_root, NULL, &over_temp_state_fops))
+			goto err_out;
+	}
 
 	return 0;
 

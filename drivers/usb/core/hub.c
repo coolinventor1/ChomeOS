@@ -2805,6 +2805,19 @@ static int check_port_resume_type(struct usb_device *udev,
 	if (status || port_is_suspended(hub, portstatus) ||
 			!port_is_power_on(hub, portstatus) ||
 			!(portstatus & USB_PORT_STAT_CONNECTION)) {
+		if (!status && !port_is_suspended(hub, portstatus) &&
+		    port_is_power_on(hub, portstatus) &&
+		    !(portstatus & USB_PORT_STAT_CONNECTION)) {
+			if (udev->persist_enabled) {
+				udev->reset_resume = 1;
+				usb_clear_port_feature(hub->hdev, port1,
+						USB_PORT_FEAT_C_CONNECTION);
+				usb_clear_port_feature(hub->hdev, port1,
+						 USB_PORT_FEAT_C_ENABLE);
+				return status;
+			}
+		}
+
 		if (status >= 0)
 			status = -ENODEV;
 	}

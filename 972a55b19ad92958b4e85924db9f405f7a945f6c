@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8457d640_ba238d41",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T00:22:10Z",
+      "side": 1,
+      "message": "This will run on all rk platforms, but I\u0027m guessing it only applies to rk3288?  If so, you should check rk3288_io_init() that you\u0027re running on a compatible platform.",
+      "revId": "972a55b19ad92958b4e85924db9f405f7a945f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_7b13bb02",
+        "filename": "include/soc/rockchip/memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T00:22:10Z",
+      "side": 1,
+      "message": "This name is a bit generic.  Maybe RK3288_SRAM_END?",
+      "revId": "972a55b19ad92958b4e85924db9f405f7a945f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

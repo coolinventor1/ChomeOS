@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "a4205adf_d1b736f4",
+        "filename": "drivers/misc/axd/axd_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-10T17:29:28Z",
+      "side": 1,
+      "message": "IIRC of_clk_get() is for situations where you have a device_node but no device.  {devm_,}clk_get() is for when a normal device driver needs a clock.  In the DT case it more or less wraps of_clk_get().",
+      "parentUuid": "e4fdf273_5212344e",
+      "revId": "a2d777666c84c907f2bda3307a13982821659c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8ea5a_4a5f37c2",
         "filename": "drivers/misc/axd/axd_module.c",
         "patchSetId": 1

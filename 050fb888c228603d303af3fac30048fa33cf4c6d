@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c45d4e61_9cb7a9c7",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-12-10T00:07:16Z",
+      "side": 1,
+      "message": "What voltage will this eventually get to for the \"1.8V\"? Will it just pick the lowest of that range and pick 1.7V? If so I don\u0027t think that\u0027s good.",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1372,
+        "endChar": 40
+      },
+      "revId": "050fb888c228603d303af3fac30048fa33cf4c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4521a4f_fb918b5e",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-12-10T00:07:16Z",
+      "side": 1,
+      "message": "Extra newline?",
+      "revId": "050fb888c228603d303af3fac30048fa33cf4c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

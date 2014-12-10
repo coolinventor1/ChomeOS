@@ -354,7 +354,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	/* fill dpb buffer address */
 	for (i = 0; i < 16; i++) {
 		uint32_t phy_addr = 0;
-		if (PIC_IS_EXIST(&pics[i], PIC_FRAME)) {
+		if (0 && PIC_IS_EXIST(&pics[i], PIC_FRAME)) {
 			phy_addr = ctx->run.h264d.dpb_buf[i];
 		} else {
 			phy_addr = ctx->dst_buf;

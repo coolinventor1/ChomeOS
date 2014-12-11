@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c49c6e86_04e89839",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "Why is this global if (not static) if you have an accessor function for it?",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4870e28_12561225",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "Can this be static? Is it needed outside of this file?",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49c6e86_c4e19055",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "Nitpicking: why do we specify exact bitness for return values here? I\u0027d expect either bool (true/false) or int (0/negative) here, not u32.",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4870e28_d2babade",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "Why is this marked inline? Can we let compiler figure out what should be inlined?",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64766214_8c4f4b33",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "Nit: could use some spaces around operations (*,/).",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49c6e86_049778b1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-11T17:42:50Z",
+      "side": 1,
+      "message": "You do not need empty remove stubs... But I do not think this driver can actually be removed, can it? If not you should disable unbinding (set suppress_bind_attrs \u003d true) in driver structure, change module_platform_driver() to explicit module_init and omit module_exit.",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

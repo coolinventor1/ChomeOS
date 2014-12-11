@@ -706,6 +706,27 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 
 	vpu_debug(4, "ctrl id %d\n", ctrl->id);
 
+	/* intercept s_ext_ctrl here, and check if we need to report err */
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_H264_SPS:
+	case V4L2_CID_MPEG_VIDEO_H264_PPS:
+	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
+	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
+	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
+	case V4L2_CID_PRIVATE_RK3288_VP8D_REFQ:
+		if (ctrl->store)
+			/*
+			 * TODO:do some check here,
+			 * maybe we need to report err to userspace
+			 */
+			return 0;
+		break;
+	default:
+		break;
+	}
+
 	switch (ctrl->id) {
 	case V4L2_CID_MPEG_MFC51_VIDEO_DECODER_H264_DISPLAY_DELAY:
 	case V4L2_CID_MPEG_MFC51_VIDEO_DECODER_H264_DISPLAY_DELAY_ENABLE:
@@ -730,30 +751,17 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 		ctx->run.h264d.decode_param = ctrl->p_cur.p;
 		break;
-
 	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
-		if (!ctrl->store)
-			return -EINVAL;
-
 		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p,
 				sizeof(struct vp8d_hw_params));
 		break;
-
 	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
-		if (!ctrl->store)
-			return -EINVAL;
-
 		memcpy(&ctx->hw.vp8d.prob_tbl, ctrl->p_new.p,
-					sizeof(struct vp8d_prob_table));
+				sizeof(struct vp8d_prob_table));
 		break;
-
 	case V4L2_CID_PRIVATE_RK3288_VP8D_REFQ:
-		if (!ctrl->store)
-			return -EINVAL;
-
 		memcpy(&ctx->refq, ctrl->p_new.p, sizeof(struct v4l2_refq));
 		break;
-
 	default:
 		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
 			 ctrl->id, ctrl->val);

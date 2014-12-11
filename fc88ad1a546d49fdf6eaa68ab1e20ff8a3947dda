@@ -34,6 +34,29 @@
       "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4138eda_6c6ab3d1",
+        "filename": "sound/soc/codecs/dw-hdmi-codec.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T22:43:59Z",
+      "side": 1,
+      "message": "Checkpatch does not like these mixed-case defines.  Can you just make the ALL_CAPS.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

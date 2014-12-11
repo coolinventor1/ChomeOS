@@ -14,7 +14,6 @@
  * GNU General Public License for more details.
  */
 
-#include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -41,7 +40,6 @@
 struct rockchip_usb_phy {
 	struct regmap	*reg_base;
 	unsigned int	reg_offset;
-	struct clk	*clk;
 	struct phy	*phy;
 };
 
@@ -67,10 +65,6 @@ static int rockchip_usb_phy_power_off(struct phy *_phy)
 	if (ret)
 		return ret;
 
-	clk_disable_unprepare(phy->clk);
-	if (ret)
-		return ret;
-
 	return 0;
 }
 
@@ -78,10 +72,6 @@ static int rockchip_usb_phy_power_on(struct phy *_phy)
 {
 	struct rockchip_usb_phy *phy = phy_get_drvdata(_phy);
 	int ret = 0;
-
-	ret = clk_prepare_enable(phy->clk);
-	if (ret)
-		return ret;
 
 	/* Power up usb phy analog blocks by set siddq 0 */
 	ret = rockchip_usb_phy_power(phy, 0);
@@ -153,12 +143,6 @@ static int rockchip_usb_phy_probe(struct platform_device *pdev)
 		rk_phy = &priv->phys[phy_id];
 		rk_phy->reg_offset = ROCKCHIP_RK3288_UOC(phy_id);
 		rk_phy->reg_base = grf;
-
-		rk_phy->clk = of_clk_get(child, 0);
-		if (IS_ERR(rk_phy->clk)) {
-			dev_warn(dev, "failed to get clock\n");
-			rk_phy->clk = NULL;
-		}
 
 		rk_phy->phy = devm_phy_create(dev, child, &ops, NULL);
 		if (IS_ERR(rk_phy->phy)) {

@@ -16,6 +16,24 @@
       "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d9026f_37f07a6d",
+        "filename": "sound/soc/codecs/dw-hdmi-codec.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:09:58Z",
+      "side": 1,
+      "message": "Can the hdmi audio share the hdmi hotplug irq?\n\nOr can the hdmi side call an hdmi-audio hotplug function?",
+      "parentUuid": "64d9026f_31388abe",
+      "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

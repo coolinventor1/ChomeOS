@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64abc29e_6131900a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T00:40:57Z",
+      "side": 1,
+      "message": "Can you include a link to the \"FROMLIST\" patch?\nSomething like:\n\n(am from https://patchwork.kernel.org/patch/5313971/)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "94bbe1a6e4e4c9d93fac3660379585b8e5980fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

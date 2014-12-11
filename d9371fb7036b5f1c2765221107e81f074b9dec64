@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d6be40_b0291627",
+        "filename": "Documentation/devicetree/bindings/vendor-prefixes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-11T18:49:12Z",
+      "side": 1,
+      "message": "unrelated change. bad merge conflict resolution?",
+      "revId": "d9371fb7036b5f1c2765221107e81f074b9dec64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

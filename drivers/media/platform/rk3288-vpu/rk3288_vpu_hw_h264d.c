@@ -371,6 +371,10 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		ctx->hw.h264d.priv_tbl_buf_dma);
 
 	compare_regs(regs, dec_param->verify_regs.in_regs, REG_NUM_9190_DEC);
+	if(ctx->src_size[0] <= 0){
+		printk("error, stream len is 0\n");
+		return 0;
+	}
 	/* Start the hardware. */
 	rk3288_vpu_decode(ctx->dev, regs);
 }

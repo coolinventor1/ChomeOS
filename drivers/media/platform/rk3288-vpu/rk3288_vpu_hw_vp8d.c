@@ -100,7 +100,6 @@ static void rk3288_vp8_reg_init(struct rk_vdpu_regs *regs,
 {
 	memset(regs->regs_base, 0, regs->regs_size * 4);
 
-	rk_vdpu_regs_write(regs, HWIF_DEC_AXI_RD_ID, 0);
 	rk_vdpu_regs_write(regs, HWIF_DEC_TIMEOUT_E, 1);
 	rk_vdpu_regs_write(regs, HWIF_DEC_STRSWAP32_E, 1);
 	rk_vdpu_regs_write(regs, HWIF_DEC_STRENDIAN_E, 1);
@@ -111,15 +110,7 @@ static void rk3288_vp8_reg_init(struct rk_vdpu_regs *regs,
 	rk_vdpu_regs_write(regs, HWIF_DEC_IN_ENDIAN, 1);
 	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_ENDIAN, 1);
 
-	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_TILED_E, 0);
 	rk_vdpu_regs_write(regs, HWIF_DEC_MAX_BURST, 16);
-	rk_vdpu_regs_write(regs, HWIF_DEC_SCMD_DIS, 0);
-	rk_vdpu_regs_write(regs, HWIF_DEC_ADV_PRE_DIS, 0);
-	rk_vdpu_regs_write(regs, HWIF_DEC_LATENCY, 0);
-	rk_vdpu_regs_write(regs, HWIF_DEC_DATA_DISC_E, 0);
-
-	rk_vdpu_regs_write(regs, HWIF_DEC_IRQ, 0);
-	rk_vdpu_regs_write(regs, HWIF_DEC_AXI_WR_ID, 0);
 
 	/* fix decode mode for vp8 */
 	rk_vdpu_regs_write(regs, HWIF_DEC_MODE, 10);
@@ -399,7 +390,7 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 		extra_bytes_packed += 7;
 
 	/* set control partition info */
-	rk_vdpu_regs_write(regs, HWIF_VP6HWPART1_BASE,
+	rk_vdpu_regs_write(regs, HWIF_BITPL_CTRL_BASE,
 				hw_params->control_partition_offset + stream_buf_addr);
 	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT,
 				hw_params->control_partition_start_bits);
@@ -445,8 +436,9 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	regs->regs_log  = 0;
 
 	/* reset segment_map buffer */
-	if (hw_params->keyframe && ctx->hw.vp8d.segment_map_vir)
+	if (hw_params->keyframe && ctx->hw.vp8d.segment_map_vir) {
 		memset(ctx->hw.vp8d.segment_map_vir, 0, ctx->hw.vp8d.segment_map_size);
+	}
 
 	rk3288_vp8d_prob_update(ctx);
 
@@ -467,14 +459,14 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	/* set output frame buffer address */
 	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_BASE, ctx->dst_buf);
 
-	vpu_debug(2, "dst=0x%x, ref=0x%x, golden=0x%x, alt=0x%x\n",
+	vpu_debug(4, "dst=0x%x, ref=0x%x, golden=0x%x, alt=0x%x\n",
 		ctx->dst_buf, ctx->ref_bufs[REFERANCE_FRAME],
 		ctx->ref_bufs[GOLDEN_FRAME], ctx->ref_bufs[ALTERNATIVE_FRAME]);
 
 	/* set reference frame address */
 	if (hw_params->keyframe) {
-		u32 uv_base = ctx->dst_buf + ((mb_width * mb_height) << 8);
-		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, uv_base);
+		//u32 uv_base = ctx->dst_buf + ((mb_width * mb_height) << 8);
+		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, ctx->dst_buf);
 	} else {
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, ctx->ref_bufs[REFERANCE_FRAME]);
 	}
@@ -489,8 +481,8 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 
 	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !hw_params->keyframe);
 	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !hw_params->coeff_skip_mode);
-	vpu_debug(2, "keyframe=%d, coeff_skip_mode=%d\n", !hw_params->keyframe,
-		!hw_params->coeff_skip_mode);
+	vpu_debug(4, "keyframe=%d, coeff_skip_mode=%d\n", hw_params->keyframe,
+		hw_params->coeff_skip_mode);
 
 	/* config loop filters */
 	rk3288_vp8d_cfg_lf(regs, ctx);

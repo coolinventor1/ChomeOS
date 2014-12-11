@@ -475,6 +475,8 @@ static int vidioc_reqbufs(struct file *file, void *priv,
 		goto out;
 	}
 
+	vpu_debug(1, "vidioc_reqbufs count %d\n", reqbufs->count);
+
 	switch (reqbufs->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		vpu_debug(3, "memory type %d\n", reqbufs->memory);
@@ -788,6 +790,11 @@ static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_MIN_BUFFERS_FOR_CAPTURE:
+		if (ctx->vpu_src_fmt->codec_mode == RK_VPU_CODEC_H264D) {
+			*ctrl->p_cur.p_s32 = 16;
+			*ctrl->p_new.p_s32 = 16;
+		}
+		vpu_debug(1, "min buffer for capture %d\n", *ctrl->p_new.p_s32);
 		break;
 
 	case V4L2_CID_SHARPNESS:

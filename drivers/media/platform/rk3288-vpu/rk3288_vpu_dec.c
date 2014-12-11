@@ -432,8 +432,14 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			pix_fmt_mp->plane_fmt[i].sizeimage =
 				pix_fmt_mp->plane_fmt[i].bytesperline
 				* mb_height * MB_DIM;
-			if (i != 0)
+			if (i != 0) {
 				pix_fmt_mp->plane_fmt[i].sizeimage /= 2;
+			} else {
+				if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264)
+					pix_fmt_mp->plane_fmt[i].sizeimage +=
+					mb_width * mb_height *
+					MB_DIM * MB_DIM / 2;
+			}
 		}
 
 		memcpy(&ctx->dst_fmt, pix_fmt_mp, sizeof(ctx->dst_fmt));
@@ -1362,14 +1368,17 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	switch (ctx->vpu_src_fmt->codec_mode) {
 	case RK_VPU_CODEC_H264D : {
 		decode_param = ctx->run.h264d.decode_param;
-
-		for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
-			struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
-			struct rk3288_vpu_buf *buf;
-			int buf_index = dpb[i].buf_index;
-			ctx->run.h264d.dpb_buf[i] =
-				vb2_dma_contig_plane_dma_addr(
-				ctx->dst_bufs[buf_index].b, 0);
+		vpu_debug(1, "decode_param %p\n", decode_param);
+		if (decode_param) {
+			for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
+				struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
+				struct rk3288_vpu_buf *buf;
+				int buf_index = dpb->buf_index;
+				vpu_debug(3, "ref_buffer [%02d] index %d\n", i, buf_index);
+				ctx->run.h264d.dpb_buf[i] =
+					vb2_dma_contig_plane_dma_addr(
+					ctx->dst_bufs[buf_index].b, 0);
+			}
 		}
 	} break;
 	case RK_VPU_CODEC_VP8D : {

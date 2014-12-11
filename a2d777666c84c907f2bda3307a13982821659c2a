@@ -335,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "e497b25c_02752a6b",
+        "filename": "drivers/misc/axd/axd_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1116289
+      },
+      "writtenOn": "2014-12-11T12:03:30Z",
+      "side": 1,
+      "message": "OK. I see there are some public disucssions about the usage of of_clk_get() and devm_clk_get() and I\u0027m not the only one who\u0027s confused.\n\nI changed it to devm_clk_get() and added calls to clk_prepare_enable() and clk_disable_unprepare() as well which I think are necessary in this case.",
+      "parentUuid": "a4205adf_d1b736f4",
+      "revId": "a2d777666c84c907f2bda3307a13982821659c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8ea5a_4a5f37c2",
         "filename": "drivers/misc/axd/axd_module.c",
         "patchSetId": 1

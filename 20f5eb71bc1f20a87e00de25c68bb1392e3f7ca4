@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04cbe695_3617566c",
+        "filename": "Documentation/devicetree/bindings/sound/qcom,max98357a-codec.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-11T02:24:25Z",
+      "side": 1,
+      "message": "in addition to Mark\u0027s comments upstream, can this be renamed to sdmode-gpio?",
+      "revId": "20f5eb71bc1f20a87e00de25c68bb1392e3f7ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

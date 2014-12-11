@@ -160,7 +160,7 @@ static int rockchip_usb_phy_probe(struct platform_device *pdev)
 			rk_phy->clk = NULL;
 		}
 
-		rk_phy->phy = devm_phy_create(dev, NULL, &ops);
+		rk_phy->phy = devm_phy_create(dev, child, &ops, NULL);
 		if (IS_ERR(rk_phy->phy)) {
 			dev_err(dev, "failed to create PHY %d\n", phy_id);
 			return PTR_ERR(rk_phy->phy);

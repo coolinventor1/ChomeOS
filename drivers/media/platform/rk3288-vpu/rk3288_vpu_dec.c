@@ -1322,15 +1322,15 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
 {
 	struct vb2_queue *vq = vb->vb2_queue;
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
 	void *buf = vb2_plane_vaddr(vb, 0);
-	size_t size = vb2_plane_size(vb, 0);
-/*
+	size_t size = ctx->dst_fmt.width * ctx->dst_fmt.height * 3 / 2;
+
 #define OUT_FILE "/usr/local/out-nv12.vp8"
 
 	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
 		printk("dump yuv(%s):%d(%d)\n", OUT_FILE,
 				rk3288_vpu_write(OUT_FILE, buf, size), size);
-*/
 }
 
 static struct vb2_ops rk3288_vpu_dec_qops = {
@@ -1372,8 +1372,7 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 		if (decode_param) {
 			for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
 				struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
-				struct rk3288_vpu_buf *buf;
-				int buf_index = dpb->buf_index;
+				uint32_t buf_index = dpb->buf_index;
 				vpu_debug(3, "ref_buffer [%02d] index %d\n", i, buf_index);
 				ctx->run.h264d.dpb_buf[i] =
 					vb2_dma_contig_plane_dma_addr(

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4ba1aec_18892584",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-12-11T09:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba1aec_d8eccd4f",
+      "revId": "8f02d3bab5cf2678037af0f23ed095eb6dfe5998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4ba1aec_b8e11956",
         "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a4ba1aec_588f9d8a",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-12-11T09:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba1aec_b8e11956",
+      "revId": "8f02d3bab5cf2678037af0f23ed095eb6dfe5998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24b54af8_fff1bbf8",
         "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-12-11T09:30:10Z",
       "side": 1,
       "message": "add \"regulator-suspend-mem-disabled\"",
+      "revId": "8f02d3bab5cf2678037af0f23ed095eb6dfe5998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ba1aec_388ce993",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-12-11T09:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b54af8_fff1bbf8",
       "revId": "8f02d3bab5cf2678037af0f23ed095eb6dfe5998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

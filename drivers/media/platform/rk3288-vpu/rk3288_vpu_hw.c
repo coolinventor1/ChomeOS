@@ -230,7 +230,8 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
-	vpu_debug(0, "vdpu_irq, res=0x%x\n", status);
+	//vpu_debug(0, "vdpu_irq, res=0x%x\n", status);
+	printk("vdpu_irq, res=0x%x\n", status);
 
 	/* dump decode regs */
 	for (i = 0; i < REG_NUM_9190_DEC; i++) {

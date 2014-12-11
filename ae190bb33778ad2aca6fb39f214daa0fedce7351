@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d6be40_53c2fc42",
+        "filename": "drivers/clk_test/clk_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "no trailing spaces, please.",
+      "range": {
+        "startLine": 49,
+        "startChar": 73,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d9026f_54b2e468",
+        "filename": "drivers/clk_test/clk_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "no extra indent whitespace",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d6be40_73ecd8ca",
+        "filename": "drivers/clk_test/clk_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "why do you need an empty shutdown?",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d9026f_14bc5c38",
+        "filename": "drivers/clk_test/clk_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "return platform_driver_register(\u0026clock_test_driver);",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 52
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4eaaeee_fa4bfda9",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "Please give this constant a name.",
+      "range": {
+        "startLine": 200,
+        "startChar": 18,
+        "endLine": 200,
+        "endChar": 22
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d6be40_b387e0f3",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "u8 val;\n\n val \u003d (hdmi-\u003edev_type \u003d\u003d RK3288_HDMI) ? 0x10 : 0x00\n\n hdmi_modb(hdmi, val, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 62
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d9026f_f4f2f043",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "This looks horrible.  There has to be a better way tell hdmi audio which hdmi to use.  Dylan, how is this done elsewhere?",
+      "range": {
+        "startLine": 1160,
+        "startChar": 0,
+        "endLine": 1174,
+        "endChar": 1
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4eaaeee_5ad9e9ae",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "bool enable\n\nOr, separate into two functions:\n\n hdmi_audio_enable()\n hdmi_audio_disable()",
+      "range": {
+        "startLine": 1227,
+        "startChar": 26,
+        "endLine": 1227,
+        "endChar": 55
+      },
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4eaaeee_2535e6c4",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-11T20:08:45Z",
+      "side": 1,
+      "message": "add a blank line above this",
+      "revId": "ae190bb33778ad2aca6fb39f214daa0fedce7351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

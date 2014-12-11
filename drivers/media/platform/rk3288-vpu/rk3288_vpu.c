@@ -90,6 +90,9 @@ static void rk3288_vpu_deq_dst_run(struct rk3288_vpu_ctx *ctx)
 			}
 		}
 		WARN_ON(!found);
+		if (!found) {
+			printk("rk3288_vpu_deq_dst_run can not found dst buf\n");
+		}
 	} break;
 	case RK_VPU_CODEC_VP8D : {
 		list_for_each_entry(dst, &ctx->dst_queue, list) {
@@ -108,7 +111,7 @@ static void rk3288_vpu_deq_dst_run(struct rk3288_vpu_ctx *ctx)
 	} break;
 	}
 
-	printk("choose buf:%d, total:%d\n", dst->b->v4l2_buf.index,
+	vpu_debug(3, "choose buf:%d, total:%d\n", dst->b->v4l2_buf.index,
 			ctx->dst_queue_cnt);
 
 	list_del(&dst->list);

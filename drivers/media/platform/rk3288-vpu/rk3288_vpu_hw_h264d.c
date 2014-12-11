@@ -226,7 +226,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		frame_num_len--;
 		RK3288_REGS_WRITE(regs, HWIF_FRAMENUM_LEN,
 			frame_num_len);
-		printk("reg%02d bit %02d HWIF_FRAMENUM_LEN %d\n",
+		vpu_debug(7, "reg%02d bit %02d HWIF_FRAMENUM_LEN %d\n",
 			HWIF_FRAMENUM_LEN_BASE,HWIF_FRAMENUM_LEN_LSB,frame_num_len);
 	}
 	RK3288_REGS_WRITE(regs, HWIF_PIC_MB_WIDTH,
@@ -320,7 +320,8 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		(mb_adaptive_frame_field_flag|| field_pic_flag));
 	RK3288_REGS_WRITE(regs, HWIF_PIC_FIELDMODE_E,
 		field_pic_flag);
-	printk("reg%02d bit %02d HWIF_PIC_FIELDMODE_E %d\n",HWIF_PIC_FIELDMODE_E_BASE,HWIF_PIC_FIELDMODE_E_LSB,field_pic_flag);
+	vpu_debug(7, "reg%02d bit %02d HWIF_PIC_FIELDMODE_E %d\n",
+		HWIF_PIC_FIELDMODE_E_BASE,HWIF_PIC_FIELDMODE_E_LSB,field_pic_flag);
 
 	RK3288_REGS_WRITE(regs, HWIF_PIC_TOPFIELD_E,
 		!bottom_field_flag);
@@ -337,7 +338,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_START_CODE_E,
 		slice->dec_have_start_code_flag);/*jmj*/
 
-    RK3288_REGS_WRITE(regs, HWIF_CH_8PIX_ILEAV_E, 0);
+	RK3288_REGS_WRITE(regs, HWIF_CH_8PIX_ILEAV_E, 0);
 	RK3288_REGS_WRITE(regs, HWIF_STRM_START_BIT,
 		slice->slice_data_offset);
 	RK3288_REGS_WRITE(regs, HWIF_RLC_VLC_BASE,

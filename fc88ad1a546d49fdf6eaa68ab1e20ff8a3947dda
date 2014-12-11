@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d9026f_31388abe",
+        "filename": "sound/soc/codecs/dw-hdmi-codec.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-11T18:22:09Z",
+      "side": 1,
+      "message": "is there any way to make this event driven?  Polling every 500ms might have a noticeable effect of power when nothing else is going on.",
+      "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

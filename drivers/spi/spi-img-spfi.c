@@ -384,6 +384,8 @@ static int img_spfi_start_dma(struct spi_master *master,
 		txdesc->callback_param = spfi;
 	}
 
+	spfi_start(spfi);
+
 	if (xfer->rx_buf) {
 		spfi->rx_dma_busy = true;
 		dmaengine_submit(rxdesc);
@@ -395,8 +397,6 @@ static int img_spfi_start_dma(struct spi_master *master,
 		dmaengine_submit(txdesc);
 		dma_async_issue_pending(spfi->tx_ch);
 	}
-
-	spfi_start(spfi);
 
 	return 1;
 

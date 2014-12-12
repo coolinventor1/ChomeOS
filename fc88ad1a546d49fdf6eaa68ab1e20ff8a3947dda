@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c4eaaeee_20995456",
+        "filename": "sound/soc/codecs/dw-hdmi-codec.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-12T19:30:07Z",
+      "side": 1,
+      "message": "I think it\u0027s worth posting this series as an RFC upstream and asking for some advice on the best way to communicate hotplug from HDMI -\u003e ALSA and audio format from ALSA -\u003e HDMI.",
+      "parentUuid": "64d9026f_37f07a6d",
+      "revId": "fc88ad1a546d49fdf6eaa68ab1e20ff8a3947dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4138eda_6c6ab3d1",
         "filename": "sound/soc/codecs/dw-hdmi-codec.c",
         "patchSetId": 19

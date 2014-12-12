@@ -16,6 +16,8 @@
 
 #include <asm/arch_timer.h>
 
+#include <asm/arch_timer.h>
+
 /*
  * Arch timer freq is present in dts.  We could get it from there but
  * really nobody is going to put anything but 24MHz here.  If they do then

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41c12fd_1d2ed7a9",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T18:10:43Z",
+      "side": 1,
+      "message": "nit: sort down with other things that have no address?",
+      "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c12fd_bd3ecbdc",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T18:10:43Z",
+      "side": 1,
+      "message": "I\u0027d be curious why force individual boards to enable?  All rk3288 CPUs will support PVTM right?  ...and if the driver is compiled in then we should use it.\n\n...otherwise it\u0027s sorta like asking each board to enable each of the 4 CPUs for SMP, right?",
+      "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

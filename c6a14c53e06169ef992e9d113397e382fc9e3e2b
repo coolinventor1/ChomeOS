@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41c12fd_da5e25c5",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T17:43:38Z",
+      "side": 1,
+      "message": "Seems like an unrelated change?  I would have preferred this in another CL, but no need to spin.",
+      "revId": "c6a14c53e06169ef992e9d113397e382fc9e3e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

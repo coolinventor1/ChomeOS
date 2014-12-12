@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "247f0a23_4fa11131",
+        "filename": "Documentation/devicetree/bindings/sound/img,pistachio-fpga.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "Binding docs should go in their own patch.",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_3fec07ca",
+        "filename": "arch/mips/boot/dts/pistachio_fpga.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "DT changes should go in their own patch.",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_fff1ffa6",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "splitconfig changes should go in their own patch",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_7fcfaf69",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "maybe: \"SND_SOC_PISTACHIO_FPGA_CODEC\" or \"SND_SOC_PISTACHIO_CODEC\" (if we end up using the same driver for the actual hardware)?  Right now it looks too much like the machine-level Kconfig option (SND_SOC_IMG_PISTACHIO_FPGA).",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_ff0c5f32",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "nit: sort #includes in alphabetical order, with a newline separating the group of linux/ includes from the group of sound/ includes.",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_3f17e73d",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "maybe \"pistachio-fpga-codec\"?",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_1f14a335",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "How will this driver change for the actual hardware?  Are there DACs, ADCs, clocks, etc. that need to be configured?",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46a5265_d0f114f9",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "nit: no need for owner",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247f0a23_cf2f412a",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "nit: no need for a newline here",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46a5265_ad73e904",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "Perhaps this file should go in the next patch in this series?  It isn\u0027t really related to the codec driver.",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_3f0d275b",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T19:40:19Z",
+      "side": 1,
+      "message": "This should have a depends-on MACH_PISTACHIO so it isn\u0027t selectable for other, completely-unrelated, platforms.",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

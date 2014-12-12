@@ -1366,6 +1366,10 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
 
+	for (i = 0; i < ctx->dst_bufs_cnt; ++i) {
+		ctx->dst_bufs[i].flags = 0;
+	}
+
 	switch (ctx->vpu_src_fmt->codec_mode) {
 	case RK_VPU_CODEC_H264D : {
 		decode_param = ctx->run.h264d.decode_param;

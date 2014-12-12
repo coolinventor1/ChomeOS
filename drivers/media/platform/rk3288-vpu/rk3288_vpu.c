@@ -168,7 +168,11 @@ static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 		/* Context already active. */
 		return false;
 
-	if (ctx->dst_queue_cnt > 0 && ctx->src_queue_cnt > 0
+	/*
+	 * HACK: keep 4 dst bufs for now(for reference bufs,
+	 * remove this when userspace is ok)
+	 */
+	if (ctx->dst_queue_cnt > 4 && ctx->src_queue_cnt > 0
 	    && test_bit(VPU_CTX_STREAMING, &ctx->state)) {
 		bool try_run;
 

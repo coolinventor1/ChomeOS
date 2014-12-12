@@ -82,6 +82,7 @@ static void rk3288_vpu_deq_dst_run(struct rk3288_vpu_ctx *ctx)
 	case RK_VPU_CODEC_H264D : {
 		u32 found = 0;
 		u32 buf_index = ctx->run.h264d.decode_param->num_slices;
+		vpu_debug(3, "rec_buffer      index %d\n", buf_index);
 		list_for_each_entry(dst, &ctx->dst_queue, list) {
 			if (dst->b->v4l2_buf.index == buf_index) {
 				found = 1;

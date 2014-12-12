@@ -718,6 +718,24 @@
     },
     {
       "key": {
+        "uuid": "44a87ea2_46bfc82f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T08:34:42Z",
+      "side": 1,
+      "message": "ddr_speed_bin can be configured in DT inside.update ddr_speed_bin value in ddr3_get_parameter().",
+      "parentUuid": "64ae6267_a6e5c634",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_20e2caaa",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -1223,6 +1241,24 @@
     },
     {
       "key": {
+        "uuid": "e433327d_4270f274",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T08:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d640_ba3d4db3",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4521a4f_7b0d7b2c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -1252,6 +1288,24 @@
       "side": 1,
       "message": "Can someone from Rockchip comment on this?",
       "parentUuid": "a4521a4f_7b0d7b2c",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e433327d_229cce45",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T08:34:42Z",
+      "side": 1,
+      "message": "This comment is wrong.No need to call local_flush_tlb_all().",
+      "parentUuid": "44ff9eb8_eb5e85c4",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1669,6 +1723,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Please avoid typedefs.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a87ea2_a0d9d48b",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T08:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842516f1_1b7a8b5c",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

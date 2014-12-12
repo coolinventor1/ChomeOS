@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04f926d6_439fc63c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T04:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49c6e86_04e89839",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4870e28_12561225",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 21
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-11T17:42:50Z",
       "side": 1,
       "message": "Can this be static? Is it needed outside of this file?",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f926d6_63a2c280",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T04:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4870e28_12561225",
       "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04f926d6_0399ce55",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T04:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49c6e86_c4e19055",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4870e28_d2babade",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 21
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "04f926d6_c3797669",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T04:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4870e28_d2babade",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64766214_8c4f4b33",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 21
@@ -81,6 +153,24 @@
       "writtenOn": "2014-12-11T17:42:50Z",
       "side": 1,
       "message": "Nit: could use some spaces around operations (*,/).",
+      "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24fc6ac4_67b1ac03",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T04:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64766214_8c4f4b33",
       "revId": "8087247c46361ef5dc3b2f7567942668ec94e827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

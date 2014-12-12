@@ -916,6 +916,7 @@
 
 &usb_host0_ehci {
 	status = "okay";
+	reset-resume;
 };
 
 &usb_host1 {

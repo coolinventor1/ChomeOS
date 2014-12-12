@@ -121,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "e4adf2fd_12dcac76",
+        "filename": "sound/soc/codecs/pistachio_fpga.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T20:22:32Z",
+      "side": 1,
+      "message": "There are separate codec drivers for the BuB. These are under development. This simple codec driver is just meant for fpga usage.",
+      "parentUuid": "84eef632_1f14a335",
+      "revId": "cc01ae6a1b5f382d6431e0e3fce42f1ddea40307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46a5265_d0f114f9",
         "filename": "sound/soc/codecs/pistachio_fpga.c",
         "patchSetId": 2

@@ -437,8 +437,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			} else {
 				if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264)
 					pix_fmt_mp->plane_fmt[i].sizeimage +=
-					mb_width * mb_height *
-					MB_DIM * MB_DIM / 2;
+					mb_width * mb_height * 64;
 			}
 		}
 

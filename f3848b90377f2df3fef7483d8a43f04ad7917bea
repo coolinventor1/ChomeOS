@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41c12fd_9a8d0dc7",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T17:45:35Z",
+      "side": 1,
+      "message": "I think vcc33_lcd was more correct.  That matches the name of the output in my schematic.",
+      "revId": "f3848b90377f2df3fef7483d8a43f04ad7917bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

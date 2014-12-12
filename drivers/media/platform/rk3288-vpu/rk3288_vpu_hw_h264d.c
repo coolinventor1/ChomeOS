@@ -288,12 +288,22 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* fill dpb buffer address */
 	for (i = 0; i < 16; i++) {
-		uint32_t phy_addr = ctx->run.h264d.dpb_buf[i];
-		RK3288_REGS_WR(regs,
-			regs_ref_base[i][0],
-			regs_ref_base[i][1],
-			regs_ref_base[i][2],
-			phy_addr);
+		if (((dpb[i].status[0] > PIC_NON_EXISTING) &&
+		     (dpb[i].status[0] != PIC_EMPTY)) &&
+		    ((dpb[i].status[1] > PIC_NON_EXISTING) &&
+		     (dpb[i].status[1] != PIC_EMPTY))) {
+			RK3288_REGS_WR(regs,
+				regs_ref_base[i][0],
+				regs_ref_base[i][1],
+				regs_ref_base[i][2],
+				ctx->run.h264d.dpb_buf[i]);
+		} else {
+			RK3288_REGS_WR(regs,
+				regs_ref_base[i][0],
+				regs_ref_base[i][1],
+				regs_ref_base[i][2],
+				ctx->dst_buf);
+		}
 	}
 
 	RK3288_REGS_WRITE(regs, HWIF_STREAM_LEN,  ctx->src_size[0]);

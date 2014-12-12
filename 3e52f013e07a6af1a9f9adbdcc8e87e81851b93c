@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e46a5265_cd189da3",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T19:07:45Z",
+      "side": 1,
+      "message": "This isn\u0027t a subnode of efuse, so I\u0027d really rather see it sorted.  Lots of things are far apart that are related (some i2c busses are very far from others).",
+      "parentUuid": "6475823d_0ec54b37",
+      "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e41c12fd_bd3ecbdc",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2014-12-12T18:10:43Z",
       "side": 1,
       "message": "I\u0027d be curious why force individual boards to enable?  All rk3288 CPUs will support PVTM right?  ...and if the driver is compiled in then we should use it.\n\n...otherwise it\u0027s sorta like asking each board to enable each of the 4 CPUs for SMP, right?",
+      "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247f0a23_2c605322",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T19:07:45Z",
+      "side": 1,
+      "message": "Won\u0027t do due to maybe efuse not being populated on some devices, I guess...",
+      "parentUuid": "e41c12fd_bd3ecbdc",
       "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

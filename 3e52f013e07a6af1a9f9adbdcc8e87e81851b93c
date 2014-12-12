@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6475823d_0ec54b37",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-12T18:24:11Z",
+      "side": 1,
+      "message": "Umm, I can, but I wanted efuse and pvtm to be close as they work in tandem.",
+      "parentUuid": "e41c12fd_1d2ed7a9",
+      "revId": "3e52f013e07a6af1a9f9adbdcc8e87e81851b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e41c12fd_bd3ecbdc",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 2

@@ -398,6 +398,7 @@
 		clock-names = "usbhost";
 		phys = <&usbphy1>;
 		phy-names = "usb";
+		reset-resume;
 		status = "disabled";
 	};
 

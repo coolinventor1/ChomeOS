@@ -34,6 +34,24 @@
       "revId": "6f54653a1e8ea733d6eab25801d5d015d97f22e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f436d2_d2794269",
+        "filename": "Documentation/devicetree/bindings/soc/img/img-efuse.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-12-12T15:47:56Z",
+      "side": 1,
+      "message": "Yes, it seems to be a Pistachio-specific property but it should be possible to probe it from EFUSE_CORE_REV.\n\nAFAICS, we can go with one of:\n\n* rely on EFUSE_CORE_REV\n* rely on a SoC-specific compatible string\n* add a devicetree property img,fuse-size.\n\nI don\u0027t have a strong opinion on this.",
+      "parentUuid": "c4eaaeee_14d69ad5",
+      "revId": "6f54653a1e8ea733d6eab25801d5d015d97f22e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -201,10 +201,15 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_8X8TRANS_FLAG_E, transform8x8Flag);
 	RK3288_REGS_WRITE(regs, HWIF_TYPE1_QUANT_E, scalingMatrixPresentFlag);
 
-	if (scalingMatrixPresentFlag) {
-		(*(struct rk3288_vpu_h264d_priv_tbl*)
-			ctx->hw.h264d.priv_tbl_buf) = dec_param->pri_tbls;
+	for (i = 0; i < 16; i++) {
+		vpu_debug(3, "poc [%02d]: %08x %08x\n", i,
+			dec_param->pri_tbls.poc[i*2+0],
+			dec_param->pri_tbls.poc[i*2+1]);
 	}
+	(*(struct rk3288_vpu_h264d_priv_tbl*)
+		ctx->hw.h264d.priv_tbl_buf) = dec_param->pri_tbls;
+	//if (scalingMatrixPresentFlag) {
+	//}
 
 	/* init list for both P slice and B slice */
 	regs_write_lists(regs, dec_param->ref_pic_listP,
@@ -216,7 +221,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	for(i = 0; i < 16; i++) {
 		if (((dpb[i].status[0] > PIC_NON_EXISTING) &&
 		     (dpb[i].status[0] != PIC_EMPTY)) &&
-		   !((dpb[i].status[1] > PIC_NON_EXISTING) &&
+		    ((dpb[i].status[1] > PIC_NON_EXISTING) &&
 		     (dpb[i].status[1] != PIC_EMPTY)))
 		{
 		if (dpb[i].status[0] == PIC_LONG_TERM ||
@@ -273,8 +278,8 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	if (need_mvs) {
 		int pic_size_in_mbs = sps->pic_width_in_mbs
 			* sps->pic_height_in_map_units;
-		u32 mv_offset = pic_size_in_mbs * 16 * 3 / 2
-			+(bottom_field_flag ? (pic_size_in_mbs * 32) : 0);
+		u32 mv_offset = pic_size_in_mbs * 256 * 3 / 2
+			+(bottom_field_flag ? (sps->pic_width_in_mbs * 32) : 0);
 		RK3288_REGS_WRITE(regs, HWIF_DIR_MV_BASE,
 			ctx->dst_buf + mv_offset);
 		RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E,

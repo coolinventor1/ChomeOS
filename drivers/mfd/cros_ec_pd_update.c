@@ -17,6 +17,7 @@
  */
 
 #include <linux/acpi.h>
+#include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/kernel.h>
 #include <linux/kobject.h>
@@ -242,6 +243,9 @@ static int cros_ec_pd_fw_update(struct device *dev,
 		return ret;
 	}
 
+	/* Wait 100ms for the charger to reboot */
+	msleep(100);
+
 	/* Erase RW flash */
 	pd_cmd->cmd = USB_PD_FW_FLASH_ERASE;
 	pd_cmd->size = 0;
@@ -263,6 +267,9 @@ static int cros_ec_pd_fw_update(struct device *dev,
 			return ret;
 		}
 	}
+
+	/* Wait 100ms to guarantee that writes finish */
+	msleep(100);
 
 	/* Reboot PD into new RW */
 	pd_cmd->cmd = USB_PD_FW_REBOOT;

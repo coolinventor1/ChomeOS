@@ -201,15 +201,14 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_8X8TRANS_FLAG_E, transform8x8Flag);
 	RK3288_REGS_WRITE(regs, HWIF_TYPE1_QUANT_E, scalingMatrixPresentFlag);
 
-	for (i = 0; i < 16; i++) {
+	for (i = 0; i < 17; i++) {
 		vpu_debug(3, "poc [%02d]: %08x %08x\n", i,
 			dec_param->pri_tbls.poc[i*2+0],
 			dec_param->pri_tbls.poc[i*2+1]);
 	}
-	(*(struct rk3288_vpu_h264d_priv_tbl*)
-		ctx->hw.h264d.priv_tbl_buf) = dec_param->pri_tbls;
-	//if (scalingMatrixPresentFlag) {
-	//}
+
+	memcpy(ctx->hw.h264d.priv_tbl_buf, &dec_param->pri_tbls,
+		sizeof(struct rk3288_vpu_h264d_priv_tbl));
 
 	/* init list for both P slice and B slice */
 	regs_write_lists(regs, dec_param->ref_pic_listP,
@@ -282,8 +281,9 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 			+(bottom_field_flag ? (sps->pic_width_in_mbs * 32) : 0);
 		RK3288_REGS_WRITE(regs, HWIF_DIR_MV_BASE,
 			ctx->dst_buf + mv_offset);
-		RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E,
-			(dec_param->nal_ref_idc != 0));
+		//RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E,
+		//	(dec_param->nal_ref_idc != 0));
+		RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E, 1);
 	}
 
 	/* fill dpb buffer address */

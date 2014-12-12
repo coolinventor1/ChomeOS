@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24fc6ac4_271e1400",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "I think these are good enough for now. Based on the operations in this file, we\u0027re either clearing bits or setting bits that were cleared.",
+      "parentUuid": "842516f1_db791333",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_c0559e4c",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 20
@@ -437,6 +455,24 @@
     },
     {
       "key": {
+        "uuid": "04f926d6_23abaa13",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ab1e57_2eda0b7f",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8ea5a_f83a79b7",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -594,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "44ff9eb8_2b737d84",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45d4e61_59f1a3f3",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8ea5a_78b2098d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -605,6 +659,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Same comment as the above table.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f926d6_6307628b",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8ea5a_78b2098d",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -692,6 +764,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Why are the tlb flush and isb necessary?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f926d6_43046684",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Can someone from Rockchip answer this?",
+      "parentUuid": "842516f1_3b030f04",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -802,6 +892,24 @@
     },
     {
       "key": {
+        "uuid": "44ff9eb8_6b5055d4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d5ba01_c0b75ec6",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_b006fe8c",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -813,6 +921,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "switch() statement?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24fc6ac4_675accc7",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842516f1_b006fe8c",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -836,6 +962,24 @@
     },
     {
       "key": {
+        "uuid": "24fc6ac4_87bb8866",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d640_da880182",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_10354a7b",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -853,6 +997,24 @@
     },
     {
       "key": {
+        "uuid": "44ff9eb8_6b24d549",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "We\u0027d need to add a fake set_rate and round_rate to the dpll. Since the actual final version of this will just change the dpll rate in a dpll op, do we want to bother (since doing the first thing is also a hack)?",
+      "parentUuid": "842516f1_10354a7b",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4205adf_b1dba2a8",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -864,6 +1026,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Shouldn\u0027t be necessary.  \"rate\" has already been rounded by the clock core.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ff9eb8_4b211938",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4205adf_b1dba2a8",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1054,6 +1234,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Not sure that\u0027s true... this appears to only be called from probe() and resume().",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ff9eb8_eb5e85c4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Can someone from Rockchip comment on this?",
+      "parentUuid": "a4521a4f_7b0d7b2c",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1367,6 +1565,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "No need for .owner anymore.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ff9eb8_cb63c984",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-12T06:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45d4e61_9c7fa998",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

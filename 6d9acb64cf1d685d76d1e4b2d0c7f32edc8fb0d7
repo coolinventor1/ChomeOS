@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "840d16be_addb09fb",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "we can\u0027t use udelay() in sram because we don\u0027t copy these system function to sram",
+      "parentUuid": "a4d5ba01_6323fccc",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_7bfd8712",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 20
@@ -310,6 +328,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "I\u0027m a bit skeptical of the barrier usage throughout this file, but I suppose it doesn\u0027t hurt....",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "840d16be_6df6316e",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d5ba01_437438bf",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -806,6 +842,24 @@
     },
     {
       "key": {
+        "uuid": "e433327d_a2c45e20",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "we need to clear tlb to avoid access dram when doing ddr freq scailing",
+      "parentUuid": "04f926d6_43046684",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_6023f2cc",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -817,6 +871,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "Can\u0027t you scale the current loops_per_jiffy value?  This is really not pretty...",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a87ea2_26603c22",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "what do you think? Derek",
+      "parentUuid": "a4d5ba01_6023f2cc",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1102,6 +1174,24 @@
     },
     {
       "key": {
+        "uuid": "840d16be_2dd95907",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Derek, Can you handle this?",
+      "parentUuid": "a4521a4f_9bd84fad",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45d4e61_7c6f351a",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -1148,6 +1238,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "This bit is hard to read, maybe split into multiple statements?",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e433327d_c2c96239",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d640_7aa1f502",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1469,6 +1577,24 @@
     },
     {
       "key": {
+        "uuid": "e433327d_62cf363c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4521a4f_fbceab6c",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4521a4f_3b94a3d3",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -1591,6 +1717,24 @@
     },
     {
       "key": {
+        "uuid": "840d16be_0dd695d5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4521a4f_d8364d21",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8457d640_978e648d",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -1602,6 +1746,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "The suspend/resume fields of struct platform_driver are deprecated.  Set the pm field in .driver instead.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e433327d_42d6b2d6",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d640_978e648d",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1695,6 +1857,24 @@
     },
     {
       "key": {
+        "uuid": "840d16be_cde63dbd",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842516f1_fb49772d",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_20c1eac1",
         "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
         "patchSetId": 20
@@ -1706,6 +1886,24 @@
       "writtenOn": "2014-12-10T19:07:22Z",
       "side": 1,
       "message": "This struct definition (and any others above which are not used outside the dmc driver) should go in the dmc driver itself.",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e433327d_22d92e07",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-12T11:21:53Z",
+      "side": 1,
+      "message": "we use rk3288_dmcclk in rk3288-dmc-sram.c",
+      "parentUuid": "a4d5ba01_20c1eac1",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

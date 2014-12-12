@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84bc3633_8f4a35f5",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-12-12T20:44:07Z",
+      "side": 1,
+      "message": "ToT has 3 seconds which Todd put in for Hoho and Dingdong. Todd, is 3 seconds needed here too? That seems quite long.",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 13
+      },
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

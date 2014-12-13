@@ -701,18 +701,238 @@ static void rt5677_set_dsp_mode(struct snd_soc_codec *codec, bool on)
 	}
 }
 
+//////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////
+/* Register controlling boot vector */
+#define RT5677_DSP_BOOT_VECTOR		0x1801f090
+#define RT5677_MODEL_ADDR		0x5FFC9800
+
+int rt5677_i2c_burst_read(struct rt5677_priv *rt5677, u32 addr, u8 *rxbuf,
+		size_t len)
+{
+	u32 offset = 0, value;
+
+	while (offset < len) {
+		rt5677_dsp_mode_i2c_read_addr(rt5677, addr + offset, &value);
+
+		if (offset + 1 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+		} else if (offset + 2 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+		} else if (offset + 3 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+			rxbuf[offset + 2] = (value >> 16);
+		} else {
+			*(u32 *)(rxbuf + offset) = value;
+		}
+		offset += 4;
+	}
+	return 0;
+}
+
+static unsigned int rt5677_set_vad_source(
+	struct snd_soc_codec *codec)
+{
+	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	regmap_write(rt5677->regmap, RT5677_VAD_CTRL2, 0x013f);
+	regmap_write(rt5677->regmap, RT5677_VAD_CTRL3, 0x0ae5);
+	regmap_write(rt5677->regmap, RT5677_VAD_CTRL4, 0x017f);
+	regmap_write(rt5677->regmap, RT5677_ADC_BST_CTRL2, 0xa000);
+	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL1, 0x8000);
+	regmap_write(rt5677->regmap, RT5677_CLK_TREE_CTRL2, 0x7777);
+	regmap_write(rt5677->regmap, RT5677_MONO_ADC_MIXER, 0x54d1);
+	regmap_update_bits(rt5677->regmap, RT5677_MONO_ADC_DIG_VOL, RT5677_L_MUTE, 0);
+	regmap_write(rt5677->regmap, RT5677_DSP_INB_CTRL1, 0x4000);
+	regmap_write(rt5677->regmap, RT5677_DIG_MISC, 0x0001);
+	regmap_write(rt5677->regmap, RT5677_CLK_TREE_CTRL1, 0x2777);
+	regmap_write(rt5677->regmap, RT5677_GLB_CLK2, 0x0080);
+	//regmap_write(rt5677->regmap, RT5677_PWR_ANLG1, 0x0027);
+	regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
+			RT5677_LDO1_SEL_MASK | RT5677_LDO2_SEL_MASK, 0x0055);
+
+	/* from MCLK1 */
+	regmap_write(rt5677->regmap, RT5677_GLB_CLK1, 0x0080);
+
+	regmap_write(rt5677->regmap, RT5677_DMIC_CTRL1, 0x95a5);
+	regmap_write(rt5677->regmap, RT5677_VAD_CTRL1, 0x273c);
+	regmap_write(rt5677->regmap, RT5677_IRQ_CTRL2, 0x4000);
+	regmap_write(rt5677->regmap, RT5677_PR_BASE + RT5677_BIAS_CUR4, 0x018a);
+	regmap_write(rt5677->regmap, RT5677_PWR_DIG2, 0x4000);
+	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, 0x6000);
+	regmap_write(rt5677->regmap, RT5677_PWR_ANLG2, 0x0081);
+	regmap_write(rt5677->regmap, RT5677_PWR_DSP2, 0x07ff);
+	regmap_write(rt5677->regmap, RT5677_PWR_DSP1, 0x07ff);
+
+	return 0;
+}
+
+static void rt5677_debug_work(struct work_struct *work)
+{
+#if 1
+	struct rt5677_priv *rt5677 =
+		container_of(work, struct rt5677_priv, debug_work.work);
+
+	static char buf[1024*32];
+	u32 num_written = 0;
+
+	memset(buf,0,sizeof(buf));
+
+	if (!rt5677->is_dsp_mode)
+		return;
+	if (!rt5677->debug_buffer_off)
+		return;
+
+	rt5677_dsp_mode_i2c_read_addr(rt5677, rt5677->debug_buffer_wp_off, &num_written);
+	if (rt5677->debug_print_num_read < num_written) {
+		if (num_written > rt5677->debug_buffer_size) {
+			printk(KERN_INFO "\x1b[34m[%d:%s:%s]<PRINTF BUFFER OVERRUN>\x1b[0m\n", current->pid, current->comm, __func__);
+		} else {
+			rt5677_i2c_burst_read(rt5677, rt5677->debug_buffer_off + rt5677->debug_print_num_read, buf, num_written - rt5677->debug_print_num_read);
+			printk(KERN_INFO "\x1b[34m[%d~%d)%s\x1b[0m", rt5677->debug_print_num_read, num_written, buf);
+			rt5677->debug_print_num_read = num_written;
+		}
+	}
+	schedule_delayed_work(&rt5677->debug_work, msecs_to_jiffies(100));
+#endif
+}
+
+static int rt5677_parse_and_load_dsp(struct rt5677_priv *rt5677, const u8 *buf,
+		unsigned int len)
+{
+	Elf32_Ehdr *elf_hdr;
+	Elf32_Phdr *pr_hdr;
+	Elf32_Shdr *se_hdr;
+	Elf32_Half i;
+	Elf32_Word j;
+	Elf32_Sym *sym;
+	const char *shstrtab;
+	const char *strtab;
+
+	if (!buf || (len < sizeof(Elf32_Ehdr)))
+		return -ENOMEM;
+
+	elf_hdr = (Elf32_Ehdr *)buf;
+#ifndef EM_XTENSA
+#define EM_XTENSA	94
+#endif
+	if (strncmp(elf_hdr->e_ident, ELFMAG, sizeof(ELFMAG) - 1) != 0)
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]Wrong ELF header prefix\x1b[0m\n", current->pid, current->comm, __func__);
+	if (elf_hdr->e_ehsize != sizeof(Elf32_Ehdr))
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]Wrong Elf header size\x1b[0m\n", current->pid, current->comm, __func__);
+	if (elf_hdr->e_machine != EM_XTENSA)
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]Wrong DSP code file\x1b[0m\n", current->pid, current->comm, __func__);
+
+	if (len < elf_hdr->e_phoff)
+		return -ENOMEM;
+	pr_hdr = (Elf32_Phdr *)(buf + elf_hdr->e_phoff);
+	for (i=0; i < elf_hdr->e_phnum; i++) {
+		/* TODO: handle p_memsz != p_filesz */
+		if (pr_hdr->p_paddr && pr_hdr->p_filesz) {
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]Load [0x%x] -> 0x%x\x1b[0m\n", current->pid, current->comm, __func__,
+					pr_hdr->p_filesz,pr_hdr->p_paddr);
+
+#if 1
+			if (rt5677_spi_write(pr_hdr->p_paddr,
+					buf + pr_hdr->p_offset,
+					pr_hdr->p_filesz))
+				printk(KERN_INFO "\x1b[32m[%d:%s:%s]SPI write failed\x1b[0m\n", current->pid, current->comm, __func__);
+#else
+			rt5677_i2c_burst_write(rt5677, pr_hdr->p_paddr,
+					 buf + pr_hdr->p_offset,
+					 pr_hdr->p_filesz);
+#endif
+		}
+		pr_hdr++;
+	}
+
+	/* find debug print buffer symbols */
+	se_hdr = (Elf32_Shdr *)(buf + elf_hdr->e_shoff);
+	shstrtab = buf + se_hdr[elf_hdr->e_shstrndx].sh_offset;
+
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".strtab")) {
+			strtab = buf + se_hdr[i].sh_offset;
+			break;
+		}
+	}
+
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".symtab")) {
+			WARN_ON(se_hdr[i].sh_entsize != sizeof(Elf32_Sym));
+			sym = (Elf32_Sym *)(buf + se_hdr[i].sh_offset);
+			for (j = 0; j < se_hdr[i].sh_size/se_hdr[i].sh_entsize; j++) {
+				if (!strcmp(strtab + sym[j].st_name, "LogWritePointer")) {
+					rt5677->debug_buffer_wp_off = sym[j].st_value;
+					printk(KERN_INFO "\x1b[32m[%d:%s:%s]LogWritePointer=0x%X\x1b[0m\n", current->pid, current->comm, __func__,rt5677->debug_buffer_wp_off);
+				} else if (!strcmp(strtab + sym[j].st_name, "LogBuffer")) {
+					rt5677->debug_buffer_off = sym[j].st_value;
+					rt5677->debug_buffer_size = sym[j].st_size;
+					printk(KERN_INFO "\x1b[32m[%d:%s:%s]LogBuffer=0x%X(%u)\x1b[0m\n", current->pid, current->comm, __func__,rt5677->debug_buffer_off,rt5677->debug_buffer_size);
+				}
+			}
+			break;
+		}
+	}
+	return 0;
+}
+
+static int rt5677_load_dsp_from_file(struct snd_soc_codec *codec)
+{
+	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+	const struct firmware *fwp;
+	int ret = 0;
+
+	ret = request_firmware(&fwp, "rt5677_elf_vad", codec->dev);
+	if (ret) {
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]Failed to request rt5677_elf_vad, %d\x1b[0m\n", current->pid, current->comm, __func__, ret);
+		return ret;
+	}
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]load rt5677_elf_vad [%zu] from disk ok\x1b[0m\n", current->pid, current->comm, __func__, fwp->size);
+	ret = rt5677_parse_and_load_dsp(rt5677, fwp->data, fwp->size);
+	release_firmware(fwp);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]load done, ret=%d\x1b[0m\n", current->pid, current->comm, __func__, ret);
+
+
+#if 1
+	/* Load model from mmap file */
+	ret = request_firmware(&fwp, "en_us.mmap", codec->dev);
+	if (ret) {
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]No en_us.mmap file provided\x1b[0m\n", current->pid, current->comm, __func__);
+		return ret;
+	}
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]Found mmap, size=0x%zX, [0]=0x%08X\x1b[0m\n", current->pid, current->comm, __func__, fwp->size, *(const u32*)fwp->data);
+#if 0
+	rt5677_i2c_burst_write(rt5677, RT5677_MODEL_ADDR, fwp->data, fwp->size);
+#else
+	ret = rt5677_spi_write(RT5677_MODEL_ADDR, fwp->data, fwp->size);
+	if (ret)
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]SPI write failed\x1b[0m\n", current->pid, current->comm, __func__);
+#endif
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]load done, ret=%d\x1b[0m\n", current->pid, current->comm, __func__, ret);
+	release_firmware(fwp);
+#endif
+	return ret;
+}
+
+//////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////
+
 static int rt5677_set_dsp_vad(struct snd_soc_codec *codec, bool on)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	static bool activity;
-	int ret;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]on=%d, activity=%d\x1b[0m\n", current->pid, current->comm, __func__,on,activity);
 	if (on && !activity) {
 		activity = true;
 
 		regcache_cache_only(rt5677->regmap, false);
 		regcache_cache_bypass(rt5677->regmap, true);
 
+#if 0
 		regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC, 0x1, 0x1);
 		regmap_update_bits(rt5677->regmap,
 			RT5677_PR_BASE + RT5677_BIAS_CUR4, 0x0f00, 0x0f00);
@@ -744,11 +964,33 @@ static int rt5677_set_dsp_vad(struct snd_soc_codec *codec, bool on)
 		}
 
 		regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
+#else
+		rt5677_set_vad_source(codec);
+		rt5677_set_dsp_mode(codec, true);
 
+		/* Boot the firmware from IRAM instead of SRAM0. */
+		rt5677_dsp_mode_i2c_write_addr(rt5677, RT5677_DSP_BOOT_VECTOR,
+						  0x0009, 0x0003);
+		rt5677_dsp_mode_i2c_write_addr(rt5677, RT5677_DSP_BOOT_VECTOR,
+						  0x0019, 0x0003);
+		rt5677_dsp_mode_i2c_write_addr(rt5677, RT5677_DSP_BOOT_VECTOR,
+						  0x0009, 0x0003);
+
+
+		rt5677_load_dsp_from_file(codec);
+
+		regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
+
+		rt5677->debug_print_num_read = 0;
+		rt5677->debug_print_flood = false;
+		schedule_delayed_work(&rt5677->debug_work, msecs_to_jiffies(100));
+#endif
 		regcache_cache_bypass(rt5677->regmap, false);
 		regcache_cache_only(rt5677->regmap, true);
 	} else if (!on && activity) {
 		activity = false;
+
+		cancel_delayed_work_sync(&rt5677->debug_work);
 
 		regcache_cache_only(rt5677->regmap, false);
 		regcache_cache_bypass(rt5677->regmap, true);
@@ -4668,6 +4910,10 @@ static irqreturn_t rt5677_irq(int unused, void *data)
 	int ret = 0, i, loop, reg_irq, virq;
 	bool irq_fired;
 
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+	if (rt5677->dsp_vad_en)
+		return IRQ_HANDLED;
+
 	mutex_lock(&rt5677->irq_lock);
 	/*
 	 * Loop to handle interrupts until the last i2c read shows no pending
@@ -4868,6 +5114,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 	i2c_set_clientdata(i2c, rt5677);
 
+	INIT_DELAYED_WORK(&rt5677->debug_work, rt5677_debug_work);
+
 	if (pdata)
 		rt5677->pdata = *pdata;
 
@@ -4994,6 +5242,9 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 static int rt5677_i2c_remove(struct i2c_client *i2c)
 {
+	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
+	cancel_delayed_work_sync(&rt5677->debug_work);
+
 	rt5677_irq_exit(i2c);
 
 	snd_soc_unregister_codec(&i2c->dev);

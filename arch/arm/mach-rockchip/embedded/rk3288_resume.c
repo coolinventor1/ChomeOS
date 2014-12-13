@@ -47,14 +47,18 @@ struct rk3288_resume_params rk3288_resume_params
  */
 static void __noreturn rk3288_resume_c(void)
 {
+	rk3288_resume_params.debug = 0x10000000;
 	if (rk3288_resume_params.l2ctlr_f)
 		asm("mcr p15, 1, %0, c9, c0, 2" : :
 			"r" (rk3288_resume_params.l2ctlr));
 
+	rk3288_resume_params.debug = 0x20000000;
 	if (rk3288_resume_params.ddr_resume_f)
 		rk3288_ddr_resume_early(&rk3288_resume_params.ddr_save_data);
 
+	rk3288_resume_params.debug = 0x30000000;
 	rk3288_resume_params.cpu_resume();
+	rk3288_resume_params.debug = 0x40000000;
 }
 
 /**

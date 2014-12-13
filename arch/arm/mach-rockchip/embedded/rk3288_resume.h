@@ -85,6 +85,8 @@ struct rk3288_ddr_save_data {
  * @cpu_resume:		The function to jump to when we're all done.
  */
 struct rk3288_resume_params {
+	u32 debug;
+
 	/* This is compiled in and can be read to find the resume location */
 	__noreturn void (*resume_loc)(void);
 
@@ -96,6 +98,7 @@ struct rk3288_resume_params {
 	struct rk3288_ddr_save_data ddr_save_data;
 
 	__noreturn void (*cpu_resume)(void);
+
 };
 
 #endif /* __MACH_ROCKCHIP_RK3288_RESUME_H */

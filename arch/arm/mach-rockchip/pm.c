@@ -70,6 +70,10 @@ static void __init rk3288_init_pmu_sram(void)
 	u32 size = &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_end -
 		   &_binary_arch_arm_mach_rockchip_embedded_rk3288_resume_bin_start;
 	struct rk3288_resume_params *params;
+	u32 debug;
+
+	params = (struct rk3288_resume_params *)rk3288_bootram_base;
+	debug = params->debug;
 
 	/* move resume code and data to PMU sram */
 	memcpy(rk3288_bootram_base,
@@ -77,7 +81,7 @@ static void __init rk3288_init_pmu_sram(void)
 	       size);
 
 	/* setup the params that we know at boot time */
-	params = (struct rk3288_resume_params *)rk3288_bootram_base;
+	params->debug = debug;
 
 	params->cpu_resume = (void *)virt_to_phys(cpu_resume);
 
@@ -175,6 +179,21 @@ static int rk3288_suspend_enter(suspend_state_t state)
 	int level = deep_sleep ?
 		ROCKCHIP_ARM_OFF_LOGIC_DEEP :
 		ROCKCHIP_ARM_OFF_LOGIC_NORMAL;
+
+	{
+		int i;
+		u32 *stack = (void *) rk3288_bootram_base + 0xf00;
+
+		for (i = 0; i < 0x100/4; i++) {
+			stack[i] = 0xffffffff;
+		}
+	}
+	{
+		struct rk3288_resume_params *params =
+			(struct rk3288_resume_params *)rk3288_bootram_base;
+		params->debug = 0xdddddddd;
+	}
+
 
 	local_fiq_disable();
 

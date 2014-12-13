@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "44c79ed5_c8838fde",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-12-13T21:31:07Z",
+      "side": 1,
+      "message": "unable to reboot I think.",
+      "range": {
+        "startLine": 242,
+        "startChar": 16,
+        "endLine": 242,
+        "endChar": 55
+      },
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84bc3633_8f4a35f5",
         "filename": "drivers/mfd/cros_ec_pd_update.c",
         "patchSetId": 1
@@ -18,6 +41,53 @@
         "startChar": 1,
         "endLine": 247,
         "endChar": 13
+      },
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c79ed5_8879976a",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-12-13T21:31:07Z",
+      "side": 1,
+      "message": "3 might be a bit much but padded it based on sending consecutive console commands from dut-control to see when it was successful as a close enough approximation.  I found it worked reliably at 2sec for hoho/dingdong\n\n  dut-control \"usbpd_uart_cmd:pd 1 flash reboot\" -z 2000 -r 2\n\n100msec certainly won\u0027t work.",
+      "parentUuid": "84bc3633_8f4a35f5",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 13
+      },
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c79ed5_e87e4b4e",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2014-12-13T21:31:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 279,
+        "startChar": 16,
+        "endLine": 279,
+        "endChar": 55
       },
       "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

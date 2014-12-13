@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84bc3633_3e0d355b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "I think you copied it here by mistake...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d05a89_778d1a58",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "Don\u0027t you need of_node_put() before testing ret here?",
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d05a89_fc457194",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to supply the stub suspend/resume methods.",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1726,
+        "endChar": 1
+      },
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d05a89_dc4a2da4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "__maybe_unused",
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bc3633_1e031137",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "Useless initialization. In general I prefer compiler notify me about \"maybe used uninitialized\" variables intead of initializing to 0 and returning \"success\" in error path.",
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d05a89_f7ebca03",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "I like \"static SIMPLE_DEV_PM_OPS(rk3288_dmcclk_pm_ops, NULL, rk3288_dmcclk_resume);\"",
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b2ae5b_803a0006",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-13T00:38:23Z",
+      "side": 1,
+      "message": "I\u0027m fairly certain you want \".suppress_bind_attrs \u003d true,\" here since we really do not want this driver to be unbound from the device.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 0,
+        "endLine": 1759,
+        "endChar": 30
+      },
+      "revId": "cb3cfd1dd9e39ac60645d7b53cd6f358ee579fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

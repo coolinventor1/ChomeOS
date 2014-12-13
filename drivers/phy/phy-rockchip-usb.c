@@ -129,10 +129,16 @@ static int rockchip_usb_phy_probe(struct platform_device *pdev)
 			return PTR_ERR(rk_phy->phy);
 		}
 		phy_set_drvdata(rk_phy->phy, rk_phy);
+
+		phy_provider = devm_of_phy_provider_register(&rk_phy->phy->dev,
+							   of_phy_simple_xlate);
+		if (IS_ERR(phy_provider)) {
+			dev_err(dev, "failed to register PHY\n");
+			return PTR_ERR(phy_provider);
+		}
 	}
 
-	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-	return PTR_ERR_OR_ZERO(phy_provider);
+	return 0;
 }
 
 static const struct of_device_id rockchip_usb_phy_dt_ids[] = {

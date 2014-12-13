@@ -16,6 +16,24 @@
       "revId": "f3848b90377f2df3fef7483d8a43f04ad7917bea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648f42ae_becf59bd",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-12-13T01:14:44Z",
+      "side": 1,
+      "message": "in the new schematic it use the vcc33_lcd(SWITCH1) to control the vop vcc, and the gpio7b6 to control the panel vcc.in the old schematic, it all control by vcc_lcd.so i rename the panel\nvcc.",
+      "parentUuid": "e41c12fd_9a8d0dc7",
+      "revId": "f3848b90377f2df3fef7483d8a43f04ad7917bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "846356c3_777a5028",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2014-12-14T06:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c79ed5_c8838fde",
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84bc3633_8f4a35f5",
         "filename": "drivers/mfd/cros_ec_pd_update.c",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "64782270_d9eb5704",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2014-12-14T06:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c79ed5_8879976a",
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c79ed5_e87e4b4e",
         "filename": "drivers/mfd/cros_ec_pd_update.c",
         "patchSetId": 1
@@ -89,6 +125,24 @@
         "endLine": 279,
         "endChar": 55
       },
+      "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2472aa91_d4687c63",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2014-12-14T06:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c79ed5_e87e4b4e",
       "revId": "5b621d82c1670d77680d4216305bca61fbc43717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

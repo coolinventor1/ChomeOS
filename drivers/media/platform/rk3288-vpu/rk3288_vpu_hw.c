@@ -226,6 +226,8 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
+	vpu_debug(3, "vdpu_irq status: %08x\n", status);
+
 	if (status & VPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);
 		cancel_delayed_work(&vpu->watchdog_work);

@@ -131,6 +131,8 @@ static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
 	struct rk3288_vpu_ctx *ctx = NULL;
 	unsigned long flags;
 
+	vpu_debug_enter();
+
 	spin_lock_irqsave(&dev->irqlock, flags);
 
 	if (list_empty(&dev->ready_ctxs))
@@ -165,6 +167,8 @@ out:
 		rk3288_vpu_prepare_run(ctx);
 		rk3288_vpu_run(ctx);
 	}
+
+	vpu_debug_leave();
 }
 
 static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
@@ -174,11 +178,7 @@ static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 		/* Context already active. */
 		return false;
 
-	/*
-	 * HACK: keep 4 dst bufs for now(for reference bufs,
-	 * remove this when userspace is ok)
-	 */
-	if (ctx->dst_queue_cnt > 4 && ctx->src_queue_cnt > 0
+	if (ctx->dst_queue_cnt > 0 && ctx->src_queue_cnt > 0
 	    && test_bit(VPU_CTX_STREAMING, &ctx->state)) {
 		bool try_run;
 
@@ -196,6 +196,8 @@ void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx, int result)
 	struct rk3288_vpu_dev *dev = ctx->dev;
 	enum vb2_buffer_state status;
 	unsigned long flags;
+
+	vpu_debug_enter();
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 
@@ -221,6 +223,8 @@ void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx, int result)
 
 	/* Try scheduling another run to see if we have anything left to do. */
 	rk3288_vpu_try_run(dev);
+
+	vpu_debug_leave();
 }
 
 void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
@@ -228,6 +232,8 @@ void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
 {
 	bool try_run = false;
 	unsigned long flags;
+
+	vpu_debug_enter();
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 
@@ -237,6 +243,8 @@ void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
 
 	if (try_run)
 		rk3288_vpu_try_run(dev);
+
+	vpu_debug_enter();
 }
 
 static const char *const *vpu_get_menu(u32 id)

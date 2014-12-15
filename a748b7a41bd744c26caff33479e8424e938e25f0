@@ -34,6 +34,24 @@
       "revId": "a748b7a41bd744c26caff33479e8424e938e25f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046f66ad_76d6ced6",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra132.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2014-12-15T07:48:56Z",
+      "side": 1,
+      "message": "Hi, the register was documented in chapter 13.4.17 of the latest TRM. I\u0027ll update the commit msg again to match the description in the TRM.",
+      "parentUuid": "9fb3a1f9_3d4677f1",
+      "revId": "a748b7a41bd744c26caff33479e8424e938e25f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

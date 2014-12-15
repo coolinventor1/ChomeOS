@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f3395f6_efe29d5c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-12-15T01:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf586542_68aa231a",
+      "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5e5d2a_4d6d2df6",
         "filename": "include/drm/bridge/dw_hdmi.h",
         "patchSetId": 8
@@ -47,6 +65,24 @@
       "writtenOn": "2014-11-21T16:27:23Z",
       "side": 1,
       "message": "operation?",
+      "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f298d84_b1ecface",
+        "filename": "include/drm/bridge/dw_hdmi.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2014-12-15T01:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5e5d2a_4d23edd4",
       "revId": "4a7382b973a87034a82ef8e7d3d5d4fbc0d83c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

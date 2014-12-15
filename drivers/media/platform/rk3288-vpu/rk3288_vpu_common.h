@@ -332,6 +332,13 @@ struct rk3288_vpu_vp8e_hw_ctx {
 	u8 ref_rec_ptr:1;
 };
 
+struct rk3288_vpu_h264d_priv_tbl;
+
+struct rk3288_vpu_h264d_hw_ctx {
+	struct rk3288_vpu_h264d_priv_tbl *priv_tbl_buf;
+	dma_addr_t priv_tbl_buf_dma;
+};
+
 /**
  * struct rk3288_vpu_hw_ctx - Context private data of hardware code.
  * @codec_ops:		Set of operations associated with current codec mode.
@@ -342,6 +349,7 @@ struct rk3288_vpu_hw_ctx {
 	/* Specific for particular codec modes. */
 	union {
 		struct rk3288_vpu_vp8e_hw_ctx vp8e;
+		struct rk3288_vpu_h264d_hw_ctx h264d;
 		/* Other modes will need different data. */
 	};
 };

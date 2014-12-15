@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44231e8e_e87cabdf",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Binding doc should be in its own patch.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_eb7d85a2",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "I see an \"i2s_audio_mclk\" in the diagram from the TRM - do we need that as well?",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_4c03fb35",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Should be under \"required\" and should mention that they are per-channel, so 6 should be listed.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_0c2823a7",
+        "filename": "arch/mips/boot/dts/pistachio_fpga.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "DT changes should go in their own patch.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_2c0de75a",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Splitconfig changes should go in their own patch.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_2bdcfd76",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "I don\u0027t see these two bits in the TRM I have.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_0c7e639e",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "I think this is only 3 bits wide.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_abf62ded",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "s/pdev/dev/",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_4c805b21",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Use \"unsigned int\" instead of \"unsigned\".",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2420ea81_871888a2",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "bool?",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2420ea81_67146c65",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Split read-modify-write ops out from argument list.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_4c677b05",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:43:43Z",
+      "side": 1,
+      "message": "Please condense the above declarations.",
+      "revId": "baa271e8af28d048c729bd6bb49f405ee2f70c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

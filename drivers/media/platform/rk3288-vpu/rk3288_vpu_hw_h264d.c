@@ -105,12 +105,14 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u32 need_mvs	= 0;
 	u32 mono_chrome	= 0;
 	u32 i;
+	u32 longterm_flags = 0;
+	u32 valid_flags = 0;
 
 	struct v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	struct v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
 	struct v4l2_ctrl_h264_slice_param *slice = ctx->run.h264d.slice_param;
 	struct v4l2_ctrl_h264_decode_param *dec_param = ctx->run.h264d.decode_param;
-	struct v4l2_h264_dpb_entry *dpb = dec_param->dpb;
+	struct v4l2_h264_dpb_entry *pics = dec_param->dpb;
 
 	u32 regs[REG_NUM_9190_DEC_PP];
 	u8 frame_mbs_only_flag = (sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY) ? 1 : 0;
@@ -127,6 +129,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u8 bottom_field_flag = (slice->flags & V4L2_SLICE_FLAG_BOTTOM_FIELD) ? 1 : 0;
 	memset(regs, 0, sizeof(regs));
 	/* hardware basic info init */
+	RK3288_REGS_WRITE(regs, HWIF_DEC_TIMEOUT_E, 		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_ENDIAN, 		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_STRENDIAN_E,		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_MAX_BURST,		16);
@@ -158,7 +161,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_REF_FRAMES,
 		sps->max_num_ref_frames);
 	{
-		u32 max_frame_num = 0; /* TODO, not 0, should be replaced by sps->max_frame_num; */
+		u32 max_frame_num = 1 << (sps->log2_max_pic_order_cnt_lsb_minus4 + 4);
 		u32 frame_num_len = 0;
 		while (max_frame_num >> frame_num_len)
 		    frame_num_len++;
@@ -169,9 +172,9 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 			HWIF_FRAMENUM_LEN_BASE,HWIF_FRAMENUM_LEN_LSB,frame_num_len);
 	}
 	RK3288_REGS_WRITE(regs, HWIF_PIC_MB_WIDTH,
-		0/* TODO, not 0, should be replaced by sps->pic_width_in_mbs */);
+		sps->pic_width_in_mbs_minus1 + 1);
 	RK3288_REGS_WRITE(regs, HWIF_PIC_MB_HEIGHT_P,
-		0/* TODO, not 0, should be replaced by sps->pic_height_in_map_units */);
+		sps->pic_height_in_map_units_minus1 + 1);
 	RK3288_REGS_WRITE(regs, HWIF_DIR_8X8_INFER_E, direct_8x8_inference_flag);
 	RK3288_REGS_WRITE(regs, HWIF_PICORD_COUNT_E,
 		need_mvs);
@@ -208,37 +211,39 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		sizeof(struct rk3288_vpu_h264d_priv_tbl));
 	*/
 
-	/* TODO, init list for both P slice and B slice, and flags from dec_param */
+	regs_write_lists(regs, dec_param->ref_pic_list_p0,
+		dec_param->ref_pic_list_b0, dec_param->ref_pic_list_b1);
 	/*
-	regs_write_lists(regs, dec_param->ref_pic_listP,
-		dec_param->ref_pic_list0, dec_param->ref_pic_list1);
-	RK3288_REGS_WRITE(regs, HWIF_REFER_LTERM_E, dec_param->longTermflags);
-	RK3288_REGS_WRITE(regs, HWIF_REFER_VALID_E, dec_param->valid_flags);
-	*/
+	 * TODO: add longterm flag and valid flags to header
+	 */
+	for (i = 0; i < 16; i++) {
+		valid_flags    <<= 1;
+		longterm_flags <<= 1;
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)
+			valid_flags    |= 1;
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)
+			longterm_flags |= 1;
+	}
+	valid_flags    <<= 16;
+	longterm_flags <<= 16;
+	RK3288_REGS_WRITE(regs, HWIF_REFER_LTERM_E, longterm_flags);
+	RK3288_REGS_WRITE(regs, HWIF_REFER_VALID_E, valid_flags);
 
-	/* TODO, setup pic_num for st and lt_idx for lt, need status[2]  */
-	/*
 	for(i = 0; i < 16; i++) {
-		if (((dpb[i].status[0] > PIC_NON_EXISTING) &&
-		     (dpb[i].status[0] != PIC_EMPTY)) &&
-		    ((dpb[i].status[1] > PIC_NON_EXISTING) &&
-		     (dpb[i].status[1] != PIC_EMPTY)))
-		{
-		if (dpb[i].status[0] == PIC_LONG_TERM ||
-		    dpb[i].status[1] == PIC_LONG_TERM) {
-			RK3288_REGS_WR(regs, regs_pic_num[i][0],
-					     regs_pic_num[i][1],
-					     regs_pic_num[i][2],
-					     dpb[i].pic_num);
-		} else {
-			RK3288_REGS_WR(regs, regs_pic_num[i][0],
-					     regs_pic_num[i][1],
-					     regs_pic_num[i][2],
-					     dpb[i].frame_num);
-		}
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
+			if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) {
+				RK3288_REGS_WR(regs, regs_pic_num[i][0],
+						     regs_pic_num[i][1],
+						     regs_pic_num[i][2],
+						     pics[i].pic_num);
+			} else {
+				RK3288_REGS_WR(regs, regs_pic_num[i][0],
+						     regs_pic_num[i][1],
+						     regs_pic_num[i][2],
+						     pics[i].frame_num);
+			}
 		}
 	}
-	*/
 
 	/* slice header info */
 	RK3288_REGS_WRITE(regs, HWIF_PPS_ID,
@@ -260,10 +265,11 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		dec_param->idr_pic_flag);
 	RK3288_REGS_WRITE(regs, HWIF_IDR_PIC_ID,
 		slice->idr_pic_id);
-	/* TODO RK3288_REGS_WRITE(regs, HWIF_REFPIC_MK_LEN,
-		slice->dec_ref_pic_marking_bitsize); */
-	/* TODO RK3288_REGS_WRITE(regs, HWIF_POC_LENGTH,
-		slice->dec_poc_bitsize); */
+	RK3288_REGS_WRITE(regs, HWIF_REFPIC_MK_LEN,
+		slice->dec_ref_pic_marking_bitsize);
+	/* TODO: need poc bitsize */
+	RK3288_REGS_WRITE(regs, HWIF_POC_LENGTH,
+		0/* slice->dec_poc_bitsize */);
 
 	/* memory info */
 	/* TODO RK3288_REGS_WRITE(regs, HWIF_START_CODE_E,
@@ -277,16 +283,14 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_BASE,
 		ctx->dst_buf);
 	if (need_mvs) {
-		u32 pic_width_in_mbs = 0; /* TODO, not 0, should be replaced by sps->pic_width_in_mbs */
-		u32 pic_height_in_map_units = 0; /* TODO, not 0, should be replaced by sps->pic_height_in_map_units */
-		int pic_size_in_mbs = pic_width_in_mbs
+		u32 pic_width_in_mbs = sps->pic_width_in_mbs_minus1 + 1;
+		u32 pic_height_in_map_units = sps->pic_height_in_map_units_minus1 + 1;
+		u32 pic_size_in_mbs = pic_width_in_mbs
 			* pic_height_in_map_units;
 		u32 mv_offset = pic_size_in_mbs * 256 * 3 / 2
 			+(bottom_field_flag ? (pic_width_in_mbs * 32) : 0);
 		RK3288_REGS_WRITE(regs, HWIF_DIR_MV_BASE,
 			ctx->dst_buf + mv_offset);
-		/* RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E,
-			(dec_param->nal_ref_idc != 0)); */
 		RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E, 1);
 	}
 
@@ -311,12 +315,26 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		}
 	}
 	*/
+	for(i = 0; i < 16; i++) {
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
+			RK3288_REGS_WR(regs,
+				regs_ref_base[i][0],
+				regs_ref_base[i][1],
+				regs_ref_base[i][2],
+				ctx->run.h264d.dpb_buf[i]);
+		} else {
+			RK3288_REGS_WR(regs,
+				regs_ref_base[i][0],
+				regs_ref_base[i][1],
+				regs_ref_base[i][2],
+				ctx->dst_buf);
+		}
+	}
 
 	RK3288_REGS_WRITE(regs, HWIF_STREAM_LEN,  ctx->src_size[0]);
 	RK3288_REGS_WRITE(regs, HWIF_QTABLE_BASE,
 		ctx->hw.h264d.priv_tbl_buf_dma);
 
-	//compare_regs(regs, dec_param->verify_regs.in_regs, REG_NUM_9190_DEC);
 	/* Start the hardware. */
 	rk3288_vpu_decode(ctx->dev, regs);
 }

@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "81442858_2fed4918",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-16T04:50:19Z",
+      "side": 1,
+      "message": "__maybe_unused provides better compile coverage in general so I believe it is preferred now to mark suspend and resume with __maybe_unused instead of guarding with #ifdef.",
+      "parentUuid": "e1e7a492_25cf98ed",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1ec607c_01a36a84",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 28

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1dbec04_d00bdc44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:38:48Z",
+      "side": 1,
+      "message": "I\u0027d like to see some description of what this patch is here.",
+      "revId": "e9029293ceb8f1e9980bbb459817b332e7c3f76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_8f153565",
+        "filename": "net/core/dev.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:38:48Z",
+      "side": 1,
+      "message": "This would be more readable as:\n\n    if (!IS_ENABLED(CONFIG_ETHERNET_PACKET_MANGLE) ||\n        !dev-\u003eeth_mangle_txt ||\n        (skb \u003d dev-\u003eeth_mangle_tx(dev, skb)) !\u003d NULL)) {",
+      "revId": "e9029293ceb8f1e9980bbb459817b332e7c3f76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

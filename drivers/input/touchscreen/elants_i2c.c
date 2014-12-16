@@ -175,6 +175,7 @@ struct mt_device {
 /* struct elants_data - represents a global define of elants device */
 struct elants_data {
 	bool wake_irq_enabled;
+	bool wake_on_touch_enabled;
 
 	u16 hw_version;
 	u16 fw_version;
@@ -411,9 +412,36 @@ static ssize_t show_iap_mode(struct device *dev,
 		       (ts->iap_mode == 0) ? "Normal" : "Recovery");
 }
 
+
+/*
+ * Show wake_on_touch_enabled flag.
+ * 1: enable wake on touch
+ * 0: disable wake on touch
+ */
+static ssize_t write_wot_mode(struct device *dev,
+			      struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct elants_data *ts = i2c_get_clientdata(client);
+	int error;
+
+	error = mutex_lock_interruptible(&ts->sysfs_mutex);
+	if (error)
+		return error;
+
+	ts->wake_on_touch_enabled = (buf[0] == '1');
+
+
+	mutex_unlock(&ts->sysfs_mutex);
+	dev_dbg(dev, "wake on touch enabled: %d\n", ts->wake_on_touch_enabled);
+	return error ?: count;
+}
+
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, calibrate_store);
 static DEVICE_ATTR(iap_mode, S_IRUGO, show_iap_mode, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, write_update_fw);
+static DEVICE_ATTR(wot_mode, S_IWUSR, NULL,  write_wot_mode);
 
 struct elants_version_attribute {
 	struct device_attribute dattr;
@@ -468,7 +496,7 @@ static struct attribute *elan_attributes[] = {
 	&dev_attr_calibrate.attr,
 	&dev_attr_update_fw.attr,
 	&dev_attr_iap_mode.attr,
-
+	&dev_attr_wot_mode.attr,
 	&elants_ver_attr_fw_version.dattr.attr,
 	&elants_ver_attr_hw_version.dattr.attr,
 	&elants_ver_attr_test_version.dattr.attr,
@@ -1733,6 +1761,10 @@ static int elan_probe(struct i2c_client *client, const struct i2c_device_id *id)
 	 */
 	if (!client->dev.of_node)
 		device_init_wakeup(&client->dev, true);
+	else
+		ts->wake_on_touch_enabled =
+				of_property_read_bool(client->dev.of_node,
+				"elan,wake-on-touch");
 
 	/* register sysfs */
 	if (sysfs_create_group(&client->dev.kobj, &elan_attribute_group))
@@ -1757,13 +1789,15 @@ static int elan_suspend(struct device *dev)
 
 	mutex_lock(&ts->i2c_mutex);
 
-	for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
-		rc = elan_set_data(client, set_sleep_cmd,
-				   sizeof(set_sleep_cmd));
-		if (rc < 0)
-			dev_err(&client->dev, "suspend command failed!\n");
-		else
-			break;
+	if (!ts->wake_on_touch_enabled) {
+		for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
+			rc = elan_set_data(client, set_sleep_cmd,
+					   sizeof(set_sleep_cmd));
+			if (rc < 0)
+				dev_err(&client->dev, "suspend command failed!\n");
+			else
+				break;
+		}
 	}
 
 	if (device_may_wakeup(dev))
@@ -1793,14 +1827,15 @@ static int elan_resume(struct device *dev)
 		disable_irq_wake(client->irq);
 
 	mutex_lock(&ts->i2c_mutex);
-
-	for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
-		rc = elan_set_data(client, set_active_cmd,
-				   sizeof(set_active_cmd));
-		if (rc < 0)
-			dev_err(&client->dev, "resume command failed!\n");
-		else
-			break;
+	if (!ts->wake_on_touch_enabled) {
+		for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
+			rc = elan_set_data(client, set_active_cmd,
+					   sizeof(set_active_cmd));
+			if (rc < 0)
+				dev_err(&client->dev, "resume command failed!\n");
+			else
+				break;
+		}
 	}
 
 	enable_irq(client->irq);

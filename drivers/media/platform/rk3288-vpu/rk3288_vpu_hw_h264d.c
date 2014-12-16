@@ -16,6 +16,99 @@
 #define REG_NUM_9190_DEC_PP                     (REG_NUM_9190_DEC \
                                                 +REG_NUM_9190_PP)
 
+
+#define DEBUG_PR(type, param)	\
+	do {	\
+		if (sizeof(type)==1){	\
+			pr_info("*_*"#param": 0x%02x\n", param);	\
+		} else if (sizeof(type)==2) {	\
+			pr_info("*_*"#param": 0x%04x\n", param);	\
+		} else if (sizeof(type)==4) { \
+			pr_info("*_*"#param": 0x%08x\n", param); \
+		}	\
+	} while(0)
+
+void dump_sps(struct v4l2_ctrl_h264_sps *sps)
+{
+	DEBUG_PR(uint8_t, sps->profile_idc);
+	DEBUG_PR(uint8_t, sps->constraint_set_flags);
+	DEBUG_PR(uint8_t, sps->level_idc);
+	DEBUG_PR(uint8_t, sps->seq_parameter_set_id);
+	DEBUG_PR(uint8_t, sps->chroma_format_idc);
+	DEBUG_PR(uint8_t, sps->bit_depth_luma_minus8);
+	DEBUG_PR(uint8_t, sps->bit_depth_chroma_minus8);
+	DEBUG_PR(uint8_t, sps->log2_max_frame_num_minus4);
+	DEBUG_PR(uint8_t, sps->pic_order_cnt_type);
+	DEBUG_PR(uint8_t, sps->log2_max_pic_order_cnt_lsb_minus4);
+	DEBUG_PR(int32_t, sps->offset_for_non_ref_pic);
+	DEBUG_PR(int32_t, sps->offset_for_top_to_bottom_field);
+	DEBUG_PR(uint8_t, sps->num_ref_frames_in_pic_order_cnt_cycle);
+	DEBUG_PR(uint8_t, sps->max_num_ref_frames);
+	DEBUG_PR(uint16_t, sps->pic_width_in_mbs_minus1);
+	DEBUG_PR(uint16_t, sps->pic_height_in_map_units_minus1);
+	DEBUG_PR(uint8_t, sps->flags);
+	//DEBUG_PR_S(sps->offset_for_ref_frame, sps->offset_for_ref_frame);
+}
+
+void dump_pps(struct v4l2_ctrl_h264_pps *pps)
+{
+	DEBUG_PR(uint8_t, pps->pic_parameter_set_id);
+	DEBUG_PR(uint8_t, pps->seq_parameter_set_id);
+	DEBUG_PR(uint8_t, pps->num_ref_idx_l0_default_active_minus1);
+	DEBUG_PR(uint8_t, pps->num_ref_idx_l1_default_active_minus1);
+	DEBUG_PR(uint8_t, pps->weighted_bipred_idc);
+	DEBUG_PR(int8_t, pps->pic_init_qp_minus26);
+	DEBUG_PR(int8_t, pps->pic_init_qs_minus26);
+	DEBUG_PR(int8_t, pps->chroma_qp_index_offset);
+	DEBUG_PR(int8_t, pps->second_chroma_qp_index_offset);
+	DEBUG_PR(uint8_t, pps->flags);
+}
+
+void dump_slice(struct v4l2_ctrl_h264_slice_param *slice)
+{
+	DEBUG_PR(uint32_t, slice->header_bit_size);
+	DEBUG_PR(uint16_t, slice->first_mb_in_slice);
+	DEBUG_PR(uint8_t, slice->slice_type);
+	DEBUG_PR(uint8_t, slice->pic_parameter_set_id);
+	DEBUG_PR(uint8_t, slice->colour_plane_id);
+	DEBUG_PR(uint16_t, slice->frame_num);
+	DEBUG_PR(uint16_t, slice->idr_pic_id);
+	DEBUG_PR(uint16_t, slice->pic_order_cnt_lsb);
+	DEBUG_PR(int32_t, slice->delta_pic_order_cnt_bottom);
+	DEBUG_PR(int32_t, slice->delta_pic_order_cnt0);
+	DEBUG_PR(int32_t, slice->delta_pic_order_cnt1);
+	DEBUG_PR(uint8_t, slice->redundant_pic_cnt);
+
+	DEBUG_PR(uint32_t, slice->dec_ref_pic_marking_bitsize);
+	DEBUG_PR(uint8_t, slice->cabac_init_idc);
+	DEBUG_PR(int8_t, slice->slice_qp_delta);
+	DEBUG_PR(int8_t, slice->slice_qs_delta);
+	DEBUG_PR(uint8_t, slice->disable_deblocking_filter_idc);
+	DEBUG_PR(int8_t, slice->slice_alpha_c0_offset_div2);
+	DEBUG_PR(int8_t, slice->slice_beta_offset_div2);
+	DEBUG_PR(uint32_t, slice->slice_group_change_cycle);
+	DEBUG_PR(uint8_t, slice->num_ref_idx_l0_active_minus1);
+	DEBUG_PR(uint8_t, slice->num_ref_idx_l1_active_minus1);
+	DEBUG_PR(uint8_t, slice->flags);
+}
+
+void dump_dec(struct v4l2_ctrl_h264_decode_param *dec)
+{
+	u32 i = 0;
+	DEBUG_PR(uint32_t, dec->num_slices);
+	DEBUG_PR(uint8_t, dec->idr_pic_flag);
+	DEBUG_PR(uint8_t, dec->nal_ref_idc);
+	for (i = 0; i < 16; i++) {
+		DEBUG_PR(uint8_t, dec->ref_pic_list_p0[i]);
+	}
+	for (i = 0; i < 16; i++) {
+		DEBUG_PR(uint8_t, dec->ref_pic_list_b0[i]);
+	}
+	for (i = 0; i < 16; i++) {
+		DEBUG_PR(uint8_t, dec->ref_pic_list_b1[i]);
+	}
+}
+
 #define REGS_VALUES(pre, post) \
 	{pre##post##_BASE, pre##post##_MASK, pre##post##_LSB}
 
@@ -128,6 +221,11 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u8 field_pic_flag = (slice->flags & V4L2_SLICE_FLAG_FIELD_PIC) ? 1 : 0;
 	u8 bottom_field_flag = (slice->flags & V4L2_SLICE_FLAG_BOTTOM_FIELD) ? 1 : 0;
 	memset(regs, 0, sizeof(regs));
+	vpu_debug_enter();
+	dump_sps(sps);
+	dump_pps(pps);
+	dump_slice(slice);
+	dump_dec(dec_param);
 	/* hardware basic info init */
 	RK3288_REGS_WRITE(regs, HWIF_DEC_TIMEOUT_E, 		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_ENDIAN, 		1);
@@ -337,4 +435,5 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* Start the hardware. */
 	rk3288_vpu_decode(ctx->dev, regs);
+	vpu_debug_leave();
 }

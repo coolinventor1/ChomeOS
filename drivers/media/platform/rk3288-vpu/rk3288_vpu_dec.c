@@ -664,6 +664,11 @@ static int vidioc_streamoff(struct file *file, void *priv,
 	return ret;
 }
 
+extern void dump_sps(struct v4l2_ctrl_h264_sps *sps);
+extern void dump_pps(struct v4l2_ctrl_h264_pps *pps);
+extern void dump_slice(struct v4l2_ctrl_h264_slice_param *slice);
+extern void dump_dec(struct v4l2_ctrl_h264_decode_param *slice);
+
 static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
@@ -672,7 +677,7 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 
 	vpu_debug_enter();
 
-	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+	vpu_debug(4, "ctrl id %d store %d\n", ctrl->id, ctrl->store);
 
 	/* intercept s_ext_ctrl here, and check if we need to report err */
 	switch (ctrl->id) {
@@ -702,19 +707,28 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_MPEG_VIDEO_H264_SPS:
+		pr_info("rk3288_vpu_dec_s_ctrl: V4L2_CID_MPEG_VIDEO_H264_SPS\n");
 		ctx->run.h264d.sps = ctrl->p_new.p;
+		dump_sps(ctx->run.h264d.sps);
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_PPS:
+		pr_info("rk3288_vpu_dec_s_ctrl: V4L2_CID_MPEG_VIDEO_H264_PPS\n");
 		ctx->run.h264d.pps = ctrl->p_new.p;
+		dump_pps(ctx->run.h264d.pps);
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
+		pr_info("rk3288_vpu_dec_s_ctrl: V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX\n");
 		ctx->run.h264d.scaling_matrix = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
+		pr_info("rk3288_vpu_dec_s_ctrl: V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM\n");
 		ctx->run.h264d.slice_param = ctrl->p_new.p;
+		dump_slice(ctx->run.h264d.slice_param);
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		pr_info("rk3288_vpu_dec_s_ctrl: V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM\n");
 		ctx->run.h264d.decode_param = ctrl->p_new.p;
+		dump_dec(ctx->run.h264d.decode_param);
 		break;
 
 	default:
@@ -1305,6 +1319,8 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	struct v4l2_ctrl_h264_decode_param *decode_param;
 	int i;
 
+	vpu_debug_enter();
+
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
 	for (i = 0; i < ctx->dst_bufs_cnt; ++i) {
@@ -1332,6 +1348,8 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 	} break;
 	}
 	ctx->bitstream_size = vb2_get_plane_payload(ctx->vb2_src_buf, 0);
+	pr_info("rk3288_vpu_dec_prepare_run: bitstream_size %d\n", ctx->bitstream_size);
+	vpu_debug_leave();
 }
 
 static void rk3288_vpu_dec_run_done(struct rk3288_vpu_ctx *ctx, int result)

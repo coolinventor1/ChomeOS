@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041da64d_c3c43622",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "nit: inconsistent indentation",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_a3bf3a83",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem like the right place for this.  perhaps down below all these other #defines?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_c528eced",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "comment style, here and elsewhere throughout the file",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_03cf2e3c",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "Since you did the clk_get_rate() in -\u003eset_rate() below, shouldn\u0027t parent_rate now be correct?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_85c0a4bf",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_65c5a0cd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "u16",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_a1c03e28",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "maybe do something like you did for ddr3_cw_cwl above?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_818f7a0e",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_c3db56fa",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "huh? this doesn\u0027t have anything to do with resume code, does it?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_25cf98ed",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "maybe wrap this is #ifdef CONFIG_PM_SLEEP instead?",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_01a36a84",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:50:56Z",
+      "side": 1,
+      "message": "You still need a binding doc for this.\n\nBut now that I think about it, I think it would also be better for the dmcclk to be registered from clk-rk3288.c like is being done for the armclk.  Something like rockchip_clk_register_dmcclk() which sets up all these resources and then registers the clock.  Then you wouldn\u0027t need to bind to the DMC node.",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

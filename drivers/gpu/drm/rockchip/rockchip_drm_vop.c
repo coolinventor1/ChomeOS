@@ -60,6 +60,24 @@
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
 
+enum vop_data_format {
+	VOP_FMT_ARGB8888 = 0,
+	VOP_FMT_RGB888,
+	VOP_FMT_RGB565,
+	VOP_FMT_YUV420SP = 4,
+	VOP_FMT_YUV422SP,
+	VOP_FMT_YUV444SP,
+};
+
+struct vop_win_update {
+	enum vop_data_format format;
+	uint32_t y_vir_stride;
+	dma_addr_t yrgb_mst;
+	uint32_t dsp_info;
+	uint32_t dsp_st;
+	bool is_alpha;
+};
+
 struct vop_win {
 	struct drm_plane base;
 	const struct vop_win_data *data;
@@ -111,15 +129,6 @@ struct vop {
 	int pipe;
 
 	struct vop_win win[];
-};
-
-enum vop_data_format {
-	VOP_FMT_ARGB8888 = 0,
-	VOP_FMT_RGB888,
-	VOP_FMT_RGB565,
-	VOP_FMT_YUV420SP = 4,
-	VOP_FMT_YUV422SP,
-	VOP_FMT_YUV444SP,
 };
 
 struct vop_reg_data {
@@ -526,6 +535,41 @@ static int vop_win_queue(struct vop_win *vop_win,
 	return 0;
 }
 
+static void vop_win_update_commit(struct vop_win *vop_win,
+				  const struct vop_win_update *update)
+{
+	struct vop *vop = vop_win->vop;
+	const struct vop_win_data *win = vop_win->data;
+	uint32_t val;
+
+	spin_lock(&vop->reg_lock);
+
+	VOP_WIN_SET(vop, win, format, update->format);
+	VOP_WIN_SET(vop, win, yrgb_vir, update->y_vir_stride);
+	VOP_WIN_SET(vop, win, yrgb_mst, update->yrgb_mst);
+	VOP_WIN_SET(vop, win, act_info, update->dsp_info);
+	VOP_WIN_SET(vop, win, dsp_info, update->dsp_info);
+	VOP_WIN_SET(vop, win, dsp_st, update->dsp_st);
+
+	if (update->is_alpha) {
+		VOP_WIN_SET(vop, win, dst_alpha_ctl,
+			    DST_FACTOR_M0(ALPHA_SRC_INVERSE));
+		val = SRC_ALPHA_EN(1) | SRC_COLOR_M0(ALPHA_SRC_PRE_MUL) |
+			SRC_ALPHA_M0(ALPHA_STRAIGHT) |
+			SRC_BLEND_M0(ALPHA_PER_PIX) |
+			SRC_ALPHA_CAL_M0(ALPHA_NO_SATURATION) |
+			SRC_FACTOR_M0(ALPHA_ONE);
+		VOP_WIN_SET(vop, win, src_alpha_ctl, val);
+	} else {
+		VOP_WIN_SET(vop, win, src_alpha_ctl, SRC_ALPHA_EN(0));
+	}
+
+	VOP_WIN_SET(vop, win, enable, 1);
+
+	vop_cfg_done(vop);
+	spin_unlock(&vop->reg_lock);
+}
+
 static int vop_update_plane_event(struct drm_plane *plane,
 				  struct drm_crtc *crtc,
 				  struct drm_framebuffer *fb, int crtc_x,
@@ -536,8 +580,6 @@ static int vop_update_plane_event(struct drm_plane *plane,
 				  struct drm_pending_vblank_event *event)
 {
 	struct vop_win *vop_win = to_vop_win(plane);
-	const struct vop_win_data *win = vop_win->data;
-	struct vop *vop = to_vop(crtc);
 	struct drm_gem_object *obj;
 	struct rockchip_gem_object *rk_obj;
 	unsigned long offset;
@@ -545,11 +587,6 @@ static int vop_update_plane_event(struct drm_plane *plane,
 	unsigned int actual_h;
 	unsigned int dsp_stx;
 	unsigned int dsp_sty;
-	unsigned int y_vir_stride;
-	dma_addr_t yrgb_mst;
-	enum vop_data_format format;
-	uint32_t val;
-	bool is_alpha;
 	bool visible;
 	int ret;
 	struct drm_rect dest = {
@@ -570,6 +607,7 @@ static int vop_update_plane_event(struct drm_plane *plane,
 		.y2 = crtc->mode.vdisplay,
 	};
 	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
+	struct vop_win_update update;
 
 	ret = drm_plane_helper_check_update(plane, crtc, fb,
 					    &src, &dest, &clip,
@@ -582,10 +620,10 @@ static int vop_update_plane_event(struct drm_plane *plane,
 	if (!visible)
 		return 0;
 
-	is_alpha = is_alpha_support(fb->pixel_format);
-	format = vop_convert_format(fb->pixel_format);
-	if (format < 0)
-		return format;
+	update.is_alpha = is_alpha_support(fb->pixel_format);
+	update.format = vop_convert_format(fb->pixel_format);
+	if (update.format < 0)
+		return update.format;
 
 	obj = rockchip_fb_get_gem_obj(fb, 0);
 	if (!obj) {
@@ -597,55 +635,29 @@ static int vop_update_plane_event(struct drm_plane *plane,
 
 	actual_w = (src.x2 - src.x1) >> 16;
 	actual_h = (src.y2 - src.y1) >> 16;
+	update.dsp_info = ((actual_h - 1) << 16) | ((actual_w - 1) & 0xffff);
+
 	crtc_x = max(0, crtc_x);
 	crtc_y = max(0, crtc_y);
 
 	dsp_stx = crtc_x + crtc->mode.htotal - crtc->mode.hsync_start;
 	dsp_sty = crtc_y + crtc->mode.vtotal - crtc->mode.vsync_start;
+	update.dsp_st = (dsp_sty << 16) | (dsp_stx & 0xffff);
 
 	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
 	offset += (src.y1 >> 16) * fb->pitches[0];
-	yrgb_mst = rk_obj->dma_addr + offset;
+	update.yrgb_mst = rk_obj->dma_addr + offset;
 
-	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
+	update.y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
 
 	drm_framebuffer_reference(fb);
-	ret = vop_win_queue(vop_win, fb, yrgb_mst, event);
+	ret = vop_win_queue(vop_win, fb, update.yrgb_mst, event);
 	if (ret) {
 		drm_framebuffer_unreference(fb);
 		return ret;
 	}
 
-	spin_lock(&vop->reg_lock);
-
-	VOP_WIN_SET(vop, win, format, format);
-	VOP_WIN_SET(vop, win, yrgb_vir, y_vir_stride);
-	VOP_WIN_SET(vop, win, yrgb_mst, yrgb_mst);
-	val = (actual_h - 1) << 16;
-	val |= (actual_w - 1) & 0xffff;
-	VOP_WIN_SET(vop, win, act_info, val);
-	VOP_WIN_SET(vop, win, dsp_info, val);
-	val = dsp_sty << 16;
-	val |= dsp_stx & 0xffff;
-	VOP_WIN_SET(vop, win, dsp_st, val);
-
-	if (is_alpha) {
-		VOP_WIN_SET(vop, win, dst_alpha_ctl,
-			    DST_FACTOR_M0(ALPHA_SRC_INVERSE));
-		val = SRC_ALPHA_EN(1) | SRC_COLOR_M0(ALPHA_SRC_PRE_MUL) |
-			SRC_ALPHA_M0(ALPHA_STRAIGHT) |
-			SRC_BLEND_M0(ALPHA_PER_PIX) |
-			SRC_ALPHA_CAL_M0(ALPHA_NO_SATURATION) |
-			SRC_FACTOR_M0(ALPHA_ONE);
-		VOP_WIN_SET(vop, win, src_alpha_ctl, val);
-	} else {
-		VOP_WIN_SET(vop, win, src_alpha_ctl, SRC_ALPHA_EN(0));
-	}
-
-	VOP_WIN_SET(vop, win, enable, 1);
-
-	vop_cfg_done(vop);
-	spin_unlock(&vop->reg_lock);
+	vop_win_update_commit(vop_win, &update);
 
 	return 0;
 }

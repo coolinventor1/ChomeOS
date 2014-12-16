@@ -222,6 +222,24 @@
       "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "618014c5_d9f6b76d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T21:46:01Z",
+      "side": 1,
+      "message": "\u003e But now that I think about it, I think it would also be better for the dmcclk to be registered from clk-rk3288.c like is being done for the armclk. Something like rockchip_clk_register_dmcclk() which sets up all these resources and then registers the clock. Then you wouldn\u0027t need to bind to the DMC node.\n\nI\u0027ve talked with Derek offline about this and given that we\u0027re pressed for time, I\u0027m not going to push for this.  I think it is the most correct way of doing it, and it\u0027s probably what upstream will ask for as well, but it sounds like we don\u0027t have the time to go down this route at the moment.",
+      "parentUuid": "c1ec607c_01a36a84",
+      "revId": "d9f6241ae9355e122ff81aadd87878c5bce9877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

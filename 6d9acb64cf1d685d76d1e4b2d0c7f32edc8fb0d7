@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "e1108440_7a8f790f",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-16T00:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840d16be_addb09fb",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_7bfd8712",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 20
@@ -772,6 +790,24 @@
     },
     {
       "key": {
+        "uuid": "84bc3633_950d24e0",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-16T00:32:38Z",
+      "side": 1,
+      "message": "Are we going to change the DT value on any boards? It\u0027s currently 21.",
+      "parentUuid": "44a87ea2_46bfc82f",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_20e2caaa",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -860,6 +896,24 @@
     },
     {
       "key": {
+        "uuid": "e1108440_faeca9cb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-16T00:32:38Z",
+      "side": 1,
+      "message": "Done. We already prevent access to dram by pausing the other cpus and disabling interrupts.",
+      "parentUuid": "e433327d_a2c45e20",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d5ba01_6023f2cc",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 20
@@ -889,6 +943,24 @@
       "side": 1,
       "message": "what do you think? Derek",
       "parentUuid": "a4d5ba01_6023f2cc",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b2ae5b_9ae6f1bb",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-16T00:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a87ea2_26603c22",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1204,6 +1276,24 @@
       "side": 1,
       "message": "Derek, Can you handle this?",
       "parentUuid": "a4521a4f_9bd84fad",
+      "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a10a0c12_38da292f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-16T00:32:38Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "840d16be_2dd95907",
       "revId": "6d9acb64cf1d685d76d1e4b2d0c7f32edc8fb0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

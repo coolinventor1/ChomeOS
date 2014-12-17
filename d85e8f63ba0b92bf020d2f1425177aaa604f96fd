@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e126c4f7_ca1b030c",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-17T19:51:58Z",
+      "side": 1,
+      "message": "You didn\u0027t address my comment from the last patch set.  I meant that \"flag\" and \"cpufreq_val\" aren\u0027t good variable names and don\u0027t really provide any insight into their use.  Maybe something like \"updating\" and \"min_freq\"?",
+      "revId": "d85e8f63ba0b92bf020d2f1425177aaa604f96fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

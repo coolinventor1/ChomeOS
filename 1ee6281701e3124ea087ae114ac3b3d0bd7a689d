@@ -87,6 +87,24 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "816b48dc_3dcf97ed",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-17T03:26:38Z",
+      "side": 1,
+      "message": "what do you mean by can\u0027t work?\nAlso there is no way you want to put 50dB of gain on to you analog mic.",
+      "parentUuid": "81b988ac_47740e71",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

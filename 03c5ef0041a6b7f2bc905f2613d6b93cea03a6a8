@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c12b80c1_ec71c37b",
+        "filename": "Documentation/devicetree/bindings/clock/rockchip,rk3288-dmc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-17T19:47:41Z",
+      "side": 1,
+      "message": "I think you might be better off just searching for these nodes in the DT by compatible string (like the SMP and suspend/resume code does) rather than putting all these phandles in the dmc node.  But that\u0027s a cleanup for another time I suppose.",
+      "revId": "03c5ef0041a6b7f2bc905f2613d6b93cea03a6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

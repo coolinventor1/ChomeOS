@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41eeb0c7_0d209108",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-17T14:15:12Z",
+      "side": 1,
+      "message": "How does the value of this variable relates to \"hibernation\"? What about \"needs_reset\"? Or maybe even better, do you need this variable at all if it\u0027s just used once? You could just pass pdata-\u003ereset_resume to ehci_resume() directly.\n\nBy the way, the whitespace between variable type and name should be just a single space.",
+      "revId": "704a3f229df89857edc29282e96ebd82b7381db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

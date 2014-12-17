@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c12b80c1_4940c163",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-17T10:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d640_ba238d41",
+      "revId": "972a55b19ad92958b4e85924db9f405f7a945f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4521a4f_7b13bb02",
         "filename": "include/soc/rockchip/memory.h",
         "patchSetId": 3

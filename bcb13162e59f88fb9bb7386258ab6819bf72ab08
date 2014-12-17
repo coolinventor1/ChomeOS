@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f83889_0bb19d87",
+        "filename": "Documentation/devicetree/bindings/usb/usb-ehci.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-17T14:09:42Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me, but couldn\u0027t the name be a bit more meaningful?\n\nWhat would you say about \"needs-reset-on-resume\"? \"Resume\" still sounds a little bit software-related, but I can\u0027t think of anything better unfortunately.",
+      "revId": "bcb13162e59f88fb9bb7386258ab6819bf72ab08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

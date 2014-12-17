@@ -51,6 +51,24 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a59882_49ac252e",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-17T02:35:48Z",
+      "side": 1,
+      "message": "yes, note that that change will apply to all veyron boards, and that 30dB is a little on the heavy side.  If you want it to be for a specific veyron board you\u0027ll have to add a veyron_board directory.",
+      "parentUuid": "81b988ac_a7caaa55",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

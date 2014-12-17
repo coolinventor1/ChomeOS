@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "014af898_5b408363",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-17T10:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e7a492_659b60dc",
+      "revId": "ffad06e2592fd504fcf26971e74cdeeb0998a1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1ec607c_01680a8c",
         "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
         "patchSetId": 27
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a1520c4f_d8880d49",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-17T10:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ec607c_01680a8c",
+      "revId": "ffad06e2592fd504fcf26971e74cdeeb0998a1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1e7a492_05aa54de",
         "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
         "patchSetId": 27
@@ -47,6 +83,24 @@
       "writtenOn": "2014-12-16T03:04:42Z",
       "side": 1,
       "message": "why is this dynamically allocated?",
+      "revId": "ffad06e2592fd504fcf26971e74cdeeb0998a1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c12b80c1_49d9e187",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-12-17T10:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e7a492_05aa54de",
       "revId": "ffad06e2592fd504fcf26971e74cdeeb0998a1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

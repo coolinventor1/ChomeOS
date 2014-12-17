@@ -69,6 +69,24 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81b988ac_47740e71",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-17T03:15:14Z",
+      "side": 1,
+      "message": "I know,\nIn general, we should  valid  to change as follows:\n\nlocalhost / # amixer -c0 cset numid\u003d4 2\nnumid\u003d4,iface\u003dMIXER,name\u003d\u0027MIC2 Boost Volume\u0027\n  ; type\u003dINTEGER,access\u003drw---R--,values\u003d1,min\u003d0,max\u003d2,step\u003d0\n  : values\u003d2\n  | dBrange-\n    rangemin\u003d0,,rangemax\u003d1\n      | dBscale-min\u003d0.00dB,step\u003d20.00dB,mute\u003d0\n    rangemin\u003d2,,rangemax\u003d2\n      | dBscale-min\u003d30.00dB,step\u003d0.00dB,mute\u003d0\n\nlocalhost / # amixer -c0 cset numid\u003d6 20  \nnumid\u003d6,iface\u003dMIXER,name\u003d\u0027MIC2 Volume\u0027\n  ; type\u003dINTEGER,access\u003drw---R--,values\u003d1,min\u003d0,max\u003d20,step\u003d0\n  : values\u003d20\n  | dBscale-min\u003d0.00dB,step\u003d1.00dB,mute\u003d0\n\nBut,can\u0027t work. \nanyway,I will check it and change in UCM.",
+      "parentUuid": "01a59882_49ac252e",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

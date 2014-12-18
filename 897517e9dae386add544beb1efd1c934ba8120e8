@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61d9f46e_b48ea8be",
+        "filename": "drivers/soc/qcom/qcom_tcsr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-18T23:31:18Z",
+      "side": 1,
+      "message": "Do you have documentation on TCSR that you can share?  This is a black box to me.",
+      "revId": "897517e9dae386add544beb1efd1c934ba8120e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

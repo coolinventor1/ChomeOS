@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1eaa0ee_548662a7",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-18T23:19:03Z",
+      "side": 1,
+      "message": "In the ADM programming reference I have (80_Y6477_19 Rev A, dated June 6), bit 29 is Reserved.\nAre you sure you are supposed to set it?",
+      "range": {
+        "startLine": 487,
+        "startChar": 8,
+        "endLine": 487,
+        "endChar": 25
+      },
+      "revId": "e5bbedb3a31583d7da0cbd317d1cc617c4e4f728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

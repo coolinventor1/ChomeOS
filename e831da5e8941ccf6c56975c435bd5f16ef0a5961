@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2197fc55_2cc1f361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1122034
+      },
+      "writtenOn": "2014-12-18T06:14:47Z",
+      "side": 1,
+      "message": "ok, I think you mean I should format commit message as:\nCHROMIUM: ARM: dts: rockchip: add Synaptics touchpad support into Jerry device tree.\n\nI will correct the two problems and re-submit a patch.",
+      "parentUuid": "e1824418_2a463f83",
+      "revId": "e831da5e8941ccf6c56975c435bd5f16ef0a5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01e678ff_24573823",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1

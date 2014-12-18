@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0194b84f_8b5acdc2",
+        "filename": "arch/arm/boot/dts/tegra124-nyan-blaze-emc.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1108559
+      },
+      "writtenOn": "2014-12-18T09:25:15Z",
+      "side": 1,
+      "message": "can we use the table of ram-code \u003d 1, and set nvidia,ram-code \u003d \u003c1 4 \u003e;",
+      "revId": "fe0286ab5d9b65eadb7699eb2b70b56b94113e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

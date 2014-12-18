@@ -16,6 +16,23 @@
       "revId": "501b6b7e3c3bf8c6cc9fe98a4b6db1a22c442e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1a3ecb1_d34ac61f",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1890,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-18T17:49:08Z",
+      "side": 1,
+      "message": "this patch changes the data type of port_vlan to unsigned, therefore the check for negative values isn\u0027t needed anymore",
+      "revId": "501b6b7e3c3bf8c6cc9fe98a4b6db1a22c442e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

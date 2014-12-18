@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e1824418_2a463f83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1122034
+      },
+      "writtenOn": "2014-12-18T04:56:17Z",
+      "side": 1,
+      "message": "Do you mean that I should use touchpad rather than trackpad? Or should I use different name such as trackpad1?",
+      "parentUuid": "21e9bccf_4bc1b160",
+      "revId": "e831da5e8941ccf6c56975c435bd5f16ef0a5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01e678ff_24573823",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-18T03:18:29Z",
       "side": 1,
       "message": "shouldn\u0027t this be in the jerry dts instead?",
+      "revId": "e831da5e8941ccf6c56975c435bd5f16ef0a5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2197fc55_ac032335",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1122034
+      },
+      "writtenOn": "2014-12-18T04:56:17Z",
+      "side": 1,
+      "message": "I will move this to rk3288-jerry-rev3.dts",
+      "parentUuid": "01e678ff_24573823",
       "revId": "e831da5e8941ccf6c56975c435bd5f16ef0a5961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

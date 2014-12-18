@@ -16,6 +16,24 @@
       "revId": "91935f7963da84eab29535011bd574a55a3d9dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0194b84f_4b79c5ec",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-12-18T14:32:03Z",
+      "side": 1,
+      "message": "In the dmcfreq driver,It will use the function\nof syscon_regmap_lookup_by_phandle(dev-\u003eof_node,\"rockchip,dmc\") to get dmc base address.\n(https://chromium-review.googlesource.com/#/c/231601/ and  https://chromium-review.googlesource.com/#/c/231479/)",
+      "parentUuid": "c12b80c1_2cbabb94",
+      "revId": "91935f7963da84eab29535011bd574a55a3d9dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

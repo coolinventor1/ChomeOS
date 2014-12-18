@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e197a45c_85ddc49d",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-18T19:35:55Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "revId": "1b3fe98e9eeada91526dd007c385d40d9a8bcc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1a3ecb1_39077310",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-18T19:35:55Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "revId": "1b3fe98e9eeada91526dd007c385d40d9a8bcc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

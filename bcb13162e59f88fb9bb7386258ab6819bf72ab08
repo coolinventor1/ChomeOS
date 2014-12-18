@@ -16,6 +16,24 @@
       "revId": "bcb13162e59f88fb9bb7386258ab6819bf72ab08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "812508f1_219ac2ff",
+        "filename": "Documentation/devicetree/bindings/usb/usb-ehci.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-18T01:10:52Z",
+      "side": 1,
+      "message": "I only suggested this name because it\u0027s kinda an established concept in the USB core for a flag that makes USB devices reset when they are resumed. In fact, the primary effect of setting this property is that ehci_resume() will call usb_root_hub_lost_power(), which essentially only does \u0027rhdev-\u003ereset_resume \u003d 1\u0027 (rhdev is the struct usb_device for the root hub) and lets the generic USB core code take it from there.",
+      "parentUuid": "01f83889_0bb19d87",
+      "revId": "bcb13162e59f88fb9bb7386258ab6819bf72ab08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

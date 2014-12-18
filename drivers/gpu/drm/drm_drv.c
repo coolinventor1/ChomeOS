@@ -52,6 +52,11 @@
 #include <drm/drmP.h>
 #include <drm/drm_core.h>
 
+bool drm_atomic = 0;
+
+MODULE_PARM_DESC(atomic, "Enable experimental atomic KMS API");
+
+module_param_named(atomic, drm_atomic, bool, 0600);
 
 static int drm_version(struct drm_device *dev, void *data,
 		       struct drm_file *file_priv);

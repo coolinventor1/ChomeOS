@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2197fc55_2fcf25bf",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-12-18T14:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e126c4f7_0ae87b87",
+      "revId": "25fd09343d9f72bd83285de5145b6f7d3e9d3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e126c4f7_6addb7ed",
         "filename": "arch/arm/mach-rockchip/rockchip.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-17T19:23:45Z",
       "side": 1,
       "message": "\"Cortex-A9\"? I don\u0027t that\u0027s right :).  Also, you could just use of_machine_is_compatible in the map_io() callback instead of creating a separate machine type.",
+      "revId": "25fd09343d9f72bd83285de5145b6f7d3e9d3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1824418_8d24a54c",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-12-18T14:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e126c4f7_6addb7ed",
       "revId": "25fd09343d9f72bd83285de5145b6f7d3e9d3062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

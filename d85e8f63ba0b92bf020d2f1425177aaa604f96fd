@@ -16,6 +16,24 @@
       "revId": "d85e8f63ba0b92bf020d2f1425177aaa604f96fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61d9f46e_3793da69",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e126c4f7_ca1b030c",
+      "revId": "d85e8f63ba0b92bf020d2f1425177aaa604f96fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

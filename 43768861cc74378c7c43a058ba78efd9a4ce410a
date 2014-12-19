@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810d08be_cafd037c",
+        "filename": "drivers/net/wireless-3.8/mwifiex/sta_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-12-19T15:10:09Z",
+      "side": 1,
+      "message": "This close-brace is misaligned.",
+      "revId": "43768861cc74378c7c43a058ba78efd9a4ce410a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

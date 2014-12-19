@@ -22,6 +22,24 @@
       "revId": "e600eb51223d4af8fe79a0d849025a4a053505ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41ff90b8_c8ed0f4a",
+        "filename": "arch/mips/pistachio/init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-19T18:48:29Z",
+      "side": 1,
+      "message": "I generally prefer to avoid unnecessary parenthesis in simpler expressions like this.",
+      "parentUuid": "e11c04fd_1ad81d01",
+      "revId": "e600eb51223d4af8fe79a0d849025a4a053505ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

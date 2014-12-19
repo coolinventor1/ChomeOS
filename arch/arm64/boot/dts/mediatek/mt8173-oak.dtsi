@@ -273,7 +273,8 @@
 		compatible = "analogix,anx7814";
 		status = "okay";
 		reg = <0x72>;
-		cable-det-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
+		interrupt-parent = <&pio>;
+		interrupts = <36 IRQ_TYPE_LEVEL_HIGH>;	/* cable-det */
 		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
 		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
@@ -399,7 +400,8 @@
 		pins1 {
 			pinmux = <MT8173_PIN_33_DAICLK__FUNC_GPIO33>,
 				 <MT8173_PIN_35_DAIPCMOUT__FUNC_GPIO35>,
-				 <MT8173_PIN_36_DAISYNC__FUNC_GPIO36>;
+				 <MT8173_PIN_36_DAISYNC__FUNC_GPIO36>,
+				 <MT8173_PIN_98_URTS1__FUNC_GPIO98>;
 		};
 	};
 

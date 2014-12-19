@@ -24,7 +24,6 @@
 #include <drm/drm_crtc.h>
 
 struct anx78xx_platform_data {
-	struct gpio_desc *gpiod_cable_det;
 	struct gpio_desc *gpiod_pd;
 	struct gpio_desc *gpiod_reset;
 	struct gpio_desc *gpiod_v10;

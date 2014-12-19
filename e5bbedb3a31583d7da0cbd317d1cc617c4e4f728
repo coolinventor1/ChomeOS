@@ -22,6 +22,24 @@
       "revId": "e5bbedb3a31583d7da0cbd317d1cc617c4e4f728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_1c7c9520",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-12-19T18:37:52Z",
+      "side": 1,
+      "message": "Even in my internal documentation 29 is reserved.  However, the qsdk 3.4 kernel sets this bit in their programming.  So I did the same.",
+      "parentUuid": "c1eaa0ee_548662a7",
+      "revId": "e5bbedb3a31583d7da0cbd317d1cc617c4e4f728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

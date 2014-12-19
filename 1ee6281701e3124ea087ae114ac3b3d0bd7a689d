@@ -123,6 +123,24 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f918d6_2916e96f",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-19T17:10:56Z",
+      "side": 1,
+      "message": "do you see changes corresponding to the cset commands in an i2cdump of the 98090?\n\nLet\u0027s move this discussion to a bug.  No matter what the changes can\u0027t be made here because this is a file shared by many projects.",
+      "parentUuid": "c138e05e_615bb6c9",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

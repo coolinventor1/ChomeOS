@@ -1103,6 +1103,10 @@ static int brcmf_ops_sdio_suspend(struct device *dev)
 	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
 	struct brcmf_sdio_dev *sdiodev = bus_if->bus_priv.sdio;
 	int ret = 0;
+	struct sdio_func *func = container_of(dev, struct sdio_func, dev);
+
+	if (func->num != SDIO_FUNC_2)
+		return 0;
 
 	brcmf_dbg(SDIO, "Enter\n");
 
@@ -1112,16 +1116,22 @@ static int brcmf_ops_sdio_suspend(struct device *dev)
 		return -EINVAL;
 	}
 
+	/* disable watchdog */
+	brcmf_sdio_wd_timer(sdiodev->bus, 0);
+
+	/* assure no low-level sdio activity */
+	sdio_claim_host(sdiodev->func[1]);
 	atomic_set(&sdiodev->suspend, true);
 
 	ret = sdio_set_host_pm_flags(sdiodev->func[1], MMC_PM_KEEP_POWER);
 	if (ret) {
 		brcmf_err("Failed to set pm_flags\n");
+		brcmf_sdio_wd_timer(sdiodev->bus, BRCMF_WD_POLL_MS);
 		atomic_set(&sdiodev->suspend, false);
-		return ret;
 	}
 
-	brcmf_sdio_wd_timer(sdiodev->bus, 0);
+	sdio_release_host(sdiodev->func[1]);
+	msleep(50);
 
 	return ret;
 }
@@ -1130,6 +1140,10 @@ static int brcmf_ops_sdio_resume(struct device *dev)
 {
 	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
 	struct brcmf_sdio_dev *sdiodev = bus_if->bus_priv.sdio;
+	struct sdio_func *func = container_of(dev, struct sdio_func, dev);
+
+	if (func->num != SDIO_FUNC_2)
+		return 0;
 
 	brcmf_dbg(SDIO, "Enter\n");
 	brcmf_sdio_wd_timer(sdiodev->bus, BRCMF_WD_POLL_MS);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41ff90b8_c8998f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-19T18:18:09Z",
+      "side": 1,
+      "message": "ARM: dts: rk3288: ... ?",
+      "revId": "4daa4ce479cf45ca72eb8e6d0319e3826e01e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

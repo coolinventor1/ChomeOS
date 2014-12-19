@@ -34,6 +34,24 @@
       "revId": "bcb13162e59f88fb9bb7386258ab6819bf72ab08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1168cda_186585fc",
+        "filename": "Documentation/devicetree/bindings/usb/usb-ehci.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-19T06:10:41Z",
+      "side": 1,
+      "message": "Copying a name of some field of an internal Linux structure to a DT property isn\u0027t really a good idea. Linux kernel implementation details should not really be exported to DT bindings. Instead they should use generic and descriptive names. I\u0027m quite sure that current name wouldn\u0027t be liked by upstream DT reviewers if we were to upstream it.\n\nSomeone might call this bikeshedding (because this is what it in fact is), but IMHO from upstreamability point of view we shouldn\u0027t ignore things like this.",
+      "parentUuid": "812508f1_219ac2ff",
+      "revId": "bcb13162e59f88fb9bb7386258ab6819bf72ab08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

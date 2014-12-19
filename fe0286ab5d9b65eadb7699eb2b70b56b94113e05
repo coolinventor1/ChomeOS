@@ -34,6 +34,24 @@
       "revId": "fe0286ab5d9b65eadb7699eb2b70b56b94113e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41d6b040_0db7b1f7",
+        "filename": "arch/arm/boot/dts/tegra124-nyan-blaze-emc.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1107704
+      },
+      "writtenOn": "2014-12-19T03:22:16Z",
+      "side": 1,
+      "message": "Thanks you guys comment.\nI have tried use the same table as Ken\u0027s comment, and driver is still  feed the correct table without any modification.",
+      "parentUuid": "a1a3ecb1_1357ee22",
+      "revId": "fe0286ab5d9b65eadb7699eb2b70b56b94113e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

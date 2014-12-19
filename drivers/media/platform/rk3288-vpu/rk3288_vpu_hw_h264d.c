@@ -88,6 +88,9 @@ int rk3288_vpu_h264d_init(struct rk3288_vpu_ctx *ctx)
 		vpu_err("allocate h264 priv_tbl_buf failed\n");
 		return -ENOMEM;
 	}
+	ctx->hw.h264d.stream_buf = dma_alloc_coherent(vpu->dev,
+		SZ_512K, &ctx->hw.h264d.stream_buf_dma, GFP_KERNEL);
+	ctx->hw.h264d.frame_count = 0;
 	return 0;
 }
 
@@ -95,6 +98,8 @@ void rk3288_vpu_h264d_exit(struct rk3288_vpu_ctx *ctx)
 {
 	dma_free_coherent(ctx->dev->dev, H264D_TBL_SIZE,
 		ctx->hw.h264d.priv_tbl_buf, ctx->hw.h264d.priv_tbl_buf_dma);
+	dma_free_coherent(ctx->dev->dev, H264D_TBL_SIZE,
+		ctx->hw.h264d.stream_buf, ctx->hw.h264d.stream_buf_dma);
 }
 
 extern void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs);/* TODO, remove this */
@@ -107,6 +112,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u32 i;
 	u32 longterm_flags = 0;
 	u32 valid_flags = 0;
+	u8 *src = ctx->hw.h264d.stream_buf;
 	struct rk3288_vpu_h264d_priv_tbl *tbl =
 		(struct rk3288_vpu_h264d_priv_tbl *)ctx->hw.h264d.priv_tbl_buf;
 
@@ -275,6 +281,26 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_POC_LENGTH,
 		slice->pic_order_cnt_bit_size);
 
+	/*
+	 * TODO: Temporal workaround on start code when the flow is unchanged
+	 */
+	{
+		static u8 start_code[3] = {0, 0, 1};
+		u8 *orig = vb2_plane_vaddr(ctx->run.src->b, 0);
+		u32 total_len = vb2_get_plane_payload(ctx->run.src->b, 0);
+		u32 offset = 0;
+		u32 slice_len = 0;
+		u32 slice_sum = 0;
+		for (i = 0; i < dec_param->num_slices; i++) {
+			slice_len = slice[i].size;
+			memcpy(src + offset, start_code, 3);
+			memcpy(src + offset + 3, orig, slice_len);
+			offset += slice_len + 3;
+			orig   += slice_len;
+			slice_sum += slice_len;
+		}
+	}
+
 	/* memory info */
 	/* TODO RK3288_REGS_WRITE(regs, HWIF_START_CODE_E,
 		slice->dec_have_start_code_flag); */
@@ -283,8 +309,10 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_CH_8PIX_ILEAV_E, 0);
 	RK3288_REGS_WRITE(regs, HWIF_STRM_START_BIT,
 		0/*TODO, not 0, should be replaced by slice->slice_data_offset */);
+	//RK3288_REGS_WRITE(regs, HWIF_RLC_VLC_BASE,
+	//	vb2_dma_contig_plane_dma_addr(ctx->run.src->b, 0));
 	RK3288_REGS_WRITE(regs, HWIF_RLC_VLC_BASE,
-		vb2_dma_contig_plane_dma_addr(ctx->run.src->b, 0));
+		ctx->hw.h264d.stream_buf_dma);
 
 	dst_dma = vb2_dma_contig_plane_dma_addr(ctx->run.dst->b, 0);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_BASE, dst_dma);
@@ -335,9 +363,13 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	}
 
 	RK3288_REGS_WRITE(regs, HWIF_STREAM_LEN,
-				vb2_get_plane_payload(ctx->run.src->b, 0));
+				vb2_get_plane_payload(ctx->run.src->b, 0) +
+				3 * dec_param->num_slices);
 	RK3288_REGS_WRITE(regs, HWIF_QTABLE_BASE,
-		ctx->hw.h264d.priv_tbl_buf_dma);
+				ctx->hw.h264d.priv_tbl_buf_dma);
+
+	vpu_debug(2, "frame %4d start decoding\n", ctx->hw.h264d.frame_count);
+	ctx->hw.h264d.frame_count++;
 
 	/* Start the hardware. */
 	rk3288_vpu_decode(ctx->dev, regs);

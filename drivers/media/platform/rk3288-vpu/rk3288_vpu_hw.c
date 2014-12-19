@@ -210,25 +210,25 @@ static int rk3288_vpu_identify(struct rk3288_vpu_dev *vpu)
 
 static void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power on\n");
+	vpu_debug(5, "power on\n");
 
 	/* TODO: Clock gating. */
 
 	pm_runtime_get_sync(vpu->dev);
 
-	vpu_debug(1, "done\n");
+	vpu_debug(5, "done\n");
 }
 
 static void rk3288_vpu_power_off(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power off\n");
+	vpu_debug(5, "power off\n");
 
 	pm_runtime_mark_last_busy(vpu->dev);
 	pm_runtime_put_autosuspend(vpu->dev);
 
 	/* TODO: Clock gating. */
 
-	vpu_debug(1, "done\n");
+	vpu_debug(5, "done\n");
 }
 
 /*
@@ -261,7 +261,7 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 
 	writel(0, vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
-	vpu_debug(3, "vdpu_irq status: %08x\n", status);
+	vpu_debug(1, "vdpu_irq status: %08x\n", status);
 
 	if (status & VDPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);

@@ -327,8 +327,11 @@ struct rk3288_vpu_vp8e_hw_ctx {
 };
 
 struct rk3288_vpu_h264d_hw_ctx {
+	u32 frame_count;
 	void *priv_tbl_buf;
 	dma_addr_t priv_tbl_buf_dma;
+	void *stream_buf;
+	dma_addr_t stream_buf_dma;
 };
 
 /**

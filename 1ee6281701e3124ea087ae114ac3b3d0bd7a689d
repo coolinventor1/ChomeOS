@@ -105,6 +105,24 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c138e05e_615bb6c9",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-19T09:24:34Z",
+      "side": 1,
+      "message": "Dyian, I mean that the internal microphone can\u0027t work.the about \"amixer ...\" is instead of doing it.\n\nThe cmd:\namixer -c0 cset numid\u003d4 2 ----\u003e   /* enable bias and ADC */\namixer -c0 cset numid\u003d6 20  ----\u003e  /* option increase mic2 preamp to 20db */\n\nIn general,I use the about cmds should work.\nBut  internal microphone still don\u0027t work.\n\nEven though,I enable e internal microphon in UCM，but the internal microphone still don\u0027t switch enabled,I\u0027m no quite sure why don\u0027t switch the internal microphone enabled.\n\nI guess, maybe some node doesn\u0027t correspond.\nCan you tell me if someone know what to do?",
+      "parentUuid": "816b48dc_3dcf97ed",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6102d48e_2f938969",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T18:05:52Z",
+      "side": 1,
+      "message": "Should we say:\n\n/*  Never lower frequency below user_policy.min */\nmin_freq \u003d max(dmc-\u003ecpufreq_notify_device.min_freq,\n               policy-\u003euser_policy.min);",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 37
+      },
+      "revId": "ff060803f4392557db16cad00a0f26acb07ffca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f918d6_e9733188",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T18:05:52Z",
+      "side": 1,
+      "message": "Can we have this as:\n\nerror \u003d cpufreq_get_policy(\u0026policy, 0);\nif (!error)\n        cpufreq_update_policy(0);\n\nWe don\u0027t do for_each_cpu() because all cores are in the same package, right? And that is why we need the \"updating\" flag? Or everything but CPU0 is stopped at this point? Maybe we should put some comments?\n\nAlso, don\u0027t we need barriers around setting \u0027updating\u0027 flag so that the assignments are not rearranged?",
+      "revId": "ff060803f4392557db16cad00a0f26acb07ffca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f918d6_49b7e5c8",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T18:05:52Z",
+      "side": 1,
+      "message": "Should we handle errors from cpufreq_get_policy() here?",
+      "revId": "ff060803f4392557db16cad00a0f26acb07ffca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "c138e05e_04fe7877",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-19T18:23:22Z",
+      "side": 1,
+      "message": "AFAIK the updating flag is set so that the notifier above knows to adjust the frequency.  There are other cases where the notifier will be called (e.g. thermal throttling) where we do not want to touch the frequency.  Since this is all single-threaded (cpufreq_update_policy() will run the notifier call chain), no barriers are necessary.",
+      "parentUuid": "01f918d6_e9733188",
+      "revId": "ff060803f4392557db16cad00a0f26acb07ffca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f918d6_49b7e5c8",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 31

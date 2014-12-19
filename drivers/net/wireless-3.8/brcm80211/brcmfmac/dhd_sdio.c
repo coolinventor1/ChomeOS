@@ -3590,11 +3590,13 @@ static bool brcmf_sdio_bus_watchdog(struct brcmf_sdio *bus)
 		if (bus->console.count >= bus->console_interval) {
 			bus->console.count -= bus->console_interval;
 			sdio_claim_host(bus->sdiodev->func[1]);
-			/* Make sure backplane clock is on */
-			brcmf_sdio_bus_sleep(bus, false, false);
-			if (brcmf_sdio_readconsole(bus) < 0)
-				/* stop on error */
-				bus->console_interval = 0;
+			if (!atomic_read(&bus->sdiodev->suspend)) {
+				/* Make sure backplane clock is on */
+				brcmf_sdio_bus_sleep(bus, false, false);
+				if (brcmf_sdio_readconsole(bus) < 0)
+					/* stop on error */
+					bus->console_interval = 0;
+			}
 			sdio_release_host(bus->sdiodev->func[1]);
 		}
 	}
@@ -3610,7 +3612,8 @@ static bool brcmf_sdio_bus_watchdog(struct brcmf_sdio *bus)
 			} else {
 				brcmf_dbg(SDIO, "idle\n");
 				sdio_claim_host(bus->sdiodev->func[1]);
-				brcmf_sdio_bus_sleep(bus, true, false);
+				if (!atomic_read(&bus->sdiodev->suspend))
+					brcmf_sdio_bus_sleep(bus, true, false);
 				sdio_release_host(bus->sdiodev->func[1]);
 			}
 		}

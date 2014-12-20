@@ -141,6 +141,42 @@
       "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c121c032_7c7fd597",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-20T04:03:06Z",
+      "side": 1,
+      "message": "Yes, Normally,the registers value should be changed. \nMaybe it\u0027s a bug in max98090 driver,I have no a good idle to solve it.I know the about is rude practice.",
+      "parentUuid": "01f918d6_2916e96f",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c121c032_1c8c995a",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-20T04:03:06Z",
+      "side": 1,
+      "message": "Yes, Normally,the registers value should be changed. \nMaybe it\u0027s a bug in max98090 driver,I have no a good idle to solve it.I know the about is rude practice.",
+      "parentUuid": "01f918d6_2916e96f",
+      "revId": "1ee6281701e3124ea087ae114ac3b3d0bd7a689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

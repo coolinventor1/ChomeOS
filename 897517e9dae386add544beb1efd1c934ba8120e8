@@ -33,6 +33,24 @@
       "revId": "897517e9dae386add544beb1efd1c934ba8120e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "217ffc22_4f8911b5",
+        "filename": "include/dt-bindings/soc/qcom,tcsr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-20T00:34:42Z",
+      "side": 1,
+      "message": "Oh wait.  There are two bits per GSBIn: one for tx, one for rx.  So it looks like we should shift left by ((gsbi-1)*2).",
+      "parentUuid": "217ffc22_6f22cd40",
+      "revId": "897517e9dae386add544beb1efd1c934ba8120e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

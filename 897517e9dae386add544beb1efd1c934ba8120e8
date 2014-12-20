@@ -16,6 +16,23 @@
       "revId": "897517e9dae386add544beb1efd1c934ba8120e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "217ffc22_6f22cd40",
+        "filename": "include/dt-bindings/soc/qcom,tcsr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-20T00:25:10Z",
+      "side": 1,
+      "message": "From what I see of the documentation for TCSR_ADM_A_CRCI_MUX_SEL posted at crosbug.com/p/33996, the \"*0x3\" should be removed.",
+      "revId": "897517e9dae386add544beb1efd1c934ba8120e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

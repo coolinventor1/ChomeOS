@@ -16,6 +16,24 @@
       "revId": "704a3f229df89857edc29282e96ebd82b7381db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "811b4806_7d96ef59",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2014-12-21T08:48:34Z",
+      "side": 1,
+      "message": "Hi Tomasz Figa,\n    Thank you for your suggestion.\n    In fact, I have no good idea about the name of this\nvariable. In ehci_resume(), the name of the argument is\n\"hibernated\", in order to match it, so I set set name \n\"hibernation\" here.",
+      "parentUuid": "41eeb0c7_0d209108",
+      "revId": "704a3f229df89857edc29282e96ebd82b7381db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

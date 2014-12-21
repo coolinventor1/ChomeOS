@@ -34,6 +34,24 @@
       "revId": "704a3f229df89857edc29282e96ebd82b7381db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "217ffc22_40eebe90",
+        "filename": "drivers/usb/host/ehci-platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-21T19:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811b4806_7d96ef59",
+      "revId": "704a3f229df89857edc29282e96ebd82b7381db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

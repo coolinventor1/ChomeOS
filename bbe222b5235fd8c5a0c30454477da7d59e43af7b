@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "615e54d1_261dd658",
+        "filename": "drivers/usb/host/ehci.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-21T19:29:20Z",
+      "side": 1,
+      "message": "Oops, forgot to update this parameter from \"needs_reset\" to \"force_reset\"\n\nWu Liang feng: can you fix that up when you send this upstream?",
+      "revId": "bbe222b5235fd8c5a0c30454477da7d59e43af7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

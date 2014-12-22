@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10884db_fd1463b4",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-22T19:03:46Z",
+      "side": 1,
+      "message": "Looking at this again this morning I realized that I should probably have a lock around the read/modify/write on polarity.",
+      "revId": "e5666d5babd9d23db2c4cfc6b50028a12956ca64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10884db_5d890f4a",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-22T18:09:45Z",
+      "side": 1,
+      "message": "If one branch has braces all other branches should have braces as well, so please add braces around \"else\" too.",
+      "revId": "4b83e3d982e2672dbafd882ce016ddc4f0239d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4119502f_3541d087",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-22T18:09:45Z",
+      "side": 1,
+      "message": "And here braces around \"if\" please.",
+      "range": {
+        "startLine": 1792,
+        "startChar": 0,
+        "endLine": 1794,
+        "endChar": 7
+      },
+      "revId": "4b83e3d982e2672dbafd882ce016ddc4f0239d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

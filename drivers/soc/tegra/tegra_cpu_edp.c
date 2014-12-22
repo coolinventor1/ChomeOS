@@ -511,7 +511,7 @@ static unsigned int edp_predict_limit(struct tegra_edp *edp, unsigned int cpus)
 {
 	unsigned int limit = 0;
 
-	BUG_ON(cpus == 0);
+	BUG_ON((cpus == 0) || (cpus > MAX_CPU_CORES));
 	if (edp->edp_limits) {
 		int i = edp->edp_thermal_index;
 		int size = edp->edp_limits_size;
@@ -1014,16 +1014,21 @@ static int tegra_cpu_edp_remove(struct platform_device *pdev)
 static int tegra_cpu_edp_suspend(struct device *dev)
 {
 	struct tegra_edp *edp = dev_get_drvdata(dev);
-	int size;
+	int cpus, size;
+
+	cpus = clamp_t(unsigned int, num_possible_cpus(),
+			1, MAX_CPU_CORES);
 
 	mutex_lock(&tegra_cpu_lock);
 
 	if (edp->edp_limits) {
 		size = edp->edp_limits_size - 1;
-		edp->edp_freq_limit = edp->edp_limits[size].freq_limits[3];
+		edp->edp_freq_limit = edp->edp_limits[size].
+					freq_limits[cpus - 1];
 	} else {
 		size = edp->def_edp_limits_size - 1;
-		edp->edp_freq_limit = edp->def_edp_limits[size].freq_limits[3];
+		edp->edp_freq_limit = edp->def_edp_limits[size].
+					freq_limits[cpus - 1];
 	}
 
 	mutex_unlock(&tegra_cpu_lock);

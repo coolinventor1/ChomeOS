@@ -22,6 +22,24 @@
       "revId": "1f570fdc0aabf3d60cf296f8f0e630824069487c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_678c525c",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-22T20:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01cbd895_3c62952e",
+      "revId": "1f570fdc0aabf3d60cf296f8f0e630824069487c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

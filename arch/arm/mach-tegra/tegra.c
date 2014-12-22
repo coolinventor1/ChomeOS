@@ -42,6 +42,7 @@
 #include <linux/tegra-soc.h>
 #include <linux/nvmap.h>
 #include <linux/memblock.h>
+#include <linux/proc_fs.h>
 
 #include <asm/hardware/cache-l2x0.h>
 #include <asm/mach-types.h>
@@ -147,6 +148,41 @@ static struct nvmap_platform_data venice_nvmap_data = {
 };
 #endif
 
+static const char * const tegra_dt_board_compat[] = {
+	"nvidia,tegra124",
+	"nvidia,tegra114",
+	"nvidia,tegra30",
+	"nvidia,tegra20",
+	NULL
+};
+
+static int proc_chipset_show(struct seq_file *m, void *v)
+{
+	const char *const *board_compat = tegra_dt_board_compat;
+
+	while (board_compat) {
+		if (of_machine_is_compatible(*board_compat))
+			break;
+		board_compat++;
+	}
+
+	if (board_compat)
+		seq_printf(m, "%s\n", *board_compat);
+	return 0;
+}
+
+static int proc_chipset_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, proc_chipset_show, NULL);
+}
+
+static const struct file_operations proc_chipset_ops = {
+	.open		= proc_chipset_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 static void __init nyan_init(void)
 {
 	venice_panel_init();
@@ -210,6 +246,8 @@ out:
 
 	if (of_machine_is_compatible("google,nyan"))
 		nyan_init();
+
+	proc_create("chipset", 0, NULL, &proc_chipset_ops);
 }
 
 static void __init trimslice_init(void)
@@ -273,14 +311,6 @@ static void __init tegra_dt_init_late(void)
 		}
 	}
 }
-
-static const char * const tegra_dt_board_compat[] = {
-	"nvidia,tegra124",
-	"nvidia,tegra114",
-	"nvidia,tegra30",
-	"nvidia,tegra20",
-	NULL
-};
 
 DT_MACHINE_START(TEGRA_DT, "NVIDIA Tegra SoC (Flattened Device Tree)")
 	.map_io		= tegra_map_common_io,

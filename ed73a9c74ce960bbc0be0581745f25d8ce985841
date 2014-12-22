@@ -16,6 +16,24 @@
       "revId": "ed73a9c74ce960bbc0be0581745f25d8ce985841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d04c89_68e703e6",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-22T20:08:21Z",
+      "side": 0,
+      "message": "Yes.",
+      "parentUuid": "a1d04c89_08c1273e",
+      "revId": "ed73a9c74ce960bbc0be0581745f25d8ce985841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

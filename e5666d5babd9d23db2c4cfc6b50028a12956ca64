@@ -39,6 +39,24 @@
       "revId": "e5666d5babd9d23db2c4cfc6b50028a12956ca64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d04c89_c88d4f14",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-22T20:08:21Z",
+      "side": 1,
+      "message": "It\u0027s my understanding that\u0027s now how edge triggered interrupts work.  The handler catches and edge and latches it.  It then makes sure that it calls you.  Once it has started calling you then any future edges should cause a second call to be made.\n\nIf you imagine that this was done in hardware it would have to be the same way.  If you get two edges of an interrupt your interrupt handler will not fire two times.",
+      "parentUuid": "41c790d5_05963258",
+      "revId": "e5666d5babd9d23db2c4cfc6b50028a12956ca64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

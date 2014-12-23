@@ -36,6 +36,8 @@
 /* IP Quirks/flags. */
 /* Not to execute DMAFLUSHP instruction */
 #define PL330_QUIRK_BROKEN_NO_FLUSHP	BIT(0)
+/* DMAC performs a burst transfer if burst length > 1 */
+#define PL330_QUIRK_BROKEN_BURST	BIT(1)
 
 enum pl330_srccachectrl {
 	SCCTRL0,	/* Noncacheable and nonbufferable */
@@ -1271,10 +1273,12 @@ static inline int _ldst_devtomem(struct pl330_info *pi, unsigned dry_run,
 				 int cyc)
 {
 	int off = 0;
+	enum pl330_cond cond =
+		(pi->quirks & PL330_QUIRK_BROKEN_BURST) ? BURST : SINGLE;
 
 	while (cyc--) {
-		off += _emit_WFP(dry_run, &buf[off], SINGLE, pxs->r->peri);
-		off += _emit_LDP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
+		off += _emit_LDP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_ST(dry_run, &buf[off], ALWAYS);
 		if (!(pi->quirks & PL330_QUIRK_BROKEN_NO_FLUSHP))
 			off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
@@ -1288,11 +1292,13 @@ static inline int _ldst_memtodev(struct pl330_info *pi, unsigned dry_run,
 				 int cyc)
 {
 	int off = 0;
+	enum pl330_cond cond =
+		(pi->quirks & PL330_QUIRK_BROKEN_BURST) ? BURST : SINGLE;
 
 	while (cyc--) {
-		off += _emit_WFP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_WFP(dry_run, &buf[off], cond, pxs->r->peri);
 		off += _emit_LD(dry_run, &buf[off], ALWAYS);
-		off += _emit_STP(dry_run, &buf[off], SINGLE, pxs->r->peri);
+		off += _emit_STP(dry_run, &buf[off], cond, pxs->r->peri);
 		if (!(pi->quirks & PL330_QUIRK_BROKEN_NO_FLUSHP))
 			off += _emit_FLUSHP(dry_run, &buf[off], pxs->r->peri);
 	}
@@ -2668,6 +2674,7 @@ static struct dma_async_tx_descriptor *pl330_prep_dma_cyclic(
 	struct dma_pl330_desc *desc = NULL, *first = NULL;
 	struct dma_pl330_chan *pch = to_pchan(chan);
 	struct dma_pl330_dmac *pdmac = pch->dmac;
+	struct pl330_info *pi = &pch->dmac->pif;
 	unsigned int i;
 	dma_addr_t dst;
 	dma_addr_t src;
@@ -2725,7 +2732,10 @@ static struct dma_async_tx_descriptor *pl330_prep_dma_cyclic(
 		}
 
 		desc->rqcfg.brst_size = pch->burst_sz;
-		desc->rqcfg.brst_len = 1;
+		if (pi->quirks & PL330_QUIRK_BROKEN_BURST)
+			desc->rqcfg.brst_len = pch->burst_len;
+		else
+			desc->rqcfg.brst_len = 1;
 		fill_px(&desc->px, dst, src, period_len);
 
 		if (!first)
@@ -2816,6 +2826,7 @@ pl330_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
 {
 	struct dma_pl330_desc *first, *desc = NULL;
 	struct dma_pl330_chan *pch = to_pchan(chan);
+	struct pl330_info *pi = &pch->dmac->pif;
 	struct scatterlist *sg;
 	int i;
 	dma_addr_t addr;
@@ -2861,7 +2872,10 @@ pl330_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
 		}
 
 		desc->rqcfg.brst_size = pch->burst_sz;
-		desc->rqcfg.brst_len = 1;
+		if (pi->quirks & PL330_QUIRK_BROKEN_BURST)
+			desc->rqcfg.brst_len = pch->burst_len;
+		else
+			desc->rqcfg.brst_len = 1;
 	}
 
 	/* Return the last desc in the chain */
@@ -2905,6 +2919,9 @@ static struct pl330_of_quirks {
 	{
 		.quirk = "broken-no-flushp",
 		.id = PL330_QUIRK_BROKEN_NO_FLUSHP,
+	}, {
+		.quirk = "broken-burst",
+		.id = PL330_QUIRK_BROKEN_BURST,
 	},
 };
 

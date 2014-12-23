@@ -116,6 +116,7 @@
 			clock-names = "apb_pclk";
 
 			broken-no-flushp;
+			broken-burst;
 		};
 
 		dmac_bus_ns: dma-controller@ff600000 {
@@ -129,6 +130,7 @@
 			status = "disabled";
 
 			broken-no-flushp;
+			broken-burst;
 		};
 
 		dmac_bus_s: dma-controller@ffb20000 {
@@ -141,6 +143,7 @@
 			clock-names = "apb_pclk";
 
 			broken-no-flushp;
+			broken-burst;
 		};
 	};
 

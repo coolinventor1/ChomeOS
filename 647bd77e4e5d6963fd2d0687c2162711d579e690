@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c14e2056_b445ae77",
+        "filename": "Documentation/devicetree/bindings/pinctrl/img,pistachio-pinctrl.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:30:09Z",
+      "side": 1,
+      "message": "Like I mentioned in the driver, this should be a single value per node which applies to the entire group/set of pins.",
+      "revId": "647bd77e4e5d6963fd2d0687c2162711d579e690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_4dee8d90",
+        "filename": "Documentation/devicetree/bindings/pinctrl/img,pistachio-pinctrl.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:30:09Z",
+      "side": 1,
+      "message": "Is there any use case for this?  I could maybe see force output, but it\u0027s not clear when force input or loopback would be useful.",
+      "revId": "647bd77e4e5d6963fd2d0687c2162711d579e690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

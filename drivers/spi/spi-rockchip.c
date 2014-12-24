@@ -148,6 +148,15 @@
 /* sclk_out: spi master internal logic in rk3x can support 50Mhz */
 #define MAX_SCLK_OUT		50000000
 
+/*
+ * Because DMAC on RK3x isn't support DMACFLUSHP, the summary of
+ * all channels' burst length should be equal or lower than the depth
+ * of MFIFO. There are 8 channels and 64 MFIFO depth on RK3X DMAC,
+ * which is used to transfer data with SPI, so the maximum of burst
+ * length should be equal or lower than 64/8.
+ */
+#define MAX_BURST_LEN		8
+
 enum rockchip_ssi_type {
 	SSI_MOTO_SPI = 0,
 	SSI_TI_SSP,
@@ -186,6 +195,8 @@ struct rockchip_spi {
 	const void *tx_end;
 	void *rx;
 	void *rx_end;
+
+	int burst_len;
 
 	u32 state;
 	/* protect state */
@@ -441,7 +452,7 @@ static void rockchip_spi_prepare_dma(struct rockchip_spi *rs)
 		rxconf.direction = rs->dma_rx.direction;
 		rxconf.src_addr = rs->dma_rx.addr;
 		rxconf.src_addr_width = rs->n_bytes;
-		rxconf.src_maxburst = rs->n_bytes;
+		rxconf.src_maxburst = rs->burst_len;
 		dmaengine_slave_config(rs->dma_rx.ch, &rxconf);
 
 		rxdesc = dmaengine_prep_slave_sg(
@@ -457,7 +468,7 @@ static void rockchip_spi_prepare_dma(struct rockchip_spi *rs)
 		txconf.direction = rs->dma_tx.direction;
 		txconf.dst_addr = rs->dma_tx.addr;
 		txconf.dst_addr_width = rs->n_bytes;
-		txconf.dst_maxburst = rs->n_bytes;
+		txconf.dst_maxburst = rs->burst_len;
 		dmaengine_slave_config(rs->dma_tx.ch, &txconf);
 
 		txdesc = dmaengine_prep_slave_sg(
@@ -491,7 +502,6 @@ static void rockchip_spi_config(struct rockchip_spi *rs)
 {
 	u32 div = 0;
 	u32 dmacr = 0;
-
 	u32 cr0 = (CR0_BHT_8BIT << CR0_BHT_OFFSET)
 		| (CR0_SSD_ONE << CR0_SSD_OFFSET);
 
@@ -499,6 +509,13 @@ static void rockchip_spi_config(struct rockchip_spi *rs)
 	cr0 |= ((rs->mode & 0x3) << CR0_SCPH_OFFSET);
 	cr0 |= (rs->tmode << CR0_XFM_OFFSET);
 	cr0 |= (rs->type << CR0_FRF_OFFSET);
+
+	rs->burst_len = MAX_BURST_LEN;
+	do {
+		if ((rs->len % (rs->burst_len * rs->n_bytes)) == 0)
+			break;
+		rs->burst_len = rs->burst_len >> 1;
+	} while (rs->burst_len > 0);
 
 	if (rs->use_dma) {
 		if (rs->tx)
@@ -523,11 +540,13 @@ static void rockchip_spi_config(struct rockchip_spi *rs)
 	writel_relaxed(cr0, rs->regs + ROCKCHIP_SPI_CTRLR0);
 
 	writel_relaxed(rs->len - 1, rs->regs + ROCKCHIP_SPI_CTRLR1);
-	writel_relaxed(rs->fifo_len / 2 - 1, rs->regs + ROCKCHIP_SPI_TXFTLR);
+	writel_relaxed(rs->fifo_len / 2, rs->regs + ROCKCHIP_SPI_TXFTLR);
 	writel_relaxed(rs->fifo_len / 2 - 1, rs->regs + ROCKCHIP_SPI_RXFTLR);
 
-	writel_relaxed(0, rs->regs + ROCKCHIP_SPI_DMATDLR);
-	writel_relaxed(0, rs->regs + ROCKCHIP_SPI_DMARDLR);
+	/* Tx water level can be up to fifo_len / 2 */
+	writel_relaxed(rs->fifo_len / 2, rs->regs + ROCKCHIP_SPI_DMATDLR);
+	/* Rx water level should be equal (maxburst - 1) */
+	writel_relaxed(rs->burst_len - 1, rs->regs + ROCKCHIP_SPI_DMARDLR);
 	writel_relaxed(dmacr, rs->regs + ROCKCHIP_SPI_DMACR);
 
 	spi_set_clk(rs, div);

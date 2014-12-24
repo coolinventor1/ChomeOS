@@ -16,6 +16,24 @@
       "revId": "db6305cd1a60070a5f781894211c73e0bad9ebd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "418cf0b9_916fec92",
+        "filename": "arch/arm/mach-rockchip/pm_domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-24T17:37:25Z",
+      "side": 1,
+      "message": "I thought about it, but I think having it closer to the loop makes it more clear that having it be 0 at the start of loop is important.\n\nMaybe I could write:\n\nfor (i \u003d 0;\n     (clk \u003d of_clk_get(dev-\u003eof_node, i)) \u0026\u0026 !IS_ERR(clk);\n     i++) {\n   ...\n}\n\ninstead, but that looks quite ugly.",
+      "parentUuid": "01c118c3_a6b928a2",
+      "revId": "db6305cd1a60070a5f781894211c73e0bad9ebd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

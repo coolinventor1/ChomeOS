@@ -37,6 +37,65 @@ struct byt_mc_private {
 	struct snd_soc_jack mic_jack;
 };
 
+/*
+ * DMIC enable register can not be safely toggled when shutdown bit
+ * is 1. This causes a short audio drop in playback whenever a capture
+ * stream starts.
+ * To overcome this problem, we can uses these routes to turn on
+ * DMIC enable bit during all audio playback cases when DMIC is selected.
+ * Captured audio is not sent outside of codec because SDOEN is not
+ * enabled.
+ * When external mic is selected, delete these routes.
+ * These routes will be used in byt_max98090_set_enable_dmic_at_playback,
+ * which is the put function of "Enable DMIC at Playback" kcontrol.
+ * User can toggle this kcontrol along with "DMIC Mux" in codec driver to
+ * achieve the above goal.
+ */
+static const struct snd_soc_dapm_route byt_max98090_dapm_dmic_routes[] = {
+
+	{"HPL", NULL,  "DMICL_ENA"},
+	{"HPR", NULL, "DMICR_ENA"},
+	{"SPKL", NULL, "DMICL_ENA"},
+	{"SPKR", NULL, "DMICR_ENA"},
+	{"RCVL", NULL, "DMICL_ENA"},
+	{"RCVR", NULL, "DMICR_ENA"},
+
+};
+
+static int enable_dmic_at_playback_enabled;
+
+static int byt_max98090_set_enable_dmic_at_playback(
+	struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
+{
+
+	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
+	struct snd_soc_dapm_context *dapm = &card->dapm;
+
+	enable_dmic_at_playback_enabled = ucontrol->value.integer.value[0];
+
+	dev_info(card->dev, "Enable DMIC at Playback: %s\n",
+		enable_dmic_at_playback_enabled ? "on" : "off");
+
+	if (enable_dmic_at_playback_enabled)
+		snd_soc_dapm_add_routes(dapm, byt_max98090_dapm_dmic_routes,
+			ARRAY_SIZE(byt_max98090_dapm_dmic_routes));
+	else
+		snd_soc_dapm_del_routes(dapm, byt_max98090_dapm_dmic_routes,
+			ARRAY_SIZE(byt_max98090_dapm_dmic_routes));
+
+	snd_soc_dapm_sync(dapm);
+
+	return 0;
+}
+
+static int byt_max98090_get_enable_dmic_at_playback(
+	struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
+{
+	ucontrol->value.integer.value[0] = enable_dmic_at_playback_enabled;
+	return 0;
+}
+
+
 static const struct snd_soc_dapm_widget byt_dapm_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
@@ -60,6 +119,13 @@ static const struct snd_kcontrol_new byt_mc_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 	SOC_DAPM_PIN_SWITCH("Int Mic"),
 	SOC_DAPM_PIN_SWITCH("Ext Spk"),
+
+	/* Check comments of byt_max98090_dapm_dmic_routes for
+	 * the usage of this kcontrol. */
+	SOC_SINGLE_BOOL_EXT("Enable DMIC at Playback", 0,
+		byt_max98090_get_enable_dmic_at_playback,
+		byt_max98090_set_enable_dmic_at_playback),
+
 };
 
 static int byt_aif1_hw_params(struct snd_pcm_substream *substream,

@@ -289,9 +289,10 @@ static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
 	/* Decoder control register 2. */
 	reg = VDPU_REG_DEC_CTRL2_CH_QP_OFFSET(pps->chroma_qp_index_offset)
 		| VDPU_REG_DEC_CTRL2_CH_QP_OFFSET2(
-			pps->second_chroma_qp_index_offset)
-		| VDPU_REG_DEC_CTRL2_TYPE1_QUANT_E;
-	if (sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY)
+			pps->second_chroma_qp_index_offset);
+	if (pps->flags & V4L2_H264_PPS_FLAG_PIC_SCALING_MATRIX_PRESENT)
+		reg |= VDPU_REG_DEC_CTRL2_TYPE1_QUANT_E;
+	if (slice->flags &  V4L2_SLICE_FLAG_FIELD_PIC)
 		reg |= VDPU_REG_DEC_CTRL2_FIELDPIC_FLAG_E;
 	writel_relaxed(reg, vpu->dec_base + VDPU_REG_DEC_CTRL2);
 
@@ -318,13 +319,17 @@ static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
 	writel_relaxed(reg, vpu->dec_base + VDPU_REG_DEC_CTRL4);
 
 	/* Decoder control register 5. */
-	reg = VDPU_REG_DEC_CTRL5_CONST_INTRA_E
-		| VDPU_REG_DEC_CTRL5_FILT_CTRL_PRES
-		| VDPU_REG_DEC_CTRL5_RDPIC_CNT_PRES
-		| VDPU_REG_DEC_CTRL5_8X8TRANS_FLAG_E
-		| VDPU_REG_DEC_CTRL5_REFPIC_MK_LEN(
+	reg = VDPU_REG_DEC_CTRL5_REFPIC_MK_LEN(
 			slice->dec_ref_pic_marking_bit_size)
 		| VDPU_REG_DEC_CTRL5_IDR_PIC_ID(slice->idr_pic_id);
+	if (pps->flags & V4L2_H264_PPS_FLAG_CONSTRAINED_INTRA_PRED)
+		reg |= VDPU_REG_DEC_CTRL5_CONST_INTRA_E;
+	if (pps->flags & V4L2_H264_PPS_FLAG_DEBLOCKING_FILTER_CONTROL_PRESENT)
+		reg |= VDPU_REG_DEC_CTRL5_FILT_CTRL_PRES;
+	if (pps->flags & V4L2_H264_PPS_FLAG_REDUNDANT_PIC_CNT_PRESENT)
+		reg |= VDPU_REG_DEC_CTRL5_RDPIC_CNT_PRES;
+	if (pps->flags & V4L2_H264_PPS_FLAG_TRANSFORM_8X8_MODE)
+		reg |= VDPU_REG_DEC_CTRL5_8X8TRANS_FLAG_E;
 	if (dec_param->idr_pic_flag)
 		reg |= VDPU_REG_DEC_CTRL5_IDR_PIC_E;
 	writel_relaxed(reg, vpu->dec_base + VDPU_REG_DEC_CTRL5);

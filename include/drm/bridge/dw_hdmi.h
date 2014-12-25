@@ -31,6 +31,16 @@ struct dw_hdmi_audio_data {
 	void (*set_sample_rate)(struct dw_hdmi *hdmi, unsigned int rate);
 };
 
+struct dw_hdmi_ddc_data {
+	int irq;
+	struct dw_hdmi *dw;
+	struct i2c_adapter **i2c;
+
+	u8 (*read)(struct dw_hdmi *hdmi, int offset);
+	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
+	void (*mod)(struct dw_hdmi *hdmi, u8 data, u8 mask, unsigned reg);
+};
+
 enum dw_hdmi_devtype {
 	IMX6Q_HDMI,
 	IMX6DL_HDMI,

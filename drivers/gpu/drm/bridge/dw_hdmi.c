@@ -106,6 +106,7 @@ struct dw_hdmi {
 	struct drm_encoder *encoder;
 	struct drm_bridge *bridge;
 
+	struct platform_device *ddc_pdev;
 	struct platform_device *audio_pdev;
 	enum dw_hdmi_devtype dev_type;
 	struct device *dev;
@@ -1568,6 +1569,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 {
 	struct platform_device_info pdevinfo;
 	struct dw_hdmi_audio_data audio;
+	struct dw_hdmi_ddc_data ddc;
 	struct drm_device *drm = data;
 	struct device_node *np = dev->of_node;
 	struct device_node *ddc_node;
@@ -1661,6 +1663,23 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 
 	initialize_hdmi_ih_mutes(hdmi);
 
+	/* creat dw_hdmi ddc device */
+	memset(&pdevinfo, 0, sizeof(pdevinfo));
+	pdevinfo.parent = dev;
+	pdevinfo.id = PLATFORM_DEVID_NONE;
+
+	ddc.irq = irq;
+	ddc.dw = hdmi;
+	ddc.i2c = &hdmi->ddc;
+	ddc.mod = hdmi_modb;
+	ddc.read = hdmi_readb;
+	ddc.write = hdmi_writeb;
+
+	pdevinfo.name = "dw-hdmi-ddc";
+	pdevinfo.data = &ddc;
+	pdevinfo.size_data = sizeof(ddc);
+	hdmi->ddc_pdev = platform_device_register_full(&pdevinfo);
+
 	/*
 	 * To prevent overflows in HDMI_IH_FC_STAT2, set the clk regenerator
 	 * N and cts values before enabling phy
@@ -1689,6 +1708,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 
 	dev_set_drvdata(dev, hdmi);
 
+	/* creat dw_hdmi audio device */
 	memset(&pdevinfo, 0, sizeof(pdevinfo));
 	pdevinfo.parent = dev;
 	pdevinfo.id = PLATFORM_DEVID_NONE;
@@ -1721,6 +1741,9 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
 
+	if (!IS_ERR(hdmi->ddc_pdev))
+		platform_device_unregister(hdmi->ddc_pdev);
+
 	if (!IS_ERR(hdmi->audio_pdev))
 		platform_device_unregister(hdmi->audio_pdev);
 
@@ -1732,6 +1755,7 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 
 	clk_disable_unprepare(hdmi->iahb_clk);
 	clk_disable_unprepare(hdmi->isfr_clk);
+
 	i2c_put_adapter(hdmi->ddc);
 }
 EXPORT_SYMBOL_GPL(dw_hdmi_unbind);

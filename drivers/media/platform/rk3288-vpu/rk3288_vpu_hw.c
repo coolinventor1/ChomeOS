@@ -31,6 +31,10 @@
 #include "rk3288_vpu_common.h"
 #include "rk3288_vpu_regs.h"
 
+#ifdef DEBUG_REGS
+#define dec_base real_dec_base
+#endif
+
 /**
  * struct rk3288_vpu_variant - information about VPU hardware variant
  *

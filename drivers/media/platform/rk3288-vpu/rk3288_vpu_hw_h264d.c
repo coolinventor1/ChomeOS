@@ -544,5 +544,33 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 			| VDPU_REG_CONFIG_DEC_STRSWAP32_E
 			| VDPU_REG_CONFIG_DEC_CLK_GATE_E,
 			vpu->dec_base + VDPU_REG_CONFIG);
+
+#ifdef DEBUG_REGS
+#define VPU_REG_EN_DEC                 1
+#define VPU_REG_DEC_GATE               2
+#define VPU_REG_DEC_GATE_BIT           BIT(10)
+	int p, r;
+	u32 *regs = (u32 *) vpu->dec_base;
+
+#define dec_base real_dec_base
+	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	for (p = 0; p < REG_NUM_9190_DEC; p++) {
+		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
+	}
+	vpu_debug(3, "\n");
+
+	/* sizeof(u32) = 0x4 */
+	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
+			p > VPU_REG_DEC_GATE; --p, r -= 0x4)
+		writel_relaxed(regs[p], vpu->dec_base + r);
+
+	wmb();
+
+	writel_relaxed(regs[VPU_REG_DEC_GATE] | VPU_REG_DEC_GATE_BIT,
+			vpu->dec_base + VPU_REG_DEC_GATE*0x4);
+
+	memset(regs, 0, REG_NUM_9190_DEC * 4);
+#endif
+
 	writel(VDPU_REG_INTERRUPT_DEC_E, vpu->dec_base + VDPU_REG_INTERRUPT);
 }

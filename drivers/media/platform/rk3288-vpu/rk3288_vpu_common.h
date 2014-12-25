@@ -223,7 +223,14 @@ struct rk3288_vpu_dev {
 	struct clk *hclk_vcodec;
 	void __iomem *base;
 	void __iomem *enc_base;
+#define DEBUG_REGS
+#ifdef DEBUG_REGS
+#define REG_NUM_9190_DEC (60)
+	u8 dec_base[REG_NUM_9190_DEC * 4];
+	void __iomem *real_dec_base;
+#else
 	void __iomem *dec_base;
+#endif
 	struct dma_iommu_mapping *mapping;
 
 	struct mutex vpu_mutex;	/* video_device lock */

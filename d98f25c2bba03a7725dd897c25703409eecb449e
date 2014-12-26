@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_c92f1526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113653
+      },
+      "writtenOn": "2014-12-26T04:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_468af478",
+      "revId": "d98f25c2bba03a7725dd897c25703409eecb449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_e66de020",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-25T07:18:58Z",
       "side": 1,
       "message": "USB_PRINTER module is required for cups to talk to USB printers.",
+      "revId": "d98f25c2bba03a7725dd897c25703409eecb449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_057d58a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113653
+      },
+      "writtenOn": "2014-12-26T04:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_e66de020",
       "revId": "d98f25c2bba03a7725dd897c25703409eecb449e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

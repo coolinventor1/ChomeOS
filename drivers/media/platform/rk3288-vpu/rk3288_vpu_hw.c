@@ -111,25 +111,25 @@ static int rk3288_vpu_identify(struct rk3288_vpu_dev *vpu)
 
 void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power on\n");
+	vpu_debug_enter();
 
 	/* TODO: Clock gating. */
 
 	pm_runtime_get_sync(vpu->dev);
 
-	vpu_debug(1, "done\n");
+	vpu_debug_leave();
 }
 
 static void rk3288_vpu_power_off(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(1, "power off\n");
+	vpu_debug_enter();
 
 	pm_runtime_mark_last_busy(vpu->dev);
 	pm_runtime_put_autosuspend(vpu->dev);
 
 	/* TODO: Clock gating. */
 
-	vpu_debug(1, "done\n");
+	vpu_debug_leave();
 }
 
 /*
@@ -158,11 +158,19 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 {
 	struct rk3288_vpu_dev *vpu = dev_id;
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
+	u32 i;
 	u32 status = readl(vpu->dec_base + VDPU_REG_INTERRUPT);
 
 	writel(0, vpu->dec_base + VDPU_REG_INTERRUPT);
 
 	vpu_debug(3, "vdpu_irq status: %08x\n", status);
+
+	/* dump decode regs */
+	vpu_debug(6, "vdpu_irq, these regs will be return from hw:\n");
+	for (i = 0; i < vpu->variant->dec_reg_num; i++) {
+		vpu_debug(6, "MARK: get reg[%03d]: %08x\n",
+			i, readl(vpu->dec_base + i * 4));
+	}
 
 	if (status & VDPU_REG_INTERRUPT_DEC_IRQ) {
 		writel(0, vpu->dec_base + VDPU_REG_CONFIG);

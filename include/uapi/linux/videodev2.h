@@ -1235,6 +1235,7 @@ struct v4l2_ext_control {
 		struct v4l2_ctrl_h264_scaling_matrix __user *p_h264_scal_mtrx;
 		struct v4l2_ctrl_h264_slice_param __user *p_h264_slice_param;
 		struct v4l2_ctrl_h264_decode_param __user *p_h264_decode_param;
+		struct v4l2_ctrl_vp8_frame_hdr __user *p_vp8_frame_hdr;
 		void __user *ptr;
 	};
 } __attribute__ ((packed));
@@ -1275,6 +1276,7 @@ enum v4l2_ctrl_type {
 	V4L2_CTRL_TYPE_H264_SCALING_MATRIX = 0x0104,
 	V4L2_CTRL_TYPE_H264_SLICE_PARAM = 0x0105,
 	V4L2_CTRL_TYPE_H264_DECODE_PARAM = 0x0106,
+	V4L2_CTRL_TYPE_VP8_FRAME_HDR	= 0x107,
 
 	V4L2_CTRL_TYPE_PRIVATE       = 0xffff,
 };

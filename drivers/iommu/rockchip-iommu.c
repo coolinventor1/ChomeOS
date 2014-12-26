@@ -818,7 +818,6 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 	struct rk_iommu *iommu;
 	struct rk_iommu_domain *rk_domain = domain->priv;
 	unsigned long flags;
-	int ret;
 
 	/*
 	 * Allow 'virtual devices' (e.g., drm) to attach to domain.
@@ -827,11 +826,6 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 	iommu = rk_iommu_from_dev(dev);
 	if (!iommu)
 		return 0;
-
-	ret = devm_request_irq(dev, iommu->irq, rk_iommu_irq,
-			       IRQF_SHARED, dev_name(dev), iommu);
-	if (ret)
-		return ret;
 
 	spin_lock(&rk_domain->iommus_lock);
 	list_add_tail(&iommu->node, &rk_domain->iommus);
@@ -869,8 +863,6 @@ static void rk_iommu_detach_device(struct iommu_domain *domain,
 		rk_iommu_shutdown(iommu);
 	iommu->domain = NULL;
 	spin_unlock_irqrestore(&iommu->hw_lock, flags);
-
-	devm_free_irq(dev, iommu->irq, iommu);
 
 	dev_info(dev, "Detached from iommu domain\n");
 }
@@ -1091,6 +1083,7 @@ static int rk_iommu_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct rk_iommu *iommu;
 	struct resource *res;
+	int ret;
 
 	iommu = devm_kzalloc(dev, sizeof(*iommu), GFP_KERNEL);
 	if (!iommu)
@@ -1110,6 +1103,11 @@ static int rk_iommu_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to get IRQ, %d\n", iommu->irq);
 		return -ENXIO;
 	}
+
+	ret = devm_request_irq(dev, iommu->irq, rk_iommu_irq,
+				IRQF_SHARED, dev_name(dev), iommu);
+	if (ret)
+		return ret;
 
 	pm_runtime_no_callbacks(dev);
 	pm_runtime_enable(dev);

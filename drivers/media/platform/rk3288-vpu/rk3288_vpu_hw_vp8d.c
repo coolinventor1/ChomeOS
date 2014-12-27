@@ -126,6 +126,7 @@ struct vp8_reg vp8_init_regs[] = {
 	{HWIF_DEC_CLK_GATE_E, 1},
 	{HWIF_DEC_IN_ENDIAN, 1},
 	{HWIF_DEC_OUT_ENDIAN, 1},
+	{HWIF_DEC_OUTSWAP32_E, 1},
 	{HWIF_DEC_MAX_BURST, 16},
 	/* fix decode mode for vp8 */
 	{HWIF_DEC_MODE, 10},
@@ -327,7 +328,7 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 	src_dma = vb2_dma_contig_plane_dma_addr(ctx->run.src->b, 0);
 
 	/* key frame has extra 7 bytes after frame tag */
-	if (hdr->key_frame)
+	if (!hdr->key_frame)
 		extra_bytes_packed += 7;
 
 	/* set control partition info */
@@ -373,7 +374,7 @@ static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 	int i;
 
 	vpu_debug(2, "Frame tag: key_frame=0x%02x, version=0x%02x\n",
-				hdr->key_frame, hdr->version);
+				!hdr->key_frame, hdr->version);
 
 	vpu_debug(2, "Picture size: w=%d, h=%d\n", hdr->width, hdr->height);
 
@@ -497,10 +498,12 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	regs->regs_log  = 0;
 
 	/* reset segment_map buffer */
-	if (hdr->key_frame && ctx->hw.vp8d.segment_map_vir)
+	if (!hdr->key_frame && ctx->hw.vp8d.segment_map_vir)
 		memset(ctx->hw.vp8d.segment_map_vir, 0, ctx->hw.vp8d.segment_map_size);
 
 	rk3288_vp8d_prob_update(ctx);
+
+	rk3288_vpu_power_on(vpu);
 
 	/* set segment map address */
 	rk_vdpu_regs_write(regs, HWIF_SEGMENT_BASE, ctx->hw.vp8d.segment_map_dma);
@@ -520,7 +523,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* set reference frame address */
 	buf = ctx->dst_bufs[hdr->last_frame].b;
-	if (hdr->key_frame)
+	if (!hdr->key_frame)
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, dst_dma);
 	else
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, vb2_dma_contig_plane_dma_addr(buf, 0));
@@ -535,7 +538,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, vb2_dma_contig_plane_dma_addr(buf, 0));
 	rk_vdpu_regs_write(regs, HWIF_AREF_SIGN_BIAS, hdr->sign_bias_alternate);
 
-	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !hdr->key_frame);
+	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, hdr->key_frame);
 	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !skip_coeff_mode);
 
 	/* config loop filters */
@@ -610,6 +613,8 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 		memset(debug_regs, 0, REG_NUM_9190_DEC * 4);
 #endif
 	}
+
+	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 
 	writel(VDPU_REG_INTERRUPT_DEC_E, vpu->dec_base + VDPU_REG_INTERRUPT);
 }

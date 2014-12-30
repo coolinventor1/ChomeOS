@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "011d984d_636f0294",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "how do you signal whether deltas are available?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eee79192_82777a72",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "these are intra_16x16_probs from RFC? I would consider s/y_/lu_/ unless it is contradicting with legacy.\n\nAnother more general question regarding naming and readability when assuming users of the API will have RFC on their hands when they will be writing the code against this API: would it make sense to name according to RFC or name of the relative field in terms of the RFC in comment?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eee79192_627c7656",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "and these the intra_chrome_probs from RFC? If so, I would s/uv/cr/ unless it is contradicting with legacy.",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "011d984d_236fca66",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "A though about organization of this struct: Could we just have just key_frame flag and version common to key/non-key frames and the rest as a union of two structures, one for key frames and one for non-key frames?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2120dc81_07f7386a",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "This sets extra requirement for the user of this API to populate these and codec maintains it\u0027s own state of these anyway by default for all non-key frames. Why do we want add this responsibility to the client?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2120dc81_8707a8be",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "no color_space and clamping_type information? codec must implicitly default to something as this information will be lost unless added here.\n\ncolor_space is not used with VP8 but VP9 will use this feature.",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2120dc81_875de8c9",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1115049
+      },
+      "writtenOn": "2014-12-30T01:10:35Z",
+      "side": 1,
+      "message": "how do you signal the codec refresh_(golden|alternate|prev)_frame flags? and how about copy_buffer_to_(golden|alternate) flags?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

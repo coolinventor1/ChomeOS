@@ -22,6 +22,24 @@
       "revId": "f09f4538926cde9b6eb3697bd4c4f1c57262c9cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eee79192_45fbbc1d",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2014-12-30T16:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a12ccc7b_08dd879b",
+      "revId": "f09f4538926cde9b6eb3697bd4c4f1c57262c9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

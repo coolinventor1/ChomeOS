@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2199bcf9_8ba7b943",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-01T23:40:06Z",
+      "side": 0,
+      "message": "Looks like you had to modify the patch, because we had our own fix for the versions issue, but since upstream fixed it now too, we should try to revert my previous fix and cherrypick the upstream fix, and then cherrypick this.\nPlease try to keep as close to upstream as feasible (i.e. as long as it\u0027s not making too much of a mess or makes you pull too many patches).\n\nSo we should try to revert\n824ce351eccc4cb5722768b8dc624254b121284f\ntry to apply\n9aa5f0087a5c2aabbce5a475309d7d5caa1fab07\nand then this.\n\nHopefully the above won\u0027t be too much of a mess, if it is, we can go back to just doing this.",
+      "revId": "792538fd667b95cf8eb419b62bf6f73cff566070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

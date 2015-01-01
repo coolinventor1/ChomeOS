@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c118c3_1232f210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-01T23:40:06Z",
+      "side": 1,
+      "message": "Cherrypicks from upstream should have an \"UPSTREAM:\" prefix.",
+      "revId": "5a37d273b13688e8cd18f0fcf46f832dc038a8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_927262d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-01T23:40:06Z",
+      "side": 1,
+      "message": "We should verify that this works correctly with your enumeration patches for Chrome.",
+      "revId": "5a37d273b13688e8cd18f0fcf46f832dc038a8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_722fe6a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-01T23:40:06Z",
+      "side": 1,
+      "message": "Missing your sign-off. Please use \"git cherry-pick -x -s\" when cherrypicking from upstream.",
+      "revId": "5a37d273b13688e8cd18f0fcf46f832dc038a8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

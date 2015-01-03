@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ef61548_a2860074",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-03T00:32:08Z",
+      "side": 1,
+      "message": "* I would prefer that this code be moved to a helper function.\n* Should only do dtro_clks / dtro_ms calculations if the quirk is present.",
+      "revId": "72548e73481f02b7c5e5d67a57dfca128646d218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ef61548_c264643c",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-03T00:32:08Z",
+      "side": 1,
+      "message": "nit, change:\n\n * */\n\nto:\n\n */",
+      "revId": "72548e73481f02b7c5e5d67a57dfca128646d218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ef61548_227670f4",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-03T00:32:08Z",
+      "side": 1,
+      "message": "I\u0027d feel happier if you didn\u0027t check the dir_status here.  The interrupt routine works without any locks and I\u0027m not 100% sure that we\u0027re guaranteed that this member will be updated correctly.\n\nIt doesn\u0027t hurt to call del_timer even if you never set the timer, I think.",
+      "revId": "72548e73481f02b7c5e5d67a57dfca128646d218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

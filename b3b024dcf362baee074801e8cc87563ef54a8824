@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e17b245e_37060a90",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "I think I should also be passing mode_ref_lf_delta_update and mb_mode_delta_update_flag?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 6,
+        "endLine": 1076,
+        "endChar": 29
+      },
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "011d984d_636f0294",
         "filename": "include/uapi/linux/v4l2-controls.h",
         "patchSetId": 5
@@ -13,6 +36,24 @@
       "writtenOn": "2014-12-30T01:10:35Z",
       "side": 1,
       "message": "how do you signal whether deltas are available?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_17010678",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "I was thinking to actually remove the deltas altogether and only provide calculated factors below. What do you think?",
+      "parentUuid": "011d984d_636f0294",
       "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_9278a264",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "Yes, 16x16. I had a dillema here how to call them, syntax says intra_16x16_prob/intra_chroma_prob, but reference decoder uses y_mode_probs and uv_mode_probs. I have not seen lu_mode_probs/cr_mode_probs anywhere though...\n\nThe goal here though is to name everything as in RFC, so I\u0027ll probably go back to 16x16 and chroma, this was actually the only thing that felt so strange that I settled for this exception, but probably not a good idea to do that.",
+      "parentUuid": "eee79192_82777a72",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eee79192_627c7656",
         "filename": "include/uapi/linux/v4l2-controls.h",
         "patchSetId": 5
@@ -47,6 +106,24 @@
       "writtenOn": "2014-12-30T01:10:35Z",
       "side": 1,
       "message": "and these the intra_chrome_probs from RFC? If so, I would s/uv/cr/ unless it is contradicting with legacy.",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_f27d9652",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "Yes, please see above.",
+      "parentUuid": "eee79192_627c7656",
       "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_b2731e89",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "Could you show an example of what you have in mind please?",
+      "parentUuid": "011d984d_236fca66",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2120dc81_07f7386a",
         "filename": "include/uapi/linux/v4l2-controls.h",
         "patchSetId": 5
@@ -81,6 +176,24 @@
       "writtenOn": "2014-12-30T01:10:35Z",
       "side": 1,
       "message": "This sets extra requirement for the user of this API to populate these and codec maintains it\u0027s own state of these anyway by default for all non-key frames. Why do we want add this responsibility to the client?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_0b7e49d5",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "The user of this API already has to maintain decoder state (such as reference frames), so it can also manage this.\nThis API is for codecs that don\u0027t parse the headers and don\u0027t store any state across frames at all.",
+      "parentUuid": "2120dc81_07f7386a",
       "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_f7fbc21c",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "I see, reference decoder skips them. I\u0027ll add them back.\n\nAs for VP9, I was thinking that we\u0027d have a different structure for it... would VP9 not need any additional fields?",
+      "parentUuid": "2120dc81_8707a8be",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2120dc81_875de8c9",
         "filename": "include/uapi/linux/v4l2-controls.h",
         "patchSetId": 5
@@ -115,6 +246,24 @@
       "writtenOn": "2014-12-30T01:10:35Z",
       "side": 1,
       "message": "how do you signal the codec refresh_(golden|alternate|prev)_frame flags? and how about copy_buffer_to_(golden|alternate) flags?",
+      "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_eb783dec",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-03T12:33:51Z",
+      "side": 1,
+      "message": "We don\u0027t. It\u0027s a responsibility of the userspace to update and provide indices to proper golden/alt/prev frames in the fields at the end of this struct. The goal of this API is to remove any (or at least minimize) calculations/logic/state management from the kernel.",
+      "parentUuid": "2120dc81_875de8c9",
       "revId": "b3b024dcf362baee074801e8cc87563ef54a8824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

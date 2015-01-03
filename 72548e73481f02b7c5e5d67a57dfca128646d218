@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "418cf0b9_09b64c7f",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-03T05:12:22Z",
+      "side": 1,
+      "message": "I think you need to add a buffer here, maybe 10ms to be sure?\n\nWhile testing \u003chttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d35062\u003e I saw cases where the real data timeout fired at nearly the same time as the timer.  That seems like a race waiting to happen.  I haven\u0027t seen any issues related to this, but it\u0027s a concern.\n\nOn the plus side, that does indicate that your timeout calculation is about right now.",
+      "revId": "72548e73481f02b7c5e5d67a57dfca128646d218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ef61548_c264643c",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1

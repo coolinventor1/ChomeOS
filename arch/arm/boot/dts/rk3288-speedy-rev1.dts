@@ -96,6 +96,10 @@
 	pinctrl-0 = <&vcc50_hdmi_en>;
 };
 
+&thermal {
+	#include "rk3288-speedy-thermal.dtsi"
+};
+
 &edp {
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_hpd>;

@@ -832,6 +832,11 @@ static int rk3288_clk_suspend(void)
 	return 0;
 }
 
+void rk3288_clk_shutdown(void)
+{
+	writel_relaxed(0xf3030000, rk3288_cru_base + RK3288_MODE_CON);
+}
+
 static void rk3288_clk_resume(void)
 {
 	int i, reg_id;
@@ -847,6 +852,7 @@ static void rk3288_clk_resume(void)
 static struct syscore_ops rk3288_clk_syscore_ops = {
 	.suspend = rk3288_clk_suspend,
 	.resume = rk3288_clk_resume,
+	.shutdown = rk3288_clk_shutdown,
 };
 
 static void rk3288_clk_sleep_init(void __iomem *reg_base)

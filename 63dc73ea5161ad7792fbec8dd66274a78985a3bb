@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e0529fe_ffc6db57",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-01-04T07:50:19Z",
+      "side": 1,
+      "message": "at vop_line_flag_irq_enable(), we can\u0027t get current drm_display_mode, if we want to do like that, we need save drm_display_mode at mode_set, I think it would be more complex.",
+      "parentUuid": "01c118c3_d7932ce9",
+      "range": {
+        "startLine": 1165,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 47
+      },
+      "revId": "63dc73ea5161ad7792fbec8dd66274a78985a3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_f78e28bf",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2014-12-31T05:53:44Z",
       "side": 1,
       "message": "Do we still want to return IRQ_NONE even if LINE_FLAG_INTR or FS_INTR was set?  Since you already initialized ret \u003d IRQ_NONE, I think we should just print the error message and fall through to line 1279:\n\n return ret;",
+      "range": {
+        "startLine": 1276,
+        "startChar": 2,
+        "endLine": 1276,
+        "endChar": 18
+      },
+      "revId": "63dc73ea5161ad7792fbec8dd66274a78985a3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6126549e_7a13217f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-01-04T07:50:19Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "01c118c3_f78e28bf",
       "range": {
         "startLine": 1276,
         "startChar": 2,

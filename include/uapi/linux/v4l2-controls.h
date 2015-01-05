@@ -1125,7 +1125,11 @@ struct v4l2_ctrl_vp8_frame_hdr {
 
 	__u32 first_part_size;
 	__u32 first_part_offset;
-	__u32 macroblock_offset;
+	/*
+	 * Offset in bits of MB data in first partition,
+	 * i.e. bit offset starting from first_part_offset.
+	 */
+	__u32 macroblock_bit_offset;
 
 	__u8 num_dct_parts;
 	__u32 dct_part_sizes[8];

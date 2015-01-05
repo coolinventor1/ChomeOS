@@ -129,15 +129,19 @@ static void set_dw_hdmi_audio_fmt(struct snd_dw_hdmi *hdmi,
 	hdmi->data.set_sample_rate(hdmi->data.dw, fmt->sample_rate);
 }
 
-static int dw_hdmi_dai_startup(struct snd_pcm_substream *substream,
-			       struct snd_soc_dai *codec_dai)
+static void deinit_dw_hdmi_audio(struct snd_dw_hdmi *hdmi)
 {
-	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
+	const struct hdmi_audio_fmt hdmi_fmt = {
+		.dai_fmt = AUDIO_DAIFMT_NULL,
+		.chan_num = AUDIO_DAIFMT_NULL,
+		.word_length = AUDIO_WORDLENGTH_NULL,
+		.sample_rate = AUDIO_SAMPLERATE_NULL,
+		.input_type = AUDIO_INPUTTYPE_IIS,
+	};
 
-	dev_info(codec_dai->dev, "startup.\n");
-	enable_dw_hdmi_audio(hdmi);
+	disable_dw_hdmi_audio(hdmi);
 
-	return 0;
+	set_dw_hdmi_audio_fmt(hdmi, &hdmi_fmt);
 }
 
 static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
@@ -237,7 +241,7 @@ static int dw_hdmi_dai_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		disable_dw_hdmi_audio(hdmi);
+		deinit_dw_hdmi_audio(hdmi);
 		dev_dbg(codec_dai->dev, "[codec_dai]: trigger disable.\n");
 		break;
 	default:
@@ -245,15 +249,6 @@ static int dw_hdmi_dai_trigger(struct snd_pcm_substream *substream,
 	}
 
 	return 0;
-}
-
-static void dw_hdmi_dai_shutdown(struct snd_pcm_substream *substream,
-				 struct snd_soc_dai *codec_dai)
-{
-	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
-
-	dev_info(codec_dai->dev, "shutdown.\n");
-	disable_dw_hdmi_audio(hdmi);
 }
 
 static const struct snd_soc_dapm_widget dw_hdmi_widgets[] = {
@@ -265,10 +260,8 @@ static const struct snd_soc_dapm_route dw_hdmi_routes[] = {
 };
 
 static const struct snd_soc_dai_ops dw_hdmi_dai_ops = {
-	.startup = dw_hdmi_dai_startup,
 	.hw_params = dw_hdmi_dai_hw_params,
 	.trigger = dw_hdmi_dai_trigger,
-	.shutdown = dw_hdmi_dai_shutdown,
 };
 
 static struct snd_soc_dai_driver dw_hdmi_audio_dai = {
@@ -322,6 +315,8 @@ static int dw_hdmi_audio_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "register codec failed (%d)\n", ret);
 		goto free_irq;
 	}
+
+	deinit_dw_hdmi_audio(hdmi);
 
 	dev_info(&pdev->dev, "hdmi audio init success.\n");
 

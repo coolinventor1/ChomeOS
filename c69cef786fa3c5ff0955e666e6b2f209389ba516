@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c118c3_ecf13af7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-06T08:50:07Z",
+      "side": 1,
+      "message": "It would be useful to include the PLL \u0026 divider values as two more columns in this table.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "c69cef786fa3c5ff0955e666e6b2f209389ba516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

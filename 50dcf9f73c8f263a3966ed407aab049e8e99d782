@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5eb12a_b0252018",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-06T19:03:57Z",
+      "side": 1,
+      "message": "If we spin, I\u0027d rather change this to \"npll_dummy\" just to show which dummy it is.",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee5eb12a_50ef0445",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-06T19:03:57Z",
+      "side": 1,
+      "message": "This change wasn\u0027t in the list.\n\n...I also think it\u0027s not needed, is it?  It should pick NPLL automatically anyway...",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee5eb12a_70c328cd",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-06T19:03:57Z",
+      "side": 1,
+      "message": "If the CLK_SET_RATE_PARENT is needed here, it should be in the CL description.",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4fbd7e_a574be68",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-06T19:03:57Z",
+      "side": 1,
+      "message": "I _think_ we should make a new mux definition that includes a dummy_npll.",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e4c498a_447cee55",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-06T19:03:57Z",
+      "side": 1,
+      "message": "Probably here with a dummy_npll?",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

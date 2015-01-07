@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee26b1f7_ea74076a",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-07T19:59:53Z",
+      "side": 1,
+      "message": "Why do we need to divide by 1000 here? I think that, given the ranges of temp and code it is not needed. I\u0027d also prefer if we broke out of the loop and got extrapolation out side of the loop body.",
+      "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

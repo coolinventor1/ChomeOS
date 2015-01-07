@@ -959,6 +959,20 @@ static void dmc_set_rate_in_sram(void *arg)
 	bool success;
 
 	dmc_sram_init(dmc);
+	/*
+	 * Turn off instruction/data prefetch so we don't load junk when the
+	 * memory controller is being reset
+	 */
+	asm volatile ("push	{r1}\n"
+		      "mrc	p15, 0, r1, c1, c0, 0\n"
+		      "and	r1, # ~0x800\n"
+		      "mcr	p15, 0, r1, c1, c0, 0\n"
+		      "mrc	p15, 0, r1, c1, c0, 1\n"
+		      "and	r1, # ~0x6\n"
+		      "mcr	p15, 0, r1, c1, c0, 1\n"
+		      "pop	{r1}\n");
+	dsb();
+	isb();
 	/* read the need register to confirm TLB cached */
 	for (n = 0; n < (64 * 1024) / 4096; n++) {
 		n = readl(g_dmc_sram.sram + n * 4096);
@@ -1004,6 +1018,16 @@ static void dmc_set_rate_in_sram(void *arg)
 		}
 	}
 
+	/* Turn intruction/data prefetch back on */
+	asm volatile ("push	{r1}\n"
+		      "mrc	p15, 0, r1, c1, c0, 0\n"
+		      "orr	r1, # 0x800\n"
+		      "mcr	p15, 0, r1, c1, c0, 0\n"
+		      "mrc	p15, 0, r1, c1, c0, 1\n"
+		      "orr	r1, # 0x6\n"
+		      "mcr	p15, 0, r1, c1, c0, 1\n"
+		      "pop	{r1}\n");
+	isb();
 	dmc->cur_freq = g_dmc_sram.cur_freq;
 	deidle_port(clk_gate, deidle_req);
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e57f540_b725684a",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T14:11:06Z",
+      "side": 1,
+      "message": "yep, will apply the change",
+      "parentUuid": "ee5eb12a_b0252018",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee5eb12a_50ef0445",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-01-06T19:03:57Z",
       "side": 1,
       "message": "This change wasn\u0027t in the list.\n\n...I also think it\u0027s not needed, is it?  It should pick NPLL automatically anyway...",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e660937_f7c23a31",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T14:11:06Z",
+      "side": 1,
+      "message": "we need to add the CLK_SET_RATE_PARENT to VOP0, so we can\u0027t use cpll/gpll, or else the vop0 clk will change CPLL with polling other two pll.",
+      "parentUuid": "ee5eb12a_50ef0445",
       "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8e57f540_9722e43d",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T14:11:06Z",
+      "side": 1,
+      "message": "We do need this CLK_SET_RATE_PARENT tag, or else we can\u0027t get all those clock rate, and I can spin this with a seperate patch.",
+      "parentUuid": "ee5eb12a_70c328cd",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e4fbd7e_a574be68",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4e697d05_d50bbc94",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T14:11:06Z",
+      "side": 1,
+      "message": "you are right here, this may cause a kernel crash as we have test on ToT, we do need a new mux with a dummy_npll.  And we need use this new mux for all other clock case use this kind of clock parent.",
+      "parentUuid": "4e4fbd7e_a574be68",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e4c498a_447cee55",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-01-06T19:03:57Z",
       "side": 1,
       "message": "Probably here with a dummy_npll?",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e660937_378cb21c",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T14:11:06Z",
+      "side": 1,
+      "message": "Yes, and the same for UART0 case.",
+      "parentUuid": "2e4c498a_447cee55",
       "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e4a2599_bb80a724",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-07T15:26:17Z",
+      "side": 1,
+      "message": "This is a WiFi suspend/resume bug.  Does this fix actually solve the crash traces shown in that bug?",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "a91a41aa3be8abaaab4d2aef310326da71461a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

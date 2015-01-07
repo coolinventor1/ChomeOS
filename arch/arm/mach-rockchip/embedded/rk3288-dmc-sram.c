@@ -7,6 +7,7 @@
 * option) any later version.
 */
 
+#include <asm/cp15.h>
 #include <linux/io.h>
 #include <soc/rockchip/rk3288-dmc-sram.h>
 
@@ -142,6 +143,8 @@
 #define DPLL_MODE_MSK	(0x3 << 20)
 #define DPLL_MODE_SLOW	(0 << 4)
 #define DPLL_MODE_NORM	(1 << 4)
+
+#define AUXCR_PREFETCH_MASK	((1 << 1) | (1 << 2))
 
 static struct dmc_regtiming g_ddr_timing;
 
@@ -956,9 +959,20 @@ static void dmc_set_rate_in_sram(void *arg)
 {
 	struct rk3288_dmcclk *dmc = (struct rk3288_dmcclk *)arg;
 	u32 tmp, n, cs[CH_MAX], ch, deidle_req, clk_gate[CLKGATE_MAX_NUM];
+	unsigned long cr, auxcr;
 	bool success;
 
 	dmc_sram_init(dmc);
+	/*
+	 * Turn off instruction/data prefetch so we don't load junk when the
+	 * memory controller is being reset
+	 */
+	cr = get_cr();
+	set_cr(cr & ~CR_Z);
+	auxcr = get_auxcr();
+	set_auxcr(auxcr & ~AUXCR_PREFETCH_MASK);
+	dsb();
+	isb();
 	/* read the need register to confirm TLB cached */
 	for (n = 0; n < (64 * 1024) / 4096; n++) {
 		n = readl(g_dmc_sram.sram + n * 4096);
@@ -1004,6 +1018,10 @@ static void dmc_set_rate_in_sram(void *arg)
 		}
 	}
 
+	/* Restore cr and auxcr registers to previous values. */
+	set_cr(cr);
+	set_auxcr(auxcr);
+	isb();
 	dmc->cur_freq = g_dmc_sram.cur_freq;
 	deidle_port(clk_gate, deidle_req);
 }

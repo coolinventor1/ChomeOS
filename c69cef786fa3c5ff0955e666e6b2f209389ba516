@@ -22,6 +22,24 @@
       "revId": "c69cef786fa3c5ff0955e666e6b2f209389ba516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e660937_97b5c6bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-01-07T13:55:18Z",
+      "side": 1,
+      "message": "I can do that, but I only want to describe the HDMI clock requirement here.",
+      "parentUuid": "01c118c3_ecf13af7",
+      "revId": "c69cef786fa3c5ff0955e666e6b2f209389ba516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aea3d9b1_33595252",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T08:58:08Z",
+      "side": 1,
+      "message": "Check return value here and unwind on failure?\n ... in a separate patch, since it technically an unrelated change.",
+      "range": {
+        "startLine": 455,
+        "startChar": 1,
+        "endLine": 455,
+        "endChar": 31
+      },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_f20b4894",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T08:58:08Z",
+      "side": 1,
+      "message": "check return value.",
+      "range": {
+        "startLine": 841,
+        "startChar": 2,
+        "endLine": 841,
+        "endChar": 18
+      },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_521254c5",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T08:58:08Z",
+      "side": 1,
+      "message": "Well, this used to be above the iommu-\u003edomain \u003d NULL, to ensure we do not have interrupts with no domain attached ...  but the irq should handle that, so perhaps this little race is ok.",
+      "range": {
+        "startLine": 871,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 39
+      },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_f31b4a62",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T08:58:08Z",
+      "side": 1,
+      "message": "Move above iommu_del (at least that would match the order in _probe()).  But perhaps you could move the iommu_add() later in _probe() instead.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 60
+      },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

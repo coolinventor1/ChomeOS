@@ -16,6 +16,24 @@
       "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ee6a5ff_5b0b431b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-01-08T07:06:19Z",
+      "side": 1,
+      "message": "I think we should set in 1 degree crements instead of 1/1000 degree. Here code is needed,because I want to do linear interpolation from adc.\n\n...hmm,if code it is not needed,we should how to give the ranges of temp.",
+      "parentUuid": "ee26b1f7_ea74076a",
+      "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

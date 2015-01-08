@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e2535f1_1bf56be1",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-08T01:30:34Z",
+      "side": 1,
+      "message": "I need to pass the return value through to the caller (instead of forcing -EIO) to best detect the adapter limitation failure at -EINVAL.  Callers of iic_tpm_read() just check for \u003c0, anyway.",
+      "revId": "99c23491c85ea571049334245d2df3c4a0accd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2ee9a9cf_dcfd8dc6",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:18:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like this made it into patch set 3.",
+      "parentUuid": "8e57f540_b725684a",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee5eb12a_50ef0445",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "2ee9a9cf_3c2031c2",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:18:23Z",
+      "side": 1,
+      "message": "Right, makes sense.",
+      "parentUuid": "2e660937_f7c23a31",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee5eb12a_70c328cd",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 1
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "We do need this CLK_SET_RATE_PARENT tag, or else we can\u0027t get all those clock rate, and I can spin this with a seperate patch.",
       "parentUuid": "ee5eb12a_70c328cd",
+      "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ee9a9cf_fcfa49cb",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:18:23Z",
+      "side": 1,
+      "message": "OK, got it.",
+      "parentUuid": "8e57f540_9722e43d",
       "revId": "50dcf9f73c8f263a3966ed407aab049e8e99d782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

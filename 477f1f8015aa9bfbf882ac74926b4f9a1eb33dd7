@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_d3256617",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T13:13:39Z",
+      "side": 1,
+      "message": "Will do, along with updating remaining follow up patches and posting them upstream.",
+      "parentUuid": "aea3d9b1_33595252",
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee995184_f20b4894",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 17
@@ -42,6 +60,24 @@
         "endLine": 841,
         "endChar": 18
       },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_77d80a84",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T13:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee995184_f20b4894",
       "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_d5e70ee5",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T13:13:39Z",
+      "side": 1,
+      "message": "Interrupt handler seems to handle this indeed, so I suppose this shouldn\u0027t introduce any issues. Anyway, I don\u0027t think we should be expecting IOMMU IRQs after a shutdown?",
+      "parentUuid": "ee995184_521254c5",
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea3d9b1_f31b4a62",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 17
@@ -88,6 +142,24 @@
         "endLine": 1131,
         "endChar": 60
       },
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_b7d9c287",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T13:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea3d9b1_f31b4a62",
       "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

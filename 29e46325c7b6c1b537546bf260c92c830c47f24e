@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae7cb9f1_4871bffa",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-01-08T20:04:47Z",
+      "side": 0,
+      "message": "Dmitry asked you to separate this fix of a duplicate repeat-- in a separate patch.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "29e46325c7b6c1b537546bf260c92c830c47f24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_f3bd0a35",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T14:25:46Z",
+      "side": 1,
+      "message": "Modulo interrupt latencies.  Remember, interrupts were disabled while shutting down, so any pending interrupt would get handled here, just before devm_free_irq() (right?).",
+      "parentUuid": "ee995184_d5e70ee5",
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea3d9b1_f31b4a62",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 17

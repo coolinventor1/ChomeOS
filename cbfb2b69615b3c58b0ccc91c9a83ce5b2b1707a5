@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e6c8115_7948e3ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:24:05Z",
+      "side": 1,
+      "message": "Let\u0027s try CHROMIUM: FROMLIST.\n\nThis is no longer a pure FROMLIST pick and is naked upstream.  It doesn\u0027t hurt to include the link to the list, but it needs to be obvious that this isn\u0027t a straight pick.",
+      "revId": "cbfb2b69615b3c58b0ccc91c9a83ce5b2b1707a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ee9a9cf_5c25fdd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:24:05Z",
+      "side": 1,
+      "message": "Add:\n\n Also add the ability for DCLK_VOP0 to set the rate of its \n parent (which is now forced to NPLL).",
+      "revId": "cbfb2b69615b3c58b0ccc91c9a83ce5b2b1707a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ee6a5ff_5bea6304",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-08T05:24:05Z",
+      "side": 1,
+      "message": "Please change to:\n\n PNAME(mux_pll_src_dmynpll_cpll_gpll_p)»       \u003d { \"dummy_npll\", \"cpll\", \"gpll\" };\n\nFolow similar for other places.",
+      "revId": "cbfb2b69615b3c58b0ccc91c9a83ce5b2b1707a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

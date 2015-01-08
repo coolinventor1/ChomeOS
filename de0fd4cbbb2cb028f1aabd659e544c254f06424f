@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9c8d86_81deda95",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-08T22:50:17Z",
+      "side": 1,
+      "message": "I do not see these documented under Documentation/devicetree/bindings/thermal.  They should be.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce9c8d86_41757262",
+        "filename": "include/linux/thermal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-08T22:50:17Z",
+      "side": 1,
+      "message": "Should these new entries be reflected in of-thermal.c:trip_types which maps these enums to strings?",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

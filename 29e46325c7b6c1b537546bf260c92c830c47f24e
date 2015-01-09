@@ -22,6 +22,30 @@
       "revId": "29e46325c7b6c1b537546bf260c92c830c47f24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_b5228a3d",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-01-09T00:02:10Z",
+      "side": 0,
+      "message": "Oh, sorry, i misunderstand his indication.",
+      "parentUuid": "ae7cb9f1_4871bffa",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "29e46325c7b6c1b537546bf260c92c830c47f24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

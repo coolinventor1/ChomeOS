@@ -16,6 +16,24 @@
       "revId": "ece7cbf717781a7bf59efeca3bde4ce65d60ef00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ed17d3e_5b331b12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-01-09T18:39:58Z",
+      "side": 1,
+      "message": "Will revise the commit message to include them.",
+      "parentUuid": "4ed17d3e_f5767875",
+      "revId": "ece7cbf717781a7bf59efeca3bde4ce65d60ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

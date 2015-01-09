@@ -16,6 +16,24 @@
       "revId": "ef470e9dfa75c25723ccf84c74c6ee1a55e9c62b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ed17d3e_fb41c76c",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5475,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-01-09T18:39:58Z",
+      "side": 0,
+      "message": "I\u0027ll revise the commit message to add comment on this.\n\nThere is an issue when wpa_supplicant changes to scheduled scan (it may do so with broadcast ssid, ie. ssid_len \u003d 0, which we do not support). So we don\u0027t want to announce support for that.",
+      "parentUuid": "eee5d11c_f28b2804",
+      "revId": "ef470e9dfa75c25723ccf84c74c6ee1a55e9c62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

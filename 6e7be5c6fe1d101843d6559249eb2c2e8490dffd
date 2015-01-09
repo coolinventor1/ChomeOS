@@ -70,6 +70,24 @@
       "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2efc49c4_d81cbddb",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-09T21:47:37Z",
+      "side": 1,
+      "message": "No. You will scale the code, but you need to return temperature.\n\nIt should be t1 + (c1 - c) * (t2 - t1) / (c1 - c2) where c1 and t1 are values from the table for mid - 1 and t2 and c2 are values for mid. Effectively just drop division by 1000 and subsequent multiplication by 1000 and that\u0027s it. And please move this calculation out of the loop so you have the standard binary search implementation and then do the extrapolation.",
+      "parentUuid": "4ed17d3e_78425d8e",
+      "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

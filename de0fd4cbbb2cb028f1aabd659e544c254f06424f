@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e733d24_b4f0ce6d",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-09T00:51:54Z",
+      "side": 1,
+      "message": "Do these different trip stages really require different trip_types?  Or can we use the already existing active, passive, hot and critical thermal_trip_types?",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce9c8d86_81deda95",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ce9c8d86_a7de8ee6",
+        "filename": "drivers/thermal/thermal_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-09T00:51:54Z",
+      "side": 1,
+      "message": "sizeof(enabled) will give the size of the pointer, either 4 or 8 bytes.\nDeclare it as char enabled[] since you want the size of the string.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce9c8d86_41757262",
         "filename": "include/linux/thermal.h",
         "patchSetId": 3
@@ -30,6 +64,23 @@
       "writtenOn": "2015-01-08T22:50:17Z",
       "side": 1,
       "message": "Should these new entries be reflected in of-thermal.c:trip_types which maps these enums to strings?",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce9c8d86_15c9e4bc",
+        "filename": "include/linux/thermal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-09T00:51:54Z",
+      "side": 1,
+      "message": "This allows us to set the trip type at runtime.  Is there a reason we cannot do this at build time (via device tree) as the thermal framework supports now?\n\nA framework change like this is likely to get some push back from upstream maintainers.  Can we justify it?",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

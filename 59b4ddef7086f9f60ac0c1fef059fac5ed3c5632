@@ -16,6 +16,24 @@
       "revId": "59b4ddef7086f9f60ac0c1fef059fac5ed3c5632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_7c65cefb",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-09T02:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee5eb12a_73c9f2bb",
+      "revId": "59b4ddef7086f9f60ac0c1fef059fac5ed3c5632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

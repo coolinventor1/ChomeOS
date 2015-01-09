@@ -49,6 +49,24 @@
     },
     {
       "key": {
+        "uuid": "aebaf9eb_389aa94a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T06:28:55Z",
+      "side": 1,
+      "message": "Yes, because the power up/down functions in PM domain notifiers expect that in critical sections under hw_lock the domain will not change (i.e. the device will not be attached/detached).\n\nEdit: You replied faster than I managed to finish typing. Self-solving issues. :)",
+      "parentUuid": "aebaf9eb_b88599ef",
+      "revId": "2046a2c61b1d19cba88eb64e871e947d4e204915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aebaf9eb_78b941ba",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20

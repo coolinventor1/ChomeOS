@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aea119bc_54e76c3e",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-01-09T02:49:14Z",
+      "side": 1,
+      "message": "Also need to remove else here to make it correct (just make it an if statement).",
+      "revId": "0f1fa147650ed4f53c6f679dbd1171829b5e213c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

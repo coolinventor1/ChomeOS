@@ -16,6 +16,24 @@
       "revId": "0f1fa147650ed4f53c6f679dbd1171829b5e213c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea119bc_5419ac9b",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-01-09T02:56:20Z",
+      "side": 1,
+      "message": "Nevermind, that\u0027s actually incorrect.",
+      "parentUuid": "aea119bc_54e76c3e",
+      "revId": "0f1fa147650ed4f53c6f679dbd1171829b5e213c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ece09a4_5701ae2d",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Maybe static inline functions would be better instead?",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_37fe32c2",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "const char *, I guess?",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_db7167ce",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "This __ version of u32 looks a bit off here, with other members using the normal one.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_bb76b3c2",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Please use static inlines for their type safety.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_f7ef9a13",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "If this is the minimum required count of buffers, then maybe the macros should be called GO2001_MIN_NUM_*_BUFFERS?",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_5b331712",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Hmm, where was this mutex acquired?",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeef59fe_d36b860f",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Ditto. Looks like merge error to me, though.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_37e75240",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Hmm, is it even possible to execute the statement under this if? I don\u0027t see any code changing handled from false.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_34651036",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Does this driver really support single planar buffer types?",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_1462142e",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Just FYI, IRQF_DISABLED flag has been deprecated and scheduled for removal since several years already and it is effectively a no-op flag.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeef59fe_b37002f9",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Please be careful with using this function. Even though on arch-x86 and arch-generic it is just an alias for memcpy(), on ARM it is something like this:\n\nhttp://lxr.free-electrons.com/source/arch/arm/kernel/io.c?v\u003d3.8#L9\n\nwhich is a byte-by-byte copy, which might not only be slow, but also incorrect on IO memory that requires 32-bit accesses.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_d7f49ee6",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "Similar comment as for memcpy_fromio().",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_9b7befac",
+        "filename": "drivers/media/pci/go2001/go2001_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T16:44:39Z",
+      "side": 1,
+      "message": "I guess this will map into memory, not registers or other IO, but have you seen how awful code this attribute generates? Even simple u32 is accessed by 4 single byte-wide accesses and then shifted and ORed together. Maybe there is a way to avoid marking the structures as packed?\n\nIf this is not of a concern for you in case of this driver then feel free to ignore this comment, though. It is also possible that quality of code generated by GCC when this attribute is used has improved since I checked last time. Might depend on the architecture as well.",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

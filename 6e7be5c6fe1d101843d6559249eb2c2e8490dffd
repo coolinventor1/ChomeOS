@@ -34,6 +34,24 @@
       "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea119bc_c98529ef",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-09T01:40:48Z",
+      "side": 1,
+      "message": "You still need to return value in millicelsius, so for some reason you first convert the range to Celsius, extrapolate the value, and convert it back to millicelsius. I am pretty sure we can keep everything in millicelsius.",
+      "parentUuid": "0ee6a5ff_5b0b431b",
+      "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

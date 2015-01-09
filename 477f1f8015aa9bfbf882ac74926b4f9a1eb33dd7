@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_58d35568",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T06:06:29Z",
+      "side": 1,
+      "message": "I mean, technically yes, we might receive an interrupt here, but in practice that could be only caused by some misbehaving driver, which should have quiesced DMA of the device before attempting to detach IOMMU from it.",
+      "parentUuid": "aea3d9b1_f3bd0a35",
+      "revId": "477f1f8015aa9bfbf882ac74926b4f9a1eb33dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea3d9b1_f31b4a62",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 17

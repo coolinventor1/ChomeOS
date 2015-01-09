@@ -31,6 +31,7 @@
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include <linux/moduleparam.h>
+#include <linux/pm_dark_resume.h>
 #include "intel_drv.h"
 
 #define PCI_LBPC 0xf4 /* legacy/combination backlight modes */
@@ -892,6 +893,12 @@ void intel_panel_enable_backlight(struct intel_connector *connector)
 				scale_hw_to_user(connector,
 						 panel->backlight.level,
 						 panel->backlight.device->props.max_brightness);
+	}
+
+	if (dev_dark_resume_active(dev->dev)) {
+		dev_info(dev->dev, "disabled for dark resume\n");
+		spin_unlock_irqrestore(&dev_priv->backlight_lock, flags);
+		return;
 	}
 
 	dev_priv->display.enable_backlight(connector);

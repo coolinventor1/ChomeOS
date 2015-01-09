@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed17d3e_f5767875",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-09T07:40:21Z",
+      "side": 1,
+      "message": "It would be nice if you mentioned the upstream hashes for these two changes.",
+      "revId": "ece7cbf717781a7bf59efeca3bde4ce65d60ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

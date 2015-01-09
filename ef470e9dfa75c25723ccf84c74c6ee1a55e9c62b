@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eee5d11c_f28b2804",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5475,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-09T07:40:21Z",
+      "side": 0,
+      "message": "Your commit message doesn\u0027t mention anything about this.",
+      "revId": "ef470e9dfa75c25723ccf84c74c6ee1a55e9c62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

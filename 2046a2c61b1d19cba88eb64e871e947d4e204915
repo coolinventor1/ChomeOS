@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aebaf9eb_78b941ba",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-09T06:19:30Z",
+      "side": 1,
+      "message": "Isn\u0027t the spinlock unnecessary, since you didn\u0027t get your interrupt?",
+      "range": {
+        "startLine": 855,
+        "startChar": 1,
+        "endLine": 855,
+        "endChar": 43
+      },
+      "revId": "2046a2c61b1d19cba88eb64e871e947d4e204915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

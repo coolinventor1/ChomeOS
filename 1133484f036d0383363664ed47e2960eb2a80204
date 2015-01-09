@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e02c18e_c6462283",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-09T19:02:50Z",
+      "side": 1,
+      "message": "Nit:\n\nCHROMIUM: v4l: ...",
+      "revId": "1133484f036d0383363664ed47e2960eb2a80204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e02c18e_6681ae27",
+        "filename": "drivers/media/pci/go2001/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-09T19:02:50Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to do it two-level like this, two obj-$(CONFIG_VIDEO_GO2001) lines would work too (and is more common).",
+      "revId": "1133484f036d0383363664ed47e2960eb2a80204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ef945d6_c3cdf6c8",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-09T19:02:50Z",
+      "side": 1,
+      "message": "You could just go with devm_request_irq() here too",
+      "revId": "1133484f036d0383363664ed47e2960eb2a80204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e02c18e_46eb52b5",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-09T19:02:50Z",
+      "side": 1,
+      "message": "nit: empty line between variables and code",
+      "revId": "1133484f036d0383363664ed47e2960eb2a80204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ed17d3e_78425d8e",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-01-09T18:13:41Z",
+      "side": 1,
+      "message": "It still return value in millicelsius, Says: 35000, no 35.\n\nMaybe, return value as follows:\ncode *((v2_code_table[mid].temp - v2_code_table[mid - 1].temp) /(v2_code_table[mid - 1].code - v2_code_table[mid].code))",
+      "parentUuid": "aea119bc_c98529ef",
+      "revId": "6e7be5c6fe1d101843d6559249eb2c2e8490dffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

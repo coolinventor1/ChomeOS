@@ -46,6 +46,24 @@
       "revId": "2046a2c61b1d19cba88eb64e871e947d4e204915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_f88b1104",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T06:21:24Z",
+      "side": 1,
+      "message": "It is also protecting from a PM domain state change notifier. Maybe irqsave is not really necessary here, though, but I guess it won\u0027t hurt and will be consistent with other acquires of this spinlock.",
+      "parentUuid": "aebaf9eb_78b941ba",
+      "revId": "2046a2c61b1d19cba88eb64e871e947d4e204915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

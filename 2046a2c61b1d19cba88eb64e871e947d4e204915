@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "aebaf9eb_b88599ef",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-09T06:22:42Z",
+      "side": 1,
+      "message": "nit: is there any reason to manipulate domain in the hw_lock ?",
+      "range": {
+        "startLine": 830,
+        "startChar": 1,
+        "endLine": 830,
+        "endChar": 24
+      },
+      "revId": "2046a2c61b1d19cba88eb64e871e947d4e204915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aebaf9eb_78b941ba",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20

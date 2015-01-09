@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "aeef59fe_7005f082",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-09T06:19:03Z",
+      "side": 1,
+      "message": "So in fact I screwed up this revision. The spin_lock is necessary to synchronize with potential PM domain state change notification and it must also protect iommu-\u003edomain change.\n\nI think #20 should be already fine. Sorry for the noise, I hurried up too much.",
+      "parentUuid": "aebaf9eb_783ca1b2",
+      "revId": "95adfcf5a826cd8549386398344b793764cdd863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aebaf9eb_5839ddc0",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 19

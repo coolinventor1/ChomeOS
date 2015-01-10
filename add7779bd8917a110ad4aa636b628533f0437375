@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "aebaf9eb_db05e707",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T03:12:36Z",
+      "side": 1,
+      "message": "Well, this function won\u0027t even get called with non-mplane buffer types, because v4l_querybuf() has the necessary check already. Anyway, this isn\u0027t anything serious, so feel free to keep it.",
+      "parentUuid": "aeef59fe_73429a8e",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ece09a4_1462142e",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 1
@@ -387,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "aebaf9eb_bb0a3316",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T03:12:36Z",
+      "side": 1,
+      "message": "Well, I checked this more in-depth and in fact most archs have this function done right. Seems like it is not a problem with this function, but with its implementation on ARM.\n\nI guess someone will have to fix it, when this driver starts to be used on ARM and it turns out to be a problem.",
+      "parentUuid": "2ece09a4_570c0e5f",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ece09a4_d7f49ee6",
         "filename": "drivers/media/pci/go2001/go2001_hw.c",
         "patchSetId": 1
@@ -433,6 +469,24 @@
       "side": 1,
       "message": "Yes, you are probably right, but I\u0027d prefer keeping it.",
       "parentUuid": "aebaf9eb_9b7befac",
+      "revId": "add7779bd8917a110ad4aa636b628533f0437375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ece09a4_3794f24a",
+        "filename": "drivers/media/pci/go2001/go2001_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T03:12:36Z",
+      "side": 1,
+      "message": "Right, it might not matter for this driver. I guess we should reconsider it later, if performance of code accessing these structures turns out to be a problem.",
+      "parentUuid": "2ece09a4_3719929d",
       "revId": "add7779bd8917a110ad4aa636b628533f0437375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

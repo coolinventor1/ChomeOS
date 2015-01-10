@@ -30,6 +30,8 @@
 #include <linux/firmware.h>
 #include <linux/acpi.h>
 
+#include <sound/soc.h>
+
 #include "rt5677-spi.h"
 
 #define SPI_BURST_LEN		240
@@ -43,8 +45,175 @@
 #define RT5677_SPI_WRITE_16	0x1
 #define RT5677_SPI_READ_16	0x0
 
+#define RT5677_MIC_BUF_ADDR	0x60030000
+#define RT5677_MODEL_ADDR	0x5FFC9800
+#define RT5677_MIC_BUF_BYTES	0x20000
+
 static struct spi_device *g_spi;
 static DEFINE_MUTEX(spi_mutex);
+
+struct rt5677_dsp {
+	bool data_ready;
+	unsigned int read_offset;
+	u8 spi_read_buf[RT5677_MIC_BUF_BYTES];
+};
+
+static const struct snd_pcm_hardware rt5677_spi_pcm_hardware = {
+	.info			= SNDRV_PCM_INFO_INTERLEAVED,
+	.formats		= SNDRV_PCM_FMTBIT_S16_LE,
+	.period_bytes_min	= PAGE_SIZE,
+	.period_bytes_max	= RT5677_MIC_BUF_BYTES / 2,
+	.periods_min		= 2,
+	.periods_max		= 2,
+	.buffer_bytes_max	= RT5677_MIC_BUF_BYTES,
+};
+
+static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
+	struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
+{
+	return 0;
+}
+
+static struct snd_soc_dai_ops rt5677_spi_dai_ops = {
+	.hw_params = rt5677_spi_hw_params,
+};
+
+static struct snd_soc_dai_driver rt5677_spi_dai = {
+	.name = "rt5677-dspread",
+	.id = 0,
+	.capture = {
+		.stream_name = "DSP Capture",
+		.channels_min = 1,
+		.channels_max = 1,
+		.rates = SNDRV_PCM_RATE_16000,
+		.formats = SNDRV_PCM_FMTBIT_S16_LE,
+	},
+	.ops = &rt5677_spi_dai_ops,
+};
+
+/* PCM for streaming audio from the DSP buffer */
+static int rt5677_spi_pcm_open(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct rt5677_dsp *rt5677_dsp =
+		snd_soc_platform_get_drvdata(rtd->platform);
+	printk(KERN_ERR "%s\n", __func__);
+	snd_soc_set_runtime_hwparams(substream, &rt5677_spi_pcm_hardware);
+	rt5677_dsp->data_ready = false;
+	rt5677_dsp->read_offset = 0;
+
+	return 0;
+}
+
+// TODO(dgreid) - set read_offset to and data_ready to 1 in wake irq.
+
+static unsigned int rt5677_mic_write_offset(void)
+{
+	u32 mic_write_offset;
+	int ret;
+
+	/* Grab the first 4 bytes that hold the write pointer on the
+	 * dsp, and check to make sure that it points somewhere inside the
+	 * buffer.
+	 */
+	ret = rt5677_spi_read(RT5677_MIC_BUF_ADDR, (u8 *)&mic_write_offset, 4);
+	if (ret)
+		return 0;
+
+	mic_write_offset = le32_to_cpu(mic_write_offset);
+
+	if (mic_write_offset < sizeof(u32) ||
+	    mic_write_offset >= RT5677_MIC_BUF_BYTES)
+		return 0;
+
+	return mic_write_offset;
+}
+
+static snd_pcm_uframes_t rt5677_spi_pcm_pointer(
+		struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct rt5677_dsp *rt5677_dsp =
+		snd_soc_platform_get_drvdata(rtd->platform);
+
+	if (!rt5677_dsp->data_ready)
+		return 0;
+
+	return rt5677_mic_write_offset();
+}
+
+static int rt5677_spi_pcm_copy(struct snd_pcm_substream *substream, int channel,
+			       snd_pcm_uframes_t pos, void __user *buf,
+			       snd_pcm_uframes_t count)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct rt5677_dsp *rt5677_dsp =
+		snd_soc_platform_get_drvdata(rtd->platform);
+	unsigned int bytes_read;
+	unsigned int bytes_avail;
+	unsigned int mic_write_offset;
+	int ret;
+
+	if (!rt5677_dsp->data_ready)
+		return 0;
+
+	bytes_read = frames_to_bytes(runtime, count);
+
+	mic_write_offset = rt5677_mic_write_offset();
+
+	if (mic_write_offset > rt5677_dsp->read_offset)
+		bytes_avail = mic_write_offset - rt5677_dsp->read_offset;
+	else
+		bytes_avail = RT5677_MIC_BUF_BYTES - rt5677_dsp->read_offset;
+
+	bytes_read = min(bytes_read, bytes_avail);
+
+	printk(KERN_ERR "%s %d %u\n", __func__, channel, bytes_read);
+	ret = rt5677_spi_read(RT5677_MIC_BUF_ADDR + rt5677_dsp->read_offset,
+			      rt5677_dsp->spi_read_buf, bytes_read);
+	if (ret)
+		return ret;
+
+	ret = copy_to_user(buf, rt5677_dsp->spi_read_buf, bytes_read);
+	if (ret < 0)
+		return ret;
+
+	rt5677_dsp->read_offset += bytes_read;
+	if (rt5677_dsp->read_offset >= RT5677_MIC_BUF_BYTES)
+		rt5677_dsp->read_offset %= RT5677_MIC_BUF_BYTES;
+
+	return bytes_to_frames(runtime, bytes_read);
+}
+
+static struct snd_pcm_ops rt5677_spi_pcm_ops = {
+	.open		= rt5677_spi_pcm_open,
+	.pointer	= rt5677_spi_pcm_pointer,
+	.copy		= rt5677_spi_pcm_copy,
+};
+
+static int rt5677_spi_pcm_probe(struct snd_soc_platform *platform)
+{
+	struct rt5677_dsp *rt5677_dsp;
+
+	rt5677_dsp =
+		devm_kzalloc(platform->dev, sizeof(*rt5677_dsp), GFP_KERNEL);
+	snd_soc_platform_set_drvdata(platform, rt5677_dsp);
+
+	return 0;
+}
+
+static struct snd_soc_platform_driver rt5677_spi_platform = {
+	.probe = rt5677_spi_pcm_probe,
+//	.remove = sst_byt_pcm_remove,
+	.ops = &rt5677_spi_pcm_ops,
+//	.pcm_new = sst_byt_pcm_new,
+//	.pcm_free = sst_byt_pcm_free,
+};
+
+static const struct snd_soc_component_driver rt5677_spi_dai_component = {
+	.name		= "rt5677-spi-dai",
+};
 
 /* Read DSP memory using SPI. Addr and len have to be multiples of 16-bits. */
 int rt5677_spi_read(u32 addr, u8 *rx_data, size_t len)
@@ -207,7 +376,41 @@ EXPORT_SYMBOL_GPL(rt5677_spi_write);
 
 static int rt5677_spi_probe(struct spi_device *spi)
 {
+	int ret;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	g_spi = spi;
+
+	printk(KERN_ERR "dg-- asdf spi probe\n");
+
+	ret = snd_soc_register_platform(&spi->dev, &rt5677_spi_platform);
+	if (ret < 0) {
+		dev_err(&spi->dev, "Failed to register platform.\n");
+		goto err_plat;
+	}
+	else
+		dev_err(&spi->dev, "register platform success.\n");
+
+	ret = snd_soc_register_component(&spi->dev, &rt5677_spi_dai_component,
+					 &rt5677_spi_dai, 1);
+	if (ret < 0)
+		goto err_comp;
+	else
+		dev_err(&spi->dev, "register component success.\n");
+
+	return 0;
+
+err_comp:
+	snd_soc_unregister_platform(&spi->dev);
+err_plat:
+	return ret;
+}
+
+static int rt5677_spi_remove(struct spi_device *spi)
+{
+	snd_soc_unregister_component(&spi->dev);
+	snd_soc_unregister_platform(&spi->dev);
 	return 0;
 }
 
@@ -226,6 +429,7 @@ static struct spi_driver rt5677_spi_driver = {
 		.acpi_match_table = ACPI_PTR(rt5677_spi_acpi_id),
 	},
 	.probe = rt5677_spi_probe,
+	.remove = rt5677_spi_remove,
 };
 module_spi_driver(rt5677_spi_driver);
 

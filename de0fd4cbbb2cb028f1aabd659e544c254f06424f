@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0ef945d6_928502e7",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-10T01:07:02Z",
+      "side": 1,
+      "message": "Wow, this could not get any more difficult to understand.\nI see how the ipq8064 status registers are disjoint, with sensor0-sensor4 at 0x3628-3638 and sensor5-sensor10 at 0x3664-0x3678.  And I see how this shift from 0x363c to 0x3664 is 40 bytes, TSENS_8064_S4_S5_OFFSET.\n\nCan we create an offset table instead of using this conditional and offset code?  Because the hard to understand code is replicated at line 658, too.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e733d24_b4f0ce6d",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ce380d5f_471c825b",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-10T01:07:02Z",
+      "side": 1,
+      "message": "Here too we use convoluted code to find the sensor address as we do up at line 221.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce9c8d86_81deda95",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -30,6 +64,23 @@
       "writtenOn": "2015-01-08T22:50:17Z",
       "side": 1,
       "message": "I do not see these documented under Documentation/devicetree/bindings/thermal.  They should be.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ebff5dd_fdb89f9c",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-10T01:07:02Z",
+      "side": 1,
+      "message": "Given slope has a max of TSENS_MAX_SENSORS, we should probably first verify that tsens_num_sensor is \u003c\u003d TSENS_MAX_SENSORS.",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

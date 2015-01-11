@@ -362,9 +362,9 @@ static struct pinctrl_desc max77620_pinctrl_desc = {
 	.pctlops = &max77620_pinctrl_ops,
 	.pmxops = &max77620_pinmux_ops,
 	.confops = &max77620_pinconf_ops,
-	.num_dt_params = ARRAY_SIZE(max77620_dt_params),
-	.params = max77620_dt_params,
-	.conf_items = max77620_conf_items,
+	.num_custom_params = ARRAY_SIZE(max77620_dt_params),
+	.custom_params = max77620_dt_params,
+	.custom_conf_items = max77620_conf_items,
 	.owner = THIS_MODULE,
 };
 

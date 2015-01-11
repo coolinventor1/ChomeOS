@@ -130,7 +130,7 @@ struct pinctrl_desc {
 	const struct pinmux_ops *pmxops;
 	const struct pinconf_ops *confops;
 	struct module *owner;
-#if defined(CONFIG_GENERIC_PINCONF) && defined(CONFIG_OF)
+#if defined CONFIG_GENERIC_PINCONF
 	unsigned int num_dt_params;
 	const struct pinconf_generic_dt_params *params;
 	const struct pin_config_item *conf_items;

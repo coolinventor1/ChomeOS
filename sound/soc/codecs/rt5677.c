@@ -27,6 +27,7 @@
 #include <linux/interrupt.h>
 #include <linux/irqdomain.h>
 #include <linux/workqueue.h>
+#include <linux/random.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -793,6 +794,157 @@ static unsigned int rt5677_set_vad_source(
 	return 0;
 }
 
+static void rt5677_debug_work_dump_firmware_log(struct rt5677_priv *rt5677)
+{
+	struct snd_soc_codec *codec = rt5677->codec;
+	static char buf[1024*8];
+	u32 num_written = 0;
+	u32 amount, start, end, lost;
+
+	if (!rt5677->is_dsp_mode)
+		return;
+	if (!rt5677->debug_buffer_off)
+		return;
+
+	rt5677_dsp_mode_i2c_read_addr(rt5677, rt5677->debug_buffer_wp_off,
+			&num_written);
+	if (rt5677->debug_print_num_read < num_written) {
+		amount = num_written - rt5677->debug_print_num_read;
+		if (amount >= rt5677->debug_buffer_size) {
+			lost = amount / rt5677->debug_buffer_size
+				      * rt5677->debug_buffer_size;
+			dev_err(codec->dev, "<PRINTF BUFFER OVERRUN, amount=%u, lost=%u>\x1b[0m\n",
+					amount, lost);
+			rt5677->debug_print_num_read += lost;
+		}
+
+		start = rt5677->debug_buffer_off + rt5677->debug_print_num_read
+				% rt5677->debug_buffer_size;
+		end = min(start + amount, rt5677->debug_buffer_off +
+				rt5677->debug_buffer_size);
+
+		memset(buf, 0, sizeof(buf));
+		rt5677_i2c_burst_read(rt5677, start, buf, end - start);
+
+		dev_info(codec->dev, "\x1b[34m%s\x1b[0m", buf);
+		rt5677->debug_print_num_read += end - start;
+	}
+}
+
+static void rt5677_debug_work_spi_stress_test(struct rt5677_priv *rt5677)
+{
+	struct snd_soc_codec *codec = rt5677->codec;
+	static u64 total_bytes;
+	static u64 bad_bytes;
+	static u8 buf[3][8];
+	int i;
+	u64 new_bad_bytes;
+
+	/* Prepare data to write */
+	for (i = 0; i < sizeof(buf[0]); i++) {
+		buf[0][i] = 0;
+		buf[1][i] = 0;
+		buf[2][i] = 0;
+	}
+	get_random_bytes(buf[0], sizeof(buf[0]));
+
+	/* Write then read back */
+	rt5677_spi_write(0x5ffc0000, buf[0], sizeof(buf[0]));
+	rt5677_i2c_burst_read(rt5677, 0x5ffc0000, buf[2], sizeof(buf[0]));
+	rt5677_spi_read(0x5ffc0000, buf[1], sizeof(buf[0]));
+
+	/* Verify */
+	new_bad_bytes = 0;
+	for (i = 0; i < sizeof(buf[0]); i++) {
+		dev_info(codec->dev, "%d: %02X %02X %02X\n", i,
+				buf[0][i], buf[1][i], buf[2][i]);
+		if (buf[0][i] != buf[1][i])
+			new_bad_bytes++;
+	}
+
+	/* Update counters */
+	bad_bytes += new_bad_bytes;
+	total_bytes += sizeof(buf[0]);
+
+	/* Report bad bytes */
+	if (new_bad_bytes) {
+		bad_bytes += new_bad_bytes;
+		dev_info(codec->dev, "+%llu bad\n", new_bad_bytes);
+	}
+
+	if (total_bytes % (1024 * sizeof(buf[0])) == 0) {
+		dev_info(codec->dev, "%llu bad / %llu total\n",
+				bad_bytes, total_bytes);
+	}
+}
+
+static void rt5677_debug_work(struct work_struct *work)
+{
+	struct rt5677_priv *rt5677 =
+		container_of(work, struct rt5677_priv, debug_work.work);
+
+	rt5677_debug_work_dump_firmware_log(rt5677);
+	(void)rt5677_debug_work_spi_stress_test;
+
+	schedule_delayed_work(&rt5677->debug_work, msecs_to_jiffies(100));
+}
+
+static void rt5677_extract_debug_buffer_symbol_from_elf(
+		struct rt5677_priv *rt5677, const u8 *buf)
+{
+	struct snd_soc_codec *codec = rt5677->codec;
+	Elf32_Ehdr *elf_hdr;
+	Elf32_Shdr *se_hdr;
+	Elf32_Sym *sym = 0;
+	const char *shstrtab;
+	const char *strtab;
+	Elf32_Half i;
+	Elf32_Word j;
+
+	rt5677->debug_buffer_wp_off = 0;
+	rt5677->debug_buffer_off = 0;
+	rt5677->debug_buffer_size = 0;
+
+	elf_hdr = (Elf32_Ehdr *)buf;
+	/* This is the section header table */
+	se_hdr = (Elf32_Shdr *)(buf + elf_hdr->e_shoff);
+	/* This is the section name section */
+	shstrtab = buf + se_hdr[elf_hdr->e_shstrndx].sh_offset;
+
+	/* Find the string section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".strtab")) {
+			strtab = buf + se_hdr[i].sh_offset;
+			break;
+		}
+	}
+
+	/* Find the symbol section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".symtab")) {
+			sym = (Elf32_Sym *)(buf + se_hdr[i].sh_offset);
+			break;
+		}
+	}
+	if (!sym)
+		return;
+
+	/* Scan the symbol section to find the log buffer symbols */
+	for (j = 0; j < se_hdr[i].sh_size / se_hdr[i].sh_entsize; j++) {
+		if (!strcmp(strtab + sym[j].st_name, "LogWritePointer")) {
+			rt5677->debug_buffer_wp_off = sym[j].st_value;
+			dev_info(codec->dev, "LogWritePointer=0x%X\n",
+					rt5677->debug_buffer_wp_off);
+		} else if (!strcmp(strtab + sym[j].st_name, "LogBuffer")) {
+			rt5677->debug_buffer_off = sym[j].st_value;
+			rt5677->debug_buffer_size = sym[j].st_size;
+			dev_info(codec->dev, "LogBuffer=0x%X(%u)\n",
+					rt5677->debug_buffer_off,
+					rt5677->debug_buffer_size);
+		}
+	}
+}
+
 static int rt5677_parse_and_load_dsp(struct rt5677_priv *rt5677, const u8 *buf,
 		unsigned int len)
 {
@@ -857,6 +1009,7 @@ static int rt5677_load_dsp_from_file(struct snd_soc_codec *codec)
 			fwp->size, buf);
 
 	ret = rt5677_parse_and_load_dsp(rt5677, fwp->data, fwp->size);
+	rt5677_extract_debug_buffer_symbol_from_elf(rt5677, fwp->data);
 	release_firmware(fwp);
 
 	/* Load model from mmap file */
@@ -906,10 +1059,16 @@ static int rt5677_set_dsp_vad(struct snd_soc_codec *codec, bool on)
 
 		regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
 
+		rt5677->debug_print_num_read = 0;
+		schedule_delayed_work(&rt5677->debug_work,
+				msecs_to_jiffies(100));
+
 		regcache_cache_bypass(rt5677->regmap, false);
 		regcache_cache_only(rt5677->regmap, true);
 	} else if (!on && activity) {
 		activity = false;
+
+		cancel_delayed_work_sync(&rt5677->debug_work);
 
 		regcache_cache_only(rt5677->regmap, false);
 		regcache_cache_bypass(rt5677->regmap, true);
@@ -4965,6 +5124,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 	i2c_set_clientdata(i2c, rt5677);
 
+	INIT_DELAYED_WORK(&rt5677->debug_work, rt5677_debug_work);
+
 	if (pdata)
 		rt5677->pdata = *pdata;
 
@@ -5087,6 +5248,9 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 static int rt5677_i2c_remove(struct i2c_client *i2c)
 {
+	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
+	cancel_delayed_work_sync(&rt5677->debug_work);
+
 	rt5677_irq_exit(i2c);
 
 	snd_soc_unregister_codec(&i2c->dev);

@@ -1700,6 +1700,13 @@ struct rt5677_priv {
 	struct mutex irq_lock;
 	unsigned int irq_en;
 	struct delayed_work irq_work;
+
+	/* Firmware debug ring buffer */
+	struct delayed_work debug_work;
+	u32 debug_print_num_read;
+	u32 debug_buffer_wp_off;
+	u32 debug_buffer_off;
+	u32 debug_buffer_size;
 };
 
 #endif /* __RT5677_H__ */

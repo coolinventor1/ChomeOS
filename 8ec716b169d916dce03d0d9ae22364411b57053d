@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eee1533_dfffdb06",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-12T00:04:44Z",
+      "side": 1,
+      "message": "I would love to hear rationale for having expression \"x / 1000  * 1000\" here.",
+      "revId": "8ec716b169d916dce03d0d9ae22364411b57053d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

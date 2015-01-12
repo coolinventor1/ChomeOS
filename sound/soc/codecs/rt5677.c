@@ -27,6 +27,7 @@
 #include <linux/interrupt.h>
 #include <linux/irqdomain.h>
 #include <linux/workqueue.h>
+#include <linux/random.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -706,6 +707,33 @@ static void rt5677_set_dsp_mode(struct rt5677_priv *rt5677, bool on)
 	}
 }
 
+int rt5677_i2c_burst_read(struct rt5677_priv *rt5677, u32 addr, u8 *rxbuf,
+		size_t len)
+{
+	int ret = 0;
+	u32 offset = 0, value;
+	while (offset < len) {
+		ret = rt5677_dsp_mode_i2c_read_addr(rt5677, addr + offset,
+				&value);
+		if (ret)
+			break;
+		if (offset + 1 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+		} else if (offset + 2 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+		} else if (offset + 3 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+			rxbuf[offset + 2] = (value >> 16);
+		} else {
+			*(u32 *)(rxbuf + offset) = value;
+		}
+		offset += 4;
+	}
+	return ret;
+}
+
 static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
 {
 	/* The hotword audio path is from "DMIC L1" to "DSP Buffer".
@@ -832,6 +860,108 @@ static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
 	return 0;
 }
 
+static void rt5677_debug_work_dump_firmware_log(struct rt5677_priv *rt5677)
+{
+	struct snd_soc_codec *codec = rt5677->codec;
+	static char buf[1024*8];
+	u32 num_written = 0;
+	u32 amount, start, end, lost;
+
+	if (!rt5677->is_dsp_mode)
+		return;
+	if (!rt5677->debug_buffer_off)
+		return;
+
+	rt5677_dsp_mode_i2c_read_addr(rt5677, rt5677->debug_buffer_wp_off,
+			&num_written);
+	if (rt5677->debug_print_num_read < num_written) {
+		amount = num_written - rt5677->debug_print_num_read;
+		if (amount >= rt5677->debug_buffer_size) {
+			lost = amount / rt5677->debug_buffer_size
+				      * rt5677->debug_buffer_size;
+			dev_err(codec->dev, "<PRINTF BUFFER OVERRUN, amount=%u, lost=%u>\x1b[0m\n",
+					amount, lost);
+			rt5677->debug_print_num_read += lost;
+		}
+
+		start = rt5677->debug_buffer_off + rt5677->debug_print_num_read
+				% rt5677->debug_buffer_size;
+		end = min(start + amount, rt5677->debug_buffer_off +
+				rt5677->debug_buffer_size);
+
+		memset(buf, 0, sizeof(buf));
+		rt5677_i2c_burst_read(rt5677, start, buf, end - start);
+
+		dev_info(codec->dev, "\x1b[34m%s\x1b[0m", buf);
+		rt5677->debug_print_num_read += end - start;
+	}
+}
+
+static void rt5677_debug_work(struct work_struct *work)
+{
+	struct rt5677_priv *rt5677 =
+		container_of(work, struct rt5677_priv, debug_work.work);
+
+	rt5677_debug_work_dump_firmware_log(rt5677);
+	schedule_delayed_work(&rt5677->debug_work, msecs_to_jiffies(100));
+}
+
+static void rt5677_extract_debug_buffer_symbol_from_elf(
+		struct rt5677_priv *rt5677, const u8 *buf)
+{
+	struct snd_soc_codec *codec = rt5677->codec;
+	Elf32_Ehdr *elf_hdr;
+	Elf32_Shdr *se_hdr;
+	Elf32_Sym *sym = 0;
+	const char *shstrtab;
+	const char *strtab;
+	Elf32_Half i;
+	Elf32_Word j;
+
+	rt5677->debug_buffer_wp_off = 0;
+	rt5677->debug_buffer_off = 0;
+	rt5677->debug_buffer_size = 0;
+
+	elf_hdr = (Elf32_Ehdr *)buf;
+	/* This is the section header table */
+	se_hdr = (Elf32_Shdr *)(buf + elf_hdr->e_shoff);
+	/* This is the section name section */
+	shstrtab = buf + se_hdr[elf_hdr->e_shstrndx].sh_offset;
+
+	/* Find the string section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".strtab")) {
+			strtab = buf + se_hdr[i].sh_offset;
+			break;
+		}
+	}
+
+	/* Find the symbol section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".symtab")) {
+			sym = (Elf32_Sym *)(buf + se_hdr[i].sh_offset);
+			break;
+		}
+	}
+	if (!sym)
+		return;
+
+	/* Scan the symbol section to find the log buffer symbols */
+	for (j = 0; j < se_hdr[i].sh_size / se_hdr[i].sh_entsize; j++) {
+		if (!strcmp(strtab + sym[j].st_name, "LogWritePointer")) {
+			rt5677->debug_buffer_wp_off = sym[j].st_value;
+			dev_info(codec->dev, "LogWritePointer=0x%X\n",
+					rt5677->debug_buffer_wp_off);
+		} else if (!strcmp(strtab + sym[j].st_name, "LogBuffer")) {
+			rt5677->debug_buffer_off = sym[j].st_value;
+			rt5677->debug_buffer_size = sym[j].st_size;
+			dev_info(codec->dev, "LogBuffer=0x%X(%u)\n",
+					rt5677->debug_buffer_off,
+					rt5677->debug_buffer_size);
+		}
+	}
+}
+
 static int rt5677_parse_and_load_dsp(struct rt5677_priv *rt5677, const u8 *buf,
 		unsigned int len)
 {
@@ -891,6 +1021,7 @@ static int rt5677_load_dsp_from_file(struct rt5677_priv *rt5677)
 	dev_info(dev, "Requested rt5677_elf_vad (%zu)\n", fwp->size);
 
 	ret = rt5677_parse_and_load_dsp(rt5677, fwp->data, fwp->size);
+	rt5677_extract_debug_buffer_symbol_from_elf(rt5677, fwp->data);
 	release_firmware(fwp);
 	return ret;
 }
@@ -941,7 +1072,15 @@ static void rt5677_dsp_work(struct work_struct *work)
 
 		/* Set DSP CPU to Run */
 		regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
+
+		rt5677->debug_print_num_read = 0;
+		schedule_delayed_work(&rt5677->debug_work,
+				msecs_to_jiffies(100));
+
 	} else if (!enable && activity) {
+
+		cancel_delayed_work_sync(&rt5677->debug_work);
+
 		activity = false;
 
 		/* Don't turn off the DSP while handling irqs */
@@ -5525,6 +5664,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	INIT_DELAYED_WORK(&rt5677->dsp_work, rt5677_dsp_work);
 	rt5677->set_dsp_vad = rt5677_set_dsp_vad;
 	i2c_set_clientdata(i2c, rt5677);
+
+	INIT_DELAYED_WORK(&rt5677->debug_work, rt5677_debug_work);
 
 	if (pdata)
 		rt5677->pdata = *pdata;

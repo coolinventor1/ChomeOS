@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0efa25f3_7e3ccd00",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-01-12T17:43:29Z",
+      "side": 1,
+      "message": "can the debug bits be moved to a separate commit?",
+      "revId": "fe7a6c1f659cf64ed490192934344f0369c33d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ef09d0f_60ba6cde",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-01-12T17:43:29Z",
+      "side": 1,
+      "message": "should we be ignoring the rest of the irq sources in this case?",
+      "revId": "fe7a6c1f659cf64ed490192934344f0369c33d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

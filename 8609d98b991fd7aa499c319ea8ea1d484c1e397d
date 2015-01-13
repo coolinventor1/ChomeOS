@@ -63,6 +63,30 @@
       "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e75fd75_5e200936",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-13T19:23:05Z",
+      "side": 1,
+      "message": "Nah, this is fine. I\u0027d just change UPSTREAM to BACKPORT and mention in the origin with \"cherry picked from linux-3.10.y commit ...\"",
+      "parentUuid": "4e75fd75_fe40f566",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

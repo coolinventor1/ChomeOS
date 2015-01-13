@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae53d9fb_56300404",
+        "filename": "drivers/gpu/drm/i915/i915_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2015-01-13T19:00:43Z",
+      "side": 1,
+      "message": "Why check if an unsigned value is less than 0?",
+      "range": {
+        "startLine": 505,
+        "startChar": 5,
+        "endLine": 505,
+        "endChar": 12
+      },
+      "revId": "7f0a99d3defa8091daf744ccdd5355c1232514a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

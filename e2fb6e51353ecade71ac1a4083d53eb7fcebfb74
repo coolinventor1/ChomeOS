@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "2e99a9f9_05d2b893",
+        "filename": "drivers/gpu/drm/i915/i915_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-01-13T18:50:38Z",
+      "side": 1,
+      "message": "It seemed redundant since the debugfs entry already took care of that.",
+      "parentUuid": "2ec449d1_24ded297",
+      "revId": "e2fb6e51353ecade71ac1a4083d53eb7fcebfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ecac1df_26a9b6ed",
         "filename": "drivers/gpu/drm/i915/i915_sysfs.c",
         "patchSetId": 1

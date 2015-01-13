@@ -34,6 +34,24 @@
       "revId": "5529b7ff5fa5569020b8dcc9212ae2d88d5d1aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e8a959b_62753863",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-01-13T11:29:13Z",
+      "side": 1,
+      "message": "How do we know what the dependency of VPU driver is?",
+      "parentUuid": "6e8f21ae_047c7aa2",
+      "revId": "5529b7ff5fa5569020b8dcc9212ae2d88d5d1aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

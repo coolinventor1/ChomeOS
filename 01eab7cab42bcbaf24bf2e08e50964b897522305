@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e8a959b_dfc25b16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-01-13T05:19:43Z",
+      "side": 1,
+      "message": "if rk3288_vpu is module instead of built-in, then you can find it with lsmod command.",
+      "parentUuid": "6e8f21ae_7e1dd1fe",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "01eab7cab42bcbaf24bf2e08e50964b897522305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e8a959b_9fd29315",
         "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
         "patchSetId": 1

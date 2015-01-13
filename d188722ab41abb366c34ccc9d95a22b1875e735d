@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e780170_568ab47c",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-13T09:25:50Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this (and also following VIDEOBUF2-related symbols) also be built-in? How was this config file edited? I believe menuconfig should make this \"y\" as a dependency.",
+      "revId": "d188722ab41abb366c34ccc9d95a22b1875e735d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "5529b7ff5fa5569020b8dcc9212ae2d88d5d1aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e8f21ae_047c7aa2",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-13T11:27:32Z",
+      "side": 1,
+      "message": "This is not a dependency of VPU driver. I believe this is needed by UVC, which in turn is also a module.",
+      "parentUuid": "8e8a959b_028b8c03",
+      "revId": "5529b7ff5fa5569020b8dcc9212ae2d88d5d1aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

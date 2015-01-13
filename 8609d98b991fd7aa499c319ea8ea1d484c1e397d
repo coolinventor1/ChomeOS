@@ -16,6 +16,29 @@
       "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ecac1df_0ca65b1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-13T15:29:38Z",
+      "side": 1,
+      "message": "Which tree is this from? This commit isn\u0027t in Linus\u0027s tree...",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

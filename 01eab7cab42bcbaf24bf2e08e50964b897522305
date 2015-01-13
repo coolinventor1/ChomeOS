@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e8f21ae_7e1dd1fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-01-13T03:46:29Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. Can you explain?",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "01eab7cab42bcbaf24bf2e08e50964b897522305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e8a959b_9fd29315",
         "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2015-01-13T03:37:50Z",
       "side": 1,
       "message": "Tomasz. Should this also be built-in?\n\nhttps://chromium-review.googlesource.com/#/c/237615/17/chromeos/config/armel/chromiumos-rockchip.flavour.config",
+      "revId": "01eab7cab42bcbaf24bf2e08e50964b897522305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e8f21ae_5e201536",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-01-13T03:46:29Z",
+      "side": 1,
+      "message": "Sorry. I misread this... This is already built-in.",
+      "parentUuid": "8e8a959b_9fd29315",
       "revId": "01eab7cab42bcbaf24bf2e08e50964b897522305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

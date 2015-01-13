@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2eab69f1_06f46e92",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "From my Doc, this config mask is 0xff, not 0x0f.\nAnd TSENS_8960_CONFIG_ADDR should probably be moved up here to properly indicate these bits describe that register.  Currently it is down at line 103.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef945d6_928502e7",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "ae53d9fb_50c1ecbc",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "I see about 6 occurrences of this conditional that are only used to select the correct control register.  These can all be cleaned up if we add a tsens_cntl_addr field to tsens_tm_device and initialize it (along with some other likely architecture specific addresses and values) in msm_tsens_early_init().",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae53d9fb_1004c43e",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -47,6 +81,23 @@
       "writtenOn": "2015-01-13T17:48:29Z",
       "side": 1,
       "message": "Why are you using writel_relaxed, and why are you adding a manual barrier here? If you used writel and other appropriate primitives you shouldn\u0027t have to worry about it.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae53d9fb_b36222aa",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "Have we signed off on user space thermal notification?  Do we have a thermal daemon?\n\nDoes this affect throttling as well?",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +132,108 @@
       "writtenOn": "2015-01-13T17:48:29Z",
       "side": 1,
       "message": "Bad indentation. Did this even pass checkpatch?\n\nAgain, same commment with using proper primitives and not needing manual memory barriers.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eab69f1_66be1232",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "This function is called at probe time.\nIt does all but enabling the trip points which actually gets done in tsens_tz_activate_trip_type() in response to writing the sysfs trip_point_%d_type file with \"enabled\" or \"disabled\".",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ef09d0f_4c5b2780",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "Note to self: This is a mask that enables all 11 sensors.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eab69f1_a60f5ad7",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "This mask disables all 4 trip points (or TRIP_STAGEn).",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eab69f1_a6363a83",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "This enables the higher level temperature monitoring flag.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0efa25f3_a484839e",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "This sets the four thresholds, but the 4 trip points above remain disabled until we activate_trip_point().",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae53d9fb_909434ab",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-01-13T19:02:11Z",
+      "side": 1,
+      "message": "tsense_status_cntl_start should be in the tmdev object.",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

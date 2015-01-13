@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "2e47e93f_0c9af77b",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2015-01-13T21:45:11Z",
+      "side": 1,
+      "message": "QCA has a thermal daemon which makes use of the thermal notification. We are developing our own thermal daemon, it doesn\u0027t rely on the user space notification but polls the sensor periodically. Depending on the configuration of the daemon the temperature read from the TSENS driver can affect throttling",
+      "parentUuid": "ae53d9fb_b36222aa",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce380d5f_471c825b",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3

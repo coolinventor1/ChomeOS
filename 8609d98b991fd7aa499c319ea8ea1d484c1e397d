@@ -39,6 +39,30 @@
       "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e75fd75_fe40f566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-01-13T18:57:38Z",
+      "side": 1,
+      "message": "It looks like I pulled this from the -stable linux-3.10.y branch. Should I pull the commit from mainline instead and make it BACKPORT? mainline\u0027s patch doesn\u0027t apply cleanly but is trivial to fix.",
+      "parentUuid": "6ecac1df_0ca65b1b",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "8609d98b991fd7aa499c319ea8ea1d484c1e397d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

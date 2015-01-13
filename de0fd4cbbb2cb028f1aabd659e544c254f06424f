@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ae53d9fb_1004c43e",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-13T17:48:29Z",
+      "side": 1,
+      "message": "Why are you using writel_relaxed, and why are you adding a manual barrier here? If you used writel and other appropriate primitives you shouldn\u0027t have to worry about it.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce380d5f_471c825b",
         "filename": "drivers/thermal/msm8960_tsens.c",
         "patchSetId": 3
@@ -47,6 +64,23 @@
       "writtenOn": "2015-01-10T01:07:02Z",
       "side": 1,
       "message": "Here too we use convoluted code to find the sensor address as we do up at line 221.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e75fd75_1871494a",
+        "filename": "drivers/thermal/msm8960_tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-13T17:48:29Z",
+      "side": 1,
+      "message": "Bad indentation. Did this even pass checkpatch?\n\nAgain, same commment with using proper primitives and not needing manual memory barriers.",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -98,6 +132,23 @@
       "writtenOn": "2015-01-09T00:51:54Z",
       "side": 1,
       "message": "sizeof(enabled) will give the size of the pointer, either 4 or 8 bytes.\nDeclare it as char enabled[] since you want the size of the string.",
+      "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e99a9f9_a2c2dac6",
+        "filename": "include/linux/msm_tsens.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-13T17:48:29Z",
+      "side": 1,
+      "message": "Why do you need a global header file for this? If anything, it should go under include/linux/platform_data given the contents below.\n\nBut isn\u0027t this a DT-only driver by now? if so, there\u0027s no need for this header outside of the driver directory.",
       "revId": "de0fd4cbbb2cb028f1aabd659e544c254f06424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

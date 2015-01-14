@@ -2124,6 +2124,34 @@ mwifiex_setup_ht_caps(struct ieee80211_sta_ht_cap *ht_info,
 	ht_info->mcs.tx_params = IEEE80211_HT_MCS_TX_DEFINED;
 }
 
+static ssize_t
+mwifiex_sysfs_get_rf_led(struct device *dev, struct device_attribute *attr,
+			 char *buf)
+{
+	struct mwifiex_private *priv = to_net_dev(dev)->ml_priv;
+
+	return snprintf(buf, 10, "%d\n", priv->adapter->rf_led_enabled);
+}
+
+static ssize_t
+mwifiex_sysfs_set_rf_led(struct device *dev, struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	struct mwifiex_private *priv = to_net_dev(dev)->ml_priv;
+	bool res;
+
+	if (strtobool(buf, &res))
+		return -EINVAL;
+
+	priv->adapter->rf_led_enabled = !!res;
+
+	return count;
+}
+
+static DEVICE_ATTR(rf_led, S_IRUGO | S_IWUSR,
+		   mwifiex_sysfs_get_rf_led,
+		   mwifiex_sysfs_set_rf_led);
+
 /*
  *  create a new virtual interface with the given name
  */
@@ -2277,6 +2305,7 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
 
 	mdev_priv = netdev_priv(dev);
 	*((unsigned long *) mdev_priv) = (unsigned long) priv;
+	dev->ml_priv = priv;
 
 	SET_NETDEV_DEV(dev, adapter->dev);
 
@@ -2295,6 +2324,11 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
 #ifdef CONFIG_DEBUG_FS
 	mwifiex_dev_debugfs_init(priv);
 #endif
+
+	/* Create sysfs file to control RF LED feature */
+	if (device_create_file(&priv->netdev->dev, &dev_attr_rf_led))
+		dev_err(adapter->dev, "failed to create sysfs file rf_led\n");
+
 	return wdev;
 }
 EXPORT_SYMBOL_GPL(mwifiex_add_virtual_intf);
@@ -2309,6 +2343,7 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
 #ifdef CONFIG_DEBUG_FS
 	mwifiex_dev_debugfs_remove(priv);
 #endif
+	device_remove_file(&priv->netdev->dev, &dev_attr_rf_led);
 
 	mwifiex_stop_net_dev_queue(priv->netdev, priv->adapter);
 

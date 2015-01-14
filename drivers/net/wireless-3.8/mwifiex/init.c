@@ -243,6 +243,8 @@ static void mwifiex_init_adapter(struct mwifiex_adapter *adapter)
 	adapter->hs_cfg.gap = HOST_SLEEP_CFG_GAP_DEF;
 	adapter->hs_activated = false;
 
+	adapter->rf_led_enabled = false;
+
 	memset(adapter->event_body, 0, sizeof(adapter->event_body));
 	adapter->hw_dot_11n_dev_cap = 0;
 	adapter->hw_dev_mcs_support = 0;
@@ -514,6 +516,7 @@ int mwifiex_init_fw(struct mwifiex_adapter *adapter)
 		if (adapter->if_ops.init_fw_port(adapter))
 			return -1;
 	}
+
 
 	for (i = 0; i < adapter->priv_num; i++) {
 		if (adapter->priv[i]) {

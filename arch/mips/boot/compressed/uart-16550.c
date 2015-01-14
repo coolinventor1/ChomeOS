@@ -34,6 +34,12 @@
 #define IOTYPE unsigned int
 #endif
 
+#ifdef CONFIG_MACH_PISTACHIO
+#define UART0_BASE 0x18101400
+#define PORT(offset) (CKSEG1ADDR(UART0_BASE) + (4 * offset))
+#define IOTYPE unsigned int
+#endif
+
 #ifndef IOTYPE
 #define IOTYPE char
 #endif

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bf88f38_20a30410",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-14T23:45:06Z",
+      "side": 1,
+      "message": "De-emphasized dw_mmc here as well.",
+      "revId": "2dd7b5e28c1b96ad4bc0b1024aa381b542399c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b051bfe_5f64afb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-01-14T23:44:55Z",
+      "side": 1,
+      "message": "Add CHROMIUM:",
+      "revId": "f79da06dc629a9d4f37b7cffbd03e4034eea5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b051bfe_9fd237df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-01-14T23:44:55Z",
+      "side": 1,
+      "message": "rephrase:\n which also handles PARTUUID and major:minor ways of specifying devices.\nin:\n which handles different ways of specifying devices including PARTUUID and major:minor.",
+      "revId": "f79da06dc629a9d4f37b7cffbd03e4034eea5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

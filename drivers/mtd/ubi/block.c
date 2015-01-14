@@ -94,7 +94,8 @@ struct ubiblock {
 /* Linked list of all ubiblock instances */
 static LIST_HEAD(ubiblock_devices);
 static DEFINE_MUTEX(devices_mutex);
-static int ubiblock_major;
+int ubiblock_major;
+EXPORT_SYMBOL(ubiblock_major);
 
 static int __init ubiblock_set_param(const char *val,
 				     const struct kernel_param *kp)

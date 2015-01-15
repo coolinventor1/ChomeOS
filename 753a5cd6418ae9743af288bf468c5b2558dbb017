@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b5d2734_4764eeb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:17:53Z",
+      "side": 1,
+      "message": "Please fix the line width of your commit message",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "753a5cd6418ae9743af288bf468c5b2558dbb017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_2659f6ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:17:53Z",
+      "side": 1,
+      "message": "So... maybe that means set_rate() should never fail?  What is the harm of waiting for all CPUs to go idle, rather than timing out?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "753a5cd6418ae9743af288bf468c5b2558dbb017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_e6a07e7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:17:53Z",
+      "side": 1,
+      "message": "I think this is to fix: chrome-os-partner:34832?",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "753a5cd6418ae9743af288bf468c5b2558dbb017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_068cba17",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:17:53Z",
+      "side": 1,
+      "message": "nit: It is more common in the kernel to have the whole string on the same line as dev_err() (even if it is \u003e80 chars), and then put all the args on a single line (up to \u003c\u003d 80 chars).",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 128,
+        "endChar": 6
+      },
+      "revId": "753a5cd6418ae9743af288bf468c5b2558dbb017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

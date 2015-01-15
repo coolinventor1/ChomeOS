@@ -34,6 +34,24 @@
       "revId": "9f50f5c3c353165da23bc14002393482429d9998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b29d384_0eb3abdd",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-01-15T06:24:22Z",
+      "side": 1,
+      "message": "Ok, here what you do:\nGet the name of the root disk, and compare against ubiblock:\nThe name of the disk is:\n\ndisk_name(root_bdev-\u003ebd_disk, 0, buf)\nand \nstrcmp(buf, \"ubiblock\").\n\nThis way you don\u0027t have to export anything from ubi.",
+      "parentUuid": "0e96a5c9_e476b0c3",
+      "revId": "9f50f5c3c353165da23bc14002393482429d9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b52b324_8670aa74",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:15:50Z",
+      "side": 1,
+      "message": "Combine these into a single write to INTR_CTRL0.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 31
+      },
+      "revId": "841461165087652a259477bcd7db3e2edacd01c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_a773aa80",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:15:50Z",
+      "side": 1,
+      "message": "This is racing against concurrent dpms operations;  You will need to hold the crtc mutex.",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 21
+      },
+      "revId": "841461165087652a259477bcd7db3e2edacd01c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_4664f2b7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:15:50Z",
+      "side": 1,
+      "message": "Drop the drm_vblank_put(), since we are no longer doing drm_vblank_get().",
+      "range": {
+        "startLine": 1193,
+        "startChar": 2,
+        "endLine": 1193,
+        "endChar": 16
+      },
+      "revId": "841461165087652a259477bcd7db3e2edacd01c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_8770a674",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:15:50Z",
+      "side": 1,
+      "message": "Can we use \"DSP_HOLD_VALID_INTR\" instead?",
+      "range": {
+        "startLine": 1272,
+        "startChar": 19,
+        "endLine": 1272,
+        "endChar": 33
+      },
+      "revId": "841461165087652a259477bcd7db3e2edacd01c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_2780dad5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:15:50Z",
+      "side": 1,
+      "message": "Unhandled irqs are spurious.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 3,
+        "endLine": 1287,
+        "endChar": 9
+      },
+      "revId": "841461165087652a259477bcd7db3e2edacd01c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "44d87f4e53dce1dd03378e80f8d47b0804996365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc55323_ae1a775d",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-15T23:16:59Z",
+      "side": 1,
+      "message": "Right, will do.  Is there a fixed clocksource on the chip?  I see a timer block in the TRM (at 0x18102000) that looks like it could do.",
+      "parentUuid": "2b1efb59_37f59291",
+      "revId": "44d87f4e53dce1dd03378e80f8d47b0804996365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

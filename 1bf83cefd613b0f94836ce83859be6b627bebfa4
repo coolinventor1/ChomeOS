@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b2473a4_b962bbf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-01-15T16:14:27Z",
+      "side": 1,
+      "message": "wrap the body of your commit messages at 72 characters.",
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

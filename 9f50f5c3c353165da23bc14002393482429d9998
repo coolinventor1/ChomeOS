@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b051bfe_a591645d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-01-15T01:30:53Z",
+      "side": 1,
+      "message": "Is there other way to find out you are running on ubiblock? Looking at the kernel, mtdblock has a fixed major, MTD_BLOCK_MAJOR.",
+      "revId": "9f50f5c3c353165da23bc14002393482429d9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

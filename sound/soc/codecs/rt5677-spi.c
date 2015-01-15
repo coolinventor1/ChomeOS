@@ -404,6 +404,29 @@ int rt5677_spi_write(u32 addr, const u8 *txbuf, size_t len)
 }
 EXPORT_SYMBOL_GPL(rt5677_spi_write);
 
+void rt5677_spi_hotword_detected(void)
+{
+	struct snd_soc_platform *platform;
+	struct rt5677_dsp *rt5677_dsp;
+	if (!g_spi)
+		return;
+	platform = snd_soc_lookup_platform(&g_spi->dev);
+	if (!platform) {
+		dev_err(&g_spi->dev, "Can't get snd_soc_platform\n");
+		return;
+	}
+	rt5677_dsp = snd_soc_platform_get_drvdata(platform);
+	if (!rt5677_dsp) {
+		dev_err(&g_spi->dev, "Can't get rt5677_dsp\n");
+		return;
+	}
+
+	rt5677_dsp->read_offset = 0;
+	rt5677_dsp->data_ready = true;
+	dev_info(&g_spi->dev, "Hotword detected\n");
+}
+EXPORT_SYMBOL_GPL(rt5677_spi_hotword_detected);
+
 static int rt5677_spi_probe(struct spi_device *spi)
 {
 	int ret;

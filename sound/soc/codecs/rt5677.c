@@ -5040,10 +5040,10 @@ static irqreturn_t rt5677_irq(int unused, void *data)
 
 	dev_info(codec->dev, "\x1b[31m[%d:%s:%s]\x1b[0m\n",
 			current->pid, current->comm, __func__);
-	if (rt5677->dsp_vad_en)
-		return IRQ_HANDLED;
 
 	mutex_lock(&rt5677->irq_lock);
+	if (rt5677->dsp_vad_en)
+		rt5677_spi_hotword_detected();
 	/*
 	 * Loop to handle interrupts until the last i2c read shows no pending
 	 * irqs. The interrupt line is shared by multiple interrupt sources.

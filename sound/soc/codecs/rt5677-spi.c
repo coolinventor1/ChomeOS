@@ -59,23 +59,29 @@ struct rt5677_dsp {
 };
 
 static const struct snd_pcm_hardware rt5677_spi_pcm_hardware = {
-	.info			= SNDRV_PCM_INFO_INTERLEAVED,
+	.info			= SNDRV_PCM_INFO_MMAP |
+				  SNDRV_PCM_INFO_MMAP_VALID |
+				  SNDRV_PCM_INFO_INTERLEAVED |
+				  SNDRV_PCM_INFO_NO_PERIOD_WAKEUP,
 	.formats		= SNDRV_PCM_FMTBIT_S16_LE,
 	.period_bytes_min	= PAGE_SIZE,
 	.period_bytes_max	= RT5677_MIC_BUF_BYTES / 2,
 	.periods_min		= 2,
 	.periods_max		= 2,
+	.channels_min		= 1,
+	.channels_max		= 1,
 	.buffer_bytes_max	= RT5677_MIC_BUF_BYTES,
 };
 
-static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
+static int rt5677_spi_dai_hw_params(struct snd_pcm_substream *substream,
 	struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	return 0;
 }
 
 static struct snd_soc_dai_ops rt5677_spi_dai_ops = {
-	.hw_params = rt5677_spi_hw_params,
+	.hw_params = rt5677_spi_dai_hw_params,
 };
 
 static struct snd_soc_dai_driver rt5677_spi_dai = {
@@ -97,7 +103,7 @@ static int rt5677_spi_pcm_open(struct snd_pcm_substream *substream)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5677_dsp *rt5677_dsp =
 		snd_soc_platform_get_drvdata(rtd->platform);
-	printk(KERN_ERR "%s\n", __func__);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	snd_soc_set_runtime_hwparams(substream, &rt5677_spi_pcm_hardware);
 	rt5677_dsp->data_ready = false;
 	rt5677_dsp->read_offset = 0;
@@ -136,6 +142,7 @@ static snd_pcm_uframes_t rt5677_spi_pcm_pointer(
 	struct rt5677_dsp *rt5677_dsp =
 		snd_soc_platform_get_drvdata(rtd->platform);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	if (!rt5677_dsp->data_ready)
 		return 0;
 
@@ -154,6 +161,8 @@ static int rt5677_spi_pcm_copy(struct snd_pcm_substream *substream, int channel,
 	unsigned int bytes_avail;
 	unsigned int mic_write_offset;
 	int ret;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	if (!rt5677_dsp->data_ready)
 		return 0;
@@ -186,10 +195,31 @@ static int rt5677_spi_pcm_copy(struct snd_pcm_substream *substream, int channel,
 	return bytes_to_frames(runtime, bytes_read);
 }
 
+static int rt5677_spi_pcm_mmap(struct snd_pcm_substream *substream,
+		struct vm_area_struct *vma)
+{
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
+	return 0;
+}
+
+static int rt5677_spi_hw_params(struct snd_pcm_substream *substream,
+			       struct snd_pcm_hw_params *hw_params)
+{
+	/* runtime->dma_bytes has to be set manually to allow mmap */
+	substream->runtime->dma_bytes = params_buffer_bytes(hw_params);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]%zu\x1b[0m\n", current->pid, current->comm, __func__,
+			substream->runtime->dma_bytes);
+	return 0;
+
+}
+
 static struct snd_pcm_ops rt5677_spi_pcm_ops = {
 	.open		= rt5677_spi_pcm_open,
 	.pointer	= rt5677_spi_pcm_pointer,
 	.copy		= rt5677_spi_pcm_copy,
+	.mmap		= rt5677_spi_pcm_mmap,
+	.hw_params	= rt5677_spi_hw_params,
 };
 
 static int rt5677_spi_pcm_probe(struct snd_soc_platform *platform)

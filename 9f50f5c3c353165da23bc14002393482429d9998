@@ -16,6 +16,24 @@
       "revId": "9f50f5c3c353165da23bc14002393482429d9998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e96a5c9_e476b0c3",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-01-15T01:32:44Z",
+      "side": 1,
+      "message": "Unlike mtdblock, ubiblock uses a dynamic major. That\u0027s why I exposed it so that we can tell if it\u0027s using it.",
+      "parentUuid": "2b051bfe_a591645d",
+      "revId": "9f50f5c3c353165da23bc14002393482429d9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb88ffe4_24ebfc07",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-15T19:04:33Z",
+      "side": 1,
+      "message": "No need for \"\u003d {0}\" here.  You\u0027re memsetting in the loop.",
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b4c3b8a_0ae03fa0",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-15T19:04:33Z",
+      "side": 1,
+      "message": "nit: sizeof(*cmd)",
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b4c3b8a_8ad2efde",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-15T19:04:33Z",
+      "side": 1,
+      "message": "I see this as card-\u003erca in most other places in the core.  Why is 1 OK?",
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb88ffe4_614fb6b9",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-15T19:04:33Z",
+      "side": 1,
+      "message": "I\u0027m confused by the whole \"busy\" variable and this whole test here.  You\u0027re not using it.",
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb88ffe4_a4fe2cbf",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-15T19:04:33Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem right that this is in the tuning code.  This is a general problem for any command that fails in this way.  Seems like this should be in dw_mci_tasklet_func(), no?",
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

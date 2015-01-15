@@ -16,6 +16,24 @@
       "revId": "44d87f4e53dce1dd03378e80f8d47b0804996365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b1efb59_37f59291",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-15T21:51:33Z",
+      "side": 1,
+      "message": "Yes. The driver should probably acquire the clock using the common clock framework instead of using a fixed frequency like this. The driver should also be able to handle changes (rate change notifier callback?) as dynamic frequency scaling is almost certainly going to be used as a power saving technique.",
+      "parentUuid": "6b80f3c4_d99a377a",
+      "revId": "44d87f4e53dce1dd03378e80f8d47b0804996365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b1efb59_77554a16",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2015-01-15T18:00:35Z",
+      "side": 1,
+      "message": "This needs to be set to 550MHz.",
+      "range": {
+        "startLine": 118,
+        "startChar": 31,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "92cc342159abe4207b203e71d5a9ab9dec479187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

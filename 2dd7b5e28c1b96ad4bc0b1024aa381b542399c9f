@@ -34,6 +34,24 @@
       "revId": "2dd7b5e28c1b96ad4bc0b1024aa381b542399c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee64f1c9_c058b250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-15T00:24:32Z",
+      "side": 1,
+      "message": "A diff against patchset 3 will show you what I did here.",
+      "parentUuid": "0e96a5c9_c180c661",
+      "revId": "2dd7b5e28c1b96ad4bc0b1024aa381b542399c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

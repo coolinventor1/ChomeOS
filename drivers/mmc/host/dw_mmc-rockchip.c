@@ -77,6 +77,9 @@ static int dw_mci_rockchip_init(struct dw_mci *host)
 	host->pdata->quirks |= DW_MCI_QUIRK_BROKEN_DTO |
 		DW_MCI_QUIRK_RETRY_DELAY;
 
+	/* add MMC_CAP_ERASE capability to Rockchip SoCs */
+	host->pdata->caps |= MMC_CAP_ERASE;
+
 	return 0;
 }
 

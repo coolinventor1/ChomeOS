@@ -16,6 +16,121 @@
       "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_a74cca3e",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T17:05:08Z",
+      "side": 1,
+      "message": "Any reason these three functions are not static ?\n\n(please fix in a separate patch)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_e752c2da",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T17:05:08Z",
+      "side": 1,
+      "message": "This structure will be initialized with random data.  It would be a bit \u0027safer\u0027 if you used an initializer here, which would zero-init any unitialized fields; it would also be a big more straightforward, and potentially allow the compiler to optimize better:\n\n  const struct hdmi_audio_fmt \u003d { .dai_fmg \u003d AUDIO_DAIFMT_NULL, ... };",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_c64fc232",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T17:05:08Z",
+      "side": 1,
+      "message": "This causes your newly created (on the stack) struct to get passed on the stack;  In other words, you just created another copy of this struct on the stack.\n\nInstead, it would be better to pass this by reference, like this:\n\n  set_dw_hdmi_audio_fmt(hdmi, \u0026hdmi_fmt);\n\nTo do this, in a separate patch, first fix set_dw_hdmi_audio_fmt() like this:\n \n static void set_dw_hdmi_audio_fmt(struct snd_dw_hdmi *hdmi,\n                          const struct hdmi_audio_fmt *fmt);",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_8749c62e",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T17:05:08Z",
+      "side": 1,
+      "message": "Note: you didn\u0027t really need to make this an array.  You could just make this a struct, and then do:\n\nret \u003d snd_soc_register_codec(\u0026pdev-\u003edev, \u0026dw_hdmi_audio,\n\t\t\t\t     \u0026dw_hdmi_audio_dai, 1);\n\n(please fix in a separate patch)",
+      "range": {
+        "startLine": 288,
+        "startChar": 50,
+        "endLine": 288,
+        "endChar": 52
+      },
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_67b8129a",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T17:05:08Z",
+      "side": 1,
+      "message": "This is a clue...  you are reseting dw_hdmi_audio here, because otherwise you will hear junk when -\u003estartup() is called, since startup() does enable() before actually configuring any audio.\n\nDo you really need the startup() callback at all?  Can you just do call enable() from trigger(START), and disable() from trigger(STOP) (and shutdown)?",
+      "range": {
+        "startLine": 343,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 28
+      },
+      "revId": "1bf83cefd613b0f94836ce83859be6b627bebfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

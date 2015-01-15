@@ -16,6 +16,24 @@
       "revId": "9f50f5c3c353165da23bc14002393482429d9998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab666b10_781f6186",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-15T20:29:37Z",
+      "side": 0,
+      "message": "Ah, I\u0027ve tracked it down. See 31998ef19385c (\"dm: reject trailing characters in sccanf input\"). This change would regress that fix. Perhaps name_to_dev_t should gain this protection?",
+      "parentUuid": "8b6b67dc_77f690f0",
+      "revId": "9f50f5c3c353165da23bc14002393482429d9998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

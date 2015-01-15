@@ -754,12 +754,19 @@ static unsigned int rt5677_set_vad_source(
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	/* Set GPIO1 as an output pin driving a 0 */
+	regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
+			RT5677_GPIO1_DIR_MASK |	RT5677_GPIO1_OUT_MASK |
+			RT5677_GPIO1_P_MASK, RT5677_GPIO1_DIR_OUT |
+			RT5677_GPIO1_OUT_LO | RT5677_GPIO1_P_NOR);
+	regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL1,
+			RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_GPIO1);
+
 	/* VAD source is DMIC1 */
 	regmap_write(rt5677->regmap, RT5677_VAD_CTRL2, 0x013f);
 	regmap_write(rt5677->regmap, RT5677_VAD_CTRL3, 0x0ae5);
 	regmap_write(rt5677->regmap, RT5677_VAD_CTRL4, 0x017f);
 	regmap_write(rt5677->regmap, RT5677_ADC_BST_CTRL2, 0xa000);
-	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL1, 0x8000);
 	regmap_write(rt5677->regmap, RT5677_CLK_TREE_CTRL2, 0x7777);
 	regmap_write(rt5677->regmap, RT5677_MONO_ADC_MIXER, 0x54d1);
 	regmap_update_bits(rt5677->regmap, RT5677_MONO_ADC_DIG_VOL,
@@ -779,7 +786,6 @@ static unsigned int rt5677_set_vad_source(
 	regmap_write(rt5677->regmap, RT5677_IRQ_CTRL2, 0x4000);
 	regmap_write(rt5677->regmap, RT5677_PR_BASE + RT5677_BIAS_CUR4, 0x018a);
 	regmap_write(rt5677->regmap, RT5677_PWR_DIG2, 0x4000);
-	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, 0x6000);
 	regmap_write(rt5677->regmap, RT5677_PWR_ANLG2, 0x0081);
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP2, 0x07ff);
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP1, 0x07ff);

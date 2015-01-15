@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b52b324_26233699",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T11:55:00Z",
+      "side": 1,
+      "message": "disable_dw_hdmi_audio(hdmi) is the last line of deinit_dw_hdmi_audio()",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "20f93c858585e3a089402c6acf6af98c7f34a028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1237,6 +1237,41 @@ static void dw_mci_enable_sdio_irq(struct mmc_host *mmc, int enb)
 	spin_unlock_irqrestore(&host->irq_lock, irqflags);
 }
 
+static int dw_mci_busy(struct mmc_command *cmd)
+{
+	return !(cmd->resp[0] & R1_READY_FOR_DATA) ||
+		(R1_CURRENT_STATE(cmd->resp[0]) == R1_STATE_PRG);
+}
+
+/*
+ * Wait for the card to finish the busy state
+ */
+static int dw_mci_wait_card_busy(struct dw_mci_slot *slot)
+{
+	struct mmc_host *mmc = slot->mmc;
+	int ret, busy;
+	struct mmc_command cmd = {0};
+
+	busy = 0;
+	do {
+		memset(&cmd, 0, sizeof(struct mmc_command));
+
+		cmd.opcode = MMC_SEND_STATUS;
+		cmd.arg = 1 << 16;
+		cmd.flags = MMC_RSP_R1 | MMC_CMD_AC;
+
+		ret = mmc_wait_for_cmd(mmc, &cmd, 0);
+		if (ret)
+			break;
+
+		if (!busy && dw_mci_busy(&cmd))
+			busy = 1;
+	} while (dw_mci_busy(&cmd));
+
+	return ret;
+}
+
+
 static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 			       struct dw_mci_tuning_data *tuning_data,
 			       u8 *blk_test)
@@ -1250,6 +1285,7 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 	struct mmc_command stop = {0};
 	struct mmc_data data = {0};
 	struct scatterlist sg;
+	int ret;
 
 	memset(blk_test, 0, blksz);
 
@@ -1285,6 +1321,11 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 		dev_dbg(host->dev,
 			"Tuning error: cmd.error:%d, data.error:%d\n",
 			cmd.error, data.error);
+
+		ret = dw_mci_wait_card_busy(slot);
+		if (ret)
+			return ret;
+
 		if (cmd.error)
 			return cmd.error;
 		else

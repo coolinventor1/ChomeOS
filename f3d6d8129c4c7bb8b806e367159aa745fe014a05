@@ -22,6 +22,30 @@
       "revId": "f3d6d8129c4c7bb8b806e367159aa745fe014a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ba5b782_a676283f",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-01-16T21:37:23Z",
+      "side": 1,
+      "message": "That\u0027s right. When I brought this up in a mailing list thread, the only controversial part seemed to be the way that it would find which kernel partition to wipe out. Do you see a problem with this change? Where should I document it?",
+      "parentUuid": "4b7def9e_a4894c4f",
+      "range": {
+        "startLine": 313,
+        "startChar": 28,
+        "endLine": 313,
+        "endChar": 31
+      },
+      "revId": "f3d6d8129c4c7bb8b806e367159aa745fe014a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -24,6 +24,8 @@
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
 #include <linux/slab.h>
+#include <linux/usb/phy.h>
+#include <linux/usb/otg.h>
 #include <linux/workqueue.h>
 
 #include <soc/tegra/xusb.h>
@@ -181,6 +183,7 @@ struct tegra_xhci_hcd {
 	struct reset_control *ss_rst;
 
 	struct phy *phys[TEGRA_XUSB_NUM_USB_PHYS];
+	struct usb_phy *otg_phy;
 
 	struct work_struct mbox_req_work;
 	struct tegra_xusb_mbox_msg mbox_req;
@@ -613,6 +616,9 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 	if (ret < 0)
 		goto dealloc_usb3_hcd;
 
+	if (!IS_ERR(tegra->otg_phy))
+		otg_set_host(tegra->otg_phy->otg, &tegra->hcd->self);
+
 	tegra->fw_loaded = true;
 	release_firmware(fw);
 	return;
@@ -797,6 +803,12 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 		}
 	}
 
+	tegra->otg_phy = devm_usb_get_phy_by_phandle(&pdev->dev, "otg-phy", 0);
+	if (IS_ERR(tegra->otg_phy)) {
+		dev_info(&pdev->dev, "No OTG PHY present: %ld\n",
+			 PTR_ERR(tegra->otg_phy));
+	}
+
 	/* Setup IPFS access and BAR0 space. */
 	tegra_xhci_cfg(tegra);
 
@@ -834,6 +846,8 @@ static int tegra_xhci_remove(struct platform_device *pdev)
 
 	if (tegra->fw_loaded) {
 		xhci = hcd_to_xhci(hcd);
+		if (!IS_ERR(tegra->otg_phy))
+			otg_set_host(tegra->otg_phy->otg, NULL);
 		usb_remove_hcd(xhci->shared_hcd);
 		usb_put_hcd(xhci->shared_hcd);
 		usb_remove_hcd(hcd);

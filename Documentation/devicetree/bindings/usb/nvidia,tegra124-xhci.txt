@@ -50,6 +50,7 @@ Optional properties:
     - utmi-{0,1,2}
     - hsic-{0,1}
     - usb3-{0,1}
+ - otg-phy: Phandle to OTG controller.
  - avddio-pex-supply: PCIe/USB3 analog logic power supply.  Must supply 1.05V.
  - dvddio-pex-supply: PCIe/USB3 digital logic power supply.  Must supply 1.05V.
  - avdd-usb-supply: USB controller power supply.  Must supply 3.3V.

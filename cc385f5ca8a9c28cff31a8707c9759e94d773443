@@ -33,6 +33,29 @@
       "revId": "cc385f5ca8a9c28cff31a8707c9759e94d773443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b940fff_9d36e3d0",
+        "filename": "sound/soc/tegra/tegra30_ahub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1108559
+      },
+      "writtenOn": "2015-01-16T03:26:21Z",
+      "side": 1,
+      "message": "Yes, prepare/unprepare is needed to take care of the dvfs configuration. Thanks.",
+      "range": {
+        "startLine": 152,
+        "startChar": 30,
+        "endLine": 152,
+        "endChar": 32
+      },
+      "revId": "cc385f5ca8a9c28cff31a8707c9759e94d773443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

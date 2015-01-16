@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcfdb48_fb011b30",
+        "filename": "drivers/net/wireless-3.8/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-16T16:27:49Z",
+      "side": 1,
+      "message": "Seems like this file (cfg80211.c) is for cfg80211 and should probably not have this implementation in it?  For example, there\u0027s a separate file for debugfs.",
+      "revId": "f174f317d0adfd02b5ef7277434d6dce8f252dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abdbcb04_dfb1a703",
+        "filename": "drivers/net/wireless-3.8/mwifiex/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-16T16:27:49Z",
+      "side": 1,
+      "message": "Stray added white-space.",
+      "revId": "f174f317d0adfd02b5ef7277434d6dce8f252dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

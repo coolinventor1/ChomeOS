@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bab2f57_0577f2fa",
+        "filename": "arch/arm/boot/dts/rk3288-speedy-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-16T19:06:21Z",
+      "side": 1,
+      "message": "Rather than copying this everywhere, I think we could create a fragment:\n\nrk3288-veyron-tunnel-sbs-battery.dtsi\n\nThen include it from everywhere that has SBS battery.  I\u0027m not 100% sure it will be cleaner, but that\u0027s the type of thing that\u0027s been propsed upstream and I think it\u0027s worth a try.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "cf61fb4d57ca1682e6e71702b0074ac9c0c7d4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc55323_4842e36f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-16T19:06:21Z",
+      "side": 1,
+      "message": "Let\u0027s change this to i2c_tunnel while we\u0027re at it.  It makes much more sense now that we\u0027re referencing it from other dts files.",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 8
+      },
+      "revId": "cf61fb4d57ca1682e6e71702b0074ac9c0c7d4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

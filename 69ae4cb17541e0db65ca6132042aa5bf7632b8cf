@@ -40,6 +40,24 @@
       "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbbf1f8b_4c1aef97",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-16T08:31:03Z",
+      "side": 1,
+      "message": "Yes: I am asking:\n\nWhy do we need to deinit hdmi audio?\n\nFrom reading code, I think the flow is:\n\n probe()\n\n -\u003estartup()\n   \u003d\u003e nop\n\n -\u003ehw_params()\n   \u003d\u003e dw_hdmi_audio_set_fmt(hdmi, \u0026hdmi_fmt);\n\n -\u003etrigger(SNDRV_PCM_TRIGGER_START)\n   \u003d\u003e dw_hdmi_enable(hdmi)\n\n -\u003etrigger(SNDRV_PCM_TRIGGER_STOP)\n   \u003d\u003e dw_hdmi_disable(hdmi)\n\n -\u003eshutdown()\n   \u003d\u003e nop\n\n\n\nThe bug was that you were calling \"enable\" in startup, so on the second \"startup\", the codec would start playing immediately before hw_params() had a chance to configure it.\n\nSo, in this patch, I am suggesting that all you need to do is remove the .startup()/.shutdown() callbacks.  There should be no need for an explicit \"_deinit()\".",
+      "parentUuid": "4b940fff_7dc757d9",
+      "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

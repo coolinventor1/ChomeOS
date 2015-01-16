@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b940fff_bd971f20",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-16T04:56:56Z",
+      "side": 1,
+      "message": "dw_hdmi_audio_deinit",
+      "range": {
+        "startLine": 132,
+        "startChar": 12,
+        "endLine": 132,
+        "endChar": 32
+      },
+      "revId": "1c41ce201bc6d4e16c4f47372d73493a4bbae73b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb71dfc8_998a7b79",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-16T04:56:56Z",
+      "side": 1,
+      "message": "(1) Do you actually need this?  Will the sound core ever call:\n\n   -\u003edw_hdmi_dai_trigger(SNDRV_PCM_TRIGGER_START)\n      \u003d\u003e dw_hdmi_audio_enable()\n\nbefore:\n\n  -\u003edw_hdmi_dai_hw_params()\n     \u003d\u003e dw_hdmi_audio_set_fmt() ?\n\n(2) Does the sound core always call:\n\n  -\u003edw_hdmi_dai_trigger(SNDRV_PCM_TRIGGER_STOP)\n      \u003d\u003e dw_hdmi_audio_disable()\n\nbefore it shuts down the connection?\n\n  dw_hdmi_audio_remove() ?",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 28
+      },
+      "revId": "1c41ce201bc6d4e16c4f47372d73493a4bbae73b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

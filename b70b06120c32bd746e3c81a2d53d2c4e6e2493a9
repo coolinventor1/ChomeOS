@@ -22,6 +22,30 @@
       "revId": "b70b06120c32bd746e3c81a2d53d2c4e6e2493a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbbf1f8b_29752de8",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-16T08:03:01Z",
+      "side": 1,
+      "message": "Maybe...  but probably not yet?\nI think we need to figure out the firmware story first, right?",
+      "parentUuid": "4b940fff_dd030b80",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "b70b06120c32bd746e3c81a2d53d2c4e6e2493a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

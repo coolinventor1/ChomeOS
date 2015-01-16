@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbbf1f8b_c959f186",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-16T08:04:44Z",
+      "side": 1,
+      "message": "Do you actually need this?  I think it should just work if you call enable in PLAY and disable in STOP, right?",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 28
+      },
+      "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

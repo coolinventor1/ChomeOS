@@ -232,10 +232,8 @@ static const struct snd_soc_dapm_route dw_hdmi_routes[] = {
 };
 
 static const struct snd_soc_dai_ops dw_hdmi_dai_ops = {
-	.startup = dw_hdmi_dai_startup,
 	.hw_params = dw_hdmi_dai_hw_params,
 	.trigger = dw_hdmi_dai_trigger,
-	.shutdown = dw_hdmi_dai_shutdown,
 };
 
 static struct snd_soc_dai_driver dw_hdmi_audio_dai = {

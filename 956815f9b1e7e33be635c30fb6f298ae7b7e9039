@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab666b10_7b2e7b81",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-01-16T04:01:30Z",
+      "side": 1,
+      "message": "should we add a small delay in between here? like we do between flash write commands on line 297?",
+      "range": {
+        "startLine": 550,
+        "startChar": 1,
+        "endLine": 553,
+        "endChar": 29
+      },
+      "revId": "956815f9b1e7e33be635c30fb6f298ae7b7e9039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

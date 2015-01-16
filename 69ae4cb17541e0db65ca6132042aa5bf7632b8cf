@@ -22,6 +22,24 @@
       "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b940fff_7dc757d9",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-16T08:20:51Z",
+      "side": 1,
+      "message": "dose daniel mean that we do not need to deinit hdmi audio, instead of using dw_hdmi_audio_disable to stop hdmi-audio sound card ?\n\nI am a bit confused.",
+      "parentUuid": "cbbf1f8b_c959f186",
+      "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

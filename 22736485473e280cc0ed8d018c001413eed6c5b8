@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcfdb48_20ae9277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-01-16T07:25:44Z",
+      "side": 1,
+      "message": "You should include the commit\u0027s SHA1 you cherry-picked and the source git.\nFor example,\n    (cherry picked from commit 6faab1273f79788a7d90f8c3c99b9b8f3b404c98)\n    (source: https://github.com/kvalo/ath.git)",
+      "revId": "22736485473e280cc0ed8d018c001413eed6c5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

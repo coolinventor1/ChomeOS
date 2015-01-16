@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7def9e_a4894c4f",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-16T21:31:49Z",
+      "side": 1,
+      "message": "I think the difference in dmverity failure mechanisms should be more clearly documented. It seems that _bio just wipes out the \"CHROMEOS\" header, where as the _nand method both erases the first kernel block and attempts to overwrite CHROMEOS with DMVERROR. Is that accurate?",
+      "range": {
+        "startLine": 313,
+        "startChar": 28,
+        "endLine": 313,
+        "endChar": 31
+      },
+      "revId": "f3d6d8129c4c7bb8b806e367159aa745fe014a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

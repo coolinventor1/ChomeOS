@@ -58,6 +58,24 @@
       "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbbf1f8b_ec0ac342",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-16T08:47:50Z",
+      "side": 1,
+      "message": "This bug was caused by \"dw_hdmi.c\" driver would enable the aud clock whether the hdmi sound card is running or stop.\n\nIf we change the resolution of display, dw_hdmi.c will call \"mode_set\", and \"mode_set\" will enable hdmi audio clock if it\u0027s NOT DVI mode.\n\nIn the end, \"disable\" hdmi-audio should not only close the hdmi-audio clock.\n\nhmm..., maybe we do not need \"deinit_\", moving the code to \"_disable\"",
+      "parentUuid": "cbbf1f8b_4c1aef97",
+      "revId": "69ae4cb17541e0db65ca6132042aa5bf7632b8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

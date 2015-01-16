@@ -95,7 +95,7 @@ struct vop {
 	struct drm_crtc crtc;
 	struct device *dev;
 	struct drm_device *drm_dev;
-	unsigned int dpms;
+	bool suspended;
 
 	int connector_type;
 	int connector_out_mode;
@@ -400,6 +400,11 @@ static void vop_enable(struct drm_crtc *crtc)
 	struct vop *vop = to_vop(crtc);
 	int ret;
 
+	if (!vop->suspended)
+		return;
+
+	vop->suspended = false;
+
 	ret = clk_enable(vop->hclk);
 	if (ret < 0) {
 		dev_err(vop->dev, "failed to enable hclk - %d\n", ret);
@@ -455,6 +460,9 @@ static void vop_disable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
 
+	if (vop->suspended)
+		return;
+
 	rockchip_dmc_put(&vop->dmc_nb);
 	drm_vblank_off(crtc->dev, vop->pipe);
 
@@ -478,6 +486,8 @@ static void vop_disable(struct drm_crtc *crtc)
 
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
+
+	vop->suspended = true;
 }
 
 /*
@@ -887,7 +897,7 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 	struct vop *vop = vop_from_pipe(dev, pipe);
 	unsigned long flags;
 
-	if (vop->dpms != DRM_MODE_DPMS_ON)
+	if (vop->suspended)
 		return -EPERM;
 
 	spin_lock_irqsave(&vop->irq_lock, flags);
@@ -904,8 +914,9 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	struct vop *vop = vop_from_pipe(dev, pipe);
 	unsigned long flags;
 
-	if (vop->dpms != DRM_MODE_DPMS_ON)
+	if (vop->suspended)
 		return;
+
 	spin_lock_irqsave(&vop->irq_lock, flags);
 	vop_mask_write(vop, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(0));
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
@@ -913,14 +924,7 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 
 static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
-	struct vop *vop = to_vop(crtc);
-
 	DRM_DEBUG_KMS("crtc[%d] mode[%d]\n", crtc->base.id, mode);
-
-	if (vop->dpms == mode) {
-		DRM_DEBUG_KMS("desired dpms mode is same as previous one.\n");
-		return;
-	}
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
@@ -935,8 +939,6 @@ static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
 		break;
 	}
-
-	vop->dpms = mode;
 }
 
 static void vop_crtc_prepare(struct drm_crtc *crtc)
@@ -1093,9 +1095,9 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
 	int ret;
 
-	/* when the page flip is requested, crtc's dpms should be on */
-	if (vop->dpms > DRM_MODE_DPMS_ON) {
-		DRM_DEBUG("failed page flip request at dpms[%d].\n", vop->dpms);
+	/* when the page flip is requested, crtc's should be on */
+	if (vop->suspended) {
+		DRM_DEBUG("failed page flip request at crtc off.\n");
 		return 0;
 	}
 
@@ -1437,7 +1439,7 @@ static int vop_initial(struct vop *vop)
 
 	clk_disable(vop->hclk);
 
-	vop->dpms = DRM_MODE_DPMS_OFF;
+	vop->suspended = true;
 
 	return 0;
 

@@ -433,10 +433,13 @@ sysenter_past_esp:
 	testl $_TIF_WORK_SYSCALL_ENTRY,TI_flags(%ebp)
 	jnz sysenter_audit
 sysenter_do_call:
-	cmpl $(NR_syscalls), %eax
+	cmpl TI_nr_syscalls(%ebp), %eax
 	jae syscall_badsys
-	call *sys_call_table(,%eax,4)
+	# Temporarily replace ebp.
+	movl TI_sys_call_table(%ebp),%ebp
+	call *(%ebp,%eax,4)
 	movl %eax,PT_EAX(%esp)
+	GET_THREAD_INFO(%ebp)
 	LOCKDEP_SYS_EXIT
 	DISABLE_INTERRUPTS(CLBR_ANY)
 	TRACE_IRQS_OFF
@@ -512,11 +515,15 @@ ENTRY(system_call)
 					# system call tracing in operation / emulation
 	testl $_TIF_WORK_SYSCALL_ENTRY,TI_flags(%ebp)
 	jnz syscall_trace_entry
-	cmpl $(NR_syscalls), %eax
+	cmpl TI_nr_syscalls(%ebp), %eax
 	jae syscall_badsys
 syscall_call:
-	call *sys_call_table(,%eax,4)
+	# Temporarily replace ebp.
+	movl TI_sys_call_table(%ebp), %ebp
+	call *(%ebp,%eax,4)
 	movl %eax,PT_EAX(%esp)		# store the return value
+	GET_THREAD_INFO(%ebp)
+
 syscall_exit:
 	LOCKDEP_SYS_EXIT
 	DISABLE_INTERRUPTS(CLBR_ANY)	# make sure we don't miss an interrupt
@@ -662,7 +669,7 @@ syscall_trace_entry:
 	movl %esp, %eax
 	call syscall_trace_enter
 	/* What it returned is what we'll actually use.  */
-	cmpl $(NR_syscalls), %eax
+	cmpl TI_nr_syscalls(%ebp), %eax
 	jnae syscall_call
 	jmp syscall_exit
 END(syscall_trace_entry)

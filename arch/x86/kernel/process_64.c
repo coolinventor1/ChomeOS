@@ -46,6 +46,7 @@
 #include <asm/proto.h>
 #include <asm/ia32.h>
 #include <asm/idle.h>
+#include <asm/syscall.h>
 #include <asm/syscalls.h>
 #include <asm/debugreg.h>
 #include <asm/switch_to.h>
@@ -389,10 +390,14 @@ void set_personality_64bit(void)
 	   so it's not too bad. The main problem is just that
 	   32bit childs are affected again. */
 	current->personality &= ~READ_IMPLIES_EXEC;
+
+	/* XXX(wad): Does this get called? */
+	current_thread_info()->sys_call_table = (ti_sys_call_ptr_t *)&sys_call_table;
 }
 
 void set_personality_ia32(bool x32)
 {
+	current_thread_info()->sys_call_table = (ti_sys_call_ptr_t *)&sys_call_table;
 	/* inherit personality from parent */
 
 	/* Make sure to be in 32bit mode */

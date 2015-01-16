@@ -19,6 +19,7 @@
 #ifndef __ASSEMBLY__
 struct task_struct;
 struct exec_domain;
+typedef void (*ti_sys_call_ptr_t)(void);  /* from asm/syscall.h */
 #include <asm/processor.h>
 #include <asm/ftrace.h>
 #include <linux/atomic.h>
@@ -42,6 +43,8 @@ struct thread_info {
 #endif
 	unsigned int		sig_on_uaccess_error:1;
 	unsigned int		uaccess_err:1;	/* uaccess failed */
+	unsigned int		nr_syscalls;	/* size of below */
+	ti_sys_call_ptr_t	*sys_call_table;
 };
 
 #define INIT_THREAD_INFO(tsk)			\
@@ -55,6 +58,9 @@ struct thread_info {
 	.restart_block = {			\
 		.fn = do_no_restart_syscall,	\
 	},					\
+	.nr_syscalls	= NR_syscalls,		\
+	.sys_call_table	= (ti_sys_call_ptr_t *)	\
+			  &sys_call_table,	\
 }
 
 #define init_thread_info	(init_thread_union.thread_info)

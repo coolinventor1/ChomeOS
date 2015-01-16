@@ -99,14 +99,12 @@ static irqreturn_t snd_dw_hdmi_irq(int irq, void *dev_id)
 
 static void dw_hdmi_audio_enable(struct snd_dw_hdmi *hdmi)
 {
-	hdmi->data.mod(hdmi->data.dw, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS);
+	hdmi->data.enable_clk(hdmi->data.dw);
 }
 
 static void dw_hdmi_audio_disable(struct snd_dw_hdmi *hdmi)
 {
-	hdmi->data.mod(hdmi->data.dw, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+	hdmi->data.disable_clk(hdmi->data.dw);
 }
 
 static void dw_hdmi_audio_set_fmt(struct snd_dw_hdmi *hdmi,
@@ -127,17 +125,6 @@ static void dw_hdmi_audio_set_fmt(struct snd_dw_hdmi *hdmi,
 	hdmi->data.write(hdmi->data.dw, 0, HDMI_AUD_INPUTCLKFS);
 
 	hdmi->data.set_sample_rate(hdmi->data.dw, fmt->sample_rate);
-}
-
-static int dw_hdmi_dai_startup(struct snd_pcm_substream *substream,
-			       struct snd_soc_dai *codec_dai)
-{
-	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
-
-	dev_info(codec_dai->dev, "startup.\n");
-	dw_hdmi_audio_enable(hdmi);
-
-	return 0;
 }
 
 static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
@@ -247,15 +234,6 @@ static int dw_hdmi_dai_trigger(struct snd_pcm_substream *substream,
 	return 0;
 }
 
-static void dw_hdmi_dai_shutdown(struct snd_pcm_substream *substream,
-				 struct snd_soc_dai *codec_dai)
-{
-	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
-
-	dev_info(codec_dai->dev, "shutdown.\n");
-	dw_hdmi_audio_disable(hdmi);
-}
-
 static const struct snd_soc_dapm_widget dw_hdmi_widgets[] = {
 	SND_SOC_DAPM_OUTPUT("TX"),
 };
@@ -265,10 +243,8 @@ static const struct snd_soc_dapm_route dw_hdmi_routes[] = {
 };
 
 static const struct snd_soc_dai_ops dw_hdmi_dai_ops = {
-	.startup = dw_hdmi_dai_startup,
 	.hw_params = dw_hdmi_dai_hw_params,
 	.trigger = dw_hdmi_dai_trigger,
-	.shutdown = dw_hdmi_dai_shutdown,
 };
 
 static struct snd_soc_dai_driver dw_hdmi_audio_dai = {

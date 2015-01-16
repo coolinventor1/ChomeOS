@@ -1117,6 +1117,12 @@ static void dw_hdmi_phy_disable(struct dw_hdmi *hdmi)
 	hdmi->phy_enabled = false;
 }
 
+static void hdmi_audio_fifo_rst(struct dw_hdmi *hdmi)
+{
+	hdmi_modb(hdmi, HDMI_AUD_CONF0_SW_FIFO_RST,
+		  HDMI_AUD_CONF0_SW_FIFO_RST, HDMI_AUD_CONF0);
+}
+
 static bool hdmi_update_audio_clk_by_status(struct dw_hdmi *hdmi)
 {
 	if (hdmi->audio_enable)
@@ -1272,6 +1278,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 
 		/* HDMI Initialization Step E - Configure audio */
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
+		hdmi_audio_fifo_rst(hdmi);
 		hdmi_update_audio_clk_by_status(hdmi);
 
 		/* HDMI Initialization Step F - Configure AVI InfoFrame */

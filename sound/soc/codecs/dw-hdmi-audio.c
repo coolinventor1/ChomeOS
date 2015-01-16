@@ -77,7 +77,7 @@ static void dw_hdmi_jack_work(struct work_struct *work)
 						jack_work.work);
 	u8 status;
 
-	status = hdmi->data.read(hdmi->data.dw, HDMI_PHY_STAT0) & HDMI_PHY_HPD;
+	status = hdmi->data.get_connect_status(hdmi->data.dw);
 	if (status != hdmi->connect_status) {
 		hdmi->jack_status = status ? SND_JACK_LINEOUT : 0;
 		snd_soc_jack_report(hdmi->jack, hdmi->jack_status,
@@ -97,45 +97,13 @@ static irqreturn_t snd_dw_hdmi_irq(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
-static void dw_hdmi_audio_enable(struct snd_dw_hdmi *hdmi)
-{
-	hdmi->data.mod(hdmi->data.dw, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS);
-}
-
-static void dw_hdmi_audio_disable(struct snd_dw_hdmi *hdmi)
-{
-	hdmi->data.mod(hdmi->data.dw, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
-}
-
-static void dw_hdmi_audio_set_fmt(struct snd_dw_hdmi *hdmi,
-				  const struct hdmi_audio_fmt *fmt)
-{
-	hdmi->data.mod(hdmi->data.dw, fmt->input_type, AUDIO_CONF0_INTERFACE_MSK,
-		       HDMI_AUD_CONF0);
-
-	hdmi->data.mod(hdmi->data.dw, fmt->chan_num, AUDIO_CONF0_I2SINEN_MSK,
-		       HDMI_AUD_CONF0);
-
-	hdmi->data.mod(hdmi->data.dw, fmt->word_length, AUDIO_CONF1_DATWIDTH_MSK,
-		       HDMI_AUD_CONF1);
-
-	hdmi->data.mod(hdmi->data.dw, fmt->dai_fmt, AUDIO_CONF1_DATAMODE_MSK,
-		       HDMI_AUD_CONF1);
-
-	hdmi->data.write(hdmi->data.dw, 0, HDMI_AUD_INPUTCLKFS);
-
-	hdmi->data.set_sample_rate(hdmi->data.dw, fmt->sample_rate);
-}
-
 static int dw_hdmi_dai_startup(struct snd_pcm_substream *substream,
 			       struct snd_soc_dai *codec_dai)
 {
 	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
 
 	dev_info(codec_dai->dev, "startup.\n");
-	dw_hdmi_audio_enable(hdmi);
+	hdmi->data.disable_clk(hdmi->data.dw);
 
 	return 0;
 }
@@ -215,9 +183,7 @@ static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 	}
 	dev_dbg(codec_dai->dev, "[codec_dai]: sample_rate = %d.\n", rate);
 
-	hdmi_fmt.input_type = AUDIO_INPUTTYPE_IIS;
-
-	dw_hdmi_audio_set_fmt(hdmi, &hdmi_fmt);
+	hdmi->data.config_audio(hdmi->data.dw, &hdmi_fmt);
 
 	return 0;
 }
@@ -231,13 +197,14 @@ static int dw_hdmi_dai_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-		dw_hdmi_audio_enable(hdmi);
+		hdmi->data.disable_clk(hdmi->data.dw);
 		dev_dbg(codec_dai->dev, "[codec_dai]: trigger enable.\n");
 		break;
+
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		dw_hdmi_audio_disable(hdmi);
+		hdmi->data.disable_clk(hdmi->data.dw);
 		dev_dbg(codec_dai->dev, "[codec_dai]: trigger disable.\n");
 		break;
 	default:
@@ -253,7 +220,7 @@ static void dw_hdmi_dai_shutdown(struct snd_pcm_substream *substream,
 	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
 
 	dev_info(codec_dai->dev, "shutdown.\n");
-	dw_hdmi_audio_disable(hdmi);
+	hdmi->data.disable_clk(hdmi->data.dw);
 }
 
 static const struct snd_soc_dapm_widget dw_hdmi_widgets[] = {

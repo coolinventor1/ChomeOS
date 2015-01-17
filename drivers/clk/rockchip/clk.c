@@ -279,6 +279,12 @@ void __init rockchip_clk_register_branches(
 				list->div_shift
 			);
 			break;
+		case branch_wdt:
+			clk = rockchip_clk_register_wdt(
+				list->name,
+				list->parent_names, list->num_parents
+			);
+			break;
 		}
 
 		/* none of the cases above matched */

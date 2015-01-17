@@ -181,6 +181,8 @@ struct clk *rockchip_clk_register_cpuclk(const char *name,
 struct clk *rockchip_clk_register_mmc(const char *name,
 				const char **parent_names, u8 num_parents,
 				void __iomem *reg, int shift);
+struct clk *rockchip_clk_register_wdt(const char *name,
+				const char **parent_names, u8 num_parents);
 
 #define PNAME(x) static const char *x[] __initconst
 
@@ -191,6 +193,7 @@ enum rockchip_clk_branch_type {
 	branch_fraction_divider,
 	branch_gate,
 	branch_mmc,
+	branch_wdt,
 };
 
 struct rockchip_clk_branch {
@@ -392,6 +395,15 @@ struct rockchip_clk_branch {
 		.num_parents	= 1,				\
 		.muxdiv_offset	= offset,			\
 		.div_shift	= shift,			\
+	}
+
+#define WDT(_id, cname, pname)			\
+	{							\
+		.id		= _id,				\
+		.branch_type	= branch_wdt,			\
+		.name		= cname,			\
+		.parent_names	= (const char *[]){ pname },	\
+		.num_parents	= 1,				\
 	}
 
 void rockchip_clk_init(struct device_node *np, void __iomem *base,

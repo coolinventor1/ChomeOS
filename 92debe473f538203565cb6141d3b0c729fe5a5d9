@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab390b03_c0ee5ec4",
+        "filename": "drivers/net/wireless-3.8/mwifiex/init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-17T16:54:24Z",
+      "side": 1,
+      "message": "Still have this stray whitespace.",
+      "revId": "92debe473f538203565cb6141d3b0c729fe5a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

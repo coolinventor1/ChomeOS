@@ -30,6 +30,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
+#include <linux/clk-provider.h>
 
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_fb.h"
@@ -1070,6 +1071,12 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	reset_control_assert(vop->dclk_rst);
 	usleep_range(10, 20);
 	reset_control_deassert(vop->dclk_rst);
+
+	struct clk *dclk_vop0 = __clk_lookup("dclk_vop0");
+	if (dclk_vop0 == vop->dclk) {
+		struct clk *npll = __clk_lookup("npll");
+		clk_set_parent(vop->dclk, npll);
+	}
 
 	ret = clk_enable(vop->dclk);
 	if (ret < 0) {

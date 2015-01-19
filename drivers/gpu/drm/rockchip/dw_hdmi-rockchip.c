@@ -170,7 +170,8 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	int i;
 
 	for (i = 0; mpll_cfg[i].mpixelclock != (~0UL); i++) {
-		if (pclk == mpll_cfg[i].mpixelclock) {
+		if ((pclk == mpll_cfg[i].mpixelclock) &&
+		    !(mode->flags & DRM_MODE_FLAG_INTERLACE)) {
 			valid = true;
 			break;
 		}

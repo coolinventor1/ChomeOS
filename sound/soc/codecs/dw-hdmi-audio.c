@@ -37,12 +37,15 @@
 struct snd_dw_hdmi {
 	struct device *dev;
 	struct dw_hdmi_audio_data data;
+	struct hdmi_audio_fmt aud_fmt;
 
 	struct snd_soc_jack *jack;
 	struct delayed_work jack_work;
 	enum hdmi_jack_status jack_status;
 	enum hdmi_jack_status connect_status;
 };
+
+static struct snd_dw_hdmi *global_hdmi = NULL;
 
 /**
  * dw_hdmi_jack_detect - Enable hdmi detection via the HDMI IRQ
@@ -127,25 +130,37 @@ static void dw_hdmi_audio_set_fmt(struct snd_dw_hdmi *hdmi,
 	hdmi->data.set_sample_rate(hdmi->data.dw, fmt->sample_rate);
 }
 
+int hdmi_audio_update_fmt(void)
+{
+	struct snd_dw_hdmi *hdmi = global_hdmi;
+
+	if (!hdmi)
+		return -EINVAL;
+
+	dw_hdmi_audio_set_fmt(hdmi, &hdmi->aud_fmt);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(hdmi_audio_update_fmt);
+
 static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_pcm_hw_params *params,
 				 struct snd_soc_dai *codec_dai)
 {
 	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
-	struct hdmi_audio_fmt hdmi_fmt;
 	unsigned int fmt, rate, chan, width;
 
 	fmt = rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_FORMAT_MASK;
 	switch (fmt) {
 	case SND_SOC_DAIFMT_I2S:
-		hdmi_fmt.dai_fmt = AUDIO_DAIFMT_IIS;
+		hdmi->aud_fmt.dai_fmt = AUDIO_DAIFMT_IIS;
 		break;
 	case SND_SOC_DAIFMT_LEFT_J:
-		hdmi_fmt.dai_fmt = AUDIO_DAIFMT_LEFT_J;
+		hdmi->aud_fmt.dai_fmt = AUDIO_DAIFMT_LEFT_J;
 		break;
 	case SND_SOC_DAIFMT_RIGHT_J:
-		hdmi_fmt.dai_fmt = AUDIO_DAIFMT_RIGHT_J;
+		hdmi->aud_fmt.dai_fmt = AUDIO_DAIFMT_RIGHT_J;
 		break;
 	default:
 		dev_err(codec_dai->dev, "DAI format unsupported");
@@ -157,7 +172,7 @@ static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 	switch (width) {
 	case 16:
 	case 24:
-		hdmi_fmt.word_length = width;
+		hdmi->aud_fmt.word_length = width;
 		break;
 	default:
 		dev_err(codec_dai->dev, "width[%d] not support!\n", width);
@@ -168,16 +183,16 @@ static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 	chan = params_channels(params);
 	switch (chan) {
 	case 2:
-		hdmi_fmt.chan_num = AUDIO_CHANNELNUM_2;
+		hdmi->aud_fmt.chan_num = AUDIO_CHANNELNUM_2;
 		break;
 	case 4:
-		hdmi_fmt.chan_num = AUDIO_CHANNELNUM_4;
+		hdmi->aud_fmt.chan_num = AUDIO_CHANNELNUM_4;
 		break;
 	case 6:
-		hdmi_fmt.chan_num = AUDIO_CHANNELNUM_6;
+		hdmi->aud_fmt.chan_num = AUDIO_CHANNELNUM_6;
 		break;
 	case 8:
-		hdmi_fmt.chan_num = AUDIO_CHANNELNUM_8;
+		hdmi->aud_fmt.chan_num = AUDIO_CHANNELNUM_8;
 		break;
 	default:
 		dev_err(codec_dai->dev, "channel[%d] not support!\n", chan);
@@ -194,7 +209,7 @@ static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 	case 96000:
 	case 176400:
 	case 192000:
-		hdmi_fmt.sample_rate = rate;
+		hdmi->aud_fmt.sample_rate = rate;
 		break;
 	default:
 		dev_err(codec_dai->dev, "rate[%d] not support!\n", rate);
@@ -202,9 +217,9 @@ static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 	}
 	dev_dbg(codec_dai->dev, "[codec_dai]: sample_rate = %d.\n", rate);
 
-	hdmi_fmt.input_type = AUDIO_INPUTTYPE_IIS;
+	hdmi->aud_fmt.input_type = AUDIO_INPUTTYPE_IIS;
 
-	dw_hdmi_audio_set_fmt(hdmi, &hdmi_fmt);
+	dw_hdmi_audio_set_fmt(hdmi, &hdmi->aud_fmt);
 
 	return 0;
 }
@@ -298,6 +313,8 @@ static int dw_hdmi_audio_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "register codec failed (%d)\n", ret);
 		goto free_irq;
 	}
+
+	global_hdmi = hdmi;
 
 	dev_info(&pdev->dev, "hdmi audio init success.\n");
 

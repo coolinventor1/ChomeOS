@@ -1387,6 +1387,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 
 		/* HDMI Initialization Step E - Configure audio */
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
+		hdmi_audio_update_fmt();
 		hdmi_update_audio_clk_by_status(hdmi);
 
 		/* HDMI Initialization Step F - Configure AVI InfoFrame */

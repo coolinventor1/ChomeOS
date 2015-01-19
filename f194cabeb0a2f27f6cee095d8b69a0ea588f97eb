@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b4a1799_bb5267d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-01-19T02:58:10Z",
+      "side": 1,
+      "message": "Some lines (that start with \"#\") are missing here.",
+      "revId": "f194cabeb0a2f27f6cee095d8b69a0ea588f97eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

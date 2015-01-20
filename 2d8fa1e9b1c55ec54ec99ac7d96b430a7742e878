@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "8b57e740_3d45b7e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T04:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5d5f61_f9bfd72a",
+      "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6c7315_d6bc6439",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -42,6 +60,24 @@
         "endLine": 9,
         "endChar": 77
       },
+      "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb586371_0374d467",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T04:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6c7315_d6bc6439",
       "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "2b66fb36_5a7b55ab",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T04:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5d5f61_d9bc9339",
+      "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb5d5f61_39eb0f3a",
         "filename": "arch/arm/boot/dts/rk3288-jerry-rev0.dts",
         "patchSetId": 4
@@ -88,6 +142,24 @@
         "endLine": 48,
         "endChar": 27
       },
+      "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b57e740_bdfd4740",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T04:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5d5f61_39eb0f3a",
       "revId": "2d8fa1e9b1c55ec54ec99ac7d96b430a7742e878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

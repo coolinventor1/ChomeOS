@@ -169,7 +169,6 @@ u32 rockchip_edp_get_pll_lock_status(struct rockchip_edp_device *edp);
 void rockchip_edp_analog_power_ctr(struct rockchip_edp_device *edp,
 				   bool enable);
 void rockchip_edp_init_analog_func(struct rockchip_edp_device *edp);
-void rockchip_edp_init_hpd(struct rockchip_edp_device *edp);
 void rockchip_edp_reset_aux(struct rockchip_edp_device *edp);
 void rockchip_edp_init_aux(struct rockchip_edp_device *edp);
 int rockchip_edp_get_plug_in_status(struct rockchip_edp_device *edp);

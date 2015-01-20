@@ -136,7 +136,6 @@ static void rockchip_edp_lt_init(struct rockchip_edp_device *edp)
 	rockchip_edp_init_interrupt(edp);
 	rockchip_edp_enable_sw_function(edp);
 	rockchip_edp_init_analog_func(edp);
-	rockchip_edp_init_hpd(edp);
 	rockchip_edp_init_aux(edp);
 }
 
@@ -416,6 +415,7 @@ static int rockchip_edp_commit(struct drm_encoder *encoder)
 static void rockchip_edp_poweron(struct drm_encoder *encoder)
 {
 	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
+	unsigned long timeout;
 	int ret;
 
 	if (edp->dpms_mode == DRM_MODE_DPMS_ON)
@@ -434,6 +434,14 @@ static void rockchip_edp_poweron(struct drm_encoder *encoder)
 	if (ret < 0) {
 		dev_err(edp->dev, "edp pre init fail %d\n", ret);
 		return;
+	}
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (rockchip_edp_get_plug_in_status(edp)) {
+		if (time_after(jiffies, timeout))
+			return;
+		usleep_range(1000, 2000);
 	}
 
 	rockchip_edp_lt_init(edp);
@@ -457,6 +465,20 @@ static void rockchip_edp_poweroff(struct drm_encoder *encoder)
 static enum drm_connector_status
 rockchip_connector_detect(struct drm_connector *connector, bool force)
 {
+	struct rockchip_edp_device *edp = connector_to_edp(connector);
+	unsigned long timeout;
+
+	if (edp->panel)
+		edp->panel->funcs->enable(edp->panel);
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (rockchip_edp_get_plug_in_status(edp)) {
+		if (time_after(jiffies, timeout))
+			return connector_status_disconnected;
+		usleep_range(1000, 2000);
+	}
+
 	return connector_status_connected;
 }
 

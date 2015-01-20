@@ -211,21 +211,6 @@ void rockchip_edp_init_analog_func(struct rockchip_edp_device *edp)
 	writel(val, edp->regs + FUNC_EN_2);
 }
 
-void rockchip_edp_init_hpd(struct rockchip_edp_device *edp)
-{
-	u32 val;
-
-	val = HOTPLUG_CHG | HPD_LOST | PLUG;
-	writel(val, edp->regs + COMMON_INT_STA_4);
-
-	val = INT_HPD;
-	writel(val, edp->regs + DP_INT_STA);
-
-	val = readl(edp->regs + SYS_CTL_3);
-	val |= (F_HPD | HPD_CTRL);
-	writel(val, edp->regs + SYS_CTL_3);
-}
-
 void rockchip_edp_reset_aux(struct rockchip_edp_device *edp)
 {
 	u32 val;

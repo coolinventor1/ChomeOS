@@ -1,0 +1,382 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bf85789_eb4c1140",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "nit: On other boards we\u0027ve tried very hard to have pinctrl aliases match signal names in schematics exactly.  So this would be \"pwr_key_l\".\n\n...similar with other aliases...",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb26a3f7_ea0d27ab",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "What is buttons@0?  There is no \"reg\" in the below, so not sure where the \"@0\" comes from.  Did I miss something?\n\nI tend to trust upstream tegra on this type of stuff (the maintainer knows a lot about dts).  See \"tegra114-dalmore.dts\" upstream and they don\u0027t use any @ syntax.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bfb5b87_1200acde",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "KEY_POWER?",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_ebd531ca",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Not needed.  If not specified defaults to 1.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb26a3f7_0af07b20",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "This is a boolean property.  No \u003d \u003c1\u003e",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_cb1dd500",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Are you sure?",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_eb79b130",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "You don\u0027t have vdd_log?",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bfb5b87_d2ebc47f",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "* cpu supply?  Or is it not working?\n\n* DMC?\n\n* efuse?",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bfb5b87_721490e9",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "hs200?",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2b9fc1_e989b54e",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "You don\u0027t have emmc_pwr hooked up, do you?\n\nNote: emmc_deassert_reset on veyron is a very important for security on rk3288 to prevent bypassing RO firmware.  Please make sure your board has it hooked up properly.  You _probably_ don\u0027t need it here (firmware must have configured it for you), but it doesn\u0027t hurt to include it and match veryron.",
+      "range": {
+        "startLine": 149,
+        "startChar": 35,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bfb5b87_f2ab6010",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Sort SPI after SDIO (alphabetically).\n\n...or remove since you don\u0027t have spi0 hooked up?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_ab8a09aa",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "spi2 for flashrom?",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2b9fc1_29be2dd7",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Removing falling time and rising time if you haven\u0027t measured.\n\n...you\u0027ll get slightly slower i2c, though.",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bfb5b87_d2d58471",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "No DVFS pins?  Suggest hardware change in next rev to enable them to get good ramp rates on DVFS changes.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2b9fc1_69c82586",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "TPM runs at 400.  Please include speed.",
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_eb8411a1",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "You probably don\u0027t have this one.  It\u0027s a signal to the EC.",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 17
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bf85789_8b00ed74",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Not right, is it?",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 4
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2b9fc1_c991515d",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T20:42:24Z",
+      "side": 1,
+      "message": "Not right, is it?",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 4
+      },
+      "revId": "5c0bc0c5fff486264562835ae261cd64a71ff1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

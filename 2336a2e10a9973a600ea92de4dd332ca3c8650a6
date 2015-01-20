@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "eb586371_a301a831",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T02:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b57e740_bab70dc7",
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb586371_e0eb967f",
         "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
         "patchSetId": 3
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "8b57e740_bd5267d9",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T02:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb586371_e0eb967f",
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b66fb36_744908b1",
         "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
         "patchSetId": 3
@@ -65,6 +101,24 @@
         "endLine": 18,
         "endChar": 6
       },
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb586371_e3fba0cd",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-20T02:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b66fb36_744908b1",
       "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

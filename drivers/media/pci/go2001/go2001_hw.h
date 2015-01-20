@@ -25,9 +25,10 @@
 
 #include "go2001.h"
 
-int go2001_init_firmware(struct go2001_dev *gdev);
+int go2001_load_firmware(struct go2001_dev *gdev);
 int go2001_init_messaging(struct go2001_dev *gdev);
 int go2001_map_iomem(struct go2001_dev *gdev);
+void go2001_unmap_iomem(struct go2001_dev *gdev);
 
 int go2001_init_codec(struct go2001_ctx *ctx);
 void go2001_release_codec(struct go2001_ctx *ctx);

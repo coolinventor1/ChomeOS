@@ -99,6 +99,8 @@ struct go2001_dev {
 	wait_queue_head_t reply_wq;
 
 	struct go2001_hw_inst ctrl_inst;
+	struct completion fw_completion;
+	bool fw_loaded;
 };
 
 enum go2001_codec_mode {

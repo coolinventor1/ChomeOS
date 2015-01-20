@@ -254,4 +254,11 @@ struct go2001_set_log_level_reply {
 	u32 level;
 } __attribute__((packed));
 
+struct go2001_boot_hdr {
+	u32 signature;
+	u32 entry_addr;
+	u32 size;
+	u32 checksum;
+} __attribute__((packed));
+
 #endif /* _MEDIA_PCI_GO2001_GO2001_PROTO_H_ */

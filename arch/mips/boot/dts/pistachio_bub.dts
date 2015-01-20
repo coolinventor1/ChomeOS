@@ -60,18 +60,39 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 
-            pinctrl_uart1: pinctrl_uart1 {
-                group = "uart1";
-                function = "uart1";
-            };
+		pinctrl_uart1: pinctrl_uart1 {
+			group = "uart1";
+			function = "uart1";
+		};
 
-	    pinctrl_eth: pinctrl_eth {
-                group = "eth";
-                function = "eth";
-		img,slew = <1>;
-		img,drive = <1 1 1 1 1 1 1 1 2>;
-            };
-        };
+		pinctrl_eth: pinctrl_eth {
+			group = "eth";
+	                function = "eth";
+			img,slew = <1>;
+			img,drive = <1 1 1 1 1 1 1 1 2>;
+		};
+
+		pinctrl_sdhost_gpio: pinctrl_sdhost_gpio {
+			group = "sdhost";
+	                function = "sdhost";
+			img,slew = <1>;
+			img,drive = <0 1 1 1 1 1>;
+		};
+
+		pinctrl_sdhost_dat1to3_gpio: pinctrl_sdhost_dat1to3_gpio {
+			group = "sdhost_dat1to3";
+	                function = "sdhost_dat1to3";
+			img,slew = <1>;
+			img,drive = <1 1 1>;
+		};
+
+		pinctrl_sdhost_dat4to7_gpio: pinctrl_sdhost_dat4to7_gpio {
+			group = "sdhost_dat4to7";
+	                function = "sdhost_dat4to7";
+			img,slew = <1>;
+			img,drive = <1 1 1 1>;
+		};
+	};
 
 	uart@18101500 {
 		compatible = "snps,dw-apb-uart";
@@ -103,6 +124,23 @@
                 reg = <0x18120000 0x1C000>;
                 interrupts = <GIC_SHARED 49 IRQ_TYPE_LEVEL_HIGH>;
         };
+
+	mmc@18142000 {
+		compatible = "img,pistachio-dw-mshc";
+		reg = <0x18142000 0x400>;
+		interrupts = <GIC_SHARED 39 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&clk_sys SYS_CLK_SD_HOST>;
+		clock-names = "ciu";
+
+		fifo-depth = <0x20>;
+		bus-width = <4>;
+		num-slots = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <	&pinctrl_sdhost_gpio
+				&pinctrl_sdhost_dat1to3_gpio
+				&pinctrl_sdhost_dat4to7_gpio
+				>;
+	};
 
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";

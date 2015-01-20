@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b66fb36_3ad2d917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-20T04:44:22Z",
+      "side": 1,
+      "message": "Oops.  The whole path should stay on a single line.  Probably best to move it down to the next line, but indent it one or two spaces.",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "7aa33cce8552af7cd93fad7b619ac3e7b856aa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

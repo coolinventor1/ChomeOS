@@ -51,9 +51,6 @@
 #include <asm/unaligned.h>
 #include <asm/dma.h>
 
-/* HACK! This needs to come from DT */
-#include "../../../arch/arm/mach-tegra/iomap.h"
-
 #include "tegra_udc.h"
 
 
@@ -147,6 +144,12 @@ static char *const tegra_udc_extcon_cable[] = {
 	[CONNECT_TYPE_ACA_RID_C] = "ACA RID-C",
 	NULL,
 };
+
+
+static inline int tegra_platform_is_fpga(void)
+{
+	return 0;
+}
 
 static inline void udc_writel(struct tegra_udc *udc, u32 val, u32 offset)
 {
@@ -1518,13 +1521,16 @@ static int tegra_usb_set_charging_current(struct tegra_udc *udc)
 
 static int tegra_detect_cable_type(struct tegra_udc *udc)
 {
+#if 0
 	int index;
+#endif
 
 	if (!udc->charging_supported) {
 		tegra_udc_set_charger_type(udc, CONNECT_TYPE_SDP);
 		return 0;
 	}
 
+#if 0
 	if (udc->support_aca_nv_cable && udc->aca_nv_extcon_cable) {
 		index = udc->aca_nv_extcon_cable->cable_index;
 		if (extcon_get_cable_state_(udc->aca_nv_extcon_dev, index)) {
@@ -1615,7 +1621,7 @@ static int tegra_detect_cable_type(struct tegra_udc *udc)
 	if ((udc->connect_type != CONNECT_TYPE_SDP) &&
 		(udc->connect_type != CONNECT_TYPE_CDP))
 		tegra_usb_set_charging_current(udc);
-
+#endif
 	return 0;
 }
 

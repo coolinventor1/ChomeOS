@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b57e740_bab70dc7",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T01:41:34Z",
+      "side": 1,
+      "message": "No.  cros-ec for SBS battery.",
+      "range": {
+        "startLine": 2,
+        "startChar": 54,
+        "endLine": 2,
+        "endChar": 62
+      },
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb586371_e0eb967f",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T01:41:34Z",
+      "side": 1,
+      "message": "i2c20 \u003d \u0026i2c_tunnel;",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b66fb36_744908b1",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T01:41:34Z",
+      "side": 1,
+      "message": "i2c_tunnel: i2c-tunnel",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "2336a2e10a9973a600ea92de4dd332ca3c8650a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

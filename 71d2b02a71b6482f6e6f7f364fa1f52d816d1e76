@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b2527f1_47542e18",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-20T22:37:14Z",
+      "side": 1,
+      "message": "Note that my tests show that this clock is 3x faster than the clock actually powering the watchdog.\n\nMy belief is that this is actually parented by pclk_pd_pmu or pclk_pd_alive.",
+      "range": {
+        "startLine": 704,
+        "startChar": 28,
+        "endLine": 704,
+        "endChar": 37
+      },
+      "revId": "71d2b02a71b6482f6e6f7f364fa1f52d816d1e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

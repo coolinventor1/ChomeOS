@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bbf77c3_b9f1b773",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-21T19:02:37Z",
+      "side": 1,
+      "message": "spaces before tab here it seems",
+      "revId": "961c6415ce39d03529c239822a14651c36985da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

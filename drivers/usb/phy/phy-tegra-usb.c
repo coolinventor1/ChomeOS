@@ -31,17 +31,11 @@
 #include <linux/regulator/consumer.h>
 #include <linux/platform_data/tegra_usb.h>
 #include <linux/usb/otg.h>
-#include <linux/tegra-soc.h>
-
-/* HACK -- need to pass this through DT */
-#include "../../../arch/arm/mach-tegra/iomap.h"
+#include <soc/tegra/fuse.h>
 
 #include <linux/platform/tegra/clock.h>
 #include "tegra_usb_phy.h"
 #include <linux/platform/tegra/common.h>
-
-/* HACK! This needs to come from DT */
-#include "../../../arch/arm/mach-tegra/iomap.h"
 
 #define ERR(stuff...)		pr_err("usb_phy: " stuff)
 #define WARNING(stuff...)	pr_warning("usb_phy: " stuff)

@@ -71,6 +71,7 @@
 /* REG FILE Registers Define */
 #define GRF_SOC_CON0	0x0244
 #define GRF_SOC_STATUS1	0x0284
+#define DPLL_LOCK      (1 << 5)
 
 /* GRF_SOC_CON0 */
 #define UPCTL_C_ACTIVE_IN(en, ch)	\
@@ -148,6 +149,9 @@
 
 static struct dmc_regtiming g_ddr_timing;
 
+static int test1;
+static int test2;
+
 struct channel_info_tag {
 	void __iomem *p_ddr_reg;
 	void __iomem *p_phy_reg;
@@ -213,17 +217,19 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 		     p_cru_reg + CRU_PLL_CON(1, 0));
 	__raw_writel(NF(clkf), p_cru_reg + CRU_PLL_CON(1, 1));
 	__raw_writel(NB(clkf >> 1), p_cru_reg + CRU_PLL_CON(1, 2));
-	sram_udelay(1);
+	sram_udelay(5);
 	__raw_writel(PLL_DE_RESET, p_cru_reg + CRU_PLL_CON(1, 3));
 
 	delay = 1000;
 	while (delay > 0) {
 		/* get dpll lock status */
-		if (__raw_readl(p_grf_reg + GRF_SOC_STATUS1))
+		if (__raw_readl(p_grf_reg + GRF_SOC_STATUS1) & DPLL_LOCK)
 			break;
 		sram_udelay(1);
 		delay--;
 	}
+	if (!delay)
+		test2 = 0xf00;
 
 	/* clk_ddr_src = DDR PLL,clk_ddr_src:clk_ddrphy = 1:1 */
 	val = ((0x3 | (0x1 << 2)) << 16) | (0 << 2) | 0;
@@ -290,7 +296,7 @@ static void ddr_reset_dll(u32 ch)
 		dmc_io_and(~0x40000000, p_phy_reg + DDR_PUBL_DX2DLLCR);
 		dmc_io_and(~0x40000000, p_phy_reg + DDR_PUBL_DX3DLLCR);
 	}
-	sram_udelay(1);
+	sram_udelay(5);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_ACDLLCR);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX0DLLCR);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX1DLLCR);
@@ -298,7 +304,7 @@ static void ddr_reset_dll(u32 ch)
 		dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX2DLLCR);
 		dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX3DLLCR);
 	}
-	sram_udelay(1);
+	sram_udelay(5);
 }
 
 static void ddr_move_to_lowpower_state(u32 ch)
@@ -412,7 +418,9 @@ static void ddr_move_to_access_state(u32 ch)
 		}
 	}
 	/* de_hw_wakeup :enable auto sr if sr_idle != 0 */
-	__raw_writel(UPCTL_C_ACTIVE_IN(0, ch), p_grf_reg + GRF_SOC_CON0);
+	value = g_dmc_sram.sr_cnt == 0 ? UPCTL_C_ACTIVE_IN(1, ch) :
+		UPCTL_C_ACTIVE_IN(0, ch);
+	__raw_writel(value, p_grf_reg + GRF_SOC_CON0);
 }
 
 static void ddr_move_to_config_state(u32 ch)
@@ -962,7 +970,12 @@ static void dmc_set_rate_in_sram(void *arg)
 	unsigned long cr, auxcr;
 	bool success;
 
+	test1 = 1;
 	dmc_sram_init(dmc);
+	asm volatile ("mcr      p15, 0, r0, c8, c7, 0\n");
+	isb();
+	test1 = 2;
+	dsb();
 	/*
 	 * Turn off instruction/data prefetch so we don't load junk when the
 	 * memory controller is being reset
@@ -971,10 +984,11 @@ static void dmc_set_rate_in_sram(void *arg)
 	set_cr(cr & ~CR_Z);
 	auxcr = get_auxcr();
 	set_auxcr(auxcr & ~AUXCR_PREFETCH_MASK);
+	test1 = 3;
 	dsb();
 	isb();
 	/* read the need register to confirm TLB cached */
-	for (n = 0; n < (64 * 1024) / 4096; n++) {
+	for (n = 0; n < 4; n++) {
 		n = readl(g_dmc_sram.sram + n * 4096);
 		barrier();
 	}
@@ -986,14 +1000,18 @@ static void dmc_set_rate_in_sram(void *arg)
 	n = __raw_readl(p_cru_reg + CRU_PLL_CON(0, 0));
 	n = __raw_readl(p_pmu_reg + PMU_WAKEUP_CFG0);
 	n = __raw_readl(p_grf_reg + GRF_SOC_CON0);
+	dsb();
+	test1 = 4;
 
 	/* ddr enter self-refresh mode or precharge power-down mode */
 	deidle_req = idle_port(clk_gate);
 	ddr_selfrefresh_enter(g_dmc_sram.target_freq);
+	test1 = 5;
 
 	/* change frequence */
 	rk3288_dmc_set_dpll(g_dmc_sram.target_freq);
 	g_dmc_sram.cur_freq = g_dmc_sram.target_freq;
+	test1 = 6;
 
 	/* Issues a Mode Exit command */
 	for (ch = 0; ch < CH_MAX; ch++) {
@@ -1009,21 +1027,27 @@ static void dmc_set_rate_in_sram(void *arg)
 		}
 	}
 
+	test1 = 7;
 	for (ch = 0; ch < CH_MAX; ch++) {
 		if (ddr_ch[ch].mem_type != DRAM_MAX) {
 			success = ddr_data_training(ch, cs[ch]);
 			ddr_move_to_access_state(ch);
-			if (!success)
+			if (!success) {
+				test2 = 0xbad;
 				return;
+			}
 		}
 	}
 
+	test1 = 8;
+	deidle_port(clk_gate, deidle_req);
+	test1 = 9;
 	/* Restore cr and auxcr registers to previous values. */
 	set_cr(cr);
 	set_auxcr(auxcr);
-	isb();
+	test1 = 10;
 	dmc->cur_freq = g_dmc_sram.cur_freq;
-	deidle_port(clk_gate, deidle_req);
+	test1 = 11;
 }
 
 static struct dmc_regtiming *dmc_get_regtiming_addr(void)

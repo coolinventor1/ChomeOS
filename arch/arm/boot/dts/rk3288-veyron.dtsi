@@ -157,6 +157,7 @@
 		regulator-min-microvolt = <950000>;
 		regulator-max-microvolt = <1350000>;
 		regulator-name = "vdd_logic";
+		regulator-ramp-delay = <4000>;
 	};
 
 	/* vcc33_sys is controlled by the EC (system_power_h).  Off in S5. */
@@ -348,6 +349,7 @@
 	vqmmc-supply = <&vcc18_wl>;
 };
 
+#if 0
 &sdmmc {
 	bus-width = <4>;
 	cap-mmc-highspeed;
@@ -363,6 +365,7 @@
 	vmmc-supply = <&vcc33_sd>;
 	vqmmc-supply = <&vccio_sd>;
 };
+#endif
 
 &spi0 {
 	status = "okay";

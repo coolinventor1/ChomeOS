@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bc5ef5b_9beeb3c3",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-01-21T19:04:40Z",
+      "side": 1,
+      "message": "Spaces vs tabs here",
+      "revId": "1beacb1b0ff9e8ab230a661b41dfc18b28b93af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

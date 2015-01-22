@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b8a4f30_307146ce",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-01-22T15:11:35Z",
+      "side": 1,
+      "message": "Are you sure we need dataflash devices?",
+      "range": {
+        "startLine": 277,
+        "startChar": 21,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b8a4f30_5076d2c6",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-01-22T15:11:35Z",
+      "side": 1,
+      "message": "Are you sure we need SST25L (non JEDEC) devices?",
+      "range": {
+        "startLine": 299,
+        "startChar": 18,
+        "endLine": 299,
+        "endChar": 19
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbaebeb_d8b28d8a",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-01-22T15:11:35Z",
+      "side": 1,
+      "message": "What\u0027s the relation between IPC and MTD?",
+      "range": {
+        "startLine": 413,
+        "startChar": 15,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

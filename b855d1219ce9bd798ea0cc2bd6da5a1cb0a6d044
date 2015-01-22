@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abbaebeb_989535ce",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T15:28:40Z",
+      "side": 1,
+      "message": "NO!\nI can remove this if you think this is not necessary to have in the danube bub config.",
+      "parentUuid": "4b8a4f30_307146ce",
+      "range": {
+        "startLine": 277,
+        "startChar": 21,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8a4f30_5076d2c6",
         "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b8a4f30_90683ad9",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T15:28:40Z",
+      "side": 1,
+      "message": "Nope.\nI had this enabled in the fpga config when we started testing SPFI Flash. I\u0027ll remove this.",
+      "parentUuid": "4b8a4f30_5076d2c6",
+      "range": {
+        "startLine": 299,
+        "startChar": 18,
+        "endLine": 299,
+        "endChar": 19
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbaebeb_d8b28d8a",
         "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-01-22T15:11:35Z",
       "side": 1,
       "message": "What\u0027s the relation between IPC and MTD?",
+      "range": {
+        "startLine": 413,
+        "startChar": 15,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbaebeb_b890f9dd",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T15:28:40Z",
+      "side": 1,
+      "message": "This was needed for flashrom commands used for tests.\nI can remove this if you think this is not necessary to have in the danube bub config.",
+      "parentUuid": "abbaebeb_d8b28d8a",
       "range": {
         "startLine": 413,
         "startChar": 15,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb21712_9ed63957",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-01-22T01:09:43Z",
+      "side": 1,
+      "message": "if (oldfb)\n  oldfb-\u003eactive\u003dfalse;\nufb-\u003eactive\u003dtrue;",
+      "range": {
+        "startLine": 376,
+        "startChar": 51,
+        "endLine": 376,
+        "endChar": 52
+      },
+      "revId": "4943eafedbf4019976fb180672d95d1b844f77de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

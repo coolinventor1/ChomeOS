@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aba3cbb1_f6609827",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-01-22T03:50:49Z",
+      "side": 1,
+      "message": "No, I have no environment to test with hdcp, but ykk had test it, it works.",
+      "parentUuid": "4b732f24_882c9705",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "71a84dc0a4403ee31420fcc73f70f9bec16b6296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b70bb17_8d7f4996",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

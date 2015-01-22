@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb871f28_ac55eb93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2015-01-22T23:36:54Z",
+      "side": 1,
+      "message": "I think the bit clock can only be at most a quarter of the input clock - Sifan can you confirm?",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "f7a5af0ca21d5daaaed755cdf8ae71df76381668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

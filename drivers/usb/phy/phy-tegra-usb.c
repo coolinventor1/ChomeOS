@@ -150,8 +150,11 @@ static int tegra_usb_phy_init_ops(struct tegra_usb_phy *phy)
 
 	DBG("%s(%d) inst:[%d]\n", __func__, __LINE__, phy->inst);
 
+#if 0
+	/* Benson's hack. Might need these ops in the future.. */
 	if (phy->pdata->has_hostpc)
 		err = tegra11x_usb_phy_init_ops(phy);
+#endif
 	return err;
 }
 

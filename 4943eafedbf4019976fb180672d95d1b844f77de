@@ -22,6 +22,30 @@
       "revId": "4943eafedbf4019976fb180672d95d1b844f77de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ba88fa2_e36366af",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-22T01:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb21712_9ed63957",
+      "range": {
+        "startLine": 376,
+        "startChar": 51,
+        "endLine": 376,
+        "endChar": 52
+      },
+      "revId": "4943eafedbf4019976fb180672d95d1b844f77de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

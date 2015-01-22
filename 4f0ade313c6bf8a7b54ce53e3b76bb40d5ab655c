@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b732f24_48237f97",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-22T00:59:57Z",
+      "side": 1,
+      "message": "This change actually addresses the TODO, and this zeroing can be dropped.",
+      "revId": "4f0ade313c6bf8a7b54ce53e3b76bb40d5ab655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

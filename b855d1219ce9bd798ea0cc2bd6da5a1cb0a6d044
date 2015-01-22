@@ -188,6 +188,30 @@
       "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbaebeb_f8eaf133",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T16:16:58Z",
+      "side": 1,
+      "message": "This was needed when testing SPFI using spidev instead of mtd.\n\nthe flashrom seemed to use SysV sem_XXX API and issue was resolved after adding this config.\n\nI didn\u0027t test the bub using spidev but was useful on the fpga.",
+      "parentUuid": "abbaebeb_d81dedd5",
+      "range": {
+        "startLine": 413,
+        "startChar": 15,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "b855d1219ce9bd798ea0cc2bd6da5a1cb0a6d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

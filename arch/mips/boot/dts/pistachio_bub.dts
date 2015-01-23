@@ -71,7 +71,23 @@
 		img,slew = <1>;
 		img,drive = <1 1 1 1 1 1 1 1 2>;
             };
+
+            pinctrl_ir: pinctrl_ir {
+                group = "ir";
+                function = "ir";
+            };
         };
+
+	ir@18102200 {
+		compatible = "img,ir-rev1";
+		reg = <0x18102200 0x100>;
+		interrupts = <GIC_SHARED 51 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&clk_32k
+			&clk_sys SYS_CLK_IR>;
+		clock-names = "core", "sys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_ir>;
+	};
 
 	uart@18101500 {
 		compatible = "snps,dw-apb-uart";
@@ -155,5 +171,12 @@
 		clocks = <&clk_periph PERIPH_CLK_SYS>;
 		clock-names = "sys";
 		#clock-cells = <1>;
+	};
+
+	clk_32k: clock-32khz {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <32768>;
+		clock-output-names = "clk_32k";
 	};
 };

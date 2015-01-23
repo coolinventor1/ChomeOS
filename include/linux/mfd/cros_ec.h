@@ -17,6 +17,7 @@
 #define __LINUX_MFD_CROS_EC_H
 
 #include <linux/cdev.h>
+#include <linux/notifier.h>
 #include <linux/power_supply.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mfd/cros_ec_dev.h>
@@ -85,11 +86,22 @@ enum {
  * @din_size: size of din buffer to allocate (zero to use static din)
  * @dout_size: size of dout buffer to allocate (zero to use static dout)
  * @wake_enabled: true if this device can wake the system from sleep
- * @lock: one transaction at a time
  * @cmd_xfer: send command to EC and get response
  *     Returns the number of bytes received if the communication succeeded, but
  *     that doesn't mean the EC was happy with the command. The caller
  *     should check msg.result for the EC's result code.
+ * @cmd_read_mem: direct read of the EC memory-mapped region, if supported
+ *     @offset is within EC_LPC_ADDR_MEMMAP region.
+ *     @bytes: number of bytes to read. zero means "read a string" (including
+ *     the trailing '\0'). At most only EC_MEMMAP_SIZE bytes can be read.
+ *     Caller must ensure that the buffer is large enough for the result when
+ *     reading a string.
+ * @lock: one transaction at a time
+ * @event_notifier: interrupt event notifier for transport devices.
+ * @event_data: data associated with the last event.
+ * @event_raw_data: raw payload transfered with the MKBP event.
+ * @event event_type: type of MKBP event as defined by EC_MKBP_EVENT_ constants.
+ * @event_size: size in bytes of the event data.
  */
 struct cros_ec_device {
 
@@ -119,12 +131,19 @@ struct cros_ec_device {
 	int din_size;
 	int dout_size;
 	bool wake_enabled;
-	struct mutex lock;
 	int (*cmd_xfer)(struct cros_ec_device *ec,
 			struct cros_ec_command *msg);
 	int (*pkt_xfer)(struct cros_ec_device *ec,
 			struct cros_ec_command *msg);
 	struct power_supply *charger;
+	struct mutex lock;
+	bool mkbp_event_supported;
+	struct blocking_notifier_head event_notifier;
+
+	u8 *event_raw_data;
+	u8 *event_data;
+	u8 event_type;
+	int event_size;
 };
 
 /**

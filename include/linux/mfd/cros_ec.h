@@ -17,6 +17,7 @@
 #define __LINUX_MFD_CROS_EC_H
 
 #include <linux/cdev.h>
+#include <linux/notifier.h>
 #include <linux/power_supply.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mfd/cros_ec_dev.h>
@@ -89,6 +90,8 @@ enum {
  *     Returns the number of bytes received if the communication succeeded, but
  *     that doesn't mean the EC was happy with the command. The caller
  *     should check msg.result for the EC's result code.
+ * @event_notifier: interrupt event notifier for transport devices.
+ * @event_data: data associated with the last event.
  */
 struct cros_ec_device {
 
@@ -124,6 +127,8 @@ struct cros_ec_device {
 	int (*pkt_xfer)(struct cros_ec_device *ec,
 			struct cros_ec_command *msg);
 	struct power_supply *charger;
+	struct blocking_notifier_head event_notifier;
+	u8 *event_data;
 };
 
 /**

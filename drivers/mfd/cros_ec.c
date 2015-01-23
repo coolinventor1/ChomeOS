@@ -299,6 +299,28 @@ int cros_ec_prepare_tx(struct cros_ec_device *ec_dev,
 }
 EXPORT_SYMBOL(cros_ec_prepare_tx);
 
+static irqreturn_t ec_irq_thread(int irq, void *data)
+{
+	struct cros_ec_device *ec_dev = data;
+	struct cros_ec_command msg = {
+		.version = 0,
+		.command = EC_CMD_GET_NEXT_EVENT,
+		.outdata = NULL,
+		.outsize = 0,
+		.indata = ec_dev->event_data,
+		.insize = ec_dev->max_response,
+	};
+	int ret;
+
+	if (device_may_wakeup(ec_dev->dev))
+		pm_wakeup_event(ec_dev->dev, 0);
+
+	ret = cros_ec_cmd_xfer(ec_dev, &msg);
+	if (ret > 0)
+		blocking_notifier_call_chain(&ec_dev->event_notifier, ret, ec_dev);
+	return IRQ_HANDLED;
+}
+
 int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		     struct cros_ec_command *msg)
 {
@@ -426,6 +448,8 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	};
 #endif
 
+	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
+
 	ec_dev->max_request = sizeof(struct ec_params_hello);
 	ec_dev->max_response = sizeof(struct ec_response_get_protocol_info);
 	ec_dev->max_passthru = 0;
@@ -438,6 +462,20 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		devm_kfree(dev, ec_dev->din);
 		return -ENOMEM;
 	}
+	ec_dev->event_data = devm_kzalloc(dev, ec_dev->max_response, GFP_KERNEL);
+	if (!ec_dev->event_data)
+		return -ENOMEM;
+
+	if (ec_dev->irq) {
+		err = request_threaded_irq(ec_dev->irq, NULL, ec_irq_thread,
+					   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+					   "chromeos-ec", ec_dev);
+		if (err) {
+			dev_err(dev, "request irq %d: error %d\n",
+				ec_dev->irq, err);
+			return err;
+		}
+	}
 
 	mutex_init(&ec_dev->lock);
 
@@ -445,7 +483,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	err = cros_ec_dev_register(ec_dev, ec_dev_id++, 0);
 	if (err) {
 		dev_err(dev, "failed to add ec\n");
-		return err;
+		goto fail_mfd;
 	}
 
 	if (ec_dev->max_passthru) {
@@ -460,7 +498,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		err = cros_ec_dev_register(ec_dev, ec_dev_id++, 1);
 		if (err) {
 			dev_err(dev, "failed to add additional ec\n");
-			return err;
+			goto fail_mfd;
 		}
 	}
 
@@ -491,6 +529,11 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	dev_info(dev, "Chrome EC device registered\n");
 
 	return 0;
+
+fail_mfd:
+	if (ec_dev->irq)
+		free_irq(ec_dev->irq, ec_dev);
+	return err;
 }
 EXPORT_SYMBOL(cros_ec_register);
 

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bcab3df_e622fe92",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T23:32:26Z",
+      "side": 1,
+      "message": "sure at the expense of the memory size used.\nIn the kernel, that\u0027s probably ok. I will try to update this",
+      "parentUuid": "6bcab3df_861eaa87",
+      "range": {
+        "startLine": 399,
+        "startChar": 26,
+        "endLine": 399,
+        "endChar": 29
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb0863db_3afee13a",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-01-23T23:22:37Z",
       "side": 1,
       "message": "do you want to add an upper bound on how many times we loop here?  I worry if we mis-parse the log etc. and get stuck in an infinite loop.",
+      "range": {
+        "startLine": 453,
+        "startChar": 11,
+        "endLine": 453,
+        "endChar": 12
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bc7afd5_053472f8",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T23:32:26Z",
+      "side": 1,
+      "message": "ok I will add a safety limit",
+      "parentUuid": "eb0863db_3afee13a",
       "range": {
         "startLine": 453,
         "startChar": 11,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bc7afd5_e575d6b9",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T23:32:26Z",
+      "side": 1,
+      "message": "sure we can remove the ectool code,\nbut overall if you are in dev mode and use root commands, probably we don\u0027t care about the logs you can upload.",
+      "parentUuid": "4bf08f0f_00b8c866",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 455,
+        "endChar": 40
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb0d5feb_d98b7300",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2015-01-23T23:22:37Z",
       "side": 1,
       "message": "nit: move this line below the ret check.  In fact why not move it just above the cros_usb_pd_print_log_entry call since that is the only consumer of now.",
+      "range": {
+        "startLine": 456,
+        "startChar": 22,
+        "endLine": 456,
+        "endChar": 25
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bcab3df_66e9eeb9",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T23:32:26Z",
+      "side": 1,
+      "message": "we are getting a time delta whose t0 is when the PD MCU prepares the packet. The more we wait the less accurate will be the final absolute timestamp.",
+      "parentUuid": "cb0d5feb_d98b7300",
       "range": {
         "startLine": 456,
         "startChar": 22,
@@ -128,6 +224,24 @@
       "writtenOn": "2015-01-23T23:22:37Z",
       "side": 1,
       "message": "Do you also want to explicitly call cros_usb_pd_log_check when resuming?  You may need to cancel the timer in suspend, though.",
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bc7afd5_0566320c",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T23:32:26Z",
+      "side": 1,
+      "message": "ok I will have a look at suspend/resume behavior.",
+      "parentUuid": "ebd6a381_aab72faa",
       "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

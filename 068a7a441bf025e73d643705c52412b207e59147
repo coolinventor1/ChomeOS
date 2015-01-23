@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab64ab9a_cbff2989",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T18:03:40Z",
+      "side": 1,
+      "message": "should be \"PD\" rather than \"Type-C\" here,\nthere is an index bug in the code, I will fix it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 60,
+        "endLine": 24,
+        "endChar": 66
+      },
+      "revId": "068a7a441bf025e73d643705c52412b207e59147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

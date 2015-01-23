@@ -1484,6 +1484,9 @@ static void __vb2_dqbuf(struct vb2_buffer *vb)
 			vb->planes[i].dbuf_mapped = 0;
 		}
 	} else if (q->memory == V4L2_MEMORY_USERPTR) {
+		if (q->ops->buf_cleanup)
+			q->ops->buf_cleanup(vb);
+
 		for (i = 0; i < vb->num_planes; ++i) {
 			if (vb->planes[i].mem_priv)
 				call_memop(q, put_userptr,

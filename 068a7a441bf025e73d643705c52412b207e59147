@@ -22,6 +22,29 @@
       "revId": "068a7a441bf025e73d643705c52412b207e59147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b5e33d1_c632c293",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-01-23T18:14:34Z",
+      "side": 1,
+      "message": "fixed with \"chg_type_names[type_idx]\"\nbut I cannot upload the new version",
+      "range": {
+        "startLine": 412,
+        "startChar": 24,
+        "endLine": 412,
+        "endChar": 26
+      },
+      "revId": "068a7a441bf025e73d643705c52412b207e59147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

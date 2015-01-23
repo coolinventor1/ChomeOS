@@ -499,16 +499,24 @@ static int btmrvl_download_cal_data(struct btmrvl_private *priv,
 	return 0;
 }
 
-static int btmrvl_cal_data_dt(struct btmrvl_private *priv)
+static int btmrvl_check_device_tree(struct btmrvl_private *priv)
 {
 	struct btmrvl_sdio_card *card = priv->btmrvl_dev.card;
 	struct device_node *dt_node;
 	u8 cal_data[BT_CAL_HDR_LEN + BT_CAL_DATA_SIZE];
 	int ret;
+	u32 gpio, gap;
 
 	dt_node = of_find_compatible_node(NULL, NULL, card->of_compat_str);
 	if (!dt_node)
 		return 0;
+
+	ret = of_property_read_u32(dt_node, "gpio", &gpio);
+	if (!ret)
+		ret = of_property_read_u32(dt_node, "gap", &gap);
+
+	if (!ret)
+		priv->btmrvl_dev.gpio_gap = (gap & 0xff) | ((gpio & 0xff) << 8);
 
 	ret = of_property_read_u8_array(dt_node, "cal-data",
 					cal_data + BT_CAL_HDR_LEN,
@@ -532,14 +540,15 @@ static int btmrvl_setup(struct hci_dev *hdev)
 
 	btmrvl_send_module_cfg_cmd(priv, MODULE_BRINGUP_REQ);
 
-	btmrvl_cal_data_dt(priv);
+	priv->btmrvl_dev.gpio_gap = 0xfffe;
+
+	btmrvl_check_device_tree(priv);
 
 	btmrvl_pscan_window_reporting(priv, 0x01);
 
 	priv->btmrvl_dev.psmode = 1;
 	btmrvl_enable_ps(priv);
 
-	priv->btmrvl_dev.gpio_gap = 0xfffe;
 	btmrvl_send_hscfg_cmd(priv);
 
 	return 0;

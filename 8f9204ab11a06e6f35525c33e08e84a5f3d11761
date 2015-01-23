@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bf08f0f_00b8c866",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-01-23T22:51:09Z",
+      "side": 1,
+      "message": "so, if someone calls ectool pdlog, then it will clear recent events, so our kernel log will not have those events right? that could be pretty confusing (especially if developers start using ectool as a shortcut instead of grep\u0027ing the logs). maybe we don\u0027t need the ectool version once this goes in?",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 455,
+        "endChar": 40
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebadc3fd_5292b461",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-01-23T22:51:09Z",
+      "side": 1,
+      "message": "will this continue again after a suspend/resume?",
+      "range": {
+        "startLine": 468,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 32
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

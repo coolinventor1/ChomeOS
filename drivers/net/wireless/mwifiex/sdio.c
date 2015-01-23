@@ -176,6 +176,7 @@ mwifiex_sdio_probe(struct sdio_func *func, const struct sdio_device_id *id)
 		card->mp_tx_agg_buf_size = data->mp_tx_agg_buf_size;
 		card->mp_rx_agg_buf_size = data->mp_rx_agg_buf_size;
 		card->supports_fw_dump = data->supports_fw_dump;
+		card->can_ext_scan = data->can_ext_scan;
 	}
 
 	sdio_claim_host(func);
@@ -2149,6 +2150,7 @@ static int mwifiex_init_sdio(struct mwifiex_adapter *adapter)
 		}
 	}
 
+	adapter->ext_scan = card->can_ext_scan;
 	return 0;
 }
 

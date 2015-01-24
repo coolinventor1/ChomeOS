@@ -140,6 +140,18 @@ int rk808_buck1_2_set_voltage_sel(struct regulator_dev *rdev, unsigned sel)
 	if (ret)
 		return ret;
 
+	if (!IS_ERR(pdata->dvsok_gpio)) {
+		timeout = jiffies + msecs_to_jiffies(1);
+		while (!gpiod_get_value(pdata->dvsok_gpio)) {
+			if (time_after(jiffies, timeout)) {
+				pr_err("%s wait dvsok timeout, before dvs\n",
+				       rdev->desc->name);
+				return -EBUSY;
+			}
+			udelay(1);
+		}
+	}
+
 	gpiod_set_value(gpio, !gpio_level);
 
 	/*

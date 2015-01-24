@@ -2548,7 +2548,7 @@ bool intel_dp_is_reversed(struct intel_dp *intel_dp, uint32_t DP)
 				       DP_TRAINING_PATTERN_1 |
 				       DP_LINK_SCRAMBLING_DISABLE)) {
 		DRM_ERROR("failed to enable link training\n");
-		return true;
+		return false;
 	}
 
 	voltage = 0xff;

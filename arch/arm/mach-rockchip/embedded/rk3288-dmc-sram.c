@@ -410,7 +410,9 @@ static void ddr_move_to_access_state(u32 ch)
 		}
 	}
 	/* de_hw_wakeup :enable auto sr if sr_idle != 0 */
-	__raw_writel(UPCTL_C_ACTIVE_IN(0, ch), p_grf_reg + GRF_SOC_CON0);
+	value = g_dmc_sram.sr_cnt == 0 ? UPCTL_C_ACTIVE_IN(1, ch) :
+		UPCTL_C_ACTIVE_IN(0, ch);
+	__raw_writel(value, p_grf_reg + GRF_SOC_CON0);
 }
 
 static void ddr_move_to_config_state(u32 ch)

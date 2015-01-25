@@ -45,6 +45,47 @@
       "revId": "0ac7d5fff1c2de38ece49ba4dc9dfbbb730e7668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab858b8b_8315e061",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-25T05:25:56Z",
+      "side": 1,
+      "message": "I think \u0027google,veyron-rialto\u0027 is good.  The whole definition of what\u0027s veyron and what\u0027s not is (as always) fuzzy, but given that this will likely be a veyron variant in our build system then I think this makes sense to me.",
+      "parentUuid": "6b8f13ae_e16f8018",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "0ac7d5fff1c2de38ece49ba4dc9dfbbb730e7668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab858b8b_a342e46f",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-25T05:25:56Z",
+      "side": 1,
+      "message": "Do you have spi0 hooked up to anything?",
+      "revId": "0ac7d5fff1c2de38ece49ba4dc9dfbbb730e7668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

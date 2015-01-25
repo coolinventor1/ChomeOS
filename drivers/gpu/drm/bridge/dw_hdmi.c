@@ -191,15 +191,41 @@ static void hdmi_set_clock_regenerator_n(struct dw_hdmi *hdmi,
 
 static void hdmi_regenerate_cts(struct dw_hdmi *hdmi, unsigned int cts)
 {
-	int val = (hdmi->dev_type == RK3288_HDMI) ? 0x10 : 0x00;
-
 	/* Must be set/cleared first */
-	hdmi_modb(hdmi, val, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+	hdmi_modb(hdmi, 0x0, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
 
 	hdmi_writeb(hdmi, cts & 0xff, HDMI_AUD_CTS1);
 	hdmi_writeb(hdmi, (cts >> 8) & 0xff, HDMI_AUD_CTS2);
 	hdmi_writeb(hdmi, ((cts >> 16) & HDMI_AUD_CTS3_AUDCTS19_16_MASK) |
 		    HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+}
+
+static void hdmi_regenerate_n_cts(struct dw_hdmi *hdmi, unsigned int n,
+				  unsigned int cts)
+{
+	if (hdmi->dev_type == RK3288_HDMI) {
+		/* set ncts_atomic_write */
+		hdmi_modb(hdmi, HDMI_AUD_N3_NCTS_ATOMIC_WRITE_SET,
+			  HDMI_AUD_N3_NCTS_ATOMIC_WRITE_MASK, HDMI_AUD_N3);
+		/* set cts manual */
+		hdmi_modb(hdmi, HDMI_AUD_CTS3_CTS_MANUAL,
+			  HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+		/* nshift factor = 0 */
+		hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_N_SHIFT_MASK, HDMI_AUD_CTS3);
+		/* set cts values */
+		hdmi_modb(hdmi, ((cts >> 16) & HDMI_AUD_CTS3_AUDCTS19_16_MASK),
+			  HDMI_AUD_CTS3_AUDCTS19_16_MASK, HDMI_AUD_CTS3);
+		hdmi_writeb(hdmi, (cts >> 8) & 0xff, HDMI_AUD_CTS2);
+		hdmi_writeb(hdmi, cts & 0xff, HDMI_AUD_CTS1);
+		/* set n values */
+		hdmi_modb(hdmi, (n >> 16) & HDMI_AUD_N3_AUDN19_16_MASK,
+			  HDMI_AUD_N3_AUDN19_16_MASK, HDMI_AUD_N3);
+		hdmi_writeb(hdmi, (n >> 8) & 0xff, HDMI_AUD_N2);
+		hdmi_writeb(hdmi, n & 0xff, HDMI_AUD_N1);
+	} else {
+		hdmi_set_clock_regenerator_n(hdmi, n);
+		hdmi_regenerate_cts(hdmi, cts);
+	}
 }
 
 static void hdmi_set_schnl(struct dw_hdmi *hdmi)
@@ -399,8 +425,7 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 		__func__, hdmi->sample_rate, hdmi->ratio,
 		pixel_clk, clk_n, clk_cts);
 
-	hdmi_set_clock_regenerator_n(hdmi, clk_n);
-	hdmi_regenerate_cts(hdmi, clk_cts);
+	hdmi_regenerate_n_cts(hdmi, clk_n, clk_cts);
 	hdmi_set_schnl(hdmi);
 }
 

@@ -63,10 +63,6 @@ enum hdmi_audio_channelnum {
 	AUDIO_CHANNELNUM_8 = 0x0F,
 };
 
-enum hdmi_jack_status {
-	JACK_LINEOUT,
-	JACK_NO_LINEOUT,
-};
 
 struct hdmi_audio_fmt {
 	enum hdmi_audio_inputtype input_type;

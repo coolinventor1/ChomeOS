@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd02b89_4892ff61",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "A value of 0 for this field represents High Impedance.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb69dfa3_39344ff9",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "This lock is not necessary",
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abd02b89_08112746",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "the gpio_disable should be performed last (after the mux register has been set). Else an incorrect function could drive the pin for a moment.",
+      "range": {
+        "startLine": 932,
+        "startChar": 2,
+        "endLine": 932,
+        "endChar": 14
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb69dfa3_b9705fcb",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "high impedance...",
+      "range": {
+        "startLine": 988,
+        "startChar": 6,
+        "endLine": 988,
+        "endChar": 29
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_8c47e77f",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "high impedance...",
+      "range": {
+        "startLine": 1062,
+        "startChar": 7,
+        "endLine": 1062,
+        "endChar": 30
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_6c31db08",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "disabling the gpio here is not the best solution. This will result in one of the functions unexpectedly taking control of the pin. When a pin is neither selected for gpio nor selected for use by a function, it should be left as gpio input as this will avoid potentially driving a pin inappropriately (which could lead to multiple drivers and potential damage to the chip/board)",
+      "range": {
+        "startLine": 1154,
+        "startChar": 1,
+        "endLine": 1154,
+        "endChar": 13
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abd02b89_2814eb35",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "same issue mentioned above. gpio_disable should only be called when setting a new mux function for a pin.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 1,
+        "endLine": 1217,
+        "endChar": 13
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_cc41ef6b",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "the status register is a mask register like the others. The status is cleared by doing a mask write, no lock is required.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 26,
+        "endLine": 1226,
+        "endChar": 37
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_2c37d300",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-25T01:37:56Z",
+      "side": 1,
+      "message": "the status should be ANDed with the enable. The status bits for pins with disabled interrupts (including pins that are output, or not even being used for gpio) can be set inappropriately by the hardware.",
+      "range": {
+        "startLine": 1303,
+        "startChar": 49,
+        "endLine": 1303,
+        "endChar": 51
+      },
+      "revId": "9f49a497159d0ca34a72126a083d17a09734e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

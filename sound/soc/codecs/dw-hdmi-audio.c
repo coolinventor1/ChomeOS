@@ -38,10 +38,9 @@ struct snd_dw_hdmi {
 	struct device *dev;
 	struct dw_hdmi_audio_data data;
 
+	u8 jack_status;
 	struct snd_soc_jack *jack;
 	struct delayed_work jack_work;
-	enum hdmi_jack_status jack_status;
-	enum hdmi_jack_status connect_status;
 };
 
 /**
@@ -60,7 +59,7 @@ int dw_hdmi_jack_detect(struct snd_soc_codec *codec_dai,
 	struct snd_dw_hdmi *hdmi = snd_soc_codec_get_drvdata(codec_dai);
 
 	hdmi->jack = jack;
-	hdmi->jack_status = JACK_NO_LINEOUT;
+	hdmi->jack_status = 0;
 
 	snd_soc_jack_report(hdmi->jack, 0, SND_JACK_LINEOUT);
 
@@ -75,16 +74,17 @@ static void dw_hdmi_jack_work(struct work_struct *work)
 {
 	struct snd_dw_hdmi *hdmi = container_of(work, struct snd_dw_hdmi,
 						jack_work.work);
-	u8 status;
+	u8 jack_status, status;
 
 	status = hdmi->data.read(hdmi->data.dw, HDMI_PHY_STAT0) & HDMI_PHY_HPD;
-	if (status != hdmi->connect_status) {
-		hdmi->jack_status = status ? SND_JACK_LINEOUT : 0;
-		snd_soc_jack_report(hdmi->jack, hdmi->jack_status,
+	jack_status = status ? SND_JACK_LINEOUT : 0;
+	if (jack_status != hdmi->jack_status) {
+		snd_soc_jack_report(hdmi->jack, jack_status,
 				    SND_JACK_LINEOUT);
+		hdmi->jack_status = jack_status;
+
 		dev_dbg(hdmi->dev, "jack report [%d]\n", hdmi->jack_status);
 	}
-	hdmi->connect_status = status;
 }
 
 static irqreturn_t snd_dw_hdmi_irq(int irq, void *dev_id)

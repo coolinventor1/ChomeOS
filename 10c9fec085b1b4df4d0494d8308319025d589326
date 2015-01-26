@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd02b89_6e8a6b44",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-26T19:03:42Z",
+      "side": 1,
+      "message": "Set the direction to input also?",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 18
+      },
+      "revId": "10c9fec085b1b4df4d0494d8308319025d589326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -55,6 +55,7 @@ struct pistachio_clk_pll {
 	void __iomem *base;
 	struct pistachio_pll_rate_table *rates;
 	unsigned int nr_rates;
+	unsigned int flags;
 };
 
 static inline u32 pll_readl(struct pistachio_clk_pll *pll, u32 reg)
@@ -123,6 +124,9 @@ static void pll_gf40lp_frac_disable(struct clk_hw *hw)
 {
 	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
 	u32 val;
+
+	if (pll->flags & CLK_PLL_ALWAYS_ON)
+		return;
 
 	val = pll_readl(pll, PLL_CTRL3);
 	val |= PLL_FRAC_CTRL3_PD;
@@ -224,6 +228,9 @@ static void pll_gf40lp_laint_disable(struct clk_hw *hw)
 	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
 	u32 val;
 
+	if (pll->flags & CLK_PLL_ALWAYS_ON)
+		return;
+
 	val = pll_readl(pll, PLL_CTRL1);
 	val |= PLL_INT_CTRL1_PD;
 	pll_writel(pll, val, PLL_CTRL1);
@@ -296,7 +303,7 @@ static struct clk *pll_register(const char *name, const char *parent_name,
 				unsigned long flags, void __iomem *base,
 				enum pistachio_pll_type type,
 				struct pistachio_pll_rate_table *rates,
-				unsigned int nr_rates)
+				unsigned int nr_rates, unsigned int pll_flags)
 {
 	struct pistachio_clk_pll *pll;
 	struct clk_init_data init;
@@ -334,6 +341,7 @@ static struct clk *pll_register(const char *name, const char *parent_name,
 	pll->base = base;
 	pll->rates = rates;
 	pll->nr_rates = nr_rates;
+	pll->flags = pll_flags;
 
 	clk = clk_register(NULL, &pll->hw);
 	if (IS_ERR(clk))
@@ -353,7 +361,7 @@ void pistachio_clk_register_pll(struct pistachio_clk_provider *p,
 		clk = pll_register(pll[i].name, pll[i].parent,
 				   0, p->base + pll[i].reg_base,
 				   pll[i].type, pll[i].rates,
-				   pll[i].nr_rates);
+				   pll[i].nr_rates, pll[i].pll_flags);
 		p->clk_data.clks[pll[i].id] = clk;
 	}
 }

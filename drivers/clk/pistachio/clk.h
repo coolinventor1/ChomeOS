@@ -96,36 +96,41 @@ enum pistachio_pll_type {
 	PLL_GF40LP_FRAC,
 };
 
+#define CLK_PLL_ALWAYS_ON	BIT(0)
+
 struct pistachio_pll {
 	unsigned int id;
 	unsigned long reg_base;
 	enum pistachio_pll_type type;
 	struct pistachio_pll_rate_table *rates;
 	unsigned int nr_rates;
+	unsigned int pll_flags;
 	const char *name;
 	const char *parent;
 };
 
-#define PLL(_id, _name, _pname, _type, _reg, _rates)		\
-	{							\
-		.id		= _id,				\
-		.reg_base	= _reg,				\
-		.type		= _type,			\
-		.rates		= _rates,			\
-		.nr_rates	= ARRAY_SIZE(_rates),		\
-		.name		= _name,			\
-		.parent		= _pname,			\
+#define PLL(_id, _name, _pname, _type, _reg, _rates, _pll_flags)	\
+	{								\
+		.id		= _id,					\
+		.reg_base	= _reg,					\
+		.type		= _type,				\
+		.rates		= _rates,				\
+		.nr_rates	= ARRAY_SIZE(_rates),			\
+		.pll_flags	= _pll_flags,				\
+		.name		= _name,				\
+		.parent		= _pname,				\
 	}
 
-#define PLL_FIXED(_id, _name, _pname, _type, _reg)		\
-	{							\
-		.id		= _id,				\
-		.reg_base	= _reg,				\
-		.type		= _type,			\
-		.rates		= NULL,				\
-		.nr_rates	= 0,				\
-		.name		= _name,			\
-		.parent		= _pname,			\
+#define PLL_FIXED(_id, _name, _pname, _type, _reg, _pll_flags)		\
+	{								\
+		.id		= _id,					\
+		.reg_base	= _reg,					\
+		.type		= _type,				\
+		.rates		= NULL,					\
+		.nr_rates	= 0,					\
+		.pll_flags	= _pll_flags,				\
+		.name		= _name,				\
+		.parent		= _pname,				\
 	}
 
 struct pistachio_clk_provider {

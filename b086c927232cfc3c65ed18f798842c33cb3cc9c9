@@ -22,6 +22,30 @@
       "revId": "b086c927232cfc3c65ed18f798842c33cb3cc9c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbdb9fab_cca27f0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-01-26T10:37:30Z",
+      "side": 1,
+      "message": "Actually, rk3288 is not support INTERLACE refresh mode, we had send mail long before to inform that.",
+      "parentUuid": "6b8f13ae_1254bc16",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "b086c927232cfc3c65ed18f798842c33cb3cc9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

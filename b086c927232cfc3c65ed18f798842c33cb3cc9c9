@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b8f13ae_1254bc16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-26T09:03:45Z",
+      "side": 1,
+      "message": "The RK3288 TRM very clearly states that the VOP supports interlace modes.\n\nSo, either RK3200 is a different chip, in which case we need to special case just that chip, or there is something else wrong that needs fixing (the vop interlace mode implementation?).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "b086c927232cfc3c65ed18f798842c33cb3cc9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

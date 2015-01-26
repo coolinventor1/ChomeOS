@@ -16,6 +16,24 @@
       "revId": "93c4948a39c43d299a0d854743cc9a1fd2932644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b44d739_6e87ef3a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-01-26T19:51:12Z",
+      "side": 1,
+      "message": "I kind of agree that if-else if-...-else would\u0027ve been easier to read. But I\u0027m just following the existing style in this function.",
+      "parentUuid": "8b58c71b_f2cca69a",
+      "revId": "93c4948a39c43d299a0d854743cc9a1fd2932644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

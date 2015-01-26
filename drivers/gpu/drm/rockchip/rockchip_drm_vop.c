@@ -104,6 +104,7 @@ struct vop {
 
 	struct notifier_block dmc_nb;
 	struct completion dmc_completion;
+	struct completion dsp_hold_completion;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -426,6 +427,34 @@ static void vop_line_flag_irq_disable(struct vop *vop)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
 
+static void vop_dsp_hold_valid_irq_enable(struct vop *vop)
+{
+	unsigned long flags;
+
+	BUG_ON(!vop->is_enabled);
+
+	spin_lock_irqsave(&vop->irq_lock, flags);
+
+	vop_mask_write(vop, INTR_CTRL0, DSP_HOLD_VALID_INTR_MASK,
+		       DSP_HOLD_VALID_INTR_EN(1));
+
+	spin_unlock_irqrestore(&vop->irq_lock, flags);
+}
+
+static void vop_dsp_hold_valid_irq_disable(struct vop *vop)
+{
+	unsigned long flags;
+
+	BUG_ON(!vop->is_enabled);
+
+	spin_lock_irqsave(&vop->irq_lock, flags);
+
+	vop_mask_write(vop, INTR_CTRL0, DSP_HOLD_VALID_INTR_MASK,
+		       DSP_HOLD_VALID_INTR_EN(0));
+
+	spin_unlock_irqrestore(&vop->irq_lock, flags);
+}
+
 static void vop_enable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -468,17 +497,16 @@ static void vop_enable(struct drm_crtc *crtc)
 	 * At here, vop clock & iommu is enable, R/W vop regs would be safe.
 	 */
 	vop->is_enabled = true;
+	enable_irq(vop->irq);
+
+	drm_vblank_on(vop->drm_dev, vop->pipe);
+	rockchip_dmc_get(&vop->dmc_nb);
 
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 0);
 
 	spin_unlock(&vop->reg_lock);
-
-	enable_irq(vop->irq);
-
-	drm_vblank_on(vop->drm_dev, vop->pipe);
-	rockchip_dmc_get(&vop->dmc_nb);
 
 	return;
 
@@ -506,20 +534,31 @@ static void vop_disable(struct drm_crtc *crtc)
 		complete(&vop_win->completion);
 	}
 
-	rockchip_dmc_put(&vop->dmc_nb);
-	drm_vblank_off(crtc->dev, vop->pipe);
-
-	disable_irq(vop->irq);
-
 	/*
-	 * TODO: Since standby doesn't take effect until the next vblank,
-	 * when we turn off dclk below, the vop is probably still active.
+	 * Vop standby will take effect until end of current frame,
+	 * if dsp hold valid irq happen, it means standby complete.
+	 *
+	 * we must wait standby complete when we want to disable aclk,
+	 * if not, memory bus maybe dead.
 	 */
+	reinit_completion(&vop->dsp_hold_completion);
+	vop_dsp_hold_valid_irq_enable(vop);
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 1);
 
 	spin_unlock(&vop->reg_lock);
+
+	if (!wait_for_completion_timeout(&vop->dsp_hold_completion,
+					 msecs_to_jiffies(50)))
+		DRM_ERROR("vop wait for dsp hold completion timed out\n");
+
+	vop_dsp_hold_valid_irq_disable(vop);
+
+	rockchip_dmc_put(&vop->dmc_nb);
+	drm_vblank_off(crtc->dev, vop->pipe);
+
+	disable_irq(vop->irq);
 
 	if (!completion_done(&vop->dmc_completion)) {
 		/*
@@ -529,15 +568,11 @@ static void vop_disable(struct drm_crtc *crtc)
 		complete(&vop->dmc_completion);
 		vop_line_flag_irq_disable(vop);
 	}
-
 	vop->is_enabled = false;
-	/*
-	 * disable dclk to stop frame scan, so we can safely detach iommu,
-	 */
-	clk_disable(vop->dclk);
 
 	rockchip_drm_dma_detach_device(vop->drm_dev, vop->dev);
 
+	clk_disable(vop->dclk);
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
 }
@@ -1300,6 +1335,13 @@ static irqreturn_t vop_isr(int irq, void *data)
 		ret = IRQ_HANDLED;
 	}
 
+	if (active_irqs & DSP_HOLD_VALID_INTR) {
+		if (!completion_done(&vop->dsp_hold_completion))
+			complete(&vop->dsp_hold_completion);
+		active_irqs &= ~DSP_HOLD_VALID_INTR;
+		ret = IRQ_HANDLED;
+	}
+
 	if (active_irqs & FS_INTR) {
 		drm_handle_vblank(vop->drm_dev, vop->pipe);
 		active_irqs &= ~FS_INTR;
@@ -1394,6 +1436,7 @@ static int vop_create_crtc(struct vop *vop)
 
 	vop->dmc_nb.notifier_call = dmc_notify;
 	init_completion(&vop->dmc_completion);
+	init_completion(&vop->dsp_hold_completion);
 
 	crtc->port = port;
 	vop->pipe = crtc->index;

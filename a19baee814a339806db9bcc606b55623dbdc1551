@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f82338_c076a06e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "s/anddo/and do/",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_f2a2e009",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "Technically included by of_gpio, but I guess you could include it here too...",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_d29de4cc",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "Really wanted to make sure this file was included, huh?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_12a84ce7",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "This is really specified in the atmel specs?  If this is just to make sure that the regulator is fully powered up, that should be handled by the regulator core (it\u0027s not supposed to return until the regulator is totally powered up and voltage is stable).",
+      "range": {
+        "startLine": 274,
+        "startChar": 8,
+        "endLine": 274,
+        "endChar": 31
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_005488ba",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3556,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "I would have left the GPIO in reset myself, but either way.\n\n...but if you\u0027re going to be so careful, shouldn\u0027t you turn off vdd if avdd fails to come up?",
+      "range": {
+        "startLine": 3556,
+        "startChar": 2,
+        "endLine": 3556,
+        "endChar": 26
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1705dffd_3fee8342",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "nope",
+      "range": {
+        "startLine": 3646,
+        "startChar": 1,
+        "endLine": 3646,
+        "endChar": 13
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_92935cc3",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3684,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "Since this is new code, it would sure be nice to use gpiod...\n\nA really nice thing about that is it can handle active low / active high automatically for you...",
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_32a54810",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "So I guess if we\u0027re using regulators like this then we can\u0027t (yet) support autodetecting between atmel and some other touchpad.  I guess that\u0027s OK for now.  I know you were planning on doing better eventually.  Is that for upstream, or for our kernel.  If for our kernel, is there a bug?",
+      "range": {
+        "startLine": 3710,
+        "startChar": 8,
+        "endLine": 3710,
+        "endChar": 9
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1705dffd_3f20c312",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "s/thius/thus/",
+      "range": {
+        "startLine": 3714,
+        "startChar": 41,
+        "endLine": 3714,
+        "endChar": 46
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_32dc689c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "s/reste/reset/",
+      "range": {
+        "startLine": 3714,
+        "startChar": 25,
+        "endLine": 3714,
+        "endChar": 30
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_405a90ec",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T20:03:53Z",
+      "side": 1,
+      "message": "nope",
+      "range": {
+        "startLine": 3790,
+        "startChar": 1,
+        "endLine": 3790,
+        "endChar": 13
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

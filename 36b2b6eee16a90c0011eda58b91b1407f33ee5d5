@@ -63,6 +63,24 @@
       "revId": "36b2b6eee16a90c0011eda58b91b1407f33ee5d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_b27cb8de",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-27T12:50:42Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll remove the other CS pins for now.",
+      "parentUuid": "cb69dfa3_62e9acb9",
+      "revId": "36b2b6eee16a90c0011eda58b91b1407f33ee5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

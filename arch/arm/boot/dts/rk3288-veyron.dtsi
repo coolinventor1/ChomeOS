@@ -301,6 +301,10 @@
 	rockchip,trp = <10>;
 };
 
+&cpuidle {
+	status = "okay";
+};
+
 &efuse {
 	status = "okay";
 };

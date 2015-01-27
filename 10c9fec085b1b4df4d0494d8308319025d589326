@@ -70,6 +70,30 @@
       "revId": "10c9fec085b1b4df4d0494d8308319025d589326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab5bf1_32df2894",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-27T12:21:08Z",
+      "side": 1,
+      "message": "\u003e When an output gpio has been freed, it should stop driving output.\n\ngpiolib does not specify any particular behavior with respect to direction or drive on gpio_free().  I\u0027ve only seen one other driver do this and it was for a different (wrong) reason.",
+      "parentUuid": "cb69dfa3_e2869cfa",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 18
+      },
+      "revId": "10c9fec085b1b4df4d0494d8308319025d589326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

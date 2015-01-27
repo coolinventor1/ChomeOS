@@ -49,6 +49,7 @@ void rk3288_ddr_resume(void);
 #define RK3288_CRU_SEL1_CON (0x64)
 #define RK3288_CRU_SEL10_CON (0x88)
 #define RK3288_CRU_SEL33_CON (0xe4)
+#define RK3288_CRU_SEL36_CON (0xf0)
 #define RK3288_CRU_SEL37_CON (0xf4)
 
 /* PMU_WAKEUP_CFG1 bits */

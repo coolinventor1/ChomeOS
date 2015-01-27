@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b732f24_f904ffb7",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-01-27T18:47:54Z",
+      "side": 1,
+      "message": "Device should be in bootloader mode here, we could skip this check. Or if you think there is possibility the device is back into APP mode right after the update? then we could print a message here for debugging?",
+      "range": {
+        "startLine": 2741,
+        "startChar": 23,
+        "endLine": 2741,
+        "endChar": 27
+      },
+      "revId": "000fb3e490440f7c20ca72dfbd43f1ff0a1225a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

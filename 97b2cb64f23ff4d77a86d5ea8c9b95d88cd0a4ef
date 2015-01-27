@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f82338_00024836",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Can you please make sure that this passes checkpatch.pl before you have me review it?",
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_32fb884b",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Indentation?",
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_12fe8c3a",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Who calls this?",
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_203b04fc",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "I guess you\u0027re just expecting there to be a separate \"LPM\" device sitting in the device tree to instantiate this?",
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_f218201d",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Should be using gpiod.",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_a00f1454",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Use devm_ style allocation.  Won\u0027t need a remove function.",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_d2132400",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Need something in Documentation/devicetree",
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1705dffd_bf2973ae",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "This is the old way of doing suspend/resume.  \n\nSee people who use SIMPLE_DEV_PM_OPS as a better example.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_b20e98d9",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": ".owner \u003d THIS_MODULE is not used anymoreas far as I can tell.",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_92099cd6",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Isn\u0027t this all just:\n\n module_platform_driver(brcm_bluetooth_platform_driver)",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 33
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_60410c5c",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T17:54:30Z",
+      "side": 1,
+      "message": "Use MODULE_VERSION?",
+      "range": {
+        "startLine": 182,
+        "startChar": 62,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "97b2cb64f23ff4d77a86d5ea8c9b95d88cd0a4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

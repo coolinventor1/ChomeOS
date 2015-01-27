@@ -16,6 +16,24 @@
       "revId": "11a9167082fc3c7cd9fb4b51191fdb04e62f8d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "770ffb24_40aba421",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3848,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-01-27T23:15:40Z",
+      "side": 1,
+      "message": "It is a workaround for hovering detection described in the bug. To play safe, I just want to do this enforcement for mxt337t only.",
+      "parentUuid": "770ffb24_c070d443",
+      "revId": "11a9167082fc3c7cd9fb4b51191fdb04e62f8d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

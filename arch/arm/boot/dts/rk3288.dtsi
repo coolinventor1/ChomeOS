@@ -569,7 +569,7 @@
 	};
 
 	cru: clock-controller@ff760000 {
-		compatible = "rockchip,rk3288-cru";
+		compatible = "rockchip,rk3288-cru", "syscon";
 		reg = <0xff760000 0x1000>;
 		rockchip,grf = <&grf>;
 		#clock-cells = <1>;
@@ -793,6 +793,11 @@
 	noc: syscon@ffac0000 {
 		compatible = "rockchip,rk3288-noc", "syscon";
 		reg = <0xffac0000 0x2000>;
+	};
+
+	cpuidle: cpuidle {
+		compatible = "rockchip,rk3288-cpuidle";
+		rockchip,cru = <&cru>;
 	};
 
 	efuse: efuse@ffb40000 {

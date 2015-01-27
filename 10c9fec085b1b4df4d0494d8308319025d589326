@@ -46,6 +46,30 @@
       "revId": "10c9fec085b1b4df4d0494d8308319025d589326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb69dfa3_e2869cfa",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-27T12:02:22Z",
+      "side": 1,
+      "message": "When an output gpio has been freed, it should stop driving output. This requires changing the direction to input.",
+      "parentUuid": "abd02b89_ee7f7b46",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 18
+      },
+      "revId": "10c9fec085b1b4df4d0494d8308319025d589326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

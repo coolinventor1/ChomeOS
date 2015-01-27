@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1705dffd_5f04af8c",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-27T19:43:30Z",
+      "side": 0,
+      "message": "This change doesn\u0027t do what you think it does.\n\n...you either need suspend-mem-disabled or you need to explicitly program a microvolts.  Right now you\u0027re undervolting in suspend.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "997478ffda750ea48bf9513a357e454dc901f2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

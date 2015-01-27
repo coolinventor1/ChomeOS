@@ -757,8 +757,10 @@ static int pm_genpd_runtime_suspend(struct device *dev)
 	if (genpd->power_off_delay)
 		queue_delayed_work(pm_wq, &genpd->power_off_delayed_work,
 			msecs_to_jiffies(genpd->power_off_delay));
+#if 0
 	else
 		__pm_genpd_poweroff(genpd);
+#endif
 
 	return 0;
 }

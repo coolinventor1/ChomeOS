@@ -46,6 +46,23 @@
       "revId": "36b2b6eee16a90c0011eda58b91b1407f33ee5d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb69dfa3_62e9acb9",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-01-27T11:59:17Z",
+      "side": 1,
+      "message": "Given you are only adding the NOR on CS0, might be better to just put the cs0 muxing?\n\nAlso, I *think* CS1 should be \u0026spim1_cs1_alt_pin, the BuB DIP switches are configured like this by default (i.e. using MFIO58).",
+      "revId": "36b2b6eee16a90c0011eda58b91b1407f33ee5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

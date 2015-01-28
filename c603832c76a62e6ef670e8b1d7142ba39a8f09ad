@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "77b9bba9_aa826f11",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T22:41:08Z",
+      "side": 1,
+      "message": "If there\u0027s a reason you can\u0027t use clk_get_rate() or clk_set_rate() then we can talk about it.  ...but please try to find a way to use proper APIs first.",
+      "parentUuid": "17a15f5e_9c434530",
+      "range": {
+        "startLine": 572,
+        "startChar": 39,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "c603832c76a62e6ef670e8b1d7142ba39a8f09ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1705dffd_ffda5b70",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 1

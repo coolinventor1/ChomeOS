@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "d7ba679b_2a143fec",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "I lifted this off from Nick\u0027s change, but after reading the docs they all state that avdd should be at nominal voltage either at time we release reset line or maybe even several ms later (depending on the part), so I gonna drop this delay.",
+      "parentUuid": "2b47db3f_12a84ce7",
+      "range": {
+        "startLine": 274,
+        "startChar": 8,
+        "endLine": 274,
+        "endChar": 31
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f82338_005488ba",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -105,6 +129,30 @@
       "writtenOn": "2015-01-27T20:03:53Z",
       "side": 1,
       "message": "I would have left the GPIO in reset myself, but either way.\n\n...but if you\u0027re going to be so careful, shouldn\u0027t you turn off vdd if avdd fails to come up?",
+      "range": {
+        "startLine": 3556,
+        "startChar": 2,
+        "endLine": 3556,
+        "endChar": 26
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3794a3fe_83b6820a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3556,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "Didn\u0027t I do that on the line above?",
+      "parentUuid": "37f82338_005488ba",
       "range": {
         "startLine": 3556,
         "startChar": 2,
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "57c59722_71e232df",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "Yeah... I \"fixed\" it but it\u0027s like putting lipstick on a pig - if we fail in asycn portion we are basically hosed.",
+      "parentUuid": "1705dffd_3fee8342",
+      "range": {
+        "startLine": 3646,
+        "startChar": 1,
+        "endLine": 3646,
+        "endChar": 13
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_92935cc3",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -157,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "3794a3fe_430e3aae",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3684,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_92935cc3",
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_32a54810",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -168,6 +258,30 @@
       "writtenOn": "2015-01-27T20:03:53Z",
       "side": 1,
       "message": "So I guess if we\u0027re using regulators like this then we can\u0027t (yet) support autodetecting between atmel and some other touchpad.  I guess that\u0027s OK for now.  I know you were planning on doing better eventually.  Is that for upstream, or for our kernel.  If for our kernel, is there a bug?",
+      "range": {
+        "startLine": 3710,
+        "startChar": 8,
+        "endLine": 3710,
+        "endChar": 9
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7ba679b_aa4a6f12",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "For our kernel - I have another change that converts to proper async support and when I reconcile I will move the check into proper place.",
+      "parentUuid": "2b47db3f_32a54810",
       "range": {
         "startLine": 3710,
         "startChar": 8,
@@ -226,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "d7ba679b_4ab733b9",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_32dc689c",
+      "range": {
+        "startLine": 3714,
+        "startChar": 25,
+        "endLine": 3714,
+        "endChar": 30
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f82338_405a90ec",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -237,6 +375,30 @@
       "writtenOn": "2015-01-27T20:03:53Z",
       "side": 1,
       "message": "nope",
+      "range": {
+        "startLine": 3790,
+        "startChar": 1,
+        "endLine": 3790,
+        "endChar": 13
+      },
+      "revId": "a19baee814a339806db9bcc606b55623dbdc1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7ba679b_0ac13b03",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f82338_405a90ec",
       "range": {
         "startLine": 3790,
         "startChar": 1,

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17a15f5e_bc408123",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-01-28T03:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f82338_e0d75c46",
+      "range": {
+        "startLine": 305,
+        "startChar": 11,
+        "endLine": 305,
+        "endChar": 15
+      },
+      "revId": "c603832c76a62e6ef670e8b1d7142ba39a8f09ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f82338_00db6876",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "17a15f5e_9c434530",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-01-28T03:37:06Z",
+      "side": 1,
+      "message": "yes, i think so, should i use clk_get_rate/clk_set_rate?",
+      "parentUuid": "37f82338_00db6876",
+      "range": {
+        "startLine": 572,
+        "startChar": 39,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "c603832c76a62e6ef670e8b1d7142ba39a8f09ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1705dffd_ffda5b70",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-01-27T17:23:24Z",
       "side": 1,
       "message": "I don\u0027t think there\u0027s a good reason to make it disabled by default.  Won\u0027t all rk3288 boards want this?",
+      "range": {
+        "startLine": 801,
+        "startChar": 12,
+        "endLine": 801,
+        "endChar": 20
+      },
+      "revId": "c603832c76a62e6ef670e8b1d7142ba39a8f09ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3794a3fe_7d4f577b",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-01-28T03:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1705dffd_ffda5b70",
       "range": {
         "startLine": 801,
         "startChar": 12,

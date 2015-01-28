@@ -324,6 +324,21 @@ struct usb_composite_driver {
 
 extern int usb_composite_probe(struct usb_composite_driver *driver);
 extern void usb_composite_unregister(struct usb_composite_driver *driver);
+
+/**
+ * 391  * module_usb_composite_driver() - Helper macro for registering a USB gadget
+ * 392  * composite driver
+ * 393  * @__usb_composite_driver: usb_composite_driver struct
+ * 394  *
+ * 395  * Helper macro for USB gadget composite drivers which do not do anything
+ * 396  * special in module init/exit. This eliminates a lot of boilerplate. Each
+ * 397  * module may only use this macro once, and calling it replaces module_init()
+ * 398  * and module_exit()
+ * 399  */
+#define module_usb_composite_driver(__usb_composite_driver) \
+       module_driver(__usb_composite_driver, usb_composite_probe, \
+                      usb_composite_unregister)
+
 extern void usb_composite_setup_continue(struct usb_composite_dev *cdev);
 extern int composite_dev_prepare(struct usb_composite_driver *composite,
 		struct usb_composite_dev *cdev);

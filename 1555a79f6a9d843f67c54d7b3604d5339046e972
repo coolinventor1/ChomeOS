@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ba679b_0ae7fbed",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:43:17Z",
+      "side": 1,
+      "message": "Nit: seems like an extra tab here.",
+      "revId": "1555a79f6a9d843f67c54d7b3604d5339046e972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

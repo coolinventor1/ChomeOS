@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f79dab26_bb296785",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "If one branch of an if-else chain requires braces, then all branches should have braces.",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f79dab26_1b309be4",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "Some of these printks seem unnecessary.",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578037c4_16bb9cf4",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "Needs a binding document.",
+      "range": {
+        "startLine": 188,
+        "startChar": 18,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97662f11_1830a5e4",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 23
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97662f11_783be1cc",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "No need for __exit_p",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 200,
+        "endChar": 41
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97662f11_d849cd53",
+        "filename": "drivers/mfd/cros_ec_otg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "module_platform_driver()",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 30
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97662f11_58361de6",
+        "filename": "include/linux/mfd/cros_ec_otg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "Does this really need to be a public header?  Couldn\u0027t all these definitions live in the OTG driver?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97662f11_b8297985",
+        "filename": "include/linux/mfd/cros_ec_otg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-28T10:44:56Z",
+      "side": 1,
+      "message": "I don\u0027t see this struct used anywhere.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "c29139f808864c962b7b37830baa51cf99f1de8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

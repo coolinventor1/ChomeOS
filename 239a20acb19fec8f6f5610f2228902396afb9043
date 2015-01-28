@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77b9bba9_a7738a7c",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T20:59:19Z",
+      "side": 1,
+      "message": "Remove.  This was needed in pinky which used a fixed (GPIO-enable based) regulator.",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "239a20acb19fec8f6f5610f2228902396afb9043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7cbeb3a_0bab7d22",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T20:59:19Z",
+      "side": 1,
+      "message": "See, it\u0027s here.",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "239a20acb19fec8f6f5610f2228902396afb9043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37c2e31e_6da6d55b",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T20:59:19Z",
+      "side": 1,
+      "message": "This isn\u0027t there.  I think I confused you by pointing you at the changes that enabled things on pinky.  :(  Remove this one.    GPIO7_B6 appears to be LCD_EN on this board.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 4
+      },
+      "revId": "239a20acb19fec8f6f5610f2228902396afb9043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

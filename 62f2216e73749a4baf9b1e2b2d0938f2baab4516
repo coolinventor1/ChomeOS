@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "57c59722_3124aade",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1705dffd_9f1917f4",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "62f2216e73749a4baf9b1e2b2d0938f2baab4516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_b2ef7842",
         "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-01-27T19:43:30Z",
       "side": 1,
       "message": "Want a pinctrl for this.  Like I had in \u003chttps://chromium-review.googlesource.com/#/c/233495/4/arch/arm/boot/dts/rk3288-veyron.dtsi\u003e",
+      "range": {
+        "startLine": 89,
+        "startChar": 21,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "62f2216e73749a4baf9b1e2b2d0938f2baab4516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57c59722_5115b66a",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_b2ef7842",
       "range": {
         "startLine": 89,
         "startChar": 21,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97db8f05_f6885837",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_72bd1032",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "62f2216e73749a4baf9b1e2b2d0938f2baab4516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f82338_4083b0e4",
         "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-01-27T19:43:30Z",
       "side": 1,
       "message": "This too?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "62f2216e73749a4baf9b1e2b2d0938f2baab4516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57c59722_d108c650",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f82338_4083b0e4",
       "range": {
         "startLine": 121,
         "startChar": 3,

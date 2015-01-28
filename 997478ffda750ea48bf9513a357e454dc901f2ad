@@ -22,6 +22,30 @@
       "revId": "997478ffda750ea48bf9513a357e454dc901f2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97db8f05_b682d011",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-28T18:01:47Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1705dffd_5f04af8c",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "997478ffda750ea48bf9513a357e454dc901f2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

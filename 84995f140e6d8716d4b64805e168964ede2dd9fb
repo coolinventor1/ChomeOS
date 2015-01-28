@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c2e31e_b00f3654",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T23:53:08Z",
+      "side": 1,
+      "message": "Put it down here with the other things that don\u0027t have addresses.",
+      "revId": "84995f140e6d8716d4b64805e168964ede2dd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

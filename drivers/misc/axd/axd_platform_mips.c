@@ -13,6 +13,7 @@
  * This file implements running AXD as a single VPE along side linux on the same
  * core.
  */
+#include <linux/cpu.h>
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/irqchip/mips-gic.h>
@@ -37,6 +38,15 @@ void axd_platform_init(struct axd_dev *axd)
 
 	axd_irq = axd->axd_irq;
 	axd_vpe = axd->vpe;
+
+#ifdef CONFIG_HOTPLUG_CPU
+	/*
+	 * offline the cpu before we do anything
+	 * it's best effort here since the cpu could already be offline, hence
+	 * we ignore the return value.
+	 */
+	cpu_down(axd_vpe);
+#endif
 
 	/*
 	 * make sure nothing else on this vpe or another vpe can try to modify

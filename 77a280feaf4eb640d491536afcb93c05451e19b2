@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97662f11_5b2cd742",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2015-01-29T13:23:43Z",
+      "side": 1,
+      "message": "unrelated: I guess we need to update console\u003dttyS0 to ttyS1 later?",
+      "revId": "77a280feaf4eb640d491536afcb93c05451e19b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

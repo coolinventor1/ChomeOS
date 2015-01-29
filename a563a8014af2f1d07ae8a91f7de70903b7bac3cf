@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f79dab26_7e318d99",
+        "filename": "arch/arm/boot/dts/tegra124-nyan-kitty.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-29T10:43:18Z",
+      "side": 1,
+      "message": "Instead of putting an empty gpio property here, you should instead move the gpio property out of the nyan.dtsi and into the big/blaze dts files.",
+      "range": {
+        "startLine": 122,
+        "startChar": 24,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "a563a8014af2f1d07ae8a91f7de70903b7bac3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

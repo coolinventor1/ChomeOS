@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37690307_1e58b1ca",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-29T20:24:02Z",
+      "side": 1,
+      "message": "I wonder if a more proper fix here is to change of_i2c_register_devices() to use i2c_new_probed_device() if more than one address was specified in \"reg\"?\n\n...oh, but it won\u0027t probe then, huh?  ...since the regulator isn\u0027t turned on.  Ick.  This gets into the same problem upstream is trying to solve for MMC, but this is for i2c.",
+      "range": {
+        "startLine": 3644,
+        "startChar": 4,
+        "endLine": 3649,
+        "endChar": 12
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7f76b97_f112407d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-29T20:24:02Z",
+      "side": 1,
+      "message": "I _think_ you still want the old code put right here (now that you know the address):\n\n snprintf(data-\u003ephys, sizeof(data-\u003ephys), \"i2c-%u-%04x/input0\",\n          client-\u003eadapter-\u003enr, client-\u003eaddr);\n\n...unless that code was somehow not needed anymore?",
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9720efdf_0bb6c10b",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3759,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-29T20:24:02Z",
+      "side": 1,
+      "message": "Power off regulators?",
+      "range": {
+        "startLine": 3759,
+        "startChar": 2,
+        "endLine": 3759,
+        "endChar": 15
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7f76b97_f1fb60cd",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-29T20:24:02Z",
+      "side": 1,
+      "message": "This belongs _above_ err_power_off",
+      "range": {
+        "startLine": 3775,
+        "startChar": 0,
+        "endLine": 3776,
+        "endChar": 22
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9720efdf_6b193d76",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-29T20:24:02Z",
+      "side": 1,
+      "message": "Hrm, we probably should have disabled the regulators here in the last patch, huh?",
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

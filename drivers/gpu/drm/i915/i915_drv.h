@@ -1556,6 +1556,7 @@ typedef struct drm_i915_private {
 	struct drm_property *broadcast_rgb_property;
 	struct drm_property *force_audio_property;
 	struct drm_property *psr_property;
+	struct drm_property *dbc_property;
 
 	uint32_t hw_context_size;
 	struct list_head context_list;
@@ -1612,6 +1613,11 @@ enum hdmi_force_audio {
 enum psr_state {
 	EDP_PSR_ON,
 	EDP_PSR_OFF
+};
+
+enum dbc_state {
+	EDP_DBC_ON,
+	EDP_DBC_OFF
 };
 
 #define I915_GTT_OFFSET_NONE ((u32)-1)
@@ -1961,6 +1967,7 @@ extern int i915_enable_fbc __read_mostly;
 extern bool i915_enable_hangcheck __read_mostly;
 extern int i915_enable_ppgtt __read_mostly;
 extern int i915_enable_psr __read_mostly;
+extern int i915_enable_dbc __read_mostly;
 extern unsigned int i915_preliminary_hw_support __read_mostly;
 extern int i915_disable_power_well __read_mostly;
 extern int i915_enable_ips __read_mostly;

@@ -1846,6 +1846,11 @@ static void intel_edp_dbc_set(struct intel_dp *intel_dp, bool on)
 
 void intel_edp_dbc_enable(struct intel_dp *intel_dp)
 {
+	if (!i915_enable_dbc) {
+		DRM_DEBUG_KMS("DBC disabled by flag\n");
+		return;
+	}
+
 	intel_edp_dbc_set(intel_dp, 1);
 }
 
@@ -3342,6 +3347,32 @@ static int intel_dp_get_modes(struct drm_connector *connector)
 	return 0;
 }
 
+static void intel_attach_enum_property(struct drm_connector *connector,
+				       struct drm_property *attach_prop,
+				       const char *name,
+				       const struct drm_prop_enum_list *props,
+				       int num_values,
+				       int default_type)
+{
+	struct drm_device *dev = connector->dev;
+	struct drm_property *prop;
+
+	prop = attach_prop;
+	if (prop == NULL) {
+		prop = drm_property_create_enum(
+			dev,
+			0,
+			name,
+			props,
+			num_values);
+		if (prop == NULL)
+			return;
+
+		attach_prop = prop;
+	}
+	drm_object_attach_property(&connector->base, prop, default_type);
+}
+
 static const struct drm_prop_enum_list psr_names[] = {
 	{ EDP_PSR_ON, "on" },
 	{ EDP_PSR_OFF, "off" }
@@ -3351,23 +3382,29 @@ static void intel_attach_psr_property(struct drm_connector *connector)
 {
 	struct drm_device *dev = connector->dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
-	struct drm_property *prop;
-
-	prop = dev_priv->psr_property;
-	if (prop == NULL) {
-		prop = drm_property_create_enum(
-			dev,
-			0,
-			"psr",
-			psr_names,
-			ARRAY_SIZE(psr_names));
-		if (prop == NULL)
-			return;
-
-		dev_priv->psr_property = prop;
-	}
-	drm_object_attach_property(&connector->base, prop,
+	intel_attach_enum_property(connector,
+				   dev_priv->psr_property,
+				   "psr",
+				   psr_names,
+				   ARRAY_SIZE(psr_names),
 				   i915_enable_psr ? EDP_PSR_ON : EDP_PSR_OFF);
+}
+
+static const struct drm_prop_enum_list dbc_names[] = {
+	{ EDP_DBC_ON, "on" },
+	{ EDP_DBC_OFF, "off" }
+};
+
+static void intel_attach_dbc_property(struct drm_connector *connector)
+{
+	struct drm_device *dev = connector->dev;
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	intel_attach_enum_property(connector,
+				   dev_priv->dbc_property,
+				   "dbc",
+				   dbc_names,
+				   ARRAY_SIZE(dbc_names),
+				   i915_enable_dbc ? EDP_DBC_ON : EDP_DBC_OFF);
 }
 
 static bool
@@ -3475,6 +3512,18 @@ intel_dp_set_property(struct drm_connector *connector,
 		} else {
 			i915_enable_psr = 0;
 			intel_edp_psr_disable(intel_dp);
+		}
+
+		return 0;
+	}
+
+	if (is_edp(intel_dp) && property == dev_priv->dbc_property) {
+		if (val == EDP_DBC_ON) {
+			i915_enable_dbc = 1;
+			intel_edp_dbc_enable(intel_dp);
+		} else {
+			i915_enable_dbc = 0;
+			intel_edp_dbc_disable(intel_dp);
 		}
 
 		return 0;
@@ -3603,6 +3652,7 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *connect
 	struct intel_connector *intel_connector = to_intel_connector(connector);
 
 	intel_attach_psr_property(connector);
+	intel_attach_dbc_property(connector);
 	intel_attach_force_audio_property(connector);
 	intel_attach_broadcast_rgb_property(connector);
 	intel_dp->color_range_auto = true;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e5071d_f2f3282b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-01-30T15:48:02Z",
+      "side": 1,
+      "message": "todd added some more log events for hoho and dingdong under PD_EVENT_VIDEO_DP_MODE and PD_EVENT_VIDEO_CODEC\n\nsee:\nhttps://chromium-review.googlesource.com/#/c/243374/\nhttps://chromium-review.googlesource.com/#/c/243375/5",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 403,
+        "endChar": 17
+      },
+      "revId": "25bb382514526003182355a5672b754dba392b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

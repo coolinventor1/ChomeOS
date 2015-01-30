@@ -347,6 +347,8 @@ static u32 dw_mci_prep_stop_abort(struct dw_mci *host, struct mmc_command *cmd)
 	return cmdr;
 }
 
+static int dw_mci_card_busy(struct mmc_host *mmc);
+
 static void dw_mci_start_command(struct dw_mci *host,
 				 struct mmc_command *cmd, u32 cmd_flags)
 {
@@ -357,6 +359,11 @@ static void dw_mci_start_command(struct dw_mci *host,
 
 	mci_writel(host, CMDARG, cmd->arg);
 	wmb();
+
+	while (dw_mci_card_busy(host->cur_slot->mmc) && cmd->opcode == 53) {
+		dev_info(host->dev, "DOUG: sleeping 1ms for cmd53\n");
+		usleep_range(1000, 1000);
+	}
 
 	mci_writel(host, CMD, cmd_flags | SDMMC_CMD_START);
 }

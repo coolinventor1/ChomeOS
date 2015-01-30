@@ -22,6 +22,30 @@
       "revId": "c829411c74c542ba4ddeb21698fc6a9fed5fd629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7b12b0e_dbe293a5",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev3.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-30T12:44:42Z",
+      "side": 0,
+      "message": "no, I think only keep the boot-on is not enough to turn on this regulator at boot time.",
+      "parentUuid": "b7ea53ed_3113f084",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "c829411c74c542ba4ddeb21698fc6a9fed5fd629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "574757ec_7ebcb1b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-01-30T20:54:51Z",
+      "side": 1,
+      "message": "Please make sure to add the cherry-picked-from line by using git cherry-pick -x option.\n\nFor reference, here\u0027s what it should be for this CL : \n(cherry picked from commit 8dc12f933c9d732c5bbfb233daf27377893b109c)",
+      "revId": "7e356900472681899a9059c42ab7e42c94d191b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

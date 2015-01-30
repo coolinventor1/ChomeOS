@@ -22,6 +22,53 @@
       "revId": "e8964cd6593165cee928becd59614e46d58be483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e5071d_b2912068",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-30T10:05:24Z",
+      "side": 1,
+      "message": "yes, this was a hack from an earlier patch: CL:34817",
+      "parentUuid": "d7998784_f273487b",
+      "range": {
+        "startLine": 1123,
+        "startChar": 19,
+        "endLine": 1123,
+        "endChar": 23
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab858b8b_23041488",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-30T10:05:24Z",
+      "side": 1,
+      "message": "This lock/unlock does not do anything.\n\nWhatever we are racing with that would have disabled the vop could still execute immediately after we release the lock here.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1211,
+        "endChar": 34
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

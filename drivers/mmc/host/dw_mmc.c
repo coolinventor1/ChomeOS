@@ -347,6 +347,8 @@ static u32 dw_mci_prep_stop_abort(struct dw_mci *host, struct mmc_command *cmd)
 	return cmdr;
 }
 
+static int dw_mci_card_busy(struct mmc_host *mmc);
+
 static void dw_mci_start_command(struct dw_mci *host,
 				 struct mmc_command *cmd, u32 cmd_flags)
 {
@@ -357,6 +359,13 @@ static void dw_mci_start_command(struct dw_mci *host,
 
 	mci_writel(host, CMDARG, cmd->arg);
 	wmb();
+
+	/* TODO: timeout? */
+	while ((cmd_flags & SDMMC_CMD_PRV_DAT_WAIT) &&
+		dw_mci_card_busy(host->cur_slot->mmc)) {
+		dev_info(host->dev, "DOUG: delaying 50us for busy\n");
+		udelay(50);
+	}
 
 	mci_writel(host, CMD, cmd_flags | SDMMC_CMD_START);
 }

@@ -12,23 +12,13 @@
 
 #include <drm/drmP.h>
 
+struct dw_hdmi;
+
 enum {
 	DW_HDMI_RES_8,
 	DW_HDMI_RES_10,
 	DW_HDMI_RES_12,
 	DW_HDMI_RES_MAX,
-};
-
-struct dw_hdmi;
-
-struct dw_hdmi_audio_data {
-	int irq;
-	struct dw_hdmi *dw;
-
-	u8 (*read)(struct dw_hdmi *hdmi, int offset);
-	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
-	void (*mod)(struct dw_hdmi *hdmi, u8 data, u8 mask, unsigned reg);
-	void (*set_sample_rate)(struct dw_hdmi *hdmi, unsigned int rate);
 };
 
 enum dw_hdmi_devtype {
@@ -54,6 +44,19 @@ struct dw_hdmi_sym_term {
 	unsigned long mpixelclock;
 	u16 sym_ctr;    /*clock symbol and transmitter control*/
 	u16 term;       /*transmission termination value*/
+};
+
+struct dw_hdmi_audio_data {
+	int irq;
+	struct dw_hdmi *dw;
+
+	u8 (*read)(struct dw_hdmi *hdmi, int offset);
+	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
+	void (*mod)(struct dw_hdmi *hdmi, u8 data, u8 mask, unsigned reg);
+
+	void (*enable)(struct dw_hdmi *hdmi);
+	void (*disable)(struct dw_hdmi *hdmi);
+	void (*set_sample_rate)(struct dw_hdmi *hdmi, unsigned int rate);
 };
 
 struct dw_hdmi_plat_data {

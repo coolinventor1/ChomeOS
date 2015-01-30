@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "57767713_06ddfa1c",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-30T00:15:36Z",
+      "side": 1,
+      "message": "Upstream I think Ulf pointed out that this is not valid for SDIO cards...  The \"alive\" bus op might be more generic?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 15,
+        "endLine": 1259,
+        "endChar": 30
+      },
+      "revId": "6e3def17e7fb194f72af3e8121f5c9f293d6defb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b4c3b8a_8ad2efde",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2

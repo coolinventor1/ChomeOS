@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "97a1cfbc_a080ba5f",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-01-30T03:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcab3df_e622fe92",
+      "range": {
+        "startLine": 399,
+        "startChar": 26,
+        "endLine": 399,
+        "endChar": 29
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb0863db_3afee13a",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "77a61bd5_bffd7778",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-01-30T03:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc7afd5_053472f8",
+      "range": {
+        "startLine": 453,
+        "startChar": 11,
+        "endLine": 453,
+        "endChar": 12
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf08f0f_00b8c866",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "sure we can remove the ectool code,\nbut overall if you are in dev mode and use root commands, probably we don\u0027t care about the logs you can upload.",
       "parentUuid": "4bf08f0f_00b8c866",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 455,
+        "endChar": 40
+      },
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97a1cfbc_63d87c78",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-01-30T03:37:38Z",
+      "side": 1,
+      "message": "Suggest to leave the ectool code in place, just in case we ever need to use it.",
+      "parentUuid": "4bc7afd5_e575d6b9",
       "range": {
         "startLine": 454,
         "startChar": 8,
@@ -242,6 +314,24 @@
       "side": 1,
       "message": "ok I will have a look at suspend/resume behavior.",
       "parentUuid": "ebd6a381_aab72faa",
+      "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77a61bd5_7f95afd6",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-01-30T03:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc7afd5_0566320c",
       "revId": "8f9204ab11a06e6f35525c33e08e84a5f3d11761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

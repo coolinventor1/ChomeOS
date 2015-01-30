@@ -505,6 +505,7 @@ static void hdmi_set_sample_rate(struct dw_hdmi *hdmi, unsigned int sample_rate)
 	hdmi->sample_rate = sample_rate;
 	hdmi_set_clk_regenerator(hdmi, hdmi->hdmi_data.video_mode.mpixelclock);
 }
+
 /*
  * this submodule is responsible for the video data synchronization.
  * for example, for RGB 4:4:4 input, the data map is defined as
@@ -1926,6 +1927,8 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	audio.mod = hdmi_modb;
 	audio.read = hdmi_readb;
 	audio.write = hdmi_writeb;
+	audio.enable = hdmi_audio_enable;
+	audio.disable = hdmi_audio_disable;
 	audio.set_sample_rate = hdmi_set_sample_rate;
 
 	pdevinfo.name = "dw-hdmi-audio";

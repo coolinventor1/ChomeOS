@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37d10340_b81eb58d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-30T17:46:32Z",
+      "side": 1,
+      "message": "Yeah. I think what Nick in upstream driver does is the best - try probing primary address and if it fails look into alternate. He does more elaborate checks, I want to eventually reconcile his and our driver.",
+      "parentUuid": "37690307_1e58b1ca",
+      "range": {
+        "startLine": 3644,
+        "startChar": 4,
+        "endLine": 3649,
+        "endChar": 12
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f76b97_f112407d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "f7ca0b90_76302e14",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-30T17:46:32Z",
+      "side": 1,
+      "message": "Ug, I did not mean to remove phys setting (even thoughI don\u0027t think anyone uses it). However I think we should use primary address since input device will only be created when device is in application mode and thus at the primary address.\n\nRestored now.",
+      "parentUuid": "f7f76b97_f112407d",
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9720efdf_0bb6c10b",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2015-01-29T20:24:02Z",
       "side": 1,
       "message": "Power off regulators?",
+      "range": {
+        "startLine": 3759,
+        "startChar": 2,
+        "endLine": 3759,
+        "endChar": 15
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37d10340_3813c584",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3759,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-30T17:46:32Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "9720efdf_0bb6c10b",
       "range": {
         "startLine": 3759,
         "startChar": 2,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "17cebfa3_77db8a76",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-30T17:46:32Z",
+      "side": 1,
+      "message": "Indeed.",
+      "parentUuid": "f7f76b97_f1fb60cd",
+      "range": {
+        "startLine": 3775,
+        "startChar": 0,
+        "endLine": 3776,
+        "endChar": 22
+      },
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9720efdf_6b193d76",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -99,6 +189,24 @@
       "writtenOn": "2015-01-29T20:24:02Z",
       "side": 1,
       "message": "Hrm, we probably should have disabled the regulators here in the last patch, huh?",
+      "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17cebfa3_57ff6ebc",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-30T17:46:32Z",
+      "side": 1,
+      "message": "Well, it does not really matter: the goal is to get regulators going - we don\u0027t even shut them off in suspend at the moment. But I\u0027ll put regulator_disable() here, no problem.",
+      "parentUuid": "9720efdf_6b193d76",
       "revId": "38381f90c0036fc7c526549f35a9d50b1c62fd12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

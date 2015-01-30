@@ -1062,12 +1062,19 @@ disable:
 
 static int tegra_nvhdcp_on(struct tegra_nvhdcp *nvhdcp)
 {
+	if (delayed_work_pending(&nvhdcp->work))
+		return 0;
+
+	mutex_lock(&nvhdcp->lock);
 	nvhdcp->state = STATE_UNAUTHENTICATED;
 	if (nvhdcp_is_plugged(nvhdcp)) {
 		nvhdcp->fail_count = 0;
+		mutex_unlock(&nvhdcp->lock);
 		queue_delayed_work(nvhdcp->downstream_wq, &nvhdcp->work,
 						msecs_to_jiffies(100));
+		mutex_lock(&nvhdcp->lock);
 	}
+	mutex_unlock(&nvhdcp->lock);
 	return 0;
 }
 
@@ -1096,7 +1103,10 @@ void tegra_nvhdcp_set_plug(struct tegra_nvhdcp *nvhdcp, bool hpd)
 
 	if (hpd) {
 		nvhdcp_set_plugged(nvhdcp, true);
-		tegra_nvhdcp_on(nvhdcp);
+		if (atomic_read(&nvhdcp->policy) !=
+				TEGRA_NVHDCP_POLICY_ON_DEMAND)
+			tegra_nvhdcp_on(nvhdcp);
+
 	} else {
 		nvhdcp_set_plugged(nvhdcp, false);
 		tegra_nvhdcp_off(nvhdcp);
@@ -1105,7 +1115,11 @@ void tegra_nvhdcp_set_plug(struct tegra_nvhdcp *nvhdcp, bool hpd)
 
 int tegra_nvhdcp_set_policy(struct tegra_nvhdcp *nvhdcp, int pol)
 {
-	if (pol == TEGRA_NVHDCP_POLICY_ALWAYS_ON) {
+	if (pol == TEGRA_NVHDCP_POLICY_ON_DEMAND) {
+		nvhdcp_info("using \"on demand\" policy.\n");
+		if (atomic_xchg(&nvhdcp->policy, pol) != pol)
+			tegra_nvhdcp_off(nvhdcp);
+	} else if (pol == TEGRA_NVHDCP_POLICY_ALWAYS_ON) {
 		nvhdcp_info("using \"always on\" policy.\n");
 		if (atomic_xchg(&nvhdcp->policy, pol) != pol) {
 			/* policy changed, start working */

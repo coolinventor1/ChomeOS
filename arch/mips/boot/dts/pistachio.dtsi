@@ -538,6 +538,12 @@
 		#clock-cells = <1>;
 	};
 
+	uccp: uccp@18480000 {
+		compatible = "img,pistachio-uccp";
+		reg = <0x18480000 0x9000>;
+		interrupts = <GIC_SHARED 67 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;

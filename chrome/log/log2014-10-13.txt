@@ -1,0 +1,374 @@
+09:48:26 	Upgrade Tool ver 1.17
+09:48:27 	Error:stat config.ini failed,err=2
+09:48:29 	Upgrade Tool ver 1.17
+09:48:29 	Error:stat config.ini failed,err=2
+09:48:29 	Upgrade Tool ver 1.17
+09:48:29 	Error:stat config.ini failed,err=2
+10:47:09 	Upgrade Tool ver 1.17
+10:47:09 	Error:stat config.ini failed,err=2
+10:47:11 	Upgrade Tool ver 1.17
+10:47:11 	Error:stat config.ini failed,err=2
+10:47:12 	Upgrade Tool ver 1.17
+10:47:12 	Error:stat config.ini failed,err=2
+10:50:17 	Upgrade Tool ver 1.17
+10:50:17 	Error:stat config.ini failed,err=2
+10:50:17 	Upgrade Tool ver 1.17
+10:50:17 	Error:stat config.ini failed,err=2
+10:50:17 	Upgrade Tool ver 1.17
+10:50:17 	Error:stat config.ini failed,err=2
+10:50:22 	Upgrade Tool ver 1.17
+10:50:22 	Error:stat config.ini failed,err=2
+10:50:22 	Upgrade Tool ver 1.17
+10:50:22 	Error:stat config.ini failed,err=2
+10:50:22 	Upgrade Tool ver 1.17
+10:50:22 	Error:stat config.ini failed,err=2
+10:50:22 	Upgrade Tool ver 1.17
+10:50:22 	Error:stat config.ini failed,err=2
+10:50:25 	Upgrade Tool ver 1.17
+10:50:25 	Error:stat config.ini failed,err=2
+10:50:25 	Upgrade Tool ver 1.17
+10:50:25 	Error:stat config.ini failed,err=2
+10:58:01 	Upgrade Tool ver 1.17
+10:58:01 	Error:stat config.ini failed,err=2
+10:58:03 	Upgrade Tool ver 1.17
+10:58:03 	Error:stat config.ini failed,err=2
+10:58:04 	Upgrade Tool ver 1.17
+10:58:04 	Error:stat config.ini failed,err=2
+11:00:42 	Upgrade Tool ver 1.17
+11:00:42 	Error:stat config.ini failed,err=2
+11:00:44 	Upgrade Tool ver 1.17
+11:00:44 	Error:stat config.ini failed,err=2
+11:00:45 	Upgrade Tool ver 1.17
+11:00:45 	Error:stat config.ini failed,err=2
+11:08:30 	Upgrade Tool ver 1.17
+11:08:30 	Error:stat config.ini failed,err=2
+11:08:32 	Upgrade Tool ver 1.17
+11:08:32 	Error:stat config.ini failed,err=2
+11:08:32 	Upgrade Tool ver 1.17
+11:08:32 	Error:stat config.ini failed,err=2
+11:18:43 	Upgrade Tool ver 1.17
+11:18:43 	Error:stat config.ini failed,err=2
+11:18:45 	Upgrade Tool ver 1.17
+11:18:45 	Error:stat config.ini failed,err=2
+11:18:46 	Upgrade Tool ver 1.17
+11:18:46 	Error:stat config.ini failed,err=2
+13:48:03 	Upgrade Tool ver 1.17
+13:48:03 	Error:stat config.ini failed,err=2
+13:48:05 	Upgrade Tool ver 1.17
+13:48:05 	Error:stat config.ini failed,err=2
+13:48:05 	Upgrade Tool ver 1.17
+13:48:05 	Error:stat config.ini failed,err=2
+13:49:47 	Upgrade Tool ver 1.17
+13:49:47 	Error:stat config.ini failed,err=2
+13:49:49 	Upgrade Tool ver 1.17
+13:49:49 	Error:stat config.ini failed,err=2
+13:49:50 	Upgrade Tool ver 1.17
+13:49:50 	Error:stat config.ini failed,err=2
+13:50:14 	Upgrade Tool ver 1.17
+13:50:14 	Error:stat config.ini failed,err=2
+13:50:14 	Upgrade Tool ver 1.17
+13:50:14 	Error:stat config.ini failed,err=2
+13:50:14 	Upgrade Tool ver 1.17
+13:50:14 	Error:stat config.ini failed,err=2
+14:05:12 	Upgrade Tool ver 1.17
+14:05:12 	Error:stat config.ini failed,err=2
+14:05:14 	Upgrade Tool ver 1.17
+14:05:14 	Error:stat config.ini failed,err=2
+14:05:15 	Upgrade Tool ver 1.17
+14:05:15 	Error:stat config.ini failed,err=2
+14:15:51 	Upgrade Tool ver 1.17
+14:15:51 	Error:stat config.ini failed,err=2
+14:15:53 	Upgrade Tool ver 1.17
+14:15:53 	Error:stat config.ini failed,err=2
+14:15:53 	Upgrade Tool ver 1.17
+14:15:53 	Error:stat config.ini failed,err=2
+14:36:58 	Upgrade Tool ver 1.17
+14:36:58 	Error:stat config.ini failed,err=2
+14:37:01 	Upgrade Tool ver 1.17
+14:37:01 	Error:stat config.ini failed,err=2
+14:37:01 	Upgrade Tool ver 1.17
+14:37:01 	Error:stat config.ini failed,err=2
+14:39:47 	Upgrade Tool ver 1.17
+14:39:47 	Error:stat config.ini failed,err=2
+14:39:49 	Upgrade Tool ver 1.17
+14:39:49 	Error:stat config.ini failed,err=2
+14:39:49 	Upgrade Tool ver 1.17
+14:39:49 	Error:stat config.ini failed,err=2
+14:45:06 	Upgrade Tool ver 1.17
+14:45:06 	Error:stat config.ini failed,err=2
+14:45:06 	Upgrade Tool ver 1.17
+14:45:06 	Error:stat config.ini failed,err=2
+14:45:06 	Upgrade Tool ver 1.17
+14:45:06 	Error:stat config.ini failed,err=2
+14:45:10 	Upgrade Tool ver 1.17
+14:45:10 	Error:stat config.ini failed,err=2
+14:45:10 	Upgrade Tool ver 1.17
+14:45:10 	Error:stat config.ini failed,err=2
+14:45:10 	Upgrade Tool ver 1.17
+14:45:10 	Error:stat config.ini failed,err=2
+14:45:11 	Upgrade Tool ver 1.17
+14:45:11 	Error:stat config.ini failed,err=2
+14:45:11 	Upgrade Tool ver 1.17
+14:45:11 	Error:stat config.ini failed,err=2
+14:45:11 	Upgrade Tool ver 1.17
+14:45:11 	Error:stat config.ini failed,err=2
+14:45:11 	Error:RKU_Write failed,err=-99
+14:45:11 	Error:RKU_ResetDevice failed,err=-3
+14:45:12 	Upgrade Tool ver 1.17
+14:45:12 	Error:stat config.ini failed,err=2
+14:45:14 	Upgrade Tool ver 1.17
+14:45:14 	Error:stat config.ini failed,err=2
+14:45:14 	Upgrade Tool ver 1.17
+14:45:14 	Error:stat config.ini failed,err=2
+14:48:38 	Upgrade Tool ver 1.17
+14:48:38 	Error:stat config.ini failed,err=2
+14:48:40 	Upgrade Tool ver 1.17
+14:48:40 	Error:stat config.ini failed,err=2
+14:48:40 	Upgrade Tool ver 1.17
+14:48:40 	Error:stat config.ini failed,err=2
+15:09:37 	Upgrade Tool ver 1.17
+15:09:37 	Error:stat config.ini failed,err=2
+15:09:39 	Upgrade Tool ver 1.17
+15:09:39 	Error:stat config.ini failed,err=2
+15:09:41 	Upgrade Tool ver 1.17
+15:09:41 	Error:stat config.ini failed,err=2
+15:13:33 	Upgrade Tool ver 1.17
+15:13:33 	Error:stat config.ini failed,err=2
+15:13:33 	Upgrade Tool ver 1.17
+15:13:33 	Error:stat config.ini failed,err=2
+15:13:33 	Upgrade Tool ver 1.17
+15:13:33 	Error:stat config.ini failed,err=2
+15:13:38 	Upgrade Tool ver 1.17
+15:13:38 	Error:stat config.ini failed,err=2
+15:13:38 	Upgrade Tool ver 1.17
+15:13:38 	Error:stat config.ini failed,err=2
+15:13:38 	Upgrade Tool ver 1.17
+15:13:38 	Error:stat config.ini failed,err=2
+15:13:39 	Upgrade Tool ver 1.17
+15:13:39 	Error:stat config.ini failed,err=2
+15:13:41 	Upgrade Tool ver 1.17
+15:13:41 	Error:stat config.ini failed,err=2
+15:13:42 	Upgrade Tool ver 1.17
+15:13:42 	Error:stat config.ini failed,err=2
+15:15:44 	Upgrade Tool ver 1.17
+15:15:44 	Error:stat config.ini failed,err=2
+15:15:46 	Upgrade Tool ver 1.17
+15:15:46 	Error:stat config.ini failed,err=2
+15:15:47 	Upgrade Tool ver 1.17
+15:15:47 	Error:stat config.ini failed,err=2
+15:17:03 	Upgrade Tool ver 1.17
+15:17:03 	Error:stat config.ini failed,err=2
+15:17:05 	Upgrade Tool ver 1.17
+15:17:05 	Error:stat config.ini failed,err=2
+15:17:06 	Upgrade Tool ver 1.17
+15:17:06 	Error:stat config.ini failed,err=2
+15:27:57 	Upgrade Tool ver 1.17
+15:27:57 	Error:stat config.ini failed,err=2
+15:27:59 	Upgrade Tool ver 1.17
+15:27:59 	Error:stat config.ini failed,err=2
+15:27:59 	Upgrade Tool ver 1.17
+15:28:00 	Error:stat config.ini failed,err=2
+16:00:37 	Upgrade Tool ver 1.17
+16:00:37 	Error:stat config.ini failed,err=2
+16:00:37 	Upgrade Tool ver 1.17
+16:00:37 	Error:stat config.ini failed,err=2
+16:00:37 	Upgrade Tool ver 1.17
+16:00:37 	Error:stat config.ini failed,err=2
+16:01:09 	Upgrade Tool ver 1.17
+16:01:09 	Error:stat config.ini failed,err=2
+16:01:12 	Upgrade Tool ver 1.17
+16:01:12 	Error:stat config.ini failed,err=2
+16:01:12 	Upgrade Tool ver 1.17
+16:01:12 	Error:stat config.ini failed,err=2
+16:03:27 	Upgrade Tool ver 1.17
+16:03:27 	Error:stat config.ini failed,err=2
+16:03:27 	Upgrade Tool ver 1.17
+16:03:27 	Error:stat config.ini failed,err=2
+16:03:27 	Upgrade Tool ver 1.17
+16:03:27 	Error:stat config.ini failed,err=2
+16:03:31 	Upgrade Tool ver 1.17
+16:03:31 	Error:stat config.ini failed,err=2
+16:03:31 	Upgrade Tool ver 1.17
+16:03:31 	Error:stat config.ini failed,err=2
+16:03:31 	Upgrade Tool ver 1.17
+16:03:31 	Error:stat config.ini failed,err=2
+16:03:32 	Upgrade Tool ver 1.17
+16:03:32 	Error:stat config.ini failed,err=2
+16:03:34 	Upgrade Tool ver 1.17
+16:03:34 	Error:stat config.ini failed,err=2
+16:03:35 	Upgrade Tool ver 1.17
+16:03:35 	Error:stat config.ini failed,err=2
+16:04:51 	Upgrade Tool ver 1.17
+16:04:51 	Error:stat config.ini failed,err=2
+16:04:53 	Upgrade Tool ver 1.17
+16:04:53 	Error:stat config.ini failed,err=2
+16:04:54 	Upgrade Tool ver 1.17
+16:04:54 	Error:stat config.ini failed,err=2
+16:19:28 	Upgrade Tool ver 1.17
+16:19:28 	Error:stat config.ini failed,err=2
+16:19:30 	Upgrade Tool ver 1.17
+16:19:30 	Error:stat config.ini failed,err=2
+16:19:30 	Upgrade Tool ver 1.17
+16:19:30 	Error:stat config.ini failed,err=2
+16:36:26 	Upgrade Tool ver 1.17
+16:36:26 	Error:stat config.ini failed,err=2
+16:36:28 	Upgrade Tool ver 1.17
+16:36:28 	Error:stat config.ini failed,err=2
+16:36:28 	Upgrade Tool ver 1.17
+16:36:28 	Error:stat config.ini failed,err=2
+16:38:06 	Upgrade Tool ver 1.17
+16:38:06 	Error:stat config.ini failed,err=2
+16:38:08 	Upgrade Tool ver 1.17
+16:38:08 	Error:stat config.ini failed,err=2
+16:38:08 	Upgrade Tool ver 1.17
+16:38:08 	Error:stat config.ini failed,err=2
+16:51:21 	Upgrade Tool ver 1.17
+16:51:21 	Error:stat config.ini failed,err=2
+16:51:23 	Upgrade Tool ver 1.17
+16:51:23 	Error:stat config.ini failed,err=2
+16:51:24 	Upgrade Tool ver 1.17
+16:51:24 	Error:stat config.ini failed,err=2
+17:58:57 	Upgrade Tool ver 1.17
+17:58:57 	Error:stat config.ini failed,err=2
+17:58:59 	Upgrade Tool ver 1.17
+17:58:59 	Error:stat config.ini failed,err=2
+17:58:59 	Upgrade Tool ver 1.17
+17:58:59 	Error:stat config.ini failed,err=2
+18:14:44 	Upgrade Tool ver 1.17
+18:14:44 	Error:stat config.ini failed,err=2
+18:14:46 	Upgrade Tool ver 1.17
+18:14:46 	Error:stat config.ini failed,err=2
+18:14:47 	Upgrade Tool ver 1.17
+18:14:47 	Error:stat config.ini failed,err=2
+18:17:10 	Upgrade Tool ver 1.17
+18:17:10 	Error:stat config.ini failed,err=2
+18:17:12 	Upgrade Tool ver 1.17
+18:17:12 	Error:stat config.ini failed,err=2
+18:17:12 	Upgrade Tool ver 1.17
+18:17:12 	Error:stat config.ini failed,err=2
+18:24:32 	Upgrade Tool ver 1.17
+18:24:32 	Error:stat config.ini failed,err=2
+18:24:34 	Upgrade Tool ver 1.17
+18:24:34 	Error:stat config.ini failed,err=2
+18:24:34 	Upgrade Tool ver 1.17
+18:24:34 	Error:stat config.ini failed,err=2
+18:31:54 	Upgrade Tool ver 1.17
+18:31:54 	Error:stat config.ini failed,err=2
+18:31:56 	Upgrade Tool ver 1.17
+18:31:56 	Error:stat config.ini failed,err=2
+18:31:56 	Upgrade Tool ver 1.17
+18:31:56 	Error:stat config.ini failed,err=2
+19:40:50 	Upgrade Tool ver 1.17
+19:40:50 	Error:stat config.ini failed,err=2
+19:40:52 	Upgrade Tool ver 1.17
+19:40:52 	Error:stat config.ini failed,err=2
+19:40:53 	Upgrade Tool ver 1.17
+19:40:53 	Error:stat config.ini failed,err=2
+20:03:46 	Upgrade Tool ver 1.17
+20:03:46 	Error:stat config.ini failed,err=2
+20:03:48 	Upgrade Tool ver 1.17
+20:03:48 	Error:stat config.ini failed,err=2
+20:03:48 	Upgrade Tool ver 1.17
+20:03:48 	Error:stat config.ini failed,err=2
+20:18:16 	Upgrade Tool ver 1.17
+20:18:16 	Error:stat config.ini failed,err=2
+20:18:18 	Upgrade Tool ver 1.17
+20:18:18 	Error:stat config.ini failed,err=2
+20:18:19 	Upgrade Tool ver 1.17
+20:18:19 	Error:stat config.ini failed,err=2
+20:56:27 	Upgrade Tool ver 1.17
+20:56:27 	Error:stat config.ini failed,err=2
+20:56:49 	Upgrade Tool ver 1.17
+20:56:49 	Error:stat config.ini failed,err=2
+20:56:49 	Upgrade Tool ver 1.17
+20:56:49 	Error:stat config.ini failed,err=2
+21:19:49 	Upgrade Tool ver 1.17
+21:19:49 	Error:stat config.ini failed,err=2
+21:19:51 	Upgrade Tool ver 1.17
+21:19:51 	Error:stat config.ini failed,err=2
+21:19:52 	Upgrade Tool ver 1.17
+21:19:52 	Error:stat config.ini failed,err=2
+21:33:31 	Upgrade Tool ver 1.17
+21:33:31 	Error:stat config.ini failed,err=2
+21:33:31 	Upgrade Tool ver 1.17
+21:33:31 	Error:stat config.ini failed,err=2
+21:33:31 	Upgrade Tool ver 1.17
+21:33:31 	Error:stat config.ini failed,err=2
+21:33:35 	Upgrade Tool ver 1.17
+21:33:35 	Error:stat config.ini failed,err=2
+21:33:35 	Upgrade Tool ver 1.17
+21:33:35 	Error:stat config.ini failed,err=2
+21:33:35 	Upgrade Tool ver 1.17
+21:33:35 	Error:stat config.ini failed,err=2
+21:33:36 	Upgrade Tool ver 1.17
+21:33:36 	Error:stat config.ini failed,err=2
+21:33:36 	Upgrade Tool ver 1.17
+21:33:36 	Error:stat config.ini failed,err=2
+21:33:36 	Upgrade Tool ver 1.17
+21:33:36 	Error:stat config.ini failed,err=2
+21:33:37 	Upgrade Tool ver 1.17
+21:33:37 	Error:stat config.ini failed,err=2
+21:33:39 	Upgrade Tool ver 1.17
+21:33:39 	Error:stat config.ini failed,err=2
+21:33:39 	Upgrade Tool ver 1.17
+21:33:39 	Error:stat config.ini failed,err=2
+21:40:19 	Upgrade Tool ver 1.17
+21:40:19 	Error:stat config.ini failed,err=2
+21:40:21 	Upgrade Tool ver 1.17
+21:40:21 	Error:stat config.ini failed,err=2
+21:40:22 	Upgrade Tool ver 1.17
+21:40:22 	Error:stat config.ini failed,err=2
+21:49:14 	Upgrade Tool ver 1.17
+21:49:14 	Error:stat config.ini failed,err=2
+21:49:16 	Upgrade Tool ver 1.17
+21:49:16 	Error:stat config.ini failed,err=2
+21:49:17 	Upgrade Tool ver 1.17
+21:49:17 	Error:stat config.ini failed,err=2
+21:55:01 	Upgrade Tool ver 1.17
+21:55:01 	Error:stat config.ini failed,err=2
+21:55:03 	Upgrade Tool ver 1.17
+21:55:03 	Error:stat config.ini failed,err=2
+21:55:04 	Upgrade Tool ver 1.17
+21:55:04 	Error:stat config.ini failed,err=2
+21:56:48 	Upgrade Tool ver 1.17
+21:56:48 	Error:stat config.ini failed,err=2
+21:56:50 	Upgrade Tool ver 1.17
+21:56:50 	Error:stat config.ini failed,err=2
+21:56:50 	Upgrade Tool ver 1.17
+21:56:50 	Error:stat config.ini failed,err=2
+22:16:10 	Upgrade Tool ver 1.17
+22:16:10 	Error:stat config.ini failed,err=2
+22:16:13 	Upgrade Tool ver 1.17
+22:16:13 	Error:stat config.ini failed,err=2
+22:16:13 	Upgrade Tool ver 1.17
+22:16:13 	Error:stat config.ini failed,err=2
+22:28:32 	Upgrade Tool ver 1.17
+22:28:32 	Error:stat config.ini failed,err=2
+22:28:34 	Upgrade Tool ver 1.17
+22:28:34 	Error:stat config.ini failed,err=2
+22:28:34 	Upgrade Tool ver 1.17
+22:28:34 	Error:stat config.ini failed,err=2
+22:33:05 	Upgrade Tool ver 1.17
+22:33:05 	Error:stat config.ini failed,err=2
+22:33:07 	Upgrade Tool ver 1.17
+22:33:07 	Error:stat config.ini failed,err=2
+22:33:07 	Upgrade Tool ver 1.17
+22:33:07 	Error:stat config.ini failed,err=2
+22:42:51 	Upgrade Tool ver 1.17
+22:42:51 	Error:stat config.ini failed,err=2
+22:42:53 	Upgrade Tool ver 1.17
+22:42:53 	Error:stat config.ini failed,err=2
+22:42:54 	Upgrade Tool ver 1.17
+22:42:54 	Error:stat config.ini failed,err=2
+22:47:09 	Upgrade Tool ver 1.17
+22:47:09 	Error:stat config.ini failed,err=2
+22:47:11 	Upgrade Tool ver 1.17
+22:47:11 	Error:stat config.ini failed,err=2
+22:47:11 	Upgrade Tool ver 1.17
+22:47:11 	Error:stat config.ini failed,err=2
+22:59:11 	Upgrade Tool ver 1.17
+22:59:11 	Error:stat config.ini failed,err=2
+22:59:13 	Upgrade Tool ver 1.17
+22:59:13 	Error:stat config.ini failed,err=2
+22:59:14 	Upgrade Tool ver 1.17
+22:59:14 	Error:stat config.ini failed,err=2

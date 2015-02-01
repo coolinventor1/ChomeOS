@@ -25,13 +25,16 @@
 #include <asm/hardware/cache-l2x0.h>
 #include "core.h"
 #include "pm.h"
+#include "rockchip_brcm_bt.h"
 
 static void __init rockchip_dt_init(void)
 {
+    struct platform_device *p_dev;
 	l2x0_of_init(0, ~0UL);
 	rockchip_suspend_init();
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
-	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
+	p_dev = platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
+	rk_brcm_bt_init(p_dev);
 }
 
 static void __init rockchip_memory_init(void)

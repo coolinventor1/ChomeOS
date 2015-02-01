@@ -2499,7 +2499,7 @@ void serial8250_do_pm(struct uart_port *port, unsigned int state,
 {
 	struct uart_8250_port *p =
 		container_of(port, struct uart_8250_port, port);
-
+    printk(KERN_ERR "serial8250_do_pm() state:%d oldstate:%d", state, oldstate);
 	serial8250_set_sleep(p, state != 0);
 }
 EXPORT_SYMBOL(serial8250_do_pm);
@@ -2771,6 +2771,12 @@ struct uart_8250_port *serial8250_get_port(int line)
 	return &serial8250_ports[line];
 }
 EXPORT_SYMBOL_GPL(serial8250_get_port);
+
+void serial8250_set_wake_peer(int line, void *wake_peer_cb)
+{
+    serial8250_pops.wake_peer = wake_peer_cb;
+}
+EXPORT_SYMBOL_GPL(serial8250_set_wake_peer);
 
 static void (*serial8250_isa_config)(int port, struct uart_port *up,
 	unsigned short *capabilities);

@@ -232,6 +232,12 @@
 		regulator-boot-on;
 	};
 
+	bcm_lpm: bcm-lpm {
+		compatible = "bcm,lpm";
+		bt_dev_wake-gpios = <&gpio4 30 0>;
+		bt_host_wake-gpios = <&gpio4 31 0>;
+	};
+
 	bt_regulator: bt-regulator {
 		/*
 		 * On the module itself this is one of these (depending
@@ -824,7 +830,7 @@
 			rockchip,pins = <4 29 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 
-		/*
+	/*
 		 * We run sdio0 at max speed; bump up drive strength.
 		 * We also have external pulls, so disable the internal ones.
 		 */

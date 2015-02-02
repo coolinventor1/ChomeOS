@@ -69,6 +69,30 @@
       "revId": "e8964cd6593165cee928becd59614e46d58be483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e41352_e1b966cb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-02T02:13:23Z",
+      "side": 1,
+      "message": "you mean we should protect like under?\nlock {\n  vop_line_flag_irq_enable()\n  wait_for_completion_timeout\n  vop_line_flag_irq_disable\n}\n\nbut I\u0027m afraid that wait_for_completion hold the crtc lock, it delay here,  will let the crtc process always wait the lock, become slow.\n\nhmm.., how about add a dpms lock for it?",
+      "parentUuid": "ab858b8b_23041488",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1211,
+        "endChar": 34
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7d6e781_6ad537bd",
+        "filename": "drivers/mtd/spi-nand/spi-nand-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-02-02T21:13:26Z",
+      "side": 1,
+      "message": "Is this part of the change described in the commit message anywhere?",
+      "revId": "983d86258573e24e410aa580c9fee34431e718ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

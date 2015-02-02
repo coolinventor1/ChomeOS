@@ -43,3 +43,14 @@ config SND_SOC_IMG_SPDIF_OUT
 	help
 	  Say Y or M if you want to add support for SPDIF out driver for
 	  Imagination Technologies SPDIF out device.
+
+config SND_SOC_IMG_PISTACHIO_BUB
+	tristate "Audio support for Pistachio Bring-Up Board"
+	depends on SND_SOC_IMG
+	select SND_SOC_PCM3168A_I2C
+	select SND_SOC_PCM3168A_SPI
+	select SND_SOC_PCM3060_I2C
+	select SND_SOC_PCM3060_SPI
+	select SND_SOC_TPA6130A2
+	help
+	  Audio support for Imagination Technologies Pistachio Bring-Up Board

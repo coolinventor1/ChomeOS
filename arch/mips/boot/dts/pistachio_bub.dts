@@ -73,3 +73,23 @@
 		    <&pwmpdm3_pin>;
 	pinctrl-names = "default";
 };
+
+&spdif_out_cpu {
+	status = "okay";
+};
+
+&spdif_in_cpu {
+	status = "okay";
+};
+
+&parallel_out_cpu {
+	status = "okay";
+};
+
+&i2s_out_cpu {
+	status = "okay";
+};
+
+&i2s_in_cpu {
+	status = "okay";
+};

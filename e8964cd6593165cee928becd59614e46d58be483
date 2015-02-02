@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b7e41352_c1fee20c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-02T03:59:20Z",
+      "side": 1,
+      "message": "I had add a mutex at under patch\nhttps://chromium-review.googlesource.com/#/c/245311",
+      "parentUuid": "d7dfc77d_42d13203",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1211,
+        "endChar": 34
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57f3d71a_3e4a4948",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 8
@@ -154,6 +178,30 @@
       "writtenOn": "2015-02-02T03:30:53Z",
       "side": 1,
       "message": "Why do you need a timeout here?\n\nIn any case, like a 乖寶寶, this function should clean up after itself, even on error paths (disable line_flag irq).",
+      "range": {
+        "startLine": 1215,
+        "startChar": 26,
+        "endLine": 1215,
+        "endChar": 33
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f3d71a_7ec97148",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-02T03:59:20Z",
+      "side": 1,
+      "message": "all right, we can remove timeout.",
+      "parentUuid": "57f3d71a_3e4a4948",
       "range": {
         "startLine": 1215,
         "startChar": 26,

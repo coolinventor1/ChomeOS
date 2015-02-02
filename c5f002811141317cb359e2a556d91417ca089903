@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b70f4c_509d8c44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1108389
+      },
+      "writtenOn": "2015-02-02T18:47:53Z",
+      "side": 1,
+      "message": "This refers to a different bug. I think you meant:\n\nBUG\u003dchrome-os-partner:36182",
+      "revId": "c5f002811141317cb359e2a556d91417ca089903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

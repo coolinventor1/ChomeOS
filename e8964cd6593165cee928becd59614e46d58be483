@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b7e41352_81033ab0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T03:30:53Z",
+      "side": 1,
+      "message": "No!  We should never get into this situation, since we cannot turn off the vop irq if we have a pending dmc completion!  As you note in your other patch, setting standby\u003d1 is asynchronous - at this point the VOP is still scanning out.  Just completing dmc_completion here will allow the memory freq to change while scanout is still active.",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 2
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7998784_f273487b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 8
@@ -89,6 +112,53 @@
         "startChar": 0,
         "endLine": 1211,
         "endChar": 34
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7dfc77d_42d13203",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T03:30:53Z",
+      "side": 1,
+      "message": "To ensure that the vop is not disabled while we are waiting for dmc_completion, we must ensure that vop hclk is on, dclk is on, and the vop is scanning out frames between \"vop_line_flag_irq_enable()\" and \"vop_line_flag_irq_disable()\".\n\n(a) Using the crtc-\u003emutex lock is safe (I assume that the crtc-\u003emutex must be held to disable VOP and/or its primary plane), but as you say, it makes all CRTC operations (including page_flip requests, or cursor updates) wait for a pending dmc completion.\n\n(b) Alternatively, as you suggest, we can have a more \"fine grained\" lock, that just synchronizes between dmc and vop disable.\n\nYou can either implement (a) now and (b) later (as an optimization), or implement (b) now if you have the time.",
+      "parentUuid": "b7e41352_e1b966cb",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1211,
+        "endChar": 34
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f3d71a_3e4a4948",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T03:30:53Z",
+      "side": 1,
+      "message": "Why do you need a timeout here?\n\nIn any case, like a 乖寶寶, this function should clean up after itself, even on error paths (disable line_flag irq).",
+      "range": {
+        "startLine": 1215,
+        "startChar": 26,
+        "endLine": 1215,
+        "endChar": 33
       },
       "revId": "e8964cd6593165cee928becd59614e46d58be483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

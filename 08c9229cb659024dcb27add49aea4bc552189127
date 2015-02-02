@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77bc5b32_3530b813",
+        "filename": "net/bridge/br_fdb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T21:19:33Z",
+      "side": 1,
+      "message": "Please print the invalid address here. This warning is useless without knowing it.",
+      "revId": "08c9229cb659024dcb27add49aea4bc552189127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7d6e781_aa972f5b",
+        "filename": "net/bridge/br_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T21:19:33Z",
+      "side": 1,
+      "message": "pdev\u003dNULL",
+      "revId": "08c9229cb659024dcb27add49aea4bc552189127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7d6e781_6af257a4",
+        "filename": "net/bridge/br_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T21:19:33Z",
+      "side": 1,
+      "message": "This comment could be dropped - mostly because it isn\u0027t next to the code it\u0027s referring to.\n\n(BTW, choice of naming here is unfortunate: \"pdev\" is commonly used to refer to \"struct pci_device *\" in most drivers.)",
+      "revId": "08c9229cb659024dcb27add49aea4bc552189127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77bc5b32_b597885b",
+        "filename": "net/bridge/br_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T21:19:33Z",
+      "side": 1,
+      "message": "This should be combined with the test on line 485.\n\nAnd invert the logic:\n\n   if (fdbe \u0026\u0026 fdbe-\u003edst) {\n        pdev \u003d fdbe-\u003edst-\u003edev;  /* port device */\n        dev_hold(pdev);\n   }\n   rcu_read_unlock();\n   return pdev;",
+      "revId": "08c9229cb659024dcb27add49aea4bc552189127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

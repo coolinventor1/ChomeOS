@@ -16,6 +16,24 @@
       "revId": "983d86258573e24e410aa580c9fee34431e718ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57caf7de_06d8fa76",
+        "filename": "drivers/mtd/spi-nand/spi-nand-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-02T23:14:47Z",
+      "side": 1,
+      "message": "Hm.. I guess the commit log could be better.",
+      "parentUuid": "d7d6e781_6ad537bd",
+      "revId": "983d86258573e24e410aa580c9fee34431e718ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

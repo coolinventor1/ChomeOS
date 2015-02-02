@@ -11,6 +11,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/module.h>
 #include <linux/of_gpio.h>
@@ -100,6 +101,25 @@ struct pistachio_card_data {
 	struct notifier_block i2s_clk_notifier;
 };
 
+#define CR_AUDIO_DAC_CTRL		0x40
+#define CR_AUDIO_DAC_CTRL_MUTE_MASK	0x4
+#define CR_AUDIO_DAC_CTRL_PWR_SEL_MASK	0x2
+#define CR_AUDIO_DAC_CTRL_PWR_MASK	0x1
+
+#define CR_AUDIO_DAC_RESET		0x44
+#define CR_AUDIO_DAC_RESET_SR_MASK	0x1
+
+#define CR_AUDIO_DAC_GTI_CTRL			0x48
+#define CR_AUDIO_DAC_GTI_CTRL_ADDR_SHIFT	0
+#define CR_AUDIO_DAC_GTI_CTRL_ADDR_MASK		0xFFF
+#define CR_AUDIO_DAC_GTI_CTRL_WE_MASK		0x1000
+#define CR_AUDIO_DAC_GTI_CTRL_WDATA_SHIFT	13
+#define CR_AUDIO_DAC_GTI_CTRL_WDATA_MASK	0x1FE000
+
+#define CR_AUDIO_DAC_GTI_OUT			0x4C
+#define CR_AUDIO_DAC_GTI_OUT_RDATA_SHIFT	0
+#define CR_AUDIO_DAC_GTI_OUT_RDATA_MASK		0xFF
+
 static int pistachio_card_prl_out_link_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct pistachio_card_data *pbc = snd_soc_card_get_drvdata(rtd->card);
@@ -113,6 +133,30 @@ static int pistachio_card_prl_out_link_init(struct snd_soc_pcm_runtime *rtd)
 
 		ret = tpa6130a2_stereo_enable(pc->dai->codec, 1);
 	}
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_CTRL,
+			CR_AUDIO_DAC_CTRL_PWR_MASK, 1);
+
+	msleep(10);
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_GTI_CTRL,
+			CR_AUDIO_DAC_GTI_CTRL_ADDR_MASK,
+			1 << CR_AUDIO_DAC_GTI_CTRL_ADDR_SHIFT);
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_GTI_CTRL,
+			CR_AUDIO_DAC_GTI_CTRL_WDATA_MASK,
+			1 << CR_AUDIO_DAC_GTI_CTRL_WDATA_SHIFT);
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_GTI_CTRL,
+			CR_AUDIO_DAC_GTI_CTRL_WE_MASK,
+			CR_AUDIO_DAC_GTI_CTRL_WE_MASK);
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_GTI_CTRL,
+			CR_AUDIO_DAC_GTI_CTRL_WE_MASK, 0);
+
+	regmap_update_bits(pbc->top_regs, CR_AUDIO_DAC_CTRL,
+			CR_AUDIO_DAC_CTRL_PWR_MASK, 0);
+
 
 	return ret;
 }
@@ -1175,6 +1219,11 @@ static int pistachio_card_probe(struct platform_device *pdev)
 							    "img,cr-periph");
 	if (IS_ERR(pbc->periph_regs))
 		return PTR_ERR(pbc->periph_regs);
+
+	pbc->top_regs = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
+							    "img,cr-top");
+	if (IS_ERR(pbc->top_regs))
+		return PTR_ERR(pbc->top_regs);
 
 	ret = pistachio_card_parse_of(np, pbc,
 			&i2s_out_master, &i2s_in_master);

@@ -43,6 +43,9 @@ Required properties:
   - img,cr-periph : Must contain a phandle to the peripheral control syscon
                     node which contains the i2s loopback control registers
 
+  - img,cr-top : Must contain a phandle to the top level control syscon
+                    node which contains the internal dac control registers
+
 Optional properties:
 
   - img,mclk-max : Contains a max constraint for the mclk rate. By default,

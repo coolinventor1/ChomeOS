@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17515fa8_a2253a55",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T13:17:46Z",
+      "side": 1,
+      "message": "Please see comments on CL:245311",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 9
+      },
+      "revId": "14e8596f845e07b128d324d3b2295384b540c1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74dab10_01b0aedd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T13:17:46Z",
+      "side": 1,
+      "message": "See CL:245311. Let\u0027s ensure that dmc is complete before we get here rather than completing it here.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 2
+      },
+      "revId": "14e8596f845e07b128d324d3b2295384b540c1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

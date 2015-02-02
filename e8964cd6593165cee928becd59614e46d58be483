@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17515fa8_7fceeb63",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-02T04:44:50Z",
+      "side": 1,
+      "message": "Please see patchset 9, at there, it wait dsp hold irq, standby\u003d1 will complete here",
+      "parentUuid": "b7e41352_81033ab0",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 2
+      },
+      "revId": "e8964cd6593165cee928becd59614e46d58be483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7998784_f273487b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 8

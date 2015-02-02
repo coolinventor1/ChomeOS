@@ -105,6 +105,7 @@ struct vop {
 	struct notifier_block dmc_nb;
 	struct completion dmc_completion;
 	struct completion dsp_hold_completion;
+	struct mutex dpms_mutex;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -1015,7 +1016,11 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 
 static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
+	struct vop *vop = to_vop(crtc);
+
 	DRM_DEBUG_KMS("crtc[%d] mode[%d]\n", crtc->base.id, mode);
+
+	mutex_lock(&vop->dpms_mutex);
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
@@ -1030,6 +1035,8 @@ static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
 		break;
 	}
+
+	mutex_unlock(&vop->dpms_mutex);
 }
 
 static void vop_crtc_prepare(struct drm_crtc *crtc)
@@ -1237,6 +1244,11 @@ static int dmc_notify(struct notifier_block *nb,
 {
 	struct vop *vop = container_of(nb, struct vop, dmc_nb);
 
+	/*
+	 * In case racing with dpms, lock to protect this context.
+	 */
+	mutex_lock(&vop->dpms_mutex);
+
 	reinit_completion(&vop->dmc_completion);
 
 	WARN_ON(!vop->is_enabled);
@@ -1246,6 +1258,8 @@ static int dmc_notify(struct notifier_block *nb,
 	wait_for_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_disable(vop);
+
+	mutex_unlock(&vop->dpms_mutex);
 
 	return NOTIFY_STOP;
 }
@@ -1631,6 +1645,8 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	spin_lock_init(&vop->reg_lock);
 	spin_lock_init(&vop->irq_lock);
+
+	mutex_init(&vop->dpms_mutex);
 
 	ret = devm_request_threaded_irq(dev, vop->irq, vop_isr, vop_isr_thread,
 					IRQF_SHARED, dev_name(dev), vop);

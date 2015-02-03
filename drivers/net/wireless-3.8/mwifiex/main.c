@@ -418,11 +418,14 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 		adapter->hw_status = MWIFIEX_HW_STATUS_READY;
 		goto done;
 	}
-	/* Wait for mwifiex_init to complete */
-	wait_event_interruptible(adapter->init_wait_q,
-				 adapter->init_wait_q_woken);
-	if (adapter->hw_status != MWIFIEX_HW_STATUS_READY)
-		goto done;
+
+	if (!adapter->mfg_mode) {
+		/* Wait for mwifiex_init to complete */
+		wait_event_interruptible(adapter->init_wait_q,
+					 adapter->init_wait_q_woken);
+		if (adapter->hw_status != MWIFIEX_HW_STATUS_READY)
+			goto done;
+	}
 
 	priv = adapter->priv[MWIFIEX_BSS_ROLE_STA];
 	if (mwifiex_register_cfg80211(adapter)) {
@@ -995,8 +998,10 @@ int mwifiex_remove_card(struct mwifiex_adapter *adapter, struct semaphore *sem)
 		rtnl_unlock();
 	}
 
-	wiphy_unregister(adapter->wiphy);
-	wiphy_free(adapter->wiphy);
+	if (adapter->wiphy) {
+		wiphy_unregister(adapter->wiphy);
+		wiphy_free(adapter->wiphy);
+	}
 
 	for (i = 0; i < adapter->priv_num; i++) {
 		priv = adapter->priv[i];

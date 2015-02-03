@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "975e2ffc_d8d6ed7d",
+        "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-02-03T20:24:12Z",
+      "side": 1,
+      "message": "The change here from 1 to 0 should probably be in the earlier commit that adds the varible, as it is logically separate from adding the exports.",
+      "revId": "6c3a95231bc577e067e6c3370e46976ca57d1e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

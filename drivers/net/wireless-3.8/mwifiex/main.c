@@ -28,6 +28,9 @@ const char driver_version[] = "mwifiex " VERSION " (%s) ";
 static char *cal_data_cfg;
 module_param(cal_data_cfg, charp, 0);
 
+static char *fw_name;
+module_param(fw_name, charp, 0);
+
 /*
  * This function registers the device and performs all the necessary
  * initializations.
@@ -478,6 +481,16 @@ static int mwifiex_init_hw_fw(struct mwifiex_adapter *adapter)
 	int ret;
 
 	init_completion(&adapter->fw_load);
+
+	/* override default firmware name with new one if provided by user */
+	if (fw_name) {
+		if (strlcpy(adapter->fw_name, fw_name,
+			    sizeof(adapter->fw_name)) >=
+						    sizeof(adapter->fw_name)) {
+			pr_err("%s: fw_name too long!\n", __func__);
+			return -1;
+		}
+	}
 	ret = request_firmware_nowait(THIS_MODULE, 1, adapter->fw_name,
 				      adapter->dev, GFP_KERNEL, adapter,
 				      mwifiex_fw_dpc);

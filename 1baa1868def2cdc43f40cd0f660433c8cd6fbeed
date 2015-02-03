@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cf1f452_e0f4025a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-02-03T19:57:03Z",
+      "side": 1,
+      "message": "I suggest we use dev_warn here as we don\u0027t want to see the device is in bootloader mode when we probe it.",
+      "range": {
+        "startLine": 3612,
+        "startChar": 2,
+        "endLine": 3612,
+        "endChar": 10
+      },
+      "revId": "1baa1868def2cdc43f40cd0f660433c8cd6fbeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1754,9 +1754,12 @@ static int pl330_update(const struct pl330_info *pi)
 
 	for (ev = 0; ev < pi->pcfg.num_events; ev++) {
 		if (val & (1 << ev)) { /* Event occurred */
+			static int crashme= 0;
 			struct pl330_thread *thrd;
 			u32 inten = readl(regs + INTEN);
 			int active;
+
+			crashme++;
 
 			/* Clear the event */
 			if (inten & (1 << ev))
@@ -1775,7 +1778,11 @@ static int pl330_update(const struct pl330_info *pi)
 			/* Detach the req */
 			rqdone = thrd->req[active].r;
 			thrd->req[active].r = NULL;
-
+			if (crashme == 5000) {
+				printk("%s setting thrd->req[%d].mc_cpu %p to NULL\n",
+				       __func__, active, thrd->req[active].mc_cpu);
+				thrd->req[active].mc_cpu = NULL;
+			}
 			mark_free(thrd, active);
 
 			/* Get going again ASAP */

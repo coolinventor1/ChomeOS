@@ -54,9 +54,9 @@
 #define PREFETCH_ENB			(1 << 31)
 
 #if defined(CONFIG_ARCH_TEGRA_11x_SOC) || defined(CONFIG_ARCH_TEGRA_14x_SOC)
-#define USB_PLL_REG "avdd_usb_pll"
+#define USB_PLL_REG "avdd-usb-pll"
 #else
-#define USB_PLL_REG "avdd_pll_utmip"
+#define USB_PLL_REG "avdd-pll-utmip"
 #endif
 
 #ifdef DEBUG
@@ -835,9 +835,9 @@ struct tegra_usb_phy *tegra_usb_phy_open(struct platform_device *pdev)
 		goto fail_io;
 	}
 
-	phy->vdd_reg = regulator_get(&pdev->dev, "avdd_usb");
+	phy->vdd_reg = regulator_get(&pdev->dev, "avdd-usb");
 	if (IS_ERR_OR_NULL(phy->vdd_reg)) {
-		ERR("inst:[%d] couldn't get regulator avdd_usb: %ld\n",
+		ERR("inst:[%d] couldn't get regulator avdd-usb: %ld\n",
 			phy->inst, PTR_ERR(phy->vdd_reg));
 		phy->vdd_reg = NULL;
 	}

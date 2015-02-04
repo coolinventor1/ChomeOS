@@ -33,9 +33,8 @@
 #include <linux/usb/otg.h>
 #include <soc/tegra/fuse.h>
 
-#include <linux/platform/tegra/clock.h>
+#include <linux/usb/tegra_usb_phy.h>
 #include "tegra_usb_phy.h"
-#include <linux/platform/tegra/common.h>
 
 #define ERR(stuff...)		pr_err("usb_phy: " stuff)
 #define WARNING(stuff...)	pr_warning("usb_phy: " stuff)
@@ -58,6 +57,12 @@
 #else
 #define DBG(stuff...)		do {} while (0)
 #endif
+
+/*FIXME: May be move to header later along with gizmo
+ * restructuring*/
+
+void tegra_init_ahb_gizmo_settings(struct tegra_usb_phy *phy);
+void ahb_gizmo_writel(unsigned long val, void __iomem *reg);
 
 static inline bool tegra_platform_is_silicon(void)
 {
@@ -691,7 +696,7 @@ EXPORT_SYMBOL_GPL(tegra_usb_phy_pmc_wakeup);
 
 void tegra_usb_phy_memory_prefetch_on(struct tegra_usb_phy *phy)
 {
-	void __iomem *ahb_gizmo = IO_ADDRESS(TEGRA_AHB_GIZMO_BASE);
+	void __iomem *ahb_gizmo = phy->gizmo_base;
 	u32 val;
 
 	if (phy->inst == 0 && phy->pdata->op_mode == TEGRA_USB_OPMODE_DEVICE) {
@@ -707,7 +712,7 @@ EXPORT_SYMBOL_GPL(tegra_usb_phy_memory_prefetch_on);
 
 void tegra_usb_phy_memory_prefetch_off(struct tegra_usb_phy *phy)
 {
-	void __iomem *ahb_gizmo = IO_ADDRESS(TEGRA_AHB_GIZMO_BASE);
+	void __iomem *ahb_gizmo = phy->gizmo_base;
 	u32 val;
 
 	if (phy->inst == 0 && phy->pdata->op_mode == TEGRA_USB_OPMODE_DEVICE) {
@@ -836,6 +841,23 @@ struct tegra_usb_phy *tegra_usb_phy_open(struct platform_device *pdev)
 		err = -ENOMEM;
 		goto fail_io;
 	}
+
+	/* bleung added gizmo */
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 2);
+	if (!res) {
+		ERR("inst:[%d] failed to get I/O memory\n", phy->inst);
+		err = -ENXIO;
+		goto fail_io;
+	}
+
+	phy->gizmo_base = ioremap(res->start, resource_size(res));
+	if (!phy->gizmo_base) {
+		ERR("inst:[%d] Failed to remap I/O memory\n", phy->inst);
+		err = -ENOMEM;
+		goto fail_io;
+	}
+
+	tegra_init_ahb_gizmo_settings(phy);
 
 	phy->vdd_reg = regulator_get(&pdev->dev, "avdd-usb");
 	if (IS_ERR_OR_NULL(phy->vdd_reg)) {

@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "3c4f2880_8828b77f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-04T03:52:50Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "9c3f34b5_d0a3fc8c",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "8d0c192fb41b39434d85109a59572618237c68cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97e9cf2d_60f9d2d5",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Actually, if I add this section, the chromebook does not boot at all. That is the reason why we are requesting for help in configuring these PINS.\n\nFor BT_DEV_WAKE, the GPIO is out-only PIN to be ACTIVE_HIGH by default.\nFor BT_HOST_WAKE, GPIO is innterupt PIN.\n\nCan you tell us how it can be done please?",
       "parentUuid": "fc2f508a_8bd66df9",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 9
+      },
+      "revId": "8d0c192fb41b39434d85109a59572618237c68cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4f2880_a82b737b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-04T03:52:50Z",
+      "side": 1,
+      "message": "Ah, I think your code is correct, except lack bcm_lpm_: before bcm-lpm. Maybe you can try to modify pcfg_output_low to pcfg_pull_none, and set output high in your driver.",
+      "parentUuid": "9c3f34b5_b0a07881",
       "range": {
         "startLine": 861,
         "startChar": 6,

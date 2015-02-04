@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3c2648b6_ada01d81",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-04T01:59:04Z",
+      "side": 1,
+      "message": "GPIO4_30 means GPIO4_D6, and GPIO4_31 means GPIO4_D7, so I think \u003c\u0026gpio4 26 GPIO_ACTIVE_HIGH\u003e is correct, since we use the gpio4_d2 for the bt_dev_wake. And you can use the of_gpio APIS to get these pins.",
+      "parentUuid": "575e77d0_46afb2fb",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "8d0c192fb41b39434d85109a59572618237c68cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97e9cf2d_60f9d2d5",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Ok, I will move them. Can you confirm if the changes we are doing are correct.",
       "parentUuid": "97e9cf2d_60f9d2d5",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 9
+      },
+      "revId": "8d0c192fb41b39434d85109a59572618237c68cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc2f508a_8bd66df9",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-04T01:59:04Z",
+      "side": 1,
+      "message": "change to \nrockchip,pins \u003d \u003c4 26 RK_FUNC_GPIO \u0026pcfg_output_low\u003e;\n\nAnd you need output low level for gpio4_d2, and pull none to gpio4_d7?",
+      "parentUuid": "77ee1b36_7f132f83",
       "range": {
         "startLine": 861,
         "startChar": 6,

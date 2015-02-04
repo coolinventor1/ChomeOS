@@ -2262,7 +2262,7 @@ static int process_ep_req(struct tegra_udc *udc, int pipe,
 	for (j = 0; j < curr_req->dtd_count; j++) {
 		/* Fence read for coherency of AHB master intiated writes */
 		if (udc->fence_read)
-			readb(IO_ADDRESS(IO_PPCS_PHYS + USB1_PREFETCH_ID));
+			readb(udc->ppcs_base + USB1_PREFETCH_ID);
 
 		dma_sync_single_for_cpu(udc->gadget.dev.parent, curr_td->td_dma,
 				sizeof(struct ep_td_struct), DMA_FROM_DEVICE);
@@ -2627,7 +2627,7 @@ static irqreturn_t tegra_udc_irq(int irq, void *_udc)
 
 	/* Fence read for coherency of AHB master intiated writes */
 	if (udc->fence_read)
-		readb(IO_ADDRESS(IO_PPCS_PHYS + USB1_PREFETCH_ID));
+		readb(udc->ppcs_base + USB1_PREFETCH_ID);
 
 	irq_src = udc_readl(udc, USB_STS_REG_OFFSET) &
 				udc_readl(udc, USB_INTR_REG_OFFSET);
@@ -3039,6 +3039,28 @@ static int __init tegra_udc_probe(struct platform_device *pdev)
 		ERR("failed to map mem region\n");
 		goto err_rel_mem_region;
 	}
+
+	/* bleung added ppcs mapping from dt */
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	if (!res) {
+		err = -ENXIO;
+		ERR("failed to get platform resources\n");
+		goto err_kfree;
+	}
+	if (!request_mem_region(res->start, res->end - res->start + 1,
+				driver_name)) {
+		ERR("request mem region failed\n");
+		err = -EBUSY;
+		goto err_kfree;
+	}
+
+	udc->ppcs_base = ioremap(res->start, resource_size(res));
+	if (!udc->ppcs_base) {
+		err = -ENOMEM;
+		ERR("failed to map ppcs mem region\n");
+		goto err_rel_mem_region;
+	}
+
 
 	udc->irq = platform_get_irq(pdev, 0);
 	if (!udc->irq) {

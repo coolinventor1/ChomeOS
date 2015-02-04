@@ -104,6 +104,7 @@ struct tegra_usb_phy {
 	enum usb_phy_port_speed port_speed;
 	signed char utmi_xcvr_setup;
 	void __iomem *regs;
+	void __iomem *gizmo_base;
 	int inst;
 	bool phy_clk_on;
 	bool ctrl_clk_on;

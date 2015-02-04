@@ -201,6 +201,10 @@ static void hdmi_set_clock_regenerator(struct dw_hdmi *hdmi,
 				       unsigned int n, unsigned int cts)
 {
 	if (hdmi->id.design == 0x20) {
+		/* set ncts_atomic_write */
+		hdmi_modb(hdmi, HDMI_AUD_N3_NCTS_ATOMIC_WRITE_SET,
+			  HDMI_AUD_N3_NCTS_ATOMIC_WRITE_SET, HDMI_AUD_N3);
+
 		/* set CTS_MANUAL */
 		hdmi_modb(hdmi, HDMI_AUD_CTS3_CTS_MANUAL,
 			  HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);

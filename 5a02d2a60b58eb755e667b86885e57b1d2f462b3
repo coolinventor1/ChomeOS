@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cdbb405_1008849e",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:12:17Z",
+      "side": 1,
+      "message": "It\u0027s common to not use arbitrary abbreviations, so calibration-data is a more expected style of name.",
+      "revId": "5a02d2a60b58eb755e667b86885e57b1d2f462b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cdbb405_909d5400",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:12:17Z",
+      "side": 1,
+      "message": "This will break if you ever have two cards in the same system since you can\u0027t tell them apart.\n\nYou should consider using dev-\u003eof_node instead, presumably you have a way to associate the priv structure back to a device pointer.",
+      "revId": "5a02d2a60b58eb755e667b86885e57b1d2f462b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

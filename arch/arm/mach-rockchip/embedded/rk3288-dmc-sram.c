@@ -988,8 +988,8 @@ retry:
 		}
 	}
 
-	dmc->cur_freq = g_dmc_sram.cur_freq;
 	deidle_port(clk_gate, deidle_req);
+	dmc->cur_freq = g_dmc_sram.cur_freq;
 	dmc->training_retries = retries;
 }
 

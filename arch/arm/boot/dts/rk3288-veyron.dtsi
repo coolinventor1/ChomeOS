@@ -310,6 +310,7 @@
 	cap-mmc-highspeed;
 	mmc-hs200-1_8v;
 	disable-wp;
+	runtime-resume;
 	non-removable;
 	num-slots = <1>;
 	pinctrl-names = "default";
@@ -348,6 +349,7 @@
 	sd-uhs-sdr25;
 	sd-uhs-sdr50;
 	sd-uhs-sdr104;
+	runtime-resume;
 	card-detect-delay = <200>;
 	cd-gpios = <&gpio7 5 GPIO_ACTIVE_LOW>;
 	num-slots = <1>;

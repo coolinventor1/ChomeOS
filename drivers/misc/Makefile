@@ -56,3 +56,5 @@ obj-$(CONFIG_SRAM)		+= sram.o
 obj-y				+= mic/
 obj-$(CONFIG_GENWQE)		+= genwqe/
 obj-$(CONFIG_AXD)		+= axd/
+obj-$(CONFIG_EVENT_COUNTER)     += atu/event_timer/
+obj-$(CONFIG_ATU)               += atu/core/

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cee48c7_0d137159",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-02-05T03:57:53Z",
+      "side": 1,
+      "message": "neither read nor write are ever used.  Were these for loading over I2C?  Can we get rid of them?",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 1
+      },
+      "revId": "fcf1359a8f37c58b651a69699e2bee0603f5bae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

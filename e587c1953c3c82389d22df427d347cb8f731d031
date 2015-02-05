@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c8dbc43_718752f1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-05T23:08:04Z",
+      "side": 1,
+      "message": "Isn\u0027t this *parent_rate?  In general it\u0027s best to not hard-code clock rates and instead to use the clock framework when possible.",
+      "range": {
+        "startLine": 1275,
+        "startChar": 12,
+        "endLine": 1275,
+        "endChar": 22
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c97c455_4cd63f81",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-05T23:08:04Z",
+      "side": 1,
+      "message": "Not really your problem, but BUG_ON() isn\u0027t the appropriate way to handle this condition.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 1,
+        "endLine": 1277,
+        "endChar": 7
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c97c455_0cf51711",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-05T23:08:04Z",
+      "side": 1,
+      "message": "Couldn\u0027t these two lines be replaced by do_div(vco_rate, dmc-\u003eclkod)?",
+      "range": {
+        "startLine": 1278,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 24
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

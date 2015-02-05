@@ -240,6 +240,7 @@ void sta_info_free(struct ieee80211_local *local, struct sta_info *sta)
 			kfree(sta->tx_lat[i].bins);
 		kfree(sta->tx_lat);
 	}
+
 	if (sta->tx_consec) {
 		for (i = 0; i < IEEE80211_NUM_TIDS; i++) {
 			kfree(sta->tx_consec[i].late_bins);

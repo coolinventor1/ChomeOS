@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcfd2c74_750e42de",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-05T07:16:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcfd2c74_55369ee3",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 9
+      },
+      "revId": "c0bdcb439e5d40b371cb920412e88aed834288e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfd2c74_9547663e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 14
@@ -83,6 +107,30 @@
       "writtenOn": "2015-02-05T05:59:03Z",
       "side": 1,
       "message": "This is not expected, so, let\u0027s use the same trick as above, and before the \"reinit_completion\":\n\n\tif (WARN_ON(!vop-\u003eis_enabled))\n\t\treturn;",
+      "range": {
+        "startLine": 1245,
+        "startChar": 1,
+        "endLine": 1245,
+        "endChar": 27
+      },
+      "revId": "c0bdcb439e5d40b371cb920412e88aed834288e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c0c4078_f558703f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-02-05T07:16:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc023840_f19d28ff",
       "range": {
         "startLine": 1245,
         "startChar": 1,

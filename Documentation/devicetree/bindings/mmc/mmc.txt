@@ -40,6 +40,7 @@ Optional properties:
 - mmc-ddr-1_2v: eMMC high-speed DDR mode(1.2V I/O) is supported
 - mmc-hs200-1_8v: eMMC HS200 mode(1.8V I/O) is supported
 - mmc-hs200-1_2v: eMMC HS200 mode(1.2V I/O) is supported
+- runtime-resume: resume at runtime_resume is supported
 
 Card power and reset control:
 The following properties can be specified for cases where the MMC

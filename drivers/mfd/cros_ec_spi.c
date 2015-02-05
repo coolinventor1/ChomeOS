@@ -380,6 +380,15 @@ static int cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	u8 sum;
 	int ret = 0, final_ret;
 
+	printk(KERN_ALERT "cros_ec_pkt_xfer_spi\n");
+	printk(KERN_ALERT "  ec_msg->command = 0x%x\n", ec_msg->command);
+	printk(KERN_ALERT "  ec_msg->outsize = 0x%d\n", ec_msg->outsize);
+	printk(KERN_ALERT "  ec_msg->outdata =\n");
+
+	for (i = 0; i < ec_msg->outsize; i++) {
+		printk(KERN_ALERT "    ec_msg->outdata[%d] = 0x%x\n", i, ec_msg->outdata[i]);
+	}
+
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	request = (struct ec_host_request *)ec_dev->dout;
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
@@ -493,6 +502,12 @@ static int cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 		goto exit;
 	}
 
+	printk(KERN_ALERT "  reponse OK...\n");
+	printk(KERN_ALERT "  ec_msg->insize = %d\n", ec_msg->insize);
+
+	for (i = 0; i < ec_msg->insize; i++)
+		printk(KERN_ALERT "  ec_msg->indata[%d] = %x\n", i, ec_msg->indata[i]);
+
 	ret = len;
 exit:
 	kfree(rx_buf);
@@ -519,6 +534,15 @@ static int cros_ec_cmd_xfer_spi(struct cros_ec_device *ec_dev,
 	u8 *rx_buf;
 	int sum;
 	int ret = 0, final_ret;
+
+	printk(KERN_ALERT "cros_ec_cmd_xfer_spi\n");
+	printk(KERN_ALERT "  ec_msg->version = %x\n", ec_msg->version);
+	printk(KERN_ALERT "  ec_msg->command = %x\n", ec_msg->command);
+	printk(KERN_ALERT "  ec_msg->outdata =");
+
+	for (i = 0; i < ec_msg->outsize; i++) {
+		printk(KERN_ALERT "%x ", ec_msg->outdata[i]);
+	}
 
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);

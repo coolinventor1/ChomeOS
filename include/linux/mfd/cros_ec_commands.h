@@ -1434,6 +1434,8 @@ struct ec_response_motion_sense {
 			/* Number of sensors managed directly by the EC */
 			uint8_t sensor_count;
 
+			uint16_t lid_angle;
+
 			/*
 			 * sensor data is truncated if response_max is too small
 			 * for holding all the data.

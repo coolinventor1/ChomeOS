@@ -218,6 +218,8 @@ static void read_ec_accel_data_unsafe(struct iio_dev *indio_dev,
 	struct cros_ec_device *ec = st->ec;
 	unsigned i = 0;
 
+	printk(KERN_ALERT "read_ec_accel_data_unsafe\n");
+
 	/*
 	 * Read all sensors enabled in scan_mask. Each value is 2
 	 * bytes.
@@ -231,6 +233,9 @@ static void read_ec_accel_data_unsafe(struct iio_dev *indio_dev,
 
 		data++;
 	}
+
+	printk(KERN_ALERT "james_chao: debug\n");
+	printk(KERN_ALERT "read lid angle: %d\n", data[0]);
 }
 
 /*
@@ -253,6 +258,8 @@ static int read_ec_accel_data_lpc(struct iio_dev *indio_dev,
 	struct cros_ec_device *ec = st->ec;
 	u8 samp_id = 0xff, status = 0;
 	int attempts = 0;
+
+	printk(KERN_ALERT"read_ec_accel_data_lpc\n");
 
 	/*
 	 * Continually read all data from EC until the status byte after
@@ -307,6 +314,8 @@ static int send_motion_host_cmd(struct cros_ec_accel_state *st,
 	st->msg.insize = extra_resp_size +
 		sizeof(struct ec_response_motion_sense);
 
+	printk(KERN_ALERT "send_motion_host_cmd: st->msg.indata = %x\n", st->msg.indata);
+
 	/* Send host command. */
 	if (cros_ec_cmd_xfer_status(st->ec, &st->msg) > 0)
 		return 0;
@@ -325,6 +334,9 @@ static int read_ec_accel_data_cmd(struct iio_dev *indio_dev,
 	/*
 	 * read all sensor data through a command.
 	 */
+	printk(KERN_ALERT "read_ec_accel_data_cmd\n");
+	printk(KERN_ALERT "scan_mask = %x\n", scan_mask);
+
 	st->param.cmd = MOTIONSENSE_CMD_DUMP;
 	st->param.dump.max_sensor_count = st->sensor_num;
 	ret = send_motion_host_cmd(st, st->resp, st->sensor_num *
@@ -335,12 +347,21 @@ static int read_ec_accel_data_cmd(struct iio_dev *indio_dev,
 	}
 
 	for_each_set_bit(i, &scan_mask, indio_dev->masklength) {
+		printk(KERN_ALERT "  i = %x\n", i);
 		sensor_num = idx_to_sensor_num(st, i);
-		if (sensor_num == UNKNOWN_SENSOR_NUM)
-			*data = 0;
+		printk(KERN_ALERT "  sensor_num = %x\n", sensor_num);
+
+		if (sensor_num == UNKNOWN_SENSOR_NUM) {
+			printk(KERN_ALERT "  st->resp.dump.lid_angle = %d\n", st->resp->dump.lid_angle);
+			*data = st->resp->dump.lid_angle; 
+		}
 		else
 			*data = st->resp->dump.sensor[
 				sensor_num].data[i % MAX_AXIS];
+
+		printk(KERN_ALERT "*data = %x\n", *data);
+		printk(KERN_ALERT "ret_format == CALIBRATED: %d\n", ret_format == CALIBRATED);
+
 		/* Calibrate the data if desired. */
 		if (ret_format == CALIBRATED)
 			*data = apply_calibration(st, *data, i);
@@ -359,16 +380,23 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 	s16 data = 0;
 	int ret = IIO_VAL_INT;
 	int sensor_num = idx_to_sensor_num(st, chan->scan_index);
+
+	printk(KERN_ALERT "ec_accel_read, mask=%x, chan->scan_index = %x\n", mask, chan->scan_index);
+
 	mutex_lock(&st->cmd_lock);
 
 	switch (mask) {
 	case IIO_CHAN_INFO_RAW:
+		printk(KERN_ALERT "IIO_CHAN_INFO_RAW\n");
+
 		if (st->read_ec_accel_data(indio_dev, (1 << chan->scan_index),
 					&data, RAW) < 0)
 			ret = -EIO;
 		*val = (s16)data;
 		break;
 	case IIO_CHAN_INFO_PROCESSED:
+		printk(KERN_ALERT "IIO_CHAN_INFO_PROCESSED\n");
+
 		if (st->read_ec_accel_data(indio_dev, (1 << chan->scan_index),
 					&data, CALIBRATED) < 0)
 			ret = -EIO;

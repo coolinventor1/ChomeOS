@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c97c455_2f9e4578",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-06T00:28:07Z",
+      "side": 1,
+      "message": "It\u0027s not parent rate. I\u0027ll see if I can find if there\u0027s a way to get this though.",
+      "parentUuid": "5c8dbc43_718752f1",
+      "range": {
+        "startLine": 1275,
+        "startChar": 12,
+        "endLine": 1275,
+        "endChar": 22
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c97c455_4cd63f81",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1c97c455_0f99898f",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-06T00:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c97c455_4cd63f81",
+      "range": {
+        "startLine": 1277,
+        "startChar": 1,
+        "endLine": 1277,
+        "endChar": 7
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c97c455_0cf51711",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2015-02-05T23:08:04Z",
       "side": 1,
       "message": "Couldn\u0027t these two lines be replaced by do_div(vco_rate, dmc-\u003eclkod)?",
+      "range": {
+        "startLine": 1278,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 24
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc93d067_6b3681e4",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-06T00:28:07Z",
+      "side": 1,
+      "message": "We can use do_div, but for the dev_dbg below to make sense, we still need to have clk_rate \u003d vco_rate since do_div returns the remainder.",
+      "parentUuid": "1c97c455_0cf51711",
       "range": {
         "startLine": 1278,
         "startChar": 1,

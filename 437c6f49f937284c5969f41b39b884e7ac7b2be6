@@ -70,6 +70,24 @@
       "revId": "437c6f49f937284c5969f41b39b884e7ac7b2be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0e0cb5_2a593f42",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-06T08:23:09Z",
+      "side": 1,
+      "message": "This is not very common for there to be no gaps, but I guess checking won\u0027t hurt. Added and retested.",
+      "parentUuid": "dc0e0cb5_0afafbc9",
+      "revId": "437c6f49f937284c5969f41b39b884e7ac7b2be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

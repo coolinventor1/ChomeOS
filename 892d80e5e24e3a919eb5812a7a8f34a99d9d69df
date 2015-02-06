@@ -46,6 +46,30 @@
       "revId": "892d80e5e24e3a919eb5812a7a8f34a99d9d69df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9cf884_040418bd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T04:21:36Z",
+      "side": 1,
+      "message": "Yeah, I think u64 clk_rate is the right thing to do here.",
+      "parentUuid": "7c81a016_ea4507d5",
+      "range": {
+        "startLine": 1279,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 30
+      },
+      "revId": "892d80e5e24e3a919eb5812a7a8f34a99d9d69df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

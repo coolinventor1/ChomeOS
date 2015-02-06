@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc49ac4e_b2414060",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:55:09Z",
+      "side": 1,
+      "message": "No need for blank lines between properties.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c785c6f_56d474c2",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:55:09Z",
+      "side": 1,
+      "message": "Is this really the clock that\u0027s used for sampling?  (This is CR_PERIP_I2S_EN right?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc49ac4e_b2f300fc",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:55:09Z",
+      "side": 1,
+      "message": "nit: node names use hyphens instead of underscores.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc6e70af_f37030c8",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:55:09Z",
+      "side": 1,
+      "message": "It\u0027s convention for \"compatible\" to be the first property.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

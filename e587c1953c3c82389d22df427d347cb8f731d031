@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7ca600d5_ffc53f93",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T04:22:52Z",
+      "side": 1,
+      "message": "It\u0027s the PLL reference clock, right?  So it should be our parent\u0027s, parent\u0027s rate, which we can get through common-clock framework.",
+      "parentUuid": "5c769c13_ecd0bfcf",
+      "range": {
+        "startLine": 1275,
+        "startChar": 12,
+        "endLine": 1275,
+        "endChar": 22
+      },
+      "revId": "e587c1953c3c82389d22df427d347cb8f731d031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c97c455_4cd63f81",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 2

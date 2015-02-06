@@ -22,6 +22,30 @@
       "revId": "892d80e5e24e3a919eb5812a7a8f34a99d9d69df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c81a016_ea4507d5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-06T04:20:00Z",
+      "side": 1,
+      "message": "hrmph.  Assuming \u0027long\u0027 is 32 bit might not be such a good idea, though.  Perhaps it is better to use another u64 for clk_rate, and do_div it.",
+      "parentUuid": "dc260cf8_3027b031",
+      "range": {
+        "startLine": 1279,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 30
+      },
+      "revId": "892d80e5e24e3a919eb5812a7a8f34a99d9d69df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

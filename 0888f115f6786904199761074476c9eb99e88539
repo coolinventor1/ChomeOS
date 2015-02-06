@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcdb18ac_0963e97f",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "This line usually goes before any depends/select statements.",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 61
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcdb18ac_e934957c",
+        "filename": "sound/soc/img/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Not really necessary - should be obvious from the path.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c6360c4_b7aea87f",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Two things: a) freq_mutex is probably not the best name for this, and b) I don\u0027t think it\u0027s really necessary.  We already have the spinlock to serialize the channel programming sequences between the frame size change and hw_params/trigger, why not use it to protect everything else?  AFAICT, the mutex is only necessary because we call clk_get_rate() in img_i2s_in_check_rate().  The clk_get_rate() call needs no external serialization, so it should probably just be moved out of the critical section.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcdb18ac_0cd77749",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "nit: the convention for writel() is value first then address.",
+      "range": {
+        "startLine": 73,
+        "startChar": 61,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc424d1_64c8ca44",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "img_i2s_in_ch_writel()?",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c9e48d1_1338344a",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "img_i2s_in_ch_readl()?",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c5e54fc_188dc545",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "IMO it\u0027s more readable to have two separate img_i2s_in_change_frame_size() calls than to do the fall-through.",
+      "range": {
+        "startLine": 239,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 63
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc424d1_847ce653",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "In?",
+      "range": {
+        "startLine": 255,
+        "startChar": 15,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c8f7cad_5eed758e",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t we always flush the FIFO?",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 294,
+        "endChar": 28
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcc030c1_43d146d1",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Not sure it\u0027s necessary to have separate channels and i2s_channels variables, how about just:\n\nchannels \u003d params_channels(params) / 2;",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 29
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6958a4_1976abc1",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "It would be cleaner to bail out on !ret above rather than putting the non-error path in a large if() block.",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 10
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc424d1_64b8ca42",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "nit: I would expect probe() to go below the dai_ops.",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 56
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc424d1_e45afae9",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "%#x",
+      "range": {
+        "startLine": 419,
+        "startChar": 31,
+        "endLine": 419,
+        "endChar": 37
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c5e54fc_f849f173",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "This pattern of setting/clearing the ME bit is repeated a lot.  Maybe it makes sense to have channel_{enable,disable} helpers?",
+      "range": {
+        "startLine": 464,
+        "startChar": 3,
+        "endLine": 466,
+        "endChar": 56
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c5e54fc_5859fd40",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Is it necessary for these writes to be separate?",
+      "range": {
+        "startLine": 471,
+        "startChar": 3,
+        "endLine": 474,
+        "endChar": 56
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc424d1_c4ea5eb3",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Is there any reason to use the top-level reset over the resets internal to the I2S-in block?",
+      "range": {
+        "startLine": 573,
+        "startChar": 7,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcdb18ac_e9a93529",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "The patch adding the binding document should go before the patch adding the driver.",
+      "range": {
+        "startLine": 635,
+        "startChar": 18,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcdb18ac_099129ec",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-06T22:38:54Z",
+      "side": 1,
+      "message": "Space between \" and }",
+      "range": {
+        "startLine": 635,
+        "startChar": 28,
+        "endLine": 635,
+        "endChar": 30
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

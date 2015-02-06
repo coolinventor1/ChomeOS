@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cd4dc2d_5948c74c",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-02-06T14:06:57Z",
+      "side": 1,
+      "message": "Sure. I will use \u0027calibration-data\u0027 in updated version",
+      "parentUuid": "9cdbb405_1008849e",
+      "revId": "5a02d2a60b58eb755e667b86885e57b1d2f462b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cdbb405_909d5400",
         "filename": "drivers/bluetooth/btmrvl_main.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-02-04T19:12:17Z",
       "side": 1,
       "message": "This will break if you ever have two cards in the same system since you can\u0027t tell them apart.\n\nYou should consider using dev-\u003eof_node instead, presumably you have a way to associate the priv structure back to a device pointer.",
+      "revId": "5a02d2a60b58eb755e667b86885e57b1d2f462b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf830d4_c341765f",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-02-06T14:06:57Z",
+      "side": 1,
+      "message": "We have used different \"of_compat_str\" string for each card/chipset. It has been defined in our sdio.c file.\nExample: \"marvell,bluetooth-sd8897\"\n\nIf two same chipsets are connected, same properties will be used which is fine.\n\nWe tried to use \"dev-\u003eof_node\", but it doesn\u0027t get initialized for a host driver of given SDIO function.\n\nFollowing patch found on Google seens to add this support, but it\u0027s not a part of upstream code.\nhttps://lkml.org/lkml/2014/4/3/522",
+      "parentUuid": "9cdbb405_909d5400",
       "revId": "5a02d2a60b58eb755e667b86885e57b1d2f462b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

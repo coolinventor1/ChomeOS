@@ -88,6 +88,24 @@
       "revId": "437c6f49f937284c5969f41b39b884e7ac7b2be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd4dc2d_1618dc13",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-02-06T09:03:34Z",
+      "side": 1,
+      "message": "http://lxr.free-electrons.com/source/arch/x86/lib/memmove_64.S\n\nDoesn\u0027t look like so, which also corresponds to the specification of userspace memmove, which doesn\u0027t guarantee this. Still, if the case when no move is necessary is rare, we don\u0027t have to care, that\u0027s why I asked.",
+      "parentUuid": "dc0e0cb5_2a593f42",
+      "revId": "437c6f49f937284c5969f41b39b884e7ac7b2be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

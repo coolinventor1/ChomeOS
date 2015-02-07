@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1013bf4_fb314f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-07T04:36:54Z",
+      "side": 1,
+      "message": "(am from https://patchwork.kernel.org/patch/5783901/)",
+      "revId": "e6ba1aab5a45c9725136f7f6e530ca350b19878d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c64949b_2b2845a6",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-07T04:36:54Z",
+      "side": 1,
+      "message": "It is generally better to yield the cpu during a tight busy waiting loop like this - especially a busy loop that can take up to 1/2 a second.  Unless dw_mci_card_busy() yields, this loop will completely consume whatever CPU it is running.\n\nAlso, I usually see a loop like this as:\n\n init_timeout;\n do {\n    if (check_exit_condition())\n       exit_loop;\n    yield_cpu\n } while (!time_out);\n\nThis ensures that we check the exit condition at least once before timing out.  There is a finite probability that something will interrupt the CPU between \"init_timeout\" and the first check of the while loop entry condition, and the first timeout check will fail.  Granted this is extremely unlikely with a 500-ms timeout.\n\nHere, and elsewhere in this file (mci_send_cmd()).",
+      "range": {
+        "startLine": 824,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 2
+      },
+      "revId": "e6ba1aab5a45c9725136f7f6e530ca350b19878d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1013bf4_1bc2bb59",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-07T04:36:54Z",
+      "side": 1,
+      "message": "It is possible that the reset itself can timeout.  So, check for errors here, too, and propagate them up.",
+      "range": {
+        "startLine": 836,
+        "startChar": 1,
+        "endLine": 836,
+        "endChar": 19
+      },
+      "revId": "e6ba1aab5a45c9725136f7f6e530ca350b19878d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

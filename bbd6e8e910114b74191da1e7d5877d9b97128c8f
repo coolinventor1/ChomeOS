@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f1df52_a384c421",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1117364
+      },
+      "writtenOn": "2015-02-07T02:12:18Z",
+      "side": 1,
+      "message": "Note that as MAX98357A does not have a driver (no I2C interface) then we need to supply the dummy codec that just ignores any DAPM supplied configuration.",
+      "revId": "bbd6e8e910114b74191da1e7d5877d9b97128c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

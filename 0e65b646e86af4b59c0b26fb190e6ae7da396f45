@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b16343f1_29ad4d37",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-08T11:54:49Z",
+      "side": 1,
+      "message": "\"not immediately\" is not 2 ms !\n (a) why 2 ms?  What is taking so long?  Is there some kind of hardware de-bounce?  Is it parameterized?  Is there an interrupt when HDMI_PHY_HPD bit actually goes high?  Shouldn\u0027t we be using that irq instead, then?\n\n (b) do not use mdelay, for something this long you need a sleep so the CPU can do other things",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "0e65b646e86af4b59c0b26fb190e6ae7da396f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1493ba5_9b7a0b09",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T18:01:18Z",
+      "side": 1,
+      "message": "mod not needed; just write ATOMIC_WRITE here, and the rest of N3 below.\n\n(actually, we could probably just write all of N3 once), but I think that would be weird - N3 C3 C2 C1 N2 N1",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 11
+      },
+      "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11a88f5a_c75560b7",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T18:01:18Z",
+      "side": 1,
+      "message": "these are not needed",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 44
+      },
+      "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

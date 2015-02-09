@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91a1dfbc_40156e62",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-09T23:48:55Z",
+      "side": 1,
+      "message": "I used 3.18 as the base for my work on the codecs. This approach is common for this version of the kernel, and is also used for another codec in this family, pcm512x. I do not think it is a good idea to deviate from this",
+      "parentUuid": "3173d325_a5f6de93",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1999784_556b1edb",
         "filename": "sound/soc/codecs/pcm3060-i2c.c",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "writtenOn": "2015-02-09T22:42:58Z",
       "side": 1,
       "message": "I don\u0027t see any indication in the datasheet that the codec supports this...",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16cdb49_83bc7eb8",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-09T23:48:55Z",
+      "side": 1,
+      "message": "I am slightly confused about some aspects of the \u0027format\u0027 field. I was under the impression initially that this field is meant solely to indicate the format of the data in memory, not the transmission format. I have however seen some drivers that do use it in this manner. This problem is also present in the cpu drivers. Technically, I could change the cpu drivers to use this variable to select the frame size instead of the separate frame size controls. I am not sure if this is actually correct though. For the IMG I2S controllers the memory format and the transmission format are independant. I will look into this...",
+      "parentUuid": "11c24f57_5a17b540",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -674,6 +722,30 @@
     },
     {
       "key": {
+        "uuid": "91a1dfbc_6072b2cb",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-09T23:48:55Z",
+      "side": 1,
+      "message": "The set_sysclk is used for the most part. This initial value in necessary for the reset function as there is a wait based on a number of cycles of this clock, and set_sysclk will not be called by the card driver until after the probe function",
+      "parentUuid": "11c24f57_fa17a1b9",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 55
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318af32f_6d23f521",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1
@@ -685,6 +757,30 @@
       "writtenOn": "2015-02-09T22:42:58Z",
       "side": 1,
       "message": "I don\u0027t think this is necessary.",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 499,
+        "endChar": 22
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11708f17_e4ad3ab3",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-09T23:48:55Z",
+      "side": 1,
+      "message": "This is used in several other codec drivers, including pcm512x",
+      "parentUuid": "318af32f_6d23f521",
       "range": {
         "startLine": 499,
         "startChar": 1,

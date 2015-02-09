@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b187c328_096269a8",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-09T22:12:09Z",
+      "side": 1,
+      "message": "500 msecs worth of cput_relax() is too much as it will monopolize CPU and can only be preempted by an interrupt. Please use Daniel\u0027s suggestion and use usleep_range(), maybe changing the limits from 50,100 to something lower (20,50)?",
+      "revId": "fb448c0f9d6eb2e5f03e7be0ce5318549b38d6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

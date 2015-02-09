@@ -117,6 +117,30 @@
       "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71daab34_ff423fcc",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T19:12:35Z",
+      "side": 1,
+      "message": "no need for SET.  nor \"_MASK\".\nThis is a single bit, not a bitfield.\nLike \"HDMI_AUD_CTS3_CTS_MANUAL\".\nSee patch 5.",
+      "parentUuid": "f1105b97_8371fec6",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 44
+      },
+      "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

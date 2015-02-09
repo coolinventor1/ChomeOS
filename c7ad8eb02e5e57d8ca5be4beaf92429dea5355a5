@@ -16,6 +16,24 @@
       "revId": "c7ad8eb02e5e57d8ca5be4beaf92429dea5355a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7181cb16_4717ee40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-09T22:21:14Z",
+      "side": 1,
+      "message": "Was from Greg\u0027s, but if I wait a couple of says it will be Linus\u0027 - the merge window has opened.",
+      "parentUuid": "d1999784_152ef63d",
+      "revId": "c7ad8eb02e5e57d8ca5be4beaf92429dea5355a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

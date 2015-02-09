@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "71daab34_df6e5b67",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T19:09:43Z",
+      "side": 1,
+      "message": "I think patch #12 works well, and minimizes (slow) register accesses.",
+      "parentUuid": "11fb2f87_0cfb7703",
+      "range": {
+        "startLine": 213,
+        "startChar": 47,
+        "endLine": 213,
+        "endChar": 62
+      },
+      "revId": "378a56377da19cb429e8f593dfa88c45513db876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51f127a1_eee37f54",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 11

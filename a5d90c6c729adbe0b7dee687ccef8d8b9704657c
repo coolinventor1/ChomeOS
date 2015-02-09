@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51abe79d_1ed0edc9",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2015-02-09T23:26:44Z",
+      "side": 1,
+      "message": "How is this marking implemented?",
+      "range": {
+        "startLine": 662,
+        "startChar": 62,
+        "endLine": 663,
+        "endChar": 30
+      },
+      "revId": "a5d90c6c729adbe0b7dee687ccef8d8b9704657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

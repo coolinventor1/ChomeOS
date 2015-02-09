@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c2f31e_30d4a642",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:26:35Z",
+      "side": 1,
+      "message": "The code writes 1 here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11a88f5a_a49aa24a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:26:35Z",
+      "side": 1,
+      "message": "it also sets CTS_manual \u003d 1, and N_shift\u003d0 here, too, which should be mentioned in the commit message, if important.",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d12fd7b3_c2378259",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:26:35Z",
+      "side": 1,
+      "message": "What does this comment mean?  Do you want to set this bit or clear it?\n\nThis code sets it.  And it stays set the whole time, including in line 210/211.\n\nWhen is this bit supposed to be set and cleared?",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 23
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c2f31e_f0d5be3d",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:26:35Z",
+      "side": 1,
+      "message": "Perhaps you mean:\n\n  hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 204,
+        "endChar": 41
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

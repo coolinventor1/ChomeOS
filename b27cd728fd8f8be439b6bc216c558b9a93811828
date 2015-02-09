@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11fb2f87_2c9913e7",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-02-09T18:20:50Z",
+      "side": 1,
+      "message": "The dw_hdmi databook suggest us.\nThe following write sequence is recommended:\n1. aud_n3 (set bit ncts_atomic_write if desired)\n2. aud_cts3 (set CTS_manual and CTS value if desired/enabled)\n3. aud_cts2 (required in CTS_manual)\n4. aud_cts1 (required in CTS_manual)\n5. aud_n3 (bit ncts_atomic_write with same value as in step 1.)\n6. aud_n2\n7. aud_n1\n\nEven We can combine register setting, but seems take the order will be more suitable.",
+      "parentUuid": "f1493ba5_9b7a0b09",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 11
+      },
+      "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11a88f5a_c75560b7",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-09T18:01:18Z",
       "side": 1,
       "message": "these are not needed",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 44
+      },
+      "revId": "b27cd728fd8f8be439b6bc216c558b9a93811828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1105b97_8371fec6",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-02-09T18:20:50Z",
+      "side": 1,
+      "message": "should we keep WRITE_MASK \u0026 WRITE_SET, delete WRITE_CLEAR",
+      "parentUuid": "11a88f5a_c75560b7",
       "range": {
         "startLine": 912,
         "startChar": 0,

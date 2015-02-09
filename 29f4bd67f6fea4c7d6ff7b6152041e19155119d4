@@ -22,6 +22,30 @@
       "revId": "29f4bd67f6fea4c7d6ff7b6152041e19155119d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b15d0362_792107d1",
+        "filename": "drivers/media/rc/img-ir/img-ir-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-09T11:24:08Z",
+      "side": 1,
+      "message": "No this clock is not needed for register accesses.\nThis clock is needed for receiving ir transmissions, which can only be done after all the registers are set up. So we can leave this here.",
+      "parentUuid": "9139df03_e07ba2a2",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "29f4bd67f6fea4c7d6ff7b6152041e19155119d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

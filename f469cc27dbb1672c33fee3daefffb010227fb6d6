@@ -91,6 +91,52 @@
       "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c2f31e_70f1ceef",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:51:56Z",
+      "side": 1,
+      "message": "These should be added in the next patch, where they are used.",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 44
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d12fd7b3_82d9faae",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T09:51:56Z",
+      "side": 1,
+      "message": "Please update comment (upstream)",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 926,
+        "endChar": 51
+      },
+      "revId": "f469cc27dbb1672c33fee3daefffb010227fb6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

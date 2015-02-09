@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1cb5764_c2f68295",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-09T18:16:22Z",
+      "side": 1,
+      "message": "This is a sufficient description of testing.\n\nDid anyone attach a thermistor and verify the reported temp is close to the SoC packaging temp and tracks the SoC packaging temp with some reasonable amount of lag?",
+      "revId": "11e5f8526c1a737eecf414f10a90b764755150ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

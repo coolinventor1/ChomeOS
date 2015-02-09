@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917c7ff2_08fd070f",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:47:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure that these are totally necessary.  See my comments in the driver.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917c7ff2_481e1fd7",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:47:35Z",
+      "side": 1,
+      "message": "When listing regulators, it\u0027s useful to state the expected supply voltage, especially if they are fixed.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b19c2385_81d93a7d",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:47:35Z",
+      "side": 1,
+      "message": "Node names should be the class of device, in this case \"audio-codec\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

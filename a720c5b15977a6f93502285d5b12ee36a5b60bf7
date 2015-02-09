@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c2f31e_b0df365c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T10:13:11Z",
+      "side": 1,
+      "message": "I really do not understand how the CTS_Manual bit is supposed to work, can you try explaining again?",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "a720c5b15977a6f93502285d5b12ee36a5b60bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c2f31e_f0713ec5",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T10:13:11Z",
+      "side": 1,
+      "message": "nit, outer () not necessary here",
+      "range": {
+        "startLine": 216,
+        "startChar": 17,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "a720c5b15977a6f93502285d5b12ee36a5b60bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

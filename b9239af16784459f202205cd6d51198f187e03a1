@@ -1,0 +1,785 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3173d325_a5f6de93",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s really worth having separate modules for the I2C/SPI parts since the I2C/SPI-specific bits are pretty small.  Many of the Wolfson codecs, for example, have both the I2C and SPI interfaces in a single driver.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1999784_556b1edb",
+        "filename": "sound/soc/codecs/pcm3060-i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1999784_15b3561b",
+        "filename": "sound/soc/codecs/pcm3060-i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "The above two fields are tabbed over so that the \u0027\u003d\u0027 line up, but these two are not.  Be consistent about spacing.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_57178e40",
+        "filename": "sound/soc/codecs/pcm3060-i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "No blank line before module_i2c_drvier().",
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_f727baaf",
+        "filename": "sound/soc/codecs/pcm3060-spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Extra newline.",
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b19ee36a_d11ac4e4",
+        "filename": "sound/soc/codecs/pcm3060-spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1999784_35b85af5",
+        "filename": "sound/soc/codecs/pcm3060-spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "The above two fields are tabbed over so that the \u0027\u003d\u0027 line up, but these two are not.  Be consistent about spacing.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b19ee36a_11244c2b",
+        "filename": "sound/soc/codecs/pcm3060-spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "No need for a newline before module_spi_driver()",
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_5a17b540",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "I don\u0027t see any indication in the datasheet that the codec supports this...",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318af32f_ed844523",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "...or this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1999784_35393ad2",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Regulator supply names are usually lower-case.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b187c328_891019c7",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "If the kcontrol is named pcm3060_dac_over_mult, then it\u0027s helpful if this array is named pcm3060_dac_over_mult_names/values or something.",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b187c328_a9487df0",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Should be declared static.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b187c328_e9b35561",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Shift value should be #define.",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 4
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3173d325_c5875a25",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Be consistent with hex vs. decimal.",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b187c328_29700df4",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Same comments as the playback value kcontrol above.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b187c328_e9d99528",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "No tabs after \"#define\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 8
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1827718_aa8a2f2e",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "This should be a #define.",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1197af55_ec18cb15",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Unnecessary parenthesis.",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 53
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1197af55_cc1b0f10",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "These should be #defines.  Also, be consistent about decimal vs. hex.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 9
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1197af55_8ca667d7",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "I think it would be cleaner to split this into hw_params_adc/hw_params_dac like you have for set_dai_fmt above.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318af32f_8d20219d",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Datasheet says 16kHz-192kHz for DAC ...",
+      "range": {
+        "startLine": 343,
+        "startChar": 12,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318af32f_0d3431d9",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": ".. and 16kHz-96kHz for ADC.",
+      "range": {
+        "startLine": 354,
+        "startChar": 12,
+        "endLine": 354,
+        "endChar": 39
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318af32f_2d33ada2",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Hex constants should be lower case.",
+      "range": {
+        "startLine": 364,
+        "startChar": 22,
+        "endLine": 364,
+        "endChar": 26
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91a39fb2_501eccd6",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Use register name.",
+      "range": {
+        "startLine": 382,
+        "startChar": 12,
+        "endLine": 382,
+        "endChar": 16
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91a39fb2_b0345856",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Use register name.",
+      "range": {
+        "startLine": 390,
+        "startChar": 12,
+        "endLine": 390,
+        "endChar": 16
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91a39fb2_3085c873",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Maybe use regmap ranges instead?",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 45
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91a39fb2_1024442b",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Given the small number of registers, REGCACHE_FLAT is probably fine.",
+      "range": {
+        "startLine": 406,
+        "startChar": 15,
+        "endLine": 406,
+        "endChar": 30
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_ba344956",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "If you keep the i2c/spi drivers as separate modules, then this will need an EXPORT_SYMBOL (as will remove(), the PM ops, and the regcache config).",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 60
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_fa17a1b9",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Generally the card driver sets up and enables these.  The codec then just needs to handle -\u003eset_sysclk() and update its configuration accordingly.",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 55
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318af32f_6d23f521",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 499,
+        "endChar": 22
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1999784_75c2e25a",
+        "filename": "sound/soc/codecs/pcm3060.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Needs #ifdef guards.",
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b19ee36a_11f60c1b",
+        "filename": "sound/soc/codecs/pcm3060.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "Should be declared extern.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91a39fb2_b07a9808",
+        "filename": "sound/soc/codecs/pcm3060.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "It\u0027s conventional to use hex values for register addresses.",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b19ee36a_51f0941b",
+        "filename": "sound/soc/codecs/pcm3060.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T22:42:58Z",
+      "side": 1,
+      "message": "No need for a tab after \"#define\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

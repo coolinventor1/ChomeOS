@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1197af55_6c893bbd",
+        "filename": "arch/arm/boot/dts/bcm-cygnus.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-02-09T22:09:07Z",
+      "side": 1,
+      "message": "I wonder what is the reason for upstream to use 100K frequency instead of 400K?",
+      "revId": "013e89ad4c9ad700a24fe3fa5e418991a8f4f8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

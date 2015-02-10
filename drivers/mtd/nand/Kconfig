@@ -514,4 +514,11 @@ config MTD_NAND_XWAY
 	  Enables support for NAND Flash chips on Lantiq XWAY SoCs. NAND is attached
 	  to the External Bus Unit (EBU).
 
+config MTD_NAND_IPROC
+	tristate "Support iProc NAND"
+	depends on ARCH_BCM_IPROC
+	default ARCH_BCM_IPROC
+	help
+	  This selects the driver for the iProc NAND Controller.
+
 endif # MTD_NAND

@@ -1302,6 +1302,17 @@ static void dw_hdmi_audio_disable(struct dw_hdmi *hdmi)
 	mutex_unlock(&hdmi->audio_mutex);
 }
 
+static void dw_hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
+{
+	/* mask fifo empty and full */
+	hdmi_writeb(hdmi, HDMI_AUD_INT_FIFO_EMPTY_MASK |
+		    HDMI_AUD_INT_FIFO_FULL_MASK, HDMI_AUD_INT);
+
+	/* software reset audio fifo */
+	hdmi_modb(hdmi, HDMI_AUD_CONF0_SW_AUDIO_FIFO_RST,
+		  HDMI_AUD_CONF0_SW_AUDIO_FIFO_RST, HDMI_AUD_CONF0);
+}
+
 /* HDMI Initialization Step B.4 */
 static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 {
@@ -1427,6 +1438,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 		dev_dbg(hdmi->dev, "monitor support audio\n");
 
 		/* HDMI Initialization Step E - Configure audio */
+		dw_hdmi_audio_fifo_reset(hdmi);
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
 		dw_hdmi_audio_restore(hdmi);
 

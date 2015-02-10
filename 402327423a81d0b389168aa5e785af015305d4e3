@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d67340_8dc16157",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-02-10T02:52:59Z",
+      "side": 1,
+      "message": "Using Clock_system2 for Mono L ADC and Clock_i2s1_asrc for Stereo1 ADC allows simultaneous hotwording and normal recording from DMICs",
+      "revId": "402327423a81d0b389168aa5e785af015305d4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11e32f20_4cfdbfc0",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-02-10T02:52:59Z",
+      "side": 1,
+      "message": "Don\u0027t enable/disable DSP on codec bias level change so that normal playback/recording and hotwording can be started/stopped independently.",
+      "revId": "402327423a81d0b389168aa5e785af015305d4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

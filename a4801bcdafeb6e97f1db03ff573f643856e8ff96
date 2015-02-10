@@ -402,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "b1342308_c147823f",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T23:14:37Z",
+      "side": 1,
+      "message": "for compatibility. If a product aimed at a lower end market is made with this controller, it is entirely possible a cheap codec that doesn\u0027t support 64 bit frames may be used. This block would then have to use 32 bit frame size to play any output. For this controller, the in-memory format and the transmission format do not have to match. 64 and 32 bit frames are supported irrespective of the size of each sample in memory. If the frame size is larger, the data gets extended with 0s. If it is smaller, the lsbs are not used. I am not sure alsa supports this concept though, as it seems to consider the memory and transmission format to be the same.",
+      "parentUuid": "711b8b07_f7e300e2",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

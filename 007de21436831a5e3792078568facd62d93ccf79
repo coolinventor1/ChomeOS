@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "711b8b07_17c79437",
+        "filename": "drivers/net/wireless-3.8/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-02-10T19:32:21Z",
+      "side": 1,
+      "message": "Did you mean to add this blank line?",
+      "revId": "007de21436831a5e3792078568facd62d93ccf79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b138a35d_41ca32d0",
+        "filename": "drivers/net/wireless-3.8/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-02-10T19:32:21Z",
+      "side": 1,
+      "message": "Inconsistent indent (\u003e8 spaces instead of tab)",
+      "revId": "007de21436831a5e3792078568facd62d93ccf79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "319e73d1_4dae99af",
+        "filename": "drivers/net/wireless-3.8/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-02-10T19:32:21Z",
+      "side": 1,
+      "message": "No validation of hostcmd_buf-\u003elen before use.",
+      "revId": "007de21436831a5e3792078568facd62d93ccf79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

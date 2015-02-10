@@ -450,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "b1342308_a144fe3b",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T23:34:31Z",
+      "side": 1,
+      "message": "To clarify... is your opinion that I should leave 32 bit frames out of the i2s out driver completely for now, and patch later if the need for this arises in a product? And for the i2s in where the channel swap issue is not present, use the format to decide the frame size?",
+      "parentUuid": "f60131f4_fb002f32",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

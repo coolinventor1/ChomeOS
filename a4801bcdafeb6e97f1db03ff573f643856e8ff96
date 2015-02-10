@@ -234,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "f1269b4e_936adcd6",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T10:38:20Z",
+      "side": 1,
+      "message": "The i2s-out 16-bit packed mode is incorrect. The endianness causes the channels to swap. This is why it is omitted currently. The i2s-in does not have this problem.",
+      "parentUuid": "31ff53ba_05daf21c",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

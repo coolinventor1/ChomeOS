@@ -16,6 +16,24 @@
       "revId": "013e89ad4c9ad700a24fe3fa5e418991a8f4f8ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11e32f20_acbe638f",
+        "filename": "arch/arm/boot/dts/bcm-cygnus.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-02-10T03:38:32Z",
+      "side": 1,
+      "message": "Lowest common denominator, or typical use case, possibly?",
+      "parentUuid": "1197af55_6c893bbd",
+      "revId": "013e89ad4c9ad700a24fe3fa5e418991a8f4f8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

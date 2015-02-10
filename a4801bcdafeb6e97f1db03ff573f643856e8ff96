@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "b10d03ec_f9e5972e",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T18:15:23Z",
+      "side": 1,
+      "message": "If you look at the data register description for i2s out and in when 16-bit packed is being used, one has the left channel bits in the 16msbs of the 32-bit register, and the other has the left channel in the 16lsbs. The latter is correct after endian swapping has occurred for each 4 byte word. The former results in the channels being swapped. The codecs both support 64 bit frame sizes, with any excess bits that are not used as data being ignored. Specifically, The PCM3060 codec supports 64 and 48 bit frame sizes (48 not avilable when the codec is the clock master). For the PCM3168A, 64, 48 and 32 sizes are available... but there are various restrictions for certain formats and differences for slave and master modes. There is a table that explains this in the TRM. 99% of my testing has been done using 64 bit frames, some i2s in testing has been done using 16-bit packed format, but the frame size being used was still 64",
+      "parentUuid": "91647f9b_cb7f29ce",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

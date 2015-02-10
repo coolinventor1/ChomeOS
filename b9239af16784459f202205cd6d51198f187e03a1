@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "71bf0bdf_778ef046",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T04:55:53Z",
+      "side": 1,
+      "message": "Is there a situation in which memory format !\u003d transmission format?\n\nAnd it does look like the i2s-{in,out} drivers are handling formats and frame size incorrectly now that I look at it....",
+      "parentUuid": "f16cdb49_83bc7eb8",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318af32f_ed844523",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1

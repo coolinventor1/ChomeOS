@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b19c2385_c1d502b9",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Are all of these really supported?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51abe79d_1eaeadae",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "These should all be declared static.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a833a2_7d0b774e",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Be consistent with decimal vs. hex.",
+      "range": {
+        "startLine": 132,
+        "startChar": 31,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71a62bd5_3f784710",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "No tabs after #define.",
+      "range": {
+        "startLine": 256,
+        "startChar": 7,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51abe79d_9e2cfd42",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Define these in terms of ARRAY_SIZE(scki_ratios)?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 39
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1b13b0e_db3853d0",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Extra newline.",
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1b13b0e_9b32cbea",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Unnecessary parenthesis.",
+      "range": {
+        "startLine": 308,
+        "startChar": 1,
+        "endLine": 308,
+        "endChar": 67
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a833a2_20538421",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "These values should be #defines.  Also please be consistent with hex vs. decimal.",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 10
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1b13b0e_1bf11b9b",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "I think this only supports up to 96kHz.",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 38
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a833a2_3d05efb5",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Hex constants should be lower case.",
+      "range": {
+        "startLine": 468,
+        "startChar": 28,
+        "endLine": 468,
+        "endChar": 32
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a833a2_2085c41c",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Anything referenced from the SPI or I2C drivers needs an EXPORT_SYMBOL_GPL.",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 18
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917c7ff2_8b31f117",
+        "filename": "sound/soc/codecs/pcm3168a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "Needs #ifdef guards.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917c7ff2_cb2be9a5",
+        "filename": "sound/soc/codecs/pcm3168a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:12:07Z",
+      "side": 1,
+      "message": "No tabs after \"#define\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "ac1ea49eef8bd9116a1b7f1b4f9cb9c5445e57c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

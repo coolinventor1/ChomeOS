@@ -22,6 +22,30 @@
       "revId": "b93fe2543fdef7e00eab148df818edb2ad328650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71ee2b36_9fc9d3b2",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-10T16:40:45Z",
+      "side": 1,
+      "message": "Oh, I see the dw_hdmi actually reads:\n  HDMI_IH_PHY_STAT0_HPD\n\nAnd audio is reading:\n  HDMI_PHY_STAT0_HPD\n\nIs the problem that the audio irq needs to wait for the dw_hdmi threaded irq to complete - or maybe for it to call dw_hdmi_poweron?\n\nWhat is this sleep really waiting for?",
+      "parentUuid": "91e9df2d_80b1760e",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "b93fe2543fdef7e00eab148df818edb2ad328650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "f1b13b0e_3b885736",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T00:07:43Z",
+      "side": 1,
+      "message": "And I suppose these can remain upper-case since that\u0027s what the pcm512x driver does (and it was written by the ASoC and regulator maintainer :))",
+      "parentUuid": "d1999784_35393ad2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b187c328_891019c7",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1

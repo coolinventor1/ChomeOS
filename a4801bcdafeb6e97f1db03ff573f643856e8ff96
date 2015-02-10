@@ -282,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "91647f9b_ab5f55af",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T17:20:55Z",
+      "side": 1,
+      "message": "Looks like gerrit tossed my comment... Anyway, I believe frame size should not be exposed as a kcontrol and should be instead determined by the format.",
+      "parentUuid": "d181974d_d20cc43a",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

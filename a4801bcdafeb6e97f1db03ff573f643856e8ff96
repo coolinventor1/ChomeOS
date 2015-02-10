@@ -306,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "11fdefe8_7ce3392f",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T17:24:55Z",
+      "side": 1,
+      "message": "okay, but as I said the 16-bit format is incorrect and the channels get switched, so this would result in this driver not exposing a way to use 16-bit frames.",
+      "parentUuid": "91647f9b_ab5f55af",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1
@@ -388,6 +412,30 @@
       "side": 1,
       "message": "S24_LE?",
       "parentUuid": "b186e363_d16044fa",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 39
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31f0330f_3d008f2f",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T17:24:55Z",
+      "side": 1,
+      "message": "Nope. S24_LE has the 3 data bytes in the LSBs. There is no format that supports the 3 data bytes being in the MSBS (but this is how it is used by the hardware)",
+      "parentUuid": "91647f9b_ab36757d",
       "range": {
         "startLine": 270,
         "startChar": 1,

@@ -258,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "d181974d_d20cc43a",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T10:41:46Z",
+      "side": 1,
+      "message": "I dont see any comments regarding this in the i2s in comments.",
+      "parentUuid": "51d4c72d_5608944f",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 2
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c756877_b5ba209e",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1
@@ -292,6 +316,30 @@
       "writtenOn": "2015-02-10T01:02:37Z",
       "side": 1,
       "message": "Looks like this supports 16/18/20/22/24/26/28/30 bit formats as well.",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 39
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b186e363_d16044fa",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-10T10:41:46Z",
+      "side": 1,
+      "message": "The hardware does, but alsa doesnt. The only available format that matches one of the alsa formats is s32_le for the i2s out",
+      "parentUuid": "51d4c72d_d6426463",
       "range": {
         "startLine": 270,
         "startChar": 1,

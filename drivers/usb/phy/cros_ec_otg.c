@@ -24,6 +24,7 @@
 #include <linux/platform_device.h>
 #include <linux/usb/otg.h>
 #include <linux/workqueue.h>
+#include <linux/pinctrl/consumer.h>
 
 #define CROS_EC_OTG_POLLING_DELAY msecs_to_jiffies(1000)
 
@@ -174,6 +175,7 @@ static void cros_ec_otg_check(struct work_struct *work)
 	struct cros_ec_device *ec = cros_otg->ec;
 	int err;
 	int role;
+	struct pinctrl *pctl;
 
 	err = cros_ec_otg_get_role(dev, cros_otg->ec, 0, &role);
 	if (err)
@@ -183,6 +185,19 @@ static void cros_ec_otg_check(struct work_struct *work)
 		dev_info(dev, "role switch! role = %s\n",
 			 role == DATA_ROLE_UFP ? "UFP" : "DFP");
 		cros_otg->role = role;
+		if (role == DATA_ROLE_UFP) {
+			pctl = pinctrl_get_select(dev, "dev");
+			if (IS_ERR(pctl)) {
+				dev_err(dev, "%s: failed to get pinctrl state\n", __func__);
+				return;
+			}
+		} else {
+			pctl = pinctrl_get_select(dev, "host");
+			if (IS_ERR(pctl)) {
+				dev_err(dev, "%s: failed to get pinctrl state\n", __func__);
+				return;
+			}
+		}
 	}
 
 	schedule_delayed_work(&cros_otg->poll_work, CROS_EC_OTG_POLLING_DELAY);

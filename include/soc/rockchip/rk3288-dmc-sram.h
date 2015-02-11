@@ -178,6 +178,11 @@ struct rk3288_dmcclk {
 	u32 dtar[NUM_MC_CHANNEL_MAX];
 	void __iomem *ddr_regs[NUM_MC_CHANNEL_MAX];
 	void __iomem *phy_regs[NUM_MC_CHANNEL_MAX];
+	phys_addr_t ddr_regs_phys[NUM_MC_CHANNEL_MAX];
+	phys_addr_t phy_regs_phys[NUM_MC_CHANNEL_MAX];
+	size_t ddr_regs_len[NUM_MC_CHANNEL_MAX];
+	size_t phy_regs_len[NUM_MC_CHANNEL_MAX];
+
 	void __iomem *cru;
 	/*
 	 * We access at these without locking. The reason this works is that we
@@ -189,10 +194,28 @@ struct rk3288_dmcclk {
 	void __iomem *pmu;
 	void __iomem *sgrf;
 	void __iomem *noc;
+	phys_addr_t cru_phys;
+	phys_addr_t grf_phys;
+	phys_addr_t pmu_phys;
+	phys_addr_t noc_phys;
+	size_t cru_len;
+	size_t grf_len;
+	size_t pmu_len;
+	size_t noc_len;
 
 	struct rockchip_dmc_sram_params *sram_params;
-	void __iomem *sram;
-	void __iomem *sram_stack;
+	void *sram;
+	void *sram_stack;
+	void *sram_mm;
+
+	phys_addr_t sram_phys;
+	phys_addr_t sram_mm_phys;
+
+	size_t sram_len;
+	size_t sram_mm_len;
+	size_t sram_mm_next;
+
+	u32 ttbr0;
 
 	u32 ddr_type;
 	/* Only record the max capability per die. */

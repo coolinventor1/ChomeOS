@@ -157,6 +157,8 @@ struct dmc_sram {
 	u32 channel_num;
 	u32 dtar[NUM_MC_CHANNEL_MAX];
 
+	u32 ttbr0;
+
 	void __iomem *sram;
 
 	u32 ddr_type;
@@ -826,6 +828,29 @@ static void ddr_selfrefresh_enter(u32 nmhz)
 	}
 }
 
+static void dmc_save_ttbr0(u32 *ttbr0)
+{
+	u32 r0;
+
+	asm volatile ("mrc	p15, 0, %0, c2, c0, 0\n" : "=r" (r0));
+	*ttbr0 = r0;
+}
+
+static void dmc_set_ttbr0(u32 ttbr0)
+{
+	const int zero = 0;
+
+	/* Set translation table registers. */
+	asm volatile ("mcr	p15, 0, %0, c2, c0, 0\n" : : "r" (ttbr0));
+	isb();
+
+	/* Invalidate TLB and branch predictor. */
+	asm volatile ("mcr      p15, 0, r0, c8, c7, 0\n");
+	isb();
+	asm volatile ("mcr      p15, 0, %0, c7, c5, 0\n" : : "r" (zero));
+	isb();
+}
+
 static bool cpu_pause[NR_CPUS];
 static u32 major_cpu;
 
@@ -872,11 +897,17 @@ static void set_major_cpu_paused(unsigned int cpu, bool pause)
 static void pause_cpu_in_sram(void *arg)
 {
 	unsigned int cpu = (unsigned int)arg;
+	u32 ttbr0;
+
+	dmc_save_ttbr0(&ttbr0);
+	dmc_set_ttbr0(g_dmc_sram.ttbr0);
 
 	set_cpux_paused(cpu, true);
 	while (is_cpu0_paused(cpu))
 		continue;
 	set_cpux_paused(cpu, false);
+
+	dmc_set_ttbr0(ttbr0);
 }
 
 static void ddr_adjust_config(u32 ch)
@@ -906,30 +937,16 @@ static void ddr_adjust_config(u32 ch)
 
 static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 {
-	g_dmc_sram.cur_freq = dmc->cur_freq;
-	g_dmc_sram.target_freq = dmc->target_freq;
-	g_dmc_sram.freq_slew = dmc->freq_slew;
-	g_dmc_sram.dqstr_value = dmc->dqstr_value;
-
 	g_dmc_sram.channel_num = dmc->channel_num;
 	g_dmc_sram.dtar[0] = dmc->dtar[0];
 	g_dmc_sram.dtar[1] = dmc->dtar[1];
+	g_dmc_sram.ttbr0 = dmc->ttbr0;
 	g_dmc_sram.sram = dmc->sram;
 	g_dmc_sram.ddr_type = dmc->ddr_type;
 	g_dmc_sram.odt_disable_freq = dmc->oftimings.odt_disable_freq;
 	g_dmc_sram.dll_disable_freq = dmc->oftimings.dll_disable_freq;
 
-	if (dmc->target_freq <= dmc->oftimings.sr_enable_freq)
-		g_dmc_sram.sr_cnt = dmc->oftimings.sr_cnt;
-	else
-		g_dmc_sram.sr_cnt = 0;
-
-	if (dmc->target_freq <= dmc->oftimings.pd_enable_freq)
-		g_dmc_sram.pd_cnt = dmc->oftimings.pd_cnt;
-	else
-		g_dmc_sram.pd_cnt = 0;
-
-	g_dmc_sram.regtiming = dmc->regtiming;
+	g_dmc_sram.regtiming = &g_ddr_timing;
 
 	p_cru_reg = dmc->cru;
 	p_grf_reg = dmc->grf;
@@ -947,6 +964,24 @@ static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 		ddr_ch[0].mem_type = dmc->ddr_type;
 		ddr_ch[1].mem_type = DRAM_MAX;
 	}
+}
+
+static void dmc_sram_update(struct rk3288_dmcclk *dmc)
+{
+	g_dmc_sram.cur_freq = dmc->cur_freq;
+	g_dmc_sram.target_freq = dmc->target_freq;
+	g_dmc_sram.freq_slew = dmc->freq_slew;
+	g_dmc_sram.dqstr_value = dmc->dqstr_value;
+
+	if (dmc->target_freq <= dmc->oftimings.sr_enable_freq)
+		g_dmc_sram.sr_cnt = dmc->oftimings.sr_cnt;
+	else
+		g_dmc_sram.sr_cnt = 0;
+
+	if (dmc->target_freq <= dmc->oftimings.pd_enable_freq)
+		g_dmc_sram.pd_cnt = dmc->oftimings.pd_cnt;
+	else
+		g_dmc_sram.pd_cnt = 0;
 
 	clkod = dmc->clkod;
 	clkr = dmc->clkr;
@@ -956,28 +991,18 @@ static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 static void dmc_set_rate_in_sram(void *arg)
 {
 	struct rk3288_dmcclk *dmc = (struct rk3288_dmcclk *)arg;
-	u32 tmp, n, cs[CH_MAX], ch, deidle_req, clk_gate[CLKGATE_MAX_NUM];
+	u32 cs[CH_MAX], ch, deidle_req, clk_gate[CLKGATE_MAX_NUM];
+	unsigned int ttbr0;
 	int retries = 0;
 	bool success = false;
 
-	dmc_sram_init(dmc);
-	/* read the need register to confirm TLB cached */
-	for (n = 0; n < (64 * 1024) / 4096; n++) {
-		n = readl(g_dmc_sram.sram + n * 4096);
-		barrier();
-	}
-	for (n = 0; n < g_dmc_sram.channel_num; n++) {
-		tmp = __raw_readl(ddr_ch[n].p_ddr_reg + DDR_PCTL_SCFG);
-		tmp = __raw_readl(ddr_ch[n].p_phy_reg + DDR_PUBL_RIDR);
-		tmp = __raw_readl(ddr_ch[n].p_msch_reg + MSCH_DDRCONFIG);
-	}
-	n = __raw_readl(p_cru_reg + CRU_PLL_CON(0, 0));
-	n = __raw_readl(p_pmu_reg + PMU_WAKEUP_CFG0);
-	n = __raw_readl(p_grf_reg + GRF_SOC_CON0);
-
-	/* ddr enter self-refresh mode or precharge power-down mode */
+	dmc_sram_update(dmc);
 	deidle_req = idle_port(clk_gate);
+
+	dmc_save_ttbr0(&ttbr0);
+	dmc_set_ttbr0(g_dmc_sram.ttbr0);
 	idle_core();
+	/* ddr enter self-refresh mode or precharge power-down mode */
 	ddr_selfrefresh_enter(g_dmc_sram.target_freq);
 
 	/* change frequence */
@@ -1012,6 +1037,7 @@ static void dmc_set_rate_in_sram(void *arg)
 	}
 
 	deidle_core();
+	dmc_set_ttbr0(ttbr0);
 	deidle_port(clk_gate, deidle_req);
 	dmc->cur_freq = g_dmc_sram.cur_freq;
 	dmc->training_retries = retries;
@@ -1024,7 +1050,8 @@ static struct dmc_regtiming *dmc_get_regtiming_addr(void)
 
 static struct rockchip_dmc_sram_params dmc_sram_params;
 
-struct rockchip_dmc_sram_params *__attribute__((section(".init")))init(void)
+struct rockchip_dmc_sram_params *__attribute__((section(".init")))
+init(struct rk3288_dmcclk *dmc)
 {
 	dmc_sram_params.pause_cpu_in_sram = pause_cpu_in_sram;
 	dmc_sram_params.set_major_cpu = set_major_cpu;
@@ -1033,6 +1060,8 @@ struct rockchip_dmc_sram_params *__attribute__((section(".init")))init(void)
 	dmc_sram_params.is_cpux_paused = is_cpux_paused;
 	dmc_sram_params.dmc_set_rate_in_sram = dmc_set_rate_in_sram;
 	dmc_sram_params.dmc_get_regtiming_addr = dmc_get_regtiming_addr;
+
+	dmc_sram_init(dmc);
 
 	return &dmc_sram_params;
 }

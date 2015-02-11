@@ -565,7 +565,7 @@
 		};
 		ddr_sram: ddr-sram@1000 {
 			compatible = "rockchip,rk3288-ddr-sram";
-			reg = <0x1000 0x4000>;
+			reg = <0x1000 0x17000>;
 		};
 	};
 

@@ -20,8 +20,8 @@ reserve_thermal: reserve_thermal {
 };
 
 cpu_thermal: cpu_thermal {
-	polling-delay-passive = <1000>; /* milliseconds */
-	polling-delay = <5000>; /* milliseconds */
+	polling-delay-passive = <250>; /* milliseconds */
+	polling-delay = <1000>; /* milliseconds */
 
 			/* sensor	ID */
 	thermal-sensors = <&tsadc	1>;
@@ -30,12 +30,12 @@ cpu_thermal: cpu_thermal {
 	trips {
 		cpu_alert0: cpu_alert0 {
 			temperature = <80000>; /* millicelsius */
-			hysteresis = <2000>; /* millicelsius */
+			hysteresis = <10000>; /* millicelsius */
 			type = "passive";
 		};
 		cpu_crit: cpu_crit {
 			temperature = <120000>; /* millicelsius */
-			hysteresis = <2000>; /* millicelsius */
+			hysteresis = <10000>; /* millicelsius */
 			type = "critical";
 		};
 	};
@@ -50,8 +50,8 @@ cpu_thermal: cpu_thermal {
 };
 
 gpu_thermal: gpu_thermal {
-	polling-delay-passive = <1000>; /* milliseconds */
-	polling-delay = <5000>; /* milliseconds */
+	polling-delay-passive = <250>; /* milliseconds */
+	polling-delay = <1000>; /* milliseconds */
 
 			/* sensor	ID */
 	thermal-sensors = <&tsadc	2>;
@@ -60,12 +60,12 @@ gpu_thermal: gpu_thermal {
 	trips {
 		gpu_alert0: gpu_alert0 {
 			temperature = <80000>; /* millicelsius */
-			hysteresis = <2000>; /* millicelsius */
+			hysteresis = <10000>; /* millicelsius */
 			type = "passive";
 		};
 		gpu_crit: gpu_crit {
 			temperature = <120000>; /* millicelsius */
-			hysteresis = <2000>; /* millicelsius */
+			hysteresis = <10000>; /* millicelsius */
 			type = "critical";
 		};
 	};

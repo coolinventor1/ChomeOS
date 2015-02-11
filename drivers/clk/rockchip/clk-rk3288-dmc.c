@@ -8,6 +8,9 @@
 */
 
 #include <asm/cacheflush.h>
+#include <asm/mach/map.h>
+#include <asm/pgalloc.h>
+#include <asm/pgtable.h>
 
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
@@ -1543,6 +1546,147 @@ static void dmc_init_ddr_info(struct rk3288_dmcclk *dmc, u32 ch)
 	dev_dbg(dmc->dev, "freq = %dMHz\n", dmc->cur_freq);
 }
 
+/* Map pages into sram page tables. */
+static int rk3288_add_sram_mm(struct rk3288_dmcclk *dmc, u32 va, u32 pa,
+			      size_t pages, unsigned long type)
+{
+	const struct mem_type *mtype = get_mem_type(type);
+	pgd_t *pgd;
+	pud_t *pud;
+	pmd_t *pmd;
+	pmdval_t pmd_new, pmd_prot;
+	unsigned long pte_offset;
+	pte_t *pte;
+	u32 virt, phys;
+	int i;
+
+	pmd_prot = get_prot_l1(mtype);
+
+	for (i = 0; i < pages; i++) {
+		virt = va + i * PAGE_SIZE;
+		phys = pa + i * PAGE_SIZE;
+		pgd = (pgd_t *)dmc->sram_mm + pgd_index(virt);
+		pud = pud_offset(pgd, virt);
+		pmd = pmd_offset(pud, virt);
+
+		/* We're using 2-level page tables, so only check pmd. */
+		if (pmd_none(*pmd)) {
+			pte_offset = dmc->sram_mm_next;
+			dmc->sram_mm_next += PTE_HWTABLE_OFF + PTE_HWTABLE_SIZE;
+			if (dmc->sram_mm_next > dmc->sram_mm_len)
+				return -ENOMEM;
+
+			memset(dmc->sram_mm + pte_offset, 0x0,
+			       (PTE_HWTABLE_OFF + PTE_HWTABLE_SIZE));
+
+			pmd_new = ((pmdval_t)dmc->sram_mm_phys + pte_offset);
+			__pmd_populate(pmd, pmd_new, pmd_prot);
+		} else {
+			pte_offset = (pmd_val(*pmd) & 0xFFFFFC00);
+			pte_offset -= (u32)dmc->sram_mm_phys + PTE_HWTABLE_OFF;
+		}
+
+		pte = (pte_t *)(dmc->sram_mm + pte_offset);
+		pte += pte_index(virt);
+		set_pte_ext(pte, (phys & PAGE_MASK) |
+				  __pgprot(get_prot_pte(mtype)), 0);
+	}
+
+	return 0;
+}
+
+/*
+ * Init page tables for sram so ddr isn't accessible. This works outside a lot
+ * of the kernel page table code since we are using sram instead of ddr.
+ */
+static int rk3288_sram_mm_init(struct rk3288_dmcclk *dmc)
+{
+	struct device *dev = dmc->dev;
+	pgd_t *pgd;
+	size_t pgd_size = PTRS_PER_PGD * sizeof(*pgd);
+	size_t mm_offset;
+	int i, ret;
+
+	dmc->sram_mm_next = 0;
+	/* Align to first level page table size. */
+	if (dmc->sram_mm_phys & (pgd_size - 1)) {
+		mm_offset = pgd_size - (dmc->sram_mm_phys & (pgd_size - 1));
+		dmc->sram_mm +=  mm_offset;
+		dmc->sram_mm_phys += mm_offset;
+		dmc->sram_mm_len -= mm_offset;
+	}
+
+	pgd = dmc->sram_mm;
+	dmc->sram_mm_next += pgd_size;
+	if (dmc->sram_mm_next > dmc->sram_mm_len)
+		return -ENOMEM;
+
+	memset(pgd, 0x0, pgd_size);
+	dmc->ttbr0 = dmc->sram_mm_phys;
+
+	ret = rk3288_add_sram_mm(dmc, (u32)dmc->sram, (u32)dmc->sram_phys,
+				 DIV_ROUND_UP(dmc->sram_len, PAGE_SIZE),
+				 MT_MEMORY_RWX_NONCACHED);
+	if (ret) {
+		dev_err(dev, "Error mapping sram into sram\n");
+		return ret;
+	}
+	ret = rk3288_add_sram_mm(dmc, (u32)dmc->cru, (u32)dmc->cru_phys,
+				 DIV_ROUND_UP(dmc->cru_len, PAGE_SIZE),
+				 MT_UNCACHED);
+	if (ret) {
+		dev_err(dev, "Error mapping cru into sram\n");
+		return ret;
+	}
+	ret = rk3288_add_sram_mm(dmc, (u32)dmc->grf, (u32)dmc->grf_phys,
+				 DIV_ROUND_UP(dmc->grf_len, PAGE_SIZE),
+				 MT_UNCACHED);
+	if (ret) {
+		dev_err(dev, "Error mapping grf into sram\n");
+		return ret;
+	}
+	ret = rk3288_add_sram_mm(dmc, (u32)dmc->pmu, (u32)dmc->pmu_phys,
+				 DIV_ROUND_UP(dmc->pmu_len, PAGE_SIZE),
+				 MT_UNCACHED);
+	if (ret) {
+		dev_err(dev, "Error mapping pmu into sram\n");
+		return ret;
+	}
+	ret = rk3288_add_sram_mm(dmc, (u32)dmc->noc, (u32)dmc->noc_phys,
+				 DIV_ROUND_UP(dmc->noc_len, PAGE_SIZE),
+				 MT_UNCACHED);
+	if (ret) {
+		dev_err(dev, "Error mapping noc into sram\n");
+		return ret;
+	}
+
+	for (i = 0; i < dmc->channel_num; i++) {
+		ret = rk3288_add_sram_mm(dmc, (u32)dmc->ddr_regs[i],
+					 (u32)dmc->ddr_regs_phys[i],
+					 DIV_ROUND_UP(dmc->ddr_regs_len[i],
+						      PAGE_SIZE),
+					 MT_UNCACHED);
+		if (ret) {
+			dev_err(dev, "Error mapping ddr regs into sram\n");
+			return ret;
+		}
+		ret = rk3288_add_sram_mm(dmc, (u32)dmc->phy_regs[i],
+					 (u32)dmc->phy_regs_phys[i],
+					 DIV_ROUND_UP(dmc->phy_regs_len[i],
+						      PAGE_SIZE),
+					 MT_UNCACHED);
+		if (ret) {
+			dev_err(dev, "Error mapping phy regs into sram\n");
+			return ret;
+		}
+	}
+
+	return 0;
+}
+
+#define SRAM_STACK_OFFSET	64
+#define SRAM_PAGE_TABLE_OFFSET	0x4000
+
 /* SRAM section definitions from the linker */
 static int rk3288_sram_init(struct rk3288_dmcclk *dmc)
 {
@@ -1551,7 +1695,9 @@ static int rk3288_sram_init(struct rk3288_dmcclk *dmc)
 	void *end =
 		&_binary_arch_arm_mach_rockchip_embedded_rk3288_sram_bin_end;
 	u32 size = end - start;
+	int ret;
 
+	dmc->sram_stack = dmc->sram + dmc->sram_len - SRAM_STACK_OFFSET;
 	flush_cache_all();
 
 	memset(dmc->sram, 0x0, size);
@@ -1575,13 +1721,19 @@ static int rk3288_sram_init(struct rk3288_dmcclk *dmc)
 	dsb();
 	isb();
 
+	/* Setup the sram page table's pgd used in set_rate and pause_cpu. */
+	ret = rk3288_sram_mm_init(dmc);
+	if (ret)
+		return ret;
+
 	/*
 	 * We need to init the struct that contains the function pointers for
 	 * calling into the sram code. It's position independent code, so we
-	 * can't statically init it.
+	 * can't statically init it. It also inits information in sram based on
+	 * the values in dmc.
 	 */
-	dmc->sram_params = ((struct rockchip_dmc_sram_params *(*)(void))
-			(dmc->sram))();
+	dmc->sram_params = ((struct rockchip_dmc_sram_params *(*)
+			    (struct rk3288_dmcclk *))(dmc->sram))(dmc);
 	dmc->regtiming = dmc->sram_params->dmc_get_regtiming_addr();
 	dmc->p_ctl_timing = &dmc->regtiming->ctl_timing;
 	dmc->p_phy_timing = &dmc->regtiming->phy_timing;
@@ -1591,14 +1743,21 @@ static int rk3288_sram_init(struct rk3288_dmcclk *dmc)
 	return 0;
 }
 
-static void __iomem *rk3288_get_iomem(struct device *dev, const char *name)
+/*
+ * Get the physical address and length of iomem from teh device tree and map it
+ * in the kernel and sram page table.
+ */
+static void __iomem *rk3288_getmap_iomem(struct rk3288_dmcclk *dmc,
+					 const char *name, phys_addr_t *phys,
+					 size_t *len)
 {
+	struct device *dev = dmc->dev;
 	struct device_node *node;
 	struct resource res;
 	void __iomem *mem;
 	int err;
 
-	node = of_parse_phandle(dev->of_node, name, 0);
+	node = of_parse_phandle(dmc->dev->of_node, name, 0);
 	if (!node) {
 		dev_err(dev, "Could not find DTS param for %s\n", name);
 		return ERR_PTR(-ENODEV);
@@ -1614,10 +1773,13 @@ static void __iomem *rk3288_get_iomem(struct device *dev, const char *name)
 	if (IS_ERR(mem))
 		dev_err(dev, "Could not map %s\n", name);
 
+	if (len)
+		*len = DIV_ROUND_UP(res.end - res.start + 1, PAGE_SIZE);
+	if (phys)
+		*phys = res.start;
+
 	return mem;
 }
-
-#define SRAM_STACK_OFFSET	64
 
 static int rk3288_dmcclk_probe(struct platform_device *pdev)
 {
@@ -1656,28 +1818,6 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 		return PTR_ERR(dmc->pclk_publ1);
 	}
 
-	/*
-	 * Get cru, grf, sgrf, pmu base regs. We can't use the regmap API when
-	 * we turn off DDR, so we're just using iomem right here. Any registers
-	 * not owned by ddr clk are unchanged after changing the ddr clk
-	 * frequency.
-	 */
-	dmc->cru = rk3288_get_iomem(dmc->dev, "rockchip,cru");
-	if (IS_ERR(dmc->cru))
-		return PTR_ERR(dmc->cru);
-	dmc->grf = rk3288_get_iomem(dmc->dev, "rockchip,grf");
-	if (IS_ERR(dmc->grf))
-		return PTR_ERR(dmc->grf);
-	dmc->pmu = rk3288_get_iomem(dmc->dev, "rockchip,pmu");
-	if (IS_ERR(dmc->pmu))
-		return PTR_ERR(dmc->pmu);
-	dmc->sgrf = rk3288_get_iomem(dmc->dev, "rockchip,sgrf");
-	if (IS_ERR(dmc->sgrf))
-		return PTR_ERR(dmc->sgrf);
-	dmc->noc = rk3288_get_iomem(dmc->dev, "rockchip,noc");
-	if (IS_ERR(dmc->noc))
-		return PTR_ERR(dmc->noc);
-
 	node = of_parse_phandle(pdev->dev.of_node, "rockchip,sram", 0);
 	if (!node) {
 		dev_err(dmc->dev, "cannot get sram location\n");
@@ -1695,13 +1835,42 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 		dev_err(dmc->dev, "Could not map sram\n");
 		return PTR_ERR(dmc->sram);
 	}
-	dmc->sram_stack = dmc->sram + res.end - res.start + 1 -
-			  SRAM_STACK_OFFSET;
-	ret = rk3288_sram_init(dmc);
-	if (ret) {
-		dev_err(dmc->dev, "%s: fail to init sram\n", __func__);
-		return ret;
-	}
+	dmc->sram_len = SRAM_PAGE_TABLE_OFFSET;
+	dmc->sram_phys = res.start;
+	dmc->sram_mm = dmc->sram + SRAM_PAGE_TABLE_OFFSET;
+	dmc->sram_mm_len = res.end - res.start + 1 - SRAM_PAGE_TABLE_OFFSET;
+	dmc->sram_mm_phys = (phys_addr_t)res.start + SRAM_PAGE_TABLE_OFFSET;
+
+	/*
+	 * Get cru, grf, sgrf, pmu base regs. We can't use the regmap API when
+	 * we turn off DDR, so we're just using iomem right here. Any registers
+	 * not owned by ddr clk are unchanged after changing the ddr clk
+	 * frequency.
+	 */
+	dmc->cru = rk3288_getmap_iomem(dmc, "rockchip,cru", &dmc->cru_phys,
+				       &dmc->cru_len);
+	if (IS_ERR(dmc->cru))
+		return PTR_ERR(dmc->cru);
+	dmc->grf = rk3288_getmap_iomem(dmc, "rockchip,grf", &dmc->grf_phys,
+				       &dmc->grf_len);
+	if (IS_ERR(dmc->grf))
+		return PTR_ERR(dmc->grf);
+	dmc->pmu = rk3288_getmap_iomem(dmc, "rockchip,pmu", &dmc->pmu_phys,
+				       &dmc->pmu_len);
+	if (IS_ERR(dmc->pmu))
+		return PTR_ERR(dmc->pmu);
+
+	/*
+	 * We don't map sgrf into sram, so don't get the physical address or
+	 * length.
+	 */
+	dmc->sgrf = rk3288_getmap_iomem(dmc, "rockchip,sgrf", NULL, NULL);
+	if (IS_ERR(dmc->sgrf))
+		return PTR_ERR(dmc->sgrf);
+	dmc->noc = rk3288_getmap_iomem(dmc, "rockchip,noc", &dmc->noc_phys,
+				       &dmc->noc_len);
+	if (IS_ERR(dmc->noc))
+		return PTR_ERR(dmc->noc);
 
 	/* get memory controller channel number */
 	dmc->channel_num = (1 + ((readl(dmc->pmu + PMU_SYS_REG2) >> 12) & 0x1));
@@ -1715,11 +1884,17 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 		dmc->ddr_regs[i] = devm_ioremap_resource(dmc->dev, res);
 		if (IS_ERR(dmc->ddr_regs[i]))
 			return PTR_ERR(dmc->ddr_regs[i]);
+		dmc->ddr_regs_phys[i] = res->start;
+		dmc->ddr_regs_len[i] = DIV_ROUND_UP(res->end - res->start + 1,
+						    PAGE_SIZE);
 
 		res = platform_get_resource(pdev, IORESOURCE_MEM, i * 2 + 1);
 		dmc->phy_regs[i] = devm_ioremap_resource(dmc->dev, res);
 		if (IS_ERR(dmc->phy_regs[i]))
 			return PTR_ERR(dmc->phy_regs[i]);
+		dmc->phy_regs_phys[i] = res->start;
+		dmc->phy_regs_len[i] = DIV_ROUND_UP(res->end - res->start + 1,
+						    PAGE_SIZE);
 
 		dmc_init_ddr_info(dmc, i);
 	}
@@ -1752,6 +1927,13 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 
 	/* transform data training buf to DTAR register */
 	dmc_init_dtar(dmc);
+
+	/* Init sram code and page tables using vlaues in dmc struct. */
+	ret = rk3288_sram_init(dmc);
+	if (ret) {
+		dev_err(dmc->dev, "%s: fail to init sram\n", __func__);
+		return ret;
+	}
 
 	/* register dpllddr clock */
 	ret = rk3288_register_dmcclk(dmc);

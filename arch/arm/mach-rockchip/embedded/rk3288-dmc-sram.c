@@ -75,6 +75,8 @@
 /* GRF_SOC_CON0 */
 #define UPCTL_C_ACTIVE_IN(en, ch)	\
 	((1 << (16 + 5 + (ch))) | ((en) << (5 + (ch))))
+#define CORE_IDLE_REQ_MODE(en, ch)	\
+	((1 << (16 + 10 + (ch))) | ((en) << (10 + (ch))))
 
 /* DFI Control Registers */
 #define DDR_PCTL_DFITPHYWRLAT		0x0254
@@ -225,6 +227,26 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 	__raw_writel(val, p_cru_reg + CRU_MODE_CON);
 }
 
+static void idle_core(void)
+{
+	__raw_writel(CORE_IDLE_REQ_MODE(0, 0), p_grf_reg + GRF_SOC_CON0);
+	__raw_writel(CORE_IDLE_REQ_MODE(0, 1), p_grf_reg + GRF_SOC_CON0);
+
+	dmc_io_or(IDLE_REQ_CORE_CFG, p_pmu_reg + PMU_IDLE_REQ);
+	while (!(__raw_readl(p_pmu_reg + PMU_IDLE_ST) & IDLE_CORE_ST))
+		continue;
+}
+
+static void deidle_core(void)
+{
+	dmc_io_and(~IDLE_REQ_CORE_CFG, p_pmu_reg + PMU_IDLE_REQ);
+	while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) & IDLE_CORE_ST))
+		continue;
+
+	__raw_writel(CORE_IDLE_REQ_MODE(1, 0), p_grf_reg + GRF_SOC_CON0);
+	__raw_writel(CORE_IDLE_REQ_MODE(1, 1), p_grf_reg + GRF_SOC_CON0);
+}
+
 static u32 idle_port(u32 clk_gate[])
 {
 	u32 i, deidle_req, idle_req;
@@ -241,9 +263,8 @@ static u32 idle_port(u32 clk_gate[])
 	 */
 	deidle_req = __raw_readl(p_pmu_reg + PMU_IDLE_REQ);
 	idle_req = IDLE_REQ_HEVC_CFG | IDLE_REQ_DMA_CFG |
-		   IDLE_REQ_CORE_CFG | IDLE_REQ_VIO_CFG |
-		   IDLE_REQ_VIDEO_CFG | IDLE_REQ_GPU_CFG |
-		   IDLE_REQ_PERI_CFG;
+		   IDLE_REQ_VIO_CFG | IDLE_REQ_VIDEO_CFG |
+		   IDLE_REQ_GPU_CFG | IDLE_REQ_PERI_CFG;
 	dmc_io_or(idle_req, p_pmu_reg + PMU_IDLE_REQ);
 
 	while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) & idle_req) != idle_req)
@@ -956,6 +977,7 @@ static void dmc_set_rate_in_sram(void *arg)
 
 	/* ddr enter self-refresh mode or precharge power-down mode */
 	deidle_req = idle_port(clk_gate);
+	idle_core();
 	ddr_selfrefresh_enter(g_dmc_sram.target_freq);
 
 	/* change frequence */
@@ -989,6 +1011,7 @@ static void dmc_set_rate_in_sram(void *arg)
 		}
 	}
 
+	deidle_core();
 	deidle_port(clk_gate, deidle_req);
 	dmc->cur_freq = g_dmc_sram.cur_freq;
 	dmc->training_retries = retries;

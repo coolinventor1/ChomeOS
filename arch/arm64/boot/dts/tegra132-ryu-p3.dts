@@ -1,6 +1,7 @@
 /dts-v1/;
 
 #include "tegra132-ryu.dtsi"
+#include "tegra132-ryu-p3-emc.dtsi"
 
 / {
 	model = "Google Tegra132 Ryu P3";

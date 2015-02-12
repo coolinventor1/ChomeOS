@@ -204,7 +204,6 @@
 		compatible = "regulator-fixed";
 		regulator-name = "vcc50_hdmi";
 		regulator-always-on;
-		regulator-boot-on;
 		vin-supply = <&vcc_5v>;
 	};
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9664759b_684ac3e9",
+        "filename": "drivers/net/wireless-3.8/mwifiex/cmdevt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-02-12T16:06:12Z",
+      "side": 1,
+      "message": "Two issues: The minor one is that doing it here instead of below means you have to repeat \"le16_to_cpu\".  The major one is that you\u0027re leaking hostcmd_buf.",
+      "revId": "a7ac6ff9806fe9c08c7eb95325626c425e34a0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

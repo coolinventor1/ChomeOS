@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6217933_59fa2344",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-12T19:56:26Z",
+      "side": 1,
+      "message": "is this header really needed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "a02779ddfec0f18ad5b8299497e3ec9e322a9d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56303d7e_b9dc9b9b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-12T19:56:26Z",
+      "side": 1,
+      "message": "drm_mode_hsync is not very accurate.\nTry the following:\n\n // Use hwmode (after encoder/crtc \u0027fixup\u0027), not mode (originally requested mode)\n drm_display_mode *mode \u003d \u0026vop-\u003ecrtc.hwmode;  \n u64 \u003d vblank_time;\n\n // Multiply first, then divide\n vblank_time \u003d (mode-\u003evtotal - mode-\u003evdisplay) * mode-\u003ehtotal * NSEC_PER_SEC;\n\n // Use the actual pixel clock rate, not the ideal mode pixel clock\n do_div(vblank_time, clk_get_rate(vop-\u003edclk));\n\n\n\n...\n\nBefore the wait_for is probably not a hotpath, but, you don\u0027t really need to calculate vblank_time here.  Since it is constant for the given mode, you can just precalculate it in set_mode.",
+      "range": {
+        "startLine": 1247,
+        "startChar": 21,
+        "endLine": 1247,
+        "endChar": 35
+      },
+      "revId": "a02779ddfec0f18ad5b8299497e3ec9e322a9d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

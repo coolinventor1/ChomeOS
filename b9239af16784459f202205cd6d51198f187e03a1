@@ -519,6 +519,29 @@
     },
     {
       "key": {
+        "uuid": "cb3564d3_92221cc2",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-12T23:56:07Z",
+      "side": 1,
+      "message": "It looks like both the ADC and DAC can be configured to use either SCK1 or SCK2.  This function should (using the clk_id parameter) should allow the ADC/DAC clock source to be muxed between SCK1/SCK2.",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 33
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1827718_aa8a2f2e",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1

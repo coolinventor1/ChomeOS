@@ -23,6 +23,7 @@
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
 #include <linux/mmc/sdio_func.h>
+#include <linux/of_gpio.h>
 
 #include "btmrvl_drv.h"
 #include "btmrvl_sdio.h"
@@ -521,16 +522,27 @@ static int btmrvl_download_cal_data(struct btmrvl_private *priv,
 	return 0;
 }
 
-static int btmrvl_cal_data_dt(struct btmrvl_private *priv)
+static int btmrvl_parse_device_tree(struct btmrvl_private *priv)
 {
 	struct btmrvl_sdio_card *card = priv->btmrvl_dev.card;
 	struct device_node *dt_node;
 	u8 cal_data[BT_CAL_HDR_LEN + BT_CAL_DATA_SIZE];
 	int ret;
+	u32 wakeup_gpio, gap;
 
 	dt_node = of_find_compatible_node(NULL, NULL, card->of_compat_str);
 	if (!dt_node)
 		return 0;
+
+	wakeup_gpio = of_get_named_gpio(dt_node, "wakeup-gpio", 0);
+	if (gpio_is_valid(wakeup_gpio))
+		ret = of_property_read_u32(dt_node, "gap", &gap);
+	else
+		ret = wakeup_gpio;
+
+	if (!ret)
+		priv->btmrvl_dev.gpio_gap = (gap & 0xff) |
+					    ((wakeup_gpio & 0xff) << 8);
 
 	ret = of_property_read_u8_array(dt_node, "calibration-data",
 					cal_data + BT_CAL_HDR_LEN,
@@ -557,7 +569,9 @@ static int btmrvl_setup(struct hci_dev *hdev)
 	if (ret)
 		return ret;
 
-	btmrvl_cal_data_dt(priv);
+	priv->btmrvl_dev.gpio_gap = 0xfffe;
+
+	btmrvl_parse_device_tree(priv);
 
 	btmrvl_enable_sco_routing_to_host(priv);
 
@@ -566,7 +580,6 @@ static int btmrvl_setup(struct hci_dev *hdev)
 	priv->btmrvl_dev.psmode = 1;
 	btmrvl_enable_ps(priv);
 
-	priv->btmrvl_dev.gpio_gap = 0xfffe;
 	btmrvl_send_hscfg_cmd(priv);
 
 	return 0;

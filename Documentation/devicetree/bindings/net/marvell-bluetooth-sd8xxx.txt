@@ -10,6 +10,11 @@ Required properties:
 
 Optional properties:
 
+  - wakeup-gpio : GPIO pin used to wakeup the host.
+  - gap : Host wakeup latency in miliseconds. Firmware waits for this
+	      duration before sending AWAKE event to driver to deliver
+              received data packets.
+
   - calibration-data : Calibration data downloaded to the device during
               initialization. This is an array of 28 values(u8).
 
@@ -17,6 +22,8 @@ Example:
 
 bluetooth@sd8897 {
        compatible = "marvell,bluetooth-sd8897";
+       wakeup-gpio = <&gpio 13 0>;
+       gap = <0x64>;
        calibration-data = /bits/ 8 <
                0x37 0x01 0x1c 0x00 0xff 0xff 0xff 0xff 0x01 0x7f 0x04 0x02
                0x00 0x00 0xba 0xce 0xc0 0xc6 0x2d 0x00 0x00 0x00 0x00 0x00

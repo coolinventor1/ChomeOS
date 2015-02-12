@@ -1,0 +1,7 @@
+/dts-v1/;
+
+#include "bcm-cygnus.dtsi"
+
+/ {
+	compatible = "google,polka", "brcm,cygnus";
+};

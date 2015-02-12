@@ -13,10 +13,6 @@
 #include "rk3288.dtsi"
 
 / {
-	aliases {
-		i2c20 = &i2c_tunnel;
-	};
-
 	memory {
 		reg = <0x0 0x80000000>;
 	};
@@ -92,23 +88,6 @@
 			debounce-interval = <100>;
 			gpio-key,wakeup;
 		};
-
-		lid {
-			label = "Lid";
-			gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
-			linux,code = <0>; /* SW_LID */
-			linux,input-type = <5>; /* EV_SW */
-			debounce-interval = <1>;
-			gpio-key,wakeup;
-                };
-	};
-
-	gpio-charger {
-		compatible = "gpio-charger";
-		gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ac_present_ap>;
-		charger-type = "mains";
 	};
 
 	gpio-restart {
@@ -158,7 +137,6 @@
 		regulator-name = "vdd_logic";
 	};
 
-	/* vcc33_sys is controlled by the EC (system_power_h).  Off in S5. */
 	vcc33_sys: vcc33-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc33_sys";
@@ -353,28 +331,6 @@
 	status = "okay";
 	vmmc-supply = <&vcc33_sd>;
 	vqmmc-supply = <&vccio_sd>;
-};
-
-&spi0 {
-	status = "okay";
-
-	cros_ec: ec@0 {
-		compatible = "google,cros-ec-spi";
-		spi-max-frequency = <3000000>;
-		interrupt-parent = <&gpio7>;
-		interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_int>;
-		reg = <0>;
-		google,cros-ec-spi-pre-delay = <30>;
-
-		i2c_tunnel: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <0>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-		};
-	};
 };
 
 &spi2 {
@@ -580,17 +536,6 @@
 	i2c-scl-falling-time-ns = <50>;		/* 11ns measured */
 	i2c-scl-rising-time-ns = <300>;		/* 225ns measured */
 
-	trackpad@15 {
-		compatible = "elan,i2c_touchpad";
-		interrupt-parent = <&gpio7>;
-		interrupts = <3 IRQ_TYPE_EDGE_FALLING>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&trackpad_int>;
-		reg = <0x15>;
-		vcc-supply = <&vcc33_io>;
-		wakeup-source;
-	};
-
 	headsetcodec: ts3a227e@3b {
 		compatible = "ti,ts3a227e";
 		reg = <0x3b>;
@@ -693,18 +638,12 @@
 		&ddr0_retention
 		&ddrio_pwroff
 		&global_pwroff
-
-		/* Wake only */
-		&suspend_l_wake
 	>;
 	pinctrl-1 = <
 		/* Common for sleep and wake, but no owners */
 		&ddr0_retention
 		&ddrio_pwroff
 		&global_pwroff
-
-		/* Sleep only */
-		&suspend_l_sleep
 	>;
 
 	/* Add this for sdmmc pins to SD card */
@@ -735,16 +674,6 @@
 		pwr_key_h: pwr-key-h {
 			rockchip,pins = <0 5 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
-
-		ap_lid_int_l: ap-lid-int-l {
-			rockchip,pins = <0 6 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
-	charger {
-		ac_present_ap: ac-present-ap {
-			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
 	};
 
 	codec {
@@ -756,12 +685,6 @@
 		};
 		mic_det: mic-det {
 			rockchip,pins = <6 11 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
-	cros-ec {
-		ec_int: ec-int {
-			rockchip,pins = <7 7 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -883,25 +806,9 @@
 		};
 	};
 
-	suspend {
-		suspend_l_wake: suspend-l-wake {
-			rockchip,pins = <0 17 RK_FUNC_GPIO &pcfg_output_low>;
-		};
-
-		suspend_l_sleep: suspend-l-sleep {
-			rockchip,pins = <0 17 RK_FUNC_GPIO &pcfg_output_high>;
-		};
-	};
-
 	tpm {
 		tpm_int_h: tpm-int-h {
 			rockchip,pins = <7 4 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-	};
-
-	trackpad {
-		trackpad_int: trackpad-int {
-			rockchip,pins = <7 3 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 
@@ -941,5 +848,3 @@
 	assigned-clocks = <&cru SCLK_USBPHY480M_SRC>;
 	assigned-clock-parents = <&cru SCLK_OTGPHY0>;
 };
-
-#include "cros-ec-keyboard.dtsi"

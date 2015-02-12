@@ -22,6 +22,30 @@
       "revId": "a5d90c6c729adbe0b7dee687ccef8d8b9704657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b1e9c59_142054c5",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1001139
+      },
+      "writtenOn": "2015-02-12T23:44:05Z",
+      "side": 1,
+      "message": "It\u0027s marked in line 650.",
+      "parentUuid": "51abe79d_1ed0edc9",
+      "range": {
+        "startLine": 662,
+        "startChar": 62,
+        "endLine": 663,
+        "endChar": 30
+      },
+      "revId": "a5d90c6c729adbe0b7dee687ccef8d8b9704657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

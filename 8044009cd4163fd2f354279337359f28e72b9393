@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6c0ad6a_1a759d5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-12T00:08:08Z",
+      "side": 1,
+      "message": "I disagree, this is not actually the focus of this patch, just an incidental extra.\n\nAfter a reset, the mfio select registers contain all 1s, not all 0s as one might expect. Prior to this patch, it was not possible to mux any of the i2s out pins, as the bits needed to be explicitly changed to 0 in the registers, and the i2s out mfio definitions were not correctly linked to any register bits.",
+      "parentUuid": "16140587_c4ac9eb7",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "8044009cd4163fd2f354279337359f28e72b9393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96d55502_a0009a31",
         "filename": "drivers/pinctrl/pinctrl-pistachio.c",
         "patchSetId": 1

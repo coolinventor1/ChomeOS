@@ -106,6 +106,8 @@ struct vop {
 	struct completion dmc_completion;
 	struct completion dsp_hold_completion;
 
+	ktime_t vop_isr_ktime;
+
 	uint32_t *regsbak;
 	void __iomem *regs;
 
@@ -1230,10 +1232,19 @@ static int dmc_notify(struct notifier_block *nb,
 		      void *data)
 {
 	struct vop *vop = container_of(nb, struct vop, dmc_nb);
+	ktime_t *timeout = data;
+	u64 vblank_time;
 
 	if (WARN_ON(!vop->is_enabled))
 		return NOTIFY_BAD;
 
+	vblank_time = vop->crtc.mode.vtotal - vop->crtc.mode.vdisplay;
+	/*
+	 * We want to work in ns, not ms. The return value of drm_mode_hsyc is
+	 * in kHz.
+	 */
+	vblank_time *= NSEC_PER_MSEC;
+	do_div(vblank_time, drm_mode_hsync(&vop->crtc.mode));
 	reinit_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_enable(vop);
@@ -1241,6 +1252,9 @@ static int dmc_notify(struct notifier_block *nb,
 	wait_for_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_disable(vop);
+
+	if (timeout)
+		*timeout = ktime_add_ns(vop->vop_isr_ktime, vblank_time);
 
 	return NOTIFY_STOP;
 }
@@ -1322,8 +1336,10 @@ static irqreturn_t vop_isr(int irq, void *data)
 	}
 
 	if (active_irqs & LINE_FLAG_INTR) {
-		if (!completion_done(&vop->dmc_completion))
+		if (!completion_done(&vop->dmc_completion)) {
+			vop->vop_isr_ktime = ktime_get();
 			complete(&vop->dmc_completion);
+		}
 		active_irqs &= ~LINE_FLAG_INTR;
 		ret = IRQ_HANDLED;
 	}

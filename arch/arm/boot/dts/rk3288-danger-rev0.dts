@@ -9,6 +9,18 @@
  */
 
 /dts-v1/;
+
+/ {
+	/*
+	 * This block is a hack in order to avoid deferral for power supplies.
+	 * Otherwise mali will complain. See chrome-os-partner:37022
+	 */
+
+	vcc33_sys: vcc33-sys {
+		vin-supply = <&vcc_5v>;
+	};
+};
+
 #include "rk3288-veyron.dtsi"
 
 / {
@@ -113,11 +125,6 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&vcc50_hdmi_en>;
 };
-
-&vcc33_sys {
-	vin-supply = <&vcc_5v>;
-};
-
 
 &edp {
 	pinctrl-names = "default";

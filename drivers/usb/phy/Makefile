@@ -19,6 +19,8 @@ obj-$(CONFIG_TWL6030_USB)		+= phy-twl6030-usb.o
 obj-$(CONFIG_USB_CROS_EC_OTG)		+= cros_ec_otg.o
 # FIXME(bleung): We don't have EHCI_TEGRA set but we still want the phy
 obj-y					+= phy-tegra-usb.o
+# FIXME:(badhri) May be gizmo.c has to be moved to drivers/soc..
+obj-y					+= gizmo.o
 obj-$(CONFIG_USB_GPIO_VBUS)		+= phy-gpio-vbus-usb.o
 obj-$(CONFIG_USB_ISP1301)		+= phy-isp1301.o
 obj-$(CONFIG_USB_MSM_OTG)		+= phy-msm-usb.o

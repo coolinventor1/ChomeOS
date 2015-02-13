@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b97b402_1e716dc5",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-13T06:15:23Z",
+      "side": 1,
+      "message": "As an aside: do we know where these 300us is going?  Is it mostly running code (and can therefore may be potentially optimized), or waiting for some hardware operations?",
+      "range": {
+        "startLine": 1015,
+        "startChar": 54,
+        "endLine": 1015,
+        "endChar": 59
+      },
+      "revId": "a0bc858d18d575d1e061978ba40c392e038568d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b97b402_de7a25a1",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-13T06:15:23Z",
+      "side": 1,
+      "message": "Immediately check that the new timeout is still in the future?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1046,
+        "endChar": 55
+      },
+      "revId": "a0bc858d18d575d1e061978ba40c392e038568d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

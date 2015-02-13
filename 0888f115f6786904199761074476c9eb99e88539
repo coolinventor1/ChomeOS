@@ -396,6 +396,30 @@
     },
     {
       "key": {
+        "uuid": "2b7d20a0_9584843d",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-13T14:13:29Z",
+      "side": 1,
+      "message": "Yes. The i2s in block is not actually capable of being master (the block itself has BCLK and LRCLK as inputs, and at the SoC level the BCLK and LRCLK mfio functions associated with i2s in are input only). It is however possible to loop the BCLK and LRCLK internally using the machine driver. The i2s out block must be set to generate the required clocks in this case (it is possible to set the i2s out block to generate clocks, but not send data (data output will be 0s (silence)).",
+      "parentUuid": "7658e11a_727b56a4",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 2
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c5e54fc_f849f173",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 1

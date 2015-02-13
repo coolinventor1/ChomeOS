@@ -59,6 +59,11 @@
 #define DBG(stuff...)		do {} while (0)
 #endif
 
+static inline bool tegra_platform_is_silicon(void)
+{
+	return true;
+}
+
 static void print_usb_plat_data_info(struct tegra_usb_phy *phy)
 {
 	struct tegra_usb_platform_data *pdata = phy->pdata;

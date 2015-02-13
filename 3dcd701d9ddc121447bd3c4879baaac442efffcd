@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "abd670d9_11616c73",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1112670
+      },
+      "writtenOn": "2015-02-13T18:00:22Z",
+      "side": 1,
+      "message": "Added pin definition later in fil",
+      "parentUuid": "8b0a8c12_9881352d",
+      "revId": "3dcd701d9ddc121447bd3c4879baaac442efffcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b1e9c59_94dd846c",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-02-12T23:42:23Z",
       "side": 1,
       "message": "vcc33_pmuio was removed in this patch.\n\nShould this be changed to vcc30_io?",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "3dcd701d9ddc121447bd3c4879baaac442efffcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7658e11a_6f653131",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1112670
+      },
+      "writtenOn": "2015-02-13T18:00:22Z",
+      "side": 1,
+      "message": "No, this is the same as what Danger has.",
+      "parentUuid": "0b1e9c59_94dd846c",
       "range": {
         "startLine": 195,
         "startChar": 20,

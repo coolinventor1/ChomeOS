@@ -221,6 +221,7 @@ struct elants_data {
 	u16 checksum_fail;
 	u16 header_fail;
 	u16 mq_header_fail;
+	char *fw_file;	/* Firmware file name for sysfs to change it */
 };
 
 static int elan_initialize(struct i2c_client *client);
@@ -411,9 +412,62 @@ static ssize_t show_iap_mode(struct device *dev,
 		       (ts->iap_mode == 0) ? "Normal" : "Recovery");
 }
 
+static int elan_update_file_name(struct device *dev, char **file_name,
+				const char *buf, size_t count)
+{
+	char *file_name_tmp;
+
+	/* Simple sanity check */
+	if (count > 64) {
+		dev_warn(dev, "File name too long\n");
+		return -EINVAL;
+	}
+
+	file_name_tmp = krealloc(*file_name, count + 1, GFP_KERNEL);
+	if (!file_name_tmp) {
+		dev_warn(dev, "no memory\n");
+		return -ENOMEM;
+	}
+
+	*file_name = file_name_tmp;
+	memcpy(*file_name, buf, count);
+
+	/* Echo into the sysfs entry may append newline at the end of buf */
+	if (buf[count - 1] == '\n')
+		(*file_name)[count - 1] = '\0';
+	else
+		(*file_name)[count] = '\0';
+
+	return 0;
+}
+
+static ssize_t elan_fw_file_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct elants_data *ts = dev_get_drvdata(dev);
+	return scnprintf(buf, PAGE_SIZE, "%s\n", ts->fw_file);
+}
+
+static ssize_t elan_fw_file_store(struct device *dev,
+				 struct device_attribute *attr,
+				 const char *buf, size_t count)
+{
+	struct elants_data *ts = dev_get_drvdata(dev);
+	int ret;
+
+	ret = elan_update_file_name(dev, &ts->fw_file, buf, count);
+	if (ret)
+		return ret;
+
+	return count;
+}
+
+
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, calibrate_store);
 static DEVICE_ATTR(iap_mode, S_IRUGO, show_iap_mode, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, write_update_fw);
+static DEVICE_ATTR(fw_file, S_IRUGO | S_IWUSR, elan_fw_file_show,
+		   elan_fw_file_store);
 
 struct elants_version_attribute {
 	struct device_attribute dattr;
@@ -475,6 +529,7 @@ static struct attribute *elan_attributes[] = {
 	&elants_ver_attr_solution_version.dattr.attr,
 	&elants_ver_attr_bc_version.dattr.attr,
 	&elants_ver_attr_iap_version.dattr.attr,
+	&dev_attr_fw_file.attr,
 	NULL
 };
 
@@ -904,8 +959,8 @@ static int elan_fw_update(struct elants_data *ts)
 	disable_irq(client->irq);
 
 	dev_info(&client->dev, "request_firmware name = %s\n",
-		 ELAN_FW_FILENAME);
-	rc = request_firmware(&p_fw_entry, ELAN_FW_FILENAME, &client->dev);
+			ts->fw_file);
+	rc = request_firmware(&p_fw_entry, ts->fw_file, &client->dev);
 	if (rc != 0) {
 		dev_err(&client->dev, "rc=%d, request_firmware fail\n", rc);
 		goto err;
@@ -1556,6 +1611,10 @@ static int elan_input_dev_create(struct elants_data *ts)
 	input_abs_set_res(ts->input, ABS_MT_POSITION_Y, ts->y_res);
 
 	input_set_drvdata(ts->input, ts);
+	err = elan_update_file_name(&client->dev, &ts->fw_file, ELAN_FW_FILENAME
+				    , strlen(ELAN_FW_FILENAME));
+	if (err)
+		dev_err(&client->dev, "unable to update firmware file name\n");
 
 	err = input_register_device(ts->input);
 	if (err) {

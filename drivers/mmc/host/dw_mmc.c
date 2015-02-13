@@ -1034,8 +1034,13 @@ static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 			      slot->host->default_sample_phase);
 	}
 
-	/* Slot specific timing and width adjustment */
-	dw_mci_setup_bus(slot, false);
+	/*
+	 * We don't need setup the bus twice in mmc_power_up(), and should not
+	 * setup up the bus in power up state. Because in this state the voltage
+	 * is unstable. So just skipping in power up state.
+	 */
+	if (ios->power_mode != MMC_POWER_UP)
+		dw_mci_setup_bus(slot, false);
 
 	if (slot->host->state == STATE_WAITING_CMD11_DONE && ios->clock != 0)
 		slot->host->state = STATE_IDLE;

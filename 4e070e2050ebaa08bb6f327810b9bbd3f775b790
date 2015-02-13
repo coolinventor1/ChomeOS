@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bcf7c48_4faf517c",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1124069
+      },
+      "writtenOn": "2015-02-13T18:53:33Z",
+      "side": 1,
+      "message": "Indent this comment (or remove it)",
+      "range": {
+        "startLine": 274,
+        "startChar": 16,
+        "endLine": 274,
+        "endChar": 22
+      },
+      "revId": "4e070e2050ebaa08bb6f327810b9bbd3f775b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_6f056df4",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1124069
+      },
+      "writtenOn": "2015-02-13T18:53:33Z",
+      "side": 1,
+      "message": "remove these lines",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "4e070e2050ebaa08bb6f327810b9bbd3f775b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_6fb48dcf",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1124069
+      },
+      "writtenOn": "2015-02-13T18:53:33Z",
+      "side": 1,
+      "message": "Indent this comment (or remove it)",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 23
+      },
+      "revId": "4e070e2050ebaa08bb6f327810b9bbd3f775b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

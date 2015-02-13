@@ -16,6 +16,24 @@
       "revId": "ca1daece81cff39c2fa9dfb5650460aa0e5b41b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebcb083b_0b485d73",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T18:30:04Z",
+      "side": 1,
+      "message": "AH, ignore this, it is the way gerrit showed the differences...",
+      "parentUuid": "0bcf7c48_4c019fb0",
+      "revId": "ca1daece81cff39c2fa9dfb5650460aa0e5b41b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

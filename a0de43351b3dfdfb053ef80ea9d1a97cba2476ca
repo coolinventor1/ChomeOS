@@ -25,6 +25,57 @@
     },
     {
       "key": {
+        "uuid": "abbf508b_4fb3c1c8",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T21:26:54Z",
+      "side": 1,
+      "message": "Why do we need to initialize this to 0?",
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbf508b_8f51b9cf",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T21:26:54Z",
+      "side": 1,
+      "message": "get_unaligned_le16()",
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbf508b_4fdae1f2",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T21:26:54Z",
+      "side": 1,
+      "message": "If we read 2 bytes (u16) why do we only compare the lower ones? If it encodes hardware compatibility version then message below should be less cryptic.",
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bcf7c48_a0fe0232",
         "filename": "drivers/input/touchscreen/elants_i2c.c",
         "patchSetId": 1
@@ -48,6 +99,30 @@
     },
     {
       "key": {
+        "uuid": "6bb9d8a9_c7c23e2a",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T21:26:54Z",
+      "side": 1,
+      "message": ".. but it\u0027s ok for the strings to be kept past 80. Just put it on a separate line:\n\ndev_err(\u0026ts-\u003eclient-\u003edev,\n        \"really long line\\n\",\n        args);",
+      "parentUuid": "0bcf7c48_a0fe0232",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 92
+      },
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbf508b_8f5bf93e",
         "filename": "drivers/input/touchscreen/elants_i2c.c",
         "patchSetId": 1
@@ -59,6 +134,30 @@
       "writtenOn": "2015-02-13T20:56:52Z",
       "side": 1,
       "message": "Isn\u0027t this over 80 chars?",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 87
+      },
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb9d8a9_27955a25",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T21:26:54Z",
+      "side": 1,
+      "message": "Messages are exempted from 80 char rule.",
+      "parentUuid": "abbf508b_8f5bf93e",
       "range": {
         "startLine": 941,
         "startChar": 0,

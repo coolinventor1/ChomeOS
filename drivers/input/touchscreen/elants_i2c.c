@@ -861,6 +861,27 @@ static int __elan_fastboot(struct i2c_client *client)
 	return rc;
 }
 
+static int check_firmware_flag(struct elants_data *ts, const u8 *fw_index)
+{
+	int new_hw_ver = 0;
+	int new_fw_ver = 0;
+
+	new_hw_ver = fw_index[0x871B]<<8 | fw_index[0x871A];
+	new_fw_ver = fw_index[0x850B]<<8 | fw_index[0x850A];
+	elan_dbg(ts->client, "hw_ver = 0x%x, new_hw_ver = 0x%x\n",
+				ts->hw_version, new_hw_ver);
+	elan_dbg(ts->client, "fw_ver = 0x%x, new_fw_ver = 0x%x\n",
+				ts->fw_version, new_fw_ver);
+
+	if ((ts->hw_version & 0xff) != (new_hw_ver & 0xff)) {
+		dev_err(&ts->client->dev, "Hw_ver different, org = %x  new = %x, quit firmware update!\n",
+				ts->hw_version, new_hw_ver);
+		return -1;
+	}
+
+	return 0;
+}
+
 /**
  * elan_fw_update - Elan firmware update in driver
  *
@@ -914,6 +935,12 @@ static int elan_fw_update(struct elants_data *ts)
 
 	fw_data = p_fw_entry->data;
 	fw_size = p_fw_entry->size;
+
+	rc = check_firmware_flag(ts, fw_data);
+	if (rc != 0) {
+		dev_err(&client->dev, "The hw_ver is different, exit firmware upgrade procedure.\n");
+		goto err;
+	}
 
 	if (fw_size % ELAN_FW_PAGESIZE) {
 		dev_err(&client->dev, "Wrong file length(size=%d)\n", fw_size);

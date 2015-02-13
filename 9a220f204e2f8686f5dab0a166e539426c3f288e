@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b7a1caa_d4ed1c90",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-13T17:38:02Z",
+      "side": 1,
+      "message": "Looking at the other binding documents, there doesn\u0027t seems to be a consensus about this. Personally, I think the extra lines make the document more readable.",
+      "parentUuid": "dc49ac4e_b2414060",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c785c6f_56d474c2",
         "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-06T22:55:09Z",
       "side": 1,
       "message": "Is this really the clock that\u0027s used for sampling?  (This is CR_PERIP_I2S_EN right?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "9a220f204e2f8686f5dab0a166e539426c3f288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56267d9d_06473a92",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-13T17:38:02Z",
+      "side": 1,
+      "message": "Both of the IN blocks have only one clock, the system clock. This clock is used for both register access and for sampling.",
+      "parentUuid": "5c785c6f_56d474c2",
       "range": {
         "startLine": 21,
         "startChar": 1,

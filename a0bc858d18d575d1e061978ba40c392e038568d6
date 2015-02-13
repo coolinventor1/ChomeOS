@@ -45,6 +45,23 @@
       "revId": "a0bc858d18d575d1e061978ba40c392e038568d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abd670d9_510b7423",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T17:31:16Z",
+      "side": 1,
+      "message": "Can it be NULL?",
+      "revId": "a0bc858d18d575d1e061978ba40c392e038568d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

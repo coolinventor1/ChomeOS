@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bdb6c05_9084743d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-13T17:31:16Z",
+      "side": 0,
+      "message": "A bit of bikeshedding, but can we write this as:\n\nwhile (!params-\u003eis_cpux_paused(cpu)) {\n        now_ns \u003d ktime_to_ns(ktime_get());\n        if (ktime_compare(now, timeout) \u003e\u003d 0) {\n                dev_err(...);\n                ...\n                ret -EPERM; // -ETIMEDOUT, -EAGAIN?\n               goto out;\n        }\n        cpu_relax();\n}",
+      "revId": "aaddbbaa45bf66c113b8777c2c3e2136c56e3b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

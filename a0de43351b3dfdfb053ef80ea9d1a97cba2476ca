@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbf508b_ef5e3530",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T20:56:52Z",
+      "side": 1,
+      "message": "Could you call this check_firmware_compatibility or something like that?  Just \"checking flags\" doesn\u0027t really say what it\u0027s checking for.",
+      "range": {
+        "startLine": 864,
+        "startChar": 11,
+        "endLine": 864,
+        "endChar": 30
+      },
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_a0fe0232",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T20:56:52Z",
+      "side": 1,
+      "message": "Please keep lines under 80 chars",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 92
+      },
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbf508b_8f5bf93e",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T20:56:52Z",
+      "side": 1,
+      "message": "Isn\u0027t this over 80 chars?",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 87
+      },
+      "revId": "a0de43351b3dfdfb053ef80ea9d1a97cba2476ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

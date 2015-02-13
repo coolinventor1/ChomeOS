@@ -897,7 +897,7 @@ static const struct pinmux_ops cygnus_pinmux_ops = {
 	.get_functions_count = cygnus_get_functions_count,
 	.get_function_name = cygnus_get_function_name,
 	.get_function_groups = cygnus_get_function_groups,
-	.set_mux = cygnus_pinmux_set_mux,
+	.enable = cygnus_pinmux_set_mux,
 	.gpio_request_enable = cygnus_gpio_request_enable,
 	.gpio_disable_free = cygnus_gpio_disable_free,
 };

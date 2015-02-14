@@ -25,8 +25,7 @@ enum dram_type_tag {
 #define NUM_MC_CHANNEL_MAX 2
 
 struct ctl_timing_tag {
-	u32 ddr_freq;
-	/* Memory Timing Registers */
+	/* Memory Timing Registers. togcnt1u need align u64 */
 	u32 togcnt1u;		/* Toggle Counter 1U Register */
 	u32 tinit;		/* t_init Timing Register */
 	u32 trsth;		/* Reset High Time Register */
@@ -61,7 +60,8 @@ struct ctl_timing_tag {
 	u32 tmrr;		/* t_mrr Timing Register */
 	u32 tckesr;		/* t_ckesr Timing Register */
 	u32 tdpd;		/* t_dpd Timing Register */
-};
+} __packed;
+
 
 union dtpr_0_tag {
 	u32 d32;
@@ -109,9 +109,11 @@ struct phy_timing_tag {
 	union dtpr_0_tag dtpr0;
 	union dtpr_1_tag dtpr1;
 	union dtpr_2_tag dtpr2;
+	u32 pad;
+	/* mr[0] need align u64 */
 	u32 mr[4];		/* LPDDR2 no MR0, mr[2] is mDDR MR1 */
 	u32 mr11;		/* for LPDDR3 only */
-};
+}__packed;
 
 union noc_timing_tag {
 	u32 d32;

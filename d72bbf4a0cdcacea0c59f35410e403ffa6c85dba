@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bf174a1_cef4c3db",
+        "filename": "security/security.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1124249
+      },
+      "writtenOn": "2015-02-15T02:37:22Z",
+      "side": 1,
+      "message": "It looks like the \"yama way\" of being stackable uses #ifdef CONFIG_SECURITY_YAMA_STACKED. Might be worth considering that method as it\u0027s more clear what is actually occurring without having to dig into each chromium lsm call to find the configuration dependencies.",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 13
+      },
+      "revId": "d72bbf4a0cdcacea0c59f35410e403ffa6c85dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8830e3_24221c49",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-15T11:24:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work:\n\nWhen doing a full mode_set, the drm core calls:\n\n crtc-\u003eprepare\n   vop_crtc_dpms(crtc, DRM_MODE_DPMS_ON);\n     vop_enable(crtc);\n crtc-\u003emode_set\n crtc-\u003ecommit\n\nIf we *change* modes, (without DPMS_OFF first), then vop_enable(crtc) will exit early b/c vop-\u003eis_enabled.\n\nHowever, now this case will lead to unbalanced calls to rockchip_dmc_get(), since there is no disable()/_put() when just changing nodes.\n\nMoreover, at least in theory, we can do DPMS on/off without changing mode, which again would lead to too many _put() calls.\n\nI think we need a better way of solving the race between vop_enable()/dmc_get() and when the vop is actually programmed with a mode.  In other words, there is a window of time during which \"vop-\u003eis_enabled\" is true, but the VOP is not actually scanning out a mode yet.",
+      "range": {
+        "startLine": 1163,
+        "startChar": 1,
+        "endLine": 1163,
+        "endChar": 32
+      },
+      "revId": "d6aa5fbd059d090dbd8a58421a3a24af16794022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

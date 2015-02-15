@@ -22,6 +22,30 @@
       "revId": "d6aa5fbd059d090dbd8a58421a3a24af16794022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2644f8_aaa96f6c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-15T22:56:20Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll put the rockchip_dmc_get back into vop_enable. If we initialize vblank_time to 0, we will just timeout if we try to perform a rate change for the dmc clk before mode_set is called. When we perform a mode_set, we can call rockchip_dmc_lock/unlock while updating the vblank_time. This will prevent any race with a dmc clk rate change.",
+      "parentUuid": "ab8830e3_24221c49",
+      "range": {
+        "startLine": 1163,
+        "startChar": 1,
+        "endLine": 1163,
+        "endChar": 32
+      },
+      "revId": "d6aa5fbd059d090dbd8a58421a3a24af16794022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

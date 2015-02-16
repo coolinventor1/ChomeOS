@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b69a006_58aec1fd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-16T03:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf78897_2b4e1984",
+      "revId": "05aa7ab74f91de96c99474b6af79a8c5d6bf1b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb2644f8_8a4e2bfd",
         "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2015-02-16T03:38:57Z",
       "side": 1,
       "message": "This assignment is not needed here.",
+      "revId": "05aa7ab74f91de96c99474b6af79a8c5d6bf1b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_051698ee",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-16T03:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2644f8_8a4e2bfd",
       "revId": "05aa7ab74f91de96c99474b6af79a8c5d6bf1b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -92,6 +92,29 @@
       "revId": "3072170897ce35f154617685e474b64fa3812e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_057a1807",
+        "filename": "include/drm/drm_panel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T06:25:16Z",
+      "side": 1,
+      "message": "It looks like we are supposed to use .prepare() to do initial setup (ie power on panel), and call .enable() to turn on backlight after transmitter has started valid data.\n\nMaybe we should add prepare to panel-simple instead of bl_enable.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

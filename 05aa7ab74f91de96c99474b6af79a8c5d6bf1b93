@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf78897_2b4e1984",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-16T03:38:57Z",
+      "side": 1,
+      "message": "Isn\u0027t \"now\" uninitialized here?",
+      "revId": "05aa7ab74f91de96c99474b6af79a8c5d6bf1b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2644f8_8a4e2bfd",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-16T03:38:57Z",
+      "side": 1,
+      "message": "This assignment is not needed here.",
+      "revId": "05aa7ab74f91de96c99474b6af79a8c5d6bf1b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

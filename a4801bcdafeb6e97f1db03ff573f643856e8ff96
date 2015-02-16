@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4bdfb423_5e5ed5e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-16T12:33:17Z",
+      "side": 1,
+      "message": "Is that second tag based on the company that created the product for which the driver code being modified? (ie, for the codecs which are produced by Texas Instruments, should this be ASoC: ti)?",
+      "parentUuid": "fc6e70af_338aa82e",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc49ac4e_3248f04c",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

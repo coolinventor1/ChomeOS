@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb106897_83d3be5e",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T05:41:48Z",
+      "side": 1,
+      "message": "let\u0027s revert the original change first.",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "c4b344590ded492a38661281a75be2c8a3047bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b1a54b5_4621d211",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T05:41:48Z",
+      "side": 1,
+      "message": "You cannot describe software properties like this in devicetree..",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "c4b344590ded492a38661281a75be2c8a3047bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

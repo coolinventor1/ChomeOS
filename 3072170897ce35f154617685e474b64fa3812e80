@@ -57,6 +57,41 @@
       "revId": "3072170897ce35f154617685e474b64fa3812e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bfbfc86_ec742b34",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T06:23:04Z",
+      "side": 1,
+      "message": "Oh I see.  This function was always enabling panel BL potentialy before there is a panel HPD signal.",
+      "parentUuid": "0ba85c5a_a4a0627b",
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb106897_239c8a84",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T06:23:04Z",
+      "side": 1,
+      "message": "please remove all of these unnecessary whitespace changes",
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1a54b5_49b4457d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T07:24:13Z",
+      "side": 1,
+      "message": "drm_panel_prepare(edp-\u003epanel);\n\n Use drm_panel_*() for all of these",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 455,
+        "endChar": 41
+      },
+      "revId": "b57b483901eb3292c5e549b28f61ced5d8cbcf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

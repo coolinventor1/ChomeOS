@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b69a006_389f85d3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-16T03:34:12Z",
+      "side": 1,
+      "message": "I\u0027ll look into this as a separate patch if you don\u0027t mind. I could see that taking a few hours if I hit a bug and I\u0027m done working this weekend. This feature needs to land asap, so I\u0027m not going to block it on that. Type safety is ignored in the kernel so often that I\u0027m not too worried about it.",
+      "parentUuid": "ab8830e3_8491a8ec",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "88e7c35e42eab9e9b14fcb54442685e87c591b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b1a54b5_466392a3",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-16T02:42:30Z",
       "side": 1,
       "message": "It is initialized to 0 anyway (kzalloc), so this is probably not needed.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 22
+      },
+      "revId": "88e7c35e42eab9e9b14fcb54442685e87c591b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_c51b1018",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-16T03:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1a54b5_466392a3",
       "range": {
         "startLine": 1442,
         "startChar": 0,

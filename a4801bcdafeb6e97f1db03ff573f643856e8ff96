@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4bdfb423_7ec2b10c",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-16T12:52:34Z",
+      "side": 1,
+      "message": "In 3.18, the majority in the sound/soc (non-codec) area seem to place these at the top (see rockchip, tegra)",
+      "parentUuid": "dc49ac4e_3248f04c",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c58c01a_6f0ff153",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

@@ -39,6 +39,24 @@
       "revId": "3072170897ce35f154617685e474b64fa3812e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ba85c5a_a4a0627b",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-02-16T06:00:55Z",
+      "side": 1,
+      "message": "i think it cause by b, and jerry and speedy panel all has flash issue",
+      "parentUuid": "0b14dc86_848c664f",
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

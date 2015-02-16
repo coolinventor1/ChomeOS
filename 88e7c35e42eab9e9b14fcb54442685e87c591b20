@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8830e3_8491a8ec",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T02:42:30Z",
+      "side": 1,
+      "message": "Something to consider:\n\n  Instead of tracking these as local state in the vop driver, provide two more dmc_ callbacks for:\n\n (a) updating \"dmc_timeout\" (ie called in mode_set, passing vblank_time)\n\nand:\n\n (b) starting timeout timer (called in interrupt context from vop LINE_FLAG irq)\n\nI believe this would allow us to get rid of the untyped \"void * \u003d\u003d timeout\" plumbing in dmc_notify.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "88e7c35e42eab9e9b14fcb54442685e87c591b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b1a54b5_466392a3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T02:42:30Z",
+      "side": 1,
+      "message": "It is initialized to 0 anyway (kzalloc), so this is probably not needed.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 22
+      },
+      "revId": "88e7c35e42eab9e9b14fcb54442685e87c591b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

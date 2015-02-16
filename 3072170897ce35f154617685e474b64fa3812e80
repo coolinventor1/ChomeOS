@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1a54b5_66ea0e2b",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T05:41:32Z",
+      "side": 1,
+      "message": "please restore these lines",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 4
+      },
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b14dc86_848c664f",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-16T05:41:32Z",
+      "side": 1,
+      "message": "Which problem is causing the flash:\n\n (a) missing 10 ms delay between Vpwm \u0026 BL_EN (T15):\n\n  BL_PWR -\u003e 10 ms -\u003e BL_PWM :\u003d value -\u003e 10 ms -\u003e BL_EN \n\nOR\n\n (b) BL_EN high before Valid Video Data\n\n\nIf (a), can you just add a 10 ms delay here as suggested by some panel datasheets?\n\nIf (b), then yes, this patch may help.\n\nAlso, what panel are you testing with that has \u0027panel flash\u0027?",
+      "revId": "3072170897ce35f154617685e474b64fa3812e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

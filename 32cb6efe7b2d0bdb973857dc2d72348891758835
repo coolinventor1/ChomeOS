@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb5bcf7_ffb41b01",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "This isn\u0027t a hardware device, is it? Isn\u0027t this a property of the existing broadcom bt/wifi module? If so, this shouldn\u0027t go in a completely standalone device tree node like this.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5bcf7_7fa92ba2",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "Spurious whitespace change",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abc5907a_3c297d81",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "This can never have passed the preupload checks given that it\u0027s whitespace damaged. please run those.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abc5907a_fcd8a532",
+        "filename": "arch/arm/mach-rockchip/rockchip_brcm_bt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "There is nothing rockchip-specific about any of this code, so why does it live under arch/arm/mach-rockchip?",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5bcf7_3f8a8332",
+        "filename": "drivers/bluetooth/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "Why were these dependencies added here?",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bba8cec_78d7014d",
+        "filename": "drivers/bluetooth/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "Why move this?",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bba8cec_d8ee0d0e",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "I think you\u0027re looking for something that the GPIO subsystem should already be exporting here, so don\u0027t redefine these things on your own.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5bcf7_df0f1f2d",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "Please use pr_debug() or dev_debug() instead.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5bcf7_1f26a7af",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "Whitespace damage, and this seems to be temporary debug stuff.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abc5907a_bc8fcd14",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "This needs documentation",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abc5907a_3ca4dd8e",
+        "filename": "include/linux/broadcom/brcm_bt_lpm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "This is nonstandard kernel include headers",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5bcf7_dfdddf20",
+        "filename": "include/linux/broadcom/brcm_bt_lpm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-17T18:54:06Z",
+      "side": 1,
+      "message": "NACK: Don\u0027t use typedefs for function pointers like these.",
+      "revId": "32cb6efe7b2d0bdb973857dc2d72348891758835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

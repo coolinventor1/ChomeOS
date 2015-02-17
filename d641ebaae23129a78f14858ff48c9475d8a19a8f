@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b4440e8_3d82af30",
+        "filename": "drivers/usb/gadget/function/f_uac2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-02-17T22:19:47Z",
+      "side": 1,
+      "message": "On this line we\u0027re deleting an opening brace, but I do not see where the corresponding closing brace is removed?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 18,
+        "endLine": 1323,
+        "endChar": 19
+      },
+      "revId": "d641ebaae23129a78f14858ff48c9475d8a19a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

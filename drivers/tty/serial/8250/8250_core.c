@@ -2772,6 +2772,12 @@ struct uart_8250_port *serial8250_get_port(int line)
 }
 EXPORT_SYMBOL_GPL(serial8250_get_port);
 
+void serial8250_set_wake_peer(int line, void *wake_peer_cb)
+{
+    serial8250_pops.wake_peer = wake_peer_cb;
+}
+EXPORT_SYMBOL_GPL(serial8250_set_wake_peer);
+
 static void (*serial8250_isa_config)(int port, struct uart_port *up,
 	unsigned short *capabilities);
 

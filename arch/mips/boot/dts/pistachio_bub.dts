@@ -23,6 +23,53 @@
 		device_type = "memory";
 		reg =  <0x00000000 0x08000000>;
 	};
+
+	sound {
+		compatible = "img,pistachio-bub-audio";
+		clocks = <&clk_core CLK_AUDIO_PLL>, <&clk_core CLK_I2S>,
+			 <&clk_core CLK_AUDIO>;
+		clock-names = "audio_pll", "i2s_mclk", "dac_clk";
+		assigned-clocks = <&clk_core CLK_AUDIO_PLL_MUX>,
+				  <&clk_core CLK_AUDIO_MUX>,
+				  <&clk_core CLK_AUDIO_PLL>;
+		assigned-clock-parents = <&clk_core CLK_AUDIO_PLL>,
+					 <&clk_core CLK_AUDIO_PLL_MUX>;
+		assigned-clock-rates = <0>, <0>, <147456000>;
+		pinctrl-0 = <&i2s_mclk_pin>;
+		pinctrl-names = "default";
+
+		img,daughterboard = <PISTACHIO_DAUGHTERBOARD_NONE>;
+		img,mclk = <PISTACHIO_MCLK_I2S>;
+		img,cr-periph = <&cr_periph>;
+
+		widgets = "Speaker", "Internal Speakers";
+		routing = "Internal Speakers", "PCM3060 AOUTL1",
+			  "Internal Speakers", "PCM3060 AOUTR1";
+
+		i2s_out {
+			cpu-dai = <&i2s_out>;
+			cpu-format = "i2s";
+			pcm3060 = <&pcm3060 0>;
+			pcm3060-format = "i2s";
+			clock-master = <&i2s_out>;
+		};
+	};
+};
+
+&spfi0 {
+	status = "okay";
+
+	pinctrl-0 = <&spim0_pins>, <&spim0_cs1_pin>;
+	pinctrl-names = "default";
+
+	pcm3060: audio-codec@1 {
+		compatible = "ti,pcm3060";
+		reg = <1>;
+		clocks = <&clk_core CLK_I2S>, <&clk_core CLK_I2S>;
+		clock-names = "sckid", "sckia";
+		spi-max-frequency = <5000000>;
+		#sound-dai-cells = <1>;
+	};
 };
 
 &spfi1 {
@@ -97,5 +144,9 @@
 };
 
 &i2c3 {
+	status = "okay";
+};
+
+&i2s_out {
 	status = "okay";
 };

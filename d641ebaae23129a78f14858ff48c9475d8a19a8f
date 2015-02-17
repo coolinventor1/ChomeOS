@@ -22,6 +22,30 @@
       "revId": "d641ebaae23129a78f14858ff48c9475d8a19a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb26a84e_13bd6c2e",
+        "filename": "drivers/usb/gadget/function/f_uac2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1119289
+      },
+      "writtenOn": "2015-02-17T23:54:48Z",
+      "side": 1,
+      "message": "Looks like an automerge error. But, this entire function has been removed in a later change: https://chromium-review.googlesource.com/#/c/249808.\n\nHence, there is no compilation error!",
+      "parentUuid": "2b4440e8_3d82af30",
+      "range": {
+        "startLine": 1323,
+        "startChar": 18,
+        "endLine": 1323,
+        "endChar": 19
+      },
+      "revId": "d641ebaae23129a78f14858ff48c9475d8a19a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

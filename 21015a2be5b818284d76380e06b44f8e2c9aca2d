@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b8a802f_2d3d6dec",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "bt-dev-wake-gpios and  bt-host-wake-gpios are better",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 23
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8a802f_4d32b91b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "do not move it",
+      "range": {
+        "startLine": 833,
+        "startChar": 1,
+        "endLine": 833,
+        "endChar": 3
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b7c4cf2_08c34793",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "need aligned by tab, and add a blink line after this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 33,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba36cb2_d0ed5cbe",
+        "filename": "arch/arm/mach-rockchip/rockchip_brcm_bt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "/* \n * Function to handle Wake IRQ from BT controller. For RK \n * platform, toggle the ARM wakelock to wake/sleep 8250 UART\n */",
+      "range": {
+        "startLine": 28,
+        "startChar": 38,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b7c4cf2_28c80bad",
+        "filename": "arch/arm/mach-rockchip/rockchip_brcm_bt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "/*\n *\n */",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b7c4cf2_48cd3fbc",
+        "filename": "arch/arm/mach-rockchip/rockchip_brcm_bt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "/*\n *\n */",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba36cb2_f0ea60a3",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "do we need this printk? or for debug only?",
+      "range": {
+        "startLine": 2502,
+        "startChar": 63,
+        "endLine": 2502,
+        "endChar": 68
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8a802f_6d37750a",
+        "filename": "drivers/tty/serial/serial_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "move the \u0026\u0026 to the 2nd line, and remove the additional blank line",
+      "range": {
+        "startLine": 93,
+        "startChar": 55,
+        "endLine": 93,
+        "endChar": 57
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8a802f_8d2bc1a2",
+        "filename": "drivers/tty/serial/serial_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba36cb2_10afe47c",
+        "filename": "include/linux/broadcom/brcm_bt_lpm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-17T04:15:23Z",
+      "side": 1,
+      "message": "do we need this comment?",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "21015a2be5b818284d76380e06b44f8e2c9aca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

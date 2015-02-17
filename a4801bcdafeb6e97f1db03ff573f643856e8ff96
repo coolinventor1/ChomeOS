@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0bc21c57_f4ea58a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-17T01:24:38Z",
+      "side": 1,
+      "message": "For the SoC-specific drivers (i.e. controller and machine drivers), yes the second tag is usually the SoC vendor or product family.  For codecs though, the second tag is the codec model, e.g. \"ASoC: max98090: ...\"",
+      "parentUuid": "4bdfb423_5e5ed5e4",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "a4801bcdafeb6e97f1db03ff573f643856e8ff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc49ac4e_3248f04c",
         "filename": "sound/soc/img/img-i2s-out.c",
         "patchSetId": 1

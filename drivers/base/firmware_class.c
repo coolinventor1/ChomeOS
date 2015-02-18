@@ -498,9 +498,158 @@ static ssize_t firmware_timeout_store(struct class *class,
 	return count;
 }
 
+struct fw_override {
+	struct list_head node;
+	const char *old_name;
+	const char *new_name;
+	const char *device_name;
+};
+static LIST_HEAD(fw_override_list);
+
+/**
+ * _find_fw_override -- Find the override for the fw name and device specified
+ *
+ * Given a fw filename and the devices's name, this function finds the fw
+ * override assigned to it (if one exists).
+ *
+ * Returns a pointer to the fw_override struct in question or NULL if it
+ * does not exist.
+ */
+static struct fw_override *_find_fw_override(const char *fw_name,
+					     const char *device_name)
+{
+	struct fw_override *override;
+
+	if (!fw_name)
+		return NULL;
+
+	list_for_each_entry(override, &fw_override_list, node) {
+		if (!strcmp(override->old_name, fw_name)) {
+			if (!override->device_name && !device_name)
+				return override;
+			if (override->device_name && device_name &&
+			    !strcmp(device_name, override->device_name))
+				return override;
+		}
+	}
+	return NULL;
+}
+
+/**
+ * _delete_fw_override -- Remove an override for the fw
+ *
+ * Given a firmware filename and the device name, remove any overrides that may
+ * have been set for it.  If the device name is NULL, then this looks only for
+ * global overrides.
+ */
+static void _delete_fw_override(const char *fw_name, const char *device_name)
+{
+	struct fw_override *to_delete;
+
+	to_delete = _find_fw_override(fw_name, device_name);
+	if (to_delete) {
+		list_del(&to_delete->node);
+		kfree(to_delete);
+	}
+}
+
+/**
+ * fw_override_show -- Display the current table of fw overrides
+ *
+ * When reading from this attribute, this function returns a table of
+ * fw filenames and their overridden values.
+ */
+static ssize_t fw_override_show(struct class *class,
+				struct class_attribute *attr,
+				char *buf)
+{
+	struct fw_override *override;
+	int len = 0;
+
+	list_for_each_entry(override, &fw_override_list, node) {
+		len += scnprintf(&buf[len],
+				 PAGE_SIZE - len,
+				 "%s\t%s\t(%s)\n",
+				 override->old_name, override->new_name,
+				 ((override->device_name) ?
+					override->device_name : "Any"));
+	}
+
+	return len;
+}
+
+/**
+ * fw_override_store -- Add a new fw override
+ *
+ * This function takes a string as input of the form
+ *   "old_fw_name\0new_fw_name\0device_name\0"
+ * and adds it to the list of existing fw overrides.
+ *
+ * When any device requests a FW with the "old_fw_name" it will instead
+ * be given the FW at new_fw_name.
+ *
+ * Note: The device_name is optional, but if it's included this new rule
+ * will only apply to that specific device as opposed to ALL devices.
+ */
+static ssize_t fw_override_store(struct class *class,
+				 struct class_attribute *attr,
+				 const char *buf, size_t count)
+{
+	struct fw_override *new_override;
+	const char *old_name, *new_name, *device_name;
+	int i, num_strings = 0;
+
+	/* First check that there are exactly 3 null terminated strings */
+	for (i = 0; i < count; i++)
+		num_strings += (buf[i] == '\0') ? 1 : 0;
+	if (num_strings != 3)
+		return -EINVAL;
+
+	/* Find the individual strings */
+	old_name = buf;
+	new_name = old_name + strlen(old_name) + 1;
+	device_name = new_name + strlen(new_name) + 1;
+	if (strlen(old_name) == 0)
+		return -EINVAL;
+
+	/* Allocate memory for a new override */
+	new_override = kmalloc(sizeof(struct fw_override) + count, GFP_KERNEL);
+	if (!new_override)
+		return -ENOMEM;
+
+	/* Delete any existing overrides with this old_name and device_name */
+	if (strlen(device_name) == 0)
+		device_name = NULL;
+	_delete_fw_override(old_name, device_name);
+
+	/* Abort now if there is no new_name specified, deleting the override */
+	if (strlen(new_name) == 0) {
+		kfree(new_override);
+		return count;
+	}
+
+	/* Fill the new fw_override struct with the supplied information */
+	memcpy((char *)new_override + sizeof(struct fw_override), buf, count);
+	new_override->old_name = (char *)new_override +
+				 sizeof(struct fw_override);
+	new_override->new_name = new_override->old_name +
+				 strlen(new_override->old_name) + 1;
+	new_override->device_name = new_override->new_name +
+				    strlen(new_override->new_name) + 1;
+	if (strlen(new_override->device_name) == 0)
+		new_override->device_name = NULL;
+
+	/* Insert the new override at the tail of the list */
+	list_add_tail(&new_override->node, &fw_override_list);
+
+	return count;
+}
+
 static struct class_attribute firmware_class_attrs[] = {
 	__ATTR(timeout, S_IWUSR | S_IRUGO,
 		firmware_timeout_show, firmware_timeout_store),
+	__ATTR(fw_override, S_IWUSR | S_IRUGO,
+		fw_override_show, fw_override_store),
 	__ATTR_NULL
 };
 
@@ -1086,7 +1235,18 @@ int
 request_firmware(const struct firmware **firmware_p, const char *name,
                  struct device *device)
 {
-	return _request_firmware(firmware_p, name, device, true, false);
+	struct fw_override *override;
+
+	/* Check first for device-specific overrides, before checking for more
+	 * generic overrides that might apply to this device.
+	 **/
+	override = _find_fw_override(name, dev_name(device));
+	if (!override)
+		override = _find_fw_override(name, NULL);
+
+	return _request_firmware(firmware_p,
+				 (override) ? override->new_name : name,
+				 device, true, false);
 }
 
 /**

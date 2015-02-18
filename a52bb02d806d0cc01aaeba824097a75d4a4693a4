@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bf0c00e_5dcabb41",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-18T08:08:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we do the same as we do in mxt_suspend_enable_T9() which has exactly the same issue with recalibration: wait for data-\u003eauto_cal_completion to complete instead of hoping we pump enough messages to avoid resume.",
+      "range": {
+        "startLine": 4019,
+        "startChar": 0,
+        "endLine": 4023,
+        "endChar": 14
+      },
+      "revId": "a52bb02d806d0cc01aaeba824097a75d4a4693a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

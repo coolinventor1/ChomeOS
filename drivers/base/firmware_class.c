@@ -498,9 +498,156 @@ static ssize_t firmware_timeout_store(struct class *class,
 	return count;
 }
 
+static char **filename_override_driver_names;
+static char **filename_override_file_names;
+static int num_overrides;
+
+/**
+ * _find_override_for_driver_name -- Find the index for a given override
+ *
+ * Given a driver's name, this function finds the filename override assigned to
+ * it, if one exists.  It returns the index of that override or -1 in the case
+ * that there isn not one assigned to that driver.
+ */
+static int _find_override_for_driver_name(const char *name, size_t len)
+{
+	int i, curr_len;
+	for (i = 0; i < num_overrides; i++) {
+		curr_len = strlen(filename_override_driver_names[i]);
+		if (curr_len != len)
+			continue;
+
+		if (!strncmp(name, filename_override_driver_names[i], len))
+			return i;
+	}
+	return -1;
+}
+
+/**
+ * _delete_filename_override -- Remove an override for the specified driver
+ *
+ * Given a driver's name, remove any overrides that may have been set for its
+ * firmware filename.
+ */
+static void _delete_filename_override(const char *driver_name, size_t len)
+{
+	char **tmp_driver_names, **tmp_file_names;
+	int to_delete, new_location, i;
+
+	to_delete = _find_override_for_driver_name(driver_name, len);
+	if (to_delete < 0)
+		return;
+
+	tmp_driver_names = kmalloc(sizeof(char *) * (num_overrides - 1),
+				GFP_KERNEL);
+	tmp_file_names = kmalloc(sizeof(char *) * (num_overrides - 1),
+				GFP_KERNEL);
+	for (i = 0; i < num_overrides; i++) {
+		if (i == to_delete)
+			continue;
+
+		new_location = (i < to_delete) ? i : i - 1;
+		tmp_driver_names[new_location] =
+			filename_override_driver_names[i];
+		tmp_file_names[new_location] =
+			filename_override_file_names[i];
+	}
+
+	kfree(filename_override_driver_names[to_delete]);
+	kfree(filename_override_file_names[to_delete]);
+	kfree(filename_override_driver_names);
+	kfree(filename_override_file_names);
+
+	filename_override_driver_names = tmp_driver_names;
+	filename_override_file_names = tmp_file_names;
+
+	num_overrides--;
+}
+
+/**
+ * filename_override_show -- Display the current table of filename overrides
+ *
+ * When reading from this attribute, this function returns a table of
+ * diver names and their overridden firmware filenames.
+ */
+static ssize_t filename_override_show(struct class *class,
+				     struct class_attribute *attr,
+				     char *buf)
+{
+	int i, len = 0;
+	for (i = 0; i < num_overrides; i++) {
+		len += sprintf(&buf[len], "%s\t%s\n",
+			       filename_override_driver_names[i],
+			       filename_override_file_names[i]);
+	}
+	return len;
+}
+
+/**
+ * filename_override_store -- Add a new filename override for a driver's FW
+ *
+ * This function takes a string as input of the form
+ *   "driver_name:new_firmware_file_name"
+ * and adds it to the list of existing filename overrides.  When that driver
+ * requests a firmware in the future, it will use the overridden filename
+ * instead of the one it requested.
+ */
+static ssize_t filename_override_store(struct class *class,
+				      struct class_attribute *attr,
+				      const char *buf, size_t count)
+{
+	int i, file_name_len, file_name_start, driver_name_len = -1;
+	char **tmp_driver_names, **tmp_file_names;
+
+	/* Parse out the driver and file filename from the input string */
+	for (i = 0; i < count; i++)
+		driver_name_len = (buf[i] == ':') ? i : driver_name_len;
+	file_name_len = count - driver_name_len - 2;
+	file_name_start = driver_name_len + 1;
+
+	if (driver_name_len <= 0 || file_name_start >= count)
+		return -EINVAL;
+
+	/* Delete any existing overrides for this driver */
+	_delete_filename_override(buf, driver_name_len);
+	if (file_name_len == 0)
+		return count;
+
+	/* Create new temporary arrays and copy over the existing overrides */
+	tmp_driver_names = kmalloc(sizeof(char *) * (num_overrides + 1),
+					GFP_KERNEL);
+	tmp_file_names = kmalloc(sizeof(char *) * (num_overrides + 1),
+					GFP_KERNEL);
+	for (i = 0; i < num_overrides; i++) {
+		tmp_driver_names[i] = filename_override_driver_names[i];
+		tmp_file_names[i] = filename_override_file_names[i];
+	}
+
+	/* Finally, add the new entry in, and latch over the temporary values */
+	num_overrides += 1;
+
+	tmp_driver_names[num_overrides - 1] =
+		kmalloc(sizeof(char) * (driver_name_len + 1), GFP_KERNEL);
+	strncpy(tmp_driver_names[num_overrides - 1], buf, driver_name_len);
+	tmp_driver_names[num_overrides - 1][driver_name_len] = '\0';
+
+	tmp_file_names[num_overrides - 1] =
+		kmalloc(sizeof(char) * (file_name_len + 1), GFP_KERNEL);
+	strncpy(tmp_file_names[num_overrides - 1], &buf[file_name_start],
+		file_name_len);
+	tmp_file_names[num_overrides - 1][file_name_len] = '\0';
+
+	filename_override_driver_names = tmp_driver_names;
+	filename_override_file_names = tmp_file_names;
+
+	return count;
+}
+
 static struct class_attribute firmware_class_attrs[] = {
 	__ATTR(timeout, S_IWUSR | S_IRUGO,
 		firmware_timeout_show, firmware_timeout_store),
+	__ATTR(filename_override, S_IWUSR | S_IRUGO,
+		filename_override_show, filename_override_store),
 	__ATTR_NULL
 };
 
@@ -1086,6 +1233,14 @@ int
 request_firmware(const struct firmware **firmware_p, const char *name,
                  struct device *device)
 {
+	int override = _find_override_for_driver_name(device->driver->name,
+						strlen(device->driver->name));
+	if (override > -1) {
+		return _request_firmware(firmware_p,
+					 filename_override_file_names[override],
+					 device, true, false);
+	}
+
 	return _request_firmware(firmware_p, name, device, true, false);
 }
 

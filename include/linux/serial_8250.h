@@ -104,6 +104,7 @@ int serial8250_register_8250_port(struct uart_8250_port *);
 void serial8250_unregister_port(int line);
 void serial8250_suspend_port(int line);
 void serial8250_resume_port(int line);
+void serial8250_set_wake_peer(int line, void *wake_peer_cb);
 
 extern int early_serial_setup(struct uart_port *port);
 

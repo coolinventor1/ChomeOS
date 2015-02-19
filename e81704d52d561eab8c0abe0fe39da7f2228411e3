@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b31d8d0_4ac773c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-02-19T00:33:23Z",
+      "side": 1,
+      "message": "\"by the tsens driver.\"",
+      "revId": "e81704d52d561eab8c0abe0fe39da7f2228411e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

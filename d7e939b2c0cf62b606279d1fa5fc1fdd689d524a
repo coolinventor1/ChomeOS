@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48297a84_1132aeea",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "What are these locks protecting?\n\nAlso, one variable per line, please. That way you have room to document each on the line above.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_b4de408d",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "You shouldn\u0027t have to check this in the interrupt routine -- if this happens your driver isn\u0027t initializing properly.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_94db449d",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_749e68d6",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "Empty line between variables and code, please. Here and elsewhere.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_74878880",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "devm_* will handle deallocation, but p_lpm_data will continue referering to a freed memory area. It is probably a good idea to zero out the pointer on the error paths (see comment below about making a common exit point where this would go nicely).",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_54a36c16",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "Flip to:\n\nif (!np) {\n   error path\n}\n\nfollowed by the current first leg of the if/else without the extra indentation level.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48297a84_31e24ada",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "That\u0027s not the error that happened here.\n\nAlso, you\u0027re re-matching brcm_bt_lpm_match_table, which is guaranteed to match -- this table is already used to associate the of_node with the struct device.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_f4b1585d",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "You have a lot of return points here. Patterns in the kernel tend to use a single exit at the end that you goto instead.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48297a84_d1be66ab",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "You need to free the irq here too.",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_34811069",
+        "filename": "drivers/bluetooth/brcm_bt_lpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "Is the gpio always treated as a level interrupt? I.e. it\u0027s not just a pulse that comes in that might be missed between when it triggers wakeup and the resume function is called?",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284fe67f_653926ff",
+        "filename": "include/linux/broadcom/brcm_bt_lpm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T18:08:26Z",
+      "side": 1,
+      "message": "I don\u0027t see this function implemented in this CL?",
+      "revId": "d7e939b2c0cf62b606279d1fa5fc1fdd689d524a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

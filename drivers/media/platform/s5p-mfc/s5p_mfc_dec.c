@@ -1023,12 +1023,11 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 	struct s5p_mfc_dev *dev = ctx->dev;
 	int aborted = 0;
 
-	if ((ctx->state == MFCINST_FINISHING ||
-		ctx->state ==  MFCINST_RUNNING) &&
-		dev->curr_ctx == ctx->num && dev->hw_lock) {
+	if (ctx->state == MFCINST_FINISHING || ctx->state == MFCINST_RUNNING) {
 		ctx->state = MFCINST_ABORT;
 		clear_work_bit_irqsave(ctx);
-		s5p_mfc_wait_for_done_ctx(ctx,
+		if (dev->curr_ctx == ctx->num && dev->hw_lock)
+			s5p_mfc_wait_for_done_ctx(ctx,
 					S5P_MFC_R2H_CMD_FRAME_DONE_RET, 0);
 		aborted = 1;
 	}

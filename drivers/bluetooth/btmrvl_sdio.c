@@ -425,8 +425,20 @@ static int btmrvl_sdio_download_fw_w_helper(struct btmrvl_sdio_card *card)
 	u16 len, blksz_dl = card->sd_blksz_fw_dl;
 	int txlen = 0, tx_blocks = 0, count = 0;
 
-	ret = request_firmware(&fw_firmware, card->firmware,
-							&card->func->dev);
+	if (mfg_mode && !strlen(mfg_firmware)) {
+		mfg_mode = 0;
+		BT_ERR("mfg firmware missing. Ignoring manufacturing mode");
+	}
+
+	/* override default firmware name with new one if provided by user */
+	if (mfg_mode) {
+		ret = request_firmware(&fw_firmware, mfg_firmware,
+				       &card->func->dev);
+	} else {
+		ret = request_firmware(&fw_firmware, card->firmware,
+				       &card->func->dev);
+	}
+
 	if ((ret < 0) || !fw_firmware) {
 		BT_ERR("request_firmware(firmware) failed, error code = %d",
 									ret);

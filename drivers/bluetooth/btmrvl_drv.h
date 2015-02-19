@@ -72,6 +72,7 @@ struct btmrvl_adapter {
 	u8 cmd_complete;
 	bool is_suspended;
 	bool is_suspending;
+	bool mfg_mode;
 };
 
 struct btmrvl_private {
@@ -137,6 +138,9 @@ struct btmrvl_event {
 	u8 data[4];
 } __packed;
 
+extern bool mfg_mode;
+extern char mfg_firmware[32];
+
 /* Prototype of global function */
 
 int btmrvl_register_hdev(struct btmrvl_private *priv);
@@ -154,6 +158,9 @@ int btmrvl_send_hscfg_cmd(struct btmrvl_private *priv);
 int btmrvl_enable_ps(struct btmrvl_private *priv);
 int btmrvl_prepare_command(struct btmrvl_private *priv);
 int btmrvl_enable_hs(struct btmrvl_private *priv);
+
+int btmrvl_sysfs_register(struct hci_dev *hdev);
+void btmrvl_sysfs_unregister(struct hci_dev *hdev);
 
 #ifdef CONFIG_DEBUG_FS
 void btmrvl_debugfs_init(struct hci_dev *hdev);

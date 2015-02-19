@@ -419,6 +419,7 @@ static void btmrvl_init_adapter(struct btmrvl_private *priv)
 
 	init_waitqueue_head(&priv->adapter->cmd_wait_q);
 	init_waitqueue_head(&priv->adapter->event_hs_wait_q);
+	priv->adapter->mfg_mode = mfg_mode;
 }
 
 static void btmrvl_free_adapter(struct btmrvl_private *priv)
@@ -707,6 +708,7 @@ int btmrvl_register_hdev(struct btmrvl_private *priv)
 #ifdef CONFIG_DEBUG_FS
 	btmrvl_debugfs_init(hdev);
 #endif
+	btmrvl_sysfs_register(hdev);
 
 	return 0;
 
@@ -782,6 +784,7 @@ int btmrvl_remove_card(struct btmrvl_private *priv)
 #ifdef CONFIG_DEBUG_FS
 	btmrvl_debugfs_remove(hdev);
 #endif
+	btmrvl_sysfs_unregister(hdev);
 
 	hci_unregister_dev(hdev);
 

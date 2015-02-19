@@ -157,6 +157,30 @@
     },
     {
       "key": {
+        "uuid": "8858d242_c84fcff8",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "The current version of the card driver is not meant to be the final version (I had changed the commit topic to initial checkin, but gerrit seems to have discarded this). In the final version, there are going to be several additions, including dynamic adjustment of the audio pll (and even the muxing that controls use of XTAL or external audio reference). When these changes are made, these callbacks will be required as they all share the audio pll and need to be considered.",
+      "parentUuid": "4b26d49d_a63666dd",
+      "range": {
+        "startLine": 388,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 32
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b205c81_a40f422d",
         "filename": "sound/soc/img/pistachio-bub.c",
         "patchSetId": 2
@@ -203,6 +227,30 @@
     },
     {
       "key": {
+        "uuid": "8858d242_08b3a797",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be a separate codec driver. There are no \u0027useful\u0027 controls (just a large mass of strange debug settings), and there is essentially nothing generic about the code in that patch that could be used by another SoC. The register interface created in the soc top level is entirely custom and could be completely different for another SoC that would use the block. There could be less top level controls (mute / power up/down, voltage select), or more. Overall, I cannot envisage a useful generic codec driver that would fit in with this. I think it is best left in the machine driver as per that patch.",
+      "parentUuid": "4b26d49d_8695ea29",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b205c81_ea36630c",
         "filename": "sound/soc/img/pistachio-bub.c",
         "patchSetId": 2
@@ -214,6 +262,30 @@
       "writtenOn": "2015-02-19T00:54:33Z",
       "side": 1,
       "message": "I think a lot of this clock setup could be simplified if we had a policy like this:\n\nIf playback/capture is started and the opposite direction is inactive or is using an MCLK derived from a separate source, set the MCLK to the appropriate rate.  We could have a table to map the Fs to a \"good\" MCLK rate, which is what every other platform does.\n\nIf playback/capture is started and the opposite direction is active and uses an MCLK derived from the same source, do not change the MCLK (and prevent others from changing it, e.g. via clock notifiers).  Let the DAIs attempt to configure themselves with the current MCLK rate.  They should bail out if the rate is not suitable.",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8858d242_889e77fc",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "There are going to be several changes made for this, in particular when dynamic audio pll and top level muxing adjustment is added. I will reconsider the best way to do this when I reach this modification.",
+      "parentUuid": "0b205c81_ea36630c",
       "range": {
         "startLine": 571,
         "startChar": 0,
@@ -249,6 +321,30 @@
     },
     {
       "key": {
+        "uuid": "8858d242_c8946fe2",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "The system clock provided by the dac clk must match one of the supported ratios of the codec.",
+      "parentUuid": "0b205c81_a77104f9",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 3
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b205c81_8795e829",
         "filename": "sound/soc/img/pistachio-bub.c",
         "patchSetId": 2
@@ -260,6 +356,30 @@
       "writtenOn": "2015-02-19T00:54:33Z",
       "side": 1,
       "message": "What if i2s-out is the clock master for i2s-in?  Doesn\u0027t the i2s-out block then need to be configured and enabled as well?  In that case I\u0027d think we\u0027d need to enforce symmetric playback/capture rates.",
+      "range": {
+        "startLine": 678,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48fb3a34_819d3c82",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "I have not added much code for this scenario yet. Just enough for a simple loopback to work. Will revisit later.",
+      "parentUuid": "0b205c81_8795e829",
       "range": {
         "startLine": 678,
         "startChar": 3,
@@ -295,6 +415,30 @@
     },
     {
       "key": {
+        "uuid": "084ce289_c429fea9",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "I do not agree. The number of possible combinations is vast. When a codec is set for \u0027hardware control\u0027, it does not actually have a link (as there is no software method to control the codec). Essentially all the codecs are optional in this sense",
+      "parentUuid": "0b205c81_2af23b68",
+      "range": {
+        "startLine": 955,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 36
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2821a695_7510a880",
         "filename": "sound/soc/img/pistachio-bub.c",
         "patchSetId": 2
@@ -306,6 +450,30 @@
       "writtenOn": "2015-02-19T00:54:33Z",
       "side": 1,
       "message": "It seems like I2S, S/PDIF, and parallel out are all independent from one another, other than their clocks being derived from the audio PLL.  It would make a lot of this code re-usable (and perhaps make this driver more readable) if it were split into three separate sound card drivers: one for I2S, one for S/PDIF, and one for parallel out.  The Freescale boards which support both I2S and S/PDIF audio do something similar.",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 1028,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48fb3a34_219c2880",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-19T17:07:08Z",
+      "side": 1,
+      "message": "No, when the top dynamic top level muxing and audio pll adjustment code is added, all of the audio blocks will need to be considered and managed.",
+      "parentUuid": "2821a695_7510a880",
       "range": {
         "startLine": 985,
         "startChar": 0,

@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b02548e_49024533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Please shorten this to:\n    CHROMIUM: nss-drv: Update to \u003crelease name/#\u003e\n\nMilestone 1 doesn\u0027t mean anything. Is this also coconut release?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b02548e_8626ea59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Build/booting doesn\u0027t explicitly exercise the routing. Please list tests run that do exercise routing.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b4440e8_5d6bfb53",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Please remove 3.4 kernel support. It\u0027s just confusing here.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b644c9b_2bb04504",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "In general, if the symbol (function) is exported to other modules, we should export the data structure returned too. This function returns nss_pm_client_data_t *.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6398c4_d78f9c13",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Most other places this was renamed \"skb\" and the comment updated. Not requiring it. But while consistency is boring, it\u0027s good.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb95c8bd_3ea7c596",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsecmgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Can we add\n\n   WARN_ON_ONCE(sizeof(struct foo) \u003e NSS_IPSECMGR_TUN_MAX_HDR_LEN);\n\nto the places where it matters?\n\nThe \"accomodate most usecases\" comment makes me nervous for two reasons:\n1) We should know if it accommodates all of them or not.\n2) should be written \"accommodate most use cases.\"",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b31d8d0_eac10708",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_n2h.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "This is wrong for linux kernel.\nSee Documentation/kernel-doc-nano-HOWTO.txt",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_43a3c616",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_shaper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "You know, this is a bit over the top: Three identical structures that all consist of one unsigned int. Is this really necessary?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "685d5e31_e75f6263",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_sjack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "if_num are unsigned int in the function prototypes. (e.g. line 96). Please make if_num types consistent.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_c35c5671",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_sjack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "The comment is confusing to me. How is \"Tunnel\" related to sjack?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8d1eae3_72b9d8f5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_virt_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "consistency: name all the fields if_foo\n\nIt is easier to understand code that is referencing msg.if_create than msg.create.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_f4be18ab",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "consistency: if_num",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_f1d2a85b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "This is NOT a \"get\" (vs put) in the linux kernel sense. Just call this \"nss_capwap_refcnt()\".",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_7a15116f",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "please remove unneeded braces.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_f100682b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Again, not a \"get\" (vs put) function. drop \"get\" from the name.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_f4f05861",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "It\u0027s bad enough that app_data is defined to be \"void *\". Why isn\u0027t this preserved to be a pointer?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_11e2ccd9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "and then cast it back to void *? Please fix this.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_d16f648d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "kernel coding style wants \"no space after unary operators\" (which includes sizeof).\n\nIIRC, kernel also wants to use the variable name, not the type it\u0027s declared as. So this would be:\n\n    memset(h, 0, sizeof(*h));",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_9473244b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "If refcnt is part of kmalloc value, it will already be zero.\n\nDon\u0027t need the atomic_set here since it\u0027s not possible to race on setting the value for a reference that was just created and not advertised yet.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084dc2ae_dcd2cd09",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "nss_core_send_buffer() simple puts the msg on a descriptor ring. It does NOT guarantee completion.\n\nnss_hal_send_interrupt() just kicks the HW. Sounds like it should generate an interrupt (but I wouldn\u0027t know why since I haven\u0027t looked up what NSS_REGS_C2C_INTR_SET_OFFSET is for).\n\nThe problem is nss_capwap_notify_unregister() only checks that the refcnt is zero and not if any \"work is in flight\".\nDecrementing the refcnt here instead of when the msg has been transmitted (completed) feels very racy.\n\nIs this correct?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2840c674_9d432336",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "please remove unneeded braces.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "683e3eec_1f5b83cc",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Proposed code to make this function easier to read:\n...\n  if (nss_capwap_hdl[if_num])\n    memcpy(stats, \u0026nss_cap...)\n\n  spin_unlock(\u0026nss_capwap_spinlock);\n  return !!nss_capwap_hdl[if_num];\n}",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284fe67f_6597e632",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "nss_capwap_notify_unregister clobbers h-\u003eapp_data and h-\u003emsg_callback (set to null)...which feels wrong for two reasons:\n1) feels like we need to clean up app_data and anything that is associated with it if it\u0027s not already NULL.\n2) we might end up cleaning up something that is mapped for DMA and DMA onto a freed data structure...and thus corrupting the free pool pointers.\n\nThis is all conjecture on my part. Can anyone tell me if I\u0027m not seeing something that avoids this?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8580a72_da4f6526",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "I don\u0027t have the impression refcnt is sufficient as currently used. It\u0027s only checking if we are in the process of starting a message and not if the message transmit had completed.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8580a72_1a2efd35",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_cmn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-19T23:35:52Z",
+      "side": 1,
+      "message": "Don\u0027t have to check any reference counts or anything?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

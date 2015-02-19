@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48241aa4_169cdc7f",
+        "filename": "include/dt-bindings/sound/pistachio-bub-audio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "No tab after \"#define\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48241aa4_3697d861",
+        "filename": "include/dt-bindings/sound/pistachio-bub-audio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Needs a license header and #ifdef guards.",
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "880a9212_18540541",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Probably should select the CPU DAI drivers as well.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b31d8d0_67e552a2",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb32c4d2_6ab0b705",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "These functions could be organized better, e.g. the parallel-out callbacks should be grouped together, the i2s callbacks should be grouped together, etc.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 76
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b2c4c7c_883177ea",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Ideally we\u0027d use DAPM for this, but the current tpa6130a2 driver sucks...",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b26d49d_a63666dd",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Why does the machine driver care about the active rate?  It\u0027s only set and never used.",
+      "range": {
+        "startLine": 388,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 32
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_a40f422d",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Can these be omitted?",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b26d49d_8695ea29",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "It seems like these could be omitted too, though you do add some DAC set-up in https://chromium-review.googlesource.com/#/c/245470/1 (which perhaps should be a separate codec driver?)",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_ea36630c",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "I think a lot of this clock setup could be simplified if we had a policy like this:\n\nIf playback/capture is started and the opposite direction is inactive or is using an MCLK derived from a separate source, set the MCLK to the appropriate rate.  We could have a table to map the Fs to a \"good\" MCLK rate, which is what every other platform does.\n\nIf playback/capture is started and the opposite direction is active and uses an MCLK derived from the same source, do not change the MCLK (and prevent others from changing it, e.g. via clock notifiers).  Let the DAIs attempt to configure themselves with the current MCLK rate.  They should bail out if the rate is not suitable.",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_a77104f9",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "This should only matter if we\u0027re the slave right?",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 3
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_8795e829",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "What if i2s-out is the clock master for i2s-in?  Doesn\u0027t the i2s-out block then need to be configured and enabled as well?  In that case I\u0027d think we\u0027d need to enforce symmetric playback/capture rates.",
+      "range": {
+        "startLine": 678,
+        "startChar": 3,
+        "endLine": 689,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_2af23b68",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Since there are only really 3 BuB configurations (no daughterboard, I2S breakout board, codec daughterboard), maybe it would be simpler to statically define the links, populating only the node pointers from the DT?  You could then have separate sets of links based on \"img,daughterboard\" or even make it part of the compatible string.  This is what many other (albeit less complex) platforms do.",
+      "range": {
+        "startLine": 955,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 36
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2821a695_7510a880",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "It seems like I2S, S/PDIF, and parallel out are all independent from one another, other than their clocks being derived from the audio PLL.  It would make a lot of this code re-usable (and perhaps make this driver more readable) if it were split into three separate sound card drivers: one for I2S, one for S/PDIF, and one for parallel out.  The Freescale boards which support both I2S and S/PDIF audio do something similar.",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 1028,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b26d49d_e6b3fe93",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL is kind of ugly.  Better to initialize i2s_{in,out}_master to error values.",
+      "range": {
+        "startLine": 1163,
+        "startChar": 0,
+        "endLine": 1167,
+        "endChar": 29
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b205c81_04801691",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "Could this codec configuration instead be done when they\u0027re parsed from the DT?",
+      "range": {
+        "startLine": 1181,
+        "startChar": 0,
+        "endLine": 1188,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb430832_cb47f562",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T00:54:33Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 1336,
+        "startChar": 2,
+        "endLine": 1336,
+        "endChar": 23
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

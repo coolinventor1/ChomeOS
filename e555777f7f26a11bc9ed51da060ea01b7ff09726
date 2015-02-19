@@ -16,6 +16,24 @@
       "revId": "e555777f7f26a11bc9ed51da060ea01b7ff09726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ea259_f4cb9854",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1119373
+      },
+      "writtenOn": "2015-02-19T04:20:44Z",
+      "side": 1,
+      "message": "Isn\u0027t it just cleaner to separate out into thermal specific dtsi file as this is not strictly describing an soc characteristics in this file? Other SoC vendors have also separated out these dtsi file (e.g. omap4-cpu-thermal.dtsi, rk3288-thermal.dtsi)",
+      "parentUuid": "6b31d8d0_6a2d1703",
+      "revId": "e555777f7f26a11bc9ed51da060ea01b7ff09726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

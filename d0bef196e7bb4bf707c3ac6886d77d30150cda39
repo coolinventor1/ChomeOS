@@ -251,6 +251,30 @@
     },
     {
       "key": {
+        "uuid": "e8486e7a_63a4824f",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T17:58:00Z",
+      "side": 1,
+      "message": "What about other Pistachio-based boards (i.e. Concerto) which will need the same DAC setup?  Are you suggesting copying \u0026 pasting the code between machine drivers?",
+      "parentUuid": "8858d242_08b3a797",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b205c81_ea36630c",
         "filename": "sound/soc/img/pistachio-bub.c",
         "patchSetId": 2
@@ -474,6 +498,30 @@
       "side": 1,
       "message": "No, when the top dynamic top level muxing and audio pll adjustment code is added, all of the audio blocks will need to be considered and managed.",
       "parentUuid": "2821a695_7510a880",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 1028,
+        "endChar": 2
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "685d5e31_070956a6",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T17:58:00Z",
+      "side": 1,
+      "message": "How much does the muxing and audio PLL adjustment vary from board to board?  It would be nice if at least some of that code could be broken out so that it need not be duplicated in every machine driver.",
+      "parentUuid": "48fb3a34_219c2880",
       "range": {
         "startLine": 985,
         "startChar": 0,

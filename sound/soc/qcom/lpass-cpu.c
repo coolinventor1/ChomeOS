@@ -362,8 +362,16 @@ static const struct regmap_config lpass_cpu_regmap_config = {
 static int lpass_cpu_platform_probe(struct platform_device *pdev)
 {
 	struct lpass_data *drvdata;
+	struct device_node *dsp_of_node;
 	struct resource *res;
 	int ret;
+
+	dsp_of_node = of_parse_phandle(pdev->dev.of_node, "qcom,adsp", 0);
+	if (dsp_of_node) {
+		dev_err(&pdev->dev, "%s() DSP exists and holds audio resources\n",
+				__func__);
+		return -EBUSY;
+	}
 
 	drvdata = devm_kzalloc(&pdev->dev, sizeof(struct lpass_data),
 			GFP_KERNEL);
@@ -420,10 +428,12 @@ static int lpass_cpu_platform_probe(struct platform_device *pdev)
 				__func__, ret);
 		return ret;
 	}
+	dev_dbg(&pdev->dev, "%s() set ahbix_clk rate to %lu\n", __func__,
+			clk_get_rate(drvdata->ahbix_clk));
 
 	ret = clk_prepare_enable(drvdata->ahbix_clk);
 	if (ret) {
-		dev_err(&pdev->dev, "%s() Error enabling ahbix_clk: %d\n",
+		dev_err(&pdev->dev, "%s() error enabling ahbix_clk: %d\n",
 				__func__, ret);
 		return ret;
 	}

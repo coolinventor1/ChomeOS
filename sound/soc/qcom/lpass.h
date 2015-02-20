@@ -21,7 +21,7 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 
-#define LPASS_AHBIX_CLOCK_FREQUENCY		131072
+#define LPASS_AHBIX_CLOCK_FREQUENCY		131072000
 
 /* Both the CPU DAI and platform drivers will access this data */
 struct lpass_data {

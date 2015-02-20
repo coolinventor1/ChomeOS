@@ -10,8 +10,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
- * ipq806x-max98357a.c -- ALSA SoC machine driver for QTi ipq806x SOC with
- *                        MAX98357a DAC
+ * storm.c -- ALSA SoC machine driver for QTi ipq806x-based Storm board
  */
 
 #include <linux/device.h>
@@ -23,9 +22,9 @@
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 
-#define IPQ806X_MAX98357A_SYSCLK_MULT		4
+#define STORM_SYSCLK_MULT			4
 
-static int ipq806x_max98357a_ops_hw_params(struct snd_pcm_substream *substream,
+static int storm_ops_hw_params(struct snd_pcm_substream *substream,
 		struct snd_pcm_hw_params *params)
 {
 	struct snd_soc_pcm_runtime *soc_runtime = substream->private_data;
@@ -47,7 +46,7 @@ static int ipq806x_max98357a_ops_hw_params(struct snd_pcm_substream *substream,
 	 * the MAX98357a DAC, simply set the system clock to be a constant
 	 * multiple of the bit clock for the clock divider
 	 */
-	sysclk_freq = rate * bitwidth * 2 * IPQ806X_MAX98357A_SYSCLK_MULT;
+	sysclk_freq = rate * bitwidth * 2 * STORM_SYSCLK_MULT;
 
 	ret = snd_soc_dai_set_sysclk(soc_runtime->cpu_dai, 0, sysclk_freq, 0);
 	if (ret) {
@@ -59,26 +58,26 @@ static int ipq806x_max98357a_ops_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
-static struct snd_soc_ops ipq806x_max98357a_soc_ops = {
-	.hw_params	= ipq806x_max98357a_ops_hw_params,
+static struct snd_soc_ops storm_soc_ops = {
+	.hw_params	= storm_ops_hw_params,
 };
 
-static struct snd_soc_dai_link ipq806x_max98357a_dai_link = {
-	.name		= "IPQ806x Media1",
-	.stream_name	= "MultiMedia1",
-	.ops		= &ipq806x_max98357a_soc_ops,
+static struct snd_soc_dai_link storm_dai_link = {
+	.name		= "Primary",
+	.stream_name	= "Primary",
+	.codec_dai_name	= "HiFi",
+	.ops		= &storm_soc_ops,
 };
 
-static struct snd_soc_card ipq806x_max98357a_soc_card = {
-	.name	= "ipq806x-max98357a",
+static struct snd_soc_card storm_soc_card = {
+	.name	= "ipq806x-storm",
 	.dev	= NULL,
 };
 
-static int ipq806x_max98357a_parse_of(struct snd_soc_card *card)
+static int storm_parse_of(struct snd_soc_card *card)
 {
 	struct snd_soc_dai_link *dai_link = card->dai_link;
 	struct device_node *np = card->dev->of_node;
-	int ret;
 
 	dai_link->cpu_of_node = of_parse_phandle(np, "cpu", 0);
 	if (!dai_link->cpu_of_node) {
@@ -95,20 +94,12 @@ static int ipq806x_max98357a_parse_of(struct snd_soc_card *card)
 		return -EINVAL;
 	}
 
-	ret = of_property_read_string(np, "codec-dai",
-			&dai_link->codec_dai_name);
-	if (ret) {
-		dev_err(card->dev, "%s() error getting codec-dai: %d\n",
-				__func__, ret);
-		return -EINVAL;
-	}
-
 	return 0;
 }
 
-static int ipq806x_max98357a_platform_probe(struct platform_device *pdev)
+static int storm_platform_probe(struct platform_device *pdev)
 {
-	struct snd_soc_card *card = &ipq806x_max98357a_soc_card;
+	struct snd_soc_card *card = &storm_soc_card;
 	int ret;
 
 	if (card->dev) {
@@ -126,10 +117,10 @@ static int ipq806x_max98357a_platform_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	card->dai_link	= &ipq806x_max98357a_dai_link;
+	card->dai_link	= &storm_dai_link;
 	card->num_links	= 1;
 
-	ret = ipq806x_max98357a_parse_of(card);
+	ret = storm_parse_of(card);
 	if (ret) {
 		dev_err(&pdev->dev, "%s() error resolving dai links: %d\n",
 				__func__, ret);
@@ -150,22 +141,22 @@ static int ipq806x_max98357a_platform_probe(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_OF
-static const struct of_device_id ipq806x_max98357a_device_id[]  = {
-	{ .compatible = "qcom,ipq806x-max98357a" },
+static const struct of_device_id storm_device_id[]  = {
+	{ .compatible = "google,storm" },
 	{},
 };
-MODULE_DEVICE_TABLE(of, ipq806x_max98357a_device_id);
+MODULE_DEVICE_TABLE(of, storm_device_id);
 #endif
 
-static struct platform_driver ipq806x_max98357a_platform_driver = {
+static struct platform_driver storm_platform_driver = {
 	.driver = {
-		.name = "ipq806x-max98357a",
+		.name = "storm-audio",
 		.of_match_table =
-			of_match_ptr(ipq806x_max98357a_device_id),
+			of_match_ptr(storm_device_id),
 	},
-	.probe = ipq806x_max98357a_platform_probe,
+	.probe = storm_platform_probe,
 };
-module_platform_driver(ipq806x_max98357a_platform_driver);
+module_platform_driver(storm_platform_driver);
 
-MODULE_DESCRIPTION("QTi ipq806x-max98357a Machine Driver");
+MODULE_DESCRIPTION("QTi IPQ806x-based Storm Machine Driver");
 MODULE_LICENSE("GPL v2");

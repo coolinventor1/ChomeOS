@@ -226,12 +226,11 @@
 		};
 
 		sound {
-			compatible = "qcom,ipq806x-max98357a";
+			compatible = "google,storm";
 			status = "ok";
-			qcom,model = "ipq806x-max98357a";
+			qcom,model = "ipq806x-whirlwind";
 			cpu = <&lpass>;
 			codec = <&max98357a>;
-			codec-dai = "max98357a";
 		};
 
 		lpass: lpass@28100000 {

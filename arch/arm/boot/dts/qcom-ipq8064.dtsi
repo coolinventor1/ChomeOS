@@ -195,6 +195,9 @@
 			interrupt-names = "lpass-irq-lpaif";
 			reg = <0x28100000 0x10000>;
 			reg-names = "lpass-lpaif";
+			qcom,adsp {
+				status = "disabled";
+			};
 		};
 
 		imem: memory@700000 {

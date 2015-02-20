@@ -1,6 +1,6 @@
 * Qualcomm Technologies LPASS CPU DAI
 
-This node models the Qualcomm Technologies Low-Power Audio SubSystem.
+This node models the Qualcomm Technologies Low-Power Audio SubSystem (LPASS).
 
 Required properties:
 
@@ -22,6 +22,14 @@ Required properties:
 - reg-names		: A list which must include the following entries:
 				* "lpass-lpaif"
 
+Required subnodes:
+
+- qcom,adsp		: Audio DSP sub-node
+
+Optional Audio DSP subnode properties:
+
+- status		: "disabled" indicates the adsp is not available.
+
 Example:
 
 lpass@28100000 {
@@ -35,4 +43,7 @@ lpass@28100000 {
 	pinctrl-1 = <&mi2s_idle>;
 	reg = <0x28100000 0x10000>;
 	reg-names = "lpass-lpaif";
+	qcom,adsp {
+		status = "disabled";
+	};
 };

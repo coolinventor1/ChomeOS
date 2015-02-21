@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68ee3e36_df087ba5",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-whirlwind-sp5.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-02-21T02:39:07Z",
+      "side": 1,
+      "message": "Ah, your\u0027re right. That\u0027s what GSBI document specifies. But, if I change them, I am getting a different probe error: \"i2c_qup: probe of 16660000.i2c failed with error -110\". hmm.",
+      "parentUuid": "485edad0_09e0ed1b",
+      "revId": "40d8103a8a386e857c7b84165b690ea6b8e779a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "485edad0_a9375909",
         "filename": "arch/arm/boot/dts/qcom-ipq8064-whirlwind-sp5.dts",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-02-21T01:37:33Z",
       "side": 1,
       "message": "Might also need an explicit status\u003d\"ok\" here, too.",
+      "revId": "40d8103a8a386e857c7b84165b690ea6b8e779a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_5d3e3bb2",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-whirlwind-sp5.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-02-21T02:39:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to make a difference.",
+      "parentUuid": "485edad0_a9375909",
       "revId": "40d8103a8a386e857c7b84165b690ea6b8e779a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -424,6 +424,516 @@
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "485edad0_49910568",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "\"mode\" of this file is 100755. It should be 100644.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883d324f_a0d1ba8c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Please make jumbo_mru and paged_mode static. I do not see references outside this file.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88eff2fe_76916868",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "This function adds no value. Please remove it and remove prototype from nss_core.h. If someone needs to access jumbo_mru, can add it back then _and_ export it.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883d324f_00f66618",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Same as line 56.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88eff2fe_d60ed430",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Same as line 56",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a838365d_21bcce30",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Same as line 56",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a838365d_c4d09058",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Why is the array named with \"rx\" but not the function name?\nAre TX handlers registered differently?\n\nI\u0027m nit picking here because understanding this code requires understanding when and where there is symmetry in the infrastructure and if callers are correctly using this infrastructure.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883d324f_c3372809",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Coding style: all definitions of nr_frags are unsigned. This if statement should be:\n\n   ncm \u003d nr_frags ? frag_address... : nbuf-\u003edata;",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "085142a8_3cddd168",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "This can\u0027t be right: cause can only be true for one of these if conditions. Or is the order of the conditions important?\nIf so, add a comment at the top that explains why the order is important.\n\nAnd please remove the unneeded braces for all three.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8211633_9913db5b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Can the code blocks for each case be moved into a separate function?\n\nPlease take another look at Documention/CodingStyle:\n    \"Chapter 6: Functions\"\n    \"Functions should be short and sweet, and do just one thing. ...\"",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8211633_d932b3ed",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Brace goes one the next line. (or rather, define this block of code as a separate function.)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8211633_19410b2d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Is this serious? Seems like a major omission.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8211633_f90537f6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Two things:\n1) this should be a one line (not three line) comment\n2) It\u0027s wrong - it\u0027s a warning, not an error (how many things?)\n3) it\u0027s not telling me anything the code didn\u0027t already tell me.\n\nI\u0027m picking on this since there are a lot of comments in the code that aren\u0027t helping me understand \"why\" questions any better and they are in \"three line\" format where kernel coding style wants a single line.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e826ae4e_333e68b2",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Good: short comment.\nBetter: What chain? Why is this three lines?\n   ie /*  This TCP segment is not a chain */\n\n(I just made that up...I have no clue).",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88e9b22d_c09c1e86",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "nss_core_handle_linear_skb() has a prefetch to get the first line of data into the CPU cache. Shouldn\u0027t we have a prefetch here too?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_3df52f89",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "This function is another example of why kernel developers want short functions. :)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_7d5df730",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_5d259ba2",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Comment should explain the consequence of not supporting scattered packets.\n\nSomeone at QCA or QUIC \"own\" this issue? I\u0027m just looking for yes or no answer.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68ee3e36_3f81a797",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Don\u0027t need braces.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_fdb747d1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Do NOT overload symbols. This local symbol overrides the global one. This will cause problems.\n\ne.g. if it\u0027s important that paged_mode be atomic and global, then it makes NO sense to cache the value in a local var (same name or otherwise).",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f33a1b_1ec94d5d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "map_page can fail. Check the return value.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f33a1b_fee101d6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "map_single can fail. Check the return value.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f33a1b_9edc3d24",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "map_single can fail. Check the return value.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f33a1b_5eec75be",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Just in case: upstream will not want to see use of version checks. I understand they are needed to maintain driver code for multiple kernel versions.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_1d95d3db",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "typo: ASSUMPTION\ntypo: nobody",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f33a1b_bedad9ee",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "Awkward wording: This is true today for packets that are BOUNCED.\n\nOtherwise, excellent comment to include.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_5d9f5bf9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "What issues? Saying there are issues doesn\u0027t explain why.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28f0c60e_7da2173f",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "typo: handling",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8864529b_6b015d2d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "mode of this file changed to 100755. Please leave the mode 100644.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68a8fe90_4fcc6dc0",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-21T03:39:36Z",
+      "side": 1,
+      "message": "each string is used in exactly one place. please drop the #define and directly reference the DT name.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

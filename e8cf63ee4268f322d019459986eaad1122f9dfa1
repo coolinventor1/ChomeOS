@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a80d96eb_f98597ed",
+        "filename": "arch/x86/kernel/process_64.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-02-22T00:04:16Z",
+      "side": 1,
+      "message": "Yes, it is called at every process creation, so all the changes in this file should be dropped, since it resets the sys_call_table across each exec.",
+      "range": {
+        "startLine": 395,
+        "startChar": 1,
+        "endLine": 395,
+        "endChar": 20
+      },
+      "revId": "e8cf63ee4268f322d019459986eaad1122f9dfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

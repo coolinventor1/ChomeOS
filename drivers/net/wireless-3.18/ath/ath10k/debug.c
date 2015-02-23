@@ -2088,6 +2088,8 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("pktlog_filter", S_IRUGO | S_IWUSR,
 			    ar->debug.debugfs_phy, ar, &fops_pktlog_filter);
 
+	ath10k_smart_ant_debugfs_init(ar);
+
 	return 0;
 }
 

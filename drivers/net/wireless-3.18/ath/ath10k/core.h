@@ -505,6 +505,14 @@ struct ath10k_peer_ratecode_list {
 	u8 rt_count[WMI_RATE_COUNT_MAX];
 };
 
+#define ATH10K_PPDU_SIZE_MAX		32
+
+struct ath10k_smart_ant_info {
+	u8 rx_antenna;
+	bool enabled;
+	u32 tx_ppdu_end[ATH10K_PPDU_SIZE_MAX];
+};
+
 struct ath10k {
 	struct ath_common ath_common;
 	struct ieee80211_hw *hw;
@@ -699,6 +707,8 @@ struct ath10k {
 	 * wmi event after successful assoc_complete command
 	 */
 	struct ath10k_peer_ratecode_list ratecode_list;
+
+	struct ath10k_smart_ant_info smart_ant_info;
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));

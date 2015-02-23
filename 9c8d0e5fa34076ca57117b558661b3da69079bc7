@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "688abe9e_df2c1b8e",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:36:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this is completely necessary, but rather a safe do so.\n\nWhen all the transfers are complete, this will bring back the hardware to a known safe state.\n\nDon\u0027t think there is any downside to doing this.",
+      "parentUuid": "688abe9e_7f0b0f4c",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688abe9e_9f38d3fd",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

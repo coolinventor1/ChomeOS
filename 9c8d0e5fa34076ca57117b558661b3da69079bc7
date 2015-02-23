@@ -221,6 +221,24 @@
     },
     {
       "key": {
+        "uuid": "e895cebd_7be6bfb1",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1114436
+      },
+      "writtenOn": "2015-02-23T20:19:36Z",
+      "side": 1,
+      "message": "As far as I know the udelay is not necessary. There\u0027s no delay in the Coreboot/Deptcharge/bootrom code so it\u0027s verified that it works ok without the delay.",
+      "parentUuid": "a84e7654_51a5748b",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e86eaeaf_537ba40a",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c5e71593_a2d5def0",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:32:45Z",
+      "side": 1,
+      "message": "pcm512x does not do this. The voltages are shown below in the dts example (as they are in pcm512x)",
+      "parentUuid": "917c7ff2_481e1fd7",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b19c2385_81d93a7d",
         "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2015-02-09T22:47:35Z",
       "side": 1,
       "message": "Node names should be the class of device, in this case \"audio-codec\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_8202daee",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:32:45Z",
+      "side": 1,
+      "message": "pcm512x uses pcm5122 for both of the names",
+      "parentUuid": "b19c2385_81d93a7d",
       "range": {
         "startLine": 27,
         "startChar": 10,

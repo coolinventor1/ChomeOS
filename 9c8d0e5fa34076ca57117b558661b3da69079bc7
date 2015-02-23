@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "68639ec4_371b7871",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-23T19:19:59Z",
+      "side": 1,
+      "message": "Yes, it\u0027s working here but that\u0027s really odd. AFAICS, it\u0027s broken. Please take a look here:\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Zero-Length.html\n\nZero-length arrays are typically placed as the last field of a structure. The structure is allocated dynamically with the appropriate size.\n\nThis is not your case, you have just one field, and so when you write chip_select field you are actually writing into the csgpio array.\n\nI\u0027ve added some prints and verified this.",
+      "parentUuid": "089942f9_1cd69551",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_031aae13",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

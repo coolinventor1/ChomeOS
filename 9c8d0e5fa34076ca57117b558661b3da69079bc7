@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "e895cebd_9b654b05",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-23T17:12:03Z",
+      "side": 1,
+      "message": "Well, you have an udelay there, so I think it\u0027s worth to check the reset is really needed (as opposed to a simpler stop bit set).",
+      "parentUuid": "688abe9e_df2c1b8e",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688abe9e_9f38d3fd",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

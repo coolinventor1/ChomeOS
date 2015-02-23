@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_81309ae2",
+        "filename": "include/dt-bindings/sound/pistachio-bub-audio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48241aa4_3697d861",
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_00c12627",
+        "filename": "include/dt-bindings/sound/pistachio-bub-audio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48241aa4_169cdc7f",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "880a9212_18540541",
         "filename": "sound/soc/img/Kconfig",
         "patchSetId": 2
@@ -76,6 +118,30 @@
       "writtenOn": "2015-02-19T00:54:33Z",
       "side": 1,
       "message": "static const",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_62991661",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b31d8d0_67e552a2",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -591,6 +657,30 @@
       "writtenOn": "2015-02-19T00:54:33Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 1336,
+        "startChar": 2,
+        "endLine": 1336,
+        "endChar": 23
+      },
+      "revId": "d0bef196e7bb4bf707c3ac6886d77d30150cda39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_e0bd22af",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb430832_cb47f562",
       "range": {
         "startLine": 1336,
         "startChar": 2,

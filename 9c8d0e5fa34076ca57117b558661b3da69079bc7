@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e86eaeaf_938c5cd3",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T18:59:03Z",
+      "side": 1,
+      "message": "Why not use the SPI core\u0027s cs-gpio handling?  It will automatically get the GPIOs in the \"cs-gpios\" property and change them on set_cs().",
+      "parentUuid": "089942f9_1cd69551",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_031aae13",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -131,6 +155,52 @@
       "side": 1,
       "message": "Well, you have an udelay there, so I think it\u0027s worth to check the reset is really needed (as opposed to a simpler stop bit set).",
       "parentUuid": "688abe9e_df2c1b8e",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e86eaeaf_537ba40a",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T18:59:03Z",
+      "side": 1,
+      "message": "Do we need both flush_tx_fifo() and wait_alldone()?  Can we get rid of flush_tx_fifo() now?",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a84e7654_31d39062",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T18:59:03Z",
+      "side": 1,
+      "message": "Is this necessary?  Don\u0027t we clear the necessary bits when polling?",
+      "range": {
+        "startLine": 455,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
       "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

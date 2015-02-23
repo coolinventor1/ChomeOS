@@ -185,6 +185,24 @@
     },
     {
       "key": {
+        "uuid": "885e12fc_58281d7c",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-23T19:21:28Z",
+      "side": 1,
+      "message": "Andrew: what do you think about the udelay? Is it a stupid objection? On the other side, Sifan claims the controller fails sporadically without the reset.\n\nMaybe it\u0027s OK to reset it, but it needs to be accounted in the commit log.",
+      "parentUuid": "e895cebd_9b654b05",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e86eaeaf_537ba40a",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

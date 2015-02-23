@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_81653a06",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdb18ac_0963e97f",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 61
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcdb18ac_e934957c",
         "filename": "sound/soc/img/Makefile",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "Not really necessary - should be obvious from the path.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_02ab6a9e",
+        "filename": "sound/soc/img/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdb18ac_e934957c",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "85f19d52_8009b62e",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6360c4_b7aea87f",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcdb18ac_0cd77749",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "nit: the convention for writel() is value first then address.",
+      "range": {
+        "startLine": 73,
+        "startChar": 61,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_600eb236",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdb18ac_0cd77749",
       "range": {
         "startLine": 73,
         "startChar": 61,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_616a36d6",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc424d1_64c8ca44",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c9e48d1_1338344a",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "img_i2s_in_ch_readl()?",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_4013ae58",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c9e48d1_1338344a",
       "range": {
         "startLine": 90,
         "startChar": 18,
@@ -280,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "85f19d52_2018aa72",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "both variables get used in the function. It looks cleaner with this",
+      "parentUuid": "fcc030c1_43d146d1",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 29
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc6958a4_1976abc1",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 1
@@ -291,6 +459,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "It would be cleaner to bail out on !ret above rather than putting the non-error path in a large if() block.",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 10
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_e2a766ce",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6958a4_1976abc1",
       "range": {
         "startLine": 365,
         "startChar": 1,
@@ -326,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "c5e71593_c2b462fa",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc424d1_64b8ca42",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 56
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc424d1_e45afae9",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 1
@@ -337,6 +553,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "%#x",
+      "range": {
+        "startLine": 419,
+        "startChar": 31,
+        "endLine": 419,
+        "endChar": 37
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_001da662",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc424d1_e45afae9",
       "range": {
         "startLine": 419,
         "startChar": 31,
@@ -431,6 +671,30 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "This pattern of setting/clearing the ME bit is repeated a lot.  Maybe it makes sense to have channel_{enable,disable} helpers?",
+      "range": {
+        "startLine": 464,
+        "startChar": 3,
+        "endLine": 466,
+        "endChar": 56
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_a2b15e08",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5e54fc_f849f173",
       "range": {
         "startLine": 464,
         "startChar": 3,
@@ -571,6 +835,54 @@
       "writtenOn": "2015-02-06T22:38:54Z",
       "side": 1,
       "message": "Space between \" and }",
+      "range": {
+        "startLine": 635,
+        "startChar": 28,
+        "endLine": 635,
+        "endChar": 30
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_a0239aa0",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdb18ac_e9a93529",
+      "range": {
+        "startLine": 635,
+        "startChar": 18,
+        "endLine": 635,
+        "endChar": 28
+      },
+      "revId": "0888f115f6786904199761074476c9eb99e88539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_c0269eb2",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdb18ac_099129ec",
       "range": {
         "startLine": 635,
         "startChar": 28,

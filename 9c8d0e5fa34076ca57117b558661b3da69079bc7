@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "089942f9_1cd69551",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "name change: done.\n\nThis way the number of cs will be determined by the cs-gpios entry in the device tree. I tested with 2 entries and it worked fine.",
+      "parentUuid": "e8c06ec1_231d2a0c",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_031aae13",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2015-02-23T15:27:04Z",
       "side": 1,
       "message": "Missing blank line.",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08c4e2d0_444aeee8",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c06ec1_031aae13",
       "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "089942f9_bcc681a0",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "It only needs moving as the SPFI_PORT_STATE register has to be setup before the control register when enabling cs through GPIO, I\u0027m not sure what the reason behind that is.\n\nAs it\u0027s something to do with using GPIO, I guess it has to be in this commit.",
+      "parentUuid": "688abe9e_9f38d3fd",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_4314a6e5",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -87,6 +147,24 @@
       "writtenOn": "2015-02-23T15:27:04Z",
       "side": 1,
       "message": "Uneeded blank line.",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "688abe9e_bfb837f4",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c06ec1_4314a6e5",
       "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "688abe9e_ffc2bf5b",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688abe9e_bf3d97ec",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_a3559a9a",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -121,6 +217,24 @@
       "writtenOn": "2015-02-23T15:27:04Z",
       "side": 1,
       "message": "Tabs wrong here too.",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089942f9_fcd00958",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-23T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c06ec1_a3559a9a",
       "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

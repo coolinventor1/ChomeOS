@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e52fb98a_6e090f2c",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T23:47:43Z",
+      "side": 1,
+      "message": "That doesn\u0027t mean it\u0027s not useful.  If the hardware expects a certain voltage form these supplies then it\u0027s worth documenting.",
+      "parentUuid": "c5e71593_a2d5def0",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b19c2385_81d93a7d",
         "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "pcm512x uses pcm5122 for both of the names",
       "parentUuid": "b19c2385_81d93a7d",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "054ccd89_a44962f8",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T23:47:43Z",
+      "side": 1,
+      "message": "It\u0027s wrong.  The node naming convention is well documented (http://devicetree.org/Device_Tree_Usage#Node_Names) and the device-tree maintainers actively enforce this.",
+      "parentUuid": "c5e71593_8202daee",
       "range": {
         "startLine": 27,
         "startChar": 10,

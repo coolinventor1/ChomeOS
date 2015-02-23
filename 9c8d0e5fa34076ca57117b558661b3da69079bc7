@@ -203,6 +203,24 @@
     },
     {
       "key": {
+        "uuid": "a84e7654_51a5748b",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-23T19:23:07Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to reset it, but maybe it belongs in a separate commit?  Also, perhaps the udelay() isn\u0027t totally necessary.  I added it in there for some reason, but I don\u0027t recall why :(",
+      "parentUuid": "885e12fc_58281d7c",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e86eaeaf_537ba40a",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

@@ -237,6 +237,7 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 	struct cros_ec_otg *cros_otg;
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
 	struct device *dev = &pdev->dev;
+	struct pinctrl *pctl;
 	struct usb_otg *otg;
 	int numports = 0;
 	int ret = 0;
@@ -291,6 +292,8 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 		return ret;
 	}
 	cros_otg->role = role;
+
+	pctl = pinctrl_get_select(dev, role == DATA_ROLE_UFP ? "dev" : "host");
 
 	/* Poll for data role state periodically */
 	INIT_DELAYED_WORK(&cros_otg->poll_work, cros_ec_otg_check);

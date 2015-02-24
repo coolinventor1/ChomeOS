@@ -52,6 +52,24 @@
       "revId": "02f6ebe7b0c45667829989705d2adcdfb661398e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c558f571_7ab739d1",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-24T06:16:48Z",
+      "side": 1,
+      "message": "The common drm page flip ioctl will serialize (through the crtc mutex), so it will never happen.",
+      "parentUuid": "c5bab59b_ead14755",
+      "revId": "02f6ebe7b0c45667829989705d2adcdfb661398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

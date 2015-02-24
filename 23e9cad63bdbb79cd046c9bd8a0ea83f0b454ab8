@@ -22,6 +22,30 @@
       "revId": "23e9cad63bdbb79cd046c9bd8a0ea83f0b454ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f899d4_2373aa4a",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-24T22:55:00Z",
+      "side": 1,
+      "message": "It is intentionally scaled to 0..64 (i.e., an alpha value of 0 is mapped to 0, and 255 is mapped to 64).\n\nThe reason to use a power-of-2 (instead of power-of-2-minus-1) for the maximum alpha value is to simplify the alpha blending operation: the equation to blend background value B, foreground value F with alpha A is simply\n\n  (B * (64 - A) + F * A) \u003e\u003e 6\n\nOn the other hand suppose the maximum alpha value is 127 (or 63) then the alpha blend function must do integer division for each of the red,green and blue components.",
+      "parentUuid": "650d89bb_6792d26c",
+      "range": {
+        "startLine": 80,
+        "startChar": 29,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "23e9cad63bdbb79cd046c9bd8a0ea83f0b454ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

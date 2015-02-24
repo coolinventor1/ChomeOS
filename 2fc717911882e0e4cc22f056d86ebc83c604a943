@@ -444,6 +444,24 @@
     },
     {
       "key": {
+        "uuid": "e59df926_7bf75f12",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "485edad0_49910568",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "883d324f_a0d1ba8c",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -455,6 +473,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Please make jumbo_mru and paged_mode static. I do not see references outside this file.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a57141c9_7941a7d1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "Will change them to static",
+      "parentUuid": "883d324f_a0d1ba8c",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -478,6 +514,24 @@
     },
     {
       "key": {
+        "uuid": "4597a502_dee54559",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "There is one user in nss_init.c so we need this function",
+      "parentUuid": "88eff2fe_76916868",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "883d324f_00f66618",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -489,6 +543,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Same as line 56.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4597a502_1ea72d24",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "This is used in nss_core_handle_cause_nonqueue function below",
+      "parentUuid": "883d324f_00f66618",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -512,6 +584,24 @@
     },
     {
       "key": {
+        "uuid": "e59df926_fb460f97",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "There is one user in nss_init.c so we need this function",
+      "parentUuid": "88eff2fe_d60ed430",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a838365d_21bcce30",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -523,6 +613,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Same as line 56",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e59df926_9b434b86",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "This is used in nss_core_handle_cause_nonqueue function below",
+      "parentUuid": "a838365d_21bcce30",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -574,6 +682,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "This can\u0027t be right: cause can only be true for one of these if conditions. Or is the order of the conditions important?\nIf so, add a comment at the top that explains why the order is important.\n\nAnd please remove the unneeded braces for all three.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8566fd10_f88e1148",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-24T01:10:53Z",
+      "side": 1,
+      "message": "The cause should only be one of these 3 conditions, the order is not important",
+      "parentUuid": "085142a8_3cddd168",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

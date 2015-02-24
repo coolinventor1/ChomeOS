@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "650d89bb_6792d26c",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2015-02-24T22:47:41Z",
+      "side": 1,
+      "message": "If alpha is 7 bits, wouldn\u0027t its range be [0, 127]?",
+      "range": {
+        "startLine": 80,
+        "startChar": 29,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "23e9cad63bdbb79cd046c9bd8a0ea83f0b454ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

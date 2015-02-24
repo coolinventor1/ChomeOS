@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c2b11e_0d98718b",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2015-02-24T01:32:15Z",
+      "side": 1,
+      "message": "Consider the case where 10 threads reach this point and the work queue is totally empty. 2 of the threads will simply go past the check. Lets assume those threads reach line 430 and pause. The remaining threads will perform the flush which will be a no-op and continue to line 430. Now we have greater than 10 threads about to queue work. I don\u0027t believe this solves the original race condition.\n\nHowever, it\u0027s possible that you don\u0027t really care how deep the work queue gets. It doesn\u0027t seem like that case would break the page flip operations.",
+      "revId": "02f6ebe7b0c45667829989705d2adcdfb661398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

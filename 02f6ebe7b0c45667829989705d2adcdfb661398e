@@ -16,6 +16,24 @@
       "revId": "02f6ebe7b0c45667829989705d2adcdfb661398e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c56c75f3_bad5f1f0",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-24T01:40:27Z",
+      "side": 1,
+      "message": "Yes it is true that this could still happen. But I agree that a deep work queue would not break functionality. So maybe I should just go back to patch #4, wdyt?\n\nNote that in practice all drmModePageFlip calls from chrome DriWrapper is serialized on its task runner, so \"this will never happen\" (at least for chromium)",
+      "parentUuid": "25c2b11e_0d98718b",
+      "revId": "02f6ebe7b0c45667829989705d2adcdfb661398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

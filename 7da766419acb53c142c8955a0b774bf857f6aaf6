@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25d63140_6df63594",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:08:45Z",
+      "side": 1,
+      "message": "DT changes should go in a separate patch.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c50e35b5_6ad5f740",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:08:45Z",
+      "side": 1,
+      "message": "If my suggestion about prepare_message() below works out, then I think we could just do the reset in unprepare_message().",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 19
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85efddfe_d017fc73",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:08:45Z",
+      "side": 1,
+      "message": "I really don\u0027t like the SPFI driver changing the CS lines out from under the SPI core... If I\u0027m understanding this correctly, the issues are that 1) we don\u0027t want the CS changing between transfers, and 2) certain registers need to be set up before asserting CS.\n\nFor (1), I think the SPI core already handles this correctly because of cs_change.  It will only de-assert CS between transfers if cs_change is set, otherwise it leaves it alone until the message is complete.\n\nFor (2), couldn\u0027t we just do the SPFI_DEVICE_PARAMETER and SPFI_PORT_STATE setup in a -\u003eprepare_message() callback?",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 61
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5ca5990_93d63cc6",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:08:45Z",
+      "side": 1,
+      "message": "The SPI core already does if a \"cs-gpios\" property is present and populates master-\u003ecs_gpios.  Why not just use that instead of getting the GPIOs twice?\n\nAlso the binding doc needs to be updated to state that cs-gpios is required.",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 2
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "824582151e66b69af06e17807671bc4349465623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "057a0daa_74e0c8d2",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-24T01:15:24Z",
+      "side": 1,
+      "message": "good point. would the new patch set work? it atomically increments and returns the post-inc value for comparison",
+      "parentUuid": "05a12d5e_9c590547",
+      "revId": "824582151e66b69af06e17807671bc4349465623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "254471e8_dd9dcb7f",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T23:06:51Z",
+      "side": 1,
+      "message": "Is this necessary anymore?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "d9d16d1f91d8bb2f3478756519f022ded8140f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "254471e8_7d76f7ba",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T23:06:51Z",
+      "side": 1,
+      "message": "Same comment as i2s-in.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 1
+      },
+      "revId": "d9d16d1f91d8bb2f3478756519f022ded8140f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

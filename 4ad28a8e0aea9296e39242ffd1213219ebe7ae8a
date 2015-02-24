@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4597a502_de330569",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2015-02-24T00:48:24Z",
+      "side": 1,
+      "message": "I think you should init flip_work_count to zero using atomic_set at the same time you init the work queue.",
+      "range": {
+        "startLine": 427,
+        "startChar": 5,
+        "endLine": 427,
+        "endChar": 16
+      },
+      "revId": "4ad28a8e0aea9296e39242ffd1213219ebe7ae8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05fccdc3_04b2f60b",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:58:50Z",
+      "side": 1,
+      "message": "This goes before any depends or select statements.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 58
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a538615d_215a8e3a",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:58:50Z",
+      "side": 1,
+      "message": "extra newline",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85efddfe_50a54c8d",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:58:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this spinlock is necessary anymore.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f899d4_c350561f",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:58:50Z",
+      "side": 1,
+      "message": "The usage if this is a bit strange.  I would expect them to just do the read-modify-write operation on CTL_ME and not deal with other contents of the register.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f899d4_23184a18",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T22:58:50Z",
+      "side": 1,
+      "message": "Why all the temporary variables?  Just do the multiplication in the if () statements.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

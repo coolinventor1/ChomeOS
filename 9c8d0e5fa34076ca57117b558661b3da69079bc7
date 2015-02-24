@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "05668d36_74cbc8ab",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-24T10:32:43Z",
+      "side": 1,
+      "message": "Sorry I mean, \n\nI think set_cs gets called for every transfer and this might be a problem. cs line should be asserted (set to low) at the beginning of a queue and then de-asserted (set to high) after the last transfer. Also I have noticed, the SPFI_PORT_STATE register and the SPFI_DEVICE_PARAMETER register have to be set before de-asserting the cs line.\n\nI doubt spi set_cs() will handle these scenarios.",
+      "parentUuid": "054dadae_5c399dfa",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_031aae13",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1

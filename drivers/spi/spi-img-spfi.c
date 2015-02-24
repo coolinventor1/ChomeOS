@@ -87,6 +87,8 @@
 #define SPFI_32BIT_FIFO_SIZE			64
 #define SPFI_8BIT_FIFO_SIZE			16
 
+#define SPFI_MAX_TRANSFER_SIZE			65535
+
 struct img_spfi {
 	struct device *dev;
 	struct spi_master *master;
@@ -463,6 +465,13 @@ static int img_spfi_transfer_one(struct spi_master *master,
 	bool dma_reset = false;
 	unsigned long flags;
 	int ret;
+
+	if (xfer->len > SPFI_MAX_TRANSFER_SIZE) {
+		dev_err(spfi->dev,
+			"Transfer length (%d) is greater than the max supported (%d)",
+			xfer->len, SPFI_MAX_TRANSFER_SIZE);
+		return -EINVAL;
+	}
 
 	/*
 	 * Stop all DMA and reset the controller if the previous transaction

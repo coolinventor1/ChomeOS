@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "054dadae_5c399dfa",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-24T10:01:54Z",
+      "side": 1,
+      "message": "I think set_cs gets called for every transfer and this might be a problem.\ncs line should be de-asserted at the beginning of a queue and then asserted after the last transfer. Also I have noticed, the SPFI_PORT_STATE register and the SPFI_DEVICE_PARAMETER register have to be set before de-asserting the cs line.\n\nI doubt spi set_cs() will handle these scenarios.",
+      "parentUuid": "e86eaeaf_938c5cd3",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c06ec1_031aae13",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -239,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "054dadae_bc2d41bb",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-24T10:01:54Z",
+      "side": 1,
+      "message": "Well, looks like the soft-reset is needed when using gpio to handle the cs line as I ran few tests with no soft-reset but a simple stop bit set.\n\nmd5sum /dev/mtd0 returned the same value every time (20+ runs)\n\nnandtest /dev/mtd0 randomly failed.\n\nrepeated reads using \"dd if\u003d of\u003d\" fails randomly for large transfers.\n\nHence it should be part of this commit?",
+      "parentUuid": "a84e7654_51a5748b",
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e86eaeaf_537ba40a",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -262,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "e54979a5_bbaa6797",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-24T10:01:54Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t need to do both, I\u0027ll remove the flush.",
+      "parentUuid": "e86eaeaf_537ba40a",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a84e7654_31d39062",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -273,6 +339,30 @@
       "writtenOn": "2015-02-23T18:59:03Z",
       "side": 1,
       "message": "Is this necessary?  Don\u0027t we clear the necessary bits when polling?",
+      "range": {
+        "startLine": 455,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
+      "revId": "9c8d0e5fa34076ca57117b558661b3da69079bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "054dadae_9c2a059f",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-24T10:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84e7654_31d39062",
       "range": {
         "startLine": 455,
         "startChar": 1,

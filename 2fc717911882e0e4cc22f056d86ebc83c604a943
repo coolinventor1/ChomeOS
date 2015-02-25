@@ -532,6 +532,24 @@
     },
     {
       "key": {
+        "uuid": "e5ca5990_53c2e40c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "yes, I missed the references in nss_init.c\n\nAnd now I\u0027m asking myself why do we have both nss_jumbo_mru and jumbo_mru?\n\nIf we only use nss_jumbo_mru, this api could go away. And the code in nss_core_handle_cause_nonqueue() could just reference nss_jumo_mru.",
+      "parentUuid": "4597a502_dee54559",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "883d324f_00f66618",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -567,6 +585,24 @@
     },
     {
       "key": {
+        "uuid": "e5ca5990_73c5e012",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "nss_core_handle_cause_nonqueue() can directly read nss_jumbo_mru. Reading an int is atomic on every architecture I know of. Just make sure the value is cached early in the function so it doesn\u0027t see any change in value while creating a new SKB.",
+      "parentUuid": "4597a502_1ea72d24",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88eff2fe_d60ed430",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -596,6 +632,24 @@
       "side": 1,
       "message": "There is one user in nss_init.c so we need this function",
       "parentUuid": "88eff2fe_d60ed430",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5ca5990_73f72057",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Same conversation around nss_paged_mode.",
+      "parentUuid": "e59df926_fb460f97",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -700,6 +754,24 @@
       "side": 1,
       "message": "The cause should only be one of these 3 conditions, the order is not important",
       "parentUuid": "085142a8_3cddd168",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5ea21ed_91829c6c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t clear.\n\nUse of \"likely\" implies this condition is true most of the time. With three conditions that have equal chance of being true, we will mispredict branches here MOST of the time.\n\nhere is why order _might_ be important:  If 90% of the messages are one type (say COMMAND_QUEUE), then that condition would be true 90% of the time and we correctly predict the branch. So we want that condition tested first.\n\nOf the remaining 10%, if 90% of those are DATA_QUEUE, test that next. And then everything after that is expected to be EMPTY BUFFER.",
+      "parentUuid": "8566fd10_f88e1148",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1057,6 +1129,142 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "each string is used in exactly one place. please drop the #define and directly reference the DT name.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a86916a4_bc0e8d2f",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "cscope isn\u0027t showing me any external users for nss_crypto_msg_init(). Why is it being defined and exported?\n\nIn fact, NONE of the EXPORT\u0027d functions are called from anywhere else. Can this file be dropped and then added as part of a different patch series that adds the callers?\n\nSure, my ignorance is showing. But sure would make code review easier.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "885372fc_90d7d400",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Why do we need this? Who is calling this repeatedly and why?\nShould this be a reference count instead?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6858fe1a_2f8ec945",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "remove uneeded braces.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "885372fc_30f2a8a1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Two things:\n1) Coding style: this is a oneline comment.\n2) open/close should be symmetric. I\u0027m nervous that it\u0027s not. Things like module unload might fail if references are left dangling. I don\u0027t know if that\u0027s the case here. But nss_phys_if_open() doesn _something_ and we should be undoing that on the \"last\" close call.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c832cad2_eabca7b6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "From a design point of view, the generic layer calling directly into an implementation feels wrong. This should have been abstracted into a callback, no?\n\nThe flow I was expecting was gmac \"discovers\" it\u0027s HW, registers it\u0027s data plane ops (including any callbacks), and uses the data_plane_ops services as a library so the virtual data plane is shared properly between virtual ethernet and HW accelerated routing. But I\u0027m still trying to understand all this at the 5,000 foot view.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a880367a_272dfeb5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "\"open\" and \"enabled\" is part of the gmac state. Why is it being stored here instead of a gmac specific data structure?\n\nIs this just to keep track that _this_ module has a reference to the gmac that it needs to clean up later?\n\nIf my guess is correct, \"gmac_opened\" and \"gmac_enabled\" could be bit fields.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8d64a82_aa9d6fd9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Cloning \"features\" has risk too. I don\u0027t expect that to change UNLESS someone is running ethtools type commands that can change this (e.g. disable specific features).\n\n(look for .ndo_fix_features and .ndo_set_features API in any ethernet driver.)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "650f4925_57bc8ce5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_dynamic_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T00:40:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"skb allocation failed\"?",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

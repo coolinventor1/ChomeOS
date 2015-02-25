@@ -21,6 +21,7 @@ static RAW_NOTIFIER_HEAD(en_chain);
 static DEFINE_MUTEX(sync_lock);
 static DEFINE_MUTEX(en_lock);
 static int num_wait;
+static int num_disable;
 static bool enable;
 
 #define DEFAULT_TIMEOUT_MS	1000
@@ -64,7 +65,9 @@ EXPORT_SYMBOL_GPL(rockchip_dmc_unlock);
 void rockchip_dmc_enable(void)
 {
 	mutex_lock(&en_lock);
-	if (!enable && num_wait <= 1)
+	num_disable--;
+	WARN_ON(num_disable < 0);
+	if (!num_disable && !enable && num_wait <= 1)
 		raw_notifier_call_chain(&en_chain, DMC_ENABLE, NULL);
 	enable = true;
 	mutex_unlock(&en_lock);
@@ -78,8 +81,9 @@ EXPORT_SYMBOL_GPL(rockchip_dmc_enable);
 void rockchip_dmc_disable(void)
 {
 	mutex_lock(&en_lock);
-	if (enable && num_wait <= 1)
+	if (!num_disable && enable && num_wait <= 1)
 		raw_notifier_call_chain(&en_chain, DMC_DISABLE, NULL);
+	num_disable++;
 	enable = false;
 	mutex_unlock(&en_lock);
 }

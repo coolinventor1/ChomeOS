@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5db01ac_4925e1cb",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-25T10:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d63140_6df63594",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c50e35b5_6ad5f740",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-24T22:08:45Z",
       "side": 1,
       "message": "If my suggestion about prepare_message() below works out, then I think we could just do the reset in unprepare_message().",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 19
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5db01ac_6928a5a7",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-25T10:46:06Z",
+      "side": 1,
+      "message": "If the transfer is done using dma, won\u0027t there be a possibility that the unprepare_message could be hit before the actual transfer completes. Highly unlikely given speeds of dma, but if there a delay in the dreq line between dma and spfi then this condition could be hit.",
+      "parentUuid": "c50e35b5_6ad5f740",
       "range": {
         "startLine": 283,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "65d58978_87ece618",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-25T10:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85efddfe_d017fc73",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 61
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5ca5990_93d63cc6",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2015-02-24T22:08:45Z",
       "side": 1,
       "message": "The SPI core already does if a \"cs-gpios\" property is present and populates master-\u003ecs_gpios.  Why not just use that instead of getting the GPIOs twice?\n\nAlso the binding doc needs to be updated to state that cs-gpios is required.",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 2
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45d9656e_ee9d7f7f",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-02-25T10:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ca5990_93d63cc6",
       "range": {
         "startLine": 584,
         "startChar": 0,

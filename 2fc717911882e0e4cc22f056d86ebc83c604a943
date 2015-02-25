@@ -1268,6 +1268,227 @@
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e526d94e_13e6ccb2",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_freq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "Two observations here:\n1) these two are good candidates for an enum (type checking)\n\n2) use a non-zero value as \"start\" in order to detect invalid state (zero) if it\u0027s referenced before it\u0027s initialized or after the state is cleared.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e526d94e_fc343dd6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "cscope is not showing any callers for tx_msg or tx_buf functions. Where are they used?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5e4e151_01344a02",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "cscope is showing no callers of nss_gre_redir_register_if and unregister functions.  Where are these used?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5e4e151_01c1ea59",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "This function isn\u0027t adding any value. Please consider dropping it and just directly call writel().\n\nDitto for readl().",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5e4e151_e19cc681",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "Register dumps are useful for both cases of NSS_DT_SUPPORT. But it would mean all the register #define  offsets need to be shared too. Think about it.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45f3251b_9e171d75",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "referring to \"cycles\" in clock code means clock cycles. wait_cycles is simply a retry count. Please just call it \"retries\" or \"timeout\" or something more in line with it\u0027s use.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f0f10e_fd1c679a",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "declaring stack variables volatile is almost always wrong and I\u0027m pretty sure it is in this case too.\n\nComment is certainly wrong for two reasons:\n1) value is consumed.\n2) readl() is marked as \"volatile code\" (meaning it must be executed.)\n\n(and ditto for mask on line 414)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f0f10e_5ddc7b6b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "This mdelay() is at odds with the linux semantics of MMIO space. In other words, it\u0027s not portable and will bite you on some future chipset.\n\nRead about posted MMIO writes in section 4:\n   https://kernel.org/doc/ols/2002/ols2002-pages-183-190.pdf\n\n(it\u0027s so long ago that I\u0027ve forgotten exactly what I wrote)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f0f10e_3d2ecfb5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "Who is setting the default value? Firmware? Uboot?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45f3251b_3e79a9ab",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "*sigh* At first I was happy to see lots of comments. But then I realized it\u0027s just repeating the code (mostly).\n\nWe shouldn\u0027t have to care what the default values are and just set everything if the driver \"owns\" setting it\u0027s clocks up. (NSS_ENABLE_CLK is true case)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f0f10e_3d608fe7",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hal/ipq806x/nss_hal_pvt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "MMIO writes are posted. This mdelay() doesn\u0027t do exactly what the programming intended.\n\nAnd another useless comment. WHY do I need to busy wait here? For how many nanoseconds? Can we read a different register to generate enough wait time?\n\n(I\u0027m not going to repeat this comment...please review all mdelay() calls in this driver for this problem)",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65ee6936_7f8ccf4e",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hlos_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "What units of time are ticks? Which clock?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65ee6936_ff129f53",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_ipsec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-25T03:31:07Z",
+      "side": 1,
+      "message": "cscope is again not showing me external callers in this series of patches. :(\nWho is using this?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

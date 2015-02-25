@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "85535dfc_90ac348a",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-25T17:34:24Z",
+      "side": 1,
+      "message": "Yes, it is possible, but the SPI core would have already timed-out and failed the transfer and we\u0027d end up doing the reset anyway at the beginning of the next transfer.  So I think this is ok.  In fact, I think we can move the logic that handles the DMA timing out in img_spfi_transfer_one() to the unprepare_message() callback.",
+      "parentUuid": "a5db01ac_6928a5a7",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 19
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85efddfe_d017fc73",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 3

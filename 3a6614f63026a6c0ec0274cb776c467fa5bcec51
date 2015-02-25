@@ -22,6 +22,30 @@
       "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e57b3935_6b2ba1a5",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T01:41:01Z",
+      "side": 1,
+      "message": "Quite the opposite.  Add this _after_ the include of veyron and see if that helps.\n\nOrder is probably set by first time a node is seen.  Here you\u0027re making vcc33-sys the _first_ node seen.  It references a node that is defined later (vcc_5v) so you\u0027ve already got a defer right there.\n\nModifying an existing node doesn\u0027t change the order, I think.",
+      "parentUuid": "6590299a_6f04113f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

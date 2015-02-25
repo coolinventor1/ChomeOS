@@ -52,6 +52,7 @@ intercontrol	Inter Control Group
 isl	Intersil
 karo	Ka-Ro electronics GmbH
 lg	LG Corporation
+linn	Linn Products Ltd.
 linux	Linux-specific binding
 lsi	LSI Corp. (LSI Logic)
 marvell	Marvell Technology Group Ltd.

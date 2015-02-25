@@ -70,6 +70,104 @@
       "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55419b3_83c03e57",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T03:52:51Z",
+      "side": 1,
+      "message": "So you _only_ need vcc_5v here I think.  ...and you don\u0027t need anything in it, just a basic node I think.\n\n...or move vcc_5v up in the main veyron dts file so it is above vcc33_sys and not below.  It has no input so that should be safe everywhere.",
+      "parentUuid": "c56ab565_6a987712",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05584de4_8497e65b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-chromebook.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T03:52:51Z",
+      "side": 1,
+      "message": "These ones don\u0027t actually need to be in the hack section, right?  It doesn\u0027t affect the ordering of the final DTS (well, it puts it before vdd_logic, but that shouldn\u0027t matter).",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f979ff_9bc56b99",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T03:52:51Z",
+      "side": 1,
+      "message": "Maybe should be a separate change?",
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55419b3_c34b9674",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T03:52:51Z",
+      "side": 1,
+      "message": "Specifically don\u0027t remove bt_dev_wake_awake",
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55419b3_a34a1a6d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-02-25T03:52:51Z",
+      "side": 1,
+      "message": "Don\u0027t remove bt_dev_wake_sleep either, please.",
+      "revId": "3a6614f63026a6c0ec0274cb776c467fa5bcec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

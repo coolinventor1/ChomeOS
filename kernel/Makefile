@@ -27,6 +27,9 @@ obj-y += irq/
 obj-y += rcu/
 
 obj-$(CONFIG_ALT_SYSCALL) += alt-syscall.o
+ifdef CONFIG_ALT_SYSCALL
+obj-m += alt-syscall-poc.o
+endif
 
 obj-$(CONFIG_CHECKPOINT_RESTORE) += kcmp.o
 obj-$(CONFIG_FREEZER) += freezer.o

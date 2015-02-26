@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025123a8_bf01d3eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-26T21:56:06Z",
+      "side": 1,
+      "message": "This should read UPSTREAM: or BACKPORT:\n\nHow much backporting was needed? Please enumerate what has been done. There are just a few commits upstream, it might make sense to import them individually and then add a final commit adjusting the code to run on 3.14.",
+      "revId": "db785533befff088db7598408f483e45d2444885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8216f3da_7865a17e",
+        "filename": "drivers/platform/chrome/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-26T21:56:06Z",
+      "side": 1,
+      "message": "Please remove this empty line.",
+      "revId": "db785533befff088db7598408f483e45d2444885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8216f3da_9836757c",
+        "filename": "drivers/platform/chrome/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-26T21:56:06Z",
+      "side": 1,
+      "message": "This should be pr_debug() at most.",
+      "revId": "db785533befff088db7598408f483e45d2444885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

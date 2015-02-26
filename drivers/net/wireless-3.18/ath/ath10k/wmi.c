@@ -17,6 +17,7 @@
 
 #include <linux/skbuff.h>
 #include <linux/ctype.h>
+#include <linux/of.h>
 
 #include "core.h"
 #include "htc.h"
@@ -5315,6 +5316,29 @@ ath10k_wmi_op_gen_delba_send(struct ath10k *ar, u32 vdev_id, const u8 *mac,
 	return skb;
 }
 
+static int
+ath10k_wmi_get_smart_ant_gpio_dt(struct ath10k *ar, u32 *gpio, u32 *gpio_func)
+{
+	struct device_node *node;
+	int ret;
+
+	node = ar->dev->of_node;
+	if (!node)
+		/* Device Tree is optional, don't print any warnings if
+		 * there's no node for ath10k.
+		 */
+		return -ENOENT;
+
+	ret = of_property_read_u32_array(node, "qcom,ath10k-sa-gpio", gpio,
+					 WMI_SMART_ANT_GPIO_MAX);
+	if (ret)
+		return ret;
+
+	ret = of_property_read_u32_array(node, "qcom,ath10k-sa-gpio-func",
+					 gpio_func, WMI_SMART_ANT_GPIO_MAX);
+	return ret;
+}
+
 static void
 ath10k_wmi_fill_set_smart_ant(struct ath10k *ar,
 			      struct wmi_pdev_set_smart_ant_cmd *cmd,
@@ -5323,6 +5347,14 @@ ath10k_wmi_fill_set_smart_ant(struct ath10k *ar,
 	cmd->mode = __cpu_to_le32(mode);
 	cmd->rx_antenna = __cpu_to_le32(rx_ant);
 	cmd->tx_default_antenna = __cpu_to_le32(tx_ant);
+
+	if (!ath10k_wmi_get_smart_ant_gpio_dt(ar, cmd->gpio_pin,
+					      cmd->gpio_func))
+		return;
+
+	ath10k_dbg(ar, ATH10K_DBG_SMART_ANT,
+		   "DT entry is not found for SA gpio, using hardcoded gpio\n");
+
 	if (mode == WMI_SMART_ANT_MODE_SERIAL) {
 		/* TODO: Get gpio pins from device tree */
 		cmd->gpio_pin[0] =

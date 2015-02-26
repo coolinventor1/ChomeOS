@@ -1245,7 +1245,8 @@ static void intel_ddi_pre_enable(struct intel_encoder *intel_encoder)
 		 */
 		DP &= ~(DDI_BUF_PORT_REVERSAL | DDI_PORT_WIDTH(4));
 		DP |= DDI_PORT_WIDTH(1);
-		if (intel_dp_is_reversed(intel_dp, DP))
+		intel_dp_is_reversed(intel_dp, DP);
+		if (intel_dp_is_reversed2(intel_dp, DP))
 			intel_dp->DP |= DDI_BUF_PORT_REVERSAL;
 		else
 			intel_dp->DP &= ~DDI_BUF_PORT_REVERSAL;

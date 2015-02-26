@@ -169,6 +169,13 @@
 				};
 			};
 
+			coex_pins: coex_pins {
+				mux {
+					pins = "gpio66";
+					function = "gpio";
+				};
+			};
+
 			spi_pins: spi_pins {
 				mux {
 					pins = "gpio18", "gpio19", "gpio21";

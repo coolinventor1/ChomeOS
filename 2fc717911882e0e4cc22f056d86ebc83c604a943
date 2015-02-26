@@ -1489,6 +1489,74 @@
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "253ab1a9_8d8d01d3",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-26T03:23:48Z",
+      "side": 1,
+      "message": "indentation is wrong for any coding style.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2021740_517354cc",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_lag.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-26T03:23:48Z",
+      "side": 1,
+      "message": "Did I miss something subtle... or is a local var really not needed to assign 0?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "626bbfdd_97a32443",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-26T03:23:48Z",
+      "side": 1,
+      "message": "If NSS and CPU are \"cache coherent\", then NSS_CACHE_LINE_SIZE has to be the same size as the CPU cacheline size, right?\n\nJust use L1_CACHE_BYTES or define NSS_CACHE in terms of L1_CACHE_BYTES.\n\nIf NSS_CACHE MUST be 32, then verify L1_CACHE_BYTES:\n\n#if L1_CACHE_BYTES !\u003d 32\n#error L1_CACHE_BYTES size not supported\n#endif",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02fbe386_4c173f45",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-26T03:23:48Z",
+      "side": 1,
+      "message": "Linux kernel philosphy is \"code is volatile, not data\".\n\nI\u0027m assuming this log sits in shared memory that is referenced/modified by both NSS and CPU. But a comment in the code explaining exactly what is sharing this data structure would help a lot.\n\nI can say for sure, \"pad[]\" doesn\u0027t need to be volatile since I don\u0027t expect that will be referenced.\n\nThis construct is really no different than a descriptor ring used to send commands to a NIC or to process completions in a \"command completion queue\" (e.g. if device has CQ pairs). So look at some other drivers that use descriptor rings and how they deal with this WITHOUT using volatile.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

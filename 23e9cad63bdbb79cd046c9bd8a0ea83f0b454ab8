@@ -46,6 +46,30 @@
       "revId": "23e9cad63bdbb79cd046c9bd8a0ea83f0b454ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4547a5ec_7ea831a0",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2015-02-26T17:06:27Z",
+      "side": 1,
+      "message": "Oh I see now. I wrongly assumed 0..64 meant [0, 64). Thanks for explaining this.",
+      "parentUuid": "e5f899d4_2373aa4a",
+      "range": {
+        "startLine": 80,
+        "startChar": 29,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "23e9cad63bdbb79cd046c9bd8a0ea83f0b454ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

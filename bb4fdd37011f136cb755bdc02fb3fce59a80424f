@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e26c0f4a_63c5c265",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-26T17:52:55Z",
+      "side": 1,
+      "message": "Can you please add comment why we are takinhg a lock around simple assignment?",
+      "revId": "bb4fdd37011f136cb755bdc02fb3fce59a80424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

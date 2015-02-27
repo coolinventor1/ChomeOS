@@ -1102,6 +1102,24 @@
     },
     {
       "key": {
+        "uuid": "62ee5f36_df9d1b7c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1125059
+      },
+      "writtenOn": "2015-02-27T01:14:03Z",
+      "side": 1,
+      "message": "NSS now supports S/G and this is no longer considered as a \"work around\". However, doing this helped a lot with performance since we don’t go through the process of constructing and deconstructing S/G packets when bounced for shaping. So I will leave the logic as is and fix the comment to reflect what I just said.",
+      "parentUuid": "28f0c60e_5d9f5bf9",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28f0c60e_7da2173f",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2

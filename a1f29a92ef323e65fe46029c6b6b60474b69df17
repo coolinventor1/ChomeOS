@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02168300_773fcaac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-27T11:43:00Z",
+      "side": 1,
+      "message": "AFAICT, this is not necessary, since what you are trying to prevent won\u0027t ever happen.\n\nFirst time (idle back buffer):\nA \u003d front buffer (on screen)\nB \u003d back buffer  (idle)\n a) mali attaches dma_buf B fd as \u0027external dependency\u0027 to job sent to kbase\n b) mali/kbase/gpu is ready to start writing to \u0027external dependency\u0027 B, \n c) so kbase waits on dma_buf B fence\n d) since it is idle, there is no wait, \n e) kbase let\u0027s GPU start writing to B\n---\n f) mali issues DRI2SwapBuffers() A-\u003eB\n g) X11/DRI2-\u003e starts ignoring requests from DRI2 client (mali)\n h) DRI2-\u003earmsoc_ScheduleSwap(A-\u003eB)-\u003edrmPageFlip(B)\n----\n i) mali issues DRI2GetBuffers()\n j) X11/DRI2 is still ignoring mali, until drmPageFlipComplete() event arrives from kernel\n---\n k) VOP FrameSync irq:\nA \u003d back buffer (idle)\nB \u003d front buffer (on screen)\n j) drmPageFlipComplete event sent to userspace\n l) DRI2 stops ignoring requests from DRI2 client\n m) DRI2 process DRI2GetBuffers(), and returns A as back buffer\n---\n ... and repeat...\n\nThe onscreen FB will never be returned as the back buffer by DRI2GetBuffers() to mali as the current back buffer, since X11/DRI2 do not process DRI2GetBuffers() until the kernel/DRM sends the drmPageFlipComplete event in the irq immediately after the old front buffer (new back buffer) has been confirmed to be no longer on screen.\n\nThus, it is not possible for mali to render into the on-screen buffer, and that is why this patch is not needed.\n\n\nSome time back (~9 months ago?) there was a pretty major refactoring in the exynos drm driver that removed the \"fake flip complete\" event that used to allow the exynos DRM driver to return the \u0027drmPageFlipComplete\u0027 event early - before the page flip has actually completed.  Thus, this used to send the current front buffer back to mali.  In that world, the kds was used to implicitly synchronize mali rendering with the kernel drm vsync irq.",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "a1f29a92ef323e65fe46029c6b6b60474b69df17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c21c6bfd_bd39ebfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-27T11:43:00Z",
+      "side": 1,
+      "message": "Please create a bug for this so we can backport to earlier branches.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "a1f29a92ef323e65fe46029c6b6b60474b69df17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "62581f1b_2f196975",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-27T23:53:40Z",
+      "side": 1,
+      "message": "I think it may be technically possible that the set_fmt and trigger callbacks could be called simultaneously",
+      "parentUuid": "85efddfe_50a54c8d",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f899d4_c350561f",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 3
@@ -82,6 +106,30 @@
       "writtenOn": "2015-02-24T22:58:50Z",
       "side": 1,
       "message": "The usage if this is a bit strange.  I would expect them to just do the read-modify-write operation on CTL_ME and not deal with other contents of the register.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a24e9754_71eef8ba",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-27T23:53:40Z",
+      "side": 1,
+      "message": "There were two main reasons for this\n\n- The extra operations are common to all paths\n\n- Without this sequence, there will be an (unnecessary) extra uncached read of the register made while interrupts are disabled and a spinlock is held. This is not ideal",
+      "parentUuid": "e5f899d4_c350561f",
       "range": {
         "startLine": 92,
         "startChar": 0,

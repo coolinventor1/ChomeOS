@@ -34,6 +34,149 @@
       "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "423ddb9d_8ee89b05",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "I think the A8R8G8B8 format is defined as little endian, so when you fetch a whole uint32, the byte order in there will be different on a big endian device.",
+      "parentUuid": "62d57f78_c78c1e1b",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "423ddb9d_8e4c1b8d",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "you\u0027re using the crtc struct, you should probably grab crtc-\u003emutex. Usually through drm_modeset_lock(...)",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4226bb9d_667f0e8c",
+        "filename": "drivers/gpu/drm/udl/udl_fb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "udl-\u003ecursor so grab struct mutex",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "223aa7a9_0daaf198",
+        "filename": "drivers/gpu/drm/udl/udl_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "if (udl-\u003ecursor) udl_cursor_fini(udl-\u003ecursor);",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a23777c2_894c198d",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "not related to this patch, but you need to hold the mode_config mutex while doing something on a crtc",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a23777c2_e92035cc",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "struct mutex here",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "223aa7a9_ed62057a",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "while you\u0027re accessing udl-\u003ecursor you probably want to hold the struct mutex. I know udl-\u003eflip_work_count and friends are atomic, but -\u003ecursor isn\u0027t",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a23777c2_49ca2144",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-02-27T20:06:42Z",
+      "side": 1,
+      "message": "I think this is racy. If we are in the middle of running the worker flip_work_count is 1, yet we will not necessarily take this cursor update into account",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

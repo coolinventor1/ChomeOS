@@ -156,6 +156,24 @@
     },
     {
       "key": {
+        "uuid": "a20db7eb_b93afff0",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_shaper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "This is kernel code. Other kernel developers will care even less than I do about QCA coding guideline. I\u0027m willing to tolerate the guidelines since I know they part of the code\u0027s history.  So I\u0027m not requiring these be removed now. Just suggesting some thought needs to be put into alternatives.\n\nAnd coding guidelines are not a good excuse for a weak design.   The API that requires a single int to be wrapped into a struct feels like it\u0027s been trading off simplicity for the sake of extreme consistency.\n\nI should disclose that I worked for several years on HPUX device drivers which used a message passing subsystem in the 1990\u0027s and I can explain exactly why I think in-kernel message passing systems generally suck (the advantages usually are overwhelmed by the drawbacks) some other time.",
+      "parentUuid": "82e9932d_a0359ad3",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "685d5e31_e75f6263",
         "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_sjack.h",
         "patchSetId": 2
@@ -1562,6 +1580,23 @@
     },
     {
       "key": {
+        "uuid": "62073fcc_57a0cc7d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "\"addr\" should always be a virtual CPU addr to be consistent with prior use. Consider renaming the field (for host side use. FW side can continue to call it \"addr\").",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "626bbfdd_97a32443",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.h",
         "patchSetId": 2
@@ -1590,6 +1625,74 @@
       "writtenOn": "2015-02-26T03:23:48Z",
       "side": 1,
       "message": "Linux kernel philosphy is \"code is volatile, not data\".\n\nI\u0027m assuming this log sits in shared memory that is referenced/modified by both NSS and CPU. But a comment in the code explaining exactly what is sharing this data structure would help a lot.\n\nI can say for sure, \"pad[]\" doesn\u0027t need to be volatile since I don\u0027t expect that will be referenced.\n\nThis construct is really no different than a descriptor ring used to send commands to a NIC or to process completions in a \"command completion queue\" (e.g. if device has CQ pairs). So look at some other drivers that use descriptor rings and how they deal with this WITHOUT using volatile.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62073fcc_171c940b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_n2h.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "Identical comment and code to handle the failure path in at least four places. Use \"goto out\" (which most other kernel drivers do) to simplify the error handling in this function.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "820273b9_7bf7bbdd",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_n2h.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "cscope isn\u0027t showing me any callers of nss_n2h_notify_register outside of this file. Why is it exported?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62073fcc_d73b3c62",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "replace line 345 and 346 with:\n\ngoto out:",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f96fff_9e89d995",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-27T02:38:23Z",
+      "side": 1,
+      "message": "add out: after line 357",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

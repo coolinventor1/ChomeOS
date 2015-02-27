@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2223878f_25198e75",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423ddb9d_8ee89b05",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "423ddb9d_8e4c1b8d",
         "filename": "drivers/gpu/drm/udl/udl_cursor.c",
         "patchSetId": 8
@@ -66,6 +84,30 @@
       "writtenOn": "2015-02-27T20:06:42Z",
       "side": 1,
       "message": "you\u0027re using the crtc struct, you should probably grab crtc-\u003emutex. Usually through drm_modeset_lock(...)",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f6464a_1d80733d",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "is this really necessary? we\u0027re only getting dev from crtc and not touching it. I have found several dozen invocations of drm_gem_object_lookup (about 10 of them are cursor related) under drivers/gpu/drm but none of them grab crtc-\u003emutex",
+      "parentUuid": "423ddb9d_8e4c1b8d",
       "range": {
         "startLine": 127,
         "startChar": 8,
@@ -95,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "4226bb9d_e6be9e8a",
+        "filename": "drivers/gpu/drm/udl/udl_fb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4226bb9d_667f0e8c",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "223aa7a9_0daaf198",
         "filename": "drivers/gpu/drm/udl/udl_main.c",
         "patchSetId": 8
@@ -106,6 +166,24 @@
       "writtenOn": "2015-02-27T20:06:42Z",
       "side": 1,
       "message": "if (udl-\u003ecursor) udl_cursor_fini(udl-\u003ecursor);",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6231ffd0_cabfe3d6",
+        "filename": "drivers/gpu/drm/udl/udl_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223aa7a9_0daaf198",
       "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -129,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "f2f14251_e051a2eb",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "I thought this is only required for modeset? we shouldn\u0027t need to lock the mode_config mutex for every page_flip (at least I haven\u0027t seen any other driver do this)",
+      "parentUuid": "a23777c2_894c198d",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a23777c2_e92035cc",
         "filename": "drivers/gpu/drm/udl/udl_modeset.c",
         "patchSetId": 8
@@ -140,6 +236,24 @@
       "writtenOn": "2015-02-27T20:06:42Z",
       "side": 1,
       "message": "struct mutex here",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2223878f_08fd87bd",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23777c2_e92035cc",
       "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -163,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "2223878f_28fa43c6",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223aa7a9_ed62057a",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a23777c2_49ca2144",
         "filename": "drivers/gpu/drm/udl/udl_modeset.c",
         "patchSetId": 8
@@ -174,6 +306,24 @@
       "writtenOn": "2015-02-27T20:06:42Z",
       "side": 1,
       "message": "I think this is racy. If we are in the middle of running the worker flip_work_count is 1, yet we will not necessarily take this cursor update into account",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f6464a_1d70738b",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T23:34:56Z",
+      "side": 1,
+      "message": "I think this can be solved by introducing a separate atomic counter \"flip_work_pending_count\". The existing atomic counter indicates count of flip work not yet completed; whereas the flip_work_pending_count signify count of flip work not yet started. This will ensure that we will schedule the flip work if we\u0027re in the middle of the last unfinished flip work.",
+      "parentUuid": "a23777c2_49ca2144",
       "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

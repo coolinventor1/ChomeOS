@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "82e9932d_a0359ad3",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_shaper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1125059
+      },
+      "writtenOn": "2015-02-27T01:10:01Z",
+      "side": 1,
+      "message": "We follow a coding guideline for NSS messaging where each message needs to be a structure of its own. On occasion some messages look similar, but we that has not pushed us to derail from the guidelines we have set. We will take this comment into consideration and make a global change across all messages if deemed necessary.",
+      "parentUuid": "e8486e7a_43a3c616",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "685d5e31_e75f6263",
         "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_sjack.h",
         "patchSetId": 2

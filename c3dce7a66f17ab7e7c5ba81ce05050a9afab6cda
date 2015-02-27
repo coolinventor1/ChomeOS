@@ -16,6 +16,24 @@
       "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62d57f78_c78c1e1b",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-02-27T18:20:35Z",
+      "side": 1,
+      "message": "can you clarify how it is not endian-safe?\n\nthe above operation assumes the cursor gem object is in A8R8G8B8 format and each pixel is stored as a 32-bit unsigned int. we\u0027re fetching the pixels word by word so regardless of endianness this should be correct.\n\nI was under the impression that the only place we\u0027re converting to big-endian is when the pixel finally hits the UDL command buffer (that\u0027s in udl_transfer.c and it is already taken care of).",
+      "parentUuid": "62073fcc_57c56cc0",
+      "revId": "c3dce7a66f17ab7e7c5ba81ce05050a9afab6cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

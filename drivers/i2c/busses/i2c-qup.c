@@ -64,6 +64,9 @@
 #define QUP_IN_SVC_FLAG		BIT(9)
 #define QUP_MX_OUTPUT_DONE	BIT(10)
 #define QUP_MX_INPUT_DONE	BIT(11)
+#define QUP_OUT_BLOCK_WRITE_REQ	BIT(12)
+#define QUP_IN_BLOCK_READ_REQ	BIT(13)
+
 
 /* I2C mini core related values */
 #define QUP_CLOCK_AUTO_GATE	BIT(13)
@@ -75,6 +78,7 @@
 /* Packing/Unpacking words in FIFOs, and IO modes */
 #define QUP_OUTPUT_BLK_MODE	(1 << 10)
 #define QUP_INPUT_BLK_MODE	(1 << 12)
+#define QUP_INPUT_FIFO_MODE	(0 << 12)
 #define QUP_UNPACK_EN		BIT(14)
 #define QUP_PACK_EN		BIT(15)
 
@@ -126,6 +130,62 @@ struct qup_i2c_dev {
 	struct completion	xfer;
 };
 
+static void qup_i2c_service_block(struct qup_i2c_dev *qup, struct i2c_msg *msg)
+{
+	u32 data, bytes_per_blk, opflags;
+	u32 remainder = msg->len - qup->pos;
+	int i;
+
+	bytes_per_blk = qup->in_blk_sz >> 1;
+
+	do {
+		/* ACK by clearing service flag */
+		writel_relaxed(QUP_IN_SVC_FLAG, qup->base + QUP_OPERATIONAL);
+
+		/* transfer up to a block size of data in a single pass */
+		for (i = 0; remainder && i < bytes_per_blk; i++) {
+
+			/* read data and fill up rx buffer */
+			data = readl_relaxed(qup->base + QUP_IN_FIFO_BASE);
+			msg->buf[qup->pos++] = data & 0xFF;
+			if (--remainder) {
+				msg->buf[qup->pos++] = data >> QUP_MSW_SHIFT;
+				remainder--;
+			}
+		}
+
+		opflags = readl_relaxed(qup->base + QUP_OPERATIONAL);
+		if (!(opflags & QUP_IN_BLOCK_READ_REQ))
+			break;
+
+	} while (remainder);
+}
+
+static void qup_i2c_read_fifo(struct qup_i2c_dev *qup, struct i2c_msg *msg)
+{
+	u32 opflags;
+	u32 val = 0;
+	int idx;
+
+	writel(QUP_IN_SVC_FLAG, qup->base + QUP_OPERATIONAL);
+
+	for (idx = 0; qup->pos < msg->len; idx++) {
+		if ((idx & 1) == 0) {
+			/* Check that FIFO have data */
+			opflags = readl(qup->base + QUP_OPERATIONAL);
+			if (!(opflags & QUP_IN_NOT_EMPTY))
+				break;
+
+			/* Reading 2 words at time */
+			val = readl(qup->base + QUP_IN_FIFO_BASE);
+
+			msg->buf[qup->pos++] = val & 0xFF;
+		} else {
+			msg->buf[qup->pos++] = val >> QUP_MSW_SHIFT;
+		}
+	}
+}
+
 static irqreturn_t qup_i2c_interrupt(int irq, void *dev)
 {
 	struct qup_i2c_dev *qup = dev;
@@ -158,8 +218,12 @@ static irqreturn_t qup_i2c_interrupt(int irq, void *dev)
 		goto done;
 	}
 
-	if (opflags & QUP_IN_SVC_FLAG)
-		writel(QUP_IN_SVC_FLAG, qup->base + QUP_OPERATIONAL);
+	if (opflags & QUP_IN_SVC_FLAG) {
+		if (opflags & QUP_IN_BLOCK_READ_REQ)
+			qup_i2c_service_block(qup, qup->msg);
+		else
+			qup_i2c_read_fifo(qup, qup->msg);
+	}
 
 	if (opflags & QUP_OUT_SVC_FLAG)
 		writel(QUP_OUT_SVC_FLAG, qup->base + QUP_OPERATIONAL);
@@ -383,30 +447,6 @@ static void qup_i2c_issue_read(struct qup_i2c_dev *qup, struct i2c_msg *msg)
 	writel(val, qup->base + QUP_OUT_FIFO_BASE);
 }
 
-
-static void qup_i2c_read_fifo(struct qup_i2c_dev *qup, struct i2c_msg *msg)
-{
-	u32 opflags;
-	u32 val = 0;
-	int idx;
-
-	for (idx = 0; qup->pos < msg->len; idx++) {
-		if ((idx & 1) == 0) {
-			/* Check that FIFO have data */
-			opflags = readl(qup->base + QUP_OPERATIONAL);
-			if (!(opflags & QUP_IN_NOT_EMPTY))
-				break;
-
-			/* Reading 2 words at time */
-			val = readl(qup->base + QUP_IN_FIFO_BASE);
-
-			msg->buf[qup->pos++] = val & 0xFF;
-		} else {
-			msg->buf[qup->pos++] = val >> QUP_MSW_SHIFT;
-		}
-	}
-}
-
 static int qup_i2c_read_one(struct qup_i2c_dev *qup, struct i2c_msg *msg)
 {
 	unsigned long left;
@@ -461,7 +501,6 @@ static int qup_i2c_read_one(struct qup_i2c_dev *qup, struct i2c_msg *msg)
 			goto err;
 		}
 
-		qup_i2c_read_fifo(qup, msg);
 	} while (qup->pos < msg->len);
 
 err:

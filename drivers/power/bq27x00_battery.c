@@ -50,6 +50,7 @@
 #define BQ27x00_REG_TTF			0x18
 #define BQ27x00_REG_TTECP		0x26
 #define BQ27x00_REG_NAC			0x0C /* Nominal available capacity */
+#define BQ27x00_REG_RC			0x10 /* Remaining capacity, mAh */
 #define BQ27x00_REG_LMD			0x12 /* Last measured discharge */
 #define BQ27x00_REG_CYCT		0x2A /* Cycle count total */
 #define BQ27x00_REG_AE			0x22 /* Available energy */
@@ -101,6 +102,7 @@ struct bq27x00_reg_cache {
 	int energy;
 	int flags;
 	int power_avg;
+	int remaining_capacity;
 	int health;
 };
 
@@ -143,7 +145,9 @@ static enum power_supply_property bq27x00_battery_props[] = {
 	POWER_SUPPLY_PROP_HEALTH,
 	/* Properties of type `const char *' */
 	POWER_SUPPLY_PROP_MANUFACTURER,
-	POWER_SUPPLY_PROP_MODEL_NAME
+	POWER_SUPPLY_PROP_MODEL_NAME,
+	POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN,
+	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN
 };
 
 static enum power_supply_property bq27425_battery_props[] = {
@@ -160,7 +164,9 @@ static enum power_supply_property bq27425_battery_props[] = {
 	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
 	/* Properties of type `const char *' */
 	POWER_SUPPLY_PROP_MANUFACTURER,
-	POWER_SUPPLY_PROP_MODEL_NAME
+	POWER_SUPPLY_PROP_MODEL_NAME,
+	POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN,
+	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN
 };
 
 static enum power_supply_property bq27742_battery_props[] = {
@@ -181,7 +187,9 @@ static enum power_supply_property bq27742_battery_props[] = {
 	POWER_SUPPLY_PROP_HEALTH,
 	/* Properties of type `const char *' */
 	POWER_SUPPLY_PROP_MANUFACTURER,
-	POWER_SUPPLY_PROP_MODEL_NAME
+	POWER_SUPPLY_PROP_MODEL_NAME,
+	POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN,
+	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN
 };
 
 static unsigned int poll_interval = 360;
@@ -337,6 +345,23 @@ static int bq27x00_battery_read_energy(struct bq27x00_device_info *di)
 }
 
 /*
+ * Return the battery Remaining capacity in mAh
+ * Or < 0 if something fails.
+ */
+static int bq27x00_battery_read_rc(struct bq27x00_device_info *di)
+{
+	int rc;
+
+	rc = bq27x00_read(di, BQ27x00_REG_RC, false);
+	if (rc < 0) {
+		dev_dbg(di->dev, "error reading available energy\n");
+		return rc;
+	}
+
+	return rc;
+}
+
+/*
  * read the battery medel name
  * return 0 if read success
  */
@@ -484,6 +509,7 @@ static void bq27x00_update(struct bq27x00_device_info *di)
 			dev_info(di->dev, "battery is not calibrated! ignoring capacity values\n");
 			cache.capacity = -ENODATA;
 			cache.energy = -ENODATA;
+			cache.remaining_capacity = -ENODATA;
 			cache.time_to_empty = -ENODATA;
 			cache.time_to_empty_avg = -ENODATA;
 			cache.time_to_full = -ENODATA;
@@ -497,6 +523,8 @@ static void bq27x00_update(struct bq27x00_device_info *di)
 							BQ27x00_REG_TTE);
 			else if (!is_bq27425) {
 				cache.energy = bq27x00_battery_read_energy(di);
+				cache.remaining_capacity =
+					bq27x00_battery_read_rc(di);
 				cache.time_to_empty =
 					bq27x00_battery_read_time(di,
 							BQ27x00_REG_TTE);
@@ -754,6 +782,12 @@ static int bq27x00_battery_get_property(struct power_supply *psy,
 		break;
 	case POWER_SUPPLY_PROP_MODEL_NAME:
 		val->strval = model_name;
+		break;
+	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
+		val->intval = di->cache.remaining_capacity
+			? (di->cache.energy / di->cache.remaining_capacity)
+			: -EINVAL;
 		break;
 	default:
 		return -EINVAL;

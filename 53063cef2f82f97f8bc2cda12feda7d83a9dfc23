@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e2a7af21_4e2cd308",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-01T22:55:39Z",
+      "side": 1,
+      "message": "It is an extra read per enable and disable call. In many of the use cases of these functions, the channel registers are modified at the same time (all while the spinlock is held). So, what is currently 7 uncached reads for one of these global + channel register modifications would become 21 if I made the change you propose. I do not think this is acceptable. I think it is best to keep it like this, or go back to the original",
+      "parentUuid": "92f6464a_a6284c80",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f899d4_23184a18",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 3

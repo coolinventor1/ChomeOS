@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "924d6688_487f5f69",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-02T02:24:52Z",
+      "side": 1,
+      "message": "Unrelated to this commit, but this name is a bit misleading - shouldn\u0027t it be something like rk3288_dmc_enable_notify()?",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 33
+      },
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "924d6688_28742389",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-02T02:24:52Z",
+      "side": 1,
+      "message": "Unrelated change.",
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1287b6d2_a187fedb",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-02T02:24:52Z",
+      "side": 1,
+      "message": "Why do we need to set the rate here?  Shouldn\u0027t it already be at the maximum rate at boot?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 51
+      },
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

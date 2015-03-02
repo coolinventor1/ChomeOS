@@ -22,6 +22,30 @@
       "revId": "ba8255330ad250721ada49d9e51e6558515f14a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9292c612_bdbf1fa2",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T03:04:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "924d6688_687a1b7b",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "ba8255330ad250721ada49d9e51e6558515f14a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

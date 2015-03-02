@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9292c612_9d2b437d",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T03:04:55Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll write another CL to address that.",
+      "parentUuid": "924d6688_487f5f69",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 33
+      },
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "924d6688_28742389",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b297ca01_fe8041f6",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T03:04:55Z",
+      "side": 1,
+      "message": "Oops. Done",
+      "parentUuid": "924d6688_28742389",
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1287b6d2_a187fedb",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2015-03-02T02:24:52Z",
       "side": 1,
       "message": "Why do we need to set the rate here?  Shouldn\u0027t it already be at the maximum rate at boot?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 51
+      },
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3284bacb_48b893dd",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T03:04:55Z",
+      "side": 1,
+      "message": "Probably, yes. However, there is a a possibility that devfreq already changed the frequency here (unlikely since the polling time had to have passed).\n\nSpeaking of which, the dmcfreq work and cpu policy notifier stuff should probably happen before devfreq_add_device.",
+      "parentUuid": "1287b6d2_a187fedb",
       "range": {
         "startLine": 437,
         "startChar": 0,

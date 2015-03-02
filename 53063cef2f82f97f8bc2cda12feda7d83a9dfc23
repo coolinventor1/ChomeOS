@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "924d6688_0870478b",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-02T03:27:46Z",
+      "side": 1,
+      "message": "I would expect MMIO with modern SoC interconnects (e.g. AXI) to be pretty quick, though I do not know much about the interconnect on Pistachio.  If this were super performance-sensitive or ran very frequently (not sure either of these is the case), then the argument is more understandable.  Also, if MMIO latency is that big of a concern, you should probably be using regcache :).\n\nAnyway, I would prefer you write this in the more idiomatic way I described above, but you can keep it if you feel that strongly about it.",
+      "parentUuid": "e2a7af21_4e2cd308",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f899d4_23184a18",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 3

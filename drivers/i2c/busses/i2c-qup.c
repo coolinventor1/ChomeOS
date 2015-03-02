@@ -510,12 +510,29 @@ err:
 	return ret;
 }
 
+
+static int qup_i2c_xfer_msg_scan(struct i2c_msg msgs[], int num)
+{
+	int idx;
+	for (idx = 0; idx < num; idx++) {
+		if ((msgs[idx].len > 256) && (msgs[idx].flags & I2C_M_RD))
+			return -EINVAL;
+	}
+	return 0;
+}
+
 static int qup_i2c_xfer(struct i2c_adapter *adap,
 			struct i2c_msg msgs[],
 			int num)
 {
 	struct qup_i2c_dev *qup = i2c_get_adapdata(adap);
 	int ret, idx;
+
+	ret = qup_i2c_xfer_msg_scan(msgs, num);
+	if (ret) {
+		dev_err(qup->dev, "HW not capable of reads over 256 bytes\n");
+		return ret;
+	}
 
 	ret = pm_runtime_get_sync(qup->dev);
 	if (ret < 0)

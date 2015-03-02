@@ -128,6 +128,30 @@
       "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b297ca01_1e016d03",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T03:19:36Z",
+      "side": 1,
+      "message": "Also, you\u0027d be relying on firmware to use the highest frequency available.",
+      "parentUuid": "3284bacb_48b893dd",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 51
+      },
+      "revId": "e42bc8a759ad9cbcf1362c257c4d0c177a7c410b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

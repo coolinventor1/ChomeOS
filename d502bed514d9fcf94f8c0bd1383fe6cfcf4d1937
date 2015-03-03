@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f2ba22ed_1885a5d2",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52fb98a_6e090f2c",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b19c2385_81d93a7d",
         "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "It\u0027s wrong.  The node naming convention is well documented (http://devicetree.org/Device_Tree_Usage#Node_Names) and the device-tree maintainers actively enforce this.",
       "parentUuid": "c5e71593_8202daee",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "d502bed514d9fcf94f8c0bd1383fe6cfcf4d1937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bd1ee7_372cf893",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "054ccd89_a44962f8",
       "range": {
         "startLine": 27,
         "startChar": 10,

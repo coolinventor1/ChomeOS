@@ -118,6 +118,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2ba22ed_7894a1bb",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T19:48:56Z",
+      "side": 1,
+      "message": "The tpa6130a2 node location being in i2s or parallel makes sense. \n\nI am not sure I understand the issue with the parallel out path or why modelling the internal dac as a codec would solve it. Please elaborate.",
+      "parentUuid": "72ce32a5_d48edc7d",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

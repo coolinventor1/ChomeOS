@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2ba22ed_18aec564",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650d89bb_07b2f60b",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "04c75127f85daa3210e20631fa4ad5735c68f54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a538615d_a1ca1ea6",
         "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-24T22:34:20Z",
       "side": 1,
       "message": "Non-parallel to how you describe clocks.  See the binding document I wrote for SPFI for an example (which is how I\u0027ve been asked to write bindings by upstream before).",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "04c75127f85daa3210e20631fa4ad5735c68f54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bd1ee7_17121456",
+        "filename": "Documentation/devicetree/bindings/sound/img,i2s-in.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a538615d_a1ca1ea6",
       "range": {
         "startLine": 13,
         "startChar": 0,

@@ -22,6 +22,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92c00617_3006e61c",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T00:26:17Z",
+      "side": 1,
+      "message": "Is this easy for someone to do? The tpa6130a2 starts up in a bad state, so to get any audio from the parallel out or the i2s out the writes have to be done",
+      "parentUuid": "d2d8be3c_221d701d",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

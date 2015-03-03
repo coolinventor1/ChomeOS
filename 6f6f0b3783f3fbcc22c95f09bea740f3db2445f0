@@ -94,6 +94,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72ce32a5_d48edc7d",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-03T17:35:24Z",
+      "side": 1,
+      "message": "I was planning on allowing the tpa6130a2 in either the i2s-out or parallel-out nodes in the card node.  The case where it\u0027s an amp on the i2s-out path is pretty straightforward - DAPM already handles codec-to-codec links just fine.  The parallel-out path is a bit trickier however, because the tpa6130a2 really isn\u0027t a codec DAI, so modeling it as one doesn\u0027t make a whole lot of sense.  None of the other amp drivers attempt to model themselves as DAIs either.  We could solve this though by modeling the Pistachio\u0027s built-in DAC as a codec.",
+      "parentUuid": "92a646d4_7d1b77f6",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

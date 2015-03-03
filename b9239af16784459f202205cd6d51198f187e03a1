@@ -836,6 +836,30 @@
     },
     {
       "key": {
+        "uuid": "d2bd1ee7_b7cec85b",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "I looked into this, and it is more complicated. It seems the lrclk and bclk also changes. However, the TRM doesn\u0027t state how this works (ie what happens when both are set to be master, can one be master and one be slave... or do they both needs to be slaves?) and several parts of the TRM seem to ignore that the change is possible, and always refer to the default configuration.\n\nI think it might be best to leave this as is, and let someone else patch this if they require it. Any attempt by myself to fix this would just be guesswork as to what ispossible, and I cannot test it to verify",
+      "parentUuid": "c5e71593_e2f2c69c",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 33
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1827718_aa8a2f2e",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1
@@ -847,6 +871,30 @@
       "writtenOn": "2015-02-09T22:42:58Z",
       "side": 1,
       "message": "This should be a #define.",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2ba22ed_b8411916",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1827718_aa8a2f2e",
       "range": {
         "startLine": 212,
         "startChar": 17,
@@ -1047,6 +1095,30 @@
     },
     {
       "key": {
+        "uuid": "f2ba22ed_5839dda6",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Looked at the TRM... the table is example usage, not these are the only rates that will work. The max rates make sense, but I dont see why 8khz wouldn\u0027t work given the system clocks accepted by 16khz. The same also goes for some rates that are included here but not in the table (eg 64khz). I think these are supported.",
+      "parentUuid": "c5e71593_62b236e3",
+      "range": {
+        "startLine": 343,
+        "startChar": 12,
+        "endLine": 343,
+        "endChar": 38
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318af32f_0d3431d9",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1
@@ -1164,6 +1236,30 @@
     },
     {
       "key": {
+        "uuid": "d2bd1ee7_77b950c0",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ece17a_610eb636",
+      "range": {
+        "startLine": 382,
+        "startChar": 12,
+        "endLine": 382,
+        "endChar": 16
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a39fb2_b0345856",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1
@@ -1175,6 +1271,30 @@
       "writtenOn": "2015-02-09T22:42:58Z",
       "side": 1,
       "message": "Use register name.",
+      "range": {
+        "startLine": 390,
+        "startChar": 12,
+        "endLine": 390,
+        "endChar": 16
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52b04e09_9b888b71",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a39fb2_b0345856",
       "range": {
         "startLine": 390,
         "startChar": 12,
@@ -1234,6 +1354,30 @@
     },
     {
       "key": {
+        "uuid": "f2ba22ed_183365c7",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Looked at this. The difference in amount of code and execution time for the two methods is negligible. Almost all of the other codec drivers use the callbacks, so I think it would be better to stick with this",
+      "parentUuid": "c5e71593_42b732d1",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 45
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a39fb2_1024442b",
         "filename": "sound/soc/codecs/pcm3060.c",
         "patchSetId": 1
@@ -1269,6 +1413,30 @@
       "side": 1,
       "message": "Will change in next iter",
       "parentUuid": "91a39fb2_1024442b",
+      "range": {
+        "startLine": 406,
+        "startChar": 15,
+        "endLine": 406,
+        "endChar": 30
+      },
+      "revId": "b9239af16784459f202205cd6d51198f187e03a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bd1ee7_17c0d421",
+        "filename": "sound/soc/codecs/pcm3060.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85f19d52_a0ecbac2",
       "range": {
         "startLine": 406,
         "startChar": 15,

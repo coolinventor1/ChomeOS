@@ -68,6 +68,30 @@
       "revId": "d9d16d1f91d8bb2f3478756519f022ded8140f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a8f25b_e4341a91",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T00:15:18Z",
+      "side": 1,
+      "message": "Yes, I have already fixed this (the code just calls get rate after the set rate and sets the register bit based on which will give a closer target freq, no fail). And in the spdif also. Will upload tomorrow",
+      "parentUuid": "d2d8be3c_62185873",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 47
+      },
+      "revId": "d9d16d1f91d8bb2f3478756519f022ded8140f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

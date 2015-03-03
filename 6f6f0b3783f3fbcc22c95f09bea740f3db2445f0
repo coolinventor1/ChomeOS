@@ -46,6 +46,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12b896d3_39fccf8b",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-03T00:31:01Z",
+      "side": 1,
+      "message": "Yeah, you can use the i2c_dev module (included in all chromiumos builds).  I\u0027ve put instructions in the care \u0026 feeding, but basically all you have to do is this:\n\n$ modprobe i2c_dev\n$ i2cset -f -y 3 0x60 0x01 0xc0\n$ i2cset -f -y 3 0x60 0x02 0x3f",
+      "parentUuid": "92c00617_3006e61c",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

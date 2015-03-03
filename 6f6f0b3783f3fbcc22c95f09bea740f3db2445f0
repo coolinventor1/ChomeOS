@@ -70,6 +70,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92a646d4_7d1b77f6",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T14:42:40Z",
+      "side": 1,
+      "message": "I have not looked at anything related to snd_soc_aux_dev yet. Something to bear in mind... The component map is not technically correct for this currently. For simplicity, I bound this codec to the parallel out for the initial checkin of this driver. But in reality the tpa6130a2 actually takes the output of either the pcm3060 (DAC) or the parallel out (there is a switch on the BuB that controls this), and outputs to the headphone and speaker path. The parallel out also has a direct path to phono outputs. The i2s only has output via the tpa6130a2 on the BuB. Ultimately I think the correct way to model this would be a dt parameter to show the state of the BuB switch, then the tpa6130a2 gets added as either a codec attached to the parallel out, or a codec\u003c-\u003ecodec link from pcm3060 (DAC) to tpa6130a2. I have not looked into codec\u003c-\u003ecodec links yet either (are they available in 3.14?). It would be useful if the tpa6130a2 changes you are making can fit in with the correct model.",
+      "parentUuid": "12b896d3_39fccf8b",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

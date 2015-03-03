@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2ba22ed_98a1b579",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fccdc3_04b2f60b",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 58
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a538615d_215a8e3a",
         "filename": "sound/soc/img/img-i2s-in.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-24T22:58:50Z",
       "side": 1,
       "message": "extra newline",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52b04e09_7bf01f14",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a538615d_215a8e3a",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -225,6 +273,30 @@
       "writtenOn": "2015-02-24T22:58:50Z",
       "side": 1,
       "message": "Why all the temporary variables?  Just do the multiplication in the if () statements.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "53063cef2f82f97f8bc2cda12feda7d83a9dfc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bd1ee7_97050411",
+        "filename": "sound/soc/img/img-i2s-in.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f899d4_23184a18",
       "range": {
         "startLine": 134,
         "startChar": 0,

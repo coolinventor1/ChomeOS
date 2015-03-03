@@ -142,6 +142,30 @@
       "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f23dc24d_a0d8daf3",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-03T20:24:14Z",
+      "side": 1,
+      "message": "Not sure how DAPM will connect the route between the endpoint (speakers) and the CPU DAI given that there\u0027s no codec DAI in that instance.",
+      "parentUuid": "f2ba22ed_7894a1bb",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

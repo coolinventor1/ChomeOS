@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d8be3c_221d701d",
+        "filename": "sound/soc/img/pistachio-bub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-03T00:21:27Z",
+      "side": 1,
+      "message": "Let\u0027s just drop the tpa6130a2 stuff for now.  I have some WIP patches to clean up that driver and make it a snd_soc_aux_dev, but am unable to test them given the shortage of working BuBs we have here.  Until then, those that want to use it can just issue the two i2c commands manually.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "6f6f0b3783f3fbcc22c95f09bea740f3db2445f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -320,7 +320,9 @@ struct s5p_mfc_priv_buf {
  * @fw_virt_addr:	virtual firmware address
  * @bank1:		address of the beginning of bank 1 memory
  * @bank2:		address of the beginning of bank 2 memory
- * @hw_lock:		used for hardware locking
+ * @hw_lock:		used for hardware locking (needs to be taken before
+ *			issuing a command to hardware; released by interrupt
+ *			handler and watchdog worker)
  * @ctx:		array of driver contexts
  * @curr_ctx:		number of the currently running context
  * @ctx_work_bits:	used to mark which contexts are waiting for hardware

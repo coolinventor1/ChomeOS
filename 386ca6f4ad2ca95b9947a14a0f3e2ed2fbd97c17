@@ -34,6 +34,24 @@
       "revId": "386ca6f4ad2ca95b9947a14a0f3e2ed2fbd97c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "321d9af7_04b99764",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-04T18:55:30Z",
+      "side": 1,
+      "message": "Sure, I can add that in the next spin of the clock patches I\u0027m sending upstream.",
+      "parentUuid": "52a68e28_0e7c8b36",
+      "revId": "386ca6f4ad2ca95b9947a14a0f3e2ed2fbd97c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

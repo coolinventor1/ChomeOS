@@ -362,6 +362,7 @@ static void dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
 	 */
 	if ((cmd_flags & SDMMC_CMD_PRV_DAT_WAIT) &&
 	    !(cmd_flags & SDMMC_CMD_VOLT_SWITCH)) {
+retry:
 		while (mci_readl(host, STATUS) & SDMMC_STATUS_BUSY) {
 			if (time_after(jiffies, timeout)) {
 				/* Command will fail; we'll pass error then */
@@ -369,6 +370,12 @@ static void dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
 				break;
 			}
 			udelay(10);
+		}
+
+		if (mci_readl(host, STATUS) & SDMMC_STATUS_BUSY) {
+			/* Reset our state machine if data busy */
+			dw_mci_ctrl_reset(host, SDMMC_CTRL_ALL_RESET_FLAGS);
+			goto retry;
 		}
 	}
 }

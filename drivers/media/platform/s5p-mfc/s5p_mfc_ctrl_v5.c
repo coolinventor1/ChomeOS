@@ -100,6 +100,8 @@ static int s5p_mfc_init_hw_v5(struct s5p_mfc_dev *dev)
 	s5p_mfc_clear_cmds(dev);
 	/* 3. Release reset signal to the RISC */
 	s5p_mfc_clean_dev_int_flags(dev);
+	/* Lock the HW before releasing RISC reset */
+	set_bit(0, &dev->hw_lock);
 	mfc_write(dev, 0x3ff, S5P_FIMV_SW_RESET);
 
 	ret = s5p_mfc_init_fw(dev);
@@ -145,6 +147,8 @@ static int s5p_mfc_wakeup_v5(struct s5p_mfc_dev *dev)
 		return ret;
 	}
 
+	/* Lock the HW before releasing RISC reset */
+	set_bit(0, &dev->hw_lock);
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x3ff, S5P_FIMV_SW_RESET);
 

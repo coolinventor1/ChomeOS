@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "727f1222_6c52dbf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-03-04T01:10:32Z",
+      "side": 1,
+      "message": "I can\u0027t find this patch upstream anywhere, where did you get it from?\n\nOnly code that is in the upstream kernel, or is on its way into the upstream kernel through a well-known maintainers tree should be marked UPSTREAM:. For more information, see the kernel FAQ:\n\nhttp://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq\n\nAlso, if you use \"git cherry-pick -s -x\" we can see in the commit message what the upstream commit was and compare to that.",
+      "revId": "93cadcc037c2f1a2120c34fb95f1ad73bba81845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "727f1222_6ca41b85",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-03-04T01:10:32Z",
+      "side": 1,
+      "message": "@sd8897 is not a valid unit address. It\u0027s usually the same value as the base value of the \u0027reg\u0027 property under a node such as this.",
+      "revId": "93cadcc037c2f1a2120c34fb95f1ad73bba81845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

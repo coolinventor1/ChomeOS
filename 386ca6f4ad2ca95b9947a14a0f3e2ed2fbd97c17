@@ -16,6 +16,24 @@
       "revId": "386ca6f4ad2ca95b9947a14a0f3e2ed2fbd97c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52a68e28_0e7c8b36",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-03-04T18:37:56Z",
+      "side": 1,
+      "message": "+1 to this. endless loops can be problematic.",
+      "parentUuid": "7299d2f8_7ca4f9b2",
+      "revId": "386ca6f4ad2ca95b9947a14a0f3e2ed2fbd97c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

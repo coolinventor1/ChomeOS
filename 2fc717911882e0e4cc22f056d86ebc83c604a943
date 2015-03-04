@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "32091ade_3a3c2198",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "Yes, this is also coconut_fc1 branch",
+      "parentUuid": "4b02548e_49024533",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b02548e_8626ea59",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-02-19T23:35:52Z",
       "side": 1,
       "message": "Build/booting doesn\u0027t explicitly exercise the routing. Please list tests run that do exercise routing.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32091ade_1a395da8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "4b02548e_8626ea59",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -362,6 +398,24 @@
       "writtenOn": "2015-02-19T23:35:52Z",
       "side": 1,
       "message": "consistency: if_num",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32091ade_5a33d5c5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "Will change to if_num",
+      "parentUuid": "087a22aa_f4be18ab",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1237,6 +1291,24 @@
     },
     {
       "key": {
+        "uuid": "32091ade_faef4983",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "This TODO an be removed now. The nss firmware has been updated to linearize packets with references and therefore this case does not have to be handled in the driver anymore.",
+      "parentUuid": "28f0c60e_5d259ba2",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ee3e36_3f81a797",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -1428,6 +1500,24 @@
     },
     {
       "key": {
+        "uuid": "72163202_747988c6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "We are rephrasing the whole paragraph and fix these typos",
+      "parentUuid": "28f0c60e_1d95d3db",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48f33a1b_bedad9ee",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -1584,6 +1674,24 @@
     },
     {
       "key": {
+        "uuid": "32091ade_1a079dce",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "We have another kernel module that doing crypto related work to nss-core, these functions are used there",
+      "parentUuid": "a86916a4_bc0e8d2f",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "885372fc_90d7d400",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.c",
         "patchSetId": 2
@@ -1699,6 +1807,24 @@
       "writtenOn": "2015-02-25T00:40:22Z",
       "side": 1,
       "message": "\"open\" and \"enabled\" is part of the gmac state. Why is it being stored here instead of a gmac specific data structure?\n\nIs this just to keep track that _this_ module has a reference to the gmac that it needs to clean up later?\n\nIf my guess is correct, \"gmac_opened\" and \"gmac_enabled\" could be bit fields.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72163202_3456f02c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "We can selectively turn on/off each gmac running on nss-core. enabled means this gmac is turned on in DT and open means it is actually started. Yes , it could be a bit fields.",
+      "parentUuid": "a880367a_272dfeb5",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2139,6 +2265,24 @@
     },
     {
       "key": {
+        "uuid": "72163202_94ad44a0",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "will fix this",
+      "parentUuid": "253ab1a9_8d8d01d3",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2021740_517354cc",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_lag.c",
         "patchSetId": 2
@@ -2218,6 +2362,24 @@
       "writtenOn": "2015-02-27T02:38:23Z",
       "side": 1,
       "message": "Identical comment and code to handle the failure path in at least four places. Use \"goto out\" (which most other kernel drivers do) to simplify the error handling in this function.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32091ade_9a48cd1b",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_n2h.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-04T05:48:23Z",
+      "side": 1,
+      "message": "will fix this",
+      "parentUuid": "62073fcc_171c940b",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

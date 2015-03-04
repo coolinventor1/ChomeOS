@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "32091ade_9a656dcf",
+        "filename": "drivers/gpu/drm/udl/udl_cursor.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-03-04T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321d9af7_af16897c",
+      "revId": "3c18c4bd4aa0f638c71ae44c4b88220c5290619b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ee4635_bd701f11",
         "filename": "drivers/gpu/drm/udl/udl_fb.c",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "52f84efa_1bdddb07",
+        "filename": "drivers/gpu/drm/udl/udl_fb.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-03-04T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ee4635_bd701f11",
+      "revId": "3c18c4bd4aa0f638c71ae44c4b88220c5290619b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ee4635_9d756301",
         "filename": "drivers/gpu/drm/udl/udl_fb.c",
         "patchSetId": 13
@@ -47,6 +83,24 @@
       "writtenOn": "2015-03-04T04:25:08Z",
       "side": 1,
       "message": "... and remove that?",
+      "revId": "3c18c4bd4aa0f638c71ae44c4b88220c5290619b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32091ade_fa6aa99c",
+        "filename": "drivers/gpu/drm/udl/udl_fb.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-03-04T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ee4635_9d756301",
       "revId": "3c18c4bd4aa0f638c71ae44c4b88220c5290619b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

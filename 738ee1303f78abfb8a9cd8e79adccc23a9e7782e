@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321d9af7_017ae979",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-04T17:23:16Z",
+      "side": 1,
+      "message": "Nit: extra space between int and function name.",
+      "revId": "738ee1303f78abfb8a9cd8e79adccc23a9e7782e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

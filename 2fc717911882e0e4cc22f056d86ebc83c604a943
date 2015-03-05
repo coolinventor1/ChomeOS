@@ -439,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "d742704b_4f340d64",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "a8d676d9_f1d2a85b",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087a22aa_7a15116f",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -473,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "57476067_23e7aadf",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "a8d676d9_f100682b",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087a22aa_f4f05861",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -484,6 +520,24 @@
       "writtenOn": "2015-02-19T23:35:52Z",
       "side": 1,
       "message": "It\u0027s bad enough that app_data is defined to be \"void *\". Why isn\u0027t this preserved to be a pointer?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3784accb_e2ff46ab",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "087a22aa_f4f05861",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -507,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "3784accb_02fd8ab2",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "a8d676d9_11e2ccd9",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d676d9_d16f648d",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -524,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "57476067_03ecaebd",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "a8d676d9_d16f648d",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087a22aa_9473244b",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -535,6 +625,24 @@
       "writtenOn": "2015-02-19T23:35:52Z",
       "side": 1,
       "message": "If refcnt is part of kmalloc value, it will already be zero.\n\nDon\u0027t need the atomic_set here since it\u0027s not possible to race on setting the value for a reference that was just created and not advertised yet.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d742704b_0f2e0510",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "087a22aa_9473244b",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1337,6 +1445,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Do NOT overload symbols. This local symbol overrides the global one. This will cause problems.\n\ne.g. if it\u0027s important that paged_mode be atomic and global, then it makes NO sense to cache the value in a local var (same name or otherwise).",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52f84efa_3b11b704",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "We are in discussion about reworking the paged_mode/jumbo_mru related code. It is not finalized yet. We will address this comment then",
+      "parentUuid": "28f0c60e_fdb747d1",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2207,6 +2333,24 @@
       "writtenOn": "2015-02-25T03:31:07Z",
       "side": 1,
       "message": "What units of time are ticks? Which clock?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72163202_b4796087",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hlos_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-05T19:13:00Z",
+      "side": 1,
+      "message": "Its unit is HZ. So, if we run nss-core in 600MHz, this means it generates 600 millions ticks per second.\n\nThis tick value calculates the time which is spent inside the eth_rx’s work function during a single interrupt.",
+      "parentUuid": "65ee6936_7f8ccf4e",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

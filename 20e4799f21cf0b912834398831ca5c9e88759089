@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "177088c2_9936fbb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002073
+      },
+      "writtenOn": "2015-03-05T23:49:35Z",
+      "side": 1,
+      "message": "Can you please also file a separate bug specifically for this issue and update the commit messages of the related CLs to refer to that? You can make 407773 depend on the new bug.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "20e4799f21cf0b912834398831ca5c9e88759089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

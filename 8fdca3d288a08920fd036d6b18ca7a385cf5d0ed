@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d75b503d_e74c02cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-05T18:34:12Z",
+      "side": 1,
+      "message": "Since we already have per-SoC compatible strings (\"img,pistachio-pwm\"), couldn\u0027t we just determine the max timebase value from teh compatible string?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "8fdca3d288a08920fd036d6b18ca7a385cf5d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1787a8d2_2119ae75",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-05T18:34:12Z",
+      "side": 1,
+      "message": "So we\u0027d have something like:\n\nstruct img_pwm_soc_data {\n    unsigned int max_timebase;\n};\n\nstatic const struct pistachio_pwm_soc_data {\n    .max_timebase \u003d 255,\n};\n\nstatic const struct of_device_id img_pwm_of_match[] \u003d {\n    {\n        .compatible \u003d \"img,pistachio-pwm\",\n        .data \u003d \u0026pistachio_pwm_soc_data,\n    },\n    { }\n};\nMODULE_DEVICE_TABLE(of, img_pwm_of_match);\n\nWhat do you think?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 42
+      },
+      "revId": "8fdca3d288a08920fd036d6b18ca7a385cf5d0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

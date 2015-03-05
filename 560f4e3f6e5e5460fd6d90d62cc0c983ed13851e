@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c0f816_0de711df",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-05T22:45:13Z",
+      "side": 1,
+      "message": "This function is used for sending _all_ commands.  I _think_ that only command that you need the RESET is for the clock setting commands (the ones called by dw_mci_setup_bus).\n\nThe way you have it coded will probably totally break Broadcom WiFi when on battery mode.  When it reports busy (which will naturally go away after a loop or two) you\u0027ll reset the controller which will break the state of everything, I think.",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 34
+      },
+      "revId": "560f4e3f6e5e5460fd6d90d62cc0c983ed13851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c0f816_4d7bd97c",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-05T22:45:13Z",
+      "side": 1,
+      "message": "I assume it\u0027s one of the mci_send_cmd() calls here that\u0027s timing out.  Right?  Do you know which one?  ...and is it always the same one?\n\n...do you just need another reset in here somewhere?",
+      "range": {
+        "startLine": 868,
+        "startChar": 58,
+        "endLine": 910,
+        "endChar": 2
+      },
+      "revId": "560f4e3f6e5e5460fd6d90d62cc0c983ed13851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

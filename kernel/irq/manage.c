@@ -642,6 +642,9 @@ int irq_set_parent(int irq, int parent_irq)
  */
 static irqreturn_t irq_default_primary_handler(int irq, void *dev_id)
 {
+	if (irq == 195) {
+		pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+	}
 	return IRQ_WAKE_THREAD;
 }
 
@@ -860,6 +863,10 @@ static int irq_thread(void *data)
 
 	while (!irq_wait_for_interrupt(action)) {
 		irqreturn_t action_ret;
+
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for irq 195\n", __func__, __LINE__);
+		}
 
 		irq_thread_check_affinity(desc, action);
 

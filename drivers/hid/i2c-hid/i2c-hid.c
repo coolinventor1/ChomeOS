@@ -194,8 +194,10 @@ static int __i2c_hid_command(struct i2c_client *client,
 		set_bit(I2C_HID_READ_PENDING, &ihid->flags);
 	}
 
-	if (wait)
+	if (wait) {
+		pr_info("DOUG: %s %d reset setting reset pending\n", __func__, __LINE__);
 		set_bit(I2C_HID_RESET_PENDING, &ihid->flags);
+	}
 
 	ret = i2c_transfer(client->adapter, msg, msg_num);
 
@@ -208,12 +210,14 @@ static int __i2c_hid_command(struct i2c_client *client,
 	ret = 0;
 
 	if (wait) {
+		pr_info("DOUG: %s %d waiting\n", __func__, __LINE__);
 		i2c_hid_dbg(ihid, "%s: waiting...\n", __func__);
 		if (!wait_event_timeout(ihid->wait,
 				!test_bit(I2C_HID_RESET_PENDING, &ihid->flags),
 				msecs_to_jiffies(5000)))
 			ret = -ENODATA;
 		i2c_hid_dbg(ihid, "%s: finished.\n", __func__);
+		pr_info("DOUG: %s %d waiting done\n", __func__, __LINE__);
 	}
 
 	return ret;
@@ -335,6 +339,8 @@ static int i2c_hid_hwreset(struct i2c_client *client)
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	int ret;
 
+	dev_info(&client->dev, "DOUG: %s %d\n", __func__, __LINE__);
+
 	i2c_hid_dbg(ihid, "%s\n", __func__);
 
 	ret = i2c_hid_set_power(client, I2C_HID_PWR_ON);
@@ -344,6 +350,7 @@ static int i2c_hid_hwreset(struct i2c_client *client)
 	i2c_hid_dbg(ihid, "resetting...\n");
 
 	ret = i2c_hid_command(client, &hid_reset_cmd, NULL, 0);
+	dump_stack();
 	if (ret) {
 		dev_err(&client->dev, "failed to reset device.\n");
 		i2c_hid_set_power(client, I2C_HID_PWR_SLEEP);
@@ -372,8 +379,11 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 
 	if (!ret_size) {
 		/* host or device initiated RESET completed */
-		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
+		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags)) {
+			pr_info("DOUG: %s %d got reset\n", __func__, __LINE__);
+			dump_stack();
 			wake_up(&ihid->wait);
+		}
 		return;
 	}
 
@@ -396,8 +406,12 @@ static irqreturn_t i2c_hid_irq(int irq, void *dev_id)
 {
 	struct i2c_hid *ihid = dev_id;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	if (test_bit(I2C_HID_READ_PENDING, &ihid->flags))
 		return IRQ_HANDLED;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	i2c_hid_get_input(ihid);
 
@@ -770,6 +784,8 @@ static struct hid_ll_driver i2c_hid_ll_driver = {
 	.power = i2c_hid_power,
 	.request = i2c_hid_request,
 };
+
+//int doug;
 
 static int i2c_hid_init_irq(struct i2c_client *client)
 {

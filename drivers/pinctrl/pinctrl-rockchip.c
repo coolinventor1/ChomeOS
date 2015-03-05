@@ -1436,6 +1436,10 @@ static void rockchip_irq_demux(unsigned int irq, struct irq_desc *desc)
 			continue;
 		}
 
+		if (virq == 195) {
+			pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+		}
+
 		dev_dbg(bank->drvdata->dev, "handling irq %d\n", irq);
 
 		/*

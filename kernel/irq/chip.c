@@ -397,6 +397,10 @@ static void cond_unmask_irq(struct irq_desc *desc)
 void
 handle_level_irq(unsigned int irq, struct irq_desc *desc)
 {
+	if (irq == 195) {
+		pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+	}
+
 	raw_spin_lock(&desc->lock);
 	mask_ack_irq(desc);
 
@@ -508,6 +512,10 @@ handle_edge_irq(unsigned int irq, struct irq_desc *desc)
 {
 	raw_spin_lock(&desc->lock);
 
+	if (irq == 195) {
+		pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+	}
+
 	desc->istate &= ~(IRQS_REPLAY | IRQS_WAITING);
 	/*
 	 * If we're currently running this IRQ, or its disabled,
@@ -516,7 +524,18 @@ handle_edge_irq(unsigned int irq, struct irq_desc *desc)
 	 */
 	if (unlikely(irqd_irq_disabled(&desc->irq_data) ||
 		     irqd_irq_inprogress(&desc->irq_data) || !desc->action)) {
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for 195, disabled=%d, inprogress=%d, action=%p\n", __func__, __LINE__,
+				irqd_irq_disabled(&desc->irq_data),
+				irqd_irq_inprogress(&desc->irq_data),
+				desc->action
+				);
+		}
+
 		if (!irq_check_poll(desc)) {
+			if (irq == 195) {
+				pr_info("DOUG: %s %d for 195 - pending\n", __func__, __LINE__);
+			}
 			desc->istate |= IRQS_PENDING;
 			mask_ack_irq(desc);
 			goto out_unlock;
@@ -525,6 +544,9 @@ handle_edge_irq(unsigned int irq, struct irq_desc *desc)
 	kstat_incr_irqs_this_cpu(irq, desc);
 
 	/* Start handling the irq */
+	if (irq == 195) {
+		pr_info("DOUG: %s %d for 195 - ack\n", __func__, __LINE__);
+	}
 	desc->irq_data.chip->irq_ack(&desc->irq_data);
 
 	do {
@@ -539,11 +561,17 @@ handle_edge_irq(unsigned int irq, struct irq_desc *desc)
 		 * Renable it, if it was not disabled in meantime.
 		 */
 		if (unlikely(desc->istate & IRQS_PENDING)) {
+			if (irq == 195) {
+				pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+			}
 			if (!irqd_irq_disabled(&desc->irq_data) &&
 			    irqd_irq_masked(&desc->irq_data))
 				unmask_irq(desc);
 		}
 
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for 195 - handling\n", __func__, __LINE__);
+		}
 		handle_irq_event(desc);
 
 	} while ((desc->istate & IRQS_PENDING) &&

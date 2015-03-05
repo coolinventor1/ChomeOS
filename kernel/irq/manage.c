@@ -361,12 +361,20 @@ setup_affinity(unsigned int irq, struct irq_desc *desc, struct cpumask *mask)
 
 void __disable_irq(struct irq_desc *desc, unsigned int irq, bool suspend)
 {
+	if (irq == 195) {
+		pr_info("DOUG: %s %d: depth=%d, istate=%#x\n", __func__, __LINE__, desc->depth, desc->istate);
+		dump_stack();
+	}
 	if (suspend) {
 		if (!desc->action || (desc->action->flags & IRQF_NO_SUSPEND))
 			return;
 		desc->istate |= IRQS_SUSPENDED;
 	}
 
+	if (irq == 195) {
+		pr_info("DOUG: %s %d: depth=%d, istate=%#x\n", __func__, __LINE__, desc->depth, desc->istate);
+		dump_stack();
+	}
 	if (!desc->depth++)
 		irq_disable(desc);
 }
@@ -421,6 +429,10 @@ EXPORT_SYMBOL(disable_irq);
 
 void __enable_irq(struct irq_desc *desc, unsigned int irq, bool resume)
 {
+	if (irq == 195) {
+		pr_info("DOUG: %s %d: depth=%d, istate=%#x\n", __func__, __LINE__, desc->depth, desc->istate);
+		dump_stack();
+	}
 	if (resume) {
 		if (!(desc->istate & IRQS_SUSPENDED)) {
 			if (!desc->action)
@@ -433,6 +445,10 @@ void __enable_irq(struct irq_desc *desc, unsigned int irq, bool resume)
 		desc->istate &= ~IRQS_SUSPENDED;
 	}
 
+	if (irq == 195) {
+		pr_info("DOUG: %s %d: depth=%d, istate=%#x\n", __func__, __LINE__, desc->depth, desc->istate);
+		dump_stack();
+	}
 	switch (desc->depth) {
 	case 0:
  err_out:
@@ -642,6 +658,9 @@ int irq_set_parent(int irq, int parent_irq)
  */
 static irqreturn_t irq_default_primary_handler(int irq, void *dev_id)
 {
+	if (irq == 195) {
+		pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+	}
 	return IRQ_WAKE_THREAD;
 }
 
@@ -860,6 +879,10 @@ static int irq_thread(void *data)
 
 	while (!irq_wait_for_interrupt(action)) {
 		irqreturn_t action_ret;
+
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for irq 195\n", __func__, __LINE__);
+		}
 
 		irq_thread_check_affinity(desc, action);
 

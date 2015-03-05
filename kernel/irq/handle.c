@@ -138,6 +138,10 @@ handle_irq_event_percpu(struct irq_desc *desc, struct irqaction *action)
 	do {
 		irqreturn_t res;
 
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
+		}
+
 		trace_irq_handler_entry(irq, action);
 		res = action->handler(irq, action->dev_id);
 		trace_irq_handler_exit(irq, action, res);

@@ -30,6 +30,8 @@ void suspend_device_irqs(void)
 		unsigned long flags;
 
 		raw_spin_lock_irqsave(&desc->lock, flags);
+		if (irq == 195)
+			pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
 		__disable_irq(desc, irq, true);
 		raw_spin_unlock_irqrestore(&desc->lock, flags);
 	}
@@ -54,7 +56,17 @@ static void resume_irqs(bool want_early)
 			continue;
 
 		raw_spin_lock_irqsave(&desc->lock, flags);
+		if (irq == 195)
+			pr_info("DOUG: %s %d for 195\n", __func__, __LINE__);
 		__enable_irq(desc, irq, true);
+
+		if (irq == 195) {
+			pr_info("DOUG: %s %d for 195, disabled=%d, inprogress=%d, action=%p\n", __func__, __LINE__,
+				irqd_irq_disabled(&desc->irq_data),
+				irqd_irq_inprogress(&desc->irq_data),
+				desc->action);
+		}
+		
 		raw_spin_unlock_irqrestore(&desc->lock, flags);
 	}
 }

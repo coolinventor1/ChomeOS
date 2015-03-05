@@ -319,8 +319,7 @@ struct s5p_mfc_priv_buf {
  * @bank1:		address of the beginning of bank 1 memory
  * @bank2:		address of the beginning of bank 2 memory
  * @hw_lock:		used for hardware locking
- * @ctx:		array of driver contexts
- * @curr_ctx:		number of the currently running context
+ * @curr_ctx:		currently running context
  * @ready_ctx_list:	list of contexts that can be run
  * @ctx_work_bits:	used to mark which contexts are waiting for hardware
  * @watchdog_cnt:	counter for the watchdog
@@ -361,8 +360,8 @@ struct s5p_mfc_dev {
 	dma_addr_t bank1;
 	dma_addr_t bank2;
 	unsigned long hw_lock;
-	struct s5p_mfc_ctx *ctx[MFC_NUM_CONTEXTS];
-	int curr_ctx;
+	struct list_head ctx_list;
+	struct s5p_mfc_ctx *curr_ctx;
 	struct list_head ready_ctx_list;
 	atomic_t watchdog_cnt;
 	struct timer_list watchdog_timer;
@@ -528,13 +527,13 @@ struct s5p_mfc_codec_ops {
  *
  * @dev:		pointer to the s5p_mfc_dev of the device
  * @fh:			struct v4l2_fh
- * @num:		number of the context that this structure describes
  * @int_cond:		variable used by the waitqueue
  * @int_type:		type of the last interrupt
  * @int_err:		error number received from MFC hw in the interrupt
  * @queue:		waitqueue that can be used to wait for this context to
  *			finish
  * @list:		list head to queue in ready context list
+ * @ctx_list:		list head to queue in list of all contexts
  * @src_fmt:		source pixelformat information
  * @dst_fmt:		destination pixelformat information
  * @vq_src:		vb2 queue for source buffers
@@ -607,13 +606,12 @@ struct s5p_mfc_ctx {
 	struct s5p_mfc_dev *dev;
 	struct v4l2_fh fh;
 
-	int num;
-
 	int int_cond;
 	int int_type;
 	unsigned int int_err;
 	wait_queue_head_t queue;
 	struct list_head list;
+	struct list_head ctx_list;
 
 	struct s5p_mfc_fmt *src_fmt;
 	struct s5p_mfc_fmt *dst_fmt;

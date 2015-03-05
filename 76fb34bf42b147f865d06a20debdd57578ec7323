@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d256feec_b27e9e6a",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-03-05T02:42:51Z",
+      "side": 1,
+      "message": "drop the (c) and use 2015",
+      "revId": "76fb34bf42b147f865d06a20debdd57578ec7323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d256feec_92799a87",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2015-03-05T02:42:51Z",
+      "side": 1,
+      "message": "style nit: would prefer one per line\n\n pre-cq-configs: \\\n   x86-generic-pre-cq \\\n   ...",
+      "revId": "76fb34bf42b147f865d06a20debdd57578ec7323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

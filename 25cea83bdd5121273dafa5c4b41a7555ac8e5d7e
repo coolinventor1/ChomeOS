@@ -22,6 +22,30 @@
       "revId": "25cea83bdd5121273dafa5c4b41a7555ac8e5d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77a1c45d_3ca1d177",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-05T19:52:02Z",
+      "side": 1,
+      "message": "Not really, as it still not going to report volumeup/volumedown (firmware does not report them and instead only affects device itself). The fix is really enhancement of crbug.com/417434 but that one is fixed/verified.",
+      "parentUuid": "7220f282_219ed9ad",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "25cea83bdd5121273dafa5c4b41a7555ac8e5d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

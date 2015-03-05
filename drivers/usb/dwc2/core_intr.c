@@ -381,6 +381,8 @@ static void dwc2_handle_disconnect_intr(struct dwc2_hsotg *hsotg)
 	hsotg->lx_state = DWC2_L3;
 
 	writel(GINTSTS_DISCONNINT, hsotg->regs + GINTSTS);
+
+	dwc2_hcd_disconnect(hsotg);
 }
 
 /*

@@ -340,6 +340,7 @@ void s5p_mfc_init_hw_ctrls(struct s5p_mfc_dev *dev);
 int s5p_mfc_alloc_priv_buf(struct device *dev, struct s5p_mfc_priv_buf *b,
 				size_t size, bool needs_cpu_access);
 void s5p_mfc_release_priv_buf(struct device *dev, struct s5p_mfc_priv_buf *b);
+void s5p_mfc_fatal_error(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx);
 void s5p_mfc_try_run(struct s5p_mfc_dev *dev);
 
 #endif /* S5P_MFC_OPR_H_ */

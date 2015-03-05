@@ -85,6 +85,36 @@ void s5p_mfc_release_priv_buf(struct device *dev, struct s5p_mfc_priv_buf *b)
 	memset(b, 0, sizeof(*b));
 }
 
+void s5p_mfc_fatal_error(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx)
+{
+	mfc_err("Got a fatal error, will clean up context if present.\n");
+
+	if (!ctx)
+		return;
+
+	clear_work_bit(ctx);
+	ctx->state = MFCINST_ERROR;
+
+	/* If we are decoding, clean up queues and mark any outstanding
+	 * buffers as having an error.
+	 */
+	switch (ctx->state) {
+	case MFCINST_RES_CHANGE_INIT:
+	case MFCINST_RES_CHANGE_FLUSH:
+	case MFCINST_RES_CHANGE_END:
+	case MFCINST_FINISHING:
+	case MFCINST_FINISHED:
+	case MFCINST_RUNNING:
+		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue,
+					&ctx->dst_queue, &ctx->vq_dst);
+		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue,
+					&ctx->src_queue, &ctx->vq_src);
+		break;
+	default:
+		break;
+	}
+}
+
 static inline int s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
 {
 	unsigned long flags;
@@ -113,8 +143,10 @@ static inline int s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
 void s5p_mfc_try_run(struct s5p_mfc_dev *dev)
 {
 	struct s5p_mfc_ctx *ctx;
+	unsigned long flags;
 	int new_ctx;
 
+retry:
 	mfc_debug(1, "Try run dev: %p\n", dev);
 
 	if (test_bit(0, &dev->enter_suspend)) {
@@ -162,17 +194,37 @@ void s5p_mfc_try_run(struct s5p_mfc_dev *dev)
 
 	s5p_mfc_clean_ctx_int_flags(ctx);
 
-	if (s5p_mfc_hw_call(dev->mfc_ops, run, ctx)) {
-		/* Free hardware lock */
-		if (test_and_clear_bit(0, &dev->hw_lock) == 0)
-			mfc_err("Failed to unlock hardware\n");
+	if (!s5p_mfc_hw_call(dev->mfc_ops, run, ctx))
+		return;
 
-		/* This is in deed imporant, as no operation has been
-		 * scheduled, reduce the clock count as no one will
-		 * ever do this, because no interrupt related to this try_run
-		 * will ever come from hardware */
-		if (test_and_clear_bit(0, &dev->clk_flag))
-			s5p_mfc_clock_off(dev);
-	}
+	/*
+	 * Running this context failed.
+	 * We need to signal an error, recover and try another one.
+	 * We do it exactly the same as in case of hardware error interrupt.
+	 */
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+
+	s5p_mfc_fatal_error(dev, ctx);
+	s5p_mfc_wake_up_dev(dev, S5P_MFC_R2H_CMD_ERR_RET, 0);
+	clear_bit(0, &dev->enter_suspend);
+
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
+	/*
+	 * This is in deed imporant, as no operation has been
+	 * scheduled, reduce the clock count as no one will
+	 * ever do this, because no interrupt related to this try_run
+	 * will ever come from hardware.
+	 */
+	if (test_and_clear_bit(0, &dev->clk_flag))
+		s5p_mfc_clock_off(dev);
+	/* Free hardware lock */
+	if (test_and_clear_bit(0, &dev->hw_lock) == 0)
+		mfc_err("Failed to unlock hardware\n");
+
+	s5p_mfc_wake_up_ctx(ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
+
+	goto retry;
 }
 

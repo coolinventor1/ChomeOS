@@ -101,9 +101,10 @@ static void s5p_mfc_watchdog_worker(struct work_struct *work)
 		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue, &ctx->src_queue,
 				&ctx->vq_src);
 		s5p_mfc_ctx_done_locked(ctx);
-		s5p_mfc_wake_up_ctx(ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
+		s5p_mfc_wake_up(dev, ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	}
 	clear_bit(0, &dev->hw_lock);
+	s5p_mfc_wake_up(dev, NULL, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
 	/* De-init MFC */
@@ -195,7 +196,6 @@ static void s5p_mfc_handle_irq_error(struct s5p_mfc_dev *dev,
 
 	/* Unrecoverable error. */
 	s5p_mfc_fatal_error(dev, ctx);
-	s5p_mfc_wake_up_dev(dev, reason, err);
 	clear_bit(0, &dev->enter_suspend);
 }
 
@@ -289,9 +289,9 @@ static void s5p_mfc_handle_sys_init(struct s5p_mfc_dev *dev,
 {
 	assert_spin_locked(&dev->irqlock);
 
-	s5p_mfc_wake_up_dev(dev, reason, err);
 	clear_bit(0, &dev->hw_lock);
 	clear_bit(0, &dev->enter_suspend);
+	s5p_mfc_wake_up(dev, NULL, reason, err);
 }
 
 /* Interrupt processing */
@@ -371,8 +371,7 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 		s5p_mfc_clock_off(dev);
 	if (test_and_clear_bit(0, &dev->hw_lock) == 0)
 		mfc_err("Failed to unlock hw\n");
-	if (ctx)
-		s5p_mfc_wake_up_ctx(ctx, reason, err);
+	s5p_mfc_wake_up(dev, ctx, reason, err);
 	s5p_mfc_try_run(dev);
 
 	mfc_debug_leave();
@@ -503,8 +502,6 @@ static int s5p_mfc_open(struct file *file)
 		|| s5p_mfc_init_vb2_queue(&ctx->vq_src, &ctx->fh,
 			V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE, node_type))
 		goto err_queue_init;
-
-	init_waitqueue_head(&ctx->queue);
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 	list_add_tail(&ctx->ctx_list, &dev->ctx_list);
@@ -1014,24 +1011,27 @@ static int s5p_mfc_suspend(struct device *dev)
 		return -EIO;
 	}
 
-	/* Check if we're processing then wait if it necessary. */
-	while (test_and_set_bit(0, &m_dev->hw_lock) != 0) {
-		/* Try and lock the HW */
-		/* Wait on the interrupt waitqueue */
-		ret = wait_event_interruptible_timeout(m_dev->queue,
-			m_dev->int_cond, msecs_to_jiffies(MFC_INT_TIMEOUT));
-		if (ret == 0) {
-			mfc_err("Waiting for hardware to finish timed out\n");
-			clear_bit(0, &m_dev->enter_suspend);
-			return -EIO;
-		}
-	}
+	/*
+	 * Check if we're processing then wait if it necessary.
+	 *
+	 * Since s5p_mfc_try_run() checks status of enter_suspend flag,
+	 * if we acquire the lock noone else will be able to schedule
+	 * further runs.
+	 *
+	 * Timeout is handled by watchdog timer.
+	 */
+	wait_event(m_dev->queue, !test_and_set_bit(0, &m_dev->hw_lock));
+
+	/*
+	 * We need to release the lock to execute sleep command. However
+	 * thanks to enter_suspend flag being set we are guaranteed that
+	 * no further runs will be scheduled at this point.
+	 */
+	clear_bit(0, &m_dev->hw_lock);
 
 	ret = s5p_mfc_ctrl_ops_call(m_dev, sleep, m_dev);
-	if (ret) {
+	if (ret)
 		clear_bit(0, &m_dev->enter_suspend);
-		clear_bit(0, &m_dev->hw_lock);
-	}
 	return ret;
 }
 

@@ -119,20 +119,21 @@ static int s5p_mfc_wait_wakeup_v8(struct s5p_mfc_dev *dev)
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x1, S5P_FIMV_RISC_ON_V6);
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_FW_STATUS_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to reset MFCV8\n");
 		return -EIO;
 	}
 	mfc_debug(2, "Write command to wakeup MFCV8\n");
 	/* Lock the HW before sending wakeup command */
 	set_bit(0, &dev->hw_lock);
+	s5p_mfc_clean_dev_int_flags(dev);
 	ret = s5p_mfc_hw_call(dev->mfc_cmds, wakeup_cmd, dev);
 	if (ret) {
 		mfc_err("Failed to send command to MFCV8 - timeout\n");
 		return ret;
 	}
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_WAKEUP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to wakeup MFC\n");
 		return -EIO;
 	}
@@ -155,7 +156,7 @@ static int s5p_mfc_wait_wakeup_v6(struct s5p_mfc_dev *dev)
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x1, S5P_FIMV_RISC_ON_V6);
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_WAKEUP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to wakeup MFC\n");
 		return -EIO;
 	}

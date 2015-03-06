@@ -152,7 +152,7 @@ static int s5p_mfc_wakeup_v5(struct s5p_mfc_dev *dev)
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x3ff, S5P_FIMV_SW_RESET);
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_WAKEUP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to wakeup MFC\n");
 		s5p_mfc_clock_off(dev);
 		return -EIO;

@@ -527,7 +527,6 @@ struct s5p_mfc_codec_ops {
  *
  * @dev:		pointer to the s5p_mfc_dev of the device
  * @fh:			struct v4l2_fh
- * @int_cond:		variable used by the waitqueue
  * @int_type:		type of the last interrupt
  * @int_err:		error number received from MFC hw in the interrupt
  * @queue:		waitqueue that can be used to wait for this context to
@@ -606,7 +605,6 @@ struct s5p_mfc_ctx {
 	struct s5p_mfc_dev *dev;
 	struct v4l2_fh fh;
 
-	int int_cond;
 	int int_type;
 	unsigned int int_err;
 	wait_queue_head_t queue;

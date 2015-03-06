@@ -21,26 +21,15 @@
 #include "s5p_mfc_debug.h"
 #include "s5p_mfc_intr.h"
 
-int s5p_mfc_wait_for_done_dev(struct s5p_mfc_dev *dev, int command)
+int s5p_mfc_wait_for_done_dev(struct s5p_mfc_dev *dev)
 {
-	int ret;
-
-	ret = wait_event_interruptible_timeout(dev->queue,
-		(dev->int_cond && (dev->int_type == command
-		|| dev->int_type == S5P_MFC_R2H_CMD_ERR_RET)),
-		msecs_to_jiffies(MFC_INT_TIMEOUT));
-	if (ret == 0) {
-		mfc_err("Interrupt (dev->int_type:%d, command:%d) timed out\n",
-							dev->int_type, command);
-		return 1;
-	} else if (ret == -ERESTARTSYS) {
-		mfc_err("Interrupted by a signal\n");
+	wait_event(dev->queue, dev->int_cond);
+	if (dev->int_type == S5P_MFC_R2H_CMD_ERR_RET) {
+		mfc_err("Command error (%u)\n",
+			dev->int_err);
 		return 1;
 	}
-	mfc_debug(1, "Finished waiting (dev->int_type:%d, command: %d)\n",
-							dev->int_type, command);
-	if (dev->int_type == S5P_MFC_R2H_CMD_ERR_RET)
-		return 1;
+	mfc_debug(1, "Finished waiting for dev\n");
 	return 0;
 }
 
@@ -51,49 +40,35 @@ void s5p_mfc_clean_dev_int_flags(struct s5p_mfc_dev *dev)
 	dev->int_err = 0;
 }
 
-int s5p_mfc_wait_for_done_ctx(struct s5p_mfc_ctx *ctx,
-				    int command, int interrupt)
+static inline bool s5p_mfc_ctx_idle(struct s5p_mfc_ctx *ctx)
 {
-	int ret;
+	struct s5p_mfc_dev *dev = ctx->dev;
+	unsigned long flags;
+	bool idle;
 
-	if (interrupt) {
-		ret = wait_event_interruptible_timeout(ctx->queue,
-				(ctx->int_cond && (ctx->int_type == command
-			|| ctx->int_type == S5P_MFC_R2H_CMD_ERR_RET)),
-					msecs_to_jiffies(MFC_INT_TIMEOUT));
-	} else {
-		ret = wait_event_timeout(ctx->queue,
-				(ctx->int_cond && (ctx->int_type == command
-			|| ctx->int_type == S5P_MFC_R2H_CMD_ERR_RET)),
-					msecs_to_jiffies(MFC_INT_TIMEOUT));
-	}
-	if (ret == 0) {
-		mfc_err("Interrupt (ctx->int_type:%d, command:%d) timed out\n",
-							ctx->int_type, command);
-		return 1;
-	} else if (ret == -ERESTARTSYS) {
-		mfc_err("Interrupted by a signal\n");
-		return 1;
-	}
-	mfc_debug(1, "Finished waiting (ctx->int_type:%d, command: %d)\n",
-							ctx->int_type, command);
-	if (ctx->int_type == S5P_MFC_R2H_CMD_ERR_RET)
-		return 1;
-	return 0;
+	spin_lock_irqsave(&dev->irqlock, flags);
+	idle = list_empty(&ctx->list);
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
+	return idle;
 }
 
-void s5p_mfc_clean_ctx_int_flags(struct s5p_mfc_ctx *ctx)
+int s5p_mfc_wait_for_done_ctx(struct s5p_mfc_ctx *ctx)
 {
-	ctx->int_cond = 0;
-	ctx->int_type = 0;
-	ctx->int_err = 0;
+	wait_event(ctx->queue, s5p_mfc_ctx_idle(ctx));
+	if (ctx->int_type == S5P_MFC_R2H_CMD_ERR_RET) {
+		mfc_err("Waiting for ctx %p ended with error (%u)\n",
+			ctx, ctx->int_err);
+		return 1;
+	}
+	mfc_debug(1, "Finished waiting for ctx %p\n", ctx);
+	return 0;
 }
 
 /* Wake up context wait_queue */
 void s5p_mfc_wake_up_ctx(struct s5p_mfc_ctx *ctx, unsigned int reason,
 			 unsigned int err)
 {
-	ctx->int_cond = 1;
 	ctx->int_type = reason;
 	ctx->int_err = err;
 	wake_up(&ctx->queue);

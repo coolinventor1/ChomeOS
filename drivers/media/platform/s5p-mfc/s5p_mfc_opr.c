@@ -183,8 +183,6 @@ retry:
 	if (test_and_set_bit(0, &dev->clk_flag) == 0)
 		s5p_mfc_clock_on(dev);
 
-	s5p_mfc_clean_ctx_int_flags(ctx);
-
 	if (!s5p_mfc_hw_call(dev->mfc_ops, run, ctx))
 		return;
 

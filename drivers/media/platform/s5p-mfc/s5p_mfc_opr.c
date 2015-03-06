@@ -186,8 +186,6 @@ retry:
 	if (test_and_set_bit(0, &dev->clk_flag) == 0)
 		s5p_mfc_clock_on(dev);
 
-	s5p_mfc_clean_ctx_int_flags(ctx);
-
 	if (!s5p_mfc_hw_call(dev->mfc_ops, run, ctx))
 		return;
 
@@ -207,7 +205,7 @@ retry:
 	/* Free hardware lock */
 	if (test_and_clear_bit(0, &dev->hw_lock) == 0)
 		mfc_err("Failed to unlock hardware\n");
-	s5p_mfc_wake_up_ctx(ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
+	s5p_mfc_wake_up(dev, ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
 
 	goto retry;
 }

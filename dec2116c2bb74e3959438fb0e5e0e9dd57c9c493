@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b78dfc46_d12c8696",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-06T22:51:32Z",
+      "side": 1,
+      "message": "I think the expectation that during runtime PM we won\u0027t cut off power to the device while it may happen during system suspend.\n\nAnyway, I think this makes sense, please loop upstream.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "dec2116c2bb74e3959438fb0e5e0e9dd57c9c493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

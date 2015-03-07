@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77970455_cf2ce196",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-07T01:06:41Z",
+      "side": 1,
+      "message": "why are we changing if to ifdef ?\nif we want to change then we also want the following change where we define the flag.\n\nfrom\n#define JETSTREAM_DEBUG 1\n\nto \n\n#define JETSTREAM_DEBUG\n\nalso add a comment saying it is ifdef not if.",
+      "revId": "2c91a361449cf0a8ce61afbadf74e2a48caa422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

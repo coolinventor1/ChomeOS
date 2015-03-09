@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "370f4cb3_cad2a3d4",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-09T04:21:57Z",
+      "side": 1,
+      "message": "Yeah, I know, but I didn\u0027t want to document the whole struct. I\u0027ll clean up in a separate patch.",
+      "parentUuid": "d740b0d5_dfbdbb00",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "370f4cb3_aa69afa9",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-09T04:09:22Z",
       "side": 1,
       "message": "Hmm, shouldn\u0027t this be finfo-\u003ewidth rounded up to macroblock size? Similarly for coded_height. (Considering the values in the format array they will be always equal, but technically they could be different.)",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d740b0d5_1fdc8360",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-09T04:21:57Z",
+      "side": 1,
+      "message": "Good catch, yes, that was the intention, probably got lost when moving things around.",
+      "parentUuid": "370f4cb3_aa69afa9",
       "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "370f4cb3_8adcabe5",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-09T04:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370f4cb3_2a5edffa",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17e968fa_d101446f",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-03-09T04:09:22Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17e968fa_f1a1e8fb",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-09T04:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e968fa_d101446f",
       "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

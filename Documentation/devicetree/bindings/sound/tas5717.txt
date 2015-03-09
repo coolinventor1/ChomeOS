@@ -1,0 +1,31 @@
+Texas Instruments TAS5717/TAS5719 stereo power amplifier
+
+This driver was tested with TAS5717 (10-watt outputs), but it may also
+work on TAS5719 (15-watt outputs).
+
+The codec is controlled through an I2C interface.  It also has two other
+signals that can be wired up to GPIOs: reset (strongly recommended), and
+powerdown (optional).
+
+Required properties:
+
+- compatible: "ti,tas5717"
+- reg: The I2C address of the device
+- #sound-dai-cells: must be equal to 0
+
+Optional properties:
+
+- reset-gpio: GPIO specifier for the TAS5717's active low reset line
+- pdn-gpio: GPIO specifier for the TAS5717's active low powerdown line
+- clocks: clock phandle for the MCLK input
+- clock-names: should be "mclk"
+
+Example:
+
+	tas5717: tas5717@2a {
+		#sound-dai-cells = <0>;
+		compatible = "ti,tas5717";
+		reg = <0x2a>;
+		reset-gpio = <&gpio5 1 GPIO_ACTIVE_HIGH>;
+		pdn-gpio = <&gpio5 2 GPIO_ACTIVE_HIGH>;
+	};

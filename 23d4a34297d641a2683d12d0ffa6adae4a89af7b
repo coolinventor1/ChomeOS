@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f840fa_1bb31b52",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-09T19:58:08Z",
+      "side": 1,
+      "message": "I wonder if our lives would be a lot easier if we could just do something special for SDMMC_CMD_UPD_CLK ?",
+      "range": {
+        "startLine": 837,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 2
+      },
+      "revId": "23d4a34297d641a2683d12d0ffa6adae4a89af7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -33,11 +33,23 @@
 		img,cr-top = <&cr_top>;
 
 		i2s-out {
+			routing = "TAS5717 SDIN", "CS48L10 DAO0";
+
 			cpu {
 				sound-dai = <&i2s_out>;
 				format = "i2s";
 				bitclock-master;
 				frame-master;
+			};
+
+			codec-0 {
+				sound-dai = <&cs48l10>;
+				format = "i2s";
+			};
+
+			codec-1 {
+				sound-dai = <&tas5711>;
+				format = "i2s";
 			};
 		};
 
@@ -61,10 +73,51 @@
 
 &i2c1 {
 	status = "okay";
-	clock-frequency = <400000>;
+
+	/*
+	 * FIXME: TAS5711 is spec'ed for 400 kHz but is unreliable at that
+	 * frequency.  e.g. data occasionally gets written to the wrong address.
+	 * Not sure if this is a codec, I2C controller, driver, or board issue.
+	 */
+	clock-frequency = <100000>;
+
+	tas5711: tas5711@1b {
+		compatible = "ti,tas5711";
+		reg = <0x1b>;
+		#sound-dai-cells = <0>;
+
+		reset-gpios = <&gpio2 13 GPIO_ACTIVE_HIGH>;
+		pdn-gpios = <&gpio5 2 GPIO_ACTIVE_HIGH>;
+
+		clocks = <&clk_core CLK_I2S>;
+		clock-names = "mclk";
+	};
 };
 
 &i2c2 {
 	status = "okay";
 	clock-frequency = <400000>;
+};
+
+&spfi0 {
+	status = "okay";
+
+	pinctrl-0 = <&spim0_pins>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+
+	cs48l10: dsp@0 {
+		compatible = "cs48l10";
+		reg = <0>;
+		spi-max-frequency = <25000000>;
+
+		#sound-dai-cells = <0>;
+
+		reset-gpios = <&gpio5 7 GPIO_ACTIVE_LOW>;
+		int-gpios = <&gpio5 8 GPIO_ACTIVE_HIGH>;
+		busy-gpios = <&gpio5 6 GPIO_ACTIVE_LOW>;
+
+		clocks = <&clk_core CLK_I2S>;
+		clock-names = "mclk";
+	};
 };

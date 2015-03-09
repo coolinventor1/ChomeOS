@@ -545,9 +545,10 @@ static void mmci_dma_finalize(struct mmci_host *host, struct mmc_data *data)
 			data->error = -EIO;
 	}
 
-	if (!data->host_cookie)
+	if (!data->host_cookie) {
+		dev_err(mmc_dev(host->mmc), "MMC failure issue: fail in %s\n",__func__);
 		mmci_dma_unmap(host, data);
-
+	}
 	/*
 	 * Use of DMA with scatter-gather is impossible.
 	 * Give up with DMA and switch back to PIO mode.
@@ -719,6 +720,7 @@ static void mmci_post_request(struct mmc_host *mmc, struct mmc_request *mrq,
 	if (!data || !data->host_cookie)
 		return;
 
+	dev_err(mmc_dev(host->mmc), "MMC failure issue: fail in %s\n",__func__);
 	mmci_dma_unmap(host, data);
 
 	if (err) {
@@ -919,6 +921,7 @@ mmci_data_irq(struct mmci_host *host, struct mmc_data *data,
 		/* Terminate the DMA transfer */
 		if (dma_inprogress(host)) {
 			mmci_dma_data_error(host);
+			dev_err(mmc_dev(host->mmc), "MMC failure issue: fail in %s\n",__func__);
 			mmci_dma_unmap(host, data);
 		}
 
@@ -1030,6 +1033,7 @@ mmci_cmd_irq(struct mmci_host *host, struct mmc_command *cmd,
 			/* Terminate the DMA transfer */
 			if (dma_inprogress(host)) {
 				mmci_dma_data_error(host);
+				dev_err(mmc_dev(host->mmc), "MMC failure issue: fail in %s\n",__func__);
 				mmci_dma_unmap(host, host->data);
 			}
 			mmci_stop_data(host);

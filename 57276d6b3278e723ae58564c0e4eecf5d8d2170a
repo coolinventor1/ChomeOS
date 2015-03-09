@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d740b0d5_dfbdbb00",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-09T04:09:22Z",
+      "side": 1,
+      "message": "Kerneldoc should be used to document struct members. However there are other structs already using comments like this, so maybe it would be better to convert all in one go in a separate patch.",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "370f4cb3_aa69afa9",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-09T04:09:22Z",
+      "side": 1,
+      "message": "Hmm, shouldn\u0027t this be finfo-\u003ewidth rounded up to macroblock size? Similarly for coded_height. (Considering the values in the format array they will be always equal, but technically they could be different.)",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "370f4cb3_2a5edffa",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-09T04:09:22Z",
+      "side": 1,
+      "message": "nit: If you are already changing this code then IMHO the shift operator only obfuscates this code. The intention here is to divide by 8, so I believe the division operator should be used.",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17e968fa_d101446f",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-09T04:09:22Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "370f4cb3_ca4d034a",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-09T04:09:22Z",
+      "side": 1,
+      "message": "Hmm, shouldn\u0027t the driver adjust the values instead of returning an error? At least this is how I understand the spec: http://linuxtv.org/downloads/v4l-dvb-apis/vidioc-g-crop.html .",
+      "revId": "57276d6b3278e723ae58564c0e4eecf5d8d2170a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

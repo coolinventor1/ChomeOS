@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c59f173_23f91852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-10T21:23:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this sentence is correct any more as you can configure GPIOs in DT.",
+      "range": {
+        "startLine": 12,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "cd2c4a1164db91896a1b923cd00419f20a9582de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcef59fd_d03a5cfe",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
         "patchSetId": 4

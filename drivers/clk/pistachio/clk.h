@@ -55,6 +55,7 @@ struct pistachio_div {
 	unsigned long reg;
 	unsigned int width;
 	unsigned int div_flags;
+	unsigned int flags;
 	const char *name;
 	const char *parent;
 };
@@ -75,6 +76,16 @@ struct pistachio_div {
 		.reg		= _reg,				\
 		.width		= _width,			\
 		.div_flags	= _div_flags,			\
+		.name		= _name,			\
+		.parent		= _pname,			\
+	}
+
+#define DIV_FC(_id, _name, _pname, _reg, _width, _flags)	\
+	{							\
+		.id		= _id,				\
+		.reg		= _reg,				\
+		.width		= _width,			\
+		.flags		= _flags,			\
 		.name		= _name,			\
 		.parent		= _pname,			\
 	}

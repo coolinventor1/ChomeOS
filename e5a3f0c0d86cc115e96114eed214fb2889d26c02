@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcb4b9b1_e882b3fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T01:52:01Z",
+      "side": 1,
+      "message": "prefix with CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "e5a3f0c0d86cc115e96114eed214fb2889d26c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ca9fd60_05de1256",
+        "filename": "Documentation/devicetree/bindings/sound/tas5717.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T01:52:01Z",
+      "side": 1,
+      "message": "Not really relevant to the binding document, but rather to the driver itself.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 34
+      },
+      "revId": "e5a3f0c0d86cc115e96114eed214fb2889d26c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ca9fd60_25e30e23",
+        "filename": "Documentation/devicetree/bindings/sound/tas5717.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T01:52:01Z",
+      "side": 1,
+      "message": "audio-codec",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "e5a3f0c0d86cc115e96114eed214fb2889d26c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ca9fd60_051932ac",
+        "filename": "Documentation/devicetree/bindings/sound/tas5717.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T01:52:01Z",
+      "side": 1,
+      "message": "nit: conventional order is compatible, reg, interrupts, and then everything else",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "e5a3f0c0d86cc115e96114eed214fb2889d26c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

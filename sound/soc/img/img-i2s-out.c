@@ -29,6 +29,7 @@
 #define IMG_I2S_OUT_TX_FIFO			0
 
 #define IMG_I2S_OUT_CTL				0x4
+#define IMG_I2S_OUT_CTL_EXT_EN_CLK_MASK		BIT(25)
 #define IMG_I2S_OUT_CTL_DATA_EN_MASK		BIT(24)
 #define IMG_I2S_OUT_CTL_ACTIVE_CHAN_MASK	0xffe000
 #define IMG_I2S_OUT_CTL_ACTIVE_CHAN_SHIFT	13
@@ -65,6 +66,7 @@ struct img_i2s_out {
 	bool force_clk_active;
 	unsigned int active_channels;
 	bool active;
+	bool external_trigger;
 };
 
 static int img_i2s_out_suspend(struct device *dev)
@@ -163,6 +165,43 @@ static inline void img_i2s_out_flush(struct img_i2s_out *i2s)
 	}
 }
 
+int img_i2s_out_ext_stop_cleanup(struct snd_soc_dai *dai)
+{
+	struct img_i2s_out *i2s = snd_soc_dai_get_drvdata(dai);
+	u32 reg;
+	unsigned long flags;
+
+	/*
+	 * Trigger callbacks occur for the cpu dai before the dai_link.
+	 * For an external trigger, the cpu dai is not able to disable
+	 * the audio. Instead, the dai_link callback will do this, then
+	 * call this function to perform cleanup that cannot be done
+	 * while the block is active
+	 */
+
+	spin_lock_irqsave(&i2s->lock, flags);
+
+	if (!i2s->external_trigger || i2s->active) {
+		spin_unlock_irqrestore(&i2s->lock, flags);
+		return -EINVAL;
+	}
+
+	if (!i2s->force_clk_active) {
+		reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
+		reg &= ~IMG_I2S_OUT_CTL_DATA_EN_MASK;
+		img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
+	}
+
+	img_i2s_out_flush(i2s);
+
+	i2s->external_trigger = false;
+
+	spin_unlock_irqrestore(&i2s->lock, flags);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(img_i2s_out_ext_stop_cleanup);
+
 static int img_i2s_out_trigger(struct snd_pcm_substream *substream, int cmd,
 	struct snd_soc_dai *dai)
 {
@@ -179,22 +218,26 @@ static int img_i2s_out_trigger(struct snd_pcm_substream *substream, int cmd,
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-		reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
-		if (!i2s->force_clk_active)
-			reg |= IMG_I2S_OUT_CTL_CLK_EN_MASK;
-		reg |= IMG_I2S_OUT_CTL_DATA_EN_MASK;
-		img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
-		i2s->active = true;
+		if (!i2s->external_trigger) {
+			reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
+			if (!i2s->force_clk_active)
+				reg |= IMG_I2S_OUT_CTL_CLK_EN_MASK;
+			reg |= IMG_I2S_OUT_CTL_DATA_EN_MASK;
+			img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
+			i2s->active = true;
+		}
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
-		if (!i2s->force_clk_active)
-			reg &= ~IMG_I2S_OUT_CTL_CLK_EN_MASK;
-		reg &= ~IMG_I2S_OUT_CTL_DATA_EN_MASK;
-		img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
-		img_i2s_out_flush(i2s);
+		if (!i2s->external_trigger) {
+			reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
+			if (!i2s->force_clk_active)
+				reg &= ~IMG_I2S_OUT_CTL_CLK_EN_MASK;
+			reg &= ~IMG_I2S_OUT_CTL_DATA_EN_MASK;
+			img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
+			img_i2s_out_flush(i2s);
+		}
 		i2s->active = false;
 		break;
 	default:
@@ -383,10 +426,74 @@ static int img_i2s_out_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	return ret;
 }
 
+int img_i2s_out_start_at(struct snd_pcm_substream *substream,
+		int clock_type, const struct timespec *ts)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+	struct img_i2s_out *i2s = snd_soc_dai_get_drvdata(cpu_dai);
+	unsigned long flags;
+	u32 reg;
+
+	spin_lock_irqsave(&i2s->lock, flags);
+
+	if (i2s->active) {
+		spin_unlock_irqrestore(&i2s->lock, flags);
+		return -EBUSY;
+	}
+
+	reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
+	if (i2s->force_clk_active) {
+		reg &= ~IMG_I2S_OUT_CTL_EXT_EN_CLK_MASK;
+	} else {
+		reg |= IMG_I2S_OUT_CTL_DATA_EN_MASK;
+		reg |= IMG_I2S_OUT_CTL_EXT_EN_CLK_MASK;
+	}
+	img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
+
+	i2s->external_trigger = true;
+	i2s->active = true;
+
+	spin_unlock_irqrestore(&i2s->lock, flags);
+
+	return 0;
+}
+
+int img_i2s_out_start_at_abort(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+	struct img_i2s_out *i2s = snd_soc_dai_get_drvdata(cpu_dai);
+	unsigned long flags;
+	u32 reg;
+
+	spin_lock_irqsave(&i2s->lock, flags);
+
+	if (!i2s->active || !i2s->external_trigger) {
+		spin_unlock_irqrestore(&i2s->lock, flags);
+		return -EINVAL;
+	}
+
+	if (!i2s->force_clk_active) {
+		reg = img_i2s_out_readl(i2s, IMG_I2S_OUT_CTL);
+		reg &= ~IMG_I2S_OUT_CTL_DATA_EN_MASK;
+		img_i2s_out_writel(i2s, reg, IMG_I2S_OUT_CTL);
+	}
+
+	i2s->active = false;
+	i2s->external_trigger = false;
+
+	spin_unlock_irqrestore(&i2s->lock, flags);
+
+	return 0;
+}
+
 static const struct snd_soc_dai_ops img_i2s_out_dai_ops = {
 	.trigger = img_i2s_out_trigger,
 	.hw_params = img_i2s_out_hw_params,
-	.set_fmt = img_i2s_out_set_fmt
+	.set_fmt = img_i2s_out_set_fmt,
+	.start_at = img_i2s_out_start_at,
+	.start_at_abort = img_i2s_out_start_at_abort
 };
 
 static int img_i2s_out_dai_probe(struct snd_soc_dai *dai)

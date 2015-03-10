@@ -47,6 +47,8 @@ struct img_spdif_out {
 	struct clk *clk_ref;
 	struct snd_dmaengine_dai_dma_data dma_data;
 	struct device *dev;
+	bool external_trigger;
+	bool active;
 };
 
 static int img_spdif_out_suspend(struct device *dev)
@@ -177,16 +179,23 @@ static int img_spdif_out_trigger(struct snd_pcm_substream *substream, int cmd,
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-		reg = img_spdif_out_readl(spdif, IMG_SPDIF_OUT_CTL);
-		reg |= IMG_SPDIF_OUT_CTL_SRT_MASK;
-		img_spdif_out_writel(spdif, reg, IMG_SPDIF_OUT_CTL);
+		if (!spdif->external_trigger) {
+			reg = img_spdif_out_readl(spdif, IMG_SPDIF_OUT_CTL);
+			reg |= IMG_SPDIF_OUT_CTL_SRT_MASK;
+			img_spdif_out_writel(spdif, reg, IMG_SPDIF_OUT_CTL);
+			spdif->active = true;
+		}
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		reg = img_spdif_out_readl(spdif, IMG_SPDIF_OUT_CTL);
-		reg &= ~IMG_SPDIF_OUT_CTL_SRT_MASK;
-		img_spdif_out_writel(spdif, reg, IMG_SPDIF_OUT_CTL);
+		if (!spdif->external_trigger) {
+			reg = img_spdif_out_readl(spdif, IMG_SPDIF_OUT_CTL);
+			reg &= ~IMG_SPDIF_OUT_CTL_SRT_MASK;
+			img_spdif_out_writel(spdif, reg, IMG_SPDIF_OUT_CTL);
+		}
+		spdif->active = false;
+		spdif->external_trigger = false;
 		break;
 	default:
 		ret = -EINVAL;
@@ -252,9 +261,42 @@ static int img_spdif_out_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+int img_spdif_out_start_at(struct snd_pcm_substream *substream,
+		int clock_type, const struct timespec *ts)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(cpu_dai);
+
+	if (spdif->active)
+		return -EBUSY;
+
+	spdif->external_trigger = true;
+	spdif->active = true;
+
+	return 0;
+}
+
+int img_spdif_out_start_at_abort(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+	struct img_spdif_out *spdif = snd_soc_dai_get_drvdata(cpu_dai);
+
+	if (!spdif->active || !spdif->external_trigger)
+		return -EINVAL;
+
+	spdif->active = false;
+	spdif->external_trigger = false;
+
+	return 0;
+}
+
 static const struct snd_soc_dai_ops img_spdif_out_dai_ops = {
 	.trigger = img_spdif_out_trigger,
-	.hw_params = img_spdif_out_hw_params
+	.hw_params = img_spdif_out_hw_params,
+	.start_at = img_spdif_out_start_at,
+	.start_at_abort = img_spdif_out_start_at_abort
 };
 
 static int img_spdif_out_dai_probe(struct snd_soc_dai *dai)

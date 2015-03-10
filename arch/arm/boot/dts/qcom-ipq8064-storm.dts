@@ -29,6 +29,21 @@
 		};
 	};
 
+	em35x {
+		reset {
+			pins = "gpio26";
+			output-low;
+		};
+		irq {
+			pins = "gpio52";
+			edge = "falling";
+		};
+		wake {
+			pins = "gpio67";
+			output-high;
+		};
+	};
+
 	soc {
 		pinmux@800000 {
 			pinctrl-0 = <&rgmii0_pinmux>;

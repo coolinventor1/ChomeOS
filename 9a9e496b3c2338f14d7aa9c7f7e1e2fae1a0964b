@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc02f9b9_f862b115",
+        "filename": "Documentation/devicetree/bindings/pwm/img-pwm.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T22:36:14Z",
+      "side": 0,
+      "message": "Why are you deleting this file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "9a9e496b3c2338f14d7aa9c7f7e1e2fae1a0964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0535c4_570a8c4f",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T22:36:14Z",
+      "side": 0,
+      "message": "Or this one?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "9a9e496b3c2338f14d7aa9c7f7e1e2fae1a0964b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

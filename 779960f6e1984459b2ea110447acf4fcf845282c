@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0535c4_57744cca",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T22:36:14Z",
+      "side": 1,
+      "message": "nit: spaces around \u0027*\u0027",
+      "range": {
+        "startLine": 238,
+        "startChar": 24,
+        "endLine": 238,
+        "endChar": 25
+      },
+      "revId": "779960f6e1984459b2ea110447acf4fcf845282c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc02f9b9_18b845b9",
+        "filename": "drivers/pwm/pwm-img.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-10T22:36:14Z",
+      "side": 1,
+      "message": "Unrelated change?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 12
+      },
+      "revId": "779960f6e1984459b2ea110447acf4fcf845282c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

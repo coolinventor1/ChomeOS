@@ -22,6 +22,30 @@
       "revId": "f0f91da8daf815f2d9ef40fc8da3f9e63697ff1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc97a101_3e046914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-10T00:04:31Z",
+      "side": 1,
+      "message": "Sure do.",
+      "parentUuid": "1c87cdd2_e16c260b",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "f0f91da8daf815f2d9ef40fc8da3f9e63697ff1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

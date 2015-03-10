@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6eed7a_e9447578",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-10T21:12:26Z",
+      "side": 1,
+      "message": "This comment should go.",
+      "range": {
+        "startLine": 5271,
+        "startChar": 2,
+        "endLine": 5271,
+        "endChar": 44
+      },
+      "revId": "444b363a54aeab2e533da75f58431160dc999583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c6bb16b_8a2febbe",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-10T21:12:26Z",
+      "side": 1,
+      "message": "This comment should go.",
+      "range": {
+        "startLine": 5285,
+        "startChar": 2,
+        "endLine": 5285,
+        "endChar": 44
+      },
+      "revId": "444b363a54aeab2e533da75f58431160dc999583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -6049,6 +6049,16 @@ skip_beacons:
 	if (err)
 		return err;
 
+	if (cfg80211_chandef_identical(&params.chandef,
+				       &wdev->preset_chandef)) {
+		netdev_info(dev, "Enabling DFS test mode - set AVAILABLE\n");
+		cfg80211_set_dfs_state(&rdev->wiphy,
+				       &params.chandef,
+				       NL80211_DFS_AVAILABLE);
+	} else {
+		netdev_info(dev, "Disabling DFS test mode\n");
+	}
+
 	if (!cfg80211_reg_can_beacon(&rdev->wiphy, &params.chandef,
 				     wdev->iftype))
 		return -EINVAL;

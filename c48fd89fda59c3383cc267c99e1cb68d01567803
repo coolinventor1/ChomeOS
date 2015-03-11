@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1bdf2e6_97b864dc",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3060.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-11T23:46:19Z",
+      "side": 1,
+      "message": "actually, you probably want to mention #sound-dai-cells as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "c48fd89fda59c3383cc267c99e1cb68d01567803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

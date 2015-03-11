@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6571c4_da8b451e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-11T00:41:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this has to be done synchronously.",
+      "revId": "0d76bcd2d106e93f0146eb0e2d62e5ace17023a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "c1438e7f_1eaf0d99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-11T18:50:48Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:37796",
+      "revId": "cd2c4a1164db91896a1b923cd00419f20a9582de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcef59fd_d03a5cfe",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
         "patchSetId": 4

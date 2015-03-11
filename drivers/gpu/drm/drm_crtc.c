@@ -650,6 +650,7 @@ retry:
 		if (ret)
 			goto out;
 
+		mutex_lock(&dev->mode_config.mutex);
 		list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
 			if (crtc->primary->fb == fb) {
 				/* should turn off the crtc */
@@ -661,6 +662,7 @@ retry:
 					DRM_ERROR("failed to reset crtc %p when fb was deleted\n", crtc);
 			}
 		}
+		mutex_unlock(&dev->mode_config.mutex);
 
 		/* remove from any plane */
 		list_for_each_entry(plane, &dev->mode_config.plane_list, head) {

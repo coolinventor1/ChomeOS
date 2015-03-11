@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc2ff56e_ca2fe3bd",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:52:19Z",
+      "side": 1,
+      "message": "I\u0027m okay with either way, but you could just iterate over the list with normal list_for_each_entry() without deleting the buffers at this point and then outside the loop just call INIT_LIST_HEAD(buf_list).\n\nAlso it might be a good idea to explicitly note that this function requires the qlock to be held, e.g. by using assert_spin_locked().",
+      "revId": "59db88d583a80f05135d893d0d5bd7d4fe730dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1fb8e32_fe070118",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:52:19Z",
+      "side": 1,
+      "message": "Does this mean that those two header types also need valid instance id? Commit message didn\u0027t mention anything about this.",
+      "revId": "59db88d583a80f05135d893d0d5bd7d4fe730dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1fb8e32_9e0ebd30",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:52:19Z",
+      "side": 1,
+      "message": "Do we actually need to lock here if the hardware is already stopped?",
+      "revId": "59db88d583a80f05135d893d0d5bd7d4fe730dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

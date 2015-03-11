@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13c12f4_1f2263a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-11T18:52:59Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:37796",
+      "revId": "7e707bc9d83a2a2f44e3e5adb79472f97bf6ae6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

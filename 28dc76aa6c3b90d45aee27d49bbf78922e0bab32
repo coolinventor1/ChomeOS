@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c180eec6_96248ce0",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2847,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "mmc_preapare_transfer_mrq may be better.\n\nLook like this function can only prepare mmc_request for read/write command only",
+      "range": {
+        "startLine": 2847,
+        "startChar": 5,
+        "endLine": 2847,
+        "endChar": 20
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c7fcd4d_44376091",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "It look like what we do here is use send_status command.\nCan we use mmc_send_status() instead.\nThere are a lot of similar code.",
+      "range": {
+        "startLine": 2894,
+        "startChar": 4,
+        "endLine": 2894,
+        "endChar": 17
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41d23ee8_725d5850",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "Why free here if alloc fail?\nMay be just return ENOMEM here?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01dcc6fb_902a3479",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "#define FFU_BLOCKSIZE 9\nor some thing like this",
+      "range": {
+        "startLine": 227,
+        "startChar": 18,
+        "endLine": 227,
+        "endChar": 19
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1c54e25_4e58b361",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "if 9!err)",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 14
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1c05a16_4daaf989",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "is too long",
+      "range": {
+        "startLine": 382,
+        "startChar": 28,
+        "endLine": 382,
+        "endChar": 48
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01dcc6fb_f0786042",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-11T18:10:31Z",
+      "side": 1,
+      "message": "#ifndef",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "28dc76aa6c3b90d45aee27d49bbf78922e0bab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6161021f_73b480e9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "Will remove 3.4",
+      "parentUuid": "2b4440e8_5d6bfb53",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b644c9b_2bb04504",
         "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_api_if.h",
         "patchSetId": 2
@@ -1243,6 +1261,24 @@
     },
     {
       "key": {
+        "uuid": "6161021f_3337a819",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "This is okay for Krait, we will update this comment to explain the detail",
+      "parentUuid": "a8211633_19410b2d",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8211633_f90537f6",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -1254,6 +1290,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Two things:\n1) this should be a one line (not three line) comment\n2) It\u0027s wrong - it\u0027s a warning, not an error (how many things?)\n3) it\u0027s not telling me anything the code didn\u0027t already tell me.\n\nI\u0027m picking on this since there are a lot of comments in the code that aren\u0027t helping me understand \"why\" questions any better and they are in \"three line\" format where kernel coding style wants a single line.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41febe70_123c2cf8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "a8211633_f90537f6",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1376,6 +1430,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "Is this still true?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6161021f_93279ce4",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "We will update comment to explain",
+      "parentUuid": "28f0c60e_7d5df730",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1661,6 +1733,24 @@
     },
     {
       "key": {
+        "uuid": "6161021f_93683cf4",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "will update comment",
+      "parentUuid": "48f33a1b_bedad9ee",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28f0c60e_5d9f5bf9",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
         "patchSetId": 2
@@ -1707,6 +1797,24 @@
       "writtenOn": "2015-02-21T03:39:36Z",
       "side": 1,
       "message": "typo: handling",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41febe70_5267d426",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "will update comment",
+      "parentUuid": "28f0c60e_7da2173f",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1974,6 +2082,24 @@
     },
     {
       "key": {
+        "uuid": "8166f634_145d3451",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_data_plane.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "This is a place holder for something we are implementing. But we will think about not cloning the features",
+      "parentUuid": "c8d64a82_aa9d6fd9",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650f4925_57bc8ce5",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_dynamic_interface.c",
         "patchSetId": 2
@@ -2090,6 +2216,24 @@
       "writtenOn": "2015-02-25T03:31:07Z",
       "side": 1,
       "message": "cscope is showing no callers of nss_gre_redir_register_if and unregister functions.  Where are these used?",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6161021f_b3cf38a8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "We provided this API for custmers",
+      "parentUuid": "a5e4e151_01344a02",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2444,6 +2588,24 @@
     },
     {
       "key": {
+        "uuid": "41307e12_a2b07e42",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_lag.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "Will remove local var and set 0 directly here",
+      "parentUuid": "a2021740_517354cc",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62073fcc_57a0cc7d",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.c",
         "patchSetId": 2
@@ -2455,6 +2617,24 @@
       "writtenOn": "2015-02-27T02:38:23Z",
       "side": 1,
       "message": "\"addr\" should always be a virtual CPU addr to be consistent with prior use. Consider renaming the field (for host side use. FW side can continue to call it \"addr\").",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41307e12_a23d1e43",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "62073fcc_57a0cc7d",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2547,6 +2727,24 @@
     },
     {
       "key": {
+        "uuid": "e155f239_17aff498",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_n2h.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "This will be used by nss-cryto module",
+      "parentUuid": "820273b9_7bf7bbdd",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62073fcc_d73b3c62",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
         "patchSetId": 2
@@ -2564,6 +2762,24 @@
     },
     {
       "key": {
+        "uuid": "41307e12_621316dd",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "62073fcc_d73b3c62",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f96fff_9e89d995",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
         "patchSetId": 2
@@ -2575,6 +2791,24 @@
       "writtenOn": "2015-02-27T02:38:23Z",
       "side": 1,
       "message": "add out: after line 357",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c16c6e17_36415869",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T20:00:41Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "e2f96fff_9e89d995",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

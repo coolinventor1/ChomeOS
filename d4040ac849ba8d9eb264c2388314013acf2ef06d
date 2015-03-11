@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c7fcd4d_c45450a7",
+        "filename": "arch/arm/boot/dts/rk3288-brain-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000253
+      },
+      "writtenOn": "2015-03-11T01:05:23Z",
+      "side": 1,
+      "message": "I don\u0027t see where i2c10 would originate from. Mind hitting me with the clue?",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "d4040ac849ba8d9eb264c2388314013acf2ef06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c7fcd4d_e4f7940a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2015-03-11T00:50:53Z",
+      "side": 1,
+      "message": "From the discussion in the bug:\n\nmka: In general the changes look good to me. However I am not sure if the driver should return an error if cur_state is written when the interface is powered down. To userspace this looks as if setting the throttling level has failed, but actually the setting will be applied when the interface comes up again. As long as the value is in a valid range I think it would be more consistent to report the operation as successful\n\nrmanohar: IMHO return value (NETDOWN) is still valid case. It informs the user space that given throttle state is not configured into the chip. Returning success in this case would confuse the user that he might expect the temperature reading should vary. I would expect the user application can handle this return value.\n\nmka: As there won\u0027t be any temperature reading when the interface is down there would be no confusion. In practical terms the interface is throttled 100% when it is powered down.\n\nUser space can handle this, but it then has to treat the ath10k cooling device as a special case instead of using the cooling_device as an abstract interface. I can do that for the thermal daemon, but I\u0027m not convinced this is the best solution",
+      "revId": "b0140e33db0dd555ab3af927a61d409bb0dae62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

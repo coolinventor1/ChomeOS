@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c4ad142_953fc6de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2015-03-11T07:10:26Z",
+      "side": 1,
+      "message": "Right, thanks",
+      "parentUuid": "3c59f173_23f91852",
+      "range": {
+        "startLine": 12,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "cd2c4a1164db91896a1b923cd00419f20a9582de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcef59fd_d03a5cfe",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
         "patchSetId": 4
@@ -53,6 +77,24 @@
       "writtenOn": "2015-03-10T19:11:38Z",
       "side": 1,
       "message": "Isn\u0027t this conflicting with upstream eventually?",
+      "revId": "cd2c4a1164db91896a1b923cd00419f20a9582de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4ad142_356a9aed",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2015-03-11T07:10:26Z",
+      "side": 1,
+      "message": "No, this should not conflict with any new filter because this goes to FW.",
+      "parentUuid": "5cb06509_9bd52be9",
       "revId": "cd2c4a1164db91896a1b923cd00419f20a9582de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

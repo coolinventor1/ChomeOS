@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1d4da37_2df38def",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-03-12T00:27:03Z",
+      "side": 1,
+      "message": "You need to lock around drm_modeset_lock as well otherwise you risk A/B locking issues. Also the mode_config mutex is supposed to protect all access to dev-\u003emode_config which includes anything starting from atomic_read above.",
+      "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

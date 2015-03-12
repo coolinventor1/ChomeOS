@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f046db_102224d3",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:03:01Z",
+      "side": 1,
+      "message": "why aren\u0027t these in the header file with the rest of the register-related definitions?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "32a10957fbed6a393a8464b78506383a4edcfd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1f252e5_6ff991cd",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:03:01Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "32a10957fbed6a393a8464b78506383a4edcfd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21c46a7c_9902db09",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:03:01Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 35
+      },
+      "revId": "32a10957fbed6a393a8464b78506383a4edcfd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41e6be29_b2b36001",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:03:01Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "32a10957fbed6a393a8464b78506383a4edcfd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1cf7a9d_951ce49b",
+        "filename": "sound/soc/codecs/pcm3168a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:03:01Z",
+      "side": 1,
+      "message": "nit: having both \"fmt\" and \"format\" as variable names is a bit confusing",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 37
+      },
+      "revId": "32a10957fbed6a393a8464b78506383a4edcfd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

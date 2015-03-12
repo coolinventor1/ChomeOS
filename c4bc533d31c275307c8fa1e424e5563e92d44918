@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414a3e43_588675ac",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Maybe use atomic_notifier to manage the callbacks?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_990d5f6e",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "It\u0027s conventional to do something like this when both locked/unlocked variants are necessary:\n\nint __func(void)\n{\n    /* do stuff */\n}\n\nint func(void)\n{\n    lock();\n    __func();\n    unlock();\n}",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 15
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2168ea9d_02a2b026",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "So pistachio_evt_set_event(event, NONE, NULL, NULL) is the same as pistachio_evt_disable_event(event)?  Why expose two separate interfaces for the same operation?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 2
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_7cda310d",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "The way these callbacks are used in the BuB card driver can theoretically lead to deadlock since they acquire {spdif,parallel,i2s}_out_lock while evt-\u003elock, which is the inverse of the order used in the pistachio_evt_set_event_path().",
+      "range": {
+        "startLine": 440,
+        "startChar": 3,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2168ea9d_e2405cf5",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "What are these interrupt sources?  Are these just external interrupt lines or are they some other set of signals?",
+      "range": {
+        "startLine": 458,
+        "startChar": 32,
+        "endLine": 458,
+        "endChar": 61
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414a3e43_db17bf77",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Yes, it seems like the safest thing to do.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 4
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2168ea9d_b9221f5f",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Why not platform_get_resource()?",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 2
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414a3e43_b2122089",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Why are we exported this mux?  Does anything actually consume it?",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_d6440429",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Why is this cast necessary?",
+      "range": {
+        "startLine": 774,
+        "startChar": 28,
+        "endLine": 774,
+        "endChar": 57
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414a3e43_52357487",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Do you intend to remove this bit then?",
+      "range": {
+        "startLine": 785,
+        "startChar": 49,
+        "endLine": 785,
+        "endChar": 62
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2168ea9d_1fa4cb87",
+        "filename": "sound/soc/img/pistachio-event-timer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Instead of passing around the platform_device everywhere, I think it would be better to have a function that returns some opaque event timer struct given a phandle and then pass that to these event timer functions.  Something like of_clk_get() or syscon_regmap_lookup_by_phandle().",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 59
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414a3e43_9b0d376e",
+        "filename": "sound/soc/img/pistachio-event-timer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "Some form of documentation about what each of these does and in what situations they should be called (like the doxygen style comments included in various kernel headers, e.g. clocksource.h) would be useful.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_3c8a79e8",
+        "filename": "sound/soc/img/pistachio-event-timer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:08:02Z",
+      "side": 1,
+      "message": "How do you plan on using these?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

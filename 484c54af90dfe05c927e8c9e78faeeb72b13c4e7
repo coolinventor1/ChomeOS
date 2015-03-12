@@ -16,6 +16,23 @@
       "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81cef6a1_74082828",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-03-12T00:29:31Z",
+      "side": 1,
+      "message": "And it should end after atomic_end, I suppose?",
+      "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

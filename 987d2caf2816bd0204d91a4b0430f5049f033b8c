@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f046db_f0920053",
+        "filename": "drivers/clk/pistachio/clk-pistachio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:05:17Z",
+      "side": 1,
+      "message": "nit: line up with the open paren on the previous line",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "987d2caf2816bd0204d91a4b0430f5049f033b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1d9ce70_ee0d7f6c",
+        "filename": "drivers/clk/pistachio/clk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:05:17Z",
+      "side": 1,
+      "message": "eh... I\u0027d just extend DIV_F to take a flags argument.  It\u0027s not obvious what the difference is based on the name (\"DIV_F\" vs. \"DIV_FC\")",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "987d2caf2816bd0204d91a4b0430f5049f033b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

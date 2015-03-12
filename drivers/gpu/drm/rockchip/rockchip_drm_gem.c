@@ -64,6 +64,8 @@ int rockchip_gem_mmap_buf(struct drm_gem_object *obj,
 	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
 	struct drm_device *drm = obj->dev;
 	unsigned long vm_size;
+	unsigned long vm_pgoff = vma->vm_pgoff;
+	int ret;
 
 	vma->vm_flags |= VM_IO | VM_DONTEXPAND | VM_DONTDUMP;
 	vm_size = vma->vm_end - vma->vm_start;
@@ -71,8 +73,14 @@ int rockchip_gem_mmap_buf(struct drm_gem_object *obj,
 	if (vm_size > obj->size)
 		return -EINVAL;
 
-	return dma_mmap_attrs(drm->dev, vma, rk_obj->kvaddr, rk_obj->dma_addr,
+	vma->vm_pgoff = 0; /* Clear offset cookie used to lookup GEM object */
+
+	ret = dma_mmap_attrs(drm->dev, vma, rk_obj->kvaddr, rk_obj->dma_addr,
 			     obj->size, &rk_obj->dma_attrs);
+
+	vma->vm_pgoff = vm_pgoff;
+
+	return ret;
 }
 
 /* drm driver mmap file operations */

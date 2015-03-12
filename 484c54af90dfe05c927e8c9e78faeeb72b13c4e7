@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81e3561e_2c25d3da",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-03-12T00:37:22Z",
+      "side": 1,
+      "message": "I think you mean atomic_begin. The atomic_read itself is not related to dev-\u003emode_config, and merely getting the pointer (struct drm_mode_config *config \u003d \u0026dev-\u003emode_config) does not need protection.",
+      "parentUuid": "a1d4da37_2df38def",
+      "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81cef6a1_74082828",
         "filename": "drivers/gpu/drm/drm_crtc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-12T00:29:31Z",
       "side": 1,
       "message": "And it should end after atomic_end, I suppose?",
+      "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e3561e_0c2217d3",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-03-12T00:37:22Z",
+      "side": 1,
+      "message": "I believe so. New patch coming soon",
+      "parentUuid": "81cef6a1_74082828",
       "revId": "484c54af90dfe05c927e8c9e78faeeb72b13c4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d9ce70_ae265739",
+        "filename": "drivers/pinctrl/bcm/pinctrl-cygnus-mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-03-12T00:27:09Z",
+      "side": 1,
+      "message": "What happens without this commit? Does build fail? If yes then it does not make sense to keep it separate from previous commit. Having broken tree in the middle of the patch series makes bisecting harder.",
+      "range": {
+        "startLine": 900,
+        "startChar": 2,
+        "endLine": 900,
+        "endChar": 8
+      },
+      "revId": "685168ec207659def88769246a53949091f154f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

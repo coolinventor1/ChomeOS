@@ -10,6 +10,7 @@
 
 /dts-v1/;
 #include "rk3288-veyron-chromebook.dtsi"
+#include "rk3288-veyron-lpddr.dtsi"
 
 / {
 	model = "Google Minnie";
@@ -128,15 +129,6 @@
 			regulator-name = "vcc5v_touch";
 		};
 	};
-};
-
-&dmc {
-	operating-points = <
-		/* KHz    uV */
-		200000 1050000
-		333000 1100000
-		533000 1150000
-	>;
 };
 
 &sdmmc {

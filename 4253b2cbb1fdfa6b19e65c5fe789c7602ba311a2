@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2168ea9d_28f953ce",
+        "filename": "arch/arm/boot/dts/rk3288-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-12T22:16:27Z",
+      "side": 1,
+      "message": "Nope.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 69
+      },
+      "revId": "4253b2cbb1fdfa6b19e65c5fe789c7602ba311a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414a3e43_9bf377bb",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-12T22:16:27Z",
+      "side": 1,
+      "message": "disabled",
+      "range": {
+        "startLine": 220,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "4253b2cbb1fdfa6b19e65c5fe789c7602ba311a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

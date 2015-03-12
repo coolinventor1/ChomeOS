@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "e1ec123e_a2312074",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T23:42:38Z",
+      "side": 1,
+      "message": "I changed my mind about the locking several times... but I believe the current iteration is sound. The pcm state is stored for each output in the card driver, and it is only when the state is PCM_STATE_START_AT that a trigger callback could be called at the same time as another alsa callback. The only function that uses an event timer function after establishing the pcm state is PCM_STATE_START_AT is start_at_abort, and it releases the _out_lock before calling disable_event to avoid potential deadlock",
+      "parentUuid": "c178ee71_7cda310d",
+      "range": {
+        "startLine": 440,
+        "startChar": 3,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2168ea9d_e2405cf5",
         "filename": "sound/soc/img/pistachio-event-timer.c",
         "patchSetId": 1
@@ -105,6 +129,30 @@
       "writtenOn": "2015-03-12T22:08:02Z",
       "side": 1,
       "message": "What are these interrupt sources?  Are these just external interrupt lines or are they some other set of signals?",
+      "range": {
+        "startLine": 458,
+        "startChar": 32,
+        "endLine": 458,
+        "endChar": 61
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ea0620_6346fcab",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T23:42:38Z",
+      "side": 1,
+      "message": "These are the SoC interrupts. Basically everything that is connected to the gic except the first two interrupts which are associated with internal interrupts inside the mips CM2",
+      "parentUuid": "2168ea9d_e2405cf5",
       "range": {
         "startLine": 458,
         "startChar": 32,
@@ -186,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "a173fa92_95f364bb",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T23:42:38Z",
+      "side": 1,
+      "message": "I think the atu clock will use this in a later phase that includes the clock rate changing. There were also discussions previously about the packet sniffer using this, I am not sure if this is still gong to happen. The card driver also acquires this, mainly to ensure that the event timer has been probed (and return -EPROBE_DEFER if not). I\u0027m sure there must be a better way to do that... but I\u0027m not sure what it is",
+      "parentUuid": "414a3e43_b2122089",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c178ee71_d6440429",
         "filename": "sound/soc/img/pistachio-event-timer.c",
         "patchSetId": 1
@@ -220,6 +292,30 @@
       "writtenOn": "2015-03-12T22:08:02Z",
       "side": 1,
       "message": "Do you intend to remove this bit then?",
+      "range": {
+        "startLine": 785,
+        "startChar": 49,
+        "endLine": 785,
+        "endChar": 62
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ea0620_834980bc",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T23:42:38Z",
+      "side": 1,
+      "message": "The extra layer of muxing is not useful, but it needs to be set up as a 1:1 map using this code or all 12 of the timestamp modules will just timestamp source zero",
+      "parentUuid": "414a3e43_52357487",
       "range": {
         "startLine": 785,
         "startChar": 49,

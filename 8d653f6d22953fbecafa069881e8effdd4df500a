@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61bf4233_03f62ede",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi-ops.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-12T17:38:30Z",
+      "side": 1,
+      "message": "I do not see this is being called from any where.\nwhat config are we passing here ?",
+      "revId": "8d653f6d22953fbecafa069881e8effdd4df500a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1c5bace_857d026f",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4918,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-12T17:38:30Z",
+      "side": 1,
+      "message": "which WMI command uses this struct ?",
+      "revId": "8d653f6d22953fbecafa069881e8effdd4df500a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1caaedd_2655361f",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4930,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-12T17:38:30Z",
+      "side": 1,
+      "message": "could you elaborate on the semantics of cfg array ?\nwhat is passed via this array and how does FW use these values ?",
+      "revId": "8d653f6d22953fbecafa069881e8effdd4df500a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

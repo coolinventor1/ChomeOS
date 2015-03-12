@@ -19,4 +19,8 @@
 	i2c@7000c400 {
 		clock-frequency = <400000>;
 	};
+
+	cpu_edp {
+		regulator-ma = <16000>;
+	};
 };

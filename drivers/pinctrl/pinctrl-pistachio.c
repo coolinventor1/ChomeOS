@@ -19,6 +19,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_irq.h>
+#include <linux/of_device.h>
 #include <linux/pinctrl/pinconf.h>
 #include <linux/pinctrl/pinconf-generic.h>
 #include <linux/pinctrl/pinctrl.h>
@@ -1162,7 +1163,7 @@ static const struct pinconf_ops pistachio_pinconf_ops = {
 	.is_generic = true,
 };
 
-static struct pinctrl_desc pistachio_pinctrl_desc = {
+static const struct pinctrl_desc pistachio_pinctrl_desc = {
 	.name = "pistachio-pinctrl",
 	.pctlops = &pistachio_pinctrl_ops,
 	.pmxops = &pistachio_pinmux_ops,
@@ -1438,43 +1439,55 @@ static void pistachio_gpio_unregister(struct pistachio_pinctrl *pctl)
 	}
 }
 
-static struct of_device_id pistachio_pinctrl_of_match[] = {
-	{ .compatible = "img,pistachio-pinctrl", },
+static const struct pistachio_pinctrl pistachio_pctl = {
+	.pins = pistachio_pins,
+	.npins = ARRAY_SIZE(pistachio_pins),
+	.functions = pistachio_functions,
+	.nfunctions = ARRAY_SIZE(pistachio_functions),
+	.groups = pistachio_groups,
+	.ngroups = ARRAY_SIZE(pistachio_groups),
+	.gpio_banks = pistachio_gpio_banks,
+	.nbanks = ARRAY_SIZE(pistachio_gpio_banks),
+};
+
+static const struct of_device_id pistachio_pinctrl_of_match[] = {
+	{ .compatible = "img,pistachio-pinctrl", .data = &pistachio_pctl },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, pistachio_pinctrl_of_match);
 
 static int pistachio_pinctrl_probe(struct platform_device *pdev)
 {
+	const struct of_device_id *match;
 	struct pistachio_pinctrl *pctl;
+	struct pinctrl_desc *desc;
 	struct resource *res;
 	int ret;
+
+	match = of_match_device(pistachio_pinctrl_of_match, &pdev->dev);
+	if (!match)
+		return -EINVAL;
 
 	pctl = devm_kzalloc(&pdev->dev, sizeof(*pctl), GFP_KERNEL);
 	if (!pctl)
 		return -ENOMEM;
+	memcpy(pctl, match->data, sizeof(*pctl));
 	pctl->dev = &pdev->dev;
 	dev_set_drvdata(&pdev->dev, pctl);
+
+	desc = devm_kzalloc(&pdev->dev, sizeof(*desc), GFP_KERNEL);
+	if (!desc)
+		return -ENOMEM;
+	memcpy(desc, &pistachio_pinctrl_desc, sizeof(*desc));
+	desc->pins = pctl->pins;
+	desc->npins = pctl->npins;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	pctl->base = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(pctl->base))
 		return PTR_ERR(pctl->base);
 
-	pctl->pins = pistachio_pins;
-	pctl->npins = ARRAY_SIZE(pistachio_pins);
-	pctl->functions = pistachio_functions;
-	pctl->nfunctions = ARRAY_SIZE(pistachio_functions);
-	pctl->groups = pistachio_groups;
-	pctl->ngroups = ARRAY_SIZE(pistachio_groups);
-	pctl->gpio_banks = pistachio_gpio_banks;
-	pctl->nbanks = ARRAY_SIZE(pistachio_gpio_banks);
-
-	pistachio_pinctrl_desc.pins = pctl->pins;
-	pistachio_pinctrl_desc.npins = pctl->npins;
-
-	pctl->pctldev = pinctrl_register(&pistachio_pinctrl_desc, &pdev->dev,
-					 pctl);
+	pctl->pctldev = pinctrl_register(desc, &pdev->dev, pctl);
 	if (!pctl->pctldev) {
 		dev_err(&pdev->dev, "Failed to register pinctrl device\n");
 		return -EINVAL;

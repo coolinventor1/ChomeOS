@@ -131,7 +131,28 @@ struct pistachio_pinctrl {
 #define PISTACHIO_PIN_POR_DISABLE	97
 #define PISTACHIO_PIN_RESETN		98
 
-#define MFIO_PIN_DESC(p)	PINCTRL_PIN(PISTACHIO_PIN_MFIO(p), "mfio" #p)
+#define MFIO_PIN_DESC(p) PINCTRL_PIN(PISTACHIO_PIN_MFIO(p), "mfio" #p)
+#define MFIO_RPU_PIN_DESC(p) PINCTRL_PIN(PISTACHIO_PIN_MFIO(p), "mfio_rpu" #p)
+
+static const struct pinctrl_pin_desc pistachio_rpu_pins[] = {
+	MFIO_RPU_PIN_DESC(0),
+	MFIO_RPU_PIN_DESC(1),
+	MFIO_RPU_PIN_DESC(2),
+	MFIO_RPU_PIN_DESC(3),
+	MFIO_RPU_PIN_DESC(4),
+	MFIO_RPU_PIN_DESC(5),
+	MFIO_RPU_PIN_DESC(6),
+	MFIO_RPU_PIN_DESC(7),
+	MFIO_RPU_PIN_DESC(8),
+	MFIO_RPU_PIN_DESC(9),
+	MFIO_RPU_PIN_DESC(10),
+	MFIO_RPU_PIN_DESC(11),
+	MFIO_RPU_PIN_DESC(12),
+	MFIO_RPU_PIN_DESC(13),
+	MFIO_RPU_PIN_DESC(14),
+	MFIO_RPU_PIN_DESC(15),
+	MFIO_RPU_PIN_DESC(16),
+};
 
 static const struct pinctrl_pin_desc pistachio_pins[] = {
 	MFIO_PIN_DESC(0),
@@ -496,6 +517,32 @@ static const char * const pistachio_audio_pll_lock_groups[] = {
 	"mfio89",
 };
 
+static const char * const pistachio_rpu_wlan_spi_groups[] = {
+	"mfio_rpu_0", "mfio_rpu_1", "mfio_rpu_2", "mfio_rpu_3",
+};
+
+static const char * const pistachio_rpu_rf_fwrite_groups[] = {
+	"mfio_rpu_4", "mfio_rpu_5", "mfio_rpu_6", "mfio_rpu_7",
+	"mfio_rpu_8", "mfio_rpu_9", "mfio_rpu_10", "mfio_rpu_11",
+};
+
+static const char * const pistachio_rpu_btm_groups[] = {
+	"mfio_rpu_4", "mfio_rpu_5", "mfio_rpu_6", "mfio_rpu_7",
+	"mfio_rpu_8", "mfio_rpu_9",
+};
+
+static const char * const pistachio_rpu_ltc_spi_groups[] = {
+	"mfio_rpu_13", "mfio_rpu_14", "mfio_rpu_15", "mfio_rpu_16",
+};
+
+static const char * const pistachio_rpu_bt_groups[] = {
+	"mfio_rpu_12", "mfio_rpu_13", "mfio_rpu_16",
+};
+
+static const char * const pistachio_rpu_coex_groups[] = {
+	"mfio_rpu_13", "mfio_rpu_14", "mfio_rpu_15",
+};
+
 #define FUNCTION(_name)							\
 	{								\
 		.name = #_name,						\
@@ -514,6 +561,15 @@ static const char * const pistachio_audio_pll_lock_groups[] = {
 		.scenario_shift = _shift,				\
 		.scenario_mask = _mask,					\
 	}
+
+enum pistachio_rpu_mux_option {
+	PISTACHIO_FUNCTION_WLAN_SPI,
+	PISTACHIO_FUNCTION_RF_FWRITE,
+	PISTACHIO_FUNCTION_BTM,
+	PISTACHIO_FUNCTION_BT,
+	PISTACHIO_FUNCTION_LTC_SPI,
+	PISTACHIO_FUNCTION_COEX,
+};
 
 enum pistachio_mux_option {
 	PISTACHIO_FUNCTION_NONE = -1,
@@ -575,6 +631,15 @@ enum pistachio_mux_option {
 	PISTACHIO_FUNCTION_DEBUG_AGC_DONE_1,
 	PISTACHIO_FUNCTION_DEBUG_ED_CCA_IND,
 	PISTACHIO_FUNCTION_DEBUG_S2L_DONE,
+};
+
+static const struct pistachio_function pistachio_rpu_functions[] = {
+	FUNCTION(rpu_wlan_spi),
+	FUNCTION(rpu_rf_fwrite),
+	FUNCTION(rpu_btm),
+	FUNCTION(rpu_bt),
+	FUNCTION(rpu_ltc_spi),
+	FUNCTION(rpu_coex),
 };
 
 static const struct pistachio_function pistachio_functions[] = {
@@ -679,6 +744,36 @@ static const struct pistachio_function pistachio_functions[] = {
 		.mux_shift = _shift,					\
 		.mux_mask = _mask,					\
 	}
+
+static const struct pistachio_pin_group pistachio_rpu_groups[] = {
+	MFIO_PIN_GROUP(0, WLAN_SPI),
+	MFIO_PIN_GROUP(1, WLAN_SPI),
+	MFIO_PIN_GROUP(2, WLAN_SPI),
+	MFIO_PIN_GROUP(3, WLAN_SPI),
+	MFIO_MUX_PIN_GROUP(4, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 0, 0x1),
+	MFIO_MUX_PIN_GROUP(5, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 1, 0x1),
+	MFIO_MUX_PIN_GROUP(6, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 2, 0x1),
+	MFIO_MUX_PIN_GROUP(7, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 3, 0x1),
+	MFIO_MUX_PIN_GROUP(8, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 4, 0x1),
+	MFIO_MUX_PIN_GROUP(9, RF_FWRITE, BTM, NONE,
+			   PADS_FUNCTION_SELECT0, 5, 0x1),
+	MFIO_PIN_GROUP(10, RF_FWRITE),
+	MFIO_PIN_GROUP(11, RF_FWRITE),
+	MFIO_PIN_GROUP(12, BT),
+	MFIO_MUX_PIN_GROUP(13, BT, COEX, LTC_SPI,
+			   PADS_FUNCTION_SELECT0, 6, 0x3),
+	MFIO_MUX_PIN_GROUP(14, LTC_SPI, COEX, NONE,
+			   PADS_FUNCTION_SELECT0, 8, 0x1),
+	MFIO_MUX_PIN_GROUP(15, LTC_SPI, COEX, NONE,
+			   PADS_FUNCTION_SELECT0, 9, 0x1),
+	MFIO_MUX_PIN_GROUP(16, LTC_SPI, BT, NONE,
+			   PADS_FUNCTION_SELECT0, 10, 0x1),
+};
 
 static const struct pistachio_pin_group pistachio_groups[] = {
 	MFIO_PIN_GROUP(0, SPIM1),
@@ -1363,6 +1458,11 @@ static struct pistachio_gpio_bank pistachio_gpio_banks[] = {
 	GPIO_BANK(5, PISTACHIO_PIN_MFIO(80), 10),
 };
 
+static struct pistachio_gpio_bank pistachio_rpu_gpio_banks[] = {
+	GPIO_BANK(0, PISTACHIO_PIN_MFIO(0), 16),
+	GPIO_BANK(1, PISTACHIO_PIN_MFIO(16), 1),
+};
+
 static int pistachio_gpio_register(struct pistachio_pinctrl *pctl)
 {
 	struct device_node *child, *node = pctl->dev->of_node;
@@ -1439,6 +1539,17 @@ static void pistachio_gpio_unregister(struct pistachio_pinctrl *pctl)
 	}
 }
 
+static const struct pistachio_pinctrl pistachio_rpu_pctl = {
+	.pins = pistachio_rpu_pins,
+	.npins = ARRAY_SIZE(pistachio_rpu_pins),
+	.functions = pistachio_rpu_functions,
+	.nfunctions = ARRAY_SIZE(pistachio_rpu_functions),
+	.groups = pistachio_rpu_groups,
+	.ngroups = ARRAY_SIZE(pistachio_rpu_groups),
+	.gpio_banks = pistachio_rpu_gpio_banks,
+	.nbanks = ARRAY_SIZE(pistachio_rpu_gpio_banks),
+};
+
 static const struct pistachio_pinctrl pistachio_pctl = {
 	.pins = pistachio_pins,
 	.npins = ARRAY_SIZE(pistachio_pins),
@@ -1451,7 +1562,13 @@ static const struct pistachio_pinctrl pistachio_pctl = {
 };
 
 static const struct of_device_id pistachio_pinctrl_of_match[] = {
-	{ .compatible = "img,pistachio-pinctrl", .data = &pistachio_pctl },
+	{
+		.compatible = "img,pistachio-pinctrl",
+		.data = &pistachio_pctl
+	},
+	{
+		.compatible = "img,pistachio-rpu-pinctrl",
+		.data = &pistachio_rpu_pctl },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, pistachio_pinctrl_of_match);

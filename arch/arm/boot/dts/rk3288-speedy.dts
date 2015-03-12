@@ -73,15 +73,8 @@
 		    <&gpio7 15 GPIO_ACTIVE_HIGH>;
 };
 
-&dmc {
-	rockchip,odt-disable-freq = <666000000>;
-	operating-points = <
-		/* KHz    uV */
-		200000 1050000
-		333000 1100000
-		533000 1150000
-	>;
-};
+/* Temporarly disabled, see Icda1da9d1c8b67050b40e50d6450162390b9ca14 */
+/* #include "rk3288-veyron-lpddr.dtsi" */
 
 &sdmmc {
 	pinctrl-names = "default";

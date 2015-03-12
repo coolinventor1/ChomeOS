@@ -50,18 +50,11 @@
 	};
 };
 
+#include "rk3288-veyron-lpddr.dtsi"
+
 &backlight {
 	enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
 	default-brightness-level = <128>;
-};
-
-&dmc {
-	operating-points = <
-		/* KHz    uV */
-		200000 1050000
-		333000 1100000
-		533000 1150000
-	>;
 };
 
 &gpio_keys {

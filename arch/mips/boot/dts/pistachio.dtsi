@@ -795,6 +795,76 @@
 		clock-names = "sys", "hash";
 	};
 
+	pinctrl_rpu: pinctrl@1814ba00 {
+		compatible = "img,pistachio-rpu-pinctrl";
+		reg = <0x1814ba00 0x400>;
+
+		gpio6: gpio6 {
+			interrupts = <GIC_SHARED 77 IRQ_TYPE_LEVEL_HIGH>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		gpio7: gpio7 {
+			interrupts = <GIC_SHARED 78 IRQ_TYPE_LEVEL_HIGH>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		wlan_pins: wlan-pins {
+			wlan {
+				pins = "mfio_rpu0", "mfio_rpu1", "mfio_rpu2",
+				       "mfio_rpu3", "mfio_rpu4", "mfio_rpu5",
+				       "mfio_rpu6", "mfio_rpu7", "mfio_rpu8",
+				       "mfio_rpu9", "mfio_rpu10", "mfio11";
+				function = "rpu_wlan";
+			};
+		};
+
+		bt_enable_pin: bt-enable-pins {
+			bt_enable {
+				pins = "mfio_rpu12";
+				function = "rpu_bt";
+			};
+		};
+
+		bt_pins: bt-pins {
+			bt {
+				pins = "mfio_rpu13", "mfio_rpu14", "mfio_rpu15";
+				function = "rpu_bt";
+			};
+		};
+
+		bt_rxsync_pin: bt-rxsync-pin {
+			bt_rxsync {
+				pins = "mfio_rpu13";
+				function = "rpu_bt_rxsync";
+			};
+		};
+
+		bt_rxsync_alt0_pin: bt-rxsync-alt0-pin {
+			bt_rxsync {
+				pins = "mfio_rpu16";
+				function = "rpu_bt_rxsync";
+			};
+		};
+
+		bt_coex_pins: bt-coex-pins {
+			bt_coex {
+				pins = "mfio_rpu13", "mfio_rpu14", "mfio_rpu15";
+				function = "rpu_bt_coex";
+			};
+		};
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;

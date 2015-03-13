@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86052c00_3c469131",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-13T16:49:37Z",
+      "side": 1,
+      "message": "Maybe move these into a separate struct?  So you\u0027d have something like:\n\nstruct pistachio_pinctrl_bank_data {\n    const struct pinctrl_pin_desc *pins;\n    ...\n};\n\nstruct pistachio_pinctrl {\n    struct device *dev;\n    void __iomeme *base;\n    struct pinctrl_dev *pctldev;\n    struct pistachio_pinctrl_bank_data *data;\n};\n\nand then your of_match table looks like this:\n\nstatic const struct of_device_id pistachio_pinctrl_of_match[] \u003d {\n    {\n        .compatible \u003d \"img,pistachio-pinctrl\",\n        .data \u003d \u0026pistachio_pinctrl_data,\n    },\n    {\n        .compatible \u003d \"img,pistachio-rpu-pinctrl\",\n        .data \u003d \u0026pistachio_rpu_pinctrl_data,\n    },\n    { }\n};",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "be60803990aed81951ca1b2d4ec4eda92bea5c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

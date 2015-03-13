@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "66191872_599cc343",
+        "filename": "drivers/mmc/host/sdhci-iproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-13T22:37:37Z",
+      "side": 1,
+      "message": "Ah, OK, looks like it is checking a flag in a local per-printk static \"struct _ddebug\" (rather than, say, iterating through a centralized list of enabled prints).",
+      "parentUuid": "2639e0d0_d19424c1",
+      "revId": "f1acd96a87c2bfb5176fd994be0136df2d5d1a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012da676_228d0200",
         "filename": "drivers/mmc/host/sdhci-iproc.c",
         "patchSetId": 1

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e156d2ec_183149ef",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-13T10:21:50Z",
+      "side": 1,
+      "message": "Please keep it at the original line, I try to keep the same order as in the struct definition.",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0154c6e2_f3766a57",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-13T10:21:50Z",
+      "side": 1,
+      "message": "Nit: please use finfo-\u003ewidth/height. Also, could we move this to ctx-\u003eenc_params and only calculate on resolution change? This would have to be filled in go2001_enc_s_fmt_out(), maybe even in a helper called from there.",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21362ac8_49d4e168",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-13T10:21:50Z",
+      "side": 1,
+      "message": "Let\u0027s instead:\n\nif (ctx-\u003eenc_params.request_keyframe) {\n    param-\u003eframe_type \u003d GO2001_EMPTY_BUF_ENC_FRAME_KEYFRAME;\n    ctx-\u003eenc_params.frames_since_intra \u003d 0;\n    ctx-\u003eenc_params.request_keyframe \u003d false;\n} else {\n    param-\u003eframe_type \u003d GO2001_EMPTY_BUF_ENC_FRAME_PRED;\n}",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e156d2ec_78289581",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-13T10:21:50Z",
+      "side": 1,
+      "message": "This could again be something in enc_params hopefully. Maybe call it bool some_foobar_mode.",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e156d2ec_d8cfc158",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-13T10:21:50Z",
+      "side": 1,
+      "message": "Do we need to set param-\u003elayer_id ?",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

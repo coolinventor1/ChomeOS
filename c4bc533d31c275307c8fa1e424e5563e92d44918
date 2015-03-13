@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "c178ee71_c56604dc",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-13T01:27:48Z",
+      "side": 1,
+      "message": "OK, this is deserving a comment in the card driver because it will certainly cause lockdep to yell loudly.",
+      "parentUuid": "e1ec123e_a2312074",
+      "range": {
+        "startLine": 440,
+        "startChar": 3,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2168ea9d_e2405cf5",
         "filename": "sound/soc/img/pistachio-event-timer.c",
         "patchSetId": 1
@@ -246,6 +270,30 @@
       "side": 1,
       "message": "I think the atu clock will use this in a later phase that includes the clock rate changing. There were also discussions previously about the packet sniffer using this, I am not sure if this is still gong to happen. The card driver also acquires this, mainly to ensure that the event timer has been probed (and return -EPROBE_DEFER if not). I\u0027m sure there must be a better way to do that... but I\u0027m not sure what it is",
       "parentUuid": "414a3e43_b2122089",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "c4bc533d31c275307c8fa1e424e5563e92d44918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_6560d0bb",
+        "filename": "sound/soc/img/pistachio-event-timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-13T01:27:48Z",
+      "side": 1,
+      "message": "If you take the approach I described in the header file (i.e. exporting an of_get function to retrieve the event timer from a phandle), you should be able to handle the -EPROBE_DEFER case nicely.",
+      "parentUuid": "a173fa92_95f364bb",
       "range": {
         "startLine": 729,
         "startChar": 0,

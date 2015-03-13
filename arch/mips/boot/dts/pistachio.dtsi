@@ -795,6 +795,67 @@
 		clock-names = "sys", "hash";
 	};
 
+	pinctrl_rpu: pinctrl@1814ba00 {
+		compatible = "img,pistachio-rpu-pinctrl";
+		reg = <0x1814ba00 0x400>;
+
+		gpio6: gpio6 {
+			interrupts = <GIC_SHARED 77 IRQ_TYPE_LEVEL_HIGH>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		gpio7: gpio7 {
+			interrupts = <GIC_SHARED 78 IRQ_TYPE_LEVEL_HIGH>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		wlan_pins: wlan-pins {
+			wlan {
+				pins = "mfio0", "mfio1", "mfio2", "mfio3";
+				function = "wlan_spi";
+			};
+		};
+
+		ltc_pins: ltc-pins {
+			ltc {
+				pins = "mfio13", "mfio14", "mfio15", "mfio16";
+				function = "ltc_spi";
+			};
+		};
+
+		rf_pins: rf-pins {
+			rf {
+				pins = "mfio4", "mfio5", "mfio6", "mfio7",
+				       "mfio8", "mfio9", "mfio10", "mfio11";
+				function = "rf_fwrite";
+			};
+		};
+
+		bt_pins: bt-pins {
+			bt {
+				pins = "mfio12", "mfio13";
+				function = "bt";
+			};
+		};
+
+		bt_alt_pins: bt-alt-pins {
+			bt {
+				pins = "mfio12", "mfio16";
+				function = "bt";
+			};
+		};
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;

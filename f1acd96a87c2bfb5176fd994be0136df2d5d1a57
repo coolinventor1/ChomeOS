@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2639e0d0_f11608d0",
+        "filename": "drivers/mmc/host/sdhci-iproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-13T22:27:54Z",
+      "side": 1,
+      "message": "This is coming form upstream so at this time if there are issues we should prepare patch and loop it through Ulf.",
+      "parentUuid": "c178ee71_079ab940",
+      "revId": "f1acd96a87c2bfb5176fd994be0136df2d5d1a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012da676_62a8da8a",
         "filename": "drivers/mmc/host/sdhci-iproc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-13T20:38:41Z",
       "side": 1,
       "message": "Do we know how much overhead this adds to each register access when CONFIG_DYNAMIC_DEBUG is enabled?",
+      "revId": "f1acd96a87c2bfb5176fd994be0136df2d5d1a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2639e0d0_d19424c1",
+        "filename": "drivers/mmc/host/sdhci-iproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-13T22:27:54Z",
+      "side": 1,
+      "message": "If I am reading it correctly it is logical and and conditional test that is guarded by \"unlikely\" so not high.",
+      "parentUuid": "012da676_62a8da8a",
       "revId": "f1acd96a87c2bfb5176fd994be0136df2d5d1a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

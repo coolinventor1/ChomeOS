@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c178ee71_c2eeefbb",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T21:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e156d2ec_183149ef",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0154c6e2_f3766a57",
         "filename": "drivers/media/pci/go2001/go2001_hw.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-13T10:21:50Z",
       "side": 1,
       "message": "Nit: please use finfo-\u003ewidth/height. Also, could we move this to ctx-\u003eenc_params and only calculate on resolution change? This would have to be filled in go2001_enc_s_fmt_out(), maybe even in a helper called from there.",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "012da676_bd459375",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T21:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0154c6e2_f3766a57",
       "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c178ee71_07f9d9ff",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T21:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21362ac8_49d4e168",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e156d2ec_78289581",
         "filename": "drivers/media/pci/go2001/go2001_hw.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c178ee71_a2c1f32b",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T21:17:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e156d2ec_78289581",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e156d2ec_d8cfc158",
         "filename": "drivers/media/pci/go2001/go2001_hw.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-03-13T10:21:50Z",
       "side": 1,
       "message": "Do we need to set param-\u003elayer_id ?",
+      "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_a222d3d0",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T21:17:14Z",
+      "side": 1,
+      "message": "No need since we\u0027re not doing layer specific rate control right now. If we need to go there, lets do so in separate CL as we need additional code also for the rate control setup.",
+      "parentUuid": "e156d2ec_d8cfc158",
       "revId": "6681b8cd21faf1682285b8be1897380ab1d29465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

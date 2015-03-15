@@ -146,6 +146,12 @@
 	disable-wp;
 };
 
+&tsadc {
+	prochot-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&prochot_protection>;
+};
+
 &vcc_5v {
 	enable-active-high;
 	gpio = <&gpio7 21 GPIO_ACTIVE_HIGH>;
@@ -204,6 +210,12 @@
 	hdmi {
 		vcc50_hdmi_en: vcc50-hdmi-en {
 			rockchip,pins = <5 19 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	tsadc {
+		prochot_protection: prochot-protection {
+			rockchip,pins = <2 8 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

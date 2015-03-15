@@ -22,6 +22,7 @@
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 #include <linux/thermal.h>
+#include <linux/gpio/consumer.h>
 
 /**
  * If the temperature over a period of time High,
@@ -50,9 +51,11 @@ enum tshut_polarity {
 enum sensor_id {
 	SENSOR_CPU = 1,
 	SENSOR_GPU,
+	SENSOR_GPIO,
 };
 
 struct rockchip_tsadc_chip {
+	int gpio;
 	long hw_shut_temp;
 	enum tshut_mode tshut_mode;
 	enum tshut_polarity tshut_polarity;
@@ -75,7 +78,7 @@ struct rockchip_thermal_sensor {
 	enum sensor_id id;
 };
 
-#define NUM_SENSORS	2 /* Ignore unused sensor 0 */
+#define NUM_SENSORS	3 /* Ignore unused sensor 0 */
 
 struct rockchip_thermal_data {
 	const struct rockchip_tsadc_chip *chip;
@@ -89,6 +92,7 @@ struct rockchip_thermal_data {
 
 	void __iomem *regs;
 
+	int gpio;
 	long hw_shut_temp;
 	enum tshut_mode tshut_mode;
 	enum tshut_polarity tshut_polarity;
@@ -338,6 +342,7 @@ static const struct rockchip_tsadc_chip rk3288_tsadc_data = {
 	.tshut_mode = TSHUT_MODE_GPIO, /* default TSHUT via GPIO give PMIC */
 	.tshut_polarity = TSHUT_LOW_ACTIVE, /* default TSHUT LOW ACTIVE */
 	.hw_shut_temp = 125000,
+	.gpio = 0,
 
 	.initialize = rk_tsadcv2_initialize,
 	.irq_ack = rk_tsadcv2_irq_ack,
@@ -381,6 +386,17 @@ static irqreturn_t rockchip_thermal_alarm_irq_thread(int irq, void *dev)
 	return IRQ_HANDLED;
 }
 
+static irqreturn_t rockchip_prochot_irq_thread(int irq, void *dev)
+{
+	struct rockchip_thermal_data *thermal = dev;
+
+	if (!thermal->gpio)
+		thermal->gpio = 1;
+	dev_dbg(&thermal->pdev->dev, "prochot protection....\n");
+
+	return IRQ_HANDLED;
+}
+
 static int rockchip_thermal_set_trips(void *_sensor, long low, long high)
 {
 	struct rockchip_thermal_sensor *sensor = _sensor;
@@ -400,9 +416,16 @@ static int rockchip_thermal_get_temp(void *_sensor, long *out_temp)
 	struct rockchip_thermal_sensor *sensor = _sensor;
 	struct rockchip_thermal_data *thermal = sensor->thermal;
 	const struct rockchip_tsadc_chip *tsadc = sensor->thermal->chip;
+
 	int retval;
 
 	retval = tsadc->get_temp(sensor->id, thermal->regs, out_temp);
+
+	if ((thermal->gpio) && (sensor->id == SENSOR_GPIO))
+		*out_temp = 1;
+	if ((!thermal->gpio) && (sensor->id == SENSOR_GPIO))
+		*out_temp = 0;
+
 	dev_dbg(&thermal->pdev->dev, "sensor %d - temp: %ld, retval: %d\n",
 		sensor->id, *out_temp, retval);
 
@@ -508,6 +531,7 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 	struct device_node *np = pdev->dev.of_node;
 	struct rockchip_thermal_data *thermal;
 	const struct of_device_id *match;
+	struct gpio_desc *gpio;
 	struct resource *res;
 	int irq;
 	int i;
@@ -583,6 +607,8 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 		goto err_disable_pclk;
 	}
 
+	thermal->gpio = thermal->chip->gpio;
+
 	thermal->chip->initialize(thermal->regs, thermal->tshut_polarity);
 
 	error = rockchip_thermal_register_sensor(pdev, thermal,
@@ -603,6 +629,15 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 		goto err_unregister_cpu_sensor;
 	}
 
+	error = rockchip_thermal_register_sensor(pdev, thermal,
+						 &thermal->sensors[2],
+						 SENSOR_GPIO);
+	if (error) {
+		dev_err(&pdev->dev,
+			"failed to register GPIO thermal sensor: %d\n", error);
+		goto err_unregister_gpu_sensor;
+	}
+
 	error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
 					  &rockchip_thermal_alarm_irq_thread,
 					  IRQF_ONESHOT,
@@ -610,7 +645,7 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 	if (error) {
 		dev_err(&pdev->dev,
 			"failed to request tsadc irq: %d\n", error);
-		goto err_unregister_gpu_sensor;
+		goto err_unregister_gpio_sensor;
 	}
 
 	thermal->chip->control(thermal->regs, true);
@@ -620,8 +655,27 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, thermal);
 
+	gpio = devm_gpiod_get(&pdev->dev, "prochot");
+	if (IS_ERR(gpio)) {
+			dev_warn(&pdev->dev, "there is no prochot gpio\n");
+			return 0;
+	}
+	irq = gpiod_to_irq(gpio);
+
+	error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+					  &rockchip_prochot_irq_thread,
+					  IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+					  "prochot", thermal);
+	if (error) {
+		dev_err(&pdev->dev,
+			"failed to request prochot irq: %d\n", error);
+		goto err_unregister_gpio_sensor;
+	}
+
 	return 0;
 
+err_unregister_gpio_sensor:
+	thermal_zone_of_sensor_unregister(&pdev->dev, thermal->sensors[2].tzd);
 err_unregister_gpu_sensor:
 	thermal_zone_of_sensor_unregister(&pdev->dev, thermal->sensors[1].tzd);
 err_unregister_cpu_sensor:

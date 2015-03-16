@@ -22,6 +22,30 @@
       "revId": "8135837d70d51a8521b96437ce895473b1234fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "861e0c58_f7971ac3",
+        "filename": "arch/mips/pistachio/init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114436
+      },
+      "writtenOn": "2015-03-16T15:21:48Z",
+      "side": 1,
+      "message": "On second thought it\u0027s best to keep it for other boot loaders (JTAG load script or other secondary bootloaders).",
+      "parentUuid": "a61f9053_f8694d6b",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "8135837d70d51a8521b96437ce895473b1234fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

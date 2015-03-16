@@ -22,6 +22,30 @@
       "revId": "2f630e4786331b6fc520c2e87cda68b9caac2afb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46309412_622f96b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-03-16T15:38:36Z",
+      "side": 1,
+      "message": "Yes we can",
+      "parentUuid": "66191872_32a35925",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "2f630e4786331b6fc520c2e87cda68b9caac2afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

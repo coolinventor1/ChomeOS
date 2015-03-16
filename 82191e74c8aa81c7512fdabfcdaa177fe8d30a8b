@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c62484a6_f60cc0f0",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1126416
+      },
+      "writtenOn": "2015-03-16T01:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c178ee71_8dffc7a8",
+      "range": {
+        "startLine": 175,
+        "startChar": 38,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "82191e74c8aa81c7512fdabfcdaa177fe8d30a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2639e0d0_57c264d6",
         "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-13T23:46:57Z",
       "side": 1,
       "message": "phy-supply?\n\n...but you need to take:\n\n 2e12f53 net: stmmac: dwmac-rk: Use standard devicetree property for phy regulator\n 4cc8bfb net: stmmac: dwmac-rk: Don\u0027t set the regulator voltage for phy from the driver\n\nYou need this just in case we ever need to handle deferrals, right?",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "82191e74c8aa81c7512fdabfcdaa177fe8d30a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a61f9053_95fc643b",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1126416
+      },
+      "writtenOn": "2015-03-16T01:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2639e0d0_57c264d6",
       "range": {
         "startLine": 189,
         "startChar": 1,

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "067dbcec_c8aa0f7d",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-03-17T23:56:52Z",
+      "side": 1,
+      "message": "Thanks for explaining.\n\nCould we move this if-else block up into brcmf_setup_wiphybands()? That would place the memory management closer to the allocation, and make the strategy easier to follow.\n\nSince there are no failures possible after the call to brcmf_construct_chaninfo(), this logic should fit readily into brcmf_setup_wiphybands(). (Saving the bands can be done before the call to brcmf_construct_chaninfo(), and restore/free can be done immediately after.)\n\nYou might even consider having brcmf_construct_chaninfo() return the ieee80211_supported_bands via output parameters. That could eliminate the need for restore logic.",
+      "parentUuid": "e6a6e8c2_a9db1118",
+      "revId": "0a3ce42e552d8eba8ff7f3465f0dfd9a4d47d547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bd98c9_1f8fe6a9",
         "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
         "patchSetId": 1

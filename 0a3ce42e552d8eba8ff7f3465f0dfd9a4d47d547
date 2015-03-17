@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6a6e8c2_a9db1118",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-17T23:09:01Z",
+      "side": 1,
+      "message": "It\u0027s allocated inside brcmf_construct_chaninfo(), which is called from brcmf_setup_wiphybands().",
+      "parentUuid": "e6a6e8c2_7e12bdde",
+      "revId": "0a3ce42e552d8eba8ff7f3465f0dfd9a4d47d547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bd98c9_1f8fe6a9",
         "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-17T22:54:08Z",
       "side": 1,
       "message": "If neither brcmf_setup_wiphybands() or brcmf_update_{ht,vht}_cap() allocate new ieee80211_supported_band structures, won\u0027t this cause a use-after-free?",
+      "revId": "0a3ce42e552d8eba8ff7f3465f0dfd9a4d47d547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6887037_10a7ea0b",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5836,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-17T23:09:01Z",
+      "side": 1,
+      "message": "I guess the above reply can answer this question too. If brcmf_setup_wiphybands() return success(0), it means new ieee80211_supported_band structures have been assigned and so old ones need be freed.",
+      "parentUuid": "66bd98c9_1f8fe6a9",
       "revId": "0a3ce42e552d8eba8ff7f3465f0dfd9a4d47d547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

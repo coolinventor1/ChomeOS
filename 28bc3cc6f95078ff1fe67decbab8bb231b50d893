@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86144c89_d91d9feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-03-17T00:00:39Z",
+      "side": 1,
+      "message": "This is supposed to be yourself, not me as reviewer. See Documentation/SubmittingPatches, section 12 for information on what it means.",
+      "revId": "28bc3cc6f95078ff1fe67decbab8bb231b50d893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

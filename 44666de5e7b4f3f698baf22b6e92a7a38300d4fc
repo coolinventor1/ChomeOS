@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26b800d4_39512feb",
+        "filename": "Documentation/devicetree/bindings/video/backlight/pwm-backlight.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-03-17T11:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c31059_f8a7adb1",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "44666de5e7b4f3f698baf22b6e92a7a38300d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6c31059_18946943",
         "filename": "drivers/video/backlight/pwm_bl.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-17T10:47:47Z",
       "side": 1,
       "message": "pb-\u003epwm_delay is already initialized to 0, so just:\n\nof_property_read_u32(pdev-\u003edev.of_node, \"pwm-delay-us\", \u0026pb-\u003epwm_delay);",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 20
+      },
+      "revId": "44666de5e7b4f3f698baf22b6e92a7a38300d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26b800d4_5946e331",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-03-17T11:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c31059_18946943",
       "range": {
         "startLine": 276,
         "startChar": 0,

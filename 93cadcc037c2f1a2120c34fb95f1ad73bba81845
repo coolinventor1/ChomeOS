@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6c80478_3c0e796b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-03-17T14:27:07Z",
+      "side": 1,
+      "message": "Initial version of this patch has already got accepted in upstream. \nhttp://www.spinics.net/lists/linux-bluetooth/msg55727.html\n\nWe have prepared updated versions to address review comments from you. As mentioned earlier, we were planning to send a follow up patch later to upstream. I just realized that patch title got changed in later versions. I suppose we should have marked it as \"CHROMIUM:\" in this case. My apologies for the mistake.",
+      "parentUuid": "727f1222_6c52dbf1",
+      "revId": "93cadcc037c2f1a2120c34fb95f1ad73bba81845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "727f1222_6ca41b85",
         "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-04T01:10:32Z",
       "side": 1,
       "message": "@sd8897 is not a valid unit address. It\u0027s usually the same value as the base value of the \u0027reg\u0027 property under a node such as this.",
+      "revId": "93cadcc037c2f1a2120c34fb95f1ad73bba81845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6c31059_1819c934",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-03-17T14:27:07Z",
+      "side": 1,
+      "message": "Thanks. We were not aware about this.",
+      "parentUuid": "727f1222_6ca41b85",
       "revId": "93cadcc037c2f1a2120c34fb95f1ad73bba81845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

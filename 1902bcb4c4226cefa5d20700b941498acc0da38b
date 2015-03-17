@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66bd98c9_0d60a5b1",
+        "filename": "include/wireless-3.8/uapi/linux/nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1113774
+      },
+      "writtenOn": "2015-03-17T20:10:10Z",
+      "side": 1,
+      "message": "Can this be \"delay before the first cycle of a scheduled scan...\", like above in line 321? This will make it more clear to the API consumer that this delay does not apply to every scheduled scan launched.",
+      "range": {
+        "startLine": 1715,
+        "startChar": 47,
+        "endLine": 1715,
+        "endChar": 48
+      },
+      "revId": "1902bcb4c4226cefa5d20700b941498acc0da38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

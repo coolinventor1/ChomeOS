@@ -22,10 +22,11 @@
 		clock-names = "audio_pll", "mclk";
 		assigned-clocks = <&clk_core CLK_AUDIO_PLL_MUX>,
 				  <&clk_core CLK_AUDIO_MUX>,
-				  <&clk_core CLK_AUDIO_PLL>;
+				  <&clk_core CLK_AUDIO_PLL>,
+				  <&clk_core CLK_I2S>;
 		assigned-clock-parents = <&clk_core CLK_AUDIO_PLL>,
 					 <&clk_core CLK_AUDIO_PLL_MUX>;
-		assigned-clock-rates = <0>, <0>, <147456000>;
+		assigned-clock-rates = <0>, <0>, <147456000>, <12288000>;
 		pinctrl-0 = <&i2s_mclk_pin>;
 		pinctrl-names = "default";
 

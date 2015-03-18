@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4683341d_6d7e9130",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-18T00:46:33Z",
+      "side": 1,
+      "message": "Your comment makes sense. I think I can move the if-else into brcmf_construct_chaninfo() but not via output parameters.",
+      "parentUuid": "067dbcec_c8aa0f7d",
+      "revId": "0a3ce42e552d8eba8ff7f3465f0dfd9a4d47d547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66bd98c9_1f8fe6a9",
         "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
         "patchSetId": 1

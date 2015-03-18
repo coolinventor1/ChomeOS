@@ -16,6 +16,24 @@
       "revId": "a4cc1d63a63ec9a0b77781f4234c30c71307b666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06bbfcf2_9ea51d81",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5185,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-18T18:46:55Z",
+      "side": 1,
+      "message": "Sure !",
+      "parentUuid": "06bbfcf2_7b3edb3e",
+      "revId": "a4cc1d63a63ec9a0b77781f4234c30c71307b666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -142,6 +142,42 @@
     },
     {
       "key": {
+        "uuid": "2168ea9d_e5314173",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "Sorry this was needed by other modules",
+      "parentUuid": "8b644c9b_2bb04504",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2168ea9d_bff3dfa1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "We found that this is used by other module so it is need to be exported, but we want the caller to hold a ctx that does not need to care about what it is so we cast it to void so don\u0027t need to export the structure.",
+      "parentUuid": "e2a40f89_238d4a15",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6398c4_d78f9c13",
         "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsec.h",
         "patchSetId": 2
@@ -527,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "c6d48430_56677495",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "We have nss_capwap_set_msg_callback and nss_capwap_get_msg_callback, they are in pair with each other. If we removed _get_ here, it will cause confusion. What is the recommendation for the appropriate name convention in such case?",
+      "parentUuid": "57476067_23e7aadf",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087a22aa_f4f05861",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -684,6 +738,24 @@
     },
     {
       "key": {
+        "uuid": "c6d48430_99b53f33",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "Yes, this is not 100% race safe, but since there is no one calling nss_capwap_notify_unrigister yet, so the issue will not hit. We will rework this part when caller of the function is added",
+      "parentUuid": "084dc2ae_dcd2cd09",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2840c674_9d432336",
         "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
         "patchSetId": 2
@@ -746,6 +818,24 @@
       "writtenOn": "2015-02-19T23:35:52Z",
       "side": 1,
       "message": "I don\u0027t have the impression refcnt is sufficient as currently used. It\u0027s only checking if we are in the process of starting a message and not if the message transmit had completed.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6d48430_3cbf39a1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "We will rework the msg send down to FW and wait till the response then decrements refcnt so get_refcnt will be correct",
+      "parentUuid": "c8580a72_da4f6526",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2669,6 +2759,24 @@
       "writtenOn": "2015-02-26T03:23:48Z",
       "side": 1,
       "message": "Linux kernel philosphy is \"code is volatile, not data\".\n\nI\u0027m assuming this log sits in shared memory that is referenced/modified by both NSS and CPU. But a comment in the code explaining exactly what is sharing this data structure would help a lot.\n\nI can say for sure, \"pad[]\" doesn\u0027t need to be volatile since I don\u0027t expect that will be referenced.\n\nThis construct is really no different than a descriptor ring used to send commands to a NIC or to process completions in a \"command completion queue\" (e.g. if device has CQ pairs). So look at some other drivers that use descriptor rings and how they deal with this WITHOUT using volatile.",
+      "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6bd08e7_a0c9e0a9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-18T18:16:03Z",
+      "side": 1,
+      "message": "We will add barrier and remove the volatile here",
+      "parentUuid": "02fbe386_4c173f45",
       "revId": "2fc717911882e0e4cc22f056d86ebc83c604a943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

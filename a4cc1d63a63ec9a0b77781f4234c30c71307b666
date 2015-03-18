@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06bbfcf2_7b3edb3e",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5185,
+      "author": {
+        "id": 1000658
+      },
+      "writtenOn": "2015-03-18T18:30:38Z",
+      "side": 1,
+      "message": "Consider moving this declaration inside the for loop that begins at line 5248.\n\nI believe that |band| isn\u0027t used outside of the scope. If so, moving it will mean one fewer variable to understand while reading the first half of the function. :)",
+      "revId": "a4cc1d63a63ec9a0b77781f4234c30c71307b666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

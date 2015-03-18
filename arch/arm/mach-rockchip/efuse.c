@@ -95,6 +95,38 @@ int rockchip_efuse_get_chip_version(struct platform_device *pdev,
 }
 EXPORT_SYMBOL_GPL(rockchip_efuse_get_chip_version);
 
+static ssize_t cpu_leakage_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	int leakage = 0;
+	int ret;
+	struct platform_device *pdev;
+
+	pdev = container_of(dev, struct platform_device, dev);
+	ret = rockchip_efuse_get_cpuleakage(pdev, &leakage);
+
+	if (ret)
+		return ret;
+
+	return sprintf(buf, "%d\n", leakage);
+}
+
+static ssize_t cpu_version_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	int version = 0;
+	int ret;
+	struct platform_device *pdev;
+
+	pdev = container_of(dev, struct platform_device, dev);
+	ret = rockchip_efuse_get_chip_version(pdev, &version);
+
+	if (ret)
+		return ret;
+
+	return sprintf(buf, "%d\n", version);
+}
+
 static void rockchip_efuse_init(struct rk_efuse_info *efuse)
 {
 	int start;
@@ -125,10 +157,14 @@ static void rockchip_efuse_init(struct rk_efuse_info *efuse)
 	efuse_writel(efuse, EFUSE_PGENB | EFUSE_CSB, REG_EFUSE_CTRL);
 }
 
+static DEVICE_ATTR(cpu_leakage_show, 0444, cpu_leakage_show, NULL);
+static DEVICE_ATTR(cpu_version_show, 0444, cpu_version_show, NULL);
+
 static int rockchip_efuse_probe(struct platform_device *pdev)
 {
 	struct rk_efuse_info *rk_efuse;
 	struct resource *mem;
+	int ret;
 
 	rk_efuse = devm_kzalloc(&pdev->dev, sizeof(struct rk_efuse_info),
 				GFP_KERNEL);
@@ -150,6 +186,12 @@ static int rockchip_efuse_probe(struct platform_device *pdev)
 	 * rockchip_efuse_get_cpu_version do not return garbage.
 	 */
 	platform_set_drvdata(pdev, rk_efuse);
+
+	ret = device_create_file(rk_efuse->dev , &dev_attr_cpu_leakage_show);
+		return ret;
+
+	ret = device_create_file(rk_efuse->dev , &dev_attr_cpu_version_show);
+		return ret;
 
 	return 0;
 }

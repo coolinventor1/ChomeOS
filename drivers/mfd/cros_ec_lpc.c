@@ -84,9 +84,105 @@ static u8 cros_ec_lpc_write_bytes_generic(unsigned int offset,
 	return sum;
 }
 
+enum cros_ec_mec_emi_access_mode {
+	ACCESS_TYPE_BYTE = 0x0,
+	ACCESS_TYPE_WORD = 0x1,
+	ACCESS_TYPE_LONG = 0x2,
+	ACCESS_TYPE_LONG_AUTO_INCREMENT = 0x3,
+};
+
+enum cros_ec_mec_io_type {
+	MEC_IO_READ,
+	MEC_IO_WRITE,
+};
+
+#define MEC_EMI_BASE 0x800
+/* Access IO ranges 0x800 thru 0x9ff using EMI */
+#define MEC_EMI_RANGE_START 0x800
+#define MEC_EMI_RANGE_END   0x9ff
+
+#define MEC_EMI_HOST_TO_EC (MEC_EMI_BASE + 0)
+#define MEC_EMI_EC_TO_HOST (MEC_EMI_BASE + 1)
+#define MEC_EMI_EC_ADDRESS_B0 (MEC_EMI_BASE + 2)
+#define MEC_EMI_EC_ADDRESS_B1 (MEC_EMI_BASE + 3)
+#define MEC_EMI_EC_DATA_B0 (MEC_EMI_BASE + 4)
+#define MEC_EMI_EC_DATA_B1 (MEC_EMI_BASE + 5)
+#define MEC_EMI_EC_DATA_B2 (MEC_EMI_BASE + 6)
+#define MEC_EMI_EC_DATA_B3 (MEC_EMI_BASE + 7)
+
+static void cros_ec_lpc_mec_emi_write_address(
+	uint16_t addr,
+	enum cros_ec_mec_emi_access_mode access_type)
+{
+	addr -= MEC_EMI_RANGE_START;
+	outb((addr & 0xfc) | access_type, MEC_EMI_EC_ADDRESS_B0);
+	outb((addr >> 8) & 0x7f, MEC_EMI_EC_ADDRESS_B1);
+	usleep_range(500, 700);
+}
+
+static u8 cros_ec_lpc_io_bytes_mec(enum cros_ec_mec_io_type io_type,
+				   unsigned int offset,
+				   unsigned int length,
+				   u8 *buf)
+{
+	int i;
+	int io_addr;
+	int sum = 0;
+
+	cros_ec_lpc_mec_emi_write_address(offset & (~0x3),
+					  ACCESS_TYPE_LONG_AUTO_INCREMENT);
+
+	while (i < length) {
+		io_addr = MEC_EMI_EC_DATA_B0;
+		/* Bit shift in case of misaligned offset */
+		if (i == 0)
+			io_addr += (offset & 0x3);
+		while (io_addr <= MEC_EMI_EC_DATA_B3) {
+			if (io_type == MEC_IO_READ)
+				buf[i] = inb(MEC_EMI_BASE + io_addr++);
+			else
+				outb(buf[i], MEC_EMI_BASE + io_addr++);
+			sum += buf[i++];
+
+			/* Extra check in case of misaligned length */
+			if (i == length)
+				goto done;
+		}
+	}
+done:
+	return sum;
+}
+
+static u8 cros_ec_lpc_read_bytes_mec(unsigned int offset,
+				     unsigned int length,
+				     u8 *dest)
+{
+	if (offset < MEC_EMI_RANGE_START || offset > MEC_EMI_RANGE_END)
+		return cros_ec_lpc_io_bytes_mec(
+			MEC_IO_READ, offset, length, dest);
+	else
+		return cros_ec_lpc_read_bytes_generic(offset, length, dest);
+}
+
+static u8 cros_ec_lpc_write_bytes_mec(unsigned int offset,
+				      unsigned int length,
+				      u8 *msg)
+{
+	if (offset < MEC_EMI_RANGE_START || offset > MEC_EMI_RANGE_END)
+		return cros_ec_lpc_io_bytes_mec(
+			MEC_IO_WRITE, offset, length, msg);
+	else
+		return cros_ec_lpc_write_bytes_generic(offset, length, msg);
+}
+
 static struct cros_ec_lpc_io cros_ec_lpc_io_generic = {
 	.read_bytes = cros_ec_lpc_read_bytes_generic,
 	.write_bytes = cros_ec_lpc_write_bytes_generic,
+};
+
+static struct cros_ec_lpc_io cros_ec_lpc_io_mec = {
+	.read_bytes = cros_ec_lpc_read_bytes_mec,
+	.write_bytes = cros_ec_lpc_write_bytes_mec,
 };
 
 /* Holds selected I/O protocol variant, pointed to by cros_ec_device->priv */
@@ -372,6 +468,7 @@ static int cros_ec_lpc_read_u8(struct cros_ec_device *ec,
 /* Valid I/O protocols, these will be tried in order on probe */
 static struct cros_ec_lpc_io *cros_ec_lpc_io_protocols[] = {
 	&cros_ec_lpc_io_generic,
+	&cros_ec_lpc_io_mec,
 };
 
 static int cros_ec_lpc_probe(struct platform_device *pdev)

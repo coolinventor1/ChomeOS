@@ -1,5 +1,5 @@
 /*
- * TAS5717/TAS5719 amplifier audio driver
+ * TAS571x amplifier audio driver
  *
  * Copyright (C) 2015 Google, Inc.
  *
@@ -9,8 +9,8 @@
  * (at your option) any later version.
  */
 
-#ifndef _TAS5717_H
-#define _TAS5717_H
+#ifndef _TAS571X_H
+#define _TAS571X_H
 
 #include <sound/pcm.h>
 
@@ -30,4 +30,4 @@
 
 #define TAS5717_OSC_TRIM_REG		0x1b
 
-#endif /* _TAS5717_H */
+#endif /* _TAS571X_H */

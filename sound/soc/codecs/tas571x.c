@@ -1,5 +1,5 @@
 /*
- * TAS5717/TAS5719 amplifier audio driver
+ * TAS571x amplifier audio driver
  *
  * Copyright (C) 2015 Google, Inc.
  * Copyright (c) 2013 Daniel Mack <zonque@gmail.com>
@@ -26,7 +26,7 @@
 #include <sound/soc.h>
 #include <sound/tlv.h>
 
-#include "tas5717.h"
+#include "tas571x.h"
 
 #define TAS5717_NUM_SUPPLIES		2
 static const char * const tas5717_supply_names[TAS5717_NUM_SUPPLIES] = {
@@ -409,6 +409,6 @@ static struct i2c_driver tas5717_i2c_driver = {
 };
 module_i2c_driver(tas5717_i2c_driver);
 
-MODULE_DESCRIPTION("ASoC TAS5717 driver");
+MODULE_DESCRIPTION("ASoC TAS571x driver");
 MODULE_AUTHOR("Kevin Cernekee <cernekee@chromium.org>");
 MODULE_LICENSE("GPL");

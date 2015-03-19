@@ -16,6 +16,24 @@
       "revId": "89f80f300e666b57ffac73e3190980e0cf058419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_5350c463",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/dhd_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-19T22:27:10Z",
+      "side": 1,
+      "message": "No problem but will do with INFO log level.",
+      "parentUuid": "66259842_93d41cc3",
+      "revId": "89f80f300e666b57ffac73e3190980e0cf058419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

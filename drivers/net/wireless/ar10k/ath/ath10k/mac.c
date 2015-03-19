@@ -5862,6 +5862,13 @@ int ath10k_mac_register(struct ath10k *ar)
 
 	ar->hw->wiphy->max_ap_assoc_sta = ar->max_num_stations;
 
+	/* ChromiumOS wpa_supplicant sends the background scan req. with
+	 * NL80211_SCAN_FLAG_LOW_PRIORITY enabled. ath10k scans using hw_scan
+	 * (firmware scan implementation. Advertise the firmware can handle the
+	 * scan requests and perform the scan w/o influencing the latencies.
+	 */
+	ar->hw->wiphy->features |= NL80211_FEATURE_LOW_PRIORITY_SCAN;
+
 	/*
 	 * on LL hardware queues are managed entirely by the FW
 	 * so we only advertise to mac we can do the queues thing

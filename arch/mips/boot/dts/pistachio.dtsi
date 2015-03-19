@@ -735,6 +735,17 @@
 		#dma-cells = <3>;
 	};
 
+	hash: hash@18149600 {
+		compatible = "img,hash-accelerator";
+		reg = <0x18149600 0x100>, <0x18101100 0x4>;
+		interrupts = <GIC_SHARED 59 IRQ_TYPE_LEVEL_HIGH>;
+		dmas = <&mdc 8 0xffffffff 0>;
+		dma-names = "tx";
+		clocks = <&cr_periph SYS_CLK_HASH>, <&clk_periph PERIPH_CLK_ROM>;
+		clock-names = "sys", "hash";
+		status = "disabled";
+	};
+
 	clk_core: clk@18144000 {
 		compatible = "img,pistachio-clk";
 		clocks = <&xtal>, <&cr_top EXT_CLK_AUDIO_IN>,

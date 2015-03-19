@@ -292,6 +292,8 @@ struct msdc_host {
 	int irq;		/* host interrupt */
 
 	struct clk *src_clk;	/* msdc source clock */
+	struct clk *h_clk;	/* msdc h_clk */
+	u32 sclk_enabled;	/* source clock enabled */
 	u32 mclk;		/* mmc subsystem clock */
 	u32 hclk;		/* host clock speed */
 	u32 sclk;		/* SD/MS clock speed */
@@ -537,7 +539,6 @@ static void msdc_set_mclk(struct msdc_host *host, int ddr, u32 hz)
 	dev_dbg(host->dev, "sclk: %d, ddr: %d\n", host->sclk, ddr);
 }
 
-#ifdef CONFIG_PM
 static int msdc_gate_clock(struct msdc_host *host)
 {
 	int ret = 0;
@@ -547,7 +548,10 @@ static int msdc_gate_clock(struct msdc_host *host)
 	/* disable SD/MMC/SDIO bus clock */
 	sdr_set_field(host->base + MSDC_CFG, MSDC_CFG_MODE, MSDC_MS);
 	/* turn off SDHC functional clock */
-	clk_disable(host->src_clk);
+	if (host->sclk_enabled) {
+		clk_disable(host->src_clk);
+		host->sclk_enabled = 0;
+	}
 	spin_unlock_irqrestore(&host->lock, flags);
 	return ret;
 }
@@ -557,7 +561,10 @@ static void msdc_ungate_clock(struct msdc_host *host)
 	unsigned long flags;
 
 	spin_lock_irqsave(&host->lock, flags);
-	clk_enable(host->src_clk);
+	if (!host->sclk_enabled) {
+		clk_enable(host->src_clk);
+		host->sclk_enabled = 1;
+	}
 	/* enable SD/MMC/SDIO bus clock:
 	 * it will be automatically gated when the bus is idle
 	 * (set MSDC_CFG_CKPDN bit to have it always on)
@@ -567,7 +574,6 @@ static void msdc_ungate_clock(struct msdc_host *host)
 		cpu_relax();
 	spin_unlock_irqrestore(&host->lock, flags);
 }
-#endif
 
 static inline u32 msdc_cmd_find_resp(struct msdc_host *host,
 		struct mmc_request *mrq, struct mmc_command *cmd)
@@ -774,7 +780,7 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 			MSDC_INTEN_RSPCRCERR | MSDC_INTEN_CMDTMO |
 			MSDC_INTEN_ACMDRDY | MSDC_INTEN_ACMDCRCERR |
 			MSDC_INTEN_ACMDTMO);
-	writel(cmd->arg, host->base + SDC_ARG);
+
 
 	switch (host->cmd_rsp) {
 	case 0:
@@ -1040,9 +1046,9 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 	int min_uv, max_uv;
 	int ret = 0;
 
+	pm_runtime_get_sync(host->dev);
 	if (!IS_ERR(mmc->supply.vqmmc)) {
 
-		pm_runtime_get_sync(host->dev);
 
 		if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_330) {
 			min_uv = 3300000;
@@ -1118,7 +1124,7 @@ static irqreturn_t msdc_irq(int irq, void *dev_id)
 		events = readl(host->base + MSDC_INT);
 		event_mask = readl(host->base + MSDC_INTEN);
 		/* clear interrupts */
-		writel(events, host->base + MSDC_INT);
+		writel(events & event_mask, host->base + MSDC_INT);
 
 		mrq = ACCESS_ONCE(host->mrq);
 		cmd = ACCESS_ONCE(host->cmd);
@@ -1196,6 +1202,12 @@ static void msdc_deinit_hw(struct msdc_host *host)
 
 	clk_disable(host->src_clk);
 	clk_unprepare(host->src_clk);
+
+	if (!IS_ERR(host->h_clk)) {
+		clk_disable(host->h_clk);
+		clk_unprepare(host->h_clk);
+	}
+
 }
 
 /* init gpd and bd list in msdc_drv_probe */
@@ -1248,6 +1260,8 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 					ios->vdd);
 			if (ret) {
 				dev_err(host->dev, "Failed to set vmmc power!\n");
+				pm_runtime_mark_last_busy(host->dev);
+				pm_runtime_put_autosuspend(host->dev);
 				return;
 			}
 		}
@@ -1258,6 +1272,9 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 			if (ret)
 				dev_err(host->dev, "Failed to set vqmmc power!\n");
 		}
+#ifndef CONFIG_PM_RUNTIME
+		msdc_ungate_clock(host);
+#endif
 		break;
 	case MMC_POWER_OFF:
 		if (!IS_ERR(mmc->supply.vmmc))
@@ -1265,6 +1282,9 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 
 		if (!IS_ERR(mmc->supply.vqmmc))
 			regulator_disable(mmc->supply.vqmmc);
+#ifndef CONFIG_PM_RUNTIME
+		msdc_gate_clock(host);
+#endif
 		break;
 	default:
 		break;
@@ -1331,6 +1351,17 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		goto host_free;
 	}
 
+	host->h_clk = devm_clk_get(&pdev->dev, "hclk");
+	if (IS_ERR(host->h_clk)) {
+		dev_err(&pdev->dev,
+				"Invalied hclk from the device tree!\n");
+	} else {
+		clk_prepare(host->h_clk);
+		clk_enable(host->h_clk);
+		dev_err(&pdev->dev,
+				"hclk rate: %ld\n", clk_get_rate(host->h_clk));
+	}
+
 	host->irq = platform_get_irq(pdev, 0);
 	if (host->irq < 0) {
 		ret = -EINVAL;
@@ -1368,7 +1399,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	mmc->caps |= MMC_CAP_ERASE | MMC_CAP_CMD23;
 	/* MMC core transfer sizes tunable parameters */
 	mmc->max_segs = MAX_BD_NUM;
-	mmc->max_seg_size = 64 * 1024;
+	mmc->max_seg_size = 64 * 1024 - 512; /* must < 64k */
 	mmc->max_blk_size = 2048;
 	mmc->max_req_size = 512 * 1024;
 	mmc->max_blk_count = mmc->max_req_size;

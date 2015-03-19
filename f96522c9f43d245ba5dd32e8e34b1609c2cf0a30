@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66259842_b6d906fc",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-19T22:47:43Z",
+      "side": 1,
+      "message": "nodes should be sorted by unit address, so this should go after \"fuse\"",
+      "range": {
+        "startLine": 738,
+        "startChar": 1,
+        "endLine": 738,
+        "endChar": 22
+      },
+      "revId": "f96522c9f43d245ba5dd32e8e34b1609c2cf0a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

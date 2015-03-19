@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66259842_93d41cc3",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/dhd_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-03-19T21:57:17Z",
+      "side": 1,
+      "message": "Should we add a call to brcmf_err() here?\n\n(The other call sites for brcmf_sdio_rxfail() are fine, because they log a message directly. But this one doesn\u0027t have its own log message yet.)",
+      "revId": "89f80f300e666b57ffac73e3190980e0cf058419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

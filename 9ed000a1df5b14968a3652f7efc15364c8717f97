@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "461df4f5_9dfc2788",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-19T20:49:26Z",
+      "side": 1,
+      "message": "Like the DMA controller or watchdog, I don\u0027t think there\u0027s any harm in just leaving this enabled since this is all internal to the SoC.",
+      "range": {
+        "startLine": 746,
+        "startChar": 2,
+        "endLine": 746,
+        "endChar": 22
+      },
+      "revId": "9ed000a1df5b14968a3652f7efc15364c8717f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -65,6 +65,12 @@
 	};
 };
 
+&i2s_out {
+	/* Don't claim d1; it is wired together with d0 and they will conflict */
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2s_out_clk_pins>, <&i2s_out_d0_pin>;
+};
+
 &pwm {
 	status = "okay";
 

@@ -130,7 +130,7 @@
 		assigned-clock-rates = <12288000>;
 		img,i2s-channels = <6>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&i2s_out_pins>;
+		pinctrl-0 = <&i2s_out_clk_pins>, <&i2s_out_d0_pin>, <&i2s_out_d1_d5_pins>;
 		status = "disabled";
 
 		#sound-dai-cells = <0>;
@@ -639,10 +639,23 @@
 			};
 		};
 
-		i2s_out_pins: i2s-out-pins {
-			i2s-out {
-				pins = "mfio37", "mfio38", "mfio39",
-				       "mfio40", "mfio41", "mfio42",
+		i2s_out_clk_pins: i2s-out-clk-pins {
+			i2s-out-clk {
+				pins = "mfio37", "mfio38";
+				function = "i2s_out";
+			};
+		};
+
+		i2s_out_d0_pin: i2s-out-d0-pin {
+			i2s-out-d0 {
+				pins = "mfio39";
+				function = "i2s_out";
+			};
+		};
+
+		i2s_out_d1_d5_pins: i2s-out-d1-d5-pins {
+			i2s-out-d1-d5 {
+				pins = "mfio40", "mfio41", "mfio42",
 				       "mfio43", "mfio44";
 				function = "i2s_out";
 			};

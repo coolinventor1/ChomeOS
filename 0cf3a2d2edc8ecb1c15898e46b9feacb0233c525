@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64230dc_71a140a1",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2015-03-19T18:46:05Z",
+      "side": 1,
+      "message": "can you also multiply by PI? This would make the result the area of a circle, right?\n\nTo do this in the kernel, you can do: result \u003d (x * 3217) \u003e\u003e 10\n\nThat will approximate multiplying by pi. Idea came from user \u0027simpson\u0027 on #chromium-os IRC channel",
+      "range": {
+        "startLine": 829,
+        "startChar": 21,
+        "endLine": 829,
+        "endChar": 40
+      },
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

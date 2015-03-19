@@ -28,12 +28,19 @@ static struct chromeos_vbc *chromeos_vbc_ptr;
 
 static int vbc_read(u8 *buf, int buf_size);
 static int vbc_write_byte(unsigned offset, u8 value);
+static int vbc_get_kernel_flags(u32 *flags);
+static int vbc_set_kernel_flags(u32 flags, u32 mask);
+static int vbc_get_or_set_kernel_flags(bool get, u32 *pflags,
+				       u32 flags, u32 mask);
 
 /* the following defines are copied from
- * vboot_reference:firmware/lib/vboot_nvstorage.c.
+ * vboot_reference:firmware/lib/vboot_nvstorage.c
+ * and other vboot_reference sources
  */
-#define RECOVERY_OFFSET              2
+#define RECOVERY_OFFSET	      2
 #define VBNV_RECOVERY_RW_INVALID_OS  0x43
+#define KERN_NV_TPM_ATTACK_FLAG      0x00000020
+#define KERNEL_FIELD_OFFSET	  11
 
 int chromeos_set_need_recovery(void)
 {
@@ -41,6 +48,28 @@ int chromeos_set_need_recovery(void)
 		return 0;
 
 	return vbc_write_byte(RECOVERY_OFFSET, VBNV_RECOVERY_RW_INVALID_OS);
+}
+
+int chromeos_get_tpm_attack_flag(int *value)
+{
+	int flags;
+	int status = vbc_get_kernel_flags(&flags);
+	if (status < 0)
+		return status;
+	*value = !!(flags & KERN_NV_TPM_ATTACK_FLAG);
+	return 0;
+}
+
+/* Sets the "TPM attacked" bit (not necessarily attacked, but the TPM might
+ * think so).  User level needs to clear this bit after reading it.
+ */
+int chromeos_set_tpm_attack_flag(int value)
+{
+	if (value)
+		return vbc_set_kernel_flags(KERN_NV_TPM_ATTACK_FLAG,
+					    KERN_NV_TPM_ATTACK_FLAG);
+	else
+		return vbc_set_kernel_flags(0, KERN_NV_TPM_ATTACK_FLAG);
 }
 
 /*
@@ -65,6 +94,54 @@ static u8 crc8(const u8 *data, int len)
 	return (u8)(crc >> 8);
 }
 
+static int vbc_get_kernel_flags(u32 *flags)
+{
+	return vbc_get_or_set_kernel_flags(true, flags, 0, 0);
+}
+
+
+static int vbc_set_kernel_flags(u32 flags, u32 mask)
+{
+	return vbc_get_or_set_kernel_flags(false, NULL, flags, mask);
+}
+
+
+static int vbc_get_or_set_kernel_flags(bool get, u32 *pflags,
+				       u32 flags, u32 mask)
+{
+	u8 buf[MAX_VBOOT_CONTEXT_BUFFER_SIZE];
+	int old_flags, new_flags;
+
+	ssize_t size = vbc_read(buf, sizeof(buf));
+	if (size == 0 || size < KERNEL_FIELD_OFFSET + 4 || size > sizeof(buf))
+		return -EIO;
+	if (size < 0)
+		return size;
+
+	old_flags =
+		(buf[KERNEL_FIELD_OFFSET + 0] << 0) |
+		(buf[KERNEL_FIELD_OFFSET + 1] << 8) |
+		(buf[KERNEL_FIELD_OFFSET + 2] << 16) |
+		(buf[KERNEL_FIELD_OFFSET + 3] << 24);
+
+	if (get) {
+		*pflags = old_flags;
+		return 0;
+	}
+
+	new_flags = (old_flags & ~mask) | (flags & mask);
+	if (new_flags == old_flags)
+		return 0;
+
+	buf[KERNEL_FIELD_OFFSET + 0] = (u8) (new_flags >> 0);
+	buf[KERNEL_FIELD_OFFSET + 1] = (u8) (new_flags >> 8);
+	buf[KERNEL_FIELD_OFFSET + 2] = (u8) (new_flags >> 16);
+	buf[KERNEL_FIELD_OFFSET + 3] = (u8) (new_flags >> 24);
+	buf[size - 1] = crc8(buf, size - 1);
+
+	return chromeos_vbc_ptr->write(buf, size);
+}
+
 static int vbc_write_byte(unsigned offset, u8 value)
 {
 	u8 buf[MAX_VBOOT_CONTEXT_BUFFER_SIZE];
@@ -74,8 +151,10 @@ static int vbc_write_byte(unsigned offset, u8 value)
 		return -ENOSYS;
 
 	size = vbc_read(buf, sizeof(buf));
-	if (size <= 0)
-		return -EINVAL;
+	if (size == 0)
+		return -EIO;
+	if (size < 0)
+		return size;
 
 	if (offset >= (size - 1))
 		return -EINVAL;
@@ -91,8 +170,7 @@ static int vbc_write_byte(unsigned offset, u8 value)
 
 /*
  * Read vboot context and verify it.  If everything checks out, return number
- * of bytes in the vboot context buffer, -1 on any error (uninitialized
- * subsystem, corrupted crc8 value, not enough room in the buffer, etc.).
+ * of bytes in the vboot context buffer, or an error code.
  */
 static int vbc_read(u8 *buf, int buf_size)
 {
@@ -102,18 +180,22 @@ static int vbc_read(u8 *buf, int buf_size)
 		return -ENOSYS;
 
 	size = chromeos_vbc_ptr->read(buf, buf_size);
-	if (size <= 0)
-		return -1;
+	if (size == 0 || size > buf_size)
+		return -EIO;
+	if (size < 0)
+		return size;
 
 	if (buf[size - 1] != crc8(buf, size - 1)) {
 		pr_err("%s: vboot context contents corrupted\n", __func__);
-		return -1;
+		return -EIO;
 	}
 	return size;
 }
 
 int chromeos_vbc_register(struct chromeos_vbc *chromeos_vbc)
 {
+	if (chromeos_vbc_ptr)
+		return -EINVAL;
 	chromeos_vbc_ptr = chromeos_vbc;
 	return 0;
 }

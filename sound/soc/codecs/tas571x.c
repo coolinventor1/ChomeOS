@@ -60,9 +60,9 @@ static int tas571x_digital_mute(struct snd_soc_dai *dai, int mute)
 	struct tas571x_private *priv = snd_soc_codec_get_drvdata(dai->codec);
 
 	return regmap_update_bits(priv->regmap,
-				  TAS5717_SOFT_MUTE_REG,
-				  TAS5717_SOFT_MUTE_CH_MASK,
-				  mute ? TAS5717_SOFT_MUTE_CH_MASK : 0);
+				  TAS571X_SOFT_MUTE_REG,
+				  TAS571X_SOFT_MUTE_CH_MASK,
+				  mute ? TAS571X_SOFT_MUTE_CH_MASK : 0);
 }
 
 static int tas571x_set_dai_fmt(struct snd_soc_dai *dai, unsigned int format)
@@ -97,15 +97,15 @@ static int tas571x_hw_params(struct snd_pcm_substream *substream,
 
 	val += (clamp(params_width(params), 16, 24) >> 2) - 4;
 
-	return regmap_update_bits(priv->regmap, TAS5717_SDI_REG,
-				  TAS5717_SDI_FMT_MASK, val);
+	return regmap_update_bits(priv->regmap, TAS571X_SDI_REG,
+				  TAS571X_SDI_FMT_MASK, val);
 }
 
 static int tas571x_set_shutdown(struct tas571x_private *priv, bool is_shutdown)
 {
-	return regmap_update_bits(priv->regmap, TAS5717_SYS_CTRL_2_REG,
-		TAS5717_SYS_CTRL_2_SDN_MASK,
-		is_shutdown ? TAS5717_SYS_CTRL_2_SDN_MASK : 0);
+	return regmap_update_bits(priv->regmap, TAS571X_SYS_CTRL_2_REG,
+		TAS571X_SYS_CTRL_2_SDN_MASK,
+		is_shutdown ? TAS571X_SYS_CTRL_2_SDN_MASK : 0);
 }
 
 static int tas571x_set_bias_level(struct snd_soc_codec *codec,
@@ -169,10 +169,10 @@ static const unsigned int tas5717_volume_tlv[] = {
 
 static const struct snd_kcontrol_new tas5717_controls[] = {
 	SOC_SINGLE_TLV("Master volume",
-		       TAS5717_MVOL_REG, 0, 0x3ff, 1,
+		       TAS571X_MVOL_REG, 0, 0x3ff, 1,
 		       tas5717_volume_tlv),
 	SOC_DOUBLE_R_TLV("Speaker volume",
-			 TAS5717_CH1_VOL_REG, TAS5717_CH2_VOL_REG,
+			 TAS571X_CH1_VOL_REG, TAS571X_CH2_VOL_REG,
 			 0, 0x3ff, 1, tas5717_volume_tlv),
 };
 
@@ -212,9 +212,9 @@ static const struct snd_soc_codec_driver tas571x_codec = {
 static int tas571x_register_size(unsigned int reg)
 {
 	switch (reg) {
-	case TAS5717_MVOL_REG:
-	case TAS5717_CH1_VOL_REG:
-	case TAS5717_CH2_VOL_REG:
+	case TAS571X_MVOL_REG:
+	case TAS571X_CH1_VOL_REG:
+	case TAS571X_CH2_VOL_REG:
 		return 2;
 	default:
 		return 1;
@@ -366,7 +366,7 @@ static int tas571x_i2c_probe(struct i2c_client *client,
 
 	priv->bias_level = SND_SOC_BIAS_STANDBY;
 
-	if (regmap_write(priv->regmap, TAS5717_OSC_TRIM_REG, 0))
+	if (regmap_write(priv->regmap, TAS571X_OSC_TRIM_REG, 0))
 		return -EIO;
 
 	if (tas571x_set_shutdown(priv, true))

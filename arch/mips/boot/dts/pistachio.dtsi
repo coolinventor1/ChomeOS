@@ -643,7 +643,7 @@
 		i2s_out_pins: i2s-out-pins {
 			i2s-out {
 				pins = "mfio37", "mfio38", "mfio39",
-				       "mfio40", "mfio41", "mfio42",
+				       /* "mfio40", */ "mfio41", "mfio42",
 				       "mfio43", "mfio44";
 				function = "i2s_out";
 			};

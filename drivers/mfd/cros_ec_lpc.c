@@ -30,13 +30,105 @@
 
 #define MYNAME "cros_ec_lpc"
 
-static int ec_response_timed_out(void)
+/* LPC I/O protocol functions */
+struct cros_ec_lpc_io {
+	u8 (*read_bytes)(unsigned int offset, unsigned int length, u8 *dest);
+	u8 (*write_bytes)(unsigned int offset, unsigned int length, u8 *msg);
+};
+
+/**
+ * cros_ec_lpc_read_bytes_generic - Read bytes from a given LPC-mapped
+ * address using inb.
+ * Returns 8-bit checksum of all bytes read.
+ *
+ * @offset: Base read address
+ * @length: Number of bytes to read
+ * @dest: Destination buffer
+ */
+static u8 cros_ec_lpc_read_bytes_generic(unsigned int offset,
+					 unsigned int length,
+					 u8 *dest)
+{
+	int i;
+	int sum = 0;
+
+	for (i = 0; i < length; ++i) {
+		dest[i] = inb(offset + i);
+		sum += dest[i];
+	}
+
+	return sum;
+}
+
+/**
+ * cros_ec_lpc_write_bytes_generic - Write bytes to a given LPC-mapped
+ * address using outb.
+ * Returns 8-bit checksum of all bytes written.
+ *
+ * @offset: Base write address
+ * @length: Number of bytes to write
+ * @msg: Write data buffer
+ */
+static u8 cros_ec_lpc_write_bytes_generic(unsigned int offset,
+					  unsigned int length,
+					  u8 *msg)
+{
+	int i;
+	int sum = 0;
+
+	for (i = 0; i < length; ++i) {
+		outb(msg[i], offset + i);
+		sum += msg[i];
+	}
+
+	return sum;
+}
+
+static struct cros_ec_lpc_io cros_ec_lpc_io_generic = {
+	.read_bytes = cros_ec_lpc_read_bytes_generic,
+	.write_bytes = cros_ec_lpc_write_bytes_generic,
+};
+
+/* Holds selected I/O protocol variant, pointed to by cros_ec_device->priv */
+struct cros_ec_lpc_data {
+	struct cros_ec_lpc_io *io;
+};
+
+/**
+ * cros_ec_lpc_read_byte - Read a single byte from a given I/O port.
+ * Returns byte read.
+ *
+ * @io: Platform I/O functions
+ * @port: Read port
+ */
+static u8 cros_ec_lpc_read_byte(struct cros_ec_lpc_io *io, u32 port)
+{
+	u8 read;
+	return io->read_bytes(port, 1, &read);
+}
+
+/**
+ * cros_ec_lpc_write_byte - Write a single byte to a given I/O port.
+ * Returns byte written.
+ *
+ * @io: Platform I/O functions
+ * @port: Write port
+ * @data: Write byte
+ */
+static u8 cros_ec_lpc_write_byte(struct cros_ec_lpc_io *io, u32 port, u8 data)
+{
+	return io->write_bytes(port, 1, &data);
+}
+
+
+static int ec_response_timed_out(struct cros_ec_lpc_io *io)
 {
 	unsigned long one_second = jiffies + HZ;
 
 	usleep_range(200, 300);
 	do {
-		if (!(inb(EC_LPC_ADDR_HOST_CMD) & EC_LPC_STATUS_BUSY_MASK))
+		if (!(cros_ec_lpc_read_byte(io, EC_LPC_ADDR_HOST_CMD) &
+		    EC_LPC_STATUS_BUSY_MASK))
 			return 0;
 		usleep_range(100, 200);
 	} while (time_before(jiffies, one_second));
@@ -47,32 +139,33 @@ static int ec_response_timed_out(void)
 static int cros_ec_pkt_xfer_lpc(struct cros_ec_device *ec,
 				struct cros_ec_command *msg)
 {
+	struct cros_ec_lpc_data *lpc_data = ec->priv;
 	struct ec_host_request *request;
 	struct ec_host_response response;
 	u8 sum = 0;
-	int i;
 	int ret = 0;
 	u8 *dout;
 
 	ret = cros_ec_prepare_tx(ec, msg);
 
 	/* Write buffer */
-	for (i = 0; i < ret; i++)
-		outb(ec->dout[i], EC_LPC_ADDR_HOST_PACKET + i);
+	lpc_data->io->write_bytes(EC_LPC_ADDR_HOST_PACKET, ret, ec->dout);
 
 	request = (struct ec_host_request *)ec->dout;
 
 	/* Here we go */
-	outb(EC_COMMAND_PROTOCOL_3, EC_LPC_ADDR_HOST_CMD);
+	cros_ec_lpc_write_byte(
+		lpc_data->io, EC_LPC_ADDR_HOST_CMD, EC_COMMAND_PROTOCOL_3);
 
-	if (ec_response_timed_out()) {
+	if (ec_response_timed_out(lpc_data->io)) {
 		dev_warn(ec->dev, "EC responsed timed out\n");
 		ret = -EIO;
 		goto done;
 	}
 
 	/* Check result */
-	msg->result = inb(EC_LPC_ADDR_HOST_DATA);
+	msg->result = cros_ec_lpc_read_byte(
+		lpc_data->io, EC_LPC_ADDR_HOST_DATA);
 	switch (msg->result) {
 	case EC_RES_SUCCESS:
 		break;
@@ -88,10 +181,8 @@ static int cros_ec_pkt_xfer_lpc(struct cros_ec_device *ec,
 
 	/* Read back response */
 	dout = (u8 *)&response;
-	for (i = 0; i < sizeof(response); i++) {
-		dout[i] = inb(EC_LPC_ADDR_HOST_PACKET + i);
-		sum += dout[i];
-	}
+	sum += lpc_data->io->read_bytes(
+		EC_LPC_ADDR_HOST_PACKET, sizeof(response), dout);
 
 	msg->result = response.result;
 
@@ -104,11 +195,10 @@ static int cros_ec_pkt_xfer_lpc(struct cros_ec_device *ec,
 	}
 
 	/* Read response and process checksum */
-	for (i = 0; i < response.data_len; i++) {
-		msg->indata[i] =
-			inb(EC_LPC_ADDR_HOST_PACKET + sizeof(response) + i);
-		sum += msg->indata[i];
-	}
+	sum += lpc_data->io->read_bytes(
+			EC_LPC_ADDR_HOST_PACKET + sizeof(response),
+			response.data_len,
+			msg->indata);
 
 	if (sum) {
 		dev_err(ec->dev,
@@ -128,8 +218,8 @@ static int cros_ec_cmd_xfer_lpc(struct cros_ec_device *ec,
 				struct cros_ec_command *msg)
 {
 	struct ec_lpc_host_args args;
+	struct cros_ec_lpc_data *lpc_data = ec->priv;
 	int csum;
-	int i;
 	int ret = 0;
 
 	if (msg->outsize > EC_PROTO2_MAX_PARAM_SIZE ||
@@ -150,29 +240,27 @@ static int cros_ec_cmd_xfer_lpc(struct cros_ec_device *ec,
 		args.command_version + args.data_size;
 
 	/* Copy data and update checksum */
-	for (i = 0; i < msg->outsize; i++) {
-		outb(msg->outdata[i], EC_LPC_ADDR_HOST_PARAM + i);
-		csum += msg->outdata[i];
-	}
+	csum += lpc_data->io->write_bytes(
+		EC_LPC_ADDR_HOST_PARAM, msg->outsize, msg->outdata);
 
 	/* Finalize checksum and write args */
 	args.checksum = csum & 0xFF;
-	outb(args.flags, EC_LPC_ADDR_HOST_ARGS);
-	outb(args.command_version, EC_LPC_ADDR_HOST_ARGS + 1);
-	outb(args.data_size, EC_LPC_ADDR_HOST_ARGS + 2);
-	outb(args.checksum, EC_LPC_ADDR_HOST_ARGS + 3);
+	lpc_data->io->write_bytes(
+		EC_LPC_ADDR_HOST_ARGS, sizeof(args), (u8*)&args);
 
 	/* Here we go */
-	outb(msg->command, EC_LPC_ADDR_HOST_CMD);
+	cros_ec_lpc_write_byte(
+		lpc_data->io, EC_LPC_ADDR_HOST_CMD, msg->command);
 
-	if (ec_response_timed_out()) {
+	if (ec_response_timed_out(lpc_data->io)) {
 		dev_warn(ec->dev, "EC responsed timed out\n");
 		ret = -EIO;
 		goto done;
 	}
 
 	/* Check result */
-	msg->result = inb(EC_LPC_ADDR_HOST_DATA);
+	msg->result = cros_ec_lpc_read_byte(
+		lpc_data->io, EC_LPC_ADDR_HOST_DATA);
 	switch (msg->result) {
 	case EC_RES_SUCCESS:
 		break;
@@ -187,10 +275,8 @@ static int cros_ec_cmd_xfer_lpc(struct cros_ec_device *ec,
 	}
 
 	/* Read back args */
-	args.flags = inb(EC_LPC_ADDR_HOST_ARGS);
-	args.command_version = inb(EC_LPC_ADDR_HOST_ARGS + 1);
-	args.data_size = inb(EC_LPC_ADDR_HOST_ARGS + 2);
-	args.checksum = inb(EC_LPC_ADDR_HOST_ARGS + 3);
+	lpc_data->io->read_bytes(
+		EC_LPC_ADDR_HOST_ARGS, sizeof(args), (u8*)&args);
 
 	if (args.data_size > msg->insize) {
 		dev_err(ec->dev,
@@ -205,10 +291,8 @@ static int cros_ec_cmd_xfer_lpc(struct cros_ec_device *ec,
 		args.command_version + args.data_size;
 
 	/* Read response and update checksum */
-	for (i = 0; i < args.data_size; i++) {
-		msg->indata[i] = inb(EC_LPC_ADDR_HOST_PARAM + i);
-		csum += msg->indata[i];
-	}
+	csum += lpc_data->io->read_bytes(
+		EC_LPC_ADDR_HOST_PARAM, args.data_size, msg->indata);
 
 	/* Verify checksum */
 	if (args.checksum != (csum & 0xFF)) {
@@ -229,6 +313,7 @@ done:
 static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
 			       unsigned int bytes, void *dest)
 {
+	struct cros_ec_lpc_data *lpc_data = ec->priv;
 	int i = offset;
 	char *s = dest;
 	int cnt = 0;
@@ -238,14 +323,13 @@ static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
 
 	/* fixed length */
 	if (bytes) {
-		for (; cnt < bytes; i++, s++, cnt++)
-			*s = inb(EC_LPC_ADDR_MEMMAP + i);
+		lpc_data->io->read_bytes(EC_LPC_ADDR_MEMMAP + offset, bytes, s);
 		return cnt;
 	}
 
 	/* string */
 	for (; i < EC_MEMMAP_SIZE; i++, s++) {
-		*s = inb(EC_LPC_ADDR_MEMMAP + i);
+		lpc_data->io->read_bytes(EC_LPC_ADDR_MEMMAP + i, 1, s);
 		cnt++;
 		if (!*s)
 			break;
@@ -285,19 +369,33 @@ static int cros_ec_lpc_read_u8(struct cros_ec_device *ec,
 	return cros_ec_lpc_readmem(ec, offset, 1, dest);
 }
 
+/* Valid I/O protocols, these will be tried in order on probe */
+static struct cros_ec_lpc_io *cros_ec_lpc_io_protocols[] = {
+	&cros_ec_lpc_io_generic,
+};
+
 static int cros_ec_lpc_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_dev;
+	struct cros_ec_lpc_io *io;
 	int err = -ENOTTY;
+	int i;
+	const u32 id_addr = EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID;
 
 	if (!request_region(EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE, MYNAME)) {
 		dev_warn(dev, "couldn't reserve memmap region\n");
 		goto failed_memmap;
 	}
 
-	if ((inb(EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID) != 'E') ||
-	    (inb(EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID + 1) != 'C')) {
+	/* Search for a working I/O protocol */
+	for (i = 0; i < ARRAY_SIZE(cros_ec_lpc_io_protocols); ++i) {
+		io = cros_ec_lpc_io_protocols[i];
+		if (cros_ec_lpc_read_byte(io, id_addr) == 'E' &&
+		    cros_ec_lpc_read_byte(io, id_addr + 1) == 'C')
+			break;
+
+	if (i == ARRAY_SIZE(cros_ec_lpc_io_protocols))
 		dev_warn(dev, "EC ID not detected\n");
 		goto failed_ec_probe;
 	}
@@ -318,6 +416,12 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 		err = -ENOMEM;
 		goto failed_ec_dev;
 	}
+	ec_dev->priv = devm_kzalloc(
+		dev, sizeof(struct cros_ec_lpc_data), GFP_KERNEL);
+	if (!ec_dev->priv) {
+		err = -ENOMEM;
+		goto failed_ec_dev;
+	}
 
 	platform_set_drvdata(pdev, ec_dev);
 	ec_dev->dev = dev;
@@ -331,6 +435,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	ec_dev->din_size = sizeof(struct ec_host_response) +
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
+	((struct cros_ec_lpc_data*)ec_dev->priv)->io = io;
 
 	err = cros_ec_register(ec_dev);
 	if (err) {

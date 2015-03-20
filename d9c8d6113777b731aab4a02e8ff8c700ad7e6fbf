@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66259842_8dccf5b6",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "even though this looks safe, I\u0027d prefer an initial value",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_0dc0e57b",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "initial value required here -- read-before-init on line 422?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_0de7852a",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "looks required here too -- set only on err but read on line 463.",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_9c03aac5",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "nit: s/we sent//",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_6b35da53",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "since this is to align -- two more spaces?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_4d1b3d9f",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "style nit: document literal args\nE.g.\n\nreturn vbc_get_or_set_kernel_flags(true /* \u0027Get\u0027 operation. */,\n                                   flags,\n                                   0 /* Not used for get. */,\n                                   0 /* Not used for get. */);",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_2635c70a",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_0d35450a",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "style nit: output args after input args\n\nside note: This is a bit awkward, you could achieve similar code reuse by implementing vbc_get_kernel_flags directly and then have vbc_set_kernel_flags call vbc_get_kernel_flags then implement the rest directly.",
+      "range": {
+        "startLine": 109,
+        "startChar": 54,
+        "endLine": 109,
+        "endChar": 60
+      },
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_ed456976",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "Check |size| for \u003e\u003d (KERNEL_FIELD_OFFSET + 4)?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_862ef389",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "Sanity check |size| for \u003c\u003d sizeof(buf) too?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_86b593c1",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-03-20T16:42:01Z",
+      "side": 1,
+      "message": "Sanity check |size| here too?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

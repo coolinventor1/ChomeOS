@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46825452_eff1d668",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-20T17:55:46Z",
+      "side": 1,
+      "message": "Maybe use IS_ENABLED(MTD_PARTITIONED_MASTER) to avoid #ifdefs?",
+      "revId": "21361489f7a54707a6a6abbe09074af703b09cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_41823502",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-20T17:55:46Z",
+      "side": 1,
+      "message": "If we fail to add partitions do we want to keep master device? We\u0027ll might be returning error.",
+      "revId": "21361489f7a54707a6a6abbe09074af703b09cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_e1cfa95a",
+        "filename": "drivers/mtd/mtdpart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-20T17:55:46Z",
+      "side": 1,
+      "message": "Maybe use \"if (IS_ENABLED(MTD_PARTITIONED_MASTER))\"?",
+      "revId": "21361489f7a54707a6a6abbe09074af703b09cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

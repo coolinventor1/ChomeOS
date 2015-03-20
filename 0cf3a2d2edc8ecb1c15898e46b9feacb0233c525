@@ -22,6 +22,30 @@
       "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26e3a04b_c1d0a282",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-03-20T08:25:20Z",
+      "side": 1,
+      "message": "Because we define the max value of ABS_MT_PRESSURE is 255, if we multiply by PI, the value will over 255 (we usually using the weight small than 32 mm). Of cause we can extend the max value lager than 255, my concern is that such value ( \u003e 255) will impact the upper OS xdriver or not?",
+      "parentUuid": "a64230dc_71a140a1",
+      "range": {
+        "startLine": 829,
+        "startChar": 21,
+        "endLine": 829,
+        "endChar": 40
+      },
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66259842_70ccc9e3",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-20T22:45:13Z",
+      "side": 1,
+      "message": "No, the beauty of IS_ENABLED is that you can use it both in preprocessor and code. Like:\n\n     if (IS_ENABLED(MTD_PARTITIONED_MASTER)) {\n            err \u003d add_mtd_device(...);\n            ...\n     }",
+      "revId": "9eeafa3d1bfb5bdff61559ae07dca3b3f463dc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

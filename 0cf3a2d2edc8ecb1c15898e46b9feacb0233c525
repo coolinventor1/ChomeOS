@@ -46,6 +46,30 @@
       "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_a6b217d6",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2015-03-20T16:42:43Z",
+      "side": 1,
+      "message": "I think it will be fine to clamp at 255. In the upper layers, we usually consider anything \u003e 200 to be a palm. If we test and have problems, we can revisit, but I think this will be the cleanest solution.\n\nThanks!",
+      "parentUuid": "26e3a04b_c1d0a282",
+      "range": {
+        "startLine": 829,
+        "startChar": 21,
+        "endLine": 829,
+        "endChar": 40
+      },
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

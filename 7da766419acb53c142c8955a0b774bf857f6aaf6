@@ -211,6 +211,30 @@
       "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266e407b_6cb89328",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-03-20T21:11:28Z",
+      "side": 1,
+      "message": "Hi Andrew, Sifan:\n\nI tried removing the cs-gpios handling from the driver and relying in the SPI core instead. However, this breaks the driver.\n\nSifan: Can you explain what sort of requirements are involved in the GPIO assertion and what\u0027s needed to allow the SPI core to control it?",
+      "parentUuid": "e5ca5990_93d63cc6",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 2
+      },
+      "revId": "7da766419acb53c142c8955a0b774bf857f6aaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46825452_4f7a62b8",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "no need this? or ~ACCESS_TYPE_LONG_AUTO_INCREMENT",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 50
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_4d89fdf2",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "initialize to 0?",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 9
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_c1770589",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "not sure if this is what you want.\nif i\u003d0 and offset is 0x800.\nYou want to get value from inb (0x800 + 0x804) instead of inb(0x804)?",
+      "range": {
+        "startLine": 142,
+        "startChar": 17,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_0d08e5ac",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 144,
+        "startChar": 17,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_af13ce59",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "if( offset \u003e\u003d MEC_EMI_RANGE_START \u0026\u0026 offset \u003c\u003d MEC_EMI_RANGE_END)\n\nreturn error if offset \u003e MEC_EMI_RANGE_END?\n\nI have a question about if offset \u003d 0x7FF, but the length is 2. It needs to call both generic and mec?",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 64
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_0fc69a49",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "if( offset \u003e\u003d MEC_EMI_RANGE_START \u0026\u0026 offset \u003c\u003d MEC_EMI_RANGE_END)\n\nreturn error if offset \u003e MEC_EMI_RANGE_END?\n\nI have a question about if offset \u003d 0x7FF, but the length is 2. It needs to call both generic and mec?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 64
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_2f635ec2",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-20T17:27:01Z",
+      "side": 1,
+      "message": "move mec prior to generic?\n\nwhat happens if we use generic function to test EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID on Microchip? Always impossible to get \"EC\"?",
+      "range": {
+        "startLine": 471,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 21
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

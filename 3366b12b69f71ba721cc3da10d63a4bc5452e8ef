@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a1e40d_8e9b5b4c",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2015-03-20T23:24:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t the mutex need to protect this code too?\n\nOtherwise, one process setting kernel flags and another process writing some other offset in nv storage will walk over each other.  (That is, both writes will succeed, and the checksum will be valid, but one of them will be discarded.)",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 43
+      },
+      "revId": "3366b12b69f71ba721cc3da10d63a4bc5452e8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

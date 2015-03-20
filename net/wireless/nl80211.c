@@ -1286,6 +1286,12 @@ static int nl80211_send_wiphy(struct sk_buff *msg, u32 portid, u32 seq, int flag
 		     dev->wiphy.extended_capabilities_mask)))
 		goto nla_put_failure;
 
+	if (dev->wiphy.max_ap_assoc_sta &&
+	    nla_put_u32(msg, NL80211_ATTR_MAX_AP_ASSOC_STA,
+			dev->wiphy.max_ap_assoc_sta))
+		goto nla_put_failure;
+
+
 	return genlmsg_end(msg, hdr);
 
  nla_put_failure:

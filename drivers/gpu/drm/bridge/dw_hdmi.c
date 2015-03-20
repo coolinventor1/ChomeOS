@@ -1369,6 +1369,11 @@ static void hdmi_disable_overflow_interrupts(struct dw_hdmi *hdmi)
 		    HDMI_IH_MUTE_FC_STAT2);
 }
 
+static void hdmi_disable_gcp_packet(struct dw_hdmi *hdmi)
+{
+	hdmi_modb(hdmi, 0x00, 0x004, HDMI_FC_DATAUTO3);
+}
+
 static void hdmi_set_avmute(struct dw_hdmi *hdmi)
 {
 	hdmi_writeb(hdmi, HDMI_FC_GCP_SET_AVMUTE, HDMI_FC_GCP);
@@ -1392,6 +1397,8 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 {
 	int ret;
+
+	hdmi_disable_gcp_packet(hdmi);
 
 	hdmi_set_avmute(hdmi);
 

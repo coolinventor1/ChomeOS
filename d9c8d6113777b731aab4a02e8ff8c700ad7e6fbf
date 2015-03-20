@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "068cdc85_41d9d575",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "I would prefer that too, but kernel coding standards prohibit it.  More precisely, I had originally written \"\u003d false\" in all the right places, but the pre-submit script rejected them.",
+      "parentUuid": "66259842_8dccf5b6",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66259842_0dc0e57b",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-20T16:42:01Z",
       "side": 1,
       "message": "initial value required here -- read-before-init on line 422?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_21e7f12a",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "66259842_0dc0e57b",
       "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "46825452_6f596618",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Yes.  It\u0027s unfortunate.",
+      "parentUuid": "66259842_0de7852a",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46825452_9c03aac5",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-03-20T16:42:01Z",
       "side": 1,
       "message": "nit: s/we sent//",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_8d31559d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46825452_9c03aac5",
       "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "46825452_af450e25",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "I had inadvertently changed the spaces into tabs.  I don\u0027t really want to change extra code with this CL.",
+      "parentUuid": "068cdc85_6b35da53",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66259842_4d1b3d9f",
         "filename": "drivers/platform/chromeos.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2015-03-20T16:42:01Z",
       "side": 1,
       "message": "style nit: document literal args\nE.g.\n\nreturn vbc_get_or_set_kernel_flags(true /* \u0027Get\u0027 operation. */,\n                                   flags,\n                                   0 /* Not used for get. */,\n                                   0 /* Not used for get. */);",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_b212558d",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66259842_4d1b3d9f",
       "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -144,6 +252,30 @@
     },
     {
       "key": {
+        "uuid": "068cdc85_01e8ada9",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "I know but it will remain awkward, possibly more so, because I am reading a larger blob than just the kernel flags, and I need to write the entire blob back, so if I separate these into a read and a write function, then I either have to repeat the read in the write, or carry context from one to the other.\n\nI guess I could save the blob into a static buffer but that seems dangerous.",
+      "parentUuid": "66259842_0d35450a",
+      "range": {
+        "startLine": 109,
+        "startChar": 54,
+        "endLine": 109,
+        "endChar": 60
+      },
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66259842_ed456976",
         "filename": "drivers/platform/chromeos.c",
         "patchSetId": 1
@@ -161,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "46825452_af78ae43",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66259842_ed456976",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068cdc85_862ef389",
         "filename": "drivers/platform/chromeos.c",
         "patchSetId": 1
@@ -172,6 +322,24 @@
       "writtenOn": "2015-03-20T16:42:01Z",
       "side": 1,
       "message": "Sanity check |size| for \u003c\u003d sizeof(buf) too?",
+      "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66259842_6d3e393f",
+        "filename": "drivers/platform/chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-20T17:37:40Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "068cdc85_862ef389",
       "revId": "d9c8d6113777b731aab4a02e8ff8c700ad7e6fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

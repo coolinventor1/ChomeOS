@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "068cdc85_02d0acfb",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46825452_4f7a62b8",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 50
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66259842_4d89fdf2",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-20T17:27:01Z",
       "side": 1,
       "message": "initialize to 0?",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 9
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "068cdc85_a2b520c1",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66259842_4d89fdf2",
       "range": {
         "startLine": 135,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "068cdc85_c2d94421",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068cdc85_c1770589",
+      "range": {
+        "startLine": 142,
+        "startChar": 17,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66259842_0d08e5ac",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-03-20T17:27:01Z",
       "side": 1,
       "message": "same as above.",
+      "range": {
+        "startLine": 144,
+        "startChar": 17,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_8dab7253",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66259842_0d08e5ac",
       "range": {
         "startLine": 144,
         "startChar": 17,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "46825452_ed4a3e34",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "Yeah, we\u0027d need to call both to support such a read / write. In practice, I don\u0027t think we\u0027re ever going to read / write across the boundary. I\u0027ll consider adding an assert.",
+      "parentUuid": "46825452_af13ce59",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 64
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46825452_0fc69a49",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "66259842_bcca404c",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "^^ above.",
+      "parentUuid": "46825452_0fc69a49",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 64
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46825452_2f635ec2",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2015-03-20T17:27:01Z",
       "side": 1,
       "message": "move mec prior to generic?\n\nwhat happens if we use generic function to test EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID on Microchip? Always impossible to get \"EC\"?",
+      "range": {
+        "startLine": 471,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 21
+      },
+      "revId": "d57e9617e8928172d1b16e8542f35da058bd48fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46825452_cd397a88",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-20T18:35:51Z",
+      "side": 1,
+      "message": "I think it needs to stay in this order. On \u0027generic\u0027 platforms, I think the write to cros_ec_lpc_mec_emi_write_address may be destructive. I\u0027m not sure what memory space is read when by the inb from the generic function on the mec. I\u0027ll look into it.",
+      "parentUuid": "46825452_2f635ec2",
       "range": {
         "startLine": 471,
         "startChar": 1,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69cf0d8_42b14073",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-21T20:45:09Z",
+      "side": 1,
+      "message": "If you need a good reset, why not use something like topdbg_srstn_req or core0_dbg_srstn_req?  ...or dap_srstn_req / dap_sys_srstn_req?  ...or coresight_srstn_req?  Not sure which of those would actually work...\n\n...you\u0027d want to do that using the official reset mechanism if possible...",
+      "revId": "285912893f8d34a86b60ebd147c304ac2e62fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

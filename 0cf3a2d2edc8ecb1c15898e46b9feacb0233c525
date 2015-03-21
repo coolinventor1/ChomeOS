@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46aed4fa_92341c10",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-03-21T10:24:48Z",
+      "side": 1,
+      "message": "I am sorry, it is too few reserved bits can be release for constant value in our i2c package, so, we think feedback one bit form firmware and other advance process can be handle by driver is better way for us.",
+      "parentUuid": "46825452_c8f16817",
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a64230dc_71a140a1",
         "filename": "drivers/input/mouse/elan_i2c_core.c",
         "patchSetId": 1
@@ -102,6 +120,30 @@
       "side": 1,
       "message": "I am sorry, why do we want to modify the pressure? We have separate events to encode the area of the contact.",
       "parentUuid": "068cdc85_a6b217d6",
+      "range": {
+        "startLine": 829,
+        "startChar": 21,
+        "endLine": 829,
+        "endChar": 40
+      },
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6ba6836_2ff6a9dc",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-03-21T10:24:48Z",
+      "side": 1,
+      "message": "Actually, the pressure value will different on different touchpad resolution when using the same weight. For example, we put the 10 mm weight on two different touchpad resolution, the pressure value maybe like this.\n              \nTP1 x,y resolution 2000,1600 --\u003e pressure value : 30\nTP2 x,y resolution  1700,1400 --\u003e pressure value: 28\nThe ideal value for 10mm weight --\u003e pressure value: 25 (ignore PI) \n\nNow, we want to normalize the pressure value to meet the ideal value, even on different touchpad resolution, and this will let upper OS doesn\u0027t need to fine tune the pressure parameters any more. \n\nOn the other hand, because we also need to satisfied all the MP machines which include older firmware (non-normalization), we think provide one flag to checking will be a better idea. Thank you.",
+      "parentUuid": "46825452_a8c2e4af",
       "range": {
         "startLine": 829,
         "startChar": 21,

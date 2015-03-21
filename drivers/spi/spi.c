@@ -412,7 +412,7 @@ int spi_add_device(struct spi_device *spi)
 	static DEFINE_MUTEX(spi_add_lock);
 	struct spi_master *master = spi->master;
 	struct device *dev = master->dev.parent;
-	int status;
+	int status, ret, cs_gpio_init;
 
 	/* Chipselects are numbered 0..max; validate. */
 	if (spi->chip_select >= master->num_chipselect) {
@@ -438,8 +438,19 @@ int spi_add_device(struct spi_device *spi)
 		goto done;
 	}
 
-	if (master->cs_gpios)
+	if (master->cs_gpios) {
 		spi->cs_gpio = master->cs_gpios[spi->chip_select];
+
+		cs_gpio_init = (spi->mode & SPI_CS_HIGH) ?
+				GPIOF_OUT_INIT_LOW : GPIOF_OUT_INIT_HIGH;
+		ret = devm_gpio_request_one(dev, spi->cs_gpio, cs_gpio_init,
+					    "spi-cs");
+		if (ret) {
+			dev_err(dev, "can't request chipselect gpio %d\n",
+					spi->cs_gpio);
+			goto done;
+		}
+	}
 
 	/* Drivers may modify this initial i/o setup, but will
 	 * normally rely on the device being setup.  Devices

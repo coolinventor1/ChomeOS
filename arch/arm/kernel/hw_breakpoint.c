@@ -38,6 +38,12 @@
 #include <asm/traps.h>
 #include <asm/hardware/coresight.h>
 
+#ifdef CONFIG_ARCH_ROCKCHIP
+
+static bool arm_dbg_regs_available = true;
+
+#endif
+
 /* Breakpoint currently in use for each BRP. */
 static DEFINE_PER_CPU(struct perf_event *, bp_on_reg[ARM_MAX_BRP]);
 
@@ -896,6 +902,12 @@ static int debug_reg_trap(struct pt_regs *regs, unsigned int instr)
 	pr_warning("Debug register access (0x%x) caused undefined instruction on CPU %d\n",
 		   instr, cpu);
 
+#ifdef CONFIG_ARCH_ROCKCHIP
+
+	arm_dbg_regs_available = false;
+
+#endif
+
 	/* Set the error flag for this CPU and skip the faulting instruction. */
 	cpumask_set_cpu(cpu, &debug_err_mask);
 	instruction_pointer(regs) += 4;
@@ -983,6 +995,20 @@ static void reset_ctrl_regs(void *unused)
 	 * enabling monitor mode.
 	 */
 clear_vcr:
+
+#ifdef CONFIG_ARCH_ROCKCHIP
+
+	/*
+	 * If we've got an undefined instruction exception,
+	 * just return and avoid panic.
+	 */
+	if (!arm_dbg_regs_available) {
+		pr_warn_once("Debug registers are not available\n");
+		return;
+	}
+
+#endif
+
 	ARM_DBG_WRITE(c0, c7, 0, 0);
 	isb();
 
@@ -1037,8 +1063,25 @@ static struct notifier_block dbg_reset_nb = {
 static int dbg_cpu_pm_notify(struct notifier_block *self, unsigned long action,
 			     void *v)
 {
+
+#ifndef CONFIG_ARCH_ROCKCHIP
+
 	if (action == CPU_PM_EXIT)
 		reset_ctrl_regs(NULL);
+
+#else
+
+	/*
+	 * Sometimes the debug module may not work well after resume...
+	 * Don't know why, but let's trap that undefined instruction for now...
+	 */
+	if (action == CPU_PM_EXIT && arm_dbg_regs_available) {
+		register_undef_hook(&debug_reg_hook);
+		reset_ctrl_regs(NULL);
+		unregister_undef_hook(&debug_reg_hook);
+	}
+
+#endif
 
 	return NOTIFY_OK;
 }

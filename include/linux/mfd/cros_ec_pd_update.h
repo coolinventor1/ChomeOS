@@ -48,6 +48,7 @@ struct cros_ec_pd_update_data {
 
 	int num_ports;
 	int force_update;
+	int gfu_forced;
 };
 
 #define PD_ID_MAJOR_SHIFT 0

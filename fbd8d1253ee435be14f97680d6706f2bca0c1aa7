@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46aed4fa_f5f11217",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2015-03-23T16:38:21Z",
+      "side": 1,
+      "message": "Ok. Will address this in the next patchset.",
+      "parentUuid": "c6a1e40d_38a8a655",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 26
+      },
+      "revId": "fbd8d1253ee435be14f97680d6706f2bca0c1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a69cf0d8_a5f0e9de",
         "filename": "arch/mips/boot/dts/pistachio.dtsi",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "26b1e057_7a54ed25",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2015-03-23T16:38:21Z",
+      "side": 1,
+      "message": "Ok. Will address this in the next patchset.",
+      "parentUuid": "a69cf0d8_a5f0e9de",
+      "range": {
+        "startLine": 654,
+        "startChar": 1,
+        "endLine": 654,
+        "endChar": 3
+      },
+      "revId": "fbd8d1253ee435be14f97680d6706f2bca0c1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86160cff_2985f508",
         "filename": "arch/mips/boot/dts/pistachio.dtsi",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-03-23T16:33:38Z",
       "side": 1,
       "message": "Since the adc has an external interfaces (the ADC* pins), it should probably have status \u003d \"disbaled\" here and then explicitly enabled in the board-level DTS files.",
+      "range": {
+        "startLine": 656,
+        "startChar": 1,
+        "endLine": 656,
+        "endChar": 18
+      },
+      "revId": "fbd8d1253ee435be14f97680d6706f2bca0c1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6ba6836_f2780645",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2015-03-23T16:38:21Z",
+      "side": 1,
+      "message": "Ok. Will address this in the next patchset.",
+      "parentUuid": "86160cff_2985f508",
       "range": {
         "startLine": 656,
         "startChar": 1,

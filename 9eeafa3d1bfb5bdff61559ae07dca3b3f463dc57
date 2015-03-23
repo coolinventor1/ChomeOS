@@ -16,6 +16,24 @@
       "revId": "9eeafa3d1bfb5bdff61559ae07dca3b3f463dc57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a69cf0d8_21cce806",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-03-23T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66259842_70ccc9e3",
+      "revId": "9eeafa3d1bfb5bdff61559ae07dca3b3f463dc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

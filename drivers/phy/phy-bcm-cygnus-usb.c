@@ -453,7 +453,7 @@ static int bcm_phy_probe(struct platform_device *pdev)
 		if (!port)
 			return -ENOMEM;
 
-		port->generic_phy = devm_phy_create(dev, child, &ops);
+		port->generic_phy = devm_phy_create(dev, child, &ops, NULL);
 		if (IS_ERR(port->generic_phy)) {
 			error = PTR_ERR(port->generic_phy);
 			dev_err(dev, "Failed to create phy %u: %d",

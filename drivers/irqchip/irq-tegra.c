@@ -49,13 +49,13 @@
 #define ICTLR_COP_IEP_CLASS	0x3c
 
 #define FIRST_LEGACY_IRQ 32
-#define TEGRA_MAX_NUM_ICTLRS	5
+#define TEGRA_MAX_NUM_ICTLRS	6
 
 #define SGI_MASK 0xFFFF
 
 static int num_ictlrs;
 
-static void __iomem *ictlr_reg_base[] = { NULL, NULL, NULL, NULL, NULL };
+static void __iomem *ictlr_reg_base[TEGRA_MAX_NUM_ICTLRS];
 
 #ifdef CONFIG_PM_SLEEP
 static u32 cop_ier[TEGRA_MAX_NUM_ICTLRS];
@@ -273,7 +273,12 @@ static const struct tegra_ictlr_soc tegra30_ictlr_soc = {
 	.num_ictlrs = 5,
 };
 
+static const struct tegra_ictlr_soc tegra210_ictlr_soc = {
+	.num_ictlrs = 6,
+};
+
 static const struct of_device_id ictlr_matches[] = {
+	{ .compatible = "nvidia,tegra210-ictlr", .data = &tegra210_ictlr_soc },
 	{ .compatible = "nvidia,tegra30-ictlr", .data = &tegra30_ictlr_soc },
 	{ .compatible = "nvidia,tegra20-ictlr", .data = &tegra20_ictlr_soc },
 	{ }
@@ -350,8 +355,7 @@ static int __init tegra_irq_init(struct device_node *np,
 	 * ignore it here. On T210, its the same case except thre
 	 * are technically 7 controllers.
 	 */
-	if (of_machine_is_compatible("nvidia,tegra132") ||
-	    of_machine_is_compatible("nvidia,tegra210"))
+	if (of_machine_is_compatible("nvidia,tegra132"))
 		num_ictlrs--;
 
 	if (num_ictlrs != max_ictlrs) {
@@ -393,7 +397,8 @@ static int __init tegra_irq_init(struct device_node *np,
 
 	return 0;
 }
-#ifdef CONFIG_ARCH_TEGRA_132_SOC
+#if defined(CONFIG_ARCH_TEGRA_132_SOC) || defined(CONFIG_ARCH_TEGRA_210_SOC)
+IRQCHIP_DECLARE(tegra210_irq_chip, "nvidia,tegra210-ictlr", tegra_irq_init);
 IRQCHIP_DECLARE(tegra30_irq_chip, "nvidia,tegra30-ictlr", tegra_irq_init);
 IRQCHIP_DECLARE(tegra20_irq_chip, "nvidia,tegra20-ictlr", tegra_irq_init);
 #else

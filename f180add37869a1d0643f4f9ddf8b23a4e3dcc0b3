@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fb9632_e721b0ca",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-24T19:54:07Z",
+      "side": 1,
+      "message": "At the last line of the function comment",
+      "revId": "f180add37869a1d0643f4f9ddf8b23a4e3dcc0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3fb9632_67eec0b7",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-24T19:54:07Z",
+      "side": 1,
+      "message": "Do you expect several cros_ec_lp devices in a given system with different way to access the IO space?\nWhy not just call cros_ec_lpc_read_bytes_generic directly?\n\nI assume the way to access LPC will be known at compile time and you will use #difdef CONFIG_... to set the proper low level function.",
+      "revId": "f180add37869a1d0643f4f9ddf8b23a4e3dcc0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c63d64a0_3170ead6",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-03-24T14:38:08Z",
+      "side": 1,
+      "message": "Should reserved channels be specified per board?",
+      "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

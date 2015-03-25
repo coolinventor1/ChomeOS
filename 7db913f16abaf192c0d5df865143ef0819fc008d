@@ -34,6 +34,24 @@
       "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63002af0_5bc163d0",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2015-03-25T05:28:20Z",
+      "side": 1,
+      "message": "Since the RPU is the only device that requires the channels to be reserved, I think it should be ok to have this in the dtsi as the default.  If a board needs to override that for some reason, I think it still can do via the dts file.",
+      "parentUuid": "a324e2ad_adf01ddf",
+      "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

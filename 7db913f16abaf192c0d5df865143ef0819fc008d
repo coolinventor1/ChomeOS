@@ -163,6 +163,30 @@
       "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63002af0_1e94e940",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2015-03-25T11:59:53Z",
+      "side": 1,
+      "message": "If the modified regulator name is approved, the driver requests the regulator with the modified name with the following patch.\n\nhttps://chromium-review.googlesource.com/#/c/262410/",
+      "parentUuid": "23147232_3c68ddee",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

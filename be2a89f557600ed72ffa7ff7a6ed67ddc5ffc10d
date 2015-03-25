@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "834c3e8c_988fe5a7",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-25T23:00:20Z",
+      "side": 1,
+      "message": "Nit: I\u0027d rather you did not initialize local variables unless needed. This way compiler has a chance to warn you if you add a new code path and forget to assign the variable there.",
+      "revId": "be2a89f557600ed72ffa7ff7a6ed67ddc5ffc10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "834c3e8c_7802e990",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-25T23:00:20Z",
+      "side": 1,
+      "message": "Nit: I do not think this initialization is needed.",
+      "revId": "be2a89f557600ed72ffa7ff7a6ed67ddc5ffc10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

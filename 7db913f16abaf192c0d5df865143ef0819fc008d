@@ -139,6 +139,30 @@
       "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23147232_3c68ddee",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-03-25T11:47:03Z",
+      "side": 1,
+      "message": "The driver is already requesting the regulator using this name. If we use another name, I think we\u0027d be breaking the DT compatibility.\n\nGuess it\u0027s safe at this point, but we should comment about this in the commit log.",
+      "parentUuid": "435fa627_333b7a80",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "7db913f16abaf192c0d5df865143ef0819fc008d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

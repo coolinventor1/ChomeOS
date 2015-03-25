@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fb9632_8f9b1a4b",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-25T16:18:38Z",
+      "side": 1,
+      "message": "code duplication between line 533 and 522:\n#ifndef IS_ENABLED(MTD_PARTITIONED_MASTER)\n if (err \u003d\u003d 0)\n#endif\n {\n     err \u003d add_mtd_device(mtd);\n     ...\n#ifndef IS_ENABLED(MTD_PARTITIONED_MASTER)\n } else {\n#endif\n     err \u003d add_mtd_partitions(mtd, real_parts, nbpa\n     ...\n }",
+      "revId": "d06d26f00ea7f2047889fd364381609718877380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

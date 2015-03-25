@@ -16,6 +16,24 @@
       "revId": "d06d26f00ea7f2047889fd364381609718877380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "834c3e8c_6aa5732a",
+        "filename": "drivers/mtd/mtdcore.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-03-25T21:49:45Z",
+      "side": 1,
+      "message": "Fixed through a refactoring, suggested by dtor. What do you think?",
+      "parentUuid": "c3fb9632_8f9b1a4b",
+      "revId": "d06d26f00ea7f2047889fd364381609718877380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c3fb9632_2abab420",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T17:33:57Z",
+      "side": 1,
+      "message": "Is it that we can\u0027t get a missing RTO for a stop command, or that we don\u0027t care?\n\nMaybe you should be keying off of SDMMC_CMD_RESP_EXP ?",
+      "parentUuid": "e3425a4b_2fed4988",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a31f8253_184089f2",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "2362b2ee_1e83d951",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T17:33:57Z",
+      "side": 1,
+      "message": "Does something prevent the CMD done interrupt and RTO interrupt from happening at the same time?  Said another way: if nothing happens after RTO interupt that causes the \"CMD done\" interrupt to come then they could possibly come at the same time and thus the code must already handle it.\n\nSince I guess the code doesn\u0027t handle it, it must mean that you\u0027re missing something else.  My thought would be that the CMD done interrupt you\u0027re expecting should have come from the \"stop\" command.  ...so maybe if you move your timer into dw_mci_start_command() it will be fixed.",
+      "parentUuid": "2339d2d0_f1af280d",
+      "range": {
+        "startLine": 1726,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 7
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30dfa2c_174cd44d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -119,6 +161,23 @@
     },
     {
       "key": {
+        "uuid": "c3fb9632_acb141f9",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T17:33:57Z",
+      "side": 1,
+      "message": "If you extend this to being used for stop commands you might need to add additional states here.",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "831efe57_74ac289e",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -136,6 +195,23 @@
         "endLine": 2781,
         "endChar": 37
       },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c352b622_8c78cbbd",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T17:33:57Z",
+      "side": 1,
+      "message": "Consider a warning here.  It\u0027s a bad sign if you get an unexpected timeout.  If you are seeing them chances are you\u0027ll eventually get unlucky and the timeout will happen when the next command is in the STATE_SENDING_CMD state.",
       "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

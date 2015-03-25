@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c352b622_667fee65",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-25T16:12:19Z",
+      "side": 1,
+      "message": "the logic is inverted:\ncros_ec_lpc_read_byte (read 1 byte) calls\n   cros_ec_lpc_write_bytes (read n byets) calls\n       inb (read 1 byte).\n\nIt should be:\ncros_ec_lpc_write_bytes (read n byets) calls\n   cros_ec_lpc_read_byte (read 1 byte) calls\n       inb (read 1 byte).\n\ncros_ec_lpc_read_byte being just a shim over inb.",
+      "revId": "d6e3057418322a28055f7edbe20d9bb0ed78bd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3fb9632_ef285e7d",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-25T16:12:19Z",
+      "side": 1,
+      "message": "cros_ec_lpc_read_byte(...)",
+      "revId": "d6e3057418322a28055f7edbe20d9bb0ed78bd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

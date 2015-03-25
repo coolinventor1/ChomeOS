@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2362b2ee_98e36148",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-25T16:23:02Z",
+      "side": 1,
+      "message": "I want to use cros_ec_lpc_write_bytes / cros_ec_lpc_read_bytes as the \u0027real\u0027 interface, since there are other read/write protocols that can be optimized when writing multiple bytes at a time (see follow-up mec1322 CL). I intended read_byte / write_byte as functions to make the code cleaner in certain places (for example, if we just want to read and check a value, we don\u0027t have to declare an extra variable). Anyway, it seems confusing, so I will just remove read_byte and write_byte altogether. The code won\u0027t become much worse.",
+      "parentUuid": "c352b622_667fee65",
+      "revId": "d6e3057418322a28055f7edbe20d9bb0ed78bd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3fb9632_ef285e7d",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 3

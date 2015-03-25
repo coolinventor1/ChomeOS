@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e30dfa2c_77f2f0b6",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "Why not start the timer here?",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a31f8253_184089f2",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "Why is this different from the case when a real RTO interrupt fires?",
+      "range": {
+        "startLine": 1726,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 7
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30dfa2c_174cd44d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "Seems like you need to delete the timer here, too?  I don\u0027t think that all CMD errors are guaranteed to set CMD_DONE and you wouldn\u0027t want the timer to keep running...",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "831efe57_74ac289e",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "You are basically just making up for a missing interrupt, right?  Since the interrupt handler didn\u0027t need this flag with a proper functioning \"RTO\" interrupt, you shouldn\u0027t either.",
+      "range": {
+        "startLine": 2781,
+        "startChar": 2,
+        "endLine": 2781,
+        "endChar": 37
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a31f8253_586961a3",
+        "filename": "include/linux/mmc/dw_mmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "You never use the DATA_TIMEOUT.\n\n...and I don\u0027t understand why you need these flags anyway...",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30dfa2c_d78f7cf8",
+        "filename": "include/linux/mmc/dw_mmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-25T00:09:20Z",
+      "side": 1,
+      "message": "what is the \"id\" for?",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3425a4b_2fed4988",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-25T02:07:08Z",
+      "side": 1,
+      "message": "start_ommand can also be called by send_stop_command.\nso maybe we cann\u0027t add timer here.",
+      "parentUuid": "e30dfa2c_77f2f0b6",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a31f8253_184089f2",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2339d2d0_f1af280d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-25T02:07:08Z",
+      "side": 1,
+      "message": "If we got RTO interrupt, we must also get CMD done interrupt, which will set EVENT_CMD_COMPLETE again.\nso we need set EVENT_CMD_COMPLETE to enter STATE_SENDING_STOP",
+      "parentUuid": "a31f8253_184089f2",
+      "range": {
+        "startLine": 1726,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 7
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30dfa2c_174cd44d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2015-03-25T00:09:20Z",
       "side": 1,
       "message": "Seems like you need to delete the timer here, too?  I don\u0027t think that all CMD errors are guaranteed to set CMD_DONE and you wouldn\u0027t want the timer to keep running...",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3425a4b_0ff2856a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-25T02:07:08Z",
+      "side": 1,
+      "message": "ok, I will fix at the next patch",
+      "parentUuid": "e30dfa2c_174cd44d",
       "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e3425a4b_af0019b9",
+        "filename": "include/linux/mmc/dw_mmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-25T02:07:08Z",
+      "side": 1,
+      "message": "OK, I will fix it at next patch",
+      "parentUuid": "a31f8253_586961a3",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30dfa2c_d78f7cf8",
         "filename": "include/linux/mmc/dw_mmc.h",
         "patchSetId": 1
@@ -110,6 +188,24 @@
       "writtenOn": "2015-03-25T00:09:20Z",
       "side": 1,
       "message": "what is the \"id\" for?",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3425a4b_8ffd5537",
+        "filename": "include/linux/mmc/dw_mmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-25T02:07:08Z",
+      "side": 1,
+      "message": "This is my mistake ,I will fix at next patch",
+      "parentUuid": "e30dfa2c_d78f7cf8",
       "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

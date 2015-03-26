@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63758ab8_e7fbcaba",
+        "filename": "arch/mips/boot/dts/pistachio.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-26T22:24:51Z",
+      "side": 1,
+      "message": "nit: name the node \"wifi\" rather than uccp.",
+      "range": {
+        "startLine": 786,
+        "startChar": 7,
+        "endLine": 786,
+        "endChar": 11
+      },
+      "revId": "06ec6994fbdeed38427c6f327503fd6bfa49ef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

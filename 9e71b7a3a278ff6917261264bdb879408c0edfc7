@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "2339d2d0_0b93912a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-26T06:57:59Z",
+      "side": 1,
+      "message": "CMD done interrupt must come before cmd error interrupt!\n1. cmd done --\u003e set EVENT_CMD_COMPLETE --\u003e tasklet-\u003e spin lock--\u003e handle --\u003e spin unlock\n2. cmd error -\u003e set EVENT_CMD_COMPLETE --\u003e tasklet --\u003e spin lock --\u003e handle --\u003e spin unlock.\n\nSo: \"cmd done -\u003e set EVENT_CMD_COMPLETE --\u003e cmd_error --\u003e\nset EVENT_CMD_COMPLET\" will NOT happend!(because there is\nspin lock in tasklet)",
+      "parentUuid": "2362b2ee_1e83d951",
+      "range": {
+        "startLine": 1726,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 7
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30dfa2c_174cd44d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -201,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "038e8eef_606492cf",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-26T06:57:59Z",
+      "side": 1,
+      "message": "This flags only to use to enter SENDING_STOP_STATE case.\nBut I think flat_tmo is not suitable.\nCan you give me some suggestions?",
+      "parentUuid": "831efe57_74ac289e",
+      "range": {
+        "startLine": 2781,
+        "startChar": 2,
+        "endLine": 2781,
+        "endChar": 37
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c352b622_8c78cbbd",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -212,6 +260,24 @@
       "writtenOn": "2015-03-25T17:33:57Z",
       "side": 1,
       "message": "Consider a warning here.  It\u0027s a bad sign if you get an unexpected timeout.  If you are seeing them chances are you\u0027ll eventually get unlucky and the timeout will happen when the next command is in the STATE_SENDING_CMD state.",
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4336c6df_0116d4d1",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1114250
+      },
+      "writtenOn": "2015-03-26T06:57:59Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "c352b622_8c78cbbd",
       "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -50,6 +50,32 @@ enum hdmi_datamap {
 	YCbCr422_12B = 0x12,
 };
 
+struct tmds_n_cts {
+	unsigned long tmds;
+	unsigned int cts;
+	unsigned int n;
+};
+
+static const struct tmds_n_cts n_cts_table[][3] = {
+/*fs = 32KHz               fs = 44.1KHz             fs = 48KHz */
+{ { 25175,  28125,  4576}, { 25175, 125875, 28224}, { 25175,  25175,  6144} },
+{ { 25200,  25200,  4096}, { 25200,  28000,  6272}, { 25200,  25200,  6144} },
+{ { 27000,  27000,  4096}, { 27000,  30000,  6272}, { 27000,  27000,  6144} },
+{ { 27027,  27027,  4096}, { 27027,  30030,  6272}, { 27027,  27027,  6144} },
+{ { 40000,  40000,  4096}, { 40000,  50000,  7056}, { 40000,  40000,  6144} },
+{ { 54000,  54000,  4096}, { 54000,  60000,  6272}, { 54000,  54000,  6144} },
+{ { 54054,  54054,  4096}, { 54000,  60060,  6272}, { 54000,  54054,  6144} },
+{ { 65000,  65000,  4096}, { 65000,  81250,  7056}, { 65000,  65000,  6144} },
+{ { 74176, 210937, 11648}, { 74176, 234375, 17836}, { 74176, 140625, 11648} },
+{ { 74250,  74250,  4096}, { 74250,  82500,  6272}, { 74250,  74250,  6144} },
+{ { 83500,  83500,  4096}, { 83500, 104375,  7056}, { 83500,  83500,  6144} },
+{ {106500, 106500,  4096}, {106500,  88750,  4704}, {106500, 106500,  6144} },
+{ {108000, 108000,  4096}, {108000, 135000,  7056}, {108000, 108000,  6144} },
+{ {148352, 421875, 11648}, {148352, 234375,  8918}, {148352, 140625,  5824} },
+{ {148500, 148500,  4096}, {148500, 165000,  6272}, {148500, 148500,  6144} },
+{ {297000, 222750,  3072}, {297000, 247500,  4704}, {297000, 247500,  5120} },
+};
+
 static const u16 csc_coeff_default[3][4] = {
 	{ 0x2000, 0x0000, 0x0000, 0x0000 },
 	{ 0x0000, 0x2000, 0x0000, 0x0000 },
@@ -285,209 +311,51 @@ static void hdmi_set_clock_regenerator(struct dw_hdmi *hdmi,
 	hdmi_writeb(hdmi, n & 0xff, HDMI_AUD_N1);
 }
 
-static unsigned int hdmi_compute_n(unsigned int freq, unsigned long pixel_clk,
-				   unsigned int ratio)
+static int hdmi_compute_n_cts(unsigned int freq, unsigned long pixel_clk,
+			      unsigned int *n, unsigned int *cts)
 {
-	unsigned int n = (128 * freq) / 1000;
-
-	switch (freq) {
-	case 32000:
-		if (pixel_clk == 25170000)
-			n = (ratio == 150) ? 9152 : 4576;
-		else if (pixel_clk == 27020000)
-			n = (ratio == 150) ? 8192 : 4096;
-		else if (pixel_clk == 74170000 || pixel_clk == 148350000)
-			n = 11648;
-		else
-			n = 4096;
-		break;
-
-	case 44100:
-		if (pixel_clk == 25170000)
-			n = 7007;
-		else if (pixel_clk == 25175000)
-			n = 28224;
-		else if (pixel_clk == 40000000)
-			n = 7056;
-		else if (pixel_clk == 54000000)
-			n = 6272;
-		else if (pixel_clk == 65000000)
-			n = 7056;
-		else if (pixel_clk == 74170000)
-			n = 17836;
-		else if (pixel_clk == 74250000)
-			n = 6272;
-		else if (pixel_clk == 83500000)
-			n = 7056;
-		else if (pixel_clk == 106500000)
-			n = 4074;
-		else if (pixel_clk == 108000000)
-			n = 4018;
-		else if (pixel_clk == 148350000)
-			n = (ratio == 150) ? 17836 : 8918;
-		else
-			n = 6272;
-		break;
-
-	case 48000:
-		if (pixel_clk == 25170000)
-			n = (ratio == 150) ? 9152 : 6864;
-		else if (pixel_clk == 25175000)
-			n = 6144;
-		else if (pixel_clk == 27020000)
-			n = (ratio == 150) ? 8192 : 6144;
-		else if (pixel_clk == 40000000)
-			n = 6144;
-		else if (pixel_clk == 54000000)
-			n = 6144;
-		else if (pixel_clk == 65000000)
-			n = 6144;
-		else if (pixel_clk == 74170000)
-			n = 11648;
-		else if (pixel_clk == 74250000)
-			n = 6144;
-		else if (pixel_clk == 83500000)
-			n = 6144;
-		else if (pixel_clk == 106500000)
-			n = 6144;
-		else if (pixel_clk == 108000000)
-			n = 6144;
-		else if (pixel_clk == 148350000)
-			n = (ratio == 150) ? 11648 : 5824;
-		else
-			n = 6144;
-		break;
-
-	case 88200:
-		n = hdmi_compute_n(44100, pixel_clk, ratio) * 2;
-		break;
-
-	case 96000:
-		n = hdmi_compute_n(48000, pixel_clk, ratio) * 2;
-		break;
-
-	case 176400:
-		n = hdmi_compute_n(44100, pixel_clk, ratio) * 4;
-		break;
-
-	case 192000:
-		n = hdmi_compute_n(48000, pixel_clk, ratio) * 4;
-		break;
-
-	default:
-		break;
+	int i;
+	for (i = 0; i < sizeof(n_cts_table)/sizeof(n_cts_table[0]); i++) {
+		if (pixel_clk < n_cts_table[i][0].tmds)
+			break;
 	}
 
-	return n;
-}
-
-static unsigned int hdmi_compute_cts(unsigned int freq, unsigned long pixel_clk,
-				     unsigned int ratio)
-{
-	unsigned int cts = 0;
-
-	pr_debug("%s: freq: %d pixel_clk: %ld ratio: %d\n", __func__, freq,
-		 pixel_clk, ratio);
+	if (i > sizeof(n_cts_table)/sizeof(n_cts_table[0]))
+		return -1;
 
 	switch (freq) {
 	case 32000:
-		if (pixel_clk == 297000000) {
-			cts = 222750;
-			break;
-		}
-	case 48000:
-	case 96000:
-	case 192000:
-		switch (pixel_clk) {
-		case 25175000:
-		case 25200000:
-		case 27000000:
-		case 40000000:
-		case 54000000:
-		case 65000000:
-		case 74250000:
-		case 83500000:
-		case 106500000:
-		case 108000000:
-		case 148500000:
-			cts = pixel_clk / 1000;
-			break;
-		case 297000000:
-			cts = 247500;
-			break;
-		/*
-		 * All other TMDS clocks are not supported by
-		 * DWC_hdmi_tx. The TMDS clocks divided or
-		 * multiplied by 1,001 coefficients are not
-		 * supported.
-		 */
-		default:
-			break;
-		}
+		*n = n_cts_table[i-1][0].n;
+		*cts = n_cts_table[i-1][0].cts;
 		break;
 	case 44100:
 	case 88200:
 	case 176400:
-		switch (pixel_clk) {
-		case 25175000:
-			cts = 125875;
-			break;
-		case 25200000:
-			cts = 28000;
-			break;
-		case 27000000:
-			cts = 30000;
-			break;
-		case 40000000:
-			cts = 50000;
-			break;
-		case 54000000:
-			cts = 60000;
-			break;
-		case 65000000:
-			cts = 81250;
-			break;
-		case 74250000:
-			cts = 82500;
-			break;
-		case 83500000:
-			cts = 104375;
-			break;
-		case 106500000:
-			cts = 88750;
-			break;
-		case 108000000:
-			cts = 76875;
-			break;
-		case 148500000:
-			cts = 165000;
-			break;
-		case 297000000:
-			cts = 247500;
-			break;
-		default:
-			break;
-		}
+		*n = freq / 44100 * n_cts_table[i-1][1].n;
+		*cts = n_cts_table[i-1][1].cts;
+		break;
+	case 48000:
+	case 96000:
+	case 192000:
+		*n = freq / 48000 * n_cts_table[i-1][2].n;
+		*cts = n_cts_table[i-1][2].cts;
 		break;
 	default:
-		break;
+		return -1;
 	}
-	if (ratio == 100)
-		return cts;
-	return (cts * ratio) / 100;
+
+	return 0;
 }
 
 static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 				     unsigned long pixel_clk)
 {
 	unsigned int clk_n, clk_cts;
+	int ret;
 
-	clk_n = hdmi_compute_n(hdmi->sample_rate, pixel_clk,
-			       hdmi->ratio);
-	clk_cts = hdmi_compute_cts(hdmi->sample_rate, pixel_clk,
-				   hdmi->ratio);
-
-	if (!clk_cts) {
+	ret = hdmi_compute_n_cts(hdmi->sample_rate, pixel_clk,
+				 &clk_n, &clk_cts);
+	if (ret < 0) {
 		dev_dbg(hdmi->dev, "%s: pixel clock not supported: %lu\n",
 			__func__, pixel_clk);
 		return;
@@ -1081,7 +949,6 @@ static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 		aspect_16_9 = true;
 	else
 		aspect_16_9 = false;
-
 
 	/* AVI Data Byte 1 */
 	if (hdmi->hdmi_data.enc_out_format == YCBCR444)

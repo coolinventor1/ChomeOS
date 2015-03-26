@@ -466,7 +466,7 @@ static enum cros_ec_pd_find_update_firmware_result cros_ec_find_update_firmware(
 			break;
 	}
 
-	if (i == firmware_image_count)
+	if ((i == firmware_image_count) || !img)
 		return PD_UNKNOWN_DEVICE;
 	else if (memcmp(hash_entry->dev_rw_hash, img->hash, PD_RW_HASH_SIZE)
 			== 0)

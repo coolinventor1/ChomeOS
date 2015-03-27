@@ -150,6 +150,30 @@
     },
     {
       "key": {
+        "uuid": "63758ab8_309d716b",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-27T17:51:49Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand how the spin lock is related to any of this.  The interrupt controller doesn\u0027t grab the spin lock that this function holds and neither does the timer, right?",
+      "parentUuid": "2339d2d0_0b93912a",
+      "range": {
+        "startLine": 1726,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 7
+      },
+      "revId": "9e71b7a3a278ff6917261264bdb879408c0edfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30dfa2c_174cd44d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1

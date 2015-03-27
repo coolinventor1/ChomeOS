@@ -544,14 +544,18 @@ int mtd_add_partition(struct mtd_info *master, const char *name,
 
 	/* the direct offset is expected */
 	if (offset == MTDPART_OFS_APPEND ||
-	    offset == MTDPART_OFS_NXTBLK)
+	    offset == MTDPART_OFS_NXTBLK) {
+	    	printk(KERN_ERR "offset is invalid %d\n", offset);
 		return -EINVAL;
+	}
 
 	if (length == MTDPART_SIZ_FULL)
 		length = master->size - offset;
 
-	if (length <= 0)
+	if (length <= 0) {
+	    	printk(KERN_ERR "length is invalid %d\n", length);
 		return -EINVAL;
+	}
 
 	part.name = name;
 	part.size = length;
@@ -560,8 +564,10 @@ int mtd_add_partition(struct mtd_info *master, const char *name,
 	part.ecclayout = NULL;
 
 	new = allocate_partition(master, &part, -1, offset);
-	if (IS_ERR(new))
+	if (IS_ERR(new)) {
+	    	printk(KERN_ERR "allocation failed %d\n", PTR_ERR(new));
 		return PTR_ERR(new);
+	}
 
 	start = offset;
 	end = offset + length;
@@ -585,6 +591,7 @@ int mtd_add_partition(struct mtd_info *master, const char *name,
 
 	return ret;
 err_inv:
+	printk(KERN_ERR "invalid\n");
 	mutex_unlock(&mtd_partitions_mutex);
 	free_partition(new);
 	return -EINVAL;

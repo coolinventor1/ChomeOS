@@ -22,6 +22,30 @@
       "revId": "cecaf7e92adfefe40e19c88d7d5bcaea45ed8e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63758ab8_8b8e937e",
+        "filename": "arch/mips/boot/dts/pistachio_buranku.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T22:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d246e8_37e12c97",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "cecaf7e92adfefe40e19c88d7d5bcaea45ed8e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

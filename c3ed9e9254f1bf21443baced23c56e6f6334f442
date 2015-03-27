@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a3ca80_fd7ee72a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-27T21:09:42Z",
+      "side": 1,
+      "message": "typo\nexplicitly and implicitly",
+      "range": {
+        "startLine": 14,
+        "startChar": 40,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "c3ed9e9254f1bf21443baced23c56e6f6334f442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_fd1dc51e",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-27T21:09:42Z",
+      "side": 1,
+      "message": "nit: Suggest change name to alloc_size or something like this",
+      "range": {
+        "startLine": 143,
+        "startChar": 10,
+        "endLine": 143,
+        "endChar": 19
+      },
+      "revId": "c3ed9e9254f1bf21443baced23c56e6f6334f442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63758ab8_85bbe4d4",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-03-27T21:09:42Z",
+      "side": 1,
+      "message": "compat_s_cmd.outsize",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 17
+      },
+      "revId": "c3ed9e9254f1bf21443baced23c56e6f6334f442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a3ca80_7dabd7d5",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/htt_tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-27T21:20:56Z",
+      "side": 1,
+      "message": "it would be good to add RA,TA of the frame to know which station is receiving the the frame and which AP (if we have multiple APs) is transmitting the frame.",
+      "revId": "f51514befe204237267039ba7fd3bb3752b8f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63a3ca80_3d8ebf80",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-03-27T21:20:56Z",
+      "side": 1,
+      "message": "same here. good to add TA/RA of the frame.",
+      "revId": "f51514befe204237267039ba7fd3bb3752b8f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

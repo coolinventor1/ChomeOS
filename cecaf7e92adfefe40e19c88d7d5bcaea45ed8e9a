@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43d246e8_37e12c97",
+        "filename": "arch/mips/boot/dts/pistachio_buranku.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T19:50:01Z",
+      "side": 1,
+      "message": "Maybe put the assigned-clocks/assigned-clock-rates for the MCLK in the DSP node instead, since it\u0027s the one that requires the rate to be set before probing?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "cecaf7e92adfefe40e19c88d7d5bcaea45ed8e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

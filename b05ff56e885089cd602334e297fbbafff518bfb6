@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a3ca80_8c822b00",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-27T17:52:06Z",
+      "side": 1,
+      "message": "Do you need to only do this for SDMMC_CMD_RESP_EXP ?",
+      "revId": "b05ff56e885089cd602334e297fbbafff518bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_ab205b50",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-27T17:52:06Z",
+      "side": 1,
+      "message": "I believe if you add STATE_SENDING_STOP to the timer then you no longer need the is_cto_timeout, but I can\u0027t swear to it.",
+      "range": {
+        "startLine": 1716,
+        "startChar": 12,
+        "endLine": 1716,
+        "endChar": 31
+      },
+      "revId": "b05ff56e885089cd602334e297fbbafff518bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_0e21759c",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-27T17:52:06Z",
+      "side": 1,
+      "message": "Essentially you\u0027re saying that the stop command is complete the moment you sent it.  That doesn\u0027t seem right.",
+      "range": {
+        "startLine": 1722,
+        "startChar": 4,
+        "endLine": 1726,
+        "endChar": 5
+      },
+      "revId": "b05ff56e885089cd602334e297fbbafff518bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_2b630b8a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-27T17:52:06Z",
+      "side": 1,
+      "message": "Also should include STATE_SENDING_CMD11 and STATE_SENDING_STOP, right?  It seems like it ought to be possible to get timeouts in those cases.",
+      "revId": "b05ff56e885089cd602334e297fbbafff518bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

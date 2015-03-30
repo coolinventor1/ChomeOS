@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "83143e89_6a6e53ae",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-30T23:53:55Z",
+      "side": 1,
+      "message": "What I meant can we instead of get_pressure_format use \"int get_pressure_adjustment(struct i2c *client, int *adjustment)\" and then here instead of treating it as flag use:\n\nscaled_pressure \u003d pressure + data-\u003epressure_adjustment;\n\nand get_pressure_adjustment() would store either 0, or ETP_PRESSURE_OFFSET, or some other value into data-\u003epressure_adjustment. This way if next hardware/firmware will require different adjustment value you can adjust to that instead of introducing yet another flag and so on.",
+      "parentUuid": "46aed4fa_92341c10",
+      "revId": "0cf3a2d2edc8ecb1c15898e46b9feacb0233c525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a64230dc_71a140a1",
         "filename": "drivers/input/mouse/elan_i2c_core.c",
         "patchSetId": 1

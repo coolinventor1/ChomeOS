@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b7bab3_f03b7649",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-30T22:26:15Z",
+      "side": 1,
+      "message": "through",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "c8fea5aa4274867836987779315f4f04ef1d2bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3b7bab3_9038fa4e",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-30T22:26:15Z",
+      "side": 1,
+      "message": "through",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "c8fea5aa4274867836987779315f4f04ef1d2bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3b7bab3_50d04280",
+        "filename": "drivers/mfd/cros_ec_mec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-30T22:26:15Z",
+      "side": 1,
+      "message": "how about?\nio_addr \u003d MEC_EMI_EC_DATA_B0 + (offset \u0026 0x3);\nwhile( i\u003c length)\n{\n  while(...)\n  {\n  }\n  io_addr \u003d MEC_EMI_EC_DATA_B0;\n}",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "c8fea5aa4274867836987779315f4f04ef1d2bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3ae3665_ef85d10a",
+        "filename": "include/linux/mfd/cros_ec_mec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-03-30T22:26:15Z",
+      "side": 1,
+      "message": "do we need this?",
+      "revId": "c8fea5aa4274867836987779315f4f04ef1d2bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

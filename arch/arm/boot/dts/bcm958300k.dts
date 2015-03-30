@@ -69,7 +69,7 @@
                reg = <0x18047000 0x1000>;
 
            flash: m25p80@0 {
-                   compatible = "micron,n25q256a", "m25p80";
+                   compatible = "spidev";
                    reg = <0>;
                    spi-max-frequency = <6200000>;
                    m25p,fast-read;

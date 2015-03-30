@@ -53,6 +53,13 @@ void mtk_drm_crtc_irq(struct mtk_drm_crtc *mtk_crtc)
 	struct drm_device *dev = mtk_crtc->base.dev;
 	unsigned long flags;
 
+	if (mtk_crtc->pending_ovl_config) {
+		mtk_crtc->pending_ovl_config = false;
+		OVLLayerConfig(&mtk_crtc->base,
+			mtk_crtc->pending_ovl_addr,
+			mtk_crtc->pending_ovl_format);
+	}
+
 	if (mtk_crtc->pending_ovl_cursor_config) {
 		mtk_crtc->pending_ovl_cursor_config = false;
 		OVLLayerConfigCursor(&mtk_crtc->base,
@@ -224,7 +231,10 @@ static void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params)
 	unsigned long flags;
 
 #ifndef PVRDRM
-	OVLLayerConfig(&mtk_crtc->base, mtk_crtc->flip_buffer->mva_addr, mtk_crtc->base.primary->fb->pixel_format);
+	mtk_crtc->pending_ovl_addr = mtk_crtc->flip_buffer->mva_addr;
+	mtk_crtc->pending_ovl_format =
+		mtk_crtc->base.primary->fb->pixel_format;
+	mtk_crtc->pending_ovl_config = true;
 #endif
 
 	spin_lock_irqsave(&dev->event_lock, flags);

@@ -146,6 +146,9 @@ struct mtk_drm_crtc {
 	struct fence *pending_fence;
 	bool pending_needs_vblank;
 
+	bool pending_ovl_config;
+	unsigned int pending_ovl_addr;
+	unsigned int pending_ovl_format;
 	bool pending_ovl_cursor_config;
 	unsigned int pending_ovl_cursor_addr;
 	int pending_ovl_cursor_x;

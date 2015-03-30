@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43308612_9ccafd4a",
+        "filename": "MAINTAINERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5239,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "Use indentation consistent with the rest of the file.",
+      "range": {
+        "startLine": 5239,
+        "startChar": 0,
+        "endLine": 5239,
+        "endChar": 53
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_4e7df72f",
+        "filename": "drivers/net/ethernet/linn/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "Inconsistent indentation.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_1cbeeda2",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "Makefiles generally don\u0027t need copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 79
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_9cd4bdc4",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "Is ERANGE really the appropriate error code here?  I would think that EINVAL makes more sense.",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_bcda61e9",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_5c7fd564",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T16:49:56Z",
+      "side": 1,
+      "message": "No need to include module_{init,exit} calls if they are empty.",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 30
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

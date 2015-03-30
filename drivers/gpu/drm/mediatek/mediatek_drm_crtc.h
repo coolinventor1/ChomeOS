@@ -145,6 +145,11 @@ struct mtk_drm_crtc {
 	struct drm_reservation_cb rcb;
 	struct fence *pending_fence;
 	bool pending_needs_vblank;
+
+	bool pending_ovl_cursor_config;
+	unsigned int pending_ovl_cursor_addr;
+	int pending_ovl_cursor_x;
+	int pending_ovl_cursor_y;
 };
 
 #define to_mtk_crtc(x) container_of(x, struct mtk_drm_crtc, base)

@@ -47,6 +47,7 @@ struct cpufreq_interactive_cpuinfo {
 	struct cpufreq_frequency_table *freq_table;
 	spinlock_t target_freq_lock; /*protects target freq */
 	unsigned int target_freq;
+	unsigned int target_max;
 	unsigned int floor_freq;
 	unsigned int max_freq;
 	u64 floor_validate_time;
@@ -364,7 +365,11 @@ static void cpufreq_interactive_timer(unsigned long data)
 	spin_lock_irqsave(&pcpu->target_freq_lock, flags);
 	do_div(cputime_speedadj, delta_time);
 	loadadjfreq = (unsigned int)cputime_speedadj * 100;
-	cpu_load = loadadjfreq / pcpu->target_freq;
+	/*
+	 * We want to scale by the last freq we set, not the current freq since
+	 * a policy update can change the cpufreq.
+	 */
+	cpu_load = loadadjfreq / pcpu->target_max;
 	tunables->boosted = tunables->boost_val || now < tunables->boostpulse_endtime;
 
 	if (cpu_load >= tunables->go_hispeed_load || tunables->boosted) {
@@ -535,6 +540,11 @@ static int cpufreq_interactive_get_max_freq(struct cpufreq_policy *policy)
 
 		if (pcpu->target_freq > max_freq)
 			max_freq = pcpu->target_freq;
+	}
+
+	for_each_cpu(i, policy->cpus) {
+		pcpu = &per_cpu(cpuinfo, i);
+		pcpu->target_max = max_freq;
 	}
 
 	return max_freq;
@@ -1345,6 +1355,7 @@ static int cpufreq_governor_interactive(struct cpufreq_policy *policy,
 			pcpu = &per_cpu(cpuinfo, j);
 			pcpu->policy = policy;
 			pcpu->target_freq = policy->cur;
+			pcpu->target_max = policy->cur;
 			pcpu->freq_table = freq_table;
 			pcpu->floor_freq = pcpu->target_freq;
 			pcpu->floor_validate_time =

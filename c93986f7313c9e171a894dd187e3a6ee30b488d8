@@ -22,6 +22,23 @@
       "revId": "c93986f7313c9e171a894dd187e3a6ee30b488d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a315c284_5da5162a",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-31T19:12:12Z",
+      "side": 1,
+      "message": "Should we move the delay to the caller? I don\u0027t think we need to delay after the final reboot?",
+      "revId": "c93986f7313c9e171a894dd187e3a6ee30b488d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

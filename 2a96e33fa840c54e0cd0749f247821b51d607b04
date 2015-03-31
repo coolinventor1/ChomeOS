@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a315c284_d9612381",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-03-31T01:04:18Z",
+      "side": 1,
+      "message": "I think I\u0027d rather have the check of the callback being set here than at the calling site. Easier to miss adding it at the caller site. Or add a BUG_ON(!chip-\u003ecpend_flag_set_cb) here.",
+      "revId": "2a96e33fa840c54e0cd0749f247821b51d607b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a315c284_59cb73ef",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-03-31T01:04:18Z",
+      "side": 1,
+      "message": "Same here, maybe two BUG_ONs at the function entry.",
+      "revId": "2a96e33fa840c54e0cd0749f247821b51d607b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

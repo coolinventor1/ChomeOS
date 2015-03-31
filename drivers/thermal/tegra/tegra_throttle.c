@@ -31,7 +31,9 @@
 #include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/platform_device.h>
+/*
 #include <linux/platform_data/tegra_emc.h>
+*/
 
 #include <soc/tegra/tegra-dvfs.h>
 
@@ -548,6 +550,7 @@ static bool tegra_throttle_cap_clk_is_ready(struct platform_device *pdev)
 		return false;
 	}
 
+/* HACK: T210 EMC driver and core DVFS is not ready.
 	if (!tegra124_emc_is_ready()) {
 		dev_warn(&pdev->dev, "Emc scalling is not ready.\n");
 		return false;
@@ -558,6 +561,7 @@ static bool tegra_throttle_cap_clk_is_ready(struct platform_device *pdev)
 		dev_warn(&pdev->dev, "DVFS for cap_clks are not ready.\n");
 		return false;
 	}
+*/
 
 	return true;
 }

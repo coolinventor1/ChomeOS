@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "439a4679_98885d23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-03-31T23:33:36Z",
+      "side": 1,
+      "message": "I guess that for this CL, you just recompile the kernel, there is not much you can test.",
+      "revId": "c5e32c51632a5ce6a855f93ac75eff75244bd45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

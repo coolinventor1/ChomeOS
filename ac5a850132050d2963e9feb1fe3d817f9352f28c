@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a315c284_1d16feff",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-31T19:07:08Z",
+      "side": 1,
+      "message": "For ports / devices that don\u0027t support the AMODE command, can we skip the delay based on error status?",
+      "revId": "ac5a850132050d2963e9feb1fe3d817f9352f28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a315c284_bd31aa9d",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-03-31T19:07:08Z",
+      "side": 1,
+      "message": "This won\u0027t generate a new host event, leading to an infinite host event cycle, right?",
+      "revId": "ac5a850132050d2963e9feb1fe3d817f9352f28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

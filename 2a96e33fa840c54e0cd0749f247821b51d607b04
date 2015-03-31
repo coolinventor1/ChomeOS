@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63e4aaf7_3b5cb7d2",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-31T20:40:21Z",
+      "side": 1,
+      "message": "Thank you.  I added the two BUG_ON at the top.",
+      "parentUuid": "a315c284_d9612381",
+      "revId": "2a96e33fa840c54e0cd0749f247821b51d607b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a315c284_59cb73ef",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-31T01:04:18Z",
       "side": 1,
       "message": "Same here, maybe two BUG_ONs at the function entry.",
+      "revId": "2a96e33fa840c54e0cd0749f247821b51d607b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a315c284_13ba6f4e",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-03-31T20:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a315c284_59cb73ef",
       "revId": "2a96e33fa840c54e0cd0749f247821b51d607b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

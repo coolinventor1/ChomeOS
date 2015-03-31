@@ -313,6 +313,12 @@ config CHARGER_LP8788
 	help
 	  Say Y to enable support for the LP8788 linear charger.
 
+config CHARGER_BQ24617
+        tristate "BQ24617 charger"
+        depends on GPIOLIB
+        help
+          Say Y to include support for BQ24617 standalone chargers chip.
+
 config CHARGER_GPIO
 	tristate "GPIO charger"
 	depends on GPIOLIB

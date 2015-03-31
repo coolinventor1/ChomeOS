@@ -226,7 +226,7 @@ static void rk3288_vpu_h264d_prepare_table(struct rk3288_vpu_ctx *ctx)
 						ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
-	const struct v4l2_h264_dpb_entry *dpb = dec_param->dpb;
+	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
 	int i;
 
 	/*
@@ -367,7 +367,7 @@ static void rk3288_vpu_h264d_set_ref(struct rk3288_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
-	const struct v4l2_h264_dpb_entry *dpb = dec_param->dpb;
+	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
 	struct rk3288_vpu_dev *vpu = ctx->dev;
 	u32 dpb_longterm = 0;
 	u32 dpb_valid = 0;

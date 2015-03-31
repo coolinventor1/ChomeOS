@@ -220,6 +220,7 @@ struct rk3288_vpu_h264d_run {
 	const struct v4l2_ctrl_h264_scaling_matrix *scaling_matrix;
 	const struct v4l2_ctrl_h264_slice_param *slice_param;
 	const struct v4l2_ctrl_h264_decode_param *decode_param;
+	struct v4l2_h264_dpb_entry dpb[16];
 };
 
 /**

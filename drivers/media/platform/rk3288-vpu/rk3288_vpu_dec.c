@@ -625,6 +625,62 @@ static int vidioc_streamoff(struct file *file, void *priv,
 	return ret;
 }
 
+static void rk3288_vpu_dec_set_decode_param(struct rk3288_vpu_ctx *ctx,
+					    struct v4l2_ctrl *ctrl)
+{
+	struct v4l2_ctrl_h264_decode_param *dec_param = ctrl->p_new.p;
+	const struct v4l2_h264_dpb_entry *dpb;
+	struct v4l2_h264_dpb_entry *old_dpb;
+	unsigned long used = 0;
+	unsigned long new = 0;
+	int i, j;
+
+	for (j = 0; j < ARRAY_SIZE(ctx->run.h264d.dpb); ++j) {
+		old_dpb = &ctx->run.h264d.dpb[j];
+
+		old_dpb->flags &= ~(V4L2_H264_DPB_ENTRY_FLAG_ACTIVE |
+					V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM);
+	}
+
+	for (i = 0; i < ARRAY_SIZE(dec_param->dpb); ++i) {
+		dpb = &dec_param->dpb[i];
+
+		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE))
+			continue;
+
+		for (j = 0; j < ARRAY_SIZE(ctx->run.h264d.dpb); ++j) {
+			old_dpb = &ctx->run.h264d.dpb[j];
+
+			if (dpb->top_field_order_cnt ==
+					old_dpb->top_field_order_cnt &&
+			    dpb->bottom_field_order_cnt ==
+					old_dpb->bottom_field_order_cnt) {
+				memcpy(old_dpb, dpb, sizeof(*dpb));
+				set_bit(j, &used);
+				break;
+			}
+		}
+
+		if (j == ARRAY_SIZE(ctx->run.h264d.dpb))
+			set_bit(i, &new);
+	}
+
+	for_each_set_bit(i, &new, ARRAY_SIZE(dec_param->dpb)) {
+		dpb = &dec_param->dpb[i];
+
+		j = find_first_zero_bit(&used, ARRAY_SIZE(ctx->run.h264d.dpb));
+		/*
+		 * Both arrays are of the same sizes, so there is no way
+		 * we can end up with no space in target array, unless
+		 * something is buggy.
+		 */
+		BUG_ON(j >= ARRAY_SIZE(ctx->run.h264d.dpb));
+		old_dpb = &ctx->run.h264d.dpb[j];
+		memcpy(old_dpb, dpb, sizeof(*dpb));
+		set_bit(j, &used);
+	}
+}
+
 static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
@@ -640,9 +696,14 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_PPS:
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
-	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 	case V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR:
 		/* These controls are used directly. */
+		break;
+
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		if (ctrl->store)
+			break;
+		rk3288_vpu_dec_set_decode_param(ctx, ctrl);
 		break;
 
 	default:

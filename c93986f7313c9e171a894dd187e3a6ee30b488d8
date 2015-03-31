@@ -39,6 +39,24 @@
       "revId": "c93986f7313c9e171a894dd187e3a6ee30b488d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630f4a79_167c1db1",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-03-31T21:09:28Z",
+      "side": 1,
+      "message": "Discussed offline with Shawn and given the sleep isn\u0027t necessary for final reboot going to punt CL altogether.",
+      "parentUuid": "a315c284_5da5162a",
+      "revId": "c93986f7313c9e171a894dd187e3a6ee30b488d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

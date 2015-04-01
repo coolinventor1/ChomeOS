@@ -22,6 +22,30 @@
       "revId": "2d2d3453b22ca0ab8fb9a60dc5f4506d9bd54d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3c8f677_e50f002f",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-04-01T01:33:48Z",
+      "side": 1,
+      "message": "choose_freq is supposed to only pick valid frequency targets with the current policy. The idea is that the cpufreq might have changed from something other than the interactive governor. We don\u0027t have the code to keep track of the average frequency since the last time we set it, so we might as well use what we set it to. We could add that later though.\n\nI don\u0027t have strong feelings on using what we tried to set the cpufreq to versus what we\u0027re using either way. I just did it this way because it matched what was trying to be done more closely that using policy-\u003ecur.",
+      "parentUuid": "a3da2233_7d2ab7f8",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 42
+      },
+      "revId": "2d2d3453b22ca0ab8fb9a60dc5f4506d9bd54d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

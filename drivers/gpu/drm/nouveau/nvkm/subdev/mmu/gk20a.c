@@ -1,0 +1,393 @@
+/*
+ * Copyright (c) 2015, NVIDIA CORPORATION. All rights reserved.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the "Software"),
+ * to deal in the Software without restriction, including without limitation
+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ * and/or sell copies of the Software, and to permit persons to whom the
+ * Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ * DEALINGS IN THE SOFTWARE.
+ */
+
+#include <subdev/fb.h>
+#include <subdev/ltc.h>
+#include <subdev/mmu.h>
+
+#ifdef __KERNEL__
+#include <linux/iommu.h>
+#include <linux/radix-tree.h>
+#include <nouveau_platform.h>
+#endif
+
+#include "gf100.h"
+
+struct gk20a_big_page {
+	u64 iova;
+	u64 phys;
+	struct kref ref;
+	struct nvkm_mmu *mmu;
+	struct nvkm_mm_node *node;
+};
+
+/*
+ * This tree is intended to be used to track all the buffers from all the
+ * clients. One buffer might be shared between clients, and the clients
+ * would map the buffer on their own virtual memory address. To prevent
+ * assigning different IOMMU addresses to the same buffer which is imported
+ * by different clients, we return the existing IOMMU entries what is
+ * maintained by this tree.
+ */
+static RADIX_TREE(gk20a_big_pages, GFP_KERNEL);
+static struct mutex gk20a_big_page_lock;
+
+static struct gk20a_big_page*
+gk20a_big_page_find(dma_addr_t addr)
+{
+	struct gk20a_big_page *bp;
+
+	mutex_lock(&gk20a_big_page_lock);
+	bp = radix_tree_lookup(&gk20a_big_pages, addr);
+	mutex_unlock(&gk20a_big_page_lock);
+
+	return bp;
+}
+
+static void
+gk20a_big_page_get(struct gk20a_big_page *p)
+{
+	nv_trace(p->mmu, "%s() getting mapping for IOVA 0x%16llx\n",
+			__func__, p->iova);
+	kref_get(&p->ref);
+}
+
+static void
+gk20a_big_page_put(struct kref *ref)
+{
+	struct gk20a_big_page *p = container_of(ref, struct gk20a_big_page, ref);
+	struct gk20a_big_page *r;
+	struct nvkm_mmu *mmu = p->mmu;
+	struct nouveau_platform_device *plat;
+	int ret;
+
+	plat = nv_device_to_platform(nv_device(&mmu->base));
+
+	mutex_lock(&plat->gpu->iommu.mutex);
+
+	ret = iommu_unmap(plat->gpu->iommu.domain, p->iova,
+			1 << mmu->lpg_shift);
+	WARN(ret != 1 << mmu->lpg_shift,
+			"failed to unmap IOMMU address 0x%16llx, ret=%d\n",
+			p->iova, ret);
+
+	nvkm_mm_free(plat->gpu->iommu.mm, &p->node);
+	mutex_unlock(&plat->gpu->iommu.mutex);
+
+	mutex_lock(&gk20a_big_page_lock);
+	r = radix_tree_delete(&gk20a_big_pages, p->phys);
+	mutex_unlock(&gk20a_big_page_lock);
+	if (r != p)
+		nv_error(mmu, "invalid item in big pages!\n");
+
+	nv_trace(mmu, "%s() putting mapping for IOVA 0x%16llx\n", __func__,
+			p->iova);
+	kfree(p);
+}
+
+/*
+ * @page_offset: the big page offset of the buffer
+ *
+ * Note that this functions is only used by big pages.
+ */
+static void
+gk20a_vm_map(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
+		struct nvkm_mem *mem, u32 pte, u64 list, bool clear_tags,
+		u32 page_offset)
+{
+	/* Disble caching for now */
+	u32 target = BIT(0);
+	u64 phys;
+
+	pte <<= 3;
+	phys = gf100_vm_addr(vma, list, mem->memtype, target);
+
+	if (mem->tag) {
+		struct nvkm_ltc *ltc = nvkm_ltc(vma->vm->mmu);
+		u32 tag = mem->tag->offset + page_offset;
+		phys |= (u64)tag << (32 + 12);
+		if (clear_tags)
+			ltc->tags_clear(ltc, tag, 1);
+	}
+
+	nv_wo32(pgt, pte + 0, lower_32_bits(phys));
+	nv_wo32(pgt, pte + 4, upper_32_bits(phys));
+}
+
+static void
+gk20a_vm_map_iommu(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
+		struct nvkm_mem *mem, u32 pte, dma_addr_t *list,
+		void **priv)
+{
+	struct nvkm_vm *vm = vma->vm;
+	struct nvkm_mmu *mmu = vm->mmu;
+	struct nvkm_mm_node *node;
+	struct nouveau_platform_device *plat;
+	struct gk20a_big_page *p;
+	int npages = 1 << (mmu->lpg_shift - mmu->spg_shift);
+	int i, ret;
+	u64 addr;
+	bool clear_tags = true;
+
+	plat = nv_device_to_platform(nv_device(&mmu->base));
+
+	*priv = kzalloc(sizeof(struct gk20a_big_page), GFP_KERNEL);
+	if (!*priv)
+		return;
+
+	mutex_lock(&plat->gpu->iommu.mutex);
+	ret = nvkm_mm_head(plat->gpu->iommu.mm,
+			0,
+			1,
+			npages,
+			npages,
+			(1 << mmu->lpg_shift) >> 12,
+			&node);
+	if (ret) {
+		mutex_unlock(&plat->gpu->iommu.mutex);
+		return;
+	}
+
+	for (i = 0; i < npages; i++, list++) {
+		ret = iommu_map(plat->gpu->iommu.domain,
+				(node->offset + i) << PAGE_SHIFT,
+				*list,
+				PAGE_SIZE,
+				IOMMU_READ | IOMMU_WRITE);
+
+		if (ret < 0) {
+			mutex_unlock(&plat->gpu->iommu.mutex);
+			return;
+		}
+
+		nv_trace(mmu, "IOMMU: IOVA=0x%016llx-> IOMMU -> PA=%016llx\n",
+				(u64)(node->offset + i) << PAGE_SHIFT, (u64)(*list));
+	}
+	mutex_unlock(&plat->gpu->iommu.mutex);
+
+	addr = (u64)node->offset << PAGE_SHIFT;
+	addr |= BIT_ULL(plat->gpu->iommu.addr_bit);
+	nv_trace(mmu, "%s(): MAP address 0x%016llx in GMMU\n", __func__, addr);
+
+	/* XXX give the correct page offset of the buffer! */
+	gk20a_vm_map(vma, pgt, mem, pte, addr, clear_tags, 0);
+
+	p = *priv;
+	p->node = node;
+	p->iova = node->offset << PAGE_SHIFT;
+}
+
+/*
+ * gk20a_vm_map_sg_iommu: aggregate 32 small pages(4K) into one big
+ *                        page(128K) and map it to IOMMU and GMMU
+ *
+ * @vma: virtual memory address instance
+ * @pgt: pinter to the big page table (PDE)
+ * @mem: memory instance
+ * @pte: page table entry to be updated
+ * @iter: iterator to the sg table
+ * @priv: private data for output
+ *
+ * No return value
+ */
+static void
+gk20a_vm_map_sg_iommu(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
+		struct nvkm_mem *mem, u32 pte, struct sg_page_iter *iter,
+		void **priv)
+{
+	struct nvkm_vm *vm = vma->vm;
+	struct nvkm_mmu *mmu = vm->mmu;
+	struct nvkm_mm_node *node;
+	struct nouveau_platform_device *plat;
+	struct gk20a_big_page *p;
+	int npages = 1 << (mmu->lpg_shift - mmu->spg_shift);
+	int i, ret;
+	u64 addr;
+	u32 page_offset = iter->sg_pgoffset / npages;
+
+	plat = nv_device_to_platform(nv_device(&mmu->base));
+
+	p = gk20a_big_page_find(sg_page_iter_dma_address(iter));
+	if (p) {
+		gk20a_big_page_get(p);
+		addr = iommu_iova_to_phys(plat->gpu->iommu.domain, p->iova);
+		BUG_ON(addr != p->phys);
+		gk20a_vm_map(vma, pgt, mem, pte, p->iova, false, page_offset);
+		i = 0;
+		while (i++ < (npages - 1))
+			__sg_page_iter_next(iter);
+		*priv = p;
+		return;
+	}
+
+	*priv = kzalloc(sizeof(struct gk20a_big_page), GFP_KERNEL);
+	if (!*priv) {
+		WARN(1, "failed to allocate private data\n");
+		return;
+	}
+
+	p = *priv;
+	/* sg paget iter should always point to the start of a big page */
+	p->phys = sg_page_iter_dma_address(iter);
+	p->mmu = mmu;
+	kref_init(&p->ref);
+
+	mutex_lock(&plat->gpu->iommu.mutex);
+	ret = nvkm_mm_head(plat->gpu->iommu.mm,
+			0,
+			1,
+			npages,
+			npages,
+			(1 << mmu->lpg_shift) >> 12,
+			&node);
+	mutex_unlock(&plat->gpu->iommu.mutex);
+	if (ret) {
+		mutex_unlock(&plat->gpu->iommu.mutex);
+		nv_error(mmu, "failed to allocate iommu space\n");
+		goto iommu_va_error;
+	}
+
+	for (i = 0; i < npages; i++) {
+		dma_addr_t phys = sg_page_iter_dma_address(iter);
+
+		ret = iommu_map(plat->gpu->iommu.domain,
+				(node->offset + i) << PAGE_SHIFT,
+				phys,
+				PAGE_SIZE,
+				IOMMU_READ | IOMMU_WRITE);
+
+		if (ret < 0) {
+			mutex_unlock(&plat->gpu->iommu.mutex);
+			nv_error(mmu, "failed to iommu map\n");
+			goto iommu_map_error;
+		}
+
+		nv_trace(mmu, "IOMMU: IOVA=0x%016llx-> IOMMU -> PA=%016llx\n",
+				(u64)(node->offset + i) << PAGE_SHIFT, (u64)phys);
+
+		if ((i < npages - 1) && !__sg_page_iter_next(iter)) {
+			mutex_unlock(&plat->gpu->iommu.mutex);
+			nv_error(mmu, "failed to iterate sg table\n");
+			goto iommu_map_error;
+		}
+	}
+	mutex_unlock(&plat->gpu->iommu.mutex);
+
+	addr = (u64)node->offset << PAGE_SHIFT;
+	addr |= BIT_ULL(plat->gpu->iommu.addr_bit);
+
+	gk20a_vm_map(vma, pgt, mem, pte, addr, true, page_offset);
+	nv_trace(mmu, "%s(): MAP address 0x%016llx in GMMU\n", __func__, addr);
+
+	p->node = node;
+	p->iova = addr;
+	mutex_lock(&gk20a_big_page_lock);
+	radix_tree_insert(&gk20a_big_pages, p->phys, p);
+	mutex_unlock(&gk20a_big_page_lock);
+
+	return;
+
+iommu_map_error:
+iommu_va_error:
+	kfree(priv);
+	return;
+}
+
+static void
+gk20a_vm_update_kind(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
+		struct nvkm_mem *mem, u32 pte, struct sg_page_iter *iter,
+		void *priv)
+{
+	struct gk20a_big_page *p = priv;
+	struct nvkm_mmu *mmu = vma->vm->mmu;
+	int npages = 1 << (mmu->lpg_shift - mmu->spg_shift);
+	u32 page_offset = iter->sg_pgoffset / npages;
+	int i = 0;
+
+	gk20a_vm_map(vma, pgt, mem, pte, p->iova, false, page_offset);
+	while (i++ < (npages - 1))
+		__sg_page_iter_next(iter);
+}
+
+static void
+gk20a_vm_unmap_iommu(struct nvkm_vma *vma, void *priv)
+{
+	struct gk20a_big_page *p = priv;
+
+	nv_trace(vma->vm->mmu, "%s() unmapping IOVA 0x%16llx\n", __func__,
+			p->iova);
+	kref_put(&p->ref, gk20a_big_page_put);
+
+}
+
+extern const u8 gf100_pte_storage_type_map[256];
+
+int
+gk20a_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
+	       struct nvkm_oclass *oclass, void *data, u32 size,
+	       struct nvkm_object **pobject)
+{
+	struct gf100_mmu_priv *priv;
+	struct nouveau_platform_device *plat;
+	int ret;
+
+	ret = nvkm_mmu_create(parent, engine, oclass, "VM", "vm", &priv);
+	*pobject = nv_object(priv);
+	if (ret)
+		return ret;
+
+	plat = nv_device_to_platform(nv_device(parent));
+	if (plat->gpu->iommu.domain)
+		priv->base.iommu_capable = true;
+
+	priv->base.limit = 1ULL << 40;
+	priv->base.dma_bits = 40;
+	priv->base.pgt_bits  = 27 - 12;
+	priv->base.spg_shift = 12;
+	priv->base.lpg_shift = 17;
+	priv->base.create = gf100_vm_create;
+	priv->base.map_pgt = gf100_vm_map_pgt;
+	priv->base.map = gf100_vm_map;
+	priv->base.map_sg = gf100_vm_map_sg;
+	priv->base.map_iommu = gk20a_vm_map_iommu;
+	priv->base.unmap_iommu = gk20a_vm_unmap_iommu;
+	priv->base.map_sg_iommu = gk20a_vm_map_sg_iommu;
+	priv->base.update_kind = gk20a_vm_update_kind;
+	priv->base.unmap = gf100_vm_unmap;
+	priv->base.flush = gf100_vm_flush;
+	priv->base.storage_type_map = gf100_pte_storage_type_map;
+
+	mutex_init(&gk20a_big_page_lock);
+
+	return 0;
+}
+
+struct nvkm_oclass
+gk20a_mmu_oclass = {
+	.handle = NV_SUBDEV(MMU, 0xea),
+	.ofuncs = &(struct nvkm_ofuncs) {
+		.ctor = gk20a_mmu_ctor,
+		.dtor = _nvkm_mmu_dtor,
+		.init = _nvkm_mmu_init,
+		.fini = _nvkm_mmu_fini,
+	},
+};

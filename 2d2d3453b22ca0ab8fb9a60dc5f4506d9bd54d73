@@ -46,6 +46,30 @@
       "revId": "2d2d3453b22ca0ab8fb9a60dc5f4506d9bd54d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a371421d_e5b6166a",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-01T16:47:45Z",
+      "side": 1,
+      "message": "...but load is calculated based on what all the CPUs were actually running at, right?  It seems like policy-\u003ecur would more accurately reflect that...  It also has the advantage that you can kill a whole lot of code in this change -- it becomes a 1-line change.",
+      "parentUuid": "c3c8f677_e50f002f",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 42
+      },
+      "revId": "2d2d3453b22ca0ab8fb9a60dc5f4506d9bd54d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

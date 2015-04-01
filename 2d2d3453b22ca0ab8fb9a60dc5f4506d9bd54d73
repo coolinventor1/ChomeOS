@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3da2233_7d2ab7f8",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-01T00:19:04Z",
+      "side": 1,
+      "message": "Why don\u0027t you use \"pcpu-\u003epolicy-\u003ecur\" here and get rid of the whole upkeep of pcpu-\u003etarget_max?\n\nYou want to know the exact frequency you were running at, right?  It looks like there may be cases where you may try to run at target_max but __cpufreq_driver_target() will cap you.  I\u0027d imagine pcpu-\u003epolicy-\u003ecur would keep track properly...",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 42
+      },
+      "revId": "2d2d3453b22ca0ab8fb9a60dc5f4506d9bd54d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

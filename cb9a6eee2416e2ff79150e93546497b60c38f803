@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8370be19_181b9575",
+        "filename": "include/linux/tpm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-04-01T18:49:33Z",
+      "side": 1,
+      "message": "You need a stub that will do nothing if the config option is off, or compilation will fail for the platform module.",
+      "revId": "cb9a6eee2416e2ff79150e93546497b60c38f803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -74,7 +74,9 @@ struct nvkm_mmu {
 	void (*map_iommu)(struct nvkm_vma *, struct nvkm_gpuobj *,
 		       struct nvkm_mem *, u32 pte, dma_addr_t *, void **);
 	void (*map_sg_iommu)(struct nvkm_vma *, struct nvkm_gpuobj *,
-		       struct nvkm_mem *, u32 pte, struct sg_page_iter *, void **);
+		       struct nvkm_mem *, u32 pte, struct sg_page_iter *, void **, int);
+	void (*update_kind)(struct nvkm_vma *, struct nvkm_gpuobj *,
+		struct nvkm_mem *, u32 pte, struct sg_page_iter *, void *, int);
 	void (*unmap)(struct nvkm_gpuobj *pgt, u32 pte, u32 cnt);
 	void (*unmap_iommu)(struct nvkm_vma *, void *);
 	void (*flush)(struct nvkm_vm *);

@@ -229,9 +229,9 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 		pgt = vm->pgt[pde].obj[1];
 
 		if (nvkm_vm_is_bp_mapped(vma, pde, pte, &priv)) {
-			mmu->update_kind(vma, pgt, mem, pte, &iter, priv);
+			mmu->update_kind(vma, pgt, mem, pte, &iter, priv, i);
 		} else {
-			mmu->map_sg_iommu(vma, pgt, mem, pte, &iter, &priv);
+			mmu->map_sg_iommu(vma, pgt, mem, pte, &iter, &priv, i);
 			nvkm_vm_link_bp(vma, pde, pte, &vm->pgt[pde], priv);
 		}
 

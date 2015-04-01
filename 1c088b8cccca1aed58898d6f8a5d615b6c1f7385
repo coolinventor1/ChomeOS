@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "c38d5646_31e86af8",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-01T07:39:11Z",
+      "side": 1,
+      "message": "Well, it\u0027s a good question. This check also asserts that the code above works correctly and doesn\u0027t set more bits in the bitmap than the count of already matched DPB entries. This check shouldn\u0027t be very costly, I believe, since it\u0027s just a comparison with constant. Any strong reasons to change this?\n\nAnyway, a compile time assertion to check if sizes of both arrays are equal isn\u0027t actually a bad idea and could be added in addition to this runtime check.",
+      "parentUuid": "03a4ceb8_9067544f",
+      "revId": "1c088b8cccca1aed58898d6f8a5d615b6c1f7385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03a4ceb8_d071dc0b",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
         "patchSetId": 3
@@ -98,6 +116,24 @@
       "writtenOn": "2015-04-01T07:28:39Z",
       "side": 1,
       "message": "It\u0027s possible for dpb to be empty however. I think we need to error out if this happens.",
+      "revId": "1c088b8cccca1aed58898d6f8a5d615b6c1f7385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03a4ceb8_93fbdebb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-01T07:39:11Z",
+      "side": 1,
+      "message": "Then entry 0 will not be marked as VALID and rest of the driver will handle this properly. (Well, leading to decoding corruption, but that\u0027s something to be expected if userspace is not providing correct data.)",
+      "parentUuid": "03a4ceb8_d071dc0b",
       "revId": "1c088b8cccca1aed58898d6f8a5d615b6c1f7385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

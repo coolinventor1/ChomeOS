@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3bdfae6_974bc437",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-04-01T23:29:10Z",
+      "side": 1,
+      "message": "Please start with UPSTREAM: or FROMLIST:\nUse UPSTREAM if it is already in the maintainer\u0027s git, include the SHA for the commit, too.\nUse FROMLIST if this is posted to ath10k ML but not in the maintainer\u0027s git, yet. Include the patchwork URL if it exists.",
+      "revId": "aaf30bebf26b5d7d13a10e674c78a938d3a29875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3bdfae6_373bd89c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-04-01T23:29:10Z",
+      "side": 1,
+      "message": "Choose a BUG. If no appropriate bug exists, create one.",
+      "revId": "aaf30bebf26b5d7d13a10e674c78a938d3a29875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c4727c_5968c364",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-04-01T23:29:10Z",
+      "side": 1,
+      "message": "You need to describe how you test this change.",
+      "revId": "aaf30bebf26b5d7d13a10e674c78a938d3a29875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

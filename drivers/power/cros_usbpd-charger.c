@@ -36,6 +36,7 @@
 #define CROS_USB_PD_MAX_LOG_ENTRIES	30
 
 #define CROS_USB_PD_LOG_UPDATE_DELAY msecs_to_jiffies(60000)
+#define CROS_USB_PD_CACHE_UPDATE_DELAY msecs_to_jiffies(5000)
 
 /* Buffer + macro for building PDLOG string */
 #define BUF_SIZE 80
@@ -61,6 +62,7 @@ struct port_data {
 	int psy_voltage_now;
 	int psy_power_max;
 	struct charger_data *charger;
+	unsigned long last_update;
 };
 
 struct charger_data {
@@ -258,6 +260,7 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 		port->port_number, resp.max_power);
 	port->psy_power_max = resp.max_power;
 
+	port->last_update = jiffies;
 	return 0;
 }
 
@@ -268,7 +271,6 @@ static int get_ec_port_status(struct port_data *port)
 	ret = get_ec_usb_pd_power_info(port);
 	if (ret < 0)
 		return ret;
-
 	return get_ec_usb_pd_discovery_info(port);
 }
 
@@ -299,12 +301,16 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 	struct device *dev = charger->dev;
 	int ret;
 
-	/* TODO: use cached values instead? */
-	ret = get_ec_port_status(port);
-	if (ret < 0) {
-		dev_err(dev, "Failed to get port status (err:0x%x)\n", ret);
-		return -EINVAL;
-	}
+	if (time_is_before_jiffies(
+			port->last_update + CROS_USB_PD_CACHE_UPDATE_DELAY)) {
+		ret = get_ec_port_status(port);
+		if (ret < 0) {
+			dev_err(dev, "Failed to get port status (err:0x%x)\n",
+				ret);
+			return -EINVAL;
+		}
+	} else
+		dev_dbg(dev, "use cached property value.\n");
 
 	switch (psp) {
 	case POWER_SUPPLY_PROP_ONLINE:

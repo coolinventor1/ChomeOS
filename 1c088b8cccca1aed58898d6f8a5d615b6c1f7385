@@ -123,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "c38d5646_71011207",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-01T09:16:28Z",
+      "side": 1,
+      "message": "What should happen then? If this function errors out, v4l2_apply_store() will error out as well, but we can\u0027t further error out, because this is happening when we\u0027re already just before programming the hardware.\n\nWhat about making this WARN_ON() instead and just returning?",
+      "parentUuid": "e3a6dac2_b521a8cb",
+      "revId": "1c088b8cccca1aed58898d6f8a5d615b6c1f7385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03a4ceb8_d071dc0b",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
         "patchSetId": 3

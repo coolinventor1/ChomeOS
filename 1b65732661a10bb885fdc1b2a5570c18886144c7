@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23c4727c_5872f410",
+        "filename": "Documentation/devicetree/bindings/pinctrl/img,pistachio-pinctrl.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:26:17Z",
+      "side": 1,
+      "message": "These don\u0027t match the table in the next patch.  Also, is there more up-to-date documentation on the pin functions?  The docs I have match the table you had in v3.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "1b65732661a10bb885fdc1b2a5570c18886144c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

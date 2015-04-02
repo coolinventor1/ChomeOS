@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63de6a5c_f40c2972",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-02T18:10:15Z",
+      "side": 1,
+      "message": "Is the expectation that the app_data on line 229 be the same value as the parameter to this func, or that it be the same as the value in ncm-\u003eapp_data?  Seems like this is unnecessarily obscure.",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "204cba3470d481308943e4cf97bcaab34bbe0df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

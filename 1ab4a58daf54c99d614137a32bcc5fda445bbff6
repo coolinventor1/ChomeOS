@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3bdfae6_0f1d501e",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-04-02T18:23:50Z",
+      "side": 1,
+      "message": "unrelated change",
+      "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63de6a5c_5401bdbb",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-04-02T18:23:50Z",
+      "side": 1,
+      "message": "will this cause a 10ms dropout?\nShould this be in the txctrl function instead?",
+      "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

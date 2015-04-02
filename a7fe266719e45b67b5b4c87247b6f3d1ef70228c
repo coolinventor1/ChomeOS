@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "63de6a5c_60c198ad",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "No need to #undef I think.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c4727c_d8c3a488",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "Keep #includes sorted alphabetically.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2312b2d8_2cbefba2",
         "filename": "drivers/clk/pistachio/clk-pll.c",
         "patchSetId": 1
@@ -13,6 +59,24 @@
       "writtenOn": "2015-04-02T17:30:32Z",
       "side": 1,
       "message": "Perhaps outputting the range and the actual value would be useful here?",
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c4727c_e53a417a",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "Yeah, I think the actual value and the clock name would be useful.",
+      "parentUuid": "2312b2d8_2cbefba2",
       "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -47,6 +111,75 @@
       "writtenOn": "2015-04-02T17:30:32Z",
       "side": 1,
       "message": "Same comment",
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63de6a5c_14ba1505",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "Perhaps it would be cleaner to read the current postdiv values into separate variables and compare them against params-\u003epostdiv{1,2}?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 14
+      },
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63de6a5c_34ee3100",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "This actually checks if the PLL is enabled, not if it\u0027s bypassed, so maybe \"changing postdiv while PLL is enabled\" is a better error message?",
+      "range": {
+        "startLine": 238,
+        "startChar": 36,
+        "endLine": 238,
+        "endChar": 45
+      },
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c4727c_f81f885d",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T18:07:33Z",
+      "side": 1,
+      "message": "We probably need some sanity checks for this one as well.",
+      "range": {
+        "startLine": 332,
+        "startChar": 11,
+        "endLine": 332,
+        "endChar": 36
+      },
       "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -22,6 +22,7 @@
 #include <linux/slab.h>
 #include <linux/gpio.h>
 #include <linux/of_gpio.h>
+#include <linux/delay.h>
 #include <sound/core.h>
 #include <sound/jack.h>
 #include <sound/pcm.h>
@@ -235,6 +236,19 @@ static int snd_rk_mc_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void snd_rk_mc_shutdown(struct platform_device *pdev)
+{
+	struct snd_soc_card *soc_card = platform_get_drvdata(pdev);
+	struct snd_soc_pcm_runtime *runtime = soc_card->rtd;
+	struct snd_soc_codec *codec = runtime->codec;
+
+	if (codec && codec->driver && codec->driver->set_bias_level)
+		codec->driver->set_bias_level(codec, SND_SOC_BIAS_OFF);
+
+	/* Shutdown to full operation requires at least 10ms. */
+	mdelay(20);
+}
+
 static const struct of_device_id rockchip_max98090_of_match[] = {
 	{ .compatible = "rockchip,rockchip-audio-max98090", },
 	{},
@@ -243,6 +257,7 @@ static const struct of_device_id rockchip_max98090_of_match[] = {
 static struct platform_driver snd_rk_mc_driver = {
 	.probe = snd_rk_mc_probe,
 	.remove = snd_rk_mc_remove,
+	.shutdown = snd_rk_mc_shutdown,
 	.driver = {
 		.name = DRV_NAME,
 		.owner = THIS_MODULE,

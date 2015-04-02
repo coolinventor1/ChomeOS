@@ -22,6 +22,30 @@
       "revId": "1b65732661a10bb885fdc1b2a5570c18886144c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2312b2d8_cc451f07",
+        "filename": "Documentation/devicetree/bindings/pinctrl/img,pistachio-pinctrl.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-04-02T23:17:42Z",
+      "side": 1,
+      "message": "Why you say they don\u0027t match?\n\nstatic const char * const pistachio_rpu_wlan_groups[] \u003d {\n\t\"mfio_rpu0\", \"mfio_rpu1\", \"mfio_rpu2\", \"mfio_rpu3\",\n\t\"mfio_rpu4\", \"mfio_rpu5\", \"mfio_rpu6\", \"mfio_rpu7\",\n\t\"mfio_rpu8\", \"mfio_rpu9\", \"mfio_rpu10\", \"mfio_rpu11\",\n};",
+      "parentUuid": "23c4727c_5872f410",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "1b65732661a10bb885fdc1b2a5570c18886144c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

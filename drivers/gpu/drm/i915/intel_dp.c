@@ -2099,6 +2099,45 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
 	}
 }
 
+/*
+ * crbug.com/438072 HSW Chromeboxes + Parade PS8617 based dongle + Asus VH192
+ * The dongle repeatedly fails DDC I2C transactions. Also does not report HPD.
+ * Detect it, report that monitor is connected if there is a sink present.
+ * Because of I2C errors EDID modes will not be present but at least VGA
+ * modes will be.
+ */
+static bool
+intel_dp_PS8617_detect(struct intel_dp *intel_dp)
+{
+	uint8_t oui[3];
+	uint8_t reg;
+
+	if (!(intel_dp->dpcd[DP_DOWN_STREAM_PORT_COUNT] & DP_OUI_SUPPORT))
+		return false;
+
+	ironlake_edp_panel_vdd_on(intel_dp);
+
+	if (intel_dp_dpcd_read_wake(&intel_dp->aux, DP_BRANCH_OUI, oui, 3) != 3)
+		goto vddoff;
+
+	if (oui[0] != 0x00 || oui[1] != 0x1c || oui[2] != 0xf8)
+		goto vddoff;
+
+	/* HPD bit is off but it reports sink count anyway */
+	if (intel_dp_dpcd_read_wake(&intel_dp->aux, DP_SINK_COUNT,
+					&reg, 1) < 0)
+		goto vddoff;
+
+	if (DP_GET_SINK_COUNT(reg) < 1)
+		goto vddoff;
+
+	ironlake_edp_panel_vdd_off(intel_dp, false);
+	return true;
+vddoff:
+	ironlake_edp_panel_vdd_off(intel_dp, false);
+	return false;
+}
+
 /* XXX this is probably wrong for multiple downstream ports */
 static enum drm_connector_status
 intel_dp_detect_dpcd(struct intel_dp *intel_dp)
@@ -2151,6 +2190,9 @@ intel_dp_detect_dpcd(struct intel_dp *intel_dp)
 	type = intel_dp->downstream_ports[0] & DP_DS_PORT_TYPE_MASK;
 	if (type == DP_DS_PORT_TYPE_VGA || type == DP_DS_PORT_TYPE_NON_EDID)
 		return connector_status_unknown;
+
+	if (intel_dp_PS8617_detect(intel_dp))
+		return connector_status_connected;
 
 	/* Anything else is out of spec, warn and ignore */
 	DRM_DEBUG_KMS("Broken DP branch device, ignoring\n");

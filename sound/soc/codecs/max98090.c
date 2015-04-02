@@ -2693,6 +2693,20 @@ static int max98090_i2c_remove(struct i2c_client *client)
 	return 0;
 }
 
+static void max98090_i2c_shutdown(struct i2c_client *i2c)
+{
+	struct max98090_priv *max98090 = dev_get_drvdata(&i2c->dev);
+
+	regmap_write(max98090->regmap,
+			M98090_REG_DEVICE_SHUTDOWN, 0x00);
+
+	/*
+	 * Shutdown to full operation need 10ms via datasheet,
+	 * but maybe better 20ms
+	 */
+	msleep(20);
+}
+
 #ifdef CONFIG_PM_RUNTIME
 static int max98090_runtime_resume(struct device *dev)
 {
@@ -2770,6 +2784,7 @@ static struct i2c_driver max98090_i2c_driver = {
 	},
 	.probe  = max98090_i2c_probe,
 	.remove = max98090_i2c_remove,
+	.shutdown = max98090_i2c_shutdown,
 	.id_table = max98090_i2c_id,
 };
 

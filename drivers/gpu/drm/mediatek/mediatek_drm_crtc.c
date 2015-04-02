@@ -709,6 +709,8 @@ static int mtk_drm_crtc_mode_set_fence(struct drm_crtc *crtc,
 
 static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
+	DRM_INFO("mtk_drm_crtc_disable\n");
+	OVLLayerConfig(crtc, NULL, OVL_INFMT_UNKNOWN);
 }
 
 static struct drm_crtc_funcs mediatek_crtc_funcs = {

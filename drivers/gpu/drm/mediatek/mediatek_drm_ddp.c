@@ -354,6 +354,7 @@ void OVLLayerConfig(struct drm_crtc *crtc, unsigned int addr,
 	unsigned int key = 0xFF000000;	/* color key */
 	bool aen = 0;			/* alpha enable */
 	unsigned char alpha = 0x0;
+	unsigned int src_con, new_set;
 
 	unsigned int rgb_swap, bpp;
 	unsigned int fmt = ovl_fmt_convert(format);
@@ -387,12 +388,16 @@ void OVLLayerConfig(struct drm_crtc *crtc, unsigned int addr,
 	}
 
 	src_pitch = crtc->mode.hdisplay * bpp;
-	OVLLayerSwitch(mtk_crtc->ovl_regs, mtk_crtc->pipe, 0, 1);
+	src_con = readl(drm_disp_base + DISP_REG_OVL_SRC_CON);
+	if (format != OVL_INFMT_UNKNOWN)
+		new_set = src_con | 0x1;
+	else
+		new_set = src_con & ~(0x1);
 
 	writel(0x1, drm_disp_base + DISP_REG_OVL_RST);
 	writel(0x0, drm_disp_base + DISP_REG_OVL_RST);
 
-	writel(0x3, drm_disp_base + DISP_REG_OVL_SRC_CON);
+	writel(new_set, drm_disp_base + DISP_REG_OVL_SRC_CON);
 
 	writel(0x00000001, drm_disp_base + DISP_REG_OVL_RDMA0_CTRL);
 	writel(0x40402020, drm_disp_base + DISP_REG_OVL_RDMA0_MEM_GMC_SETTING);

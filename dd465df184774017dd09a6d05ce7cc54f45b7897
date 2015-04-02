@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d47630_39c4ebab",
+        "filename": "arch/arm/boot/dts/rk3288-brain-rev0.dts",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-02T23:39:48Z",
+      "side": 1,
+      "message": "This is because you don\u0027t use LDO8, right?\n\n...perhaps vcc11-supply should only be defined in rk3288-veyron-chromebook.dtsi and then you can get rid of the delete here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "dd465df184774017dd09a6d05ce7cc54f45b7897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

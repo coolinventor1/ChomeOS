@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83fb5e85_12638c17",
+        "filename": "MAINTAINERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5239,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_9ccafd4a",
+      "range": {
+        "startLine": 5239,
+        "startChar": 0,
+        "endLine": 5239,
+        "endChar": 53
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_4e7df72f",
         "filename": "drivers/net/ethernet/linn/Kconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-30T16:49:56Z",
       "side": 1,
       "message": "Inconsistent indentation.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83fb5e85_726810f0",
+        "filename": "drivers/net/ethernet/linn/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837a7ea8_4e7df72f",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a3ece2ce_13639417",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_1cbeeda2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 79
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_9cd4bdc4",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-03-30T16:49:56Z",
       "side": 1,
       "message": "Is ERANGE really the appropriate error code here?  I would think that EINVAL makes more sense.",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_9003fac5",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "I think it is correct according to Documentation/networking/timestamping.txt. A driver is supposed to return EINVAL if it does not support the SIOCHWTSTAMP ioctl at all. If it does support the ioctl but not the requested option/filters then it should return ERANGE",
+      "parentUuid": "43308612_9cd4bdc4",
       "range": {
         "startLine": 102,
         "startChar": 10,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c3f1d6a3_f4051042",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "43308612_bcda61e9",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_5c7fd564",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-03-30T16:49:56Z",
       "side": 1,
       "message": "No need to include module_{init,exit} calls if they are empty.",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 30
+      },
+      "revId": "b9a974a2bafe63a3ee441b4fcb10c42abe910672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_b371e0de",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/core/snf_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_5c7fd564",
       "range": {
         "startLine": 329,
         "startChar": 0,

@@ -33,6 +33,24 @@
       "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d47630_f91793ff",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-04-02T18:42:34Z",
+      "side": 1,
+      "message": "I definitely think mdelay(5) is bad because it\u0027s a busy-wait.  At the very least we should do msleep(5) instead.",
+      "parentUuid": "63de6a5c_5401bdbb",
+      "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

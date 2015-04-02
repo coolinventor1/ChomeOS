@@ -16,6 +16,24 @@
       "revId": "8ebc8f808948af1e54c00b19e5175d4925b00ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c90a9c_93de3c90",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-02T06:33:17Z",
+      "side": 1,
+      "message": "Why interruptible? ;)\n\nJokes aside, userspace is already frozen at this point, so I can\u0027t imagine how we could get a signal here. Also, FYI, timeout is not needed here either, because programmed watchdog timer will wake us up in case of hardware failure.",
+      "parentUuid": "03f04edb_90a3b424",
+      "revId": "8ebc8f808948af1e54c00b19e5175d4925b00ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

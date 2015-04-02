@@ -46,6 +46,30 @@
       "revId": "1b65732661a10bb885fdc1b2a5570c18886144c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23c4727c_96685466",
+        "filename": "Documentation/devicetree/bindings/pinctrl/img,pistachio-pinctrl.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-02T23:40:15Z",
+      "side": 1,
+      "message": "Oh, I meant it\u0027s inconsistent with this table:\n\nstatic const struct pistachio_pin_group pistachio_rpu_groups[] \u003d {\n\tMFIO_RPU_PIN_GROUP(0, WLAN),\n\tMFIO_RPU_PIN_GROUP(1, WLAN),\n\tMFIO_RPU_PIN_GROUP(2, WLAN),\n\tMFIO_RPU_PIN_GROUP(3, WLAN),\n\tMFIO_RPU_MUX_PIN_GROUP(4, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 0, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(5, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 1, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(6, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 2, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(7, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 3, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(8, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 4, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(9, WLAN, BTM, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 5, 0x1),\n\tMFIO_RPU_PIN_GROUP(10, WLAN),\n\tMFIO_RPU_PIN_GROUP(11, WLAN),\n\tMFIO_RPU_PIN_GROUP(12, BT),\n\tMFIO_RPU_MUX_PIN_GROUP(13, BT_RXSYNC, BT_COEX, BT,\n\t\t\t   PADS_FUNCTION_SELECT0, 6, 0x3),\n\tMFIO_RPU_MUX_PIN_GROUP(14, BT, BT_COEX, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 8, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(15, BT, BT_COEX, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 9, 0x1),\n\tMFIO_RPU_MUX_PIN_GROUP(16, BT, BT_RXSYNC, NONE,\n\t\t\t   PADS_FUNCTION_SELECT0, 10, 0x1),\n};",
+      "parentUuid": "2312b2d8_cc451f07",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "1b65732661a10bb885fdc1b2a5570c18886144c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

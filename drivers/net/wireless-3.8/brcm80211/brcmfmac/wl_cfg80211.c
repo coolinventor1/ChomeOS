@@ -5658,13 +5658,7 @@ static int brcmf_setup_wiphy(struct wiphy *wiphy, struct brcmf_if *ifp)
 		return 0;
 
 fail:
-	if (wiphy->bands[IEEE80211_BAND_2GHZ])
-		kfree(wiphy->bands[IEEE80211_BAND_2GHZ]->channels);
-	if (wiphy->bands[IEEE80211_BAND_5GHZ])
-		kfree(wiphy->bands[IEEE80211_BAND_5GHZ]->channels);
-	kfree(wiphy->bands[IEEE80211_BAND_2GHZ]);
-	kfree(wiphy->bands[IEEE80211_BAND_5GHZ]);
-	return err;
+	return -ENOMEM;
 }
 
 static s32 brcmf_config_dongle(struct brcmf_cfg80211_info *cfg)
@@ -5852,6 +5846,9 @@ static int brcmf_cfg80211_reg_notifier(struct wiphy *wiphy,
 
 static void brcmf_free_wiphy(struct wiphy *wiphy)
 {
+	if (!wiphy)
+		return;
+
 	kfree(wiphy->iface_combinations);
 	if (wiphy->bands[IEEE80211_BAND_2GHZ]) {
 		kfree(wiphy->bands[IEEE80211_BAND_2GHZ]->channels);

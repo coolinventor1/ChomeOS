@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03f04edb_3962b3be",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-03T14:53:49Z",
+      "side": 1,
+      "message": "nit: This was originally saying about the location (qbuf), but after the change it\u0027s not.",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03f04edb_9972bf91",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-03T14:53:49Z",
+      "side": 1,
+      "message": "Is single watchdog period enough to handle multiple queued messages? (Compare to general watchdog code which reprograms the watchdog every time the hardware responds.)\n\nMaybe you could just put the hardware into some reset state without any waiting?",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c90a9c_593c4342",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-03T14:53:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this mean that resume failed and appropriate error code be returned or the driver is able to recover from this situation later?",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

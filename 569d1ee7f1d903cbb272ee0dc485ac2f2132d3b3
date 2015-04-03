@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03f04edb_b99ea3e0",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-04-03T23:07:57Z",
+      "side": 1,
+      "message": "Yes, this is intentional. go2001_dbg prints out the function name, so this now says:\n\"go2001_qbuf: Context xxx in error state\", so it already mentions qbuf.",
+      "parentUuid": "03f04edb_3962b3be",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03f04edb_9972bf91",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "23e9d2fa_8bfca1b4",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-04-03T23:07:57Z",
+      "side": 1,
+      "message": "When the hardware times out and watchdog kicks in, we can relatively safely assume there would be no more irqs coming, so we can reload firmware immediately without fear of getting hit by a pending irq and confusing it with the firmware loaded irq. If I disable irqs and try to reload here immediately, without waiting, some irqs may pend in the meantime and I will have difficulty to tell if that was firmware loaded irq or not.\nOn the other hand, ring capacity is 16, so 3 seconds should be  more than enough to finish them, so I feel this is a reasonable tradeoff.",
+      "parentUuid": "03f04edb_9972bf91",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63c90a9c_593c4342",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-04-03T14:53:49Z",
       "side": 1,
       "message": "Shouldn\u0027t this mean that resume failed and appropriate error code be returned or the driver is able to recover from this situation later?",
+      "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c90a9c_f9f8affd",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-04-03T23:07:57Z",
+      "side": 1,
+      "message": "This would be similar to the watchdog failure. We will try to load again on go2001_open() and return an error on failure.\nAs long as we don\u0027t explode, it\u0027s safe to keep retrying, even if it takes a little bit more time on open(), because this should never happen at all. And I feel again it\u0027s worth not adding additional complexity to the driver.",
+      "parentUuid": "63c90a9c_593c4342",
       "revId": "569d1ee7f1d903cbb272ee0dc485ac2f2132d3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

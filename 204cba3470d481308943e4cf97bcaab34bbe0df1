@@ -22,6 +22,30 @@
       "revId": "204cba3470d481308943e4cf97bcaab34bbe0df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83cefea1_4e7c77b1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-04-03T00:42:13Z",
+      "side": 1,
+      "message": "We actually fixed this recently, the CAF change is as below\n\nhttps://www.codeaurora.org/cgit/quic/qsdk/oss/lklm/nss-drv/commit/?h\u003dbanana_n2h\u0026id\u003d864dc69a4ff80897a0126cbe0dd7f27346c7a290\n\n\n \tif (ncm-\u003eresponse \u003d\u003d NSS_CMM_RESPONSE_NOTIFY) {\n-\t\tvoid *app_data;\n-\n-\t\tncm-\u003ecb \u003d (uint32_t)nss_capwap_msg_callback(ncm-\u003einterface, \u0026app_data);\n-\t} else {\n-\t\tapp_data \u003d (void *)ncm-\u003eapp_data;\n+\t\tncm-\u003ecb \u003d (uint32_t)nss_capwap_get_msg_callback(ncm-\u003einterface, (void **)\u0026ncm-\u003eapp_data);\n \t}\n \n \t/*\n@@ -226,7 +222,7 @@ static void nss_capwap_msg_handler(struct nss_ctx_instance *nss_ctx, struct nss_\n \t}\n \n \tcb \u003d (nss_capwap_msg_callback_t)ncm-\u003ecb;\n-\tcb(app_data, ntm);\n+\tcb((void *)ncm-\u003eapp_data, ntm);\n }\n \n /*\n\nDo you want me to push that change to chromium, or I should just merge it into this one?",
+      "parentUuid": "63de6a5c_f40c2972",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "204cba3470d481308943e4cf97bcaab34bbe0df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

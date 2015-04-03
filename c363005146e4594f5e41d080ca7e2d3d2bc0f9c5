@@ -50,6 +50,23 @@
       "revId": "c363005146e4594f5e41d080ca7e2d3d2bc0f9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63f74ae2_52eaea1e",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2015-04-03T19:31:40Z",
+      "side": 1,
+      "message": "The error message is \"cat: can\u0027t open \u0027fw_stats\u0027: Connection timed out\" which is returned by here. Do we know why it\u0027s timed out?",
+      "revId": "c363005146e4594f5e41d080ca7e2d3d2bc0f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

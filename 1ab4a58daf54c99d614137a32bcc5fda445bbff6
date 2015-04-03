@@ -51,6 +51,24 @@
       "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3bdfae6_eb0c42ef",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2015-04-03T01:14:19Z",
+      "side": 1,
+      "message": "As test result, msleep will cause crash.\n\nBut this patch looks not good enough, I suggest it better to be TEST-ONLY",
+      "parentUuid": "c3d47630_f91793ff",
+      "revId": "1ab4a58daf54c99d614137a32bcc5fda445bbff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -375,6 +375,30 @@
       "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3bdfae6_88fedfe5",
+        "filename": "drivers/clk/pistachio/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-04-03T20:30:33Z",
+      "side": 1,
+      "message": "Yup, that works.",
+      "parentUuid": "63f74ae2_77a0389f",
+      "range": {
+        "startLine": 332,
+        "startChar": 11,
+        "endLine": 332,
+        "endChar": 36
+      },
+      "revId": "a7fe266719e45b67b5b4c87247b6f3d1ef70228c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

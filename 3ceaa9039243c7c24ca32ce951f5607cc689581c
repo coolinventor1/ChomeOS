@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f74ae2_ad30736c",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T17:47:36Z",
+      "side": 1,
+      "message": "Please add a comment noting that |rev| is in host-order, and must be converted before sending to FW.",
+      "revId": "3ceaa9039243c7c24ca32ce951f5607cc689581c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63f74ae2_2d3da33e",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5876,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T17:47:36Z",
+      "side": 1,
+      "message": "Please use strncmp(), to guarantee that we never look at more than sizeof(req-\u003ealpha2) bytes. (Ideally, strcmp() will stop when it hits the end of either parameter. But if strcmp() only looks for NULL byte in the second parameter, then this could cause problems.)",
+      "range": {
+        "startLine": 5876,
+        "startChar": 7,
+        "endLine": 5876,
+        "endChar": 13
+      },
+      "revId": "3ceaa9039243c7c24ca32ce951f5607cc689581c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63f74ae2_ed366b61",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5881,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T17:47:36Z",
+      "side": 1,
+      "message": "Is it deliberate that we don\u0027t set ccreq-\u003ecountry_abbrev? If so, please add a comment noting so.",
+      "revId": "3ceaa9039243c7c24ca32ce951f5607cc689581c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34716eb_04cf5a2e",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5888,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T17:47:36Z",
+      "side": 1,
+      "message": "Same comment as above (at line 5881).",
+      "revId": "3ceaa9039243c7c24ca32ce951f5607cc689581c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

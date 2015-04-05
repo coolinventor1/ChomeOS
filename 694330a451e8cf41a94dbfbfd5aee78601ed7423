@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c34716eb_24e8567b",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5635,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T18:45:24Z",
+      "side": 1,
+      "message": "Do we need to free |band| first? (Since |band| isn\u0027t yet set in wiphy-\u003ebands, we can\u0027t count on brcmf_free_wiphy() to free |band|.)",
+      "revId": "694330a451e8cf41a94dbfbfd5aee78601ed7423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34716eb_44fec232",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5650,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T18:45:24Z",
+      "side": 1,
+      "message": "Same here (see comment at line 5635).",
+      "revId": "694330a451e8cf41a94dbfbfd5aee78601ed7423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34716eb_640c1eee",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5657,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T18:45:24Z",
+      "side": 1,
+      "message": "Consider |return err| instead. With the current code, we\u0027ll return ENOMEM any time brcmf_setup_wiphybands() fails, even if the failure was due to some other problem.",
+      "revId": "694330a451e8cf41a94dbfbfd5aee78601ed7423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63f74ae2_0dcf87d9",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5660,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-04-05T18:45:24Z",
+      "side": 1,
+      "message": "Consider removing this label, and inlining the return instead. (Since there\u0027s no longer any memory cleanup here, I think it would be simpler to have a \"return -ENOMEM\" at line 5629, and other places.)",
+      "revId": "694330a451e8cf41a94dbfbfd5aee78601ed7423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

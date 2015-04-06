@@ -143,45 +143,56 @@ static int tas5760_init(struct device *dev, struct tas5760_private *priv)
 					priv->hw_params.pbtl_right_channel);
 
 		ret = regmap_update_bits(priv->regmap, TAS5760_ANALOG_CTRL,
-					TAS5760_PBTL_MASK,
-					TAS5760_PBTL_EN_VAL(priv->hw_params.pbtl_mode) |
-					TAS5760_PBTL_CH_VAL(priv->hw_params.pbtl_right_channel));
+			TAS5760_PBTL_MASK,
+			TAS5760_PBTL_EN_VAL(priv->hw_params.pbtl_mode) |
+			TAS5760_PBTL_CH_VAL(priv->hw_params.pbtl_right_channel)
+			);
 		if (ret < 0)
 			return ret;
 
 		/* Volume Fading */
 		priv->hw_params.volume_fading = of_property_read_bool(hw_config,
 						"volume-fading");
-		dev_dbg(dev, "volume fading:%d\n", priv->hw_params.volume_fading);
+		dev_dbg(dev, "volume fading:%d\n",
+				priv->hw_params.volume_fading);
 		ret = regmap_update_bits(priv->regmap, TAS5760_VOL_CTRL,
-					TAS5760_VOL_FADE_MASK,
-					TAS5760_VOL_FADE_VAL(priv->hw_params.volume_fading));
+			TAS5760_VOL_FADE_MASK,
+			TAS5760_VOL_FADE_VAL(priv->hw_params.volume_fading));
 		if (ret < 0)
 			return ret;
 
 		/* Digital Clip level */
 		if (of_property_read_u32(hw_config, "digital-clip",
 					&priv->hw_params.digital_clip) == 0) {
-			if (priv->hw_params.digital_clip > TAS5760_DIGITAL_CLIP_MAX_VAL) {
-				dev_err(dev, "Invalid value for digital clip\n");
+			if (priv->hw_params.digital_clip >
+					TAS5760_DIGITAL_CLIP_MAX_VAL) {
+				dev_err(dev,
+					"Invalid value for digital clip\n");
 				priv->hw_params.digital_clip = 0;
 				return -EINVAL;
 			}
-			dev_dbg(dev, "digital clip:%d\n", priv->hw_params.digital_clip);
-			ret = regmap_update_bits(priv->regmap, TAS5760_DIGITAL_CLIP_CTRL1,
+			dev_dbg(dev, "digital clip:%d\n",
+					priv->hw_params.digital_clip);
+			ret = regmap_update_bits(priv->regmap,
+					TAS5760_DIGITAL_CLIP_CTRL1,
 					TAS5760_DIGITAL_CLIP_MASK,
-					TAS5760_DIGITAL_CLIP1_VAL(priv->hw_params.digital_clip));
+					TAS5760_DIGITAL_CLIP1_VAL(
+						priv->hw_params.digital_clip));
 			if (ret < 0)
 				return ret;
 
-			ret = regmap_write(priv->regmap, TAS5760_DIGITAL_CLIP_CTRL2,
-					TAS5760_DIGITAL_CLIP2_VAL(priv->hw_params.digital_clip));
+			ret = regmap_write(priv->regmap,
+				TAS5760_DIGITAL_CLIP_CTRL2,
+				TAS5760_DIGITAL_CLIP2_VAL(
+					priv->hw_params.digital_clip));
 			if (ret < 0)
 				return ret;
 
-			ret = regmap_update_bits(priv->regmap, TAS5760_POWER_CTRL,
-					TAS5760_DIGITAL_CLIP_MASK,
-					TAS5760_DIGITAL_CLIP3_VAL(priv->hw_params.digital_clip));
+			ret = regmap_update_bits(priv->regmap,
+				TAS5760_POWER_CTRL,
+				TAS5760_DIGITAL_CLIP_MASK,
+				TAS5760_DIGITAL_CLIP3_VAL(
+					priv->hw_params.digital_clip));
 			if (ret < 0)
 				return ret;
 		}
@@ -205,13 +216,15 @@ static int tas5760_init(struct device *dev, struct tas5760_private *priv)
 				val = 0x03;
 				break;
 			default:
-				dev_err(dev, "Invalid value for digital-boost\n");
+				dev_err(dev,
+					"Invalid value for digital-boost\n");
 				priv->hw_params.digital_boost = 0;
 				return -EINVAL;
 			}
-			ret = regmap_update_bits(priv->regmap, TAS5760_DIGITAL_CTRL,
-					TAS5760_DIGITAL_BOOST_MASK,
-					TAS5760_DIGITAL_BOOST_VAL(val));
+			ret = regmap_update_bits(priv->regmap,
+				TAS5760_DIGITAL_CTRL,
+				TAS5760_DIGITAL_BOOST_MASK,
+				TAS5760_DIGITAL_BOOST_VAL(val));
 			if (ret < 0)
 				return ret;
 		}
@@ -236,7 +249,8 @@ static int tas5760_init(struct device *dev, struct tas5760_private *priv)
 				priv->hw_params.analog_gain = 0;
 				return -EINVAL;
 			}
-			ret = regmap_update_bits(priv->regmap, TAS5760_ANALOG_CTRL,
+			ret = regmap_update_bits(priv->regmap,
+					TAS5760_ANALOG_CTRL,
 					TAS5760_ANALOG_GAIN_MASK,
 					TAS5760_ANALOG_GAIN_VAL(val));
 			if (ret < 0)
@@ -249,10 +263,12 @@ static int tas5760_init(struct device *dev, struct tas5760_private *priv)
 				priv->hw_params.pwm_rate = 0;
 				return -EINVAL;
 			}
-			dev_dbg(dev, "pwm rate:%02x\n", priv->hw_params.pwm_rate);
-			ret = regmap_update_bits(priv->regmap, TAS5760_ANALOG_CTRL,
-					TAS5760_PWM_RATE_MASK,
-					TAS5760_PWM_RATE_VAL(priv->hw_params.pwm_rate));
+			dev_dbg(dev, "pwm rate:%02x\n",
+					priv->hw_params.pwm_rate);
+			ret = regmap_update_bits(priv->regmap,
+				TAS5760_ANALOG_CTRL,
+				TAS5760_PWM_RATE_MASK,
+				TAS5760_PWM_RATE_VAL(priv->hw_params.pwm_rate));
 			if (ret < 0)
 				return ret;
 		}

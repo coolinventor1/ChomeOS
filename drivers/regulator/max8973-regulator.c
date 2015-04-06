@@ -105,6 +105,7 @@ struct max8973_chip {
 	struct regmap *regmap;
 	bool enable_external_control;
 	int dvs_gpio;
+	int enable_gpio;
 	int lru_index[MAX8973_MAX_VOUT_REG];
 	int curr_vout_val[MAX8973_MAX_VOUT_REG];
 	int curr_vout_reg;
@@ -390,7 +391,7 @@ static int max8973_init_dcdc(struct max8973_chip *max,
 	/* MAX8973: EN pin is ORed with EN bit.
 	 * MAX77621: EN pin is ANDed with shutdown.
 	 */
-	if (max->enable_external_control) {
+	if (max->enable_external_control && gpio_is_valid(max->enable_gpio)) {
 		int en_bit = 0;
 		if (max->id == MAX77621)
 			en_bit = MAX8973_VOUT_ENABLE;
@@ -426,6 +427,8 @@ static struct max8973_regulator_platform_data *max8973_parse_dt(
 	pdata->enable_ext_control = of_property_read_bool(np,
 						"maxim,externally-enable");
 	pdata->dvs_gpio = of_get_named_gpio(np, "maxim,dvs-gpio", 0);
+	pdata->enable_gpio = of_get_named_gpio(np,
+					"maxim,external-enable-gpio", 0);
 
 	ret = of_property_read_u32(np, "maxim,dvs-default-state", &pval);
 	if (!ret)
@@ -463,6 +466,7 @@ static int max8973_probe(struct i2c_client *client,
 {
 	struct max8973_regulator_platform_data *pdata;
 	struct regulator_config config = { };
+	struct regulator_init_data *ridata;
 	struct regulator_dev *rdev;
 	struct max8973_chip *max;
 	unsigned int chip_id;
@@ -477,7 +481,9 @@ static int max8973_probe(struct i2c_client *client,
 		return -EIO;
 	}
 
-	if (pdata->dvs_gpio == -EPROBE_DEFER)
+	/* If GPIOs number returned as EPROBE_DEFER then defer probe. */
+	if ((pdata->enable_gpio == -EPROBE_DEFER) ||
+		(pdata->dvs_gpio == -EPROBE_DEFER))
 		return -EPROBE_DEFER;
 
 	max = devm_kzalloc(&client->dev, sizeof(*max), GFP_KERNEL);
@@ -524,14 +530,7 @@ static int max8973_probe(struct i2c_client *client,
 	max->desc.uV_step = MAX8973_VOLATGE_STEP;
 	max->desc.n_voltages = MAX8973_BUCK_N_VOLTAGE;
 
-	if (!pdata->enable_ext_control) {
-		max->desc.enable_reg = MAX8973_VOUT;
-		max->desc.enable_mask = MAX8973_VOUT_ENABLE;
-		max->ops.enable = regulator_enable_regmap;
-		max->ops.disable = regulator_disable_regmap;
-		max->ops.is_enabled = regulator_is_enabled_regmap;
-	}
-
+	max->enable_gpio = pdata->enable_gpio;
 	max->dvs_gpio = pdata->dvs_gpio;
 	max->enable_external_control = pdata->enable_ext_control;
 	max->curr_gpio_val = pdata->dvs_def_state;
@@ -570,6 +569,57 @@ static int max8973_probe(struct i2c_client *client,
 	if (!client->dev.platform_data && client->dev.of_node)
 		pdata->reg_init_data = of_get_regulator_init_data(&client->dev,
 					client->dev.of_node);
+
+
+	ridata = pdata->reg_init_data;
+	switch (max->id) {
+	case MAX8973:
+		if (gpio_is_valid(max->enable_gpio) ||
+				pdata->enable_ext_control) {
+			config.ena_gpio_flags = GPIOF_OUT_INIT_LOW;
+			if (ridata && (ridata->constraints.always_on ||
+					ridata->constraints.boot_on))
+				config.ena_gpio_flags = GPIOF_OUT_INIT_HIGH;
+			config.ena_gpio = max->enable_gpio;
+		} else {
+			max->desc.enable_reg = MAX8973_VOUT;
+			max->desc.enable_mask = MAX8973_VOUT_ENABLE;
+			max->ops.enable = regulator_enable_regmap;
+			max->ops.disable = regulator_disable_regmap;
+			max->ops.is_enabled = regulator_is_enabled_regmap;
+	}
+		break;
+
+	case MAX77621:
+		if (gpio_is_valid(max->enable_gpio)) {
+			int gpio_flags;
+			gpio_flags = GPIOF_OUT_INIT_LOW;
+			if (ridata && (ridata->constraints.always_on ||
+					ridata->constraints.boot_on))
+				gpio_flags = GPIOF_OUT_INIT_HIGH;
+
+			ret = devm_gpio_request_one(&client->dev,
+					max->enable_gpio, gpio_flags,
+					"max8973-en-gpio");
+			if (ret) {
+				dev_err(&client->dev,
+					"gpio_request for gpio %d failed: %d\n",
+					max->enable_gpio, ret);
+				return ret;
+			}
+		}
+
+		max->desc.enable_reg = MAX8973_VOUT;
+		max->desc.enable_mask = MAX8973_VOUT_ENABLE;
+		max->ops.enable = regulator_enable_regmap;
+		max->ops.disable = regulator_disable_regmap;
+		max->ops.is_enabled = regulator_is_enabled_regmap;
+		break;
+	default:
+		break;
+	}
+
+
 	ret = max8973_init_dcdc(max, pdata);
 	if (ret < 0) {
 		dev_err(max->dev, "Max8973 Init failed, err = %d\n", ret);

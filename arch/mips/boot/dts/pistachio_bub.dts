@@ -31,6 +31,56 @@
 		regulator-max-microvolt = <1800000>;
 		regulator-boot-on;
 	};
+        sound {
+                compatible = "google,concerto-audio";
+                model = "Google Kennet";
+                clocks = <&clk_core CLK_AUDIO_PLL>, <&clk_core CLK_I2S>;
+                clock-names = "audio_pll", "mclk";
+                assigned-clocks = <&clk_core CLK_AUDIO_PLL_MUX>,
+                                  <&clk_core CLK_AUDIO_MUX>,
+                                  <&clk_core CLK_AUDIO_PLL>;
+                assigned-clock-parents = <&clk_core CLK_AUDIO_PLL>,
+                                         <&clk_core CLK_AUDIO_PLL_MUX>;
+                assigned-clock-rates = <0>, <0>, <147456000>;
+                pinctrl-0 = <&i2s_mclk_pin>;
+                pinctrl-names = "default";
+
+                img,cr-periph = <&cr_periph>;
+                img,cr-top = <&cr_top>;
+
+                i2s-out {
+                        cpu {
+                                sound-dai = <&i2s_out>;
+                                format = "i2s";
+                                bitclock-master;
+                                frame-master;
+			};
+			codec-0 {
+				sound-dai = <&woofer>;
+				format = "i2s";
+				name-prefix = "Woofer";
+			};
+			codec-1 {
+				sound-dai = <&tweeter>;
+				format = "i2s";
+				name-prefix = "Tweeter";
+			};
+
+                };
+
+                i2s-in {
+                        cpu {
+                                sound-dai = <&i2s_in>;
+                                format = "i2s";
+                        };
+                };
+
+                parallel-out {
+                        cpu {
+                                sound-dai = <&parallel_out>;
+                        };
+                };
+        };
 };
 
 &spfi1 {
@@ -102,9 +152,28 @@
 	clock-frequency = <400000>;
 };
 
+
 &i2c1 {
 	status = "okay";
 	clock-frequency = <400000>;
+
+	woofer: tas5760@6c {
+		compatible = "ti,tas5760";
+		reg = <0x6c>;
+		#sound-dai-cells = <0>;
+		hw-params {
+			volume-fading;
+		};
+	};
+	tweeter: tas5760@6d {
+		compatible = "ti,tas5760";
+		reg = <0x6d>;
+		#sound-dai-cells = <0>;
+		hw-params {
+			volume-fading;
+		};
+
+        };
 };
 
 &i2c2 {
@@ -115,4 +184,15 @@
 &i2c3 {
 	status = "okay";
 	clock-frequency = <400000>;
+};
+&i2s_out {
+	status = "okay";
+};
+
+&i2s_in {
+	status = "okay";
+};
+
+&parallel_out {
+	status = "okay";
 };

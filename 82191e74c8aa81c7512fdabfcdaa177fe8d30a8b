@@ -93,6 +93,40 @@
       "revId": "82191e74c8aa81c7512fdabfcdaa177fe8d30a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a34222dc_5f620686",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-06T21:40:16Z",
+      "side": 1,
+      "message": "Active high or active low?",
+      "revId": "82191e74c8aa81c7512fdabfcdaa177fe8d30a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83519eaa_6d895aba",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-06T21:40:16Z",
+      "side": 1,
+      "message": "Refer to \u003cphy_rst\u003e?",
+      "revId": "82191e74c8aa81c7512fdabfcdaa177fe8d30a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -52,6 +52,24 @@
       "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23e9d2fa_132b4700",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2015-04-07T09:02:45Z",
+      "side": 1,
+      "message": "\"does msleep work ? mdelay 20 ms make...\" \n-- yes, msleep maybe better, but in my opinion, pmic will cut off max98090 power when max98090 is active, and msleep may cause to schedule to run pmic i2c module during max98090 shutdown operation?\n\"Also, i recall that in max98090.c, we have a method...\"\n-- yes, the method will eliminate the pop noise at shutdown, and the result the same as patch_5  but modified max98090.c...",
+      "parentUuid": "03f04edb_aaf1a367",
+      "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

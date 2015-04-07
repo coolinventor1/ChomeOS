@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2337126d_41a792b4",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "Looks like it is just a stub. Is it mandatory to provide this function?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2312b2d8_2f8cadca",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "Looks like it is just a stub. Is it mandatory to provide this function?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 1
+      },
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2312b2d8_d245ba06",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "If there is no hardware config then we we want to continue with the init of return with error from here itself?",
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2337126d_e1cfc6dc",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "Since we are reading the int for a property from the device tree, may be it would help to explain what these specific numbers signify.",
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "634caa14_7b035f0f",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "Since we are reading the int for a property from the device tree, may be it would help to explain what these specific numbers signify.",
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2312b2d8_720cceed",
+        "filename": "sound/soc/codecs/tas5760.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1122049
+      },
+      "writtenOn": "2015-04-07T10:00:28Z",
+      "side": 1,
+      "message": "Extra empty line.",
+      "revId": "0d500765dcdd49f80e0b49d28ba78f83fd76b6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

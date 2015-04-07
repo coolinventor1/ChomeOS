@@ -16,6 +16,24 @@
       "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "634caa14_bb16c780",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2015-04-07T07:06:37Z",
+      "side": 1,
+      "message": "I tested it. It will be still pop noise if it have no delay and delay 10ms, and it is normal when delay 20ms directly. So, we don\u0027t want to modify max98090.c for compatibility and no need to upstream.\nThanks.",
+      "parentUuid": "23e9d2fa_1d4116fb",
+      "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

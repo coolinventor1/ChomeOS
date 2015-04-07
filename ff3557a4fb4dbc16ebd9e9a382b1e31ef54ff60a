@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e9d2fa_1d4116fb",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-04-07T02:55:13Z",
+      "side": 1,
+      "message": "sorry i don\u0027t understand why we need a mdelay here.\ni think \"shutdown to full operation\" means that when device is turned on from shutdown state, it needs 10 ms to start doing normal playback/record. snd_rk_mc_shutdown is called when system shutdown, do you know what is called after this method such that we need to delay ?\nthanks!",
+      "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

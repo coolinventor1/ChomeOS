@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a32b0216_3ebb8db3",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-07T17:36:14Z",
+      "side": 1,
+      "message": "phandle",
+      "range": {
+        "startLine": 182,
+        "startChar": 14,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "cb66efe883938ba92f274a31bdff2bf610b48455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

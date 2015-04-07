@@ -34,6 +34,24 @@
       "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03f04edb_aaf1a367",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-04-07T07:39:53Z",
+      "side": 1,
+      "message": "does msleep work ? mdelay 20 ms make system shutdown slower for 20 ms.\nalso, could you figure out the root cause of pop noise ?\nAlso, i recall that in max98090.c, we have a method\nmax98090_shdn_save, there we do \n\n                /* Enable volume smoothing, disable zero cross.  This will cause\n                 * a quick 40ms ramp to mute on shutdown.\n                 */\n                regmap_write(max98090-\u003eregmap,\n                        M98090_REG_LEVEL_CONTROL, M98090_VSENN_MASK);\n                regmap_write(max98090-\u003eregmap,\n                        M98090_REG_DEVICE_SHUTDOWN, 0x00);\n\ni am thinking maybe that will eliminate the pop noise at shutdown. maybe you can try and see if that help ?",
+      "parentUuid": "634caa14_bb16c780",
+      "revId": "ff3557a4fb4dbc16ebd9e9a382b1e31ef54ff60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

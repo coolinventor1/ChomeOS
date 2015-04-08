@@ -69,6 +69,30 @@
       "revId": "1c1ceaad8eb1fe1878d6ab7906e24ed3e6952974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "237f124e_3b06f71f",
+        "filename": "drivers/mfd/cros_ec_lpc_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-04-08T22:38:59Z",
+      "side": 1,
+      "message": "The goal of change c/261215 was to have a single cros_ec_lpc_read_bytes() defined.\n\nWe can put line 100-103 in a common function for both cros_ec_lpc_read_bytes().",
+      "parentUuid": "e3889aa6_bf0cb771",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "1c1ceaad8eb1fe1878d6ab7906e24ed3e6952974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

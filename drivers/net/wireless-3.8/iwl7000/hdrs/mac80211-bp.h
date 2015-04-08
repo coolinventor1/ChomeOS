@@ -524,4 +524,8 @@ int regulatory_set_wiphy_regd_sync_rtnl(struct wiphy *wiphy,
 
 #define IEEE80211_CHAN_INDOOR_ONLY 0
 #define IEEE80211_CHAN_GO_CONCURRENT 0
+
+#ifndef U16_MAX
+#define U16_MAX         ((u16)~0U)
+#endif
 #endif

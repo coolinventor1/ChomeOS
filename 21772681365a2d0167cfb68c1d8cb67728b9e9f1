@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3ec1a3e_8e108354",
+        "filename": "drivers/mfd/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-04-08T20:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832a7e12_9eadfa16",
+      "revId": "21772681365a2d0167cfb68c1d8cb67728b9e9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a32b0216_eae22b1b",
         "filename": "drivers/mfd/Makefile",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a3eea234_b245e607",
+        "filename": "drivers/mfd/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-04-08T20:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32b0216_eae22b1b",
+      "revId": "21772681365a2d0167cfb68c1d8cb67728b9e9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a32b0216_ea5d4b58",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2015-04-07T20:17:52Z",
       "side": 1,
       "message": "can we have a kernel configure with CONFIG_MFD_CROS_EC_LPC_MEC and offset outside that range?\n\nIt would be better to move cros_ec_lpc_read_bytes and cros_ec_lpc_write_bytes out of cros_ec_lpc.c and have cros_ec_lpc_reg.c that contains these functions, that would only be compiled when needed.",
+      "revId": "21772681365a2d0167cfb68c1d8cb67728b9e9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "237f124e_e70b16a7",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-04-08T20:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32b0216_ea5d4b58",
       "revId": "21772681365a2d0167cfb68c1d8cb67728b9e9f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

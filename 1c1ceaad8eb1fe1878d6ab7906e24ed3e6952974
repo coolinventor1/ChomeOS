@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3889aa6_9f07f34e",
+        "filename": "drivers/mfd/cros_ec_lpc_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-04-08T22:03:59Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "range": {
+        "startLine": 73,
+        "startChar": 24,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "1c1ceaad8eb1fe1878d6ab7906e24ed3e6952974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3889aa6_bf0cb771",
+        "filename": "drivers/mfd/cros_ec_lpc_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1116180
+      },
+      "writtenOn": "2015-04-08T22:03:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand what benefit we get by extracting these function to this file. We have duplicated logic here.\n\nGwendal Grignou: that would only be compiled when needed. \nWhat is that compiled as unneeded in patchset 5? Because you already used #ifdef to exclude mec section.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "1c1ceaad8eb1fe1878d6ab7906e24ed3e6952974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

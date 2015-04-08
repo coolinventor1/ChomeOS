@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83c43ed3_0d9659c8",
+        "filename": "drivers/mfd/cros_ec_lpc_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-04-08T22:06:41Z",
+      "side": 1,
+      "message": "I think \"\u003e\" is correct. If offset \u003d (MEC_EMI_RANGE_START - 1) then a write of length \u003d 1 is still valid (but not a write of length \u003d 2).",
+      "parentUuid": "e3889aa6_9f07f34e",
+      "range": {
+        "startLine": 73,
+        "startChar": 24,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "1c1ceaad8eb1fe1878d6ab7906e24ed3e6952974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3889aa6_bf0cb771",
         "filename": "drivers/mfd/cros_ec_lpc_reg.c",
         "patchSetId": 6

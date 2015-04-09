@@ -1311,6 +1311,7 @@ struct of_init_func {
 
 static const struct of_init_func dvfs_init_funcs[] = {
 	{ "nvidia,tegra124", tegra124_init_dvfs },
+	{ "nvidia,tegra210", tegra210_init_dvfs },
 };
 
 static int tegra_dvfs_probe(struct platform_device *pdev)

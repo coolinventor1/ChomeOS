@@ -114,6 +114,46 @@ nouveau_gem_object_delete(void *data)
 	kfree(vma);
 }
 
+static int
+nouveau_gem_init_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo)
+{
+	struct nvkm_ltc *ltc = nvxx_ltc(&drm->device);
+	struct nvkm_mmu *mmu = nvxx_mmu(&drm->device);
+	struct ttm_mem_reg *mem = &(nvbo->bo.mem);
+	struct nvkm_mem *node = mem->mm_node;
+	u32 type = (node->memtype & 0x0ff);
+
+	if (!mmu->uc_type)
+		return 0;
+
+	if (mmu->uc_type(mmu, type) != type) {
+		/* compression only works with lpages */
+		if (mem->page_alignment ==
+				(1 << (mmu->lpg_shift - mmu->spg_shift))) {
+			int n = mem->num_pages >> (mmu->lpg_shift - mmu->spg_shift);
+			ltc->tags_alloc(ltc, n, &node->tag);
+		}
+
+		if (unlikely(!node->tag))
+			type = mmu->uc_type(mmu, type);
+	}
+	node->memtype = type;
+
+	return 0;
+}
+
+static void
+nouveau_gem_free_tags(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
+{
+	struct nvkm_mmu *mmu = vma->vm->mmu;
+	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
+	struct ttm_mem_reg *mem = &(nvbo->bo.mem);
+	struct nvkm_mem *node = mem->mm_node;
+
+	if (node->tag)
+		ltc->tags_free(ltc, &node->tag);
+}
+
 static void
 nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 {
@@ -137,8 +177,10 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 	if (fence && mapped) {
 		nouveau_fence_work(fence, nouveau_gem_object_delete, vma);
 	} else {
-		if (mapped)
+		if (mapped) {
+			nouveau_gem_free_tags(nvbo, vma);
 			nvkm_vm_unmap(vma);
+		}
 		nvkm_vm_put(vma);
 		kfree(vma);
 	}
@@ -219,6 +261,10 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 
 		/* Need to rewrite page tables */
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
+		ret = nouveau_gem_init_tags(drm, nvbo);
+		if (ret)
+			NV_PRINTK(error, cli, "failed to allocate tagline\n");
+
 		nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
 
 unreserve:

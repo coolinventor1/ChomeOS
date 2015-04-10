@@ -453,6 +453,73 @@ static struct ecm_tracker_instance *ecm_classifier_tracker_get_and_ref(struct ec
 	return ti;
 }
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_classifier_default_xml_state_get()
+ *	Return an XML state element
+ */
+static int ecm_classifier_default_xml_state_get(struct ecm_classifier_instance *ci, char *buf, int buf_sz)
+{
+	struct ecm_classifier_default_internal_instance *cdii;
+	struct ecm_classifier_process_response process_response;
+	ecm_db_timer_group_t timer_group;
+	ecm_tracker_sender_type_t ingress_sender;
+	ecm_tracker_sender_type_t egress_sender;
+	int count;
+	int total;
+
+	cdii = (struct ecm_classifier_default_internal_instance *)ci;
+	DEBUG_CHECK_MAGIC(cdii, ECM_CLASSIFIER_DEFAULT_INTERNAL_INSTANCE_MAGIC, "%p: magic failed", cdii);
+
+	spin_lock_bh(&ecm_classifier_default_lock);
+	egress_sender = cdii->egress_sender;
+	ingress_sender = cdii->ingress_sender;
+	timer_group = cdii->timer_group;
+	process_response = cdii->process_response;
+	spin_unlock_bh(&ecm_classifier_default_lock);
+
+	count = snprintf(buf, buf_sz, "<ecm_classifier_default ingress_sender=\"%d\" egress_sender=\"%d\" "
+			"timer_group=\"%d\">\n",
+			ingress_sender,
+			egress_sender,
+			timer_group);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total = count;
+	buf_sz -= count;
+
+	/*
+	 * Output our last process response
+	 */
+	count = ecm_classifier_process_response_xml_state_get(buf + total, buf_sz, &process_response);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	buf_sz -= count;
+
+	/*
+	 * Output our tracker state
+	 */
+	count = cdii->ti->xml_state_get(cdii->ti, buf + total, buf_sz);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	buf_sz -= count;
+
+	/*
+	 * Output our terminal element
+	 */
+	count = snprintf(buf + total, buf_sz, "</ecm_classifier_default>\n");
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+#endif
 
 /*
  * ecm_classifier_default_instance_alloc()
@@ -544,6 +611,9 @@ struct ecm_classifier_default_instance *ecm_classifier_default_instance_alloc(st
 	cdi->base.reclassify_allowed = ecm_classifier_default_reclassify_allowed;
 	cdi->base.reclassify = ecm_classifier_default_reclassify;
 	cdi->base.last_process_response_get = ecm_classifier_default_last_process_response_get;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	cdi->base.xml_state_get = ecm_classifier_default_xml_state_get;
+#endif
 	cdi->base.ref = ecm_classifier_default_ref;
 	cdi->base.deref = ecm_classifier_default_deref;
 

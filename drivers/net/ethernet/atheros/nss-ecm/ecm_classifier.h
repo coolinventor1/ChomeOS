@@ -105,6 +105,13 @@ typedef void (*ecm_classifier_reclassify_callback_t)(struct ecm_classifier_insta
 											/* Reclassify */
 typedef void (*ecm_classifier_last_process_response_get_callback_t)(struct ecm_classifier_instance *ci, struct ecm_classifier_process_response *process_response);
 											/* Get last process response */
+#ifdef ECM_STATE_OUTPUT_ENABLE
+typedef int (*ecm_classifier_xml_state_get_callback_t)(struct ecm_classifier_instance *ci, char *buf, int buf_sz);
+											/* Get XML state output, buf has buf_sz bytes available.  Returns number of bytes written.
+											 * Function has failed if the return is (<= 0) || (return value == buf_sz).
+											 * The return code is compatible with snprintf().
+											 */
+#endif
 
 /*
  * Base class for all types of classifiers
@@ -127,10 +134,80 @@ struct ecm_classifier_instance {
 							/* Reclassify */
 	ecm_classifier_last_process_response_get_callback_t last_process_response_get;
 							/* Return last process response */
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ecm_classifier_xml_state_get_callback_t xml_state_get;
+							/* Return an XML element containing its state */
+#endif
 	ecm_classifier_ref_method_t ref;
 	ecm_classifier_deref_callback_t deref;
 };
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_classifier_process_response_xml_state_get()
+ *	Output an XML block for the process response
+ *
+ * This function writes an XML element into the given buffer.
+ * It will write no more than buf_sz, even if that truncates the output.
+ * It will return <= 0 or buf_sz (truncation) if there is a failure.
+ * The return code is compatible with snprintf()
+ */
+static inline int ecm_classifier_process_response_xml_state_get(char *buf, int buf_sz, struct ecm_classifier_process_response *pr)
+{
+	char *drop_str = "";
+	char *accel_mode_str = "";
+	char timer_group_str[50] = "";
+	char qos_tag_str[60] = "";
+	char dscp_str[50] = "";
+	char *relevance_str = "";
+
+	if (pr->relevance == ECM_CLASSIFIER_RELEVANCE_NO) {
+		return 	snprintf(buf, buf_sz, "<pr relevant=\"no\"/>\n");
+	}
+
+	if (pr->process_actions & ECM_CLASSIFIER_PROCESS_ACTION_DROP) {
+		if (pr->drop) {
+			drop_str = " drop=\"yes\"";
+		} else {
+			drop_str = " drop=\"no\"";
+		}
+	}
+
+	if (pr->process_actions & ECM_CLASSIFIER_PROCESS_ACTION_ACCEL_MODE) {
+		if (pr->accel_mode == ECM_CLASSIFIER_ACCELERATION_MODE_ACCEL) {
+			accel_mode_str = " accel=\"wanted\"";
+		}
+		else if (pr->accel_mode == ECM_CLASSIFIER_ACCELERATION_MODE_NO) {
+			accel_mode_str = " accel=\"denied\"";
+		}
+		/* Else don't care */
+	}
+
+	if (pr->process_actions & ECM_CLASSIFIER_PROCESS_ACTION_QOS_TAG) {
+		snprintf(qos_tag_str, sizeof(qos_tag_str), " flow_qos_tag=\"%u\" return_qos_tag=\"%u\"",
+				pr->flow_qos_tag, pr->return_qos_tag);
+	}
+	if (pr->process_actions & ECM_CLASSIFIER_PROCESS_ACTION_TIMER_GROUP) {
+		snprintf(timer_group_str, sizeof(timer_group_str), " timer_group=\"%d\"", pr->timer_group);
+	}
+
+	if (pr->relevance == ECM_CLASSIFIER_RELEVANCE_MAYBE) {
+		accel_mode_str = " accel=\"denied\"";
+		relevance_str = " relevant=\"maybe\"";
+	} else {
+		relevance_str = " relevant=\"yes\"";
+	}
+
+	return snprintf(buf, buf_sz, "<pr %s became_relevant=\"%u\"%s%s%s%s%s/>\n",
+			relevance_str,
+			pr->became_relevant,
+			drop_str,
+			qos_tag_str,
+			timer_group_str,
+			accel_mode_str,
+			dscp_str);
+}
+#endif
 
 
 

@@ -237,6 +237,42 @@ static void ecm_tracker_udp_state_get_callback(struct ecm_tracker_instance *ti, 
 	*state = ecm_tracker_udp_connection_state_matrix[*src_state][*dest_state];
 }
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_tracker_udp_xml_state_get_callback()
+ *	Return an XML state element
+ */
+static int ecm_tracker_udp_xml_state_get_callback(struct ecm_tracker_instance *ti, char *buf, int buf_sz)
+{
+	struct ecm_tracker_udp_internal_instance *utii = (struct ecm_tracker_udp_internal_instance *)ti;
+	ecm_db_timer_group_t timer_group;
+	ecm_tracker_sender_state_t sender_state[ECM_TRACKER_SENDER_MAX];
+	ecm_tracker_connection_state_t connection_state;
+	DEBUG_CHECK_MAGIC(utii, ECM_TRACKER_UDP_INSTANCE_MAGIC, "%p: magic failed", utii);
+
+	/*
+	 * Capture state
+	 */
+	spin_lock_bh(&utii->lock);
+	sender_state[ECM_TRACKER_SENDER_TYPE_SRC] = utii->sender_state[ECM_TRACKER_SENDER_TYPE_SRC];
+	sender_state[ECM_TRACKER_SENDER_TYPE_DEST] = utii->sender_state[ECM_TRACKER_SENDER_TYPE_DEST];
+	timer_group = utii->timer_group;
+	spin_unlock_bh(&utii->lock);
+	connection_state = ecm_tracker_udp_connection_state_matrix[sender_state[ECM_TRACKER_SENDER_TYPE_SRC]][sender_state[ECM_TRACKER_SENDER_TYPE_DEST]];
+
+	return snprintf(buf, buf_sz,
+			"<udp_tracker"
+			" timer_group=\"%d\""
+			" src_sender_state=\"%s\""
+			" dest_sender_state=\"%s\""
+			" connection_state=\"%s\""
+			"/>\n",
+			timer_group,
+			ecm_tracker_sender_state_to_string(sender_state[ECM_TRACKER_SENDER_TYPE_SRC]),
+			ecm_tracker_sender_state_to_string(sender_state[ECM_TRACKER_SENDER_TYPE_DEST]),
+			ecm_tracker_connection_state_to_string(connection_state));
+}
+#endif
 
 /*
  * ecm_tracker_udp_init()
@@ -281,6 +317,9 @@ struct ecm_tracker_udp_instance *ecm_tracker_udp_alloc(void)
 	utii->udp_base.base.deref = ecm_tracker_udp_deref_callback;
 	utii->udp_base.base.state_update = ecm_tracker_udp_state_update_callback;
 	utii->udp_base.base.state_get = ecm_tracker_udp_state_get_callback;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	utii->udp_base.base.xml_state_get = ecm_tracker_udp_xml_state_get_callback;
+#endif
 
 	spin_lock_init(&utii->lock);
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83999efb_e2886276",
+        "filename": "drivers/gpu/drm/i915/i915_gem_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2015-04-10T20:09:26Z",
+      "side": 1,
+      "message": "I\u0027m still working out some of the details with the rest of our graphics team to determine the correct conditions required before forcing a context restore.  Let\u0027s wait for that eqivalent patch to hit the intel-gfx ML before proceeding.",
+      "range": {
+        "startLine": 265,
+        "startChar": 28,
+        "endLine": 265,
+        "endChar": 29
+      },
+      "revId": "a0385dec8a0b26bcd1a29c13c53adea45f6b1b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

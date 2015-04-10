@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "e356daec_2256d3b2",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-04-10T17:45:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u0026gpio7 9? (And why does Rialto use two lines anyway? Those are supposed to be directly wired together...)",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83999efb_e2778251",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-04-10T17:45:21Z",
+      "side": 1,
+      "message": "Just curious... why are these pinctrl definitions in their own extra subnode instead of nested under /firmware/chromeos (like emmc-deassert-reset is nested under emmc)? Seems very not straight-forward to me...",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "636d8ab3_61227dd0",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1

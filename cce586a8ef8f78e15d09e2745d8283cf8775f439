@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "234d525a_d3731618",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-10T17:42:59Z",
+      "side": 1,
+      "message": "Please perform additional tests.  List them here and confirm that you tested them before marking verified:\n\n* Disconnect servo.  crossystem reliably reports not in recovery mode.\n* Use dut-control to programmatically assert/deassert recovery mode and see value reported here.",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "636d8ab3_61227dd0",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-10T17:42:59Z",
+      "side": 1,
+      "message": "pull up, right?  This is a no connect when there\u0027s no servo, so we don\u0027t want it floating.",
+      "range": {
+        "startLine": 660,
+        "startChar": 38,
+        "endLine": 660,
+        "endChar": 52
+      },
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

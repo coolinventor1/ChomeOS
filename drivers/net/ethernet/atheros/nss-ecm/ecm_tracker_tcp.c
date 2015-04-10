@@ -505,6 +505,98 @@ static void ecm_tracker_tcp_state_get_callback(struct ecm_tracker_instance *ti, 
 	*tg = ecm_tracker_tcp_timer_group_from_state[*state];
 }
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_tracker_tcp_sender_xml_state_get()
+ *	Return an XML state element
+ */
+static int ecm_tracker_tcp_sender_xml_state_get(char *buf, int buf_sz, ecm_tracker_sender_type_t sender,
+						struct ecm_tracker_tcp_sender_state *state)
+{
+	return snprintf(buf, buf_sz, "<sender_%s"
+			" state=\"%s\""
+			" syn_seq=\"%u\""
+			" fin_seq=\"%u\""
+			"/>\n",
+			(sender == ECM_TRACKER_SENDER_TYPE_SRC)? "src" : "dest",
+			ecm_tracker_sender_state_to_string(state->state),
+			state->syn_seq,
+			state->fin_seq);
+}
+
+/*
+ * ecm_tracker_tcp_xml_state_get_callback()
+ *	Return an XML state element
+ */
+static int ecm_tracker_tcp_xml_state_get_callback(struct ecm_tracker_instance *ti, char *buf, int buf_sz)
+{
+	struct ecm_tracker_tcp_internal_instance *ttii = (struct ecm_tracker_tcp_internal_instance *)ti;
+	int count;
+	int total;
+	struct ecm_tracker_tcp_sender_state sender_states[ECM_TRACKER_SENDER_MAX];
+	ecm_tracker_connection_state_t connection_state;
+	DEBUG_CHECK_MAGIC(ttii, ECM_TRACKER_TCP_INSTANCE_MAGIC, "%p: magic failed", ttii);
+
+	/*
+	 * Capture state
+	 */
+	spin_lock_bh(&ttii->lock);
+	sender_states[ECM_TRACKER_SENDER_TYPE_SRC] = ttii->sender_states[ECM_TRACKER_SENDER_TYPE_SRC];
+	sender_states[ECM_TRACKER_SENDER_TYPE_DEST] = ttii->sender_states[ECM_TRACKER_SENDER_TYPE_DEST];
+	spin_unlock_bh(&ttii->lock);
+	connection_state = ecm_tracker_tcp_connection_state_matrix[sender_states[ECM_TRACKER_SENDER_TYPE_SRC].state][sender_states[ECM_TRACKER_SENDER_TYPE_DEST].state];
+
+	/*
+	 * Output our opening element
+	 */
+	count = snprintf(buf, buf_sz, "<tcp_tracker"
+			" connection_state=\"%s\""
+			">",
+			ecm_tracker_connection_state_to_string(connection_state)
+			);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total = count;
+	buf_sz -= count;
+
+	/*
+	 * Output src sender
+	 */
+	count = ecm_tracker_tcp_sender_xml_state_get(buf + total,
+			buf_sz,
+			ECM_TRACKER_SENDER_TYPE_SRC,
+			&sender_states[ECM_TRACKER_SENDER_TYPE_SRC]);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	buf_sz -= count;
+
+	/*
+	 * Output dest sender
+	 */
+	count = ecm_tracker_tcp_sender_xml_state_get(buf + total,
+			buf_sz,
+			ECM_TRACKER_SENDER_TYPE_DEST,
+			&sender_states[ECM_TRACKER_SENDER_TYPE_DEST]);
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	buf_sz -= count;
+
+	/*
+	 * Output our terminal element
+	 */
+	count = snprintf(buf + total, buf_sz, "</tcp_tracker>\n");
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+#endif
 
 /*
  * ecm_tracker_tcp_init()
@@ -535,6 +627,9 @@ struct ecm_tracker_tcp_instance *ecm_tracker_tcp_alloc(void)
 	ttii->tcp_base.base.deref = ecm_tracker_tcp_deref_callback;
 	ttii->tcp_base.base.state_update = ecm_tracker_tcp_state_update_callback;
 	ttii->tcp_base.base.state_get = ecm_tracker_tcp_state_get_callback;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ttii->tcp_base.base.xml_state_get = ecm_tracker_tcp_xml_state_get_callback;
+#endif
 
 	spin_lock_init(&ttii->lock);
 

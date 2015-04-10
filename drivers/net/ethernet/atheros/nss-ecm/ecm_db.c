@@ -166,6 +166,13 @@ static int ecm_db_listeners_count = 0;			/* Number of listeners allocated */
 static struct ecm_db_listener_instance *ecm_db_listeners = NULL;
 							/* Event listeners */
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_db_iface_xml_state_get_method_t
+ *	Used to obtain interface XML state
+ */
+typedef int (*ecm_db_iface_xml_state_get_method_t)(struct ecm_db_iface_instance *ii, char *buf, int buf_sz);
+#endif
 
 /*
  * struct ecm_db_iface_instance
@@ -196,6 +203,9 @@ struct ecm_db_iface_instance {
 		struct ecm_db_interface_info_loopback loopback;		/* type == ECM_DB_IFACE_TYPE_LOOPBACK */
 	} type_info;
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ecm_db_iface_xml_state_get_method_t xml_state_get;		/* Type specific state method to return XML state for it */
+#endif
 
 	ecm_db_iface_final_callback_t final;		/* Callback to owner when object is destroyed */
 	void *arg;					/* Argument returned to owner in callbacks */
@@ -4670,6 +4680,941 @@ void ecm_db_node_add(struct ecm_db_node_instance *ni, struct ecm_db_iface_instan
 }
 EXPORT_SYMBOL(ecm_db_node_add);
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_db_iface_xml_state_get_open()
+ *	Get the start of XML state for an interface object
+ */
+static int ecm_db_iface_xml_state_get_open(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+	uint32_t time_added;
+	int32_t interface_identifier;
+	int32_t nss_interface_identifier;
+	char name[IFNAMSIZ];
+	int32_t mtu;
+	ecm_db_iface_type_t type;
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	DEBUG_TRACE("%p: Open iface msg\n", ii);
+
+	/*
+	 * Create a small xml stats block, like:
+	 * <iface blah="" ... >
+	 * Extract general information from the iface for inclusion into the message
+	 */
+	time_added = ii->time_added;
+	type = ii->type;
+	spin_lock_bh(&ecm_db_lock);
+	strcpy(name, ii->name);
+	mtu = ii->mtu;
+	interface_identifier = ii->interface_identifier;
+	nss_interface_identifier = ii->nss_interface_identifier;
+	spin_unlock_bh(&ecm_db_lock);
+
+
+	/*
+	 * Prep the message
+	 */
+	count = snprintf(buf, buf_sz,
+		"<iface"
+		" type=\"%d\""
+		" name=\"%s\""
+		" time_added=\"%u\""
+		" mtu=\"%d\""
+		" interface_identifier=\"%d\""
+		" nss_interface_identifier=\"%d\""
+		">\n"
+		, type
+		, name
+		, time_added
+		, mtu
+		, interface_identifier
+		, nss_interface_identifier
+		);
+
+
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+
+	return count;
+}
+
+/*
+ * ecm_db_iface_xml_state_get_close()
+ *	Get the end of XML state for an interface object
+ */
+static int ecm_db_iface_xml_state_get_close(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	DEBUG_TRACE("%p: Close iface msg\n", ii);
+
+	/*
+	 * Create a small xml stats block, like:
+	 * </iface>
+	 */
+
+	/*
+	 * Prep the message
+	 */
+	count = snprintf(buf, buf_sz, "</iface>\n");
+
+	if ((count <= 0) || (count >= buf_sz)) {
+		return -1;
+	}
+
+	return count;
+}
+
+/*
+ * ecm_db_iface_ethernet_xml_state_get()
+ * 	Return interface type specific state
+ */
+static int ecm_db_iface_ethernet_xml_state_get(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+	int total;
+	uint8_t address[ETH_ALEN];
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	spin_lock_bh(&ecm_db_lock);
+	memcpy(address, ii->type_info.ethernet.address, ETH_ALEN);
+	spin_unlock_bh(&ecm_db_lock);
+
+	/*
+	 * Write out opening element
+	 */
+	total = 0;
+	count = ecm_db_iface_xml_state_get_open(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out type specific data
+	 */
+	count = snprintf(buf + total, buf_sz - total, "<ethernet address=\"%pM\"/>\n", address);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out closing element
+	 */
+	count = ecm_db_iface_xml_state_get_close(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+
+
+/*
+ * ecm_db_iface_bridge_xml_state_get()
+ * 	Return interface type specific state
+ */
+static int ecm_db_iface_bridge_xml_state_get(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+	int total;
+	uint8_t address[ETH_ALEN];
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	spin_lock_bh(&ecm_db_lock);
+	memcpy(address, ii->type_info.bridge.address, ETH_ALEN);
+	spin_unlock_bh(&ecm_db_lock);
+
+	/*
+	 * Write out opening element
+	 */
+	total = 0;
+	count = ecm_db_iface_xml_state_get_open(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out type specific data
+	 */
+	count = snprintf(buf + total, buf_sz - total, "<bridge address=\"%pM\"/>\n", address);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out closing element
+	 */
+	count = ecm_db_iface_xml_state_get_close(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+
+
+
+/*
+ * ecm_db_iface_unknown_xml_state_get()
+ * 	Return interface type specific state
+ */
+static int ecm_db_iface_unknown_xml_state_get(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+	int total;
+	uint32_t os_specific_ident;
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	spin_lock_bh(&ecm_db_lock);
+	os_specific_ident = ii->type_info.unknown.os_specific_ident;
+	spin_unlock_bh(&ecm_db_lock);
+
+	/*
+	 * Write out opening element
+	 */
+	total = 0;
+	count = ecm_db_iface_xml_state_get_open(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out type specific data
+	 */
+	count = snprintf(buf + total, buf_sz - total, "<unknown os_specific_ident=\"%u\"/>\n", os_specific_ident);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out closing element
+	 */
+	count = ecm_db_iface_xml_state_get_close(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+
+/*
+ * ecm_db_iface_loopback_xml_state_get()
+ * 	Return interface type specific state
+ */
+static int ecm_db_iface_loopback_xml_state_get(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	int count;
+	int total;
+	uint32_t os_specific_ident;
+
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	spin_lock_bh(&ecm_db_lock);
+	os_specific_ident = ii->type_info.loopback.os_specific_ident;
+	spin_unlock_bh(&ecm_db_lock);
+
+	/*
+	 * Write out opening element
+	 */
+	total = 0;
+	count = ecm_db_iface_xml_state_get_open(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out type specific data
+	 */
+	count = snprintf(buf + total, buf_sz - total, "<loopback os_specific_ident=\"%u\"/>\n", os_specific_ident);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Write out closing element
+	 */
+	count = ecm_db_iface_xml_state_get_close(ii, buf + total, buf_sz - total);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+
+
+
+
+/*
+ * ecm_db_iface_xml_state_get()
+ *	Obtain XML state for the interface.
+ *
+ * State specific to the interface type will be returned.
+ */
+int ecm_db_iface_xml_state_get(struct ecm_db_iface_instance *ii, char *buf, int buf_sz)
+{
+	DEBUG_CHECK_MAGIC(ii, ECM_DB_IFACE_INSTANCE_MAGIC, "%p: magic failed\n", ii);
+	return ii->xml_state_get(ii, buf, buf_sz);
+}
+EXPORT_SYMBOL(ecm_db_iface_xml_state_get);
+
+/*
+ * ecm_db_connection_heirarchy_xml_state_get()
+ *	Output XML state for an interface heirarchy list.
+ *
+ * Return value is comptible with snprintf()
+ */
+static int ecm_db_connection_heirarchy_xml_state_get(char *element, struct ecm_db_iface_instance *interfaces[], int32_t first_interface,
+								char *buf, int buf_sz)
+{
+	int count;
+	int total;
+	int i;
+
+	/*
+	 * Output the opening element
+	 */
+	total = 0;
+	count = snprintf(buf + total,
+			buf_sz - total,
+			"<%s count=\"%d\">\n",
+			element,
+			ECM_DB_IFACE_HEIRARCHY_MAX - first_interface);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+
+	/*
+	 * Iterate the interface heirarchy list and output the information
+	 */
+	for (i = first_interface; i < ECM_DB_IFACE_HEIRARCHY_MAX; ++i) {
+		struct ecm_db_iface_instance *ii = interfaces[i];
+		DEBUG_TRACE("Element: %s, Output interface @ %d: %p\n", element, i, ii);
+		count = ii->xml_state_get(ii, buf + total, buf_sz - total);
+		if ((count <= 0) || (count >= (buf_sz - total))) {
+			return -1;
+		}
+		total += count;
+	}
+
+	/*
+	 * Output closing element
+	 */
+	count = snprintf(buf + total,
+			buf_sz - total,
+			"</%s>\n",
+			element);
+	if ((count <= 0) || (count >= (buf_sz - total))) {
+		return -1;
+	}
+	total += count;
+	return total;
+}
+
+/*
+ * ecm_db_connection_xml_state_get()
+ *	Prepare a connection message
+ */
+int ecm_db_connection_xml_state_get(struct ecm_db_connection_instance *ci, char *buf, int buf_sz)
+{
+	int msg_len;
+	int extra_msg_len;
+	long int expires_in;
+	int sport;
+	int sport_nat;
+	char snode_address[25];
+	char snode_address_nat[25];
+	char sip_address[50];
+	char sip_address_nat[50];
+	char dnode_address[25];
+	char dnode_address_nat[25];
+	int dport;
+	int dport_nat;
+	char dip_address[50];
+	char dip_address_nat[50];
+	ecm_db_direction_t direction;
+	int protocol;
+	bool is_routed;
+	uint32_t generations;
+	uint32_t time_added;
+	uint32_t serial;
+	uint64_t from_data_total;
+	uint64_t to_data_total;
+	uint64_t from_packet_total;
+	uint64_t to_packet_total;
+	uint64_t from_data_total_dropped;
+	uint64_t to_data_total_dropped;
+	uint64_t from_packet_total_dropped;
+	uint64_t to_packet_total_dropped;
+	struct ecm_db_host_instance *hi;
+	struct ecm_db_node_instance *ni;
+	int aci_index;
+	int aci_count;
+	struct ecm_front_end_connection_instance *feci;
+	struct ecm_classifier_instance *assignments[ECM_CLASSIFIER_TYPES];
+	int32_t first_interface;
+	struct ecm_db_iface_instance *interfaces[ECM_DB_IFACE_HEIRARCHY_MAX];
+
+	DEBUG_TRACE("Prep conn msg for %p\n", ci);
+
+	/*
+	 * Identify expiration
+	 */
+	spin_lock_bh(&ecm_db_lock);
+	if (ci->defunct_timer.group == ECM_DB_TIMER_GROUPS_MAX) {
+		expires_in = -1;
+	} else {
+		expires_in = (long int)(ci->defunct_timer.timeout - ecm_db_time);
+		if (expires_in <= 0) {
+			expires_in = 0;
+		}
+	}
+	spin_unlock_bh(&ecm_db_lock);
+
+	/*
+	 * Extract information from the connection for inclusion into the message
+	 */
+	sport = ci->mapping_from->port;
+	sport_nat = ci->mapping_nat_from->port;
+	dport = ci->mapping_to->port;
+	dport_nat = ci->mapping_nat_to->port;
+
+	hi = ci->mapping_to->host;
+	ecm_ip_addr_to_string(dip_address, hi->address);
+	ni = ci->to_node;
+	sprintf(dnode_address, "%pM", ni->address);
+	hi = ci->mapping_nat_to->host;
+	ecm_ip_addr_to_string(dip_address_nat, hi->address);
+
+	hi = ci->mapping_from->host;
+	ecm_ip_addr_to_string(sip_address, hi->address);
+	ni = ci->from_node;
+	sprintf(snode_address, "%pM", ni->address);
+	hi = ci->mapping_nat_from->host;
+	ecm_ip_addr_to_string(sip_address_nat, hi->address);
+
+	ni = ci->to_nat_node;
+	sprintf(dnode_address_nat, "%pM", ni->address);
+
+	ni = ci->from_nat_node;
+	sprintf(snode_address_nat, "%pM", ni->address);
+
+	direction = ci->direction;
+	protocol = ci->protocol;
+	is_routed = ci->is_routed;
+	generations = ci->generations;
+	time_added = ci->time_added;
+	serial = ci->serial;
+	ecm_db_connection_data_stats_get(ci, &from_data_total, &to_data_total,
+			&from_packet_total, &to_packet_total,
+			&from_data_total_dropped, &to_data_total_dropped,
+			&from_packet_total_dropped, &to_packet_total_dropped);
+
+	/*
+	 * Prep the message
+	 */
+	msg_len = snprintf(buf, buf_sz,
+			"<conn serial=\"%u\" sip_address=\"%s\" sip_address_nat=\"%s\" sport=\"%d\" sport_nat=\"%d\" snode_address=\"%s\" snode_address_nat=\"%s\""
+			" dip_address=\"%s\" dip_address_nat=\"%s\" dport=\"%d\" dport_nat=\"%d\" dnode_address=\"%s\" dnode_address_nat=\"%s\""
+			" protocol=\"%d\" is_routed=\"%d\" expires=\"%ld\" direction=\"%d\" time_added=\"%u\" generations=\"%u\""
+			" from_data_total=\"%llu\" to_data_total=\"%llu\" from_packet_total=\"%llu\" to_packet_total=\"%llu\" from_data_total_dropped=\"%llu\" to_data_total_dropped=\"%llu\" from_packet_total_dropped=\"%llu\" to_packet_total_dropped=\"%llu\">\n",
+			serial,
+			sip_address,
+			sip_address_nat,
+			sport,
+			sport_nat,
+			snode_address,
+			snode_address_nat,
+			dip_address,
+			dip_address_nat,
+			dport,
+			dport_nat,
+			dnode_address,
+			dnode_address_nat,
+			protocol,
+			is_routed,
+			expires_in,
+			direction,
+			time_added,
+			generations,
+			from_data_total,
+			to_data_total,
+			from_packet_total,
+			to_packet_total,
+			from_data_total_dropped,
+			to_data_total_dropped,
+			from_packet_total_dropped,
+			to_packet_total_dropped);
+
+	if ((msg_len <= 0) || (msg_len >= buf_sz)) {
+		return -1;
+	}
+
+	/*
+	 * Output interface heirarchy information for this connection
+	 */
+	first_interface = ecm_db_connection_from_interfaces_get_and_ref(ci, interfaces);
+	extra_msg_len = ecm_db_connection_heirarchy_xml_state_get("from_interfaces", interfaces, first_interface, buf + msg_len, buf_sz - msg_len);
+	ecm_db_connection_interfaces_deref(interfaces, first_interface);
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+
+	first_interface = ecm_db_connection_to_interfaces_get_and_ref(ci, interfaces);
+	extra_msg_len = ecm_db_connection_heirarchy_xml_state_get("to_interfaces", interfaces, first_interface, buf + msg_len, buf_sz - msg_len);
+	ecm_db_connection_interfaces_deref(interfaces, first_interface);
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+
+	first_interface = ecm_db_connection_from_nat_interfaces_get_and_ref(ci, interfaces);
+	extra_msg_len = ecm_db_connection_heirarchy_xml_state_get("from_nat_interfaces", interfaces, first_interface, buf + msg_len, buf_sz - msg_len);
+	ecm_db_connection_interfaces_deref(interfaces, first_interface);
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+
+	first_interface = ecm_db_connection_to_nat_interfaces_get_and_ref(ci, interfaces);
+	extra_msg_len = ecm_db_connection_heirarchy_xml_state_get("to_nat_interfaces", interfaces, first_interface, buf + msg_len, buf_sz - msg_len);
+	ecm_db_connection_interfaces_deref(interfaces, first_interface);
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+
+	/*
+	 * Output front end state
+	 */
+	feci = ecm_db_connection_front_end_get_and_ref(ci);
+	extra_msg_len = feci->xml_state_get(feci, buf + msg_len, buf_sz - msg_len);
+	feci->deref(feci);
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+
+	/*
+	 * Grab references to the assigned classifiers so we can produce state for them
+	 */
+	aci_count = ecm_db_connection_classifier_assignments_get_and_ref(ci, assignments);
+
+	/*
+	 * Iterate the assigned classifiers and provide a state record for each
+	 */
+	for (aci_index = 0; aci_index < aci_count; ++aci_index) {
+		struct ecm_classifier_instance *aci;
+
+		aci = assignments[aci_index];
+		extra_msg_len = aci->xml_state_get(aci, buf + msg_len, buf_sz - msg_len);
+
+		if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+			ecm_db_connection_assignments_release(aci_count, assignments);
+			return -1;
+		}
+
+		msg_len += extra_msg_len;
+	}
+	ecm_db_connection_assignments_release(aci_count, assignments);
+
+	/*
+	 * Write out end element
+	 */
+	extra_msg_len = snprintf(buf + msg_len, buf_sz - msg_len, "</conn>\n");
+	if ((extra_msg_len <= 0) || (extra_msg_len >= (buf_sz - msg_len))) {
+		return -1;
+	}
+	msg_len += extra_msg_len;
+	return msg_len;
+}
+EXPORT_SYMBOL(ecm_db_connection_xml_state_get);
+
+/*
+ * ecm_db_mapping_xml_state_get()
+ *	Prepare a mapping message
+ */
+int ecm_db_mapping_xml_state_get(struct ecm_db_mapping_instance *mi, char *buf, int buf_sz)
+{
+	int port;
+	char address[25];
+	int tcp_from;
+	int tcp_to;
+	int udp_from;
+	int udp_to;
+	int from;
+	int to;
+	int tcp_nat_from;
+	int tcp_nat_to;
+	int udp_nat_from;
+	int udp_nat_to;
+	int nat_from;
+	int nat_to;
+	uint32_t time_added;
+	struct ecm_db_host_instance *hi;
+
+	DEBUG_TRACE("Prep mapping msg for %p\n", mi);
+
+	/*
+	 * Create a small xml stats element for our mapping.
+	 * Extract information from the mapping for inclusion into the message
+	 */
+	ecm_db_mapping_port_count_get(mi, &tcp_from, &tcp_to, &udp_from, &udp_to, &from, &to,
+			&tcp_nat_from, &tcp_nat_to, &udp_nat_from, &udp_nat_to, &nat_from, &nat_to);
+	port = mi->port;
+	time_added = mi->time_added;
+	hi = mi->host;
+	ecm_ip_addr_to_string(address, hi->address);
+
+
+	/*
+	 * Prep the message
+	 */
+	return snprintf(buf, buf_sz,
+			"<mapping"
+			" address=\"%s\""
+			" port=\"%d\""
+			" from=\"%d\""
+			" to=\"%d\""
+			" tcp_from=\"%d\""
+			" tcp_to=\"%d\""
+			" udp_from=\"%d\""
+			" udp_to=\"%d\""
+			" nat_from=\"%d\""
+			" nat_to=\"%d\""
+			" tcp_nat_from=\"%d\""
+			" tcp_nat_to=\"%d\""
+			" udp_nat_from=\"%d\""
+			" udp_nat_to=\"%d\""
+			" time_added=\"%u\""
+			"/>\n"
+			, address
+			, port
+			, from
+			, to
+			, tcp_from
+			, tcp_to
+			, udp_from
+			, udp_to
+			, nat_from
+			, nat_to
+			, tcp_nat_from
+			, tcp_nat_to
+			, udp_nat_from
+			, udp_nat_to
+			, time_added);
+
+}
+EXPORT_SYMBOL(ecm_db_mapping_xml_state_get);
+
+/*
+ * ecm_db_host_xml_state_get()
+ *	Prepare a host message
+ */
+int ecm_db_host_xml_state_get(struct ecm_db_host_instance *hi, char *buf, int buf_sz)
+{
+	char address[50];
+	uint32_t time_added;
+	bool on_link;
+
+	DEBUG_TRACE("Prep host msg for %p\n", hi);
+
+	/*
+	 * Create a small xml stats element for our host.
+	 * Extract information from the host for inclusion into the message
+	 */
+	ecm_ip_addr_to_string(address, hi->address);
+	time_added = hi->time_added;
+	on_link = hi->on_link;
+
+
+	/*
+	 * Prep the message
+	 */
+	return snprintf(buf, buf_sz,
+		"<host"
+		" address=\"%s\""
+		" time_added=\"%u\""
+		" on_link=\"%d\""
+		"/>\n"
+		, address
+		, time_added
+		, on_link
+		);
+}
+EXPORT_SYMBOL(ecm_db_host_xml_state_get);
+
+/*
+ * ecm_db_node_xml_state_get()
+ *	Prepare a node message
+ */
+int ecm_db_node_xml_state_get(struct ecm_db_node_instance *ni, char *buf, int buf_sz)
+{
+	char address[25];
+	uint32_t time_added;
+
+	DEBUG_TRACE("Prep node msg for %p\n", ni);
+
+	/*
+	 * Create a small xml stats block for our managed node, like:
+	 * <node address="" hosts="" time_added="" from_data_total="" to_data_total="" />
+	 *
+	 * Extract information from the node for inclusion into the message
+	 */
+	time_added = ni->time_added;
+	sprintf(address, "%pM", ni->address);
+
+
+	/*
+	 * Prep the message
+	 */
+	return snprintf(buf, buf_sz,
+		"<node"
+		" address=\"%s\""
+		" time_added=\"%u\""
+		"/>\n"
+		, address
+		, time_added
+		);
+}
+EXPORT_SYMBOL(ecm_db_node_xml_state_get);
+
+/*
+ * ecm_db_connection_hash_table_lengths_get()
+ *	Return hash table length
+ */
+int ecm_db_connection_hash_table_lengths_get(int index)
+{
+	int length;
+
+	DEBUG_ASSERT((index >= 0) && (index < ECM_DB_MAPPING_HASH_SLOTS), "Bad protocol: %d\n", index);
+	spin_lock_bh(&ecm_db_lock);
+	length = ecm_db_connection_table_lengths[index];
+	spin_unlock_bh(&ecm_db_lock);
+	return length;
+}
+EXPORT_SYMBOL(ecm_db_connection_hash_table_lengths_get);
+
+/*
+ * ecm_db_connection_hash_index_get_next()
+ * Given a hash index, return the next one OR return -1 for no more hash indicies to return.
+ */
+int ecm_db_connection_hash_index_get_next(int index)
+{
+	index++;
+	if (index >= ECM_DB_CONNECTION_SERIAL_HASH_SLOTS) {
+		return -1;
+	}
+	return index;
+}
+EXPORT_SYMBOL(ecm_db_connection_hash_index_get_next);
+
+/*
+ * ecm_db_connection_hash_index_get_first()
+ * Return first hash index
+ */
+int ecm_db_connection_hash_index_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_connection_hash_index_get_first);
+
+/*
+ * ecm_db_mapping_hash_table_lengths_get()
+ *	Return hash table length
+ */
+int ecm_db_mapping_hash_table_lengths_get(int index)
+{
+	int length;
+
+	DEBUG_ASSERT((index >= 0) && (index < ECM_DB_MAPPING_HASH_SLOTS), "Bad protocol: %d\n", index);
+	spin_lock_bh(&ecm_db_lock);
+	length = ecm_db_mapping_table_lengths[index];
+	spin_unlock_bh(&ecm_db_lock);
+	return length;
+}
+EXPORT_SYMBOL(ecm_db_mapping_hash_table_lengths_get);
+
+/*
+ * ecm_db_mapping_hash_index_get_next()
+ * Given a hash index, return the next one OR return -1 for no more hash indicies to return.
+ */
+int ecm_db_mapping_hash_index_get_next(int index)
+{
+	index++;
+	if (index >= ECM_DB_MAPPING_HASH_SLOTS) {
+		return -1;
+	}
+	return index;
+}
+EXPORT_SYMBOL(ecm_db_mapping_hash_index_get_next);
+
+/*
+ * ecm_db_mapping_hash_index_get_first()
+ * Return first hash index
+ */
+int ecm_db_mapping_hash_index_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_mapping_hash_index_get_first);
+
+/*
+ * ecm_db_host_hash_table_lengths_get()
+ *	Return hash table length
+ */
+int ecm_db_host_hash_table_lengths_get(int index)
+{
+	int length;
+
+	DEBUG_ASSERT((index >= 0) && (index < ECM_DB_HOST_HASH_SLOTS), "Bad protocol: %d\n", index);
+	spin_lock_bh(&ecm_db_lock);
+	length = ecm_db_host_table_lengths[index];
+	spin_unlock_bh(&ecm_db_lock);
+	return length;
+}
+EXPORT_SYMBOL(ecm_db_host_hash_table_lengths_get);
+
+/*
+ * ecm_db_host_hash_index_get_next()
+ * Given a hash index, return the next one OR return -1 for no more hash indicies to return.
+ */
+int ecm_db_host_hash_index_get_next(int index)
+{
+	index++;
+	if (index >= ECM_DB_HOST_HASH_SLOTS) {
+		return -1;
+	}
+	return index;
+}
+EXPORT_SYMBOL(ecm_db_host_hash_index_get_next);
+
+/*
+ * ecm_db_host_hash_index_get_first()
+ * Return first hash index
+ */
+int ecm_db_host_hash_index_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_host_hash_index_get_first);
+
+/*
+ * ecm_db_node_hash_table_lengths_get()
+ *	Return hash table length
+ */
+int ecm_db_node_hash_table_lengths_get(int index)
+{
+	int length;
+
+	DEBUG_ASSERT((index >= 0) && (index < ECM_DB_NODE_HASH_SLOTS), "Bad protocol: %d\n", index);
+	spin_lock_bh(&ecm_db_lock);
+	length = ecm_db_node_table_lengths[index];
+	spin_unlock_bh(&ecm_db_lock);
+	return length;
+}
+EXPORT_SYMBOL(ecm_db_node_hash_table_lengths_get);
+
+/*
+ * ecm_db_node_hash_index_get_next()
+ * Given a hash index, return the next one OR return -1 for no more hash indicies to return.
+ */
+int ecm_db_node_hash_index_get_next(int index)
+{
+	index++;
+	if (index >= ECM_DB_NODE_HASH_SLOTS) {
+		return -1;
+	}
+	return index;
+}
+EXPORT_SYMBOL(ecm_db_node_hash_index_get_next);
+
+/*
+ * ecm_db_node_hash_index_get_first()
+ * Return first hash index
+ */
+int ecm_db_node_hash_index_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_node_hash_index_get_first);
+
+/*
+ * ecm_db_iface_hash_table_lengths_get()
+ *	Return hash table length
+ */
+int ecm_db_iface_hash_table_lengths_get(int index)
+{
+	int length;
+
+	DEBUG_ASSERT((index >= 0) && (index < ECM_DB_IFACE_HASH_SLOTS), "Bad protocol: %d\n", index);
+	spin_lock_bh(&ecm_db_lock);
+	length = ecm_db_iface_table_lengths[index];
+	spin_unlock_bh(&ecm_db_lock);
+	return length;
+}
+EXPORT_SYMBOL(ecm_db_iface_hash_table_lengths_get);
+
+/*
+ * ecm_db_iface_hash_index_get_next()
+ * Given a hash index, return the next one OR return -1 for no more hash indicies to return.
+ */
+int ecm_db_iface_hash_index_get_next(int index)
+{
+	index++;
+	if (index >= ECM_DB_IFACE_HASH_SLOTS) {
+		return -1;
+	}
+	return index;
+}
+EXPORT_SYMBOL(ecm_db_iface_hash_index_get_next);
+
+/*
+ * ecm_db_iface_hash_index_get_first()
+ * Return first hash index
+ */
+int ecm_db_iface_hash_index_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_iface_hash_index_get_first);
+
+/*
+ * ecm_db_protocol_get_next()
+ * Given a number, return the next one OR return -1 for no more protocol numbers to return.
+ */
+int ecm_db_protocol_get_next(int protocol)
+{
+	protocol++;
+	if (protocol >= ECM_DB_PROTOCOL_COUNT) {
+		return -1;
+	}
+	return protocol;
+}
+EXPORT_SYMBOL(ecm_db_protocol_get_next);
+
+/*
+ * ecm_db_protocol_get_first()
+ * Return first protocol number
+ */
+int ecm_db_protocol_get_first(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(ecm_db_protocol_get_first);
+#endif
 
 /*
  * ecm_db_iface_add_ethernet()
@@ -4694,6 +5639,9 @@ void ecm_db_iface_add_ethernet(struct ecm_db_iface_instance *ii, uint8_t *addres
 	 * Record general info
 	 */
 	ii->type = ECM_DB_IFACE_TYPE_ETHERNET;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ii->xml_state_get = ecm_db_iface_ethernet_xml_state_get;
+#endif
 	ii->arg = arg;
 	ii->final = final;
 	strcpy(ii->name, name);
@@ -4789,6 +5737,9 @@ void ecm_db_iface_add_bridge(struct ecm_db_iface_instance *ii, uint8_t *address,
 	 * Record general info
 	 */
 	ii->type = ECM_DB_IFACE_TYPE_BRIDGE;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ii->xml_state_get = ecm_db_iface_bridge_xml_state_get;
+#endif
 	ii->arg = arg;
 	ii->final = final;
 	strcpy(ii->name, name);
@@ -4884,6 +5835,9 @@ void ecm_db_iface_add_unknown(struct ecm_db_iface_instance *ii, uint32_t os_spec
 	 * Record general info
 	 */
 	ii->type = ECM_DB_IFACE_TYPE_UNKNOWN;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ii->xml_state_get = ecm_db_iface_unknown_xml_state_get;
+#endif
 	ii->arg = arg;
 	ii->final = final;
 	strcpy(ii->name, name);
@@ -4977,6 +5931,9 @@ void ecm_db_iface_add_loopback(struct ecm_db_iface_instance *ii, uint32_t os_spe
 	 * Record general info
 	 */
 	ii->type = ECM_DB_IFACE_TYPE_LOOPBACK;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ii->xml_state_get = ecm_db_iface_loopback_xml_state_get;
+#endif
 	ii->arg = arg;
 	ii->final = final;
 	strcpy(ii->name, name);

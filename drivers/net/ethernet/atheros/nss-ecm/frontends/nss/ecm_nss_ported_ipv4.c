@@ -1332,6 +1332,43 @@ static int ecm_nss_ported_ipv4_connection_deref(struct ecm_front_end_connection_
 	return 0;
 }
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+/*
+ * ecm_nss_ported_ipv4_connection_xml_state_get()
+ *	Return an XML element containing the state of this ported front end instance
+ */
+static int ecm_nss_ported_ipv4_connection_xml_state_get(struct ecm_front_end_connection_instance *feci, char *buf, int buf_sz)
+{
+	bool can_accel;
+	ecm_front_end_acceleration_mode_t accel_mode;
+	struct ecm_front_end_connection_mode_stats stats;
+	struct ecm_nss_ported_ipv4_connection_instance *npci = (struct ecm_nss_ported_ipv4_connection_instance *)feci;
+
+	DEBUG_CHECK_MAGIC(npci, ECM_NSS_PORTED_IPV4_CONNECTION_INSTANCE_MAGIC, "%p: magic failed", npci);
+
+	spin_lock_bh(&feci->lock);
+	can_accel = feci->can_accel;
+	accel_mode = feci->accel_mode;
+	memcpy(&stats, &feci->stats, sizeof(struct ecm_front_end_connection_mode_stats));
+	spin_unlock_bh(&feci->lock);
+
+	return snprintf(buf, buf_sz, "<nss_ported can_accel=\"%d\" accel_mode=\"%d\" decelerate_pending=\"%d\" flush_happened_total=\"%d\" no_action_seen_total=\"%d\" no_action_seen=\"%d\" no_action_seen_limit=\"%d\""
+				" driver_fail_total=\"%d\" driver_fail=\"%d\" driver_fail_limit=\"%d\" nss_nack_total=\"%d\" nss_nack=\"%d\" nss_nack_limit=\"%d\"/>\n",
+			can_accel,
+			accel_mode,
+			stats.decelerate_pending,
+			stats.flush_happened_total,
+			stats.no_action_seen_total,
+			stats.no_action_seen,
+			stats.no_action_seen_limit,
+			stats.driver_fail_total,
+			stats.driver_fail,
+			stats.driver_fail_limit,
+			stats.nss_nack_total,
+			stats.nss_nack,
+			stats.nss_nack_limit);
+}
+#endif
 
 /*
  * ecm_nss_ported_ipv4_connection_instance_alloc()
@@ -1383,6 +1420,9 @@ static struct ecm_nss_ported_ipv4_connection_instance *ecm_nss_ported_ipv4_conne
 	feci->accel_state_get = ecm_nss_ported_ipv4_connection_accel_state_get;
 	feci->action_seen = ecm_nss_ported_ipv4_connection_action_seen;
 	feci->accel_ceased = ecm_nss_ported_ipv4_connection_accel_ceased;
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	feci->xml_state_get = ecm_nss_ported_ipv4_connection_xml_state_get;
+#endif
 
 	if (protocol == IPPROTO_TCP) {
 		npci->ported_accelerated_count_index = ECM_NSS_PORTED_IPV4_PROTO_TCP;

@@ -54,6 +54,10 @@ extern void ecm_conntrack_notifier_stop(int);
 extern void ecm_conntrack_notifier_exit(void);
 
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+extern int ecm_state_init(void);
+extern void ecm_state_exit(void);
+#endif
 
 /*
  * ecm_init()
@@ -123,10 +127,20 @@ static int __init ecm_init(void)
 		goto err_ct;
 	}
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	ret = ecm_state_init();
+	if (0 != ret) {
+		goto err_state;
+	}
+#endif
 
 	printk(KERN_INFO "ECM init complete\n");
 	return 0;
 
+#ifdef ECM_STATE_OUTPUT_ENABLE
+err_state:
+	ecm_conntrack_notifier_exit();
+#endif
 err_ct:
 	ecm_front_end_ipv4_exit();
 err_fe_ipv4:
@@ -177,6 +191,10 @@ static void __exit ecm_exit(void)
 	ecm_db_connection_defunct_all();
 
 	/* now call exit on each module */
+#ifdef ECM_STATE_OUTPUT_ENABLE
+	printk(KERN_INFO "stop state\n");
+	ecm_state_exit();
+#endif
 	printk(KERN_INFO "exit conntrack notifier\n");
 	ecm_conntrack_notifier_exit();
 	printk(KERN_INFO "exit front_end_ipv4\n");

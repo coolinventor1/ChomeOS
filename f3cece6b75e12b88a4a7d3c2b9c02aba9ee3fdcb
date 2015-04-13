@@ -22,6 +22,30 @@
       "revId": "f3cece6b75e12b88a4a7d3c2b9c02aba9ee3fdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0242aae_13be34c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-04-13T16:24:39Z",
+      "side": 1,
+      "message": "I just upload the Issue 39046",
+      "parentUuid": "904c868c_24157274",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "f3cece6b75e12b88a4a7d3c2b9c02aba9ee3fdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

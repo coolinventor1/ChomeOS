@@ -249,6 +249,7 @@ static int tegra_usb_phy_get_clocks(struct tegra_usb_phy *phy)
 	}
 	clk_set_rate(phy->sys_clk, 80000000);
 
+#if 0
 	phy->emc_clk = clk_get(&phy->pdev->dev, "emc");
 	if (IS_ERR(phy->emc_clk)) {
 		dev_err(&phy->pdev->dev, "Can't get emc clock\n");
@@ -260,7 +261,7 @@ static int tegra_usb_phy_get_clocks(struct tegra_usb_phy *phy)
 		clk_set_rate(phy->emc_clk, 12750000);
 	else
 		clk_set_rate(phy->emc_clk, 300000000);
-
+#endif
 	return err;
 
 fail_emc:

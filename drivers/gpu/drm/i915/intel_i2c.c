@@ -328,30 +328,36 @@ gmbus_xfer_read(struct drm_i915_private *dev_priv, struct i2c_msg *msg,
 		u32 gmbus1_index)
 {
 	int reg_offset = dev_priv->gpio_mmio_base;
-	u16 len = msg->len;
 	u8 *buf = msg->buf;
+	unsigned int rx_size = msg->len;
+	unsigned int len;
 
-	I915_WRITE(GMBUS1 + reg_offset,
-		   gmbus1_index |
-		   GMBUS_CYCLE_WAIT |
-		   (len << GMBUS_BYTE_COUNT_SHIFT) |
-		   (msg->addr << GMBUS_SLAVE_ADDR_SHIFT) |
-		   GMBUS_SLAVE_READ | GMBUS_SW_RDY);
-	while (len) {
-		int ret;
-		u32 val, loop = 0;
+	do {
+		len = min(rx_size, GMBUS_BYTE_COUNT_MAX);
+		rx_size -= len;
 
-		ret = gmbus_wait_hw_status(dev_priv, GMBUS_HW_RDY,
-					   GMBUS_HW_RDY_EN);
-		if (ret)
-			return ret;
+		I915_WRITE(GMBUS1 + reg_offset,
+			   gmbus1_index |
+			   GMBUS_CYCLE_WAIT |
+			   (len << GMBUS_BYTE_COUNT_SHIFT) |
+			   (msg->addr << GMBUS_SLAVE_ADDR_SHIFT) |
+			   GMBUS_SLAVE_READ | GMBUS_SW_RDY);
+		while (len) {
+			int ret;
+			u32 val, loop = 0;
 
-		val = I915_READ(GMBUS3 + reg_offset);
-		do {
-			*buf++ = val & 0xff;
-			val >>= 8;
-		} while (--len && ++loop < 4);
-	}
+			ret = gmbus_wait_hw_status(dev_priv, GMBUS_HW_RDY,
+						   GMBUS_HW_RDY_EN);
+			if (ret)
+				return ret;
+
+			val = I915_READ(GMBUS3 + reg_offset);
+			do {
+				*buf++ = val & 0xff;
+				val >>= 8;
+			} while (--len && ++loop < 4);
+		}
+	} while (rx_size != 0);
 
 	return 0;
 }
@@ -360,37 +366,44 @@ static int
 gmbus_xfer_write(struct drm_i915_private *dev_priv, struct i2c_msg *msg)
 {
 	int reg_offset = dev_priv->gpio_mmio_base;
-	u16 len = msg->len;
 	u8 *buf = msg->buf;
+	unsigned int tx_size = msg->len;
+	unsigned int len;
 	u32 val, loop;
 
-	val = loop = 0;
-	while (len && loop < 4) {
-		val |= *buf++ << (8 * loop++);
-		len -= 1;
-	}
-
-	I915_WRITE(GMBUS3 + reg_offset, val);
-	I915_WRITE(GMBUS1 + reg_offset,
-		   GMBUS_CYCLE_WAIT |
-		   (msg->len << GMBUS_BYTE_COUNT_SHIFT) |
-		   (msg->addr << GMBUS_SLAVE_ADDR_SHIFT) |
-		   GMBUS_SLAVE_WRITE | GMBUS_SW_RDY);
-	while (len) {
-		int ret;
+	do {
+		len = min(tx_size, GMBUS_BYTE_COUNT_MAX);
+		tx_size -= len;
 
 		val = loop = 0;
-		do {
-			val |= *buf++ << (8 * loop);
-		} while (--len && ++loop < 4);
+		while (len && loop < 4) {
+			val |= *buf++ << (8 * loop++);
+			len -= 1;
+		}
 
 		I915_WRITE(GMBUS3 + reg_offset, val);
+		I915_WRITE(GMBUS1 + reg_offset,
+			   GMBUS_CYCLE_WAIT |
+			   (msg->len << GMBUS_BYTE_COUNT_SHIFT) |
+			   (msg->addr << GMBUS_SLAVE_ADDR_SHIFT) |
+			   GMBUS_SLAVE_WRITE | GMBUS_SW_RDY);
+		while (len) {
+			int ret;
 
-		ret = gmbus_wait_hw_status(dev_priv, GMBUS_HW_RDY,
-					   GMBUS_HW_RDY_EN);
-		if (ret)
-			return ret;
-	}
+			val = loop = 0;
+			do {
+				val |= *buf++ << (8 * loop);
+			} while (--len && ++loop < 4);
+
+			I915_WRITE(GMBUS3 + reg_offset, val);
+
+			ret = gmbus_wait_hw_status(dev_priv, GMBUS_HW_RDY,
+						   GMBUS_HW_RDY_EN);
+			if (ret)
+				return ret;
+		}
+	} while (tx_size != 0);
+
 	return 0;
 }
 

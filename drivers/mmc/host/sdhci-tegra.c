@@ -30,6 +30,12 @@
 #include "sdhci-pltfm.h"
 
 /* Tegra SDHOST controller vendor register definitions */
+#define SDHCI_TEGRA_VENDOR_CLK_CTRL		0x100
+#define SDHCI_CLK_CTRL_BASE_CLK_FREQ_SHIFT	8
+#define SDHCI_CLK_CTRL_BASE_CLK_FREQ_MASK	0xFF
+#define SDHCI_CLK_CTRL_TRIM_VALUE_SHIFT		24
+#define SDHCI_CLK_CTRL_TRIM_VALUE_MASK		0x1F
+
 #define SDHCI_TEGRA_VENDOR_MISC_CTRL		0x120
 #define SDHCI_MISC_CTRL_ENABLE_SDR104		0x8
 #define SDHCI_MISC_CTRL_ENABLE_SDR50		0x10
@@ -72,6 +78,7 @@ struct sdhci_tegra {
 	u32 calib_1v8_offsets;
 	u32 calib_3v3_offsets;
 	bool use_bdsdmem_pads;
+	u32 max_frequency;
 };
 
 static u16 sdhci_tegra_readw(struct sdhci_host *host, int reg)
@@ -140,6 +147,22 @@ static void sdhci_tegra_writel(struct sdhci_host *host, u32 val, int reg)
 static unsigned int sdhci_tegra_get_ro(struct sdhci_host *host)
 {
 	return mmc_gpio_get_ro(host->mmc);
+}
+
+static void sdhci_tegra_set_clock(struct sdhci_host *host, int rate)
+{
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	u32 val;
+
+	clk_set_rate(pltfm_host->clk, rate);
+	rate = clk_get_rate(pltfm_host->clk);
+	rate /= 1000000;
+	val = sdhci_readl(host, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	val &= ~(SDHCI_CLK_CTRL_BASE_CLK_FREQ_MASK <<
+		SDHCI_CLK_CTRL_BASE_CLK_FREQ_SHIFT);
+	val |= (rate & SDHCI_CLK_CTRL_BASE_CLK_FREQ_MASK) <<
+		SDHCI_CLK_CTRL_BASE_CLK_FREQ_SHIFT;
+	sdhci_tegra_writel(host, val, SDHCI_TEGRA_VENDOR_CLK_CTRL);
 }
 
 static void sdhci_tegra_do_calibration(struct sdhci_host *host)
@@ -385,6 +408,7 @@ static int sdhci_tegra_parse_dt(struct device *dev)
 		&tegra_host->calib_3v3_offsets);
 	tegra_host->use_bdsdmem_pads =
 		of_property_read_bool(np, "nvidia,use-bdsdmem-pads");
+	of_property_read_u32(np, "max-frequency", &tegra_host->max_frequency);
 	return mmc_of_parse(host->mmc);
 }
 
@@ -439,6 +463,9 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 	}
 	clk_prepare_enable(clk);
 	pltfm_host->clk = clk;
+
+	if (tegra_host->max_frequency)
+		sdhci_tegra_set_clock(host, tegra_host->max_frequency);
 
 	rc = sdhci_add_host(host);
 	if (rc)

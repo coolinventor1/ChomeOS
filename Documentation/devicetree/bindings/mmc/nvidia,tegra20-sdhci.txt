@@ -17,6 +17,13 @@ Required properties:
 
 Optional properties:
 - power-gpios : Specify GPIOs for power control
+- nvidia,use-bdsdmem-pads (bool) : Specifies to use BDSDMEM pads, otherwise uses
+	BDEMMC_IOBRICK pads
+- nvidia,calib-1v8-offsets : Specifies pulldown/pullup offsets in 2s complement
+	format <0xPDPU> for 1.8V signal modes
+- nvidia,calib-3v3-offsets : Specifies pulldown/pullup offsets in 2s complement
+	format <0xPDPU> for 3.3V signal modes
+
 
 Example:
 

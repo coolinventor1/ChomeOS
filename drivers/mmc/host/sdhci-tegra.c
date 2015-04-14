@@ -17,6 +17,7 @@
 #include <linux/init.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
@@ -35,12 +36,30 @@
 #define SDHCI_MISC_CTRL_ENABLE_SDHCI_SPEC_300	0x20
 #define SDHCI_MISC_CTRL_ENABLE_DDR50		0x200
 
+#define SDHCI_PAD_CTRL				0x1E0
+#define SDHCI_PAD_CTRL_VREF_SEL_MASK		0xF
+#define SDHCI_PAD_CTRL_PAD_E_INPUT_OR_PWRD	0x80000000
+
+#define SDHCI_PAD_CTRL_VREF_BDSDMEM_3V3		0x1
+#define SDHCI_PAD_CTRL_VREF_BDSDMEM_1V8		0x2
+#define SDHCI_PAD_CTRL_VREF_DEFAULT		0x7
+
+#define SDHCI_AUTO_CAL_CONFIG			0x1E4
+#define SDHCI_AUTO_CAL_CONFIG_START		0x80000000
+#define SDHCI_AUTO_CAL_CONFIG_ENABLE		0x20000000
+#define SDHCI_AUTO_CAL_CONFIG_PD_OFFSET_SHIFT	8
+
+#define SDHCI_AUTO_CAL_STATUS			0x1EC
+#define SDHCI_AUTO_CAL_STATUS_ACTIVE		0x80000000
+
 #define NVQUIRK_FORCE_SDHCI_SPEC_200	BIT(0)
 #define NVQUIRK_ENABLE_BLOCK_GAP_DET	BIT(1)
 #define NVQUIRK_ENABLE_SDHCI_SPEC_300	BIT(2)
 #define NVQUIRK_DISABLE_SDR50		BIT(3)
 #define NVQUIRK_DISABLE_SDR104		BIT(4)
 #define NVQUIRK_DISABLE_DDR50		BIT(5)
+#define NVQUIRK_ADD_AUTOCAL_DELAY	BIT(6)
+#define NVQUIRK_SET_PAD_E_INPUT_OR_PWRD BIT(7)
 
 struct sdhci_tegra_soc_data {
 	const struct sdhci_pltfm_data *pdata;
@@ -50,6 +69,9 @@ struct sdhci_tegra_soc_data {
 struct sdhci_tegra {
 	const struct sdhci_tegra_soc_data *soc_data;
 	int power_gpio;
+	u32 calib_1v8_offsets;
+	u32 calib_3v3_offsets;
+	bool use_bdsdmem_pads;
 };
 
 static u16 sdhci_tegra_readw(struct sdhci_host *host, int reg)
@@ -120,6 +142,90 @@ static unsigned int sdhci_tegra_get_ro(struct sdhci_host *host)
 	return mmc_gpio_get_ro(host->mmc);
 }
 
+static void sdhci_tegra_do_calibration(struct sdhci_host *host)
+{
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
+	const struct sdhci_tegra_soc_data *soc_data = tegra_host->soc_data;
+	unsigned int timeout = 10;
+	u32 val, calib_offsets, vref_sel = 0;
+
+	switch (host->mmc->ios.signal_voltage) {
+	case MMC_SIGNAL_VOLTAGE_330:
+		calib_offsets = tegra_host->calib_3v3_offsets;
+		if (tegra_host->use_bdsdmem_pads)
+			vref_sel = SDHCI_PAD_CTRL_VREF_BDSDMEM_3V3;
+		break;
+	case MMC_SIGNAL_VOLTAGE_180:
+		calib_offsets = tegra_host->calib_1v8_offsets;
+		if (tegra_host->use_bdsdmem_pads)
+			vref_sel = SDHCI_PAD_CTRL_VREF_BDSDMEM_1V8;
+		break;
+	default:
+		dev_err(mmc_dev(host->mmc),
+			"Autocal failure.  Unsupported Voltage\n");
+	}
+
+	if (!vref_sel)
+		vref_sel = SDHCI_PAD_CTRL_VREF_DEFAULT;
+
+	val = sdhci_readl(host, SDHCI_PAD_CTRL);
+	val &= ~SDHCI_PAD_CTRL_VREF_SEL_MASK;
+	if (soc_data->nvquirks & NVQUIRK_SET_PAD_E_INPUT_OR_PWRD)
+		val |= SDHCI_PAD_CTRL_PAD_E_INPUT_OR_PWRD;
+	val |= vref_sel;
+	sdhci_writel(host, val, SDHCI_PAD_CTRL);
+
+	if (soc_data->nvquirks & NVQUIRK_ADD_AUTOCAL_DELAY)
+		udelay(1);
+
+	/* Enable Auto Calibration*/
+	val = sdhci_readl(host, SDHCI_AUTO_CAL_CONFIG);
+	val |= SDHCI_AUTO_CAL_CONFIG_ENABLE;
+	val |= SDHCI_AUTO_CAL_CONFIG_START;
+
+	if (calib_offsets) {
+		/* Program Auto cal PD offset(bits 8:14) */
+		val &= ~(0x7F <<
+			SDHCI_AUTO_CAL_CONFIG_PD_OFFSET_SHIFT);
+		val |= (((calib_offsets >> 8) & 0x7F) <<
+			SDHCI_AUTO_CAL_CONFIG_PD_OFFSET_SHIFT);
+		/* Program Auto cal PU offset(bits 0:6) */
+		val &= ~0x7F;
+		val |= (calib_offsets & 0x7F);
+	}
+	sdhci_writel(host, val, SDHCI_AUTO_CAL_CONFIG);
+
+	/* Wait until the calibration is done */
+	do {
+		if (!(sdhci_readl(host, SDHCI_AUTO_CAL_STATUS) &
+			SDHCI_AUTO_CAL_STATUS_ACTIVE))
+			break;
+
+		mdelay(1);
+		timeout--;
+	} while (timeout);
+
+	if (soc_data->nvquirks & NVQUIRK_ADD_AUTOCAL_DELAY)
+		udelay(1);
+
+	if (!timeout)
+		dev_err(mmc_dev(host->mmc), "Auto calibration failed\n");
+
+	if (soc_data->nvquirks & NVQUIRK_SET_PAD_E_INPUT_OR_PWRD) {
+		val = sdhci_readl(host, SDHCI_PAD_CTRL);
+		val &= ~SDHCI_PAD_CTRL_PAD_E_INPUT_OR_PWRD;
+		sdhci_writel(host, val, SDHCI_PAD_CTRL);
+	}
+}
+
+static void sdhci_tegra_set_uhs_signaling(struct sdhci_host *host,
+		unsigned int uhs)
+{
+	sdhci_tegra_do_calibration(host);
+	sdhci_set_uhs_signaling(host, uhs);
+}
+
 static void sdhci_tegra_reset(struct sdhci_host *host, u8 mask)
 {
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
@@ -172,7 +278,7 @@ static const struct sdhci_ops sdhci_tegra_ops = {
 	.set_clock  = sdhci_set_clock,
 	.set_bus_width = sdhci_tegra_set_bus_width,
 	.reset      = sdhci_tegra_reset,
-	.set_uhs_signaling = sdhci_set_uhs_signaling,
+	.set_uhs_signaling = sdhci_tegra_set_uhs_signaling,
 	.get_max_clock = sdhci_pltfm_clk_get_max_clock,
 };
 
@@ -216,8 +322,8 @@ static const struct sdhci_ops sdhci_tegra114_ops = {
 	.set_clock  = sdhci_set_clock,
 	.set_bus_width = sdhci_tegra_set_bus_width,
 	.reset      = sdhci_tegra_reset,
-	.set_uhs_signaling = sdhci_set_uhs_signaling,
 	.get_max_clock = sdhci_pltfm_clk_get_max_clock,
+	.set_uhs_signaling = sdhci_set_uhs_signaling,
 };
 
 static const struct sdhci_pltfm_data sdhci_tegra114_pdata = {
@@ -273,6 +379,12 @@ static int sdhci_tegra_parse_dt(struct device *dev)
 	struct sdhci_tegra *tegra_host = pltfm_host->priv;
 
 	tegra_host->power_gpio = of_get_named_gpio(np, "power-gpios", 0);
+	of_property_read_u32(np, "nvidia,calib-1v8-offsets",
+		&tegra_host->calib_1v8_offsets);
+	of_property_read_u32(np, "nvidia,calib-3v3-offsets",
+		&tegra_host->calib_3v3_offsets);
+	tegra_host->use_bdsdmem_pads =
+		of_property_read_bool(np, "nvidia,use-bdsdmem-pads");
 	return mmc_of_parse(host->mmc);
 }
 

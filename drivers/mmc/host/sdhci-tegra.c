@@ -479,7 +479,33 @@ static struct sdhci_tegra_soc_data soc_data_tegra132 = {
 		    NVQUIRK_DISABLE_SDR104,
 };
 
+static const struct sdhci_pltfm_data sdhci_tegra210_pdata = {
+	.quirks = SDHCI_QUIRK_BROKEN_TIMEOUT_VAL |
+		  SDHCI_QUIRK_DATA_TIMEOUT_USES_SDCLK |
+		  SDHCI_QUIRK_SINGLE_POWER_WRITE |
+		  SDHCI_QUIRK_NO_HISPD_BIT |
+		  SDHCI_QUIRK_BROKEN_ADMA_ZEROLEN_DESC |
+		  SDHCI_QUIRK_CAP_CLOCK_BASE_BROKEN,
+	.ops  = &sdhci_tegra_ops,
+};
+
+static struct sdhci_tegra_soc_data soc_data_tegra210 = {
+	.pdata = &sdhci_tegra210_pdata,
+	.nvquirks = NVQUIRK_ADD_AUTOCAL_DELAY |
+		    NVQUIRK_SET_PAD_E_INPUT_OR_PWRD |
+		    NVQUIRK_SELECT_TRIMMER |
+		    NVQUIRK_ENABLE_PADPIPE_CLKEN |
+		    NVQUIRK_DISABLE_SPI_MODE_CLKEN |
+		    NVQUIRK_EN_FEEDBACK_CLK |
+		    NVQUIRK_UPDATE_HW_TUNING_CONFIG |
+		    NVQUIRK_TMCLK_WR_CRC_TIMEOUT |
+		    NVQUIRK_DISABLE_EXT_LOOPBACK |
+		    NVQUIRK_UPDATE_PAD_CNTRL_REG |
+		    NVQUIRK_INFINITE_ERASE_TIMEOUT,
+};
+
 static const struct of_device_id sdhci_tegra_dt_match[] = {
+	{ .compatible = "nvidia,tegra210-sdhci", .data = &soc_data_tegra210 },
 	{ .compatible = "nvidia,tegra132-sdhci", .data = &soc_data_tegra132 },
 	{ .compatible = "nvidia,tegra124-sdhci", .data = &soc_data_tegra114 },
 	{ .compatible = "nvidia,tegra114-sdhci", .data = &soc_data_tegra114 },

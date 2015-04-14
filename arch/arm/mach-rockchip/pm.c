@@ -160,6 +160,13 @@ static void rk3288_slp_mode_set_resume(int level)
 		     rk3288_sgrf_soc_con0 | SGRF_PCLK_WDT_GATE_WRITE
 		     | SGRF_FAST_BOOT_EN_WRITE);
 
+	/*
+	 * Disable the dap device for prohibit the dapswjdp to access memory
+	 * and registers. Write it here because MASKROM would enable this bit
+	 * everytime.
+	 */
+	regmap_write(sgrf_regmap, RK3288_SGRF_CPU_CON0, SGRF_DAPDEVICEEN_WRITE);
+
 	if (level == ROCKCHIP_ARM_OFF_LOGIC_DEEP)
 		rk3288_ddr_resume();
 }

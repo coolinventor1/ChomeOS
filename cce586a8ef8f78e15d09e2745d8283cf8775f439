@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "108ed6ef_947c74e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-04-15T07:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234d525a_d3731618",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e356daec_2256d3b2",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-04-10T17:45:21Z",
       "side": 1,
       "message": "Shouldn\u0027t this be \u0026gpio7 9? (And why does Rialto use two lines anyway? Those are supposed to be directly wired together...)",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00dc22c_b7d768e8",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-04-15T07:46:18Z",
+      "side": 1,
+      "message": "GPIO0_B1 connects to servo, and GPIO7_B1 connects to a recover button on board. I think GPIO0_B1 is better.",
+      "parentUuid": "e356daec_2256d3b2",
       "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "901e4658_f4b6f8c9",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-04-15T07:46:18Z",
+      "side": 1,
+      "message": "yes, these so many definitions can move to a nested dts. Can we do it in a new CL.",
+      "parentUuid": "83999efb_e2778251",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "636d8ab3_61227dd0",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2015-04-10T17:42:59Z",
       "side": 1,
       "message": "pull up, right?  This is a no connect when there\u0027s no servo, so we don\u0027t want it floating.",
+      "range": {
+        "startLine": 660,
+        "startChar": 38,
+        "endLine": 660,
+        "endChar": 52
+      },
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901e4658_d4b3fcd7",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-04-15T07:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636d8ab3_61227dd0",
       "range": {
         "startLine": 660,
         "startChar": 38,

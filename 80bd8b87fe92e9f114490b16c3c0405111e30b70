@@ -16,6 +16,24 @@
       "revId": "80bd8b87fe92e9f114490b16c3c0405111e30b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30875ad3_674ee64f",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-15T03:40:02Z",
+      "side": 1,
+      "message": "That is an existing issue.\nPlease fix in a separate patch and upstream.",
+      "parentUuid": "d080bec6_96d6cc43",
+      "revId": "80bd8b87fe92e9f114490b16c3c0405111e30b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

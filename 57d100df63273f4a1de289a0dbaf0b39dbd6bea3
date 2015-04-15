@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d080bec6_2b86696b",
+        "filename": "drivers/gpu/drm/i915/intel_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-04-15T21:29:29Z",
+      "side": 1,
+      "message": "No, I did not do any refactoring, the original code was exactly like this one, I literally added do {} while () loop and indented everything by one level. I think you confused by Gerrit positioning change sin this way...\n\nAlthough maybe I should split the contents of the loop into a helper and it would be clearer. Let me try.",
+      "parentUuid": "b07b4aac_5ec844a5",
+      "revId": "57d100df63273f4a1de289a0dbaf0b39dbd6bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d080bec6_4595d439",
         "filename": "drivers/gpu/drm/i915/intel_i2c.c",
         "patchSetId": 1

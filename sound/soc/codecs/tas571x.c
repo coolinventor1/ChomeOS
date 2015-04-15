@@ -57,16 +57,6 @@ static int tas571x_set_sysclk(struct snd_soc_dai *dai,
 	return 0;
 }
 
-static int tas571x_digital_mute(struct snd_soc_dai *dai, int mute)
-{
-	struct tas571x_private *priv = snd_soc_codec_get_drvdata(dai->codec);
-
-	return regmap_update_bits(priv->regmap,
-				  TAS571X_SOFT_MUTE_REG,
-				  TAS571X_SOFT_MUTE_CH_MASK,
-				  mute ? TAS571X_SOFT_MUTE_CH_MASK : 0);
-}
-
 static int tas571x_set_dai_fmt(struct snd_soc_dai *dai, unsigned int format)
 {
 	struct tas571x_private *priv = snd_soc_codec_get_drvdata(dai->codec);
@@ -161,7 +151,6 @@ static const struct snd_soc_dai_ops tas571x_dai_ops = {
 	.set_sysclk	= tas571x_set_sysclk,
 	.set_fmt	= tas571x_set_dai_fmt,
 	.hw_params	= tas571x_hw_params,
-	.digital_mute	= tas571x_digital_mute,
 };
 
 static const unsigned int tas5711_volume_tlv[] = {
@@ -170,26 +159,36 @@ static const unsigned int tas5711_volume_tlv[] = {
 };
 
 static const struct snd_kcontrol_new tas5711_controls[] = {
-	SOC_SINGLE_TLV("Master volume",
-		       TAS571X_MVOL_REG, 0, 0xff, 1,
-		       tas5711_volume_tlv),
-	SOC_DOUBLE_R_TLV("Speaker volume",
-			 TAS571X_CH1_VOL_REG, TAS571X_CH2_VOL_REG,
+	SOC_SINGLE_TLV("Master Volume",
+		       TAS571X_MVOL_REG,
+		       0, 0xff, 1, tas5711_volume_tlv),
+	SOC_DOUBLE_R_TLV("Speaker Volume",
+			 TAS571X_CH1_VOL_REG,
+			 TAS571X_CH2_VOL_REG,
 			 0, 0xff, 1, tas5711_volume_tlv),
+	SOC_DOUBLE("Speaker Switch",
+		   TAS571X_SOFT_MUTE_REG,
+		   TAS571X_SOFT_MUTE_CH1_SHIFT, TAS571X_SOFT_MUTE_CH2_SHIFT,
+		   1, 1),
 };
 
 static const unsigned int tas5717_volume_tlv[] = {
 	TLV_DB_RANGE_HEAD(1),
-	0, 0x3ff, TLV_DB_SCALE_ITEM(-10500, 125, 1),
+	0x000, 0x1ff, TLV_DB_SCALE_ITEM(-10375, 25, 0),
 };
 
 static const struct snd_kcontrol_new tas5717_controls[] = {
-	SOC_SINGLE_TLV("Master volume",
-		       TAS571X_MVOL_REG, 0, 0x3ff, 1,
+	/* MVOL LSB is ignored - see comments in tas571x_i2c_probe() */
+	SOC_SINGLE_TLV("Master Volume",
+		       TAS571X_MVOL_REG, 1, 0x1ff, 1,
 		       tas5717_volume_tlv),
-	SOC_DOUBLE_R_TLV("Speaker volume",
+	SOC_DOUBLE_R_TLV("Speaker Volume",
 			 TAS571X_CH1_VOL_REG, TAS571X_CH2_VOL_REG,
-			 0, 0x3ff, 1, tas5717_volume_tlv),
+			 1, 0x1ff, 1, tas5717_volume_tlv),
+	SOC_DOUBLE("Speaker Switch",
+		   TAS571X_SOFT_MUTE_REG,
+		   TAS571X_SOFT_MUTE_CH1_SHIFT, TAS571X_SOFT_MUTE_CH2_SHIFT,
+		   1, 1),
 };
 
 static const struct snd_soc_dapm_widget tas5717_dapm_widgets[] = {
@@ -399,6 +398,15 @@ static int tas571x_i2c_probe(struct i2c_client *client,
 	case TAS571X_ID_5719:
 		priv->codec_driver.controls = tas5717_controls;
 		priv->codec_driver.num_controls = ARRAY_SIZE(tas5717_controls);
+
+		/*
+		 * The master volume defaults to 0x3ff (mute), but we ignore
+		 * (zero) the LSB because the hardware step size is 0.125 dB
+		 * and TLV_DB_SCALE_ITEM has a resolution of 0.01 dB.
+		 */
+		if (regmap_write(priv->regmap, TAS571X_MVOL_REG, 0x3fe))
+			return -EIO;
+
 		break;
 	}
 

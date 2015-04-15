@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "907ac6a8_74be88f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-15T03:09:51Z",
+      "side": 1,
+      "message": "162MHZ is 1600x1200, not 1280x1024.",
+      "revId": "5efadc78288006386912f4a3b9062b5bae6255de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

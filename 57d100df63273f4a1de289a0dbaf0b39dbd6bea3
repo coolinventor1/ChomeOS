@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b07b4aac_5ec844a5",
+        "filename": "drivers/gpu/drm/i915/intel_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-04-15T18:55:50Z",
+      "side": 1,
+      "message": "I think you\u0027re refactoring this for readability. If so, doing:\n\nlen--; loop++;\n\nat the end might be even better.",
+      "revId": "57d100df63273f4a1de289a0dbaf0b39dbd6bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_4595d439",
+        "filename": "drivers/gpu/drm/i915/intel_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-04-15T18:55:50Z",
+      "side": 1,
+      "message": "But you copy the loop here instead. Odd. How about a helper since you now have two copies of this?",
+      "revId": "57d100df63273f4a1de289a0dbaf0b39dbd6bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

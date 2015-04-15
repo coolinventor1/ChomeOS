@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "904c868c_2aaf7be5",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-15T13:42:54Z",
+      "side": 1,
+      "message": "http://crosbug.com/p/39140\n\nWhat Chris has seems fine to me.",
+      "parentUuid": "f00dc22c_b7d768e8",
+      "revId": "cce586a8ef8f78e15d09e2745d8283cf8775f439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83999efb_e2778251",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 1

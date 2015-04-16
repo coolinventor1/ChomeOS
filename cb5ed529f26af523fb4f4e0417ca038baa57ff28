@@ -232,6 +232,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30875ad3_504d9a4c",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-16T07:20:46Z",
+      "side": 1,
+      "message": "Yes, I think vop_crtc_disable() should first disable all planes, and then do DPMS OFF (aka vop_disable()).",
+      "parentUuid": "d080bec6_e7389d9d",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

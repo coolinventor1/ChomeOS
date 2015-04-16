@@ -160,6 +160,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_072cb993",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-04-16T04:25:39Z",
+      "side": 1,
+      "message": "Your analysis is correct.\nSo, would drm_crtc_helper_funcs-\u003edisable \u003d vop_disable work as an intermediate solution, until we have a proper dpms(OFF)?",
+      "parentUuid": "30875ad3_f53b8049",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

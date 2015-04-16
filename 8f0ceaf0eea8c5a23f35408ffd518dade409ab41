@@ -16,6 +16,24 @@
       "revId": "8f0ceaf0eea8c5a23f35408ffd518dade409ab41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "108ed6ef_95f6aea4",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-04-16T07:32:32Z",
+      "side": 1,
+      "message": "I find that even slot state be set \"false\", the ABS_MT_DISTANCE still keep last value, not clear to 0. I worry that will let the upper OS recognize as  hover event still exist when finger up and ABS_MT_DISTANCE keep 1.",
+      "parentUuid": "907ac6a8_1d71778b",
+      "revId": "8f0ceaf0eea8c5a23f35408ffd518dade409ab41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

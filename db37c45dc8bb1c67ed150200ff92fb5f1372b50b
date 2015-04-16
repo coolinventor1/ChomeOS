@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "108ed6ef_75f0ca61",
+        "filename": "sound/soc/rockchip/rockchip_rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-04-16T09:42:11Z",
+      "side": 1,
+      "message": "i think it shoud be modified to ret |\u003d snd_soc_jack_new(codec, \"Mic Jack\",",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "108ed6ef_95f54e53",
+        "filename": "sound/soc/rockchip/rockchip_rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-04-16T09:42:11Z",
+      "side": 1,
+      "message": "ret |\u003d",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f090620b_e1965d93",
+        "filename": "sound/soc/rockchip/rockchip_rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-04-16T09:42:11Z",
+      "side": 1,
+      "message": "ret |\u003d",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

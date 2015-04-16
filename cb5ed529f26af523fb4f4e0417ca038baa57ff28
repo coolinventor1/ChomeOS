@@ -178,6 +178,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30875ad3_95aa34d3",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-16T04:30:47Z",
+      "side": 1,
+      "message": "No, we have a proper DPMS(OFF).  what is missing is removing this loop from rockchip_drm_encoder_disable, and adding the equivalent loop to a new function:\n\n vop_crtc_helper_funcs.disable \u003d vop_crtc_disable",
+      "parentUuid": "d080bec6_072cb993",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

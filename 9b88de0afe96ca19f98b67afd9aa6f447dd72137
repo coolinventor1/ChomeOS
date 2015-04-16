@@ -22,6 +22,30 @@
       "revId": "9b88de0afe96ca19f98b67afd9aa6f447dd72137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_0f87efe2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-04-16T17:16:17Z",
+      "side": 1,
+      "message": "Does anyone second Daniel on that?\nI prefer the way it is now, since:\na) This is consistent with what other drivers (exynos) do in thier crtc/encoder_disable\nb) This allows changing vop_crtc_dpms() without worrying that vop_crtc_disable() must be changed, too.\nc) This would print a debug message that we are DPMSing OFF, making debugging potentially easier.",
+      "parentUuid": "108ed6ef_3571e28b",
+      "range": {
+        "startLine": 1217,
+        "startChar": 1,
+        "endLine": 1217,
+        "endChar": 40
+      },
+      "revId": "9b88de0afe96ca19f98b67afd9aa6f447dd72137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

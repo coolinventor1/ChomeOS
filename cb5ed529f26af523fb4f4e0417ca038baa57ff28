@@ -70,6 +70,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30875ad3_354ec81c",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-16T03:12:00Z",
+      "side": 1,
+      "message": "Interesting.  Maybe the problem is there is no vop_crtc_helper_funcs-\u003edisable \u003d vop_crtc_disable(), which would explicitly disable all planes when disabling a crtc.  Instead, there is only a vop_crtc_helper_funcs-\u003edpms, which just waits for any pending operation on the planes to complete (but leaves the planes enabled).\n\nThe only other \"disable all plane\" loop I see is in drm_framebuffer_remove(), which will force_disable any plane that was still using the framebuffer being removed.",
+      "parentUuid": "907ac6a8_06fb5c41",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

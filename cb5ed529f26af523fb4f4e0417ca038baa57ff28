@@ -214,6 +214,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_e7389d9d",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-04-16T05:11:18Z",
+      "side": 1,
+      "message": "Look like exynos does DPMS_OFF in crtc_disable, so should I call vop_disable() from vop_crtc_disable()?\nBTW, seems like exynos does it in wrong order - first DPMS_OFF, then release planes. Perhaps reversing the order will allow to remove the hack from encoder?",
+      "parentUuid": "d080bec6_874e894c",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -142,6 +142,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30875ad3_f53b8049",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-16T04:19:33Z",
+      "side": 1,
+      "message": "Ohhh.. I think I see now.  Based on your description in the  bug (\"drm_fence_signal_and_put is not called when disabling crtc\"), I gather that you are trying to re-use the front buffer by explicitly disabling the CRTC but doing a drmModeSetCrtc() w/ no FB (aka [NOFB]).\n\nThis will call drm_crtc_helper_disable(), and *should* trigger the crtc-\u003edisable() case.  You would like this to therefore release the current front buffer.  However, since Rockchip VOP doesn\u0027t have a crtc-\u003edisable(), that path is implemented as crtc-\u003edpms(OFF), we just shut down the CRTC, but keep the planes enabled w/ their FB\u0027s intact (see below).  Thus, since the planes are not disable, the front buffer is not released, and there is no \"drm_fence_signal_and_put()\" called to release the front buffer for use for a next rendering.\n\nFor edp, there is that cargo cult\u0027ed exynos hack explicitly disables the encoder\u0027s crtc\u0027s planes.  This makes it seem like everything is working.  However, as you noticed, the hack is missing on the hdmi encoder.\n\n\n\nThe current crtc-\u003edpms(OFF) \u003d\u003d vop_disable, which does:\n\n (1) don\u0027t touch the individual planes\n (2) wait for all pending plane updates to complete\n (3) standby the entire VOP (ie stop scanout for the whole device)\n (4) wait for next vblank such that standby takes effect\n (5) detach from iommu\n (6) release clocks\n (7) release power\n\nIn other words DPMS ON/OFF acts on the whole CRTC, and is orthogonal to plane disable/enable.\n\nI would argue that this is correct: crtc-\u003edisable() is subtly different than a real crtc-\u003edpms(OFF). Pure crtc-\u003edpms(OFF) would arguably let the CRTC keep the front buffer (so it can resume showing it on crtc-\u003edpms(ON) ).  \n\nBut, we should also implement a real crtc-\u003edisable() which also disables all planes and therefore releases their FBs.",
+      "parentUuid": "904c868c_6d5ead7d",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

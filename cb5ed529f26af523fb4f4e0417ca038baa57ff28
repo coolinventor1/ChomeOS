@@ -196,6 +196,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_874e894c",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-04-16T05:06:01Z",
+      "side": 1,
+      "message": "Sorry, but vop_crtc_disable should do more than just disabling planes, as __drm_helper_disable_unused_functions() would call either disable() or dpms(OFF). But, I don\u0027t know which subset of vop_disable() it should perform - can you tell me?\nJust having disabling planes hangs on suspend and never wakes up.",
+      "parentUuid": "30875ad3_95aa34d3",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

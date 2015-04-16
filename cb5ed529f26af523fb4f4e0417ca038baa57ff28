@@ -106,6 +106,24 @@
       "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_06cefcde",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-04-16T03:36:13Z",
+      "side": 1,
+      "message": "I am not so sure.\nPlease read the comment in exynos commit bcf4cef94294992f7cd11d5a90fa58b0eae6c795 which adds disabling planes in encoder disable - seems that not doing so results in iommu faults.\n\nAnyway, I tried moving this to vop_disable() and it seems to work. I only had it crash once on HDMI unplug, but can\u0027t reproduce it again.\n\ni915 disables planes only in crtc disable,\nexynos disables them both in crtc and encoder disable.\nPerhaps ARM SoCs have some differences from Intel, and we should follow the exynos example on rockchip?\nLet me know what you think.",
+      "parentUuid": "d080bec6_472cf1c6",
+      "revId": "cb5ed529f26af523fb4f4e0417ca038baa57ff28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

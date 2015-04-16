@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d080bec6_87df6654",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "This is not the right prefix.\n\nFor dts CL follow prefixes for other changes to this DTS\n\nFor config change, follow prefixes for other changes to the config.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_9af1fbaf",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "One node should be touchscreen@41 (for atmel)\n\nThe other node should should be touchscreen@10 (for elan).",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_faa90f8a",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "Don\u0027t remove support for atmel.  Add a 2nd node.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_64afa8e4",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "Move pinctrl up to the i2c level (and combine with \u0026i2c3_xfer) with a comment.  Follow the lead in \"rk3288-jerry-rev3.dts\" for i2c4.  No need to delete any properties though since you\u0027re not overriding anything.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_444f0cc5",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "Please do this in a separate HACK CL so it\u0027s easy to revert.\n\n...also: are you sure it\u0027s OK to have suspend-mem-disabled?  That may end up violating your power sequencing requirements after suspend/resume.",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_84f9a4fd",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "Is this on purpose?",
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_44eb8c24",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-16T17:49:05Z",
+      "side": 1,
+      "message": "whitespace damage.  This implies that you didn\u0027t properly normalize the config change.",
+      "revId": "7e438e51d2284d42fa3fdc14dd606fcfd64b6fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

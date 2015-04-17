@@ -22,6 +22,30 @@
       "revId": "f2b2aa6a3aa86f3bb0ceba70c80612ee6a202714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f090620b_f222a99c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-17T07:15:02Z",
+      "side": 1,
+      "message": "Ok, I looked at this case in depth.\n\nAs far as I can tell, if (vop-\u003eenabled \u003d\u003d false) at this point, then both hclk_vop1 and pd_vio are really both off.\n\nHowever, there is no hang when this register is written, even when the power and clocks are off...",
+      "parentUuid": "f090620b_7700cb04",
+      "range": {
+        "startLine": 955,
+        "startChar": 1,
+        "endLine": 955,
+        "endChar": 34
+      },
+      "revId": "f2b2aa6a3aa86f3bb0ceba70c80612ee6a202714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

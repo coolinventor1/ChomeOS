@@ -22,6 +22,30 @@
       "revId": "7384b70900566d8a2d3674461dfff786e48c520a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_ffc25aa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-04-17T16:22:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure how that bug factors in here?",
+      "parentUuid": "d0c51e25_51fa96f4",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "7384b70900566d8a2d3674461dfff786e48c520a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

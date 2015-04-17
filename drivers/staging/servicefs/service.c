@@ -1,0 +1,1279 @@
+/*
+ *  service.c - part of servicefs, a small filesystem for service namespaces.
+ *
+ *  Copyright (C) 2015 Corey Tabaka <eieio@google.com>
+ *  Copyright (C) 2015 Google, Inc.
+ *
+ *	This program is free software; you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License version
+ *	2 as published by the Free Software Foundation.
+ *
+ */
+
+#include <linux/module.h>
+#include <linux/pagemap.h>
+#include <linux/init.h>
+#include <linux/kobject.h>
+#include <linux/servicefs.h>
+#include <linux/string.h>
+#include <linux/sched.h>
+#include <linux/slab.h>
+#include <linux/poll.h>
+#include <linux/namei.h>
+
+#include "servicefs_private.h"
+#include "servicefs_ioctl.h"
+
+/**
+ * service_ref_mutex - protects service struct krefs and cleanup
+ */
+static DEFINE_MUTEX(service_ref_mutex);
+
+void __message_get(struct message *msg);
+void __detach_message(struct message *msg);
+
+/**
+ * service_release_kref - clean up a service that is no longer referenced
+ * @ref: pointer to the service's s_ref member
+ */
+static void service_release_kref(struct kref *ref)
+{
+	struct service *svc = container_of(ref, struct service, s_ref);
+	pr_debug("releasing service: svc=%p\n", svc);
+
+	/* make sure everything is already properly cleaned up */
+	BUG_ON(!list_empty(&svc->s_channels));
+	BUG_ON(!list_empty(&svc->s_impulses));
+	BUG_ON(!list_empty(&svc->s_messages));
+	BUG_ON(!list_empty(&svc->s_active));
+	BUG_ON(waitqueue_active(&svc->s_wqreceivers));
+	BUG_ON(waitqueue_active(&svc->s_wqselect));
+
+	/* free allocators */
+	idr_destroy(&svc->s_channel_idr);
+	idr_destroy(&svc->s_message_idr);
+
+	kfree(svc);
+}
+
+/**
+ * service_get - get a reference to a service
+ * @svc: pointer to the service to get a reference to
+ *
+ * Returns 1 if a reference was obtainted, 0 if not.
+ */
+int service_get(struct service *svc)
+{
+	if (!kref_get_unless_zero(&svc->s_ref)) {
+		pr_warn("Failed to get reference to service: svc=%p\n", svc);
+		return 0;
+	} else {
+		return 1;
+	}
+}
+
+/**
+ * service_put - drop a reference to a service
+ * @svc: pointer to the service to drop the reference to
+ */
+void service_put(struct service *svc)
+{
+	if (kref_put_mutex(&svc->s_ref, service_release_kref,
+			&service_ref_mutex)) {
+		mutex_unlock(&service_ref_mutex);
+	}
+}
+
+/**
+ * get_new_service - allocate and initialize a new service
+ *
+ * Returns a pointer to the new service. The caller implicitly receives
+ * a reference to the new service.
+ */
+struct service *get_new_service(void)
+{
+	struct service *svc = kzalloc(sizeof(struct service), GFP_KERNEL);
+	if (!svc) {
+		pr_err("failed to allocate service struct\n");
+		goto out;
+	}
+
+	pr_debug("creating new service: svc=%p\n", svc);
+
+	kref_init(&svc->s_ref); // initial ref count is 1
+	mutex_init(&svc->s_mutex);
+
+	idr_init(&svc->s_channel_idr);
+	idr_init(&svc->s_message_idr);
+
+	INIT_LIST_HEAD(&svc->s_channels);
+	INIT_LIST_HEAD(&svc->s_impulses);
+	INIT_LIST_HEAD(&svc->s_messages);
+	INIT_LIST_HEAD(&svc->s_active);
+
+	init_waitqueue_head(&svc->s_wqreceivers);
+	init_waitqueue_head(&svc->s_wqselect);
+
+	svc->s_flags = SERVICE_FLAGS_DEFAULT;
+
+out:
+	return svc;
+}
+
+void cancel_service(struct service *svc)
+{
+	struct channel *c, *cn;
+	struct message *m, *mn;
+	struct impulse *i, *in;
+
+	pr_debug("cancelling service=%p\n", svc);
+
+	mutex_lock(&svc->s_mutex);
+
+	svc->s_flags |= SERVICE_FLAGS_CANCELED;
+
+	list_for_each_entry_safe(m, mn, &svc->s_messages, m_messages_node) {
+		__cancel_message(m);
+	}
+
+	list_for_each_entry_safe(m, mn, &svc->s_active, m_messages_node) {
+		__cancel_message(m);
+	}
+
+	list_for_each_entry_safe(i, in, &svc->s_impulses, i_impulses_node) {
+		list_del_init(&i->i_impulses_node);
+		kfree(i);
+	}
+
+	list_for_each_entry_safe(c, cn, &svc->s_channels, c_channels_node) {
+		__cancel_channel(c);
+	}
+
+	wake_up_all(&svc->s_wqreceivers);
+	wake_up_poll(&svc->s_wqselect, POLLHUP | POLLFREE);
+
+	mutex_unlock(&svc->s_mutex);
+}
+
+/**
+ * alloc_channel_id - allocate an unused channel id for a channel
+ * @c: a pointer to the channel to associate the id with.
+ *
+ * This function allocates an id for a channel on its service's channel id
+ * allocator. The given channel's c_id member is filled in with the id, and
+ * the channel pointer is associated with the id, for future lookup.
+ *
+ * The c_service member of the channel struct must be set to the associated
+ * service pointer prior to calling this function.
+ *
+ * This function must be called with the service's s_mutex held.
+ */
+static int alloc_channel_id(struct channel *c)
+{
+	int ret;
+	struct service *svc = c->c_service;
+	BUG_ON(svc == NULL);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	do {
+		ret = -ENOMEM;
+		if (idr_pre_get(&svc->s_channel_idr, GFP_KERNEL))
+			ret = idr_get_new_above(&svc->s_channel_idr, c,
+					svc->s_channel_start, &c->c_id);
+	} while (ret == -EAGAIN);
+
+	if (!ret)
+		svc->s_channel_start = (svc->s_channel_start + 1) & 0x7fffffff;
+
+	return ret;
+}
+
+/**
+ * free_channel_id - free the channel id for a channel
+ * @c: a pointer to the channel to free the id for.
+ *
+ * This function must be called with service's s_mutex held.
+ */
+static void free_channel_id(struct channel *c)
+{
+	struct service *svc = c->c_service;
+	BUG_ON(svc == NULL);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	idr_remove(&svc->s_channel_idr, c->c_id);
+}
+
+/**
+ * alloc_message_id - allocates an unused message for a message
+ * @svc: pointer to the service to allocate the message id on.
+ * @m: pointer to the message to associate the id with.
+ *
+ * This function allocates an id for a message on its service's message id
+ * allocator. The given message's m_id member is filled in with the id and
+ * the message pointer is associated with the id for future lookup.
+ *
+ * The message's m_service member must be set before calling this function.
+ *
+ * This function must be called with the service's s_mutex held.
+ */
+static int alloc_message_id(struct message *m)
+{
+	int ret;
+	struct service *svc = m->m_service;
+	BUG_ON(svc == NULL);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	do {
+		ret = -ENOMEM;
+		if (idr_pre_get(&svc->s_message_idr, GFP_KERNEL))
+			ret = idr_get_new_above(&svc->s_message_idr, m,
+					svc->s_message_start, &m->m_id);
+	} while (ret == -EAGAIN);
+
+	if (!ret)
+		svc->s_message_start = (svc->s_message_start + 1) & 0x7fffffff;
+
+	return ret;
+}
+
+/**
+ * free_message_id - free the message id for a message
+ * @m: a pointer to the message to free the id for.
+ *
+ * This function must be called with the service's s_mutex held.
+ */
+static void free_message_id(struct message *m)
+{
+	struct service *svc = m->m_service;
+	BUG_ON(svc == NULL);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	if (m->m_id != MESSAGE_NO_ID) {
+		idr_remove(&svc->s_message_idr, m->m_id);
+		m->m_id = MESSAGE_NO_ID;
+	}
+}
+
+/**
+ * get_new_channel - allocates a new channel to a service
+ * @svc: a pointer to the service to allocate the channel for.
+ *
+ * This function allocates a new channel struct and associates it with the
+ * given service. It handles allocating an id for the channel and adding
+ * it to the list of open channels.
+ */
+struct channel *get_new_channel(struct service *svc)
+{
+	int ret;
+	struct channel *c = kmalloc(sizeof(struct channel), GFP_KERNEL);
+	if (!c)
+		goto alloc_fail;
+
+	if (!service_get(svc))
+		goto ref_fail;
+
+	c->c_service = svc;
+	c->c_context = NULL;
+	c->c_flags = 0;
+
+	c->c_events = 0;
+	init_waitqueue_head(&c->c_waitqueue);
+
+	mutex_lock(&svc->s_mutex);
+
+	ret = alloc_channel_id(c);
+	if (ret)
+		goto id_fail;
+
+	list_add_tail(&c->c_channels_node, &svc->s_channels);
+
+	mutex_unlock(&svc->s_mutex);
+
+	pr_debug("added channel id=%d to service=%p\n", c->c_id, svc);
+
+alloc_fail:
+	return c;
+
+id_fail:
+	mutex_unlock(&svc->s_mutex);
+	service_put(svc);
+ref_fail:
+	kfree(c);
+	return NULL;
+}
+
+/**
+ * __cancel_channel - cancel a channel and wake up clients
+ * @c: pointer to the channel to cancel
+ *
+ * Puts the channel into canceled state and wakes up any
+ * clients that are blocked waiting for channel events.
+ * POLLHUP is guaranteed by the kernel to always be in the
+ * client event set, and is used to signal that the file
+ * descriptor is in a canceled state.
+ *
+ * Must be called with the service's s_mutex held.
+ */
+void __cancel_channel(struct channel *c)
+{
+	struct service *svc = c->c_service;
+	BUG_ON(!svc);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	list_del_init(&c->c_channels_node);
+	free_channel_id(c);
+
+	c->c_flags |= CHANNEL_FLAGS_CANCELED;
+	c->c_events |= POLLHUP | POLLFREE;
+
+	wake_up_poll(&c->c_waitqueue, POLLHUP | POLLFREE);
+}
+
+/*
+ * remove_channel - remove a channel from a service
+ * @c: pointer to the channel to remove from its service
+ *
+ * This should only be called by client_release() when the
+ * file object associated with this channel is being
+ * released.
+ */
+void remove_channel(struct channel *c)
+{
+	struct message *m, *mn;
+	struct service *svc = c->c_service;
+	BUG_ON(svc == NULL);
+
+	pr_debug("removing channel id=%d from service=%p\n", c->c_id, svc);
+
+	mutex_lock(&svc->s_mutex);
+
+	if (!__is_channel_canceled(c))
+		__cancel_channel(c);
+
+	/* cancel all the pending messages on this channel */
+	list_for_each_entry_safe(m, mn, &svc->s_messages, m_messages_node) {
+		mutex_lock(&m->m_mutex);
+
+		if (m->m_channel == c)
+			__cancel_message(m);
+
+		mutex_unlock(&m->m_mutex);
+	}
+
+	/* detach all the active messages from this channel */
+	list_for_each_entry_safe(m, mn, &svc->s_active, m_messages_node) {
+		mutex_lock(&m->m_mutex);
+
+		if (m->m_channel == c)
+			__detach_message(m);
+
+		mutex_unlock(&m->m_mutex);
+	}
+
+	mutex_unlock(&svc->s_mutex);
+
+	service_put(svc);
+	kfree(c);
+}
+
+/**
+ * __cancel_message - cancel a pending message
+ * @msg: pointer to the message to cancel
+ *
+ * Completes a message with a return code of -ESHUTDOWN.
+ *
+ * Must be called with the service's s_mutex held.
+ */
+void __cancel_message(struct message *msg)
+{
+	pr_debug("msg=%p\n", msg);
+	__complete_message(msg, -ESHUTDOWN);
+}
+
+/**
+ * __detach_message - detaches a message from its channel
+ * @msg: pointer to the message to detach
+ *
+ * Must be called with the message's m_mutex held.
+ */
+void __detach_message(struct message *msg)
+{
+	pr_debug("msg=%p\n", msg);
+	msg->m_channel = NULL;
+}
+
+struct channel *__lookup_channel(struct service *svc, int cid)
+{
+	return idr_find(&svc->s_channel_idr, cid);
+}
+
+struct message *__lookup_message(struct service *svc, int mid)
+{
+	return idr_find(&svc->s_message_idr, mid);
+}
+
+/**
+ * lookup_and_lock_message - looks up a message, acquiring its m_mutex
+ * @svc: pointer to the service in which to look up the message
+ * @mid: message id of the message to lookup
+ * @check_interrupted: whether to check the interrupted status of the message
+ *  and bail out, leaving the message unlocked
+ * Returns a message on success, with its m_mutex acquired. On error
+ * an error code is returned as an error pointer.
+ *
+ * This function properly interlocks the release of svc->s_mutex with
+ * the acquisition of the message's m_mutex.
+ */
+struct message *lookup_and_lock_message(struct service *svc, int mid,
+		bool check_interrupted)
+{
+	struct message *msg;
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, mid);
+	if (!msg) {
+		mutex_unlock(&svc->s_mutex);
+		return ERR_PTR(-ENOENT);
+	}
+
+	mutex_lock(&msg->m_mutex);
+
+	if (check_interrupted && __is_message_interrupted(msg)) {
+		mutex_unlock(&msg->m_mutex);
+		mutex_unlock(&svc->s_mutex);
+		return ERR_PTR(-EINTR);
+	}
+
+	// unlock s_mutex, leaving m_mutex locked
+	mutex_unlock(&svc->s_mutex);
+	return msg;
+}
+
+struct message *__peek_message(struct service *svc)
+{
+	lockdep_assert_held(&svc->s_mutex);
+
+	return list_first_entry_or_null(&svc->s_messages, struct message, m_messages_node);
+}
+
+int __activate_message(struct message *msg)
+{
+	int ret;
+	struct service *svc = msg->m_service;
+	BUG_ON(svc == NULL);
+
+	lockdep_assert_held(&svc->s_mutex);
+
+	ret = alloc_message_id(msg);
+	if (ret)
+		goto error;
+
+	list_del_init(&msg->m_messages_node);
+	list_add_tail(&msg->m_messages_node, &svc->s_active);
+
+	__message_get(msg);
+
+error:
+	return ret;
+}
+
+struct impulse *__dequeue_impulse(struct service *svc)
+{
+	struct impulse *imp = list_first_entry_or_null(&svc->s_impulses, struct impulse,
+			i_impulses_node);
+	if (imp)
+		list_del_init(&imp->i_impulses_node);
+
+	return imp;
+}
+
+/**
+ * message_release_kref - clean up a message after the last kref is dropped
+ * @ref: pointer to the messages m_ref member
+ *
+ * Must be called with the service's s_mutex held.
+ */
+static void message_release_kref(struct kref *ref)
+{
+	struct message *msg = container_of(ref, struct message, m_ref);
+
+	pr_debug("msg=%p m_id=%d m_completed=%d m_interrupted=%d "
+			"m_status=%d\n", msg, msg->m_id, msg->m_completed,
+			msg->m_interrupted, msg->m_status);
+
+	/* remove the message in case it's queued */
+	list_del_init(&msg->m_messages_node);
+	free_message_id(msg);
+
+	put_task_struct(msg->m_task);
+	kfree(msg);
+}
+
+/**
+ * __message_put - drop a reference to a message
+ * @msg: pointer to the message to drop the reference to
+ *
+ * Must be called with the service's s_mutex held.
+ */
+void __message_put(struct message *msg)
+{
+	kref_put(&msg->m_ref, message_release_kref);
+}
+
+void message_put(struct service *svc, struct message *msg)
+{
+	mutex_lock(&svc->s_mutex);
+	__message_put(msg);
+	mutex_unlock(&svc->s_mutex);
+}
+
+
+/**
+ * __message_get - get a reference to a message
+ * @msg: pointer to the message to get a reference to
+ *
+ * Must be called with the service's s_mutex held.
+ */
+void __message_get(struct message *msg)
+{
+	kref_get(&msg->m_ref);
+}
+
+/**
+ * __complete_message - complete a message and wake up the sender
+ * @msg: pointer to the message to complete
+ * @retcode: the return code to return to the sender
+ *
+ * Must be called with the service's s_mutex held.
+ */
+void __complete_message(struct message *msg, int retcode)
+{
+	/* capture active state before we free the message id */
+	bool active = __is_message_active(msg);
+
+	list_del_init(&msg->m_messages_node);
+	free_message_id(msg);
+
+	mutex_lock(&msg->m_mutex);
+
+	msg->m_status = retcode;
+	msg->m_completed = true;
+
+	mutex_unlock(&msg->m_mutex);
+
+	wake_up(&msg->m_waitqueue);
+
+	if (active)
+		__message_put(msg);
+}
+
+int servicefs_push_channel(struct service *svc, int msgid, struct file *svc_file,
+		int flags, int __user *cid, void __user *ctx)
+{
+	struct message *msg;
+	struct channel *c;
+	struct file *file;
+	int fd;
+
+	/* filter user flags and force RDONLY */
+	flags &= O_NONBLOCK | O_CLOEXEC;
+	flags |= O_RDONLY;
+
+	if (cid && !access_ok(VERIFY_WRITE, cid, sizeof(*cid)))
+		return -EFAULT;
+
+	msg = lookup_and_lock_message(svc, msgid, true);
+	if (IS_ERR(msg))
+		return PTR_ERR(msg);
+
+	/* msg is valid and msg->m_mutex is locked at this point */
+	fd = servicefs_get_unused_fd_flags(msg->m_task, flags);
+	if (unlikely(fd < 0)) {
+		mutex_unlock(&msg->m_mutex);
+		return fd;
+	}
+
+	file = servicefs_create_channel(svc_file, flags);
+	if (IS_ERR(file)) {
+		mutex_unlock(&msg->m_mutex);
+		put_unused_fd(fd);
+		return PTR_ERR(file);
+	}
+
+	c = file->private_data;
+	BUG_ON(!c);
+
+	c->c_context = ctx;
+
+	/* write the new channel id to the user, if cid is not NULL */
+	if (cid && __put_user(c->c_id, cid)) {
+		mutex_unlock(&msg->m_mutex);
+		put_unused_fd(fd);
+		fput(file);
+		return -EFAULT;
+	}
+
+	/* no more failures can occur, complete the channel setup */
+	servicefs_complete_channel_setup(file);
+	servicefs_fd_install(msg->m_task, fd, file);
+
+	mutex_unlock(&msg->m_mutex);
+	return fd;
+}
+
+int servicefs_close_channel(struct service *svc, int cid)
+{
+	struct channel *c;
+	int ret = 0;
+
+	pr_debug("cid=%d\n", cid);
+
+	mutex_lock(&svc->s_mutex);
+
+	c = __lookup_channel(svc, cid);
+	if (!c) {
+		ret = -ENOENT;
+		goto done;
+	}
+
+	__cancel_channel(c);
+
+done:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_set_service_context(struct service *svc, void __user *ctx)
+{
+	mutex_lock(&svc->s_mutex);
+	svc->s_context = ctx;
+	mutex_unlock(&svc->s_mutex);
+
+	return 0;
+}
+
+int servicefs_set_channel_context(struct service *svc, int cid,
+		void __user *ctx)
+{
+	struct channel *c;
+	int ret = 0;
+
+	pr_debug("cid=%d ctx=%p\n", cid, ctx);
+
+	mutex_lock(&svc->s_mutex);
+
+	c = __lookup_channel(svc, cid);
+	if (!c) {
+		ret = -ENOENT;
+		goto done;
+	}
+
+	c->c_context = ctx;
+
+done:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+static inline bool is_message_pending(struct service *svc)
+{
+	bool pending;
+
+	mutex_lock(&svc->s_mutex);
+	pending = __is_service_canceled(svc) || !list_empty(&svc->s_impulses)
+			|| !list_empty(&svc->s_messages);
+	mutex_unlock(&svc->s_mutex);
+
+	return pending;
+}
+
+int servicefs_msg_recv(struct service *svc,
+		struct servicefs_msg_info_struct __user *msg_info, long timeout)
+{
+	struct message *msg;
+	struct impulse *imp;
+	void __user * svc_context;
+	struct servicefs_msg_info_struct info_out;
+	int ret;
+
+	/* grab reference to service before we wait for messages */
+	if (!service_get(svc)) {
+		ret = -ESHUTDOWN;
+		goto ref_fail;
+	}
+
+	mutex_lock(&svc->s_mutex);
+
+	do {
+		if (__is_service_canceled(svc))
+			goto canceled_path;
+
+		if (!list_empty(&svc->s_impulses))
+			goto impulse_path;
+
+		if (!list_empty(&svc->s_messages))
+			goto message_path;
+
+		if (signal_pending(current))
+			goto interrupted_path;
+
+		if (timeout <= 0)
+			goto timeout_path;
+
+		mutex_unlock(&svc->s_mutex);
+
+		pr_debug("waiting for message: svc=%p timeout=%ld\n", svc, timeout);
+
+		timeout = wait_event_interruptible_timeout(svc->s_wqreceivers,
+				is_message_pending(svc), timeout);
+
+		mutex_lock(&svc->s_mutex);
+	} while (1);
+
+impulse_path:
+	pr_debug("impulse_path\n");
+	imp = __dequeue_impulse(svc);
+
+	/* grab the service context before releasing s_mutex */
+	svc_context = svc->s_context;
+	mutex_unlock(&svc->s_mutex);
+
+	info_out.pid = imp->i_pid;
+	info_out.cid = imp->i_cid;
+	info_out.mid = -1;
+	info_out.service_private = svc_context;
+	info_out.channel_private = imp->i_context;
+	info_out.op = imp->i_op;
+	info_out.flags = 0;
+	info_out.send_len = imp->i_len;
+	info_out.recv_len = 0;
+	info_out.fd_count = 0;
+
+	/* copy the impulse, zero out the rest */
+	memcpy(info_out.impulse, imp->i_data, imp->i_len);
+	memset((uint8_t *) info_out.impulse + imp->i_len, 0, sizeof(info_out.impulse) - imp->i_len);
+
+	if (copy_to_user(msg_info, &info_out, sizeof(info_out))) {
+		ret = -EFAULT;
+		goto error_unlocked;
+	}
+
+	return 0;
+
+message_path:
+	pr_debug("message_path\n");
+	msg = __peek_message(svc);
+	WARN(!msg, "Message was NULL: svc=%p messages empty=%d\n", svc,
+			!!list_empty(&svc->s_messages));
+	if (!msg) {
+		ret = -ENOENT;
+		goto error_locked;
+	}
+
+	ret = __activate_message(msg);
+	if (ret)
+		goto error_locked;
+
+	/* grab the service context before releasing s_mutex */
+	svc_context = svc->s_context;
+
+	mutex_lock(&msg->m_mutex);
+	mutex_unlock(&svc->s_mutex);
+
+	pr_debug("m_id=%d m_op=%d m_sbuf.i_len=%zu m_rbuf.i_len=%zu msg_info=%p\n",
+			msg->m_id, msg->m_op, msg->m_sbuf.i_len, msg->m_rbuf.i_len, msg_info);
+
+	info_out.pid = pid_vnr(task_tgid(msg->m_task));
+	info_out.cid = msg->m_channel ? msg->m_channel->c_id : -1;
+	info_out.mid = msg->m_id;
+	info_out.service_private = svc_context;
+	info_out.channel_private = msg->m_channel ? msg->m_channel->c_context : NULL;
+	info_out.op = msg->m_op;
+	info_out.flags = 0;
+	info_out.send_len = msg->m_sbuf.i_len;
+	info_out.recv_len = msg->m_rbuf.i_len;
+	info_out.fd_count = msg->m_fdcnt;
+	memset(info_out.impulse, 0, sizeof(info_out.impulse));
+
+	if (copy_to_user(msg_info, &info_out, sizeof(info_out))) {
+		ret = -EFAULT;
+		goto message_path_fault;
+	}
+
+	mutex_unlock(&msg->m_mutex);
+	service_put(svc);
+	return 0;
+
+message_path_fault:
+	pr_debug("message_path_fault: ret=%d\n", ret);
+	mutex_unlock(&msg->m_mutex);
+	message_put(svc, msg);
+	service_put(svc);
+	return ret;
+
+interrupted_path:
+	pr_debug("interrupted_path\n");
+	mutex_unlock(&svc->s_mutex);
+	service_put(svc);
+
+	return -ERESTARTSYS;
+
+timeout_path:
+	pr_debug("timeout_path\n");
+	mutex_unlock(&svc->s_mutex);
+	service_put(svc);
+
+	return -ETIMEDOUT;
+
+canceled_path:
+	pr_debug("canceled_path\n");
+	return -ESHUTDOWN;
+
+error_locked:
+	mutex_unlock(&svc->s_mutex);
+
+error_unlocked:
+	pr_debug("error: %d\n", ret);
+	service_put(svc);
+
+ref_fail:
+	return ret;
+}
+
+ssize_t servicefs_msg_readv(struct service *svc, int msgid, const iov *vec,
+		size_t cnt)
+{
+	struct message *msg;
+	ssize_t ret;
+	struct iov_buffer buf;
+	bool remote_fault;
+
+	iov_buffer_uinit(&buf, vec, cnt);
+
+	pr_debug("svc=%p msgid=%d length=%zu\n", svc, msgid, buf.i_len);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error;
+	}
+
+	mutex_lock(&msg->m_mutex); // nesting: first s_mutex then m_mutex
+
+	if (__is_message_interrupted(msg)) {
+		mutex_unlock(&msg->m_mutex);
+		ret = -EINTR;
+		goto error;
+	}
+
+	mutex_unlock(&svc->s_mutex); // allow other threads into the service
+
+	ret = vm_transfer_from_remote(&msg->m_sbuf, &buf, msg->m_task,
+			&remote_fault);
+
+	mutex_unlock(&msg->m_mutex);
+
+	/*
+	 * use EACCESS to communicate that the remote process faulted during
+	 * the payload transfer.
+	 */
+	if (ret == -EFAULT && remote_fault)
+		ret = -EACCES;
+
+	return ret;
+
+error:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+ssize_t servicefs_msg_writev(struct service *svc, int msgid, const iov *vec,
+		size_t cnt)
+{
+	struct message *msg;
+	ssize_t ret;
+	struct iov_buffer buf;
+	bool remote_fault;
+
+	iov_buffer_uinit(&buf, vec, cnt);
+
+	pr_debug("svc=%p msgid=%d length=%zu\n", svc, msgid, buf.i_len);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error;
+	}
+
+	mutex_lock(&msg->m_mutex); // nesting: first s_mutex then m_mutex
+
+	if (__is_message_interrupted(msg)) {
+		mutex_unlock(&msg->m_mutex);
+		ret = -EINTR;
+		goto error;
+	}
+
+	mutex_unlock(&svc->s_mutex); // allow other threads into the service
+
+	ret = vm_transfer_to_remote(&msg->m_rbuf, &buf, msg->m_task,
+			&remote_fault);
+
+	mutex_unlock(&msg->m_mutex);
+
+	/*
+	 * use EACCES to communicate that the remote process faulted during
+	 * the payload transfer.
+	 */
+	if (ret == -EFAULT && remote_fault)
+		ret = -EACCES;
+
+	return ret;
+
+error:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_msg_seek(struct service *svc, int msgid, long offset,
+		int whence)
+{
+	return -EINVAL;
+}
+
+int servicefs_msg_busv(struct service *svc, int dst_msgid, long dst_off,
+		int src_msgid, long src_off, size_t len)
+{
+	return -EINVAL;
+}
+
+int servicefs_msg_reply(struct service *svc, int msgid, ssize_t retcode)
+{
+	struct message *msg;
+	int ret = 0;
+
+	pr_debug("svc=%p msgid=%d retcode=%zd\n", svc, msgid, retcode);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error;
+	}
+
+	__complete_message(msg, retcode);
+
+error:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_msg_reply_fd(struct service *svc, int msgid, unsigned int pushfd)
+{
+	struct message *msg;
+	int ret = 0;
+	int newfd;
+	struct file *filp;
+
+	pr_debug("svc=%p msgid=%d pushfd=%zd\n", svc, msgid, pushfd);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error_svc_unlock;
+	}
+
+	mutex_lock(&msg->m_mutex);
+
+	if (__is_message_interrupted(msg)) {
+		mutex_unlock(&msg->m_mutex);
+		__message_put(msg);
+		ret = -EINTR;
+		goto error_svc_unlock;
+	}
+
+	filp = fget(pushfd);
+	if (!filp) {
+		ret = -EINVAL;
+		goto error_msg_unlock;
+	}
+
+	// TODO: add selinux check for FD__USE and other relevant checks
+	// look in security/selinux/hooks.c
+
+	newfd = servicefs_get_unused_fd_flags(msg->m_task, 0);
+	if (newfd < 0) {
+		fput(filp);
+		ret = newfd;
+		goto error_msg_unlock;
+	}
+
+	servicefs_fd_install(msg->m_task, newfd, filp);
+
+	mutex_unlock(&msg->m_mutex);
+
+	__complete_message(msg, newfd);
+
+	mutex_unlock(&svc->s_mutex);
+	return 0;
+
+error_msg_unlock:
+	mutex_unlock(&msg->m_mutex);
+error_svc_unlock:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_msg_push_fd(struct service *svc, int msgid, unsigned int pushfd)
+{
+	struct message *msg;
+	int ret = 0;
+	int newfd;
+	struct file *filp;
+
+	pr_debug("svc=%p msgid=%d pushfd=%zd\n", svc, msgid, pushfd);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error_svc_unlock;
+	}
+
+	mutex_lock(&msg->m_mutex);
+
+	if (__is_message_interrupted(msg)) {
+		ret = -EINTR;
+		goto error_msg_unlock;
+	}
+
+	filp = fget(pushfd);
+	if (!filp) {
+		ret = -EINVAL;
+		goto error_msg_unlock;
+	}
+
+	// TODO: add selinux check for FD__USE and other relevant checks
+	// look in security/selinux/hooks.c
+
+	newfd = servicefs_get_unused_fd_flags(msg->m_task, 0);
+	if (newfd < 0) {
+		fput(filp);
+		ret = newfd;
+		goto error_msg_unlock;
+	}
+
+	servicefs_fd_install(msg->m_task, newfd, filp);
+	ret = newfd;
+
+error_msg_unlock:
+	mutex_unlock(&msg->m_mutex);
+error_svc_unlock:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_msg_get_fd(struct service *svc, int msgid, unsigned int index)
+{
+	struct message *msg;
+	int ret = 0;
+	int newfd;
+	int getfd;
+	struct file *filp;
+
+	pr_debug("svc=%p msgid=%d index=%zd\n", svc, msgid, index);
+
+	mutex_lock(&svc->s_mutex);
+
+	msg = __lookup_message(svc, msgid);
+	if (!msg) {
+		ret = -ENOENT;
+		goto error_svc_unlock;
+	}
+
+	mutex_lock(&msg->m_mutex);
+
+	if (__is_message_interrupted(msg)) {
+		ret = -EINTR;
+		goto error_msg_unlock;
+	}
+
+	if (index >= msg->m_fdcnt) {
+		ret = -EINVAL;
+		goto error_msg_unlock;
+	}
+	getfd = msg->m_fds[index];
+
+	filp = servicefs_fget(msg->m_task, getfd);
+	if (!filp) {
+		ret = -EINVAL;
+		goto error_msg_unlock;
+	}
+
+	// TODO: add selinux check for FD__USE and other relevant checks
+	// look in security/selinux/hooks.c
+
+	newfd = servicefs_get_unused_fd_flags(current, 0);
+	if (newfd < 0) {
+		fput(filp);
+		ret = newfd;
+		goto error_msg_unlock;
+	}
+
+	servicefs_fd_install(current, newfd, filp);
+	ret = newfd;
+
+error_msg_unlock:
+	mutex_unlock(&msg->m_mutex);
+error_svc_unlock:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+}
+
+int servicefs_mod_channel_events(struct service *svc, int cid,
+		int clr, int set)
+{
+	int ret = 0;
+	struct channel *c;
+
+	mutex_lock(&svc->s_mutex);
+
+	c = __lookup_channel(svc, cid);
+	if (!c) {
+		ret = -ENOENT;
+		goto done;
+	}
+
+	c->c_events &= ~clr; // clear first
+	c->c_events |= set; // then set, so set bits always take effect
+
+	wake_up_poll(&c->c_waitqueue, c->c_events);
+
+done:
+	mutex_unlock(&svc->s_mutex);
+	return ret;
+
+}
+
+ssize_t servicefs_msg_sendv(struct channel *c, int op, const iov *svec,
+		size_t scnt, const iov *rvec, size_t rcnt,
+		const int *fds, size_t fdcnt, long task_state)
+{
+	struct message *msg;
+	struct service *svc;
+	int ret;
+
+	svc = c->c_service;
+	BUG_ON(!svc);
+
+	msg = kmalloc(sizeof(struct message), GFP_KERNEL);
+	if (!msg)
+		return -ENOMEM;
+
+	INIT_LIST_HEAD(&msg->m_messages_node);
+	kref_init(&msg->m_ref); // implicit reference
+	mutex_init(&msg->m_mutex);
+
+	msg->m_id = MESSAGE_NO_ID;
+	msg->m_op = op;
+	msg->m_channel = c;
+	msg->m_service = svc;
+	msg->m_count = 0;
+	msg->m_completed = false;
+	msg->m_interrupted = false;
+
+	init_waitqueue_head(&msg->m_waitqueue);
+
+	msg->m_priority = task_nice(current);
+	msg->m_status = 0;
+
+	iov_buffer_uinit(&msg->m_sbuf, svec, scnt);
+	iov_buffer_uinit(&msg->m_rbuf, rvec, rcnt);
+
+	msg->m_fds = fds;
+	msg->m_fdcnt = fdcnt;
+
+	/*
+	 * Get a ref to the current task and stash the task struct for later use.
+	 * The task struct ref is dropped by the message kref release function
+	 * when the last ref to the message is dropped.
+	 */
+	get_task_struct(current);
+	msg->m_task = current;
+
+	pr_debug("msg=%p op=%d scnt=%zu slen=%zu rcnt=%zu rlen=%zu fdcnt=%zu\n",
+			msg, op, msg->m_sbuf.i_cnt, msg->m_sbuf.i_len,
+			msg->m_rbuf.i_cnt, msg->m_rbuf.i_len, msg->m_fdcnt);
+
+	mutex_lock(&svc->s_mutex);
+
+	/*
+	 * Messages can't be sent after a channel has shutdown, but channels
+	 * remain until the last reference to their open file description is
+	 * closed. Make sure we don't queue any messages after the channel
+	 * is shutdown.
+	 */
+	if (__is_channel_canceled(c) || __is_service_canceled(svc)) {
+		pr_debug("cid=%d channel_canceled=%d service_canceled=%d\n",
+				c->c_id, __is_channel_canceled(c), __is_service_canceled(svc));
+		__message_put(msg);
+		mutex_unlock(&svc->s_mutex);
+		return -ESHUTDOWN;
+	}
+
+	list_add_tail(&msg->m_messages_node, &svc->s_messages);
+
+	pr_debug("svc=%p s_wqreceivers=%s s_wqselect=%s\n", svc,
+		waitqueue_active(&svc->s_wqreceivers) ? "active" : "empty",
+		waitqueue_active(&svc->s_wqselect) ? "active" : "empty");
+
+	if (waitqueue_active(&svc->s_wqreceivers))
+		wake_up(&svc->s_wqreceivers);
+	else
+		wake_up_poll(&svc->s_wqselect, POLLIN | POLLRDNORM);
+
+	mutex_unlock(&svc->s_mutex);
+
+	/* wait for message reply/cancel or a signal if interruptible */
+	if (task_state == TASK_INTERRUPTIBLE)
+		wait_event_interruptible(msg->m_waitqueue, is_message_completed(msg));
+	else
+		wait_event(msg->m_waitqueue, is_message_completed(msg));
+
+	mutex_lock(&msg->m_mutex);
+
+	if (!msg->m_completed) {
+		msg->m_interrupted = true;
+		msg->m_status = -EINTR;
+	}
+
+	ret = msg->m_status;
+
+	mutex_unlock(&msg->m_mutex);
+
+	/* release the message now that we're done with it */
+	message_put(svc, msg);
+
+	pr_debug("ret=%d\n", ret);
+	return ret;
+}
+
+int servicefs_msg_send_impulse(struct channel *c, int op,
+		void __user *buf, size_t len)
+{
+	return -EINVAL;
+}
+

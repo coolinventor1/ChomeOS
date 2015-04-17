@@ -1,0 +1,5 @@
+
+config SERVICE_FS
+	bool "Service Filesystem"
+	default Y
+

@@ -16,6 +16,24 @@
       "revId": "41fa1509a575dec0d3852835bb6627ab4546c91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c51e25_8e49b095",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-04-17T20:15:29Z",
+      "side": 1,
+      "message": "Yes, if regulators are not enabled (as on X86) then they stubbed out properly, and if they are enabled but not found they will be substituted for dummy regulators. In any case it should work just fine.",
+      "parentUuid": "d0c51e25_f764d294",
+      "revId": "41fa1509a575dec0d3852835bb6627ab4546c91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

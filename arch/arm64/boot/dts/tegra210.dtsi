@@ -6,6 +6,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/thermal/thermal.h>
 #include <dt-bindings/thermal/tegra124-soctherm.h>
+#include "tegra210-edp.dtsi"
 
 #include "skeleton.dtsi"
 
@@ -624,7 +625,7 @@
 	thermal-zones {
 		status = "okay";
 
-		cpu {
+		cpu_therm: cpu {
 			polling-delay-passive = <0>;
 			polling-delay = <0>;
 

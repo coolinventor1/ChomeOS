@@ -1234,6 +1234,31 @@ static const struct drm_crtc_helper_funcs vop_crtc_helper_funcs = {
 	.disable = vop_crtc_disable,
 };
 
+#ifdef CONFIG_DRM_DMA_SYNC
+/*
+ * User space is not supposed to page_flip to the primary plane's current
+ * framebuffer, however, it is not wise to rely on userspace behaving.
+ *
+ * Due to page_flip's implicit sync, userspace will also likely have already
+ * submitted a rendering request which is waiting in the kernel on this
+ * framebuffer's fence.  Therefore, we cannot just reject the flip as that will
+ * cause a deadlock.
+ *
+ * Instead, we signal the front buffer fence, and let the flip continue, even
+ * though this may lead to visual artifacts due to rendering directly onto the
+ * front buffer.
+ */
+static void vop_crtc_signal_primary_fence(struct drm_crtc *crtc)
+{
+	struct vop_win *vop_win = to_vop_win(crtc->primary);
+
+	drm_fence_signal_and_put(&vop_win->fence);
+	vop_win->fence = NULL;
+}
+#else
+static void vop_crtc_signal_primary_fence(struct drm_crtc *crtc) { }
+#endif
+
 static int vop_crtc_page_flip(struct drm_crtc *crtc,
 			      struct drm_framebuffer *fb,
 			      struct drm_pending_vblank_event *event,
@@ -1247,6 +1272,15 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 	if (!vop->is_enabled) {
 		DRM_DEBUG("page flip request rejected because crtc is off.\n");
 		return 0;
+	}
+
+	/*
+	 * Userspace is not supposed to try flipping to the current primary
+	 * FB. WARN() to make this situation loud and annoying.
+	 */
+	if (WARN(crtc->primary->fb == fb,
+		 "Page flip request to primary plane's FB!\n")) {
+		vop_crtc_signal_primary_fence(crtc);
 	}
 
 	crtc->primary->fb = fb;

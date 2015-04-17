@@ -29,8 +29,9 @@
 #define CROS_EC_OTG_POLLING_DELAY msecs_to_jiffies(1000)
 
 enum cros_ec_otg_data_role {
-	DATA_ROLE_UFP = 0,
-	DATA_ROLE_DFP = 1
+	DATA_ROLE_DISCONNECTED = 0,
+	DATA_ROLE_UFP = 1,
+	DATA_ROLE_DFP = 2
 };
 
 struct cros_ec_otg {
@@ -91,7 +92,8 @@ static int cros_ec_pd_command(struct device *dev,
  * @dev: PD device
  * @ec_dev: pointer to cros_ec_device structure to talk to the physical device
  * @port: Port # on device
- * @role: Holds DATA_ROLE_DFP or DATA_ROLE_UFP, on command success
+ * @role: Holds DATA_ROLE_DFP, DATA_ROLE_UFP, or DATA_ROLE_DISCONNECTED
+ *	  on command success
  *
  * Return: 0 on success, <0 on failure.
  */
@@ -112,7 +114,9 @@ static int cros_ec_otg_get_role(struct device *dev,
 				 (uint8_t *)&resp, sizeof(resp));
 	if (ret < 0)
 		return ret;
-	*role = (resp.role >> 1 & 0x1) == 0x1 ? DATA_ROLE_DFP : DATA_ROLE_UFP;
+	*role = resp.enabled & (1<<1) ?
+		((resp.role >> 1 & 0x1) == 0x1 ? DATA_ROLE_DFP : DATA_ROLE_UFP)
+		: DATA_ROLE_DISCONNECTED;
 
 	return ret;
 }
@@ -165,6 +169,12 @@ static int cros_ec_otg_set_host(struct usb_otg *otg, struct usb_bus *host)
 	return 0;
 }
 
+static const char *cros_ec_otg_role_string(int role)
+{
+	return DATA_ROLE_DISCONNECTED == role ? "DISCONNECTED" :
+		(DATA_ROLE_DFP == role ? "DFP" : "UFP");
+}
+
 static void cros_ec_otg_check(struct work_struct *work)
 {
 
@@ -183,7 +193,7 @@ static void cros_ec_otg_check(struct work_struct *work)
 
 	if (cros_otg->role != role) {
 		dev_info(dev, "role switch! role = %s\n",
-			 role == DATA_ROLE_UFP ? "UFP" : "DFP");
+			 cros_ec_otg_role_string(role));
 		cros_otg->role = role;
 		if (role == DATA_ROLE_UFP) {
 			pctl = pinctrl_get_select(dev, "dev");
@@ -191,7 +201,7 @@ static void cros_ec_otg_check(struct work_struct *work)
 				dev_err(dev, "%s: failed to get pinctrl state\n", __func__);
 				return;
 			}
-		} else {
+		} else if (role == DATA_ROLE_DFP) {
 			pctl = pinctrl_get_select(dev, "host");
 			if (IS_ERR(pctl)) {
 				dev_err(dev, "%s: failed to get pinctrl state\n", __func__);
@@ -217,8 +227,7 @@ static ssize_t cros_ec_otg_show_role(struct device *dev,
 		return ret;
 	}
 
-	return scnprintf(buf, PAGE_SIZE, "%s\n", DATA_ROLE_DFP == role ? "DFP"
-								       : "UFP");
+	return scnprintf(buf, PAGE_SIZE, "%s\n", cros_ec_otg_role_string(role));
 }
 
 static DEVICE_ATTR(role, S_IRUGO, cros_ec_otg_show_role, NULL);

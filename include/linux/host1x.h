@@ -30,6 +30,7 @@ enum host1x_class {
 	HOST1X_CLASS_VIC = 0x5D,
 	HOST1X_CLASS_GR3D = 0x60,
 	HOST1X_CLASS_NVJPG = 0xC0,
+	HOST1X_CLASS_NVDEC = 0xF0,
 };
 
 struct host1x_client;

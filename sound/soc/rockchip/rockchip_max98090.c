@@ -27,14 +27,10 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+
 #include "rockchip_i2s.h"
 #include "../codecs/ts3a227e.h"
-
-#define DRV_NAME "rockchip-snd-max98090"
-
-struct rk_mc_private {
-	struct snd_soc_jack headset_jack;
-};
+#include "rockchip_machine_driver.h"
 
 static const struct snd_soc_dapm_widget rk_dapm_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone", NULL),
@@ -100,7 +96,6 @@ static int rk_aif1_hw_params(struct snd_pcm_substream *substream,
 
 static int rk_init(struct snd_soc_pcm_runtime *runtime)
 {
-	int ret = 0;
 	struct snd_soc_codec *codec = runtime->codec;
 	struct snd_soc_dapm_context *dapm = &codec->dapm;
 	struct snd_soc_card *card = runtime->card;
@@ -118,12 +113,11 @@ static int rk_init(struct snd_soc_pcm_runtime *runtime)
 	snd_soc_dapm_sync(dapm);
 
 	/* Enable headphone jack detection */
-	ret = snd_soc_jack_new(codec, "Headset Jack",
+	return snd_soc_jack_new(codec, "Headset Jack",
 			       SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |
 			       SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 			       SND_JACK_BTN_2 | SND_JACK_BTN_3,
-			       &drv->headset_jack);
-	return ret;
+			       &drv->headphone_jack);
 }
 
 static int rk_98090_headset_init(struct snd_soc_dapm_context *dapm)
@@ -133,7 +127,7 @@ static int rk_98090_headset_init(struct snd_soc_dapm_context *dapm)
 	struct snd_soc_card *card = dapm->component->card;
 	struct rk_mc_private *drv = snd_soc_card_get_drvdata(card);
 
-	return ts3a227e_enable_jack_detect(codec, &drv->headset_jack);
+	return ts3a227e_enable_jack_detect(codec, &drv->headphone_jack);
 }
 
 static struct snd_soc_ops rk_aif1_ops = {
@@ -156,6 +150,7 @@ static struct snd_soc_dai_link rk_dailink = {
 		SND_SOC_DAIFMT_CBS_CFS,
 };
 
+/* rockchip machine driver for max98090 */
 static struct snd_soc_card snd_soc_card_rk = {
 	.name = "ROCKCHIP-I2S",
 	.dai_link = &rk_dailink,
@@ -170,90 +165,21 @@ static struct snd_soc_card snd_soc_card_rk = {
 	.num_controls = ARRAY_SIZE(rk_mc_controls),
 };
 
-static int snd_rk_mc_probe(struct platform_device *pdev)
+int rk_machine_preinit_max98090(struct rk_snd_soc_cards *soc_card)
 {
-	int ret = 0;
-	struct rk_mc_private *drv;
-	struct snd_soc_card *card = &snd_soc_card_rk;
-	struct device_node *np = pdev->dev.of_node;
+	if (soc_card && !strcmp(soc_card->name, RK_SND_CARD_MAX98090)) {
+		/* pre-init snd card info. */
+		soc_card->card = &snd_soc_card_rk;
+		strcpy(soc_card->compatible,
+				"rockchip,rockchip-audio-max98090");
 
-	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
-	if (!drv)
-		return -ENOMEM;
-
-	/* register the soc card */
-	card->dev = &pdev->dev;
-	platform_set_drvdata(pdev, card);
-	snd_soc_card_set_drvdata(card, drv);
-
-	rk_dailink.codec_of_node = of_parse_phandle(np,
-			"rockchip,audio-codec", 0);
-	if (!rk_dailink.codec_of_node) {
-		dev_err(&pdev->dev,
-			"Property 'rockchip,audio-codec' missing or invalid\n");
-		return -EINVAL;
+		return 0;
 	}
 
-	rk_dailink.cpu_of_node = of_parse_phandle(np,
-			"rockchip,i2s-controller", 0);
-	if (!rk_dailink.cpu_of_node) {
-		dev_err(&pdev->dev,
-			"Property 'rockchip,i2s-controller' missing or invalid\n");
-		return -EINVAL;
-	}
-
-	rk_dailink.platform_of_node = rk_dailink.cpu_of_node;
-
-	rk_98090_headset_dev.codec_of_node = of_parse_phandle(np,
-			"rockchip,headset-codec", 0);
-	if (!rk_98090_headset_dev.codec_of_node) {
-		dev_err(&pdev->dev,
-			"Property 'rockchip,headset-codec' missing/invalid\n");
-		return -EINVAL;
-	}
-
-	ret = snd_soc_register_card(card);
-	if (ret) {
-		pr_err("snd_soc_register_card failed %d\n", ret);
-		return ret;
-	}
-
-	ret = snd_soc_of_parse_card_name(card, "rockchip,model");
-	if (ret)
-		return ret;
-
-	return ret;
+	return -ENODEV;
 }
 
-static int snd_rk_mc_remove(struct platform_device *pdev)
-{
-	struct snd_soc_card *soc_card = platform_get_drvdata(pdev);
-
-	snd_soc_card_set_drvdata(soc_card, NULL);
-	snd_soc_unregister_card(soc_card);
-	platform_set_drvdata(pdev, NULL);
-	return 0;
-}
-
-static const struct of_device_id rockchip_max98090_of_match[] = {
-	{ .compatible = "rockchip,rockchip-audio-max98090", },
-	{},
-};
-
-static struct platform_driver snd_rk_mc_driver = {
-	.probe = snd_rk_mc_probe,
-	.remove = snd_rk_mc_remove,
-	.driver = {
-		.name = DRV_NAME,
-		.owner = THIS_MODULE,
-		.pm = &snd_soc_pm_ops,
-		.of_match_table = rockchip_max98090_of_match,
-	},
-};
-
-module_platform_driver(snd_rk_mc_driver);
 MODULE_AUTHOR("jianqun <jay.xu@rock-chips.com>");
+MODULE_AUTHOR("Xing Zheng <zhengxing@rock-chips.com>");
 MODULE_DESCRIPTION("Rockchip max98090 machine ASoC driver");
 MODULE_LICENSE("GPL v2");
-MODULE_ALIAS("platform:" DRV_NAME);
-MODULE_DEVICE_TABLE(of, rockchip_max98090_of_match);

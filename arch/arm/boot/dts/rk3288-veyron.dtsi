@@ -51,15 +51,30 @@
 	};
 
 	sound {
-		compatible = "rockchip,rockchip-audio-max98090";
-		rockchip,model = "ROCKCHIP-I2S";
-		rockchip,i2s-controller = <&i2s>;
-		rockchip,audio-codec = <&max98090>;
-		rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH>;
-		rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_LOW>;
-		rockchip,headset-codec = <&headsetcodec>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&mic_det>, <&hp_det>;
+		compatible = "rockchip,rockchip-audio-machine";
+
+		sound_rtl {
+			compatible = "rockchip,rockchip-audio-rt5645";
+			rockchip,model = "I2S-RT5650";
+			rockchip,i2s-controller = <&i2s>;
+			rockchip,audio-codec = <&rt5645>;
+			rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH>;
+			rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_LOW>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&mic_det>, <&hp_det>;
+		};
+
+		sound_maxim {
+			compatible = "rockchip,rockchip-audio-max98090";
+			rockchip,model = "ROCKCHIP-I2S";
+			rockchip,i2s-controller = <&i2s>;
+			rockchip,audio-codec = <&max98090>;
+			rockchip,hp-det-gpios = <&gpio6 5 GPIO_ACTIVE_HIGH>;
+			rockchip,mic-det-gpios = <&gpio6 11 GPIO_ACTIVE_LOW>;
+			rockchip,headset-codec = <&headsetcodec>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&mic_det>, <&hp_det>;
+		};
 	};
 
 	vdd_logic: pwm-regulator {
@@ -379,6 +394,22 @@
 	clock-frequency = <100000>;
 	i2c-scl-falling-time-ns = <50>;		/* 10ns measured */
 	i2c-scl-rising-time-ns = <800>;		/* 600ns measured */
+
+	rt5645: rt5645@1a {
+		compatible = "realtek,rt5645";
+		reg = <0x1a>;
+		interrupt-parent = <&gpio6>;
+		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&int_codec>;
+
+		/* Board config for realtek RT5650/RT5645 */
+		realtek,dmic-en;
+		realtek,dmic1-data-pin = <255>;  /* Just invalid value */
+		realtek,dmic2-data-pin = <0>;
+		realtek,en-jd-func;
+		realtek,jd-mode = <3>;
+	};
 
 	max98090: max98090@10 {
 		compatible = "maxim,max98090";

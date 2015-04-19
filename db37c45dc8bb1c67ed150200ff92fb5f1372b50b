@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "50592e72_3a96614b",
+        "filename": "sound/soc/codecs/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-04-19T14:58:03Z",
+      "side": 1,
+      "message": "rl6231.o??  unused?",
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50592e72_1a9b9d73",
+        "filename": "sound/soc/rockchip/rockchip_rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-04-19T14:58:03Z",
+      "side": 1,
+      "message": "remove the new line",
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10533656_98869516",
+        "filename": "sound/soc/rockchip/rockchip_rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-04-19T14:58:03Z",
+      "side": 1,
+      "message": "It seems we can remove it.",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "108ed6ef_75f0ca61",
         "filename": "sound/soc/rockchip/rockchip_rt5645.c",
         "patchSetId": 3

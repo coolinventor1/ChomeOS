@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f055c239_00c32ca7",
+        "filename": "sound/soc/codecs/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2015-04-20T00:58:31Z",
+      "side": 1,
+      "message": "I am communicating with realtekers to upstream. rl6231 is common hw module for a series of realtek codec, the same as rt5640 and rt5677...",
+      "parentUuid": "50592e72_3a96614b",
+      "revId": "db37c45dc8bb1c67ed150200ff92fb5f1372b50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50592e72_1a9b9d73",
         "filename": "sound/soc/rockchip/rockchip_rt5645.c",
         "patchSetId": 3

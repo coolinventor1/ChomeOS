@@ -1096,15 +1096,15 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 
 	/* current usable blank time in cycles */
 	vblank_cycles = adjusted_mode->htotal *
-			(adjusted_mode->vtotal - adjusted_mode->vsync_start);
+			(adjusted_mode->vtotal - adjusted_mode->vdisplay);
 
 	if (dmc_cycles <= vblank_cycles)
-		return;
+		return true;
 
 	do_div(clk_per_frame, drm_mode_vrefresh(adjusted_mode));
 
 	new_htotal = clk_per_frame - dmc_cycles;
-	do_div(new_htotal, adjusted_mode->vsync_start);
+	do_div(new_htotal, adjusted_mode->vdisplay);
 
 	new_vtotal = clk_per_frame;
 	if (do_div(new_vtotal, (u32)new_htotal))
@@ -1133,7 +1133,7 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 	adjusted_mode->vrefresh = drm_mode_vrefresh(adjusted_mode);
 	drm_mode_set_crtcinfo(adjusted_mode, 0);
 	vblank_cycles = adjusted_mode->htotal * (adjusted_mode->vtotal -
-			adjusted_mode->vsync_start);
+			adjusted_mode->vdisplay);
 	WARN_ON(dmc_cycles > vblank_cycles);
 
 	return true;

@@ -165,6 +165,10 @@ static inline unsigned int udc_readl(struct tegra_udc *udc, u32 offset)
 static inline bool vbus_enabled(struct tegra_udc *udc)
 {
 	bool status = false;
+
+	/* HACK: TODO(bleung) - remove this once cros otg driver is in place */
+	return true;
+
 	if (tegra_platform_is_fpga()) {
 		/* On FPGA VBUS is detected through VBUS A Session instead
 		 * of VBUS status.*/

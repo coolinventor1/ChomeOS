@@ -92,4 +92,9 @@ static inline struct device_node *of_cpu_device_node_get(int cpu)
 }
 #endif /* CONFIG_OF */
 
+static inline int of_device_match(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
 #endif /* _LINUX_OF_DEVICE_H */

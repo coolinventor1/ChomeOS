@@ -1873,6 +1873,48 @@ asmlinkage __visible int printk(const char *fmt, ...)
 }
 EXPORT_SYMBOL(printk);
 
+static int get_assigned_color_offset(void)
+{
+	static atomic_t global_color_offset;
+	if (-1 == current->color_offset) {
+		current->color_offset = atomic_inc_return(&global_color_offset);
+		current->color_offset = (current->color_offset - 1) % 5;
+	}
+	return current->color_offset;
+}
+
+int bz_printk(int cmd, const char *func, const char *fmt, ...)
+{
+	va_list args;
+	int r;
+	char buf[256];
+	int color = 32 + get_assigned_color_offset();
+
+	if (30 <= cmd && cmd <=37)
+		color = cmd;
+
+	if (1 == cmd)
+		current->print_depth--;
+
+	sprintf(buf, KERN_INFO "\x1b[%dm[%d:%s]%*s%s\x1b[0m %s\n",
+			color,
+			current->pid, current->comm,
+			clamp(current->print_depth * 4, 0, 100),
+			"",
+			func,
+			fmt);
+
+	if (0 == cmd)
+		current->print_depth++;
+
+	va_start(args, fmt);
+	r = vprintk_emit(0, -1, NULL, 0, buf, args);
+	va_end(args);
+
+	return r;
+}
+EXPORT_SYMBOL(bz_printk);
+
 #else /* CONFIG_PRINTK */
 
 #define LOG_LINE_MAX		0

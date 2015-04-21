@@ -15,6 +15,12 @@
 #include <asm/byteorder.h>
 #include <uapi/linux/kernel.h>
 
+int bz_printk(int cmd, const char *func, const char *fmt, ...);
+#define PK(cmd, fmt...) bz_printk(cmd, __func__, fmt)
+#define PKRR PK(0, "enter")
+#define PKXX PK(1, "exit")
+#define PKTT PK(32, "")
+
 #define USHRT_MAX	((u16)(~0U))
 #define SHRT_MAX	((s16)(USHRT_MAX>>1))
 #define SHRT_MIN	((s16)(-SHRT_MAX - 1))

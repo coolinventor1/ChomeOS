@@ -525,6 +525,7 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 {
 	ssize_t rc;
 	u32 count, ordinal;
+	u16 tag;
 	unsigned long stop;
 
 	if (bufsiz > TPM_BUFSIZE)
@@ -545,7 +546,8 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 	 * calling vendor.send, but this is hard (impossible?) to do this
 	 * atomically, and we're only using it for statistical purposes.
 	 */
-	if (chip->cpend_flag_set_cb)
+	tag = be16_to_cpu(*((__be16 *) buf));
+	if (chip->cpend_flag_set_cb && (tag == 0xc2 || tag == 0xc3))
 		tpm_set_cpend_flag(chip);
 
 	if ((rc = chip->vendor.send(chip, (u8 *) buf, count)) < 0) {
@@ -585,7 +587,7 @@ out_recv:
 		dev_err(chip->dev,
 			"tpm_transmit: tpm_recv: error %zd\n", rc);
 out:
-	if (chip->cpend_flag_set_cb)
+	if (chip->cpend_flag_set_cb && (tag == 0xc2 || tag == 0xc3))
 		tpm_clear_cpend_flag(chip);
 	mutex_unlock(&chip->tpm_mutex);
 	return rc;

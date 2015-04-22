@@ -51,6 +51,7 @@
 #define LP5523_REG_OP_MODE		0x01
 #define LP5523_REG_ENABLE_LEDS_MSB	0x04
 #define LP5523_REG_ENABLE_LEDS_LSB	0x05
+#define LP5523_REG_LED_CTRL_BASE	0x06
 #define LP5523_REG_LED_PWM_BASE		0x16
 #define LP5523_REG_LED_CURRENT_BASE	0x26
 #define LP5523_REG_CONFIG		0x36
@@ -58,6 +59,7 @@
 #define LP5523_REG_RESET		0x3D
 #define LP5523_REG_LED_TEST_CTRL	0x41
 #define LP5523_REG_LED_TEST_ADC		0x42
+#define LP5523_REG_MASTER_FADER_BASE	0x48
 #define LP5523_REG_CH1_PROG_START	0x4C
 #define LP5523_REG_CH2_PROG_START	0x4D
 #define LP5523_REG_CH3_PROG_START	0x4E
@@ -78,6 +80,8 @@
 #define LP5523_ADC_SHORTCIRC_LIM	80
 #define LP5523_EXT_CLK_USED		0x08
 #define LP5523_ENG_STATUS_MASK		0x07
+
+#define LP5523_MAPPING_FADER(n)		((n) << 6)
 
 /* Memory Page Selection */
 #define LP5523_PAGE_ENG1		0
@@ -134,6 +138,7 @@ static void lp5523_set_led_current(struct lp55xx_led *led, u8 led_current)
 static int lp5523_post_init_device(struct lp55xx_chip *chip)
 {
 	int ret;
+	int i;
 
 	ret = lp55xx_write(chip, LP5523_REG_ENABLE, LP5523_ENABLE);
 	if (ret)
@@ -148,6 +153,15 @@ static int lp5523_post_init_device(struct lp55xx_chip *chip)
 			    LP5523_PWM_PWR_SAVE);
 	if (ret)
 		return ret;
+
+	/* map all LEDs to master fader 1 */
+	for (i = 0; i < LP5523_MAX_LEDS; i++) {
+		ret = lp55xx_write(chip, LP5523_REG_LED_CTRL_BASE + i,
+				   LP5523_MAPPING_FADER(1));
+		if (ret)
+			return ret;
+	}
+	lp55xx_write(chip, LP5523_REG_MASTER_FADER_BASE + 0, 0xff);
 
 	/* turn on all leds */
 	ret = lp55xx_write(chip, LP5523_REG_ENABLE_LEDS_MSB, 0x01);
@@ -667,6 +681,44 @@ release_lock:
 	return pos;
 }
 
+static ssize_t show_master_fader(struct device *dev,
+				 struct device_attribute *attr,
+				 char *buf)
+{
+	struct lp55xx_led *led = i2c_get_clientdata(to_i2c_client(dev));
+	struct lp55xx_chip *chip = led->chip;
+	int ret;
+	u8 val;
+
+	mutex_lock(&chip->lock);
+	lp55xx_read(chip, LP5523_REG_MASTER_FADER_BASE + 0, &val);
+	mutex_unlock(&chip->lock);
+
+	ret = sprintf(buf, "%u\n", val);
+	return ret;
+}
+
+static ssize_t store_master_fader(struct device *dev,
+				  struct device_attribute *attr,
+				  const char *buf, size_t len)
+{
+	struct lp55xx_led *led = i2c_get_clientdata(to_i2c_client(dev));
+	struct lp55xx_chip *chip = led->chip;
+	unsigned long val;
+
+	if (kstrtoul(buf, 0, &val))
+		return -EINVAL;
+
+	if (val > 0xff)
+		return -EINVAL;
+
+	mutex_lock(&chip->lock);
+	lp55xx_write(chip, LP5523_REG_MASTER_FADER_BASE + 0, (u8)val);
+	mutex_unlock(&chip->lock);
+
+	return len;
+}
+
 static void lp5523_led_brightness_work(struct work_struct *work)
 {
 	struct lp55xx_led *led = container_of(work, struct lp55xx_led,
@@ -689,6 +741,7 @@ static LP55XX_DEV_ATTR_WO(engine1_load, store_engine1_load);
 static LP55XX_DEV_ATTR_WO(engine2_load, store_engine2_load);
 static LP55XX_DEV_ATTR_WO(engine3_load, store_engine3_load);
 static LP55XX_DEV_ATTR_RO(selftest, lp5523_selftest);
+static LP55XX_DEV_ATTR_RW(master_fader, show_master_fader, store_master_fader);
 
 static struct attribute *lp5523_attributes[] = {
 	&dev_attr_engine1_mode.attr,
@@ -701,6 +754,7 @@ static struct attribute *lp5523_attributes[] = {
 	&dev_attr_engine2_leds.attr,
 	&dev_attr_engine3_leds.attr,
 	&dev_attr_selftest.attr,
+	&dev_attr_master_fader.attr,
 	NULL,
 };
 

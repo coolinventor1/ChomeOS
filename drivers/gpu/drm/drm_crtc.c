@@ -173,6 +173,15 @@ static const struct drm_prop_enum_list drm_dpms_enum_list[] =
 
 DRM_ENUM_NAME_FN(drm_get_dpms_name, drm_dpms_enum_list)
 
+static const struct drm_prop_enum_list drm_cp_enum_list[] =
+{
+	{ DRM_MODE_CONTENT_PROTECTION_OFF, "Undesired" },
+	{ DRM_MODE_CONTENT_PROTECTION_DESIRED, "Desired" },
+	{ DRM_MODE_CONTENT_PROTECTION_ENABLED, "Enabled" },
+};
+
+DRM_ENUM_NAME_FN(drm_get_content_protection_name, drm_cp_enum_list)
+
 static const struct drm_prop_enum_list drm_plane_type_enum_list[] =
 {
 	{ DRM_PLANE_TYPE_OVERLAY, "Overlay" },
@@ -1709,6 +1718,13 @@ static int drm_mode_create_standard_connector_properties(struct drm_device *dev)
 	if (!prop)
 		return -ENOMEM;
 	dev->mode_config.dpms_property = prop;
+
+	prop = drm_property_create_enum(dev, 0,
+				   "Content Protection", drm_cp_enum_list,
+				   ARRAY_SIZE(drm_cp_enum_list));
+	if (!prop)
+		return -ENOMEM;
+	dev->mode_config.content_protection_property = prop;
 
 
 	prop = drm_property_create_range(dev, 0, "SRC_X", 0, UINT_MAX);

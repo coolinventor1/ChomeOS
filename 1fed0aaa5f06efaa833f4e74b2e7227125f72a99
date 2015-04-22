@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10a416b9_6bc4bae3",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-22T21:21:59Z",
+      "side": 1,
+      "message": "we need 162.8 not 162.0 for 1920x1080 non-reduced blanking. If you really need to round up that\u0027s 163",
+      "revId": "1fed0aaa5f06efaa833f4e74b2e7227125f72a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

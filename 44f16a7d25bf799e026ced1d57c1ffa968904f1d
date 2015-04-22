@@ -45,6 +45,30 @@
       "revId": "44f16a7d25bf799e026ced1d57c1ffa968904f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_85171043",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-04-22T17:05:25Z",
+      "side": 1,
+      "message": "For example, in other similar input devices that have a firmware update step like this, the interrupt line will assert to indicate state transitions, and a wait for completion could be used in place of a sleep here.",
+      "parentUuid": "10a416b9_459b6872",
+      "range": {
+        "startLine": 635,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 13
+      },
+      "revId": "44f16a7d25bf799e026ced1d57c1ffa968904f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

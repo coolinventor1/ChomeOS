@@ -10,6 +10,9 @@
  *
  * Copyright (C) 2010, Guennadi Liakhovetski <g.liakhovetski@gmx.de>
  */
+#include <linux/fs.h>
+#include <linux/kobject.h>
+#include <linux/uaccess.h>
 #include <linux/module.h>
 #include <linux/irq.h>
 #include <linux/delay.h>
@@ -29,6 +32,10 @@
 #include "dw_hdmi.h"
 
 #define HDMI_EDID_LEN		512
+#define HDMI_HDCP_KEY_LEN	308
+#define HDMI_HDCP_KSV_LEN	8
+#define HDMI_HDCP_SHA_LEN	20
+#define HDMI_HDCP_DPK_LEN	280
 
 #define RGB			0
 #define YCBCR444		1
@@ -110,6 +117,12 @@ struct hdmi_vmode {
 	unsigned int mpixelrepetitionoutput;
 };
 
+struct hdcp_keys {
+	u8 ksv[HDMI_HDCP_KSV_LEN];
+	u8 device_key[HDMI_HDCP_DPK_LEN];
+	u8 sha1[HDMI_HDCP_SHA_LEN];
+};
+
 struct hdmi_data_info {
 	unsigned int enc_in_format;
 	unsigned int enc_out_format;
@@ -158,9 +171,42 @@ struct dw_hdmi {
 
 	int ratio;
 
+	struct class *class;
+	bool hdcp_key_ready;
+	struct hdcp_keys hdcp_key;
+
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
 	u8 (*read)(struct dw_hdmi *hdmi, int offset);
 };
+
+static ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, ssize_t count)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mode_config = &connector->dev->mode_config;
+	struct drm_property *cp_prop = mode_config->content_protection_property;
+	u8 * const hdcp_key = (u8 * const)&hdmi->hdcp_key;
+	unsigned int val;
+	int i, j;
+
+	if (count < sizeof(struct hdcp_keys)*3)
+		return -EFAULT;
+
+	for (i = 1, j = 0; i <= (sizeof(struct hdcp_keys)*3); i += 3) {
+		sscanf(&buf[i], "%2x,", &val);
+		hdcp_key[j++] = (u8)val;
+	}
+
+	if (hdmi->hdmi_data.hdcp_enable)
+		drm_object_property_set_value(&connector->base,
+					&connector->propvals, cp_prop,
+					DRM_MODE_CONTENT_PROTECTION_ENABLED,
+					NULL);
+
+	return count;
+}
+static DEVICE_ATTR(hdcp_key, S_IRUGO|S_IWUSR, NULL, hdcp_key_store);
 
 static void dw_hdmi_writel(struct dw_hdmi *hdmi, u8 val, int offset)
 {
@@ -204,6 +250,110 @@ static void hdmi_mask_writeb(struct dw_hdmi *hdmi, u8 data, unsigned int reg,
 			     u8 shift, u8 mask)
 {
 	hdmi_modb(hdmi, data << shift, mask, reg);
+}
+
+static void hdmi_hdcp_write_key(struct dw_hdmi *hdmi)
+{
+	struct hdcp_keys *key = &hdmi->hdcp_key;
+	int i;
+
+	/* Disable decryption logic */
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_RMCTL);
+	while ((hdmi_readb(hdmi, HDMI_HDCPREG_RMSTS) & DPK_WR_OK_STS) == 0)
+		;
+
+	/* write unencryped Aksv */
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_DPK6);
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_DPK5);
+	hdmi_writeb(hdmi, key->ksv[4], HDMI_HDCPREG_DPK4);
+	hdmi_writeb(hdmi, key->ksv[3], HDMI_HDCPREG_DPK3);
+	hdmi_writeb(hdmi, key->ksv[2], HDMI_HDCPREG_DPK2);
+	hdmi_writeb(hdmi, key->ksv[1], HDMI_HDCPREG_DPK1);
+	hdmi_writeb(hdmi, key->ksv[0], HDMI_HDCPREG_DPK0);
+	while ((hdmi_readb(hdmi, HDMI_HDCPREG_RMSTS) & DPK_WR_OK_STS) == 0)
+		;
+
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_RMCTL);
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_SEED0);
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_SEED1);
+
+	/* write private key */
+	for (i = 0; i < HDMI_HDCP_DPK_LEN; i += 7) {
+		hdmi_writeb(hdmi, key->device_key[i+6], HDMI_HDCPREG_DPK6);
+		hdmi_writeb(hdmi, key->device_key[i+5], HDMI_HDCPREG_DPK5);
+		hdmi_writeb(hdmi, key->device_key[i+4], HDMI_HDCPREG_DPK4);
+		hdmi_writeb(hdmi, key->device_key[i+3], HDMI_HDCPREG_DPK3);
+		hdmi_writeb(hdmi, key->device_key[i+2], HDMI_HDCPREG_DPK2);
+		hdmi_writeb(hdmi, key->device_key[i+1], HDMI_HDCPREG_DPK1);
+		hdmi_writeb(hdmi, key->device_key[i], HDMI_HDCPREG_DPK0);
+		while ((hdmi_readb(hdmi, HDMI_HDCPREG_RMSTS)
+		       & DPK_WR_OK_STS) == 0)
+			;
+	}
+}
+
+static void hdmi_hdcp_start(struct dw_hdmi *hdmi)
+{
+	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
+
+	/* Set up HDMI_FC_INVIDCONF */
+	if (vmode->mvsyncpolarity)
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_VSYNCPOL_ACTIVE_HIGH,
+			  HDMI_A_VIDPOLCFG_VSYNCPOL_MASK, HDMI_A_VIDPOLCFG);
+	else
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_VSYNCPOL_ACTIVE_LOW,
+			  HDMI_A_VIDPOLCFG_VSYNCPOL_MASK, HDMI_A_VIDPOLCFG);
+
+	if (vmode->mhsyncpolarity)
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_HIGH,
+			  HDMI_A_VIDPOLCFG_HSYNCPOL_MASK, HDMI_A_VIDPOLCFG);
+	else
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_LOW,
+			  HDMI_A_VIDPOLCFG_HSYNCPOL_MASK, HDMI_A_VIDPOLCFG);
+
+	if (vmode->mdataenablepolarity)
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_HIGH,
+			  HDMI_A_VIDPOLCFG_DATAENPOL_MASK, HDMI_A_VIDPOLCFG);
+	else
+		hdmi_modb(hdmi, HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_HIGH,
+			  HDMI_A_VIDPOLCFG_DATAENPOL_MASK, HDMI_A_VIDPOLCFG);
+
+	if (vmode->mdvi)
+		hdmi_modb(hdmi, HDMI_A_HDCPCFG0_HDMIDVI_DVI,
+			  HDMI_A_HDCPCFG0_HDMIDVI_MASK, HDMI_A_HDCPCFG0);
+	else
+		hdmi_modb(hdmi, HDMI_A_HDCPCFG0_HDMIDVI_HDMI,
+			  HDMI_A_HDCPCFG0_HDMIDVI_MASK, HDMI_A_HDCPCFG0);
+
+	hdmi_writeb(hdmi, 0x40, HDMI_A_OESSWCFG);
+
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_BYPENCRYPTION_DISABLE |
+		  HDMI_A_HDCPCFG0_EN11FEATURE_DISABLE |
+		  HDMI_A_HDCPCFG0_SYNCRICHECK_ENABLE,
+		  HDMI_A_HDCPCFG0_BYPENCRYPTION_MASK |
+		  HDMI_A_HDCPCFG0_EN11FEATURE_MASK |
+		  HDMI_A_HDCPCFG0_SYNCRICHECK_MASK, HDMI_A_HDCPCFG0);
+
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_ENABLE |
+		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_ENABLE,
+		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK |
+		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_MASK, HDMI_A_HDCPCFG1);
+
+	hdmi_modb(hdmi, HDMI_FC_INVIDCONF_HDCP_KEEPOUT_ACTIVE,
+		  HDMI_FC_INVIDCONF_HDCP_KEEPOUT_MASK, HDMI_FC_INVIDCONF);
+
+	hdmi_hdcp_write_key(hdmi);
+
+	/* Reset HDCP Engine */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_SWRESET_ASSERT,
+		  HDMI_A_HDCPCFG1_SWRESET_MASK, HDMI_A_HDCPCFG1);
+
+	hdmi_writeb(hdmi, 0x00, HDMI_A_APIINTMSK);
+
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_ENABLE,
+		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+
+	hdmi_modb(hdmi, 0x00, HDMI_MC_CLKDIS_HDCPCLK_DISABLE, HDMI_MC_CLKDIS);
 }
 
 static void hdmi_set_schnl(struct dw_hdmi *hdmi)
@@ -1394,6 +1544,10 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 
 static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 {
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mode_config = &connector->dev->mode_config;
+	struct drm_property *cp_prop = mode_config->content_protection_property;
+	uint64_t prop_value;
 	int ret;
 
 	hdmi_set_avmute(hdmi);
@@ -1436,7 +1590,6 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 
 	hdmi->hdmi_data.enc_color_depth = 8;
 	hdmi->hdmi_data.pix_repet_factor = 0;
-	hdmi->hdmi_data.hdcp_enable = 0;
 	hdmi->hdmi_data.video_mode.mdataenablepolarity = true;
 
 	/* HDMI Initialization Step B.1 */
@@ -1480,6 +1633,12 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 	dw_hdmi_clear_overflow(hdmi);
 	if (hdmi->cable_plugin && !hdmi->hdmi_data.video_mode.mdvi)
 		hdmi_enable_overflow_interrupts(hdmi);
+
+	drm_object_property_get_value(&connector->base, cp_prop, &prop_value);
+	if (prop_value == DRM_MODE_CONTENT_PROTECTION_ENABLED) {
+		dev_dbg(hdmi->dev, "hdcp start config\n");
+		hdmi_hdcp_start(hdmi);
+	}
 
 	hdmi_clear_avmute(hdmi);
 
@@ -1772,11 +1931,15 @@ struct drm_bridge_funcs dw_hdmi_bridge_funcs = {
 static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 {
 	struct dw_hdmi *hdmi = dev_id;
-	u8 intr_stat;
+	u8 intr_stat, hdcp_stat;
 
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat)
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
+
+	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
+	if (hdcp_stat)
+		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
 
 	return intr_stat ? IRQ_WAKE_THREAD : IRQ_NONE;
 }
@@ -1848,6 +2011,11 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 
 	drm_mode_connector_attach_encoder(&hdmi->connector, encoder);
 
+	drm_object_attach_property(&hdmi->connector.base,
+				   drm->mode_config.content_protection_property,
+				   DRM_MODE_CONTENT_PROTECTION_OFF);
+
+
 	return 0;
 }
 
@@ -1863,6 +2031,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	struct device_node *np = dev->of_node;
 	struct device_node *ddc_node;
 	struct dw_hdmi *hdmi;
+	const char *hdcp_status;
 	int ret;
 	u32 val = 1;
 
@@ -1877,6 +2046,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	hdmi->ratio = 100;
 	hdmi->encoder = encoder;
 	hdmi->audio_enable = false;
+	hdmi->hdmi_data.hdcp_enable = 0;
 	mutex_init(&hdmi->audio_mutex);
 
 	of_property_read_u32(np, "reg-io-width", &val);
@@ -1911,6 +2081,12 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	if (of_find_property(np, "hpd-ignore", NULL)) {
 		dev_info(hdmi->dev, "Ignoring HPD\n");
 		hdmi->hpd_ignore = true;
+	}
+
+	ret = of_property_read_string(np, "hdcp_status", &hdcp_status);
+	if (ret) {
+		dev_dbg(hdmi->dev, "enable the HDCP transfer\n");
+		hdmi->hdmi_data.hdcp_enable = 1;
 	}
 
 	ret = devm_request_threaded_irq(dev, irq, dw_hdmi_hardirq,
@@ -2020,6 +2196,15 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	pdevinfo.dma_mask = DMA_BIT_MASK(32);
 	hdmi->audio_pdev = platform_device_register_full(&pdevinfo);
 
+	hdmi->class = class_create(THIS_MODULE, "dw-hdmi");
+	if (IS_ERR(hdmi->class)) {
+		dev_err(dev, "failed to creat device class");
+		goto err_iahb;
+	}
+
+	device_create(hdmi->class, dev, (dev_t)(-1), NULL, "hdmi");
+	device_create_file(dev, &dev_attr_hdcp_key);
+
 	return 0;
 
 err_iahb:
@@ -2034,6 +2219,9 @@ EXPORT_SYMBOL_GPL(dw_hdmi_bind);
 void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+
+	if (!IS_ERR(hdmi->class))
+		class_destroy(hdmi->class);
 
 	if (!IS_ERR(hdmi->ddc_pdev))
 		platform_device_unregister(hdmi->ddc_pdev);

@@ -492,6 +492,19 @@
 #define HDMI_A_PRESETUP                         0x501A
 #define HDMI_A_SRM_BASE                         0x5020
 
+/* HDCP Registers */
+#define HDMI_HDCPREG_RMCTL                      0x780e
+#define HDMI_HDCPREG_RMSTS                      0x780f
+#define HDMI_HDCPREG_SEED0                      0x7810
+#define HDMI_HDCPREG_SEED1                      0x7811
+#define HDMI_HDCPREG_DPK0                       0x7812
+#define HDMI_HDCPREG_DPK1                       0x7813
+#define HDMI_HDCPREG_DPK2                       0x7814
+#define HDMI_HDCPREG_DPK3                       0x7815
+#define HDMI_HDCPREG_DPK4                       0x7816
+#define HDMI_HDCPREG_DPK5                       0x7817
+#define HDMI_HDCPREG_DPK6                       0x7818
+
 /* CEC Engine Registers */
 #define HDMI_CEC_CTRL                           0x7D00
 #define HDMI_CEC_STAT                           0x7D01
@@ -1089,6 +1102,21 @@ enum {
 	HDMI_A_VIDPOLCFG_HSYNCPOL_MASK = 0x2,
 	HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_HIGH = 0x2,
 	HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_LOW = 0x0,
+
+/* HDCPREG_RMSTS field values */
+	DPK_WR_OK_STS = 0x40,
+
+};
+
+#define HDMI_HDCP_KEY_LEN                       308
+#define HDMI_HDCP_KSV_LEN                       8
+#define HDMI_HDCP_SHA_LEN                       20
+#define HDMI_HDCP_DPK_LEN                       280
+
+struct hdcp_keys {
+	u8 ksv[8];
+	u8 device_key[HDMI_HDCP_DPK_LEN];
+	u8 sha1[HDMI_HDCP_SHA_LEN];
 };
 
 struct hdmi_id {
@@ -1128,6 +1156,7 @@ struct hdmi_data_info {
 	unsigned int colorimetry;
 	unsigned int pix_repet_factor;
 	unsigned int hdcp_enable;
+	unsigned int hdcp_key_ready;
 	struct hdmi_vmode video_mode;
 };
 
@@ -1166,6 +1195,9 @@ struct dw_hdmi {
 	/* this mutex is used for audio clock control */
 	struct mutex audio_mutex;
 	bool audio_enable;
+
+	struct class *class;
+	struct hdcp_keys hdcp_key;
 
 	int ratio;
 

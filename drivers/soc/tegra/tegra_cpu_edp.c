@@ -28,6 +28,8 @@
 #include <linux/of_platform.h>
 #include <linux/suspend.h>
 #include <linux/debugfs.h>
+#include <linux/pm_qos.h>
+#include <trace/events/sysedp.h>
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/tegra-dvfs.h>
 #include <soc/tegra/tegra-edp.h>
@@ -48,6 +50,8 @@ struct cpu_edp {
 	int temperature;
 	cpumask_t edp_cpumask;
 	unsigned long freq_limit;
+	unsigned long sysedp_freq_limit;
+	unsigned long sysedp_cpupwr;
 	struct thermal_zone_device *tz;
 	unsigned long edp_thermal_index;
 	struct mutex edp_lock;
@@ -57,7 +61,20 @@ struct cpu_edp {
 static struct cpu_edp s_cpu = {
 	/* assume we're running hot */
 	.temperature = 75,
+
+	/* default cpu power (mW) */
+	.sysedp_cpupwr = 2000,
 };
+
+static unsigned int tegra_get_sysedp_max_freq(int cpupwr, int online_cpus)
+{
+	if (WARN_ONCE(!s_cpu.ppm, "Init call ordering issue?\n"))
+		return 0;
+
+	return tegra_ppm_get_maxf(s_cpu.ppm, cpupwr,
+				  TEGRA_PPM_UNITS_MILLIWATTS,
+				  s_cpu.temperature, online_cpus);
+}
 
 static unsigned int tegra_get_edp_max_freq(int online_cpus)
 {
@@ -73,12 +90,26 @@ static unsigned int tegra_get_edp_max_freq(int online_cpus)
 static void tegra_edp_update_limit(struct device *dev)
 {
 	struct cpu_edp *ctx = dev_get_drvdata(dev);
-	unsigned int limit;
+	unsigned int limit, cpus;
 
 	BUG_ON(!mutex_is_locked(&ctx->edp_lock));
 
-	limit = tegra_get_edp_max_freq(cpumask_weight(&ctx->edp_cpumask));
+	cpus = cpumask_weight(&ctx->edp_cpumask);
+
+	limit = tegra_get_edp_max_freq(cpus);
 	ctx->freq_limit = limit;
+
+	limit = tegra_get_sysedp_max_freq(ctx->sysedp_cpupwr, cpus);
+	if (ctx->sysedp_freq_limit != limit) {
+		if (IS_ENABLED(CONFIG_DEBUG_KERNEL))
+			dev_dbg(dev, "sysedp: ncpus %u, cpu %lu mW %u kHz\n",
+				cpus, ctx->sysedp_cpupwr, limit);
+
+		trace_sysedp_max_cpu_pwr(ctx->sysedp_cpupwr,
+					limit);
+	}
+
+	ctx->sysedp_freq_limit = limit;
 }
 
 /*
@@ -204,13 +235,42 @@ static unsigned int tegra_edp_governor_speed(struct device *dev,
 					unsigned int requested_speed)
 {
 	struct cpu_edp *ctx = dev_get_drvdata(dev);
+	unsigned int speed;
 
-	if ((!ctx->freq_limit) ||
-	    (requested_speed <= ctx->freq_limit))
+	if ((!ctx->freq_limit) || (!ctx->sysedp_freq_limit))
+		speed = max(ctx->freq_limit, ctx->sysedp_freq_limit);
+	else
+		speed = min(ctx->freq_limit, ctx->sysedp_freq_limit);
+
+	if ((!speed) ||
+	    (requested_speed <= speed))
 		return requested_speed;
 	else
-		return ctx->freq_limit;
+		return speed;
 }
+
+static int max_cpu_power_notify(struct notifier_block *b,
+				unsigned long cpupwr, void *v)
+{
+	struct platform_device *pdev = s_cpu.pdev;
+	struct device *dev = &pdev->dev;
+
+	dev_dbg(dev, "PM QoS Max CPU Power Notify: %lu\n", cpupwr);
+
+	mutex_lock(&s_cpu.edp_lock);
+	/* store the new cpu power*/
+	s_cpu.sysedp_cpupwr = cpupwr;
+
+	tegra_edp_update_limit(dev);
+	cpufreq_update_policy(0);
+	mutex_unlock(&s_cpu.edp_lock);
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block max_cpu_pwr_notifier = {
+	.notifier_call = max_cpu_power_notify,
+};
 
 /**
  * tegra_cpu_edp_notify - Notifier callback for cpu hotplug.
@@ -284,13 +344,15 @@ static int edp_cpufreq_policy_notifier(struct notifier_block *nb,
 				       unsigned long event, void *data)
 {
 	struct cpufreq_policy *policy = data;
+	unsigned int limit;
 
 	if (event != CPUFREQ_ADJUST)
 		return 0;
 
 	/* Limit max freq to be within edp limit. */
-	if (policy->max != s_cpu.freq_limit)
-		cpufreq_verify_within_limits(policy, 0, s_cpu.freq_limit);
+	limit = min(s_cpu.freq_limit, s_cpu.sysedp_freq_limit);
+	if (policy->max != limit)
+		cpufreq_verify_within_limits(policy, 0, limit);
 
 	return 0;
 }
@@ -351,6 +413,8 @@ static int tegra_cpu_edp_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Create power model failed\n");
 		return PTR_ERR(ctx->ppm);
 	}
+
+	pm_qos_add_notifier(PM_QOS_MAX_CPU_POWER, &max_cpu_pwr_notifier);
 
 	cpufreq_register_notifier(&edp_cpufreq_notifier_block,
 				  CPUFREQ_POLICY_NOTIFIER);

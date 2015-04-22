@@ -81,7 +81,6 @@ struct gic_chip_data {
 #ifdef CONFIG_GIC_NON_BANKED
 	void __iomem *(*get_base)(union gic_base *);
 #endif
-	struct irq_chip *arch_extn;
 	bool is_percpu;
 #ifdef CONFIG_FIQ
 	bool fiq_enable;
@@ -97,22 +96,6 @@ static DEFINE_RAW_SPINLOCK(irq_controller_lock);
  */
 #define NR_GIC_CPU_IF 8
 static u8 gic_cpu_map[NR_GIC_CPU_IF] __read_mostly;
-
-/*
- * Supported arch specific GIC irq extension.
- * Default make them NULL.
- */
-struct irq_chip gic_arch_extn = {
-	.irq_eoi		= NULL,
-	.irq_mask		= NULL,
-	.irq_unmask		= NULL,
-	.irq_retrigger		= NULL,
-	.irq_set_type		= NULL,
-	.irq_set_wake		= NULL,
-#ifdef CONFIG_SMP
-	.irq_set_affinity	= NULL,
-#endif
-};
 
 #ifndef MAX_GIC_NR
 #define MAX_GIC_NR	1
@@ -379,28 +362,21 @@ static void gic_mask_irq(struct irq_data *d)
 	u8 val8;
 	u8 curr_cpu = gic_get_cpumask(gic);
 	u32 irq_target = GIC_DIST_TARGET + gic_irq(d);
-	unsigned long flags;
 
 #ifdef CONFIG_TEGRA_APE_AGIC
 	if (!gic->is_percpu && tegra_agic_suspended)
 		return;
 #endif
 
-	raw_spin_lock_irqsave(&irq_controller_lock, flags);
 	/*
 	 * if it is not per-cpu then we should make sure the irq has
 	 * been routed to CPU.
 	 */
 	val8 = readb_relaxed(gic_dist_base(d) + irq_target);
 	if (!gic->is_percpu && !(val8 & curr_cpu))
-		goto end;
+		return;
 
 	gic_poke_irq(d, GIC_DIST_ENABLE_CLEAR);
-
-	if (gic->arch_extn && gic->arch_extn->irq_mask)
-		gic->arch_extn->irq_mask(d);
-end:
-	raw_spin_unlock_irqrestore(&irq_controller_lock, flags);
 }
 
 static void gic_unmask_irq(struct irq_data *d)
@@ -409,27 +385,21 @@ static void gic_unmask_irq(struct irq_data *d)
 	u8 val8;
 	u8 curr_cpu = gic_get_cpumask(gic);
 	u32 irq_target = GIC_DIST_TARGET + gic_irq(d);
-	unsigned long flags;
 
 #ifdef CONFIG_TEGRA_APE_AGIC
 	if (!gic->is_percpu && tegra_agic_suspended)
 		return;
 #endif
 
-	raw_spin_lock_irqsave(&irq_controller_lock, flags);
 	/*
 	 * if it is not per-cpu then we should make sure the irq has
 	 * been routed to CPU.
 	 */
 	val8 = readb_relaxed(gic_dist_base(d) + irq_target);
 	if (!gic->is_percpu && !(val8 & curr_cpu))
-		goto end;
+		return;
 
-	if (gic->arch_extn && gic->arch_extn->irq_unmask)
-		gic->arch_extn->irq_unmask(d);
 	gic_poke_irq(d, GIC_DIST_ENABLE_SET);
-end:
-	raw_spin_unlock_irqrestore(&irq_controller_lock, flags);
 }
 
 static inline void gic_irq_enable(struct irq_data *d)
@@ -457,16 +427,6 @@ static inline void gic_irq_disable(struct irq_data *d)
 
 static void gic_eoi_irq(struct irq_data *d)
 {
-	struct gic_chip_data *gic = irq_data_get_irq_chip_data(d);
-
-	if (gic->arch_extn && gic->arch_extn->irq_eoi) {
-		local_fiq_disable();
-		raw_spin_lock(&irq_controller_lock);
-		gic->arch_extn->irq_eoi(d);
-		raw_spin_unlock(&irq_controller_lock);
-		local_fiq_enable();
-	}
-
 	writel_relaxed(gic_irq(d), gic_cpu_base(d) + GIC_CPU_EOI);
 }
 
@@ -523,9 +483,6 @@ static int gic_set_type(struct irq_data *d, unsigned int type)
 {
 	void __iomem *base = gic_dist_base(d);
 	unsigned int gicirq = gic_irq(d);
-	struct gic_chip_data *gic = irq_data_get_irq_chip_data(d);
-	unsigned long flags;
-	int ret;
 
 	/* Interrupt configuration for SGIs can't be changed */
 	if (gicirq < 16)
@@ -536,28 +493,7 @@ static int gic_set_type(struct irq_data *d, unsigned int type)
 			    type != IRQ_TYPE_EDGE_RISING)
 		return -EINVAL;
 
-	raw_spin_lock_irqsave(&irq_controller_lock, flags);
-
-	if (gic->arch_extn && gic->arch_extn->irq_set_type)
-		gic->arch_extn->irq_set_type(d, type);
-
-
-	ret = gic_configure_irq(gicirq, type, base, NULL);
-
-	raw_spin_unlock_irqrestore(&irq_controller_lock, flags);
-
-	return ret;
-}
-
-static int gic_retrigger(struct irq_data *d)
-{
-	struct gic_chip_data *gic = irq_data_get_irq_chip_data(d);
-
-	if (gic->arch_extn && gic->arch_extn->irq_retrigger)
-		return gic->arch_extn->irq_retrigger(d);
-
-	/* the genirq layer expects 0 if we can't retrigger in hardware */
-	return 0;
+	return gic_configure_irq(gicirq, type, base, NULL);
 }
 
 #ifdef CONFIG_SMP
@@ -589,30 +525,11 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
 	val |= bit;
 	writel_relaxed(val, reg);
 
-	if (gic->arch_extn && gic->arch_extn->irq_set_affinity)
-		gic->arch_extn->irq_set_affinity(d, cpumask_of(cpu), force);
-
 	raw_spin_unlock_irqrestore(&irq_controller_lock, flags);
 
 end:
 	return IRQ_SET_MASK_OK;
 }
-#endif
-
-#ifdef CONFIG_PM
-static int gic_set_wake(struct irq_data *d, unsigned int on)
-{
-	int ret = -ENXIO;
-	struct gic_chip_data *gic = irq_data_get_irq_chip_data(d);
-
-	if (gic->arch_extn && gic->arch_extn->irq_set_wake)
-		ret = gic->arch_extn->irq_set_wake(d, on);
-
-	return ret;
-}
-
-#else
-#define gic_set_wake	NULL
 #endif
 
 static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
@@ -673,11 +590,9 @@ static struct irq_chip gic_chip = {
 	.irq_unmask		= gic_unmask_irq,
 	.irq_eoi		= gic_eoi_irq,
 	.irq_set_type		= gic_set_type,
-	.irq_retrigger		= gic_retrigger,
 #ifdef CONFIG_SMP
 	.irq_set_affinity	= gic_set_affinity,
 #endif
-	.irq_set_wake		= gic_set_wake,
 	.irq_get_irqchip_state	= gic_irq_get_irqchip_state,
 	.irq_set_irqchip_state	= gic_irq_set_irqchip_state,
 };
@@ -1400,9 +1315,6 @@ void __init gic_init_bases(unsigned int gic_nr, int irq_start,
 	if (!of_find_compatible_node(node, NULL, TEGRA_AGIC_COMPAT))
 		tegra_agic = gic;
 #endif
-	gic->arch_extn =
-		of_property_read_bool(node, "no-gic-extension") ?
-						NULL : &gic_arch_extn;
 	gic->is_percpu =
 		!of_property_read_bool(node, "not-per-cpu");
 #ifdef CONFIG_GIC_NON_BANKED
@@ -1500,9 +1412,6 @@ void __init gic_init_bases(unsigned int gic_nr, int irq_start,
 #endif
 		set_handle_irq(gic_handle_irq);
 	}
-
-	if (gic->arch_extn)
-		gic_chip.flags |= gic->arch_extn->flags;
 
 #ifdef CONFIG_TEGRA_APE_AGIC
 	/*

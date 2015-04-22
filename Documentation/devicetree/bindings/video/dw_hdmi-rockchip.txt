@@ -17,6 +17,7 @@ Required properties:
 Optional properties
 - ddc-i2c-bus: phandle of an I2C controller used for DDC EDID probing
 - clocks, clock-names: phandle to the HDMI CEC clock, name should be "cec"
+- hdcp_status: enable or disable the HDCP function
 
 Example:
 hdmi: hdmi@ff980000 {
@@ -28,6 +29,7 @@ hdmi: hdmi@ff980000 {
 	interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
 	clocks = <&cru  PCLK_HDMI_CTRL>, <&cru SCLK_HDMI_HDCP>;
 	clock-names = "iahb", "isfr";
+	hdcp_status = "okay";
 	status = "disabled";
 	ports {
 		hdmi_in: port {

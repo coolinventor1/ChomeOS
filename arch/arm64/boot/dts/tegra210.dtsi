@@ -522,6 +522,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x0>;
 			enable-method = "psci";
+			next-level-cache = <&L2>;
 		};
 
 		cpu@1 {
@@ -529,6 +530,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x1>;
 			enable-method = "psci";
+			next-level-cache = <&L2>;
 		};
 
 		cpu@2 {
@@ -536,6 +538,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x2>;
 			enable-method = "psci";
+			next-level-cache = <&L2>;
 		};
 
 		cpu@3 {
@@ -543,6 +546,11 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x3>;
 			enable-method = "psci";
+			next-level-cache = <&L2>;
+		};
+
+		L2: l2-cache {
+			compatible = "cache";
 		};
 	};
 

@@ -16,6 +16,24 @@
       "revId": "1fed0aaa5f06efaa833f4e74b2e7227125f72a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "107df6ec_ee48bbbb",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-04-23T01:07:21Z",
+      "side": 1,
+      "message": "Hi stephane, 162MHz is add for 1600x1200@60Hz (DMT spec) support, besides I can not found the resolution description of 1920x1080(162.8MHz non-reduced blanking) in drm_edid.c,",
+      "parentUuid": "10a416b9_6bc4bae3",
+      "revId": "1fed0aaa5f06efaa833f4e74b2e7227125f72a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

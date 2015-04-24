@@ -21,6 +21,7 @@
 #include <linux/err.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <soc/tegra/fuse.h>
 
@@ -28,15 +29,22 @@
 #include "clk-dfll.h"
 #include "cvb.h"
 
+struct dfll_fcpu_data {
+	const unsigned long *cpu_max_freq_table;
+	unsigned int cpu_max_freq_table_size;
+	const struct cvb_table *cpu_cvb_tables;
+	unsigned int cpu_cvb_tables_size;
+};
+
 /* Maximum CPU frequency, indexed by CPU speedo id */
-static const unsigned long cpu_max_freq_table[] = {
+static unsigned long tegra124_cpu_max_freq_table[] = {
 	[0] = 2014500000UL,
 	[1] = 2320500000UL,
 	[2] = 2116500000UL,
 	[3] = 2524500000UL,
 };
 
-static const struct cvb_table tegra124_cpu_cvb_tables[] = {
+static struct cvb_table tegra124_cpu_cvb_tables[] = {
 	{
 		.speedo_id = -1,
 		.process_id = -1,
@@ -84,42 +92,40 @@ static const struct cvb_table tegra124_cpu_cvb_tables[] = {
 
 static struct tegra_dfll_soc_data soc;
 
-static int tegra124_dfll_fcpu_probe(struct platform_device *pdev)
-{
-	return tegra_dfll_register(pdev, &soc);
-}
+static const struct dfll_fcpu_data tegra124_dfll_fcpu_data = {
+	.cpu_max_freq_table = tegra124_cpu_max_freq_table,
+	.cpu_max_freq_table_size = ARRAY_SIZE(tegra124_cpu_max_freq_table),
+	.cpu_cvb_tables = tegra124_cpu_cvb_tables,
+	.cpu_cvb_tables_size = ARRAY_SIZE(tegra124_cpu_cvb_tables)
+};
 
 static const struct of_device_id tegra124_dfll_fcpu_of_match[] = {
-	{ .compatible = "nvidia,tegra124-dfll", },
+	{
+		.compatible = "nvidia,tegra124-dfll",
+		.data = &tegra124_dfll_fcpu_data
+	},
 	{ },
 };
 MODULE_DEVICE_TABLE(of, tegra124_dfll_fcpu_of_match);
 
-static const struct dev_pm_ops tegra124_dfll_pm_ops = {
-	SET_RUNTIME_PM_OPS(tegra_dfll_runtime_suspend,
-			   tegra_dfll_runtime_resume, NULL)
-};
-
-static struct platform_driver tegra124_dfll_fcpu_driver = {
-	.probe		= tegra124_dfll_fcpu_probe,
-	.remove		= tegra_dfll_unregister,
-	.driver		= {
-		.name		= "tegra124-dfll",
-		.of_match_table = tegra124_dfll_fcpu_of_match,
-		.pm		= &tegra124_dfll_pm_ops,
-	},
-};
-
-static int __init tegra124_dfll_fcpu_init(void)
+static int tegra124_dfll_fcpu_probe(struct platform_device *pdev)
 {
 	int process_id, speedo_id, speedo_value;
 	const struct cvb_table *cvb;
+	const struct of_device_id *of_id;
+	const struct dfll_fcpu_data *fcpu_data;
+
+	of_id = of_match_device(tegra124_dfll_fcpu_of_match, &pdev->dev);
+	if (!of_id || !of_id->data)
+		return -ENODEV;
+
+	fcpu_data = (struct dfll_fcpu_data *) of_id->data;
 
 	process_id = tegra_sku_info.cpu_process_id;
 	speedo_id = tegra_sku_info.cpu_speedo_id;
 	speedo_value = tegra_sku_info.cpu_speedo_value;
 
-	if (speedo_id >= ARRAY_SIZE(cpu_max_freq_table)) {
+	if (speedo_id >= fcpu_data->cpu_max_freq_table_size) {
 		pr_err("unknown max CPU freq for speedo_id=%d\n", speedo_id);
 		return -ENODEV;
 	}
@@ -130,10 +136,10 @@ static int __init tegra124_dfll_fcpu_init(void)
 		return -ENODEV;
 	}
 
-	cvb = tegra_cvb_build_opp_table(tegra124_cpu_cvb_tables,
-					ARRAY_SIZE(tegra124_cpu_cvb_tables),
+	cvb = tegra_cvb_build_opp_table(fcpu_data->cpu_cvb_tables,
+					fcpu_data->cpu_cvb_tables_size,
 					process_id, speedo_id, speedo_value,
-					cpu_max_freq_table[speedo_id],
+					fcpu_data->cpu_max_freq_table[speedo_id],
 					soc.opp_dev);
 	if (IS_ERR(cvb)) {
 		pr_err("couldn't build OPP table: %ld\n", PTR_ERR(cvb));
@@ -146,6 +152,27 @@ static int __init tegra124_dfll_fcpu_init(void)
 	soc.tune0_high = cvb->cpu_dfll_data.tune0_high;
 	soc.tune1 = cvb->cpu_dfll_data.tune1;
 
+	return tegra_dfll_register(pdev, &soc);
+}
+
+static const struct dev_pm_ops tegra124_dfll_pm_ops = {
+	SET_RUNTIME_PM_OPS(tegra_dfll_runtime_suspend,
+			   tegra_dfll_runtime_resume, NULL)
+};
+
+static struct platform_driver tegra124_dfll_fcpu_driver = {
+	.probe		= tegra124_dfll_fcpu_probe,
+	.remove		= tegra_dfll_unregister,
+	.driver		= {
+		.name		= "tegra124-dfll",
+		.owner		= THIS_MODULE,
+		.of_match_table = tegra124_dfll_fcpu_of_match,
+		.pm		= &tegra124_dfll_pm_ops,
+	},
+};
+
+static int __init tegra124_dfll_fcpu_init(void)
+{
 	return platform_driver_register(&tegra124_dfll_fcpu_driver);
 }
 module_init(tegra124_dfll_fcpu_init);

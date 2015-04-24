@@ -1,0 +1,1361 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d43e30_204ee34d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_gre_redir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Standardized on \u0027int\u0027 already, stick to it.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_40879fe1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_gre_redir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Could roll over, use 64 bits",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_828c518e",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_gre_redir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Stick to \u0027int\u0027 for if_nums.",
+      "range": {
+        "startLine": 173,
+        "startChar": 58,
+        "endLine": 173,
+        "endChar": 66
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_b3f9b2fd",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_gre_redir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Stick to \u0027int\u0027 for if_nums",
+      "range": {
+        "startLine": 185,
+        "startChar": 40,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_800c97f0",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Stick to \u0027int\u0027.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_98ff60e2",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use 64 bit counters since flows can be long lived.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_91550b23",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits.",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_d8864861",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipsecmgr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits each",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_f3f32de8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv4.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Why is this an array of 3 uint16\u0027s when every other place in the network stack uses an arrange of 6 uint8\u0027s for the same thing?",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 35
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_f9d959f6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv4.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 265,
+        "endChar": 30
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_b3152576",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv4.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 51
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_d9801596",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv6.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Be consistent with array of 6 uint8_t\u0027s.",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 257,
+        "endChar": 23
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_198b7db8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv6.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 30
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_595425aa",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_ipv6.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits",
+      "range": {
+        "startLine": 310,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_4c8118fc",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_n2h.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Will this be \u003e 2^32?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_d310e9d4",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_n2h.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 55
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_932d8116",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_pppoe.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use typical uint8_t mac[6].  Same for other similar items below.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_5333196f",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_pppoe.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int, like everywhere else.",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_d3e2a950",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/exports/nss_pppoe.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int like everywhere else.",
+      "range": {
+        "startLine": 130,
+        "startChar": 58,
+        "endLine": 130,
+        "endChar": 72
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_94fbb48c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int like everywhere else.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_8c0170c1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Proper phrase is nss_capwap_hold( )",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_8e371a11",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 11
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_ee2506d9",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int32_t.",
+      "range": {
+        "startLine": 235,
+        "startChar": 72,
+        "endLine": 235,
+        "endChar": 80
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_949f3435",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "This is superfluous.  Already set by memset.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 27
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_547cec6e",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Superfluous, already done.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_f457a0df",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "This could have been managed with atomic ops and atomic_t.  Then no spin lock needed.",
+      "range": {
+        "startLine": 297,
+        "startChar": 23,
+        "endLine": 297,
+        "endChar": 26
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_6e96764c",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops here, and no locks.",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_0cd8c0a4",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 350,
+        "startChar": 93,
+        "endLine": 350,
+        "endChar": 101
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_cce1a84e",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 366,
+        "startChar": 26,
+        "endLine": 366,
+        "endChar": 34
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_8e1d5a68",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "consider giving stats accessors their own lock so as not to block other NSS operations.",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 12
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_acee6c33",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 390,
+        "startChar": 52,
+        "endLine": 390,
+        "endChar": 60
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_ecaea4e6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 418,
+        "startChar": 79,
+        "endLine": 418,
+        "endChar": 87
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_d4037cc6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 505,
+        "startChar": 32,
+        "endLine": 505,
+        "endChar": 40
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_54a6ac39",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_cmn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic test and set here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_ee80a695",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops and no locks.",
+      "range": {
+        "startLine": 183,
+        "startChar": 29,
+        "endLine": 183,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_6e54b6aa",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_dynamic_interface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops and no lock",
+      "range": {
+        "startLine": 134,
+        "startChar": 48,
+        "endLine": 134,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_0edb2a17",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_freq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic op for this, not locks.",
+      "range": {
+        "startLine": 92,
+        "startChar": 54,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0cfca9d_bb4d8f20",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops, with no locks.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0cfca9d_5b655b8d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 228,
+        "startChar": 95,
+        "endLine": 228,
+        "endChar": 103
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706b9231_0ceb56f3",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_gre_redir.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 269,
+        "startChar": 51,
+        "endLine": 269,
+        "endChar": 59
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9070061a_5f37ac11",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hlos_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "64 bits?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0cfca9d_9ba4132e",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_hlos_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Need 64 bits?",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706b9231_ccfbfeb8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 78,
+        "startChar": 88,
+        "endLine": 78,
+        "endChar": 96
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0cfca9d_bb0a2fa6",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use atomic ops, no locks",
+      "range": {
+        "startLine": 157,
+        "startChar": 46,
+        "endLine": 157,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9070061a_1f4ff493",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_ipsec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 39,
+        "startChar": 91,
+        "endLine": 39,
+        "endChar": 99
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706b9231_4c370e12",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_ipsec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use atomic ops, not locks",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706b9231_8c31061d",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_lag.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use atomic ops, not locks",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9070061a_bfb6e0c8",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 372,
+        "startChar": 46,
+        "endLine": 372,
+        "endChar": 54
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_8cd563e1",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 469,
+        "startChar": 68,
+        "endLine": 469,
+        "endChar": 76
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_ee5a660a",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 219,
+        "startChar": 94,
+        "endLine": 219,
+        "endChar": 102
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_1430a492",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_phys_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 230,
+        "startChar": 86,
+        "endLine": 230,
+        "endChar": 94
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_6e4e764f",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_pppoe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops, and no locks.",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_4778d1bb",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_profiler.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops, with no locking.",
+      "range": {
+        "startLine": 102,
+        "startChar": 33,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d43e30_2744b57a",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_sjack.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops, with no locking.",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 58
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5083ee1c_fe05c941",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use int.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5083ee1c_1e329d22",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "What is the \u0027isthere\u0027 variable used for?  Can you get rid of it?",
+      "range": {
+        "startLine": 1217,
+        "startChar": 2,
+        "endLine": 1217,
+        "endChar": 9
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30867a2e_f2d41ee5",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "What is this variable helping?",
+      "range": {
+        "startLine": 1355,
+        "startChar": 7,
+        "endLine": 1355,
+        "endChar": 14
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5083ee1c_5e2c15c7",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_tun6rd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "Use atomic ops with no locks.",
+      "range": {
+        "startLine": 120,
+        "startChar": 50,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5083ee1c_7e31d919",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_tun6rd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-24T15:43:59Z",
+      "side": 1,
+      "message": "use int.",
+      "range": {
+        "startLine": 155,
+        "startChar": 48,
+        "endLine": 155,
+        "endChar": 56
+      },
+      "revId": "7811eb4531ea9b06e9f5f23e6801bd8560e716a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

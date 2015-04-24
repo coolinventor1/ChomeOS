@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d43e30_f98f7d2d",
+        "filename": "net/mac80211-3.18/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2015-04-24T20:16:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be tied to whether ECM is enabled or not?\n\nFor non-Jetstream APs, it does not matter.\n\nBut for Jetstream APs, if we want to disable NSS HW Acceleration, we will just not invoke ECM. In such case, we get this error logged for every packet which can impact the performance.",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "aa4ea980ca8c7c03ada6aeb1e4f0088086b5fffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

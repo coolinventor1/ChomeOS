@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10a416b9_32a3ecad",
+        "filename": "arch/x86/kernel/cpu/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2015-04-24T18:11:52Z",
+      "side": 0,
+      "message": "In the upstream link, you also have perf_event_intel_rapl.o, which is neither added or removed. I am assuming that you have verified that it doesn\u0027t exist in our kernel repo.",
+      "revId": "d7fca78c7754f5ef0592b2d99936c7aa2a91def9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

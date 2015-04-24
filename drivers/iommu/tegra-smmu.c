@@ -1059,6 +1059,7 @@ enum {
 	SYSTEM_DEFAULT,
 	SYSTEM_PROTECTED,
 	SYSTEM_AVPC,
+	SYSTEM_DC,
 	NUM_OF_STATIC_MAPS,
 };
 
@@ -1077,6 +1078,10 @@ int tegra_smmu_get_asid(struct device *dev)
 		return SYSTEM_PROTECTED;
 	else if (test_bit(TEGRA_SWGROUP_AVPC, swgroups))
 		return SYSTEM_AVPC;
+	else if (test_bit(TEGRA_SWGROUP_DC, swgroups))
+		return SYSTEM_DC;
+	else if (test_bit(TEGRA_SWGROUP_DCB, swgroups))
+		return SYSTEM_DC;
 
 	return SYSTEM_DEFAULT;
 }
@@ -1105,6 +1110,10 @@ static int smmu_iommu_bound_driver(struct device *dev)
 		map = smmu_handle->map[SYSTEM_PROTECTED];
 	else if (test_bit(TEGRA_SWGROUP_AVPC, swgroups))
 		map = smmu_handle->map[SYSTEM_AVPC];
+	else if (test_bit(TEGRA_SWGROUP_DC, swgroups))
+		return 0;
+	else if (test_bit(TEGRA_SWGROUP_DCB, swgroups))
+		return 0;
 	else
 		map = smmu_handle->map[SYSTEM_DEFAULT];
 
@@ -1488,6 +1497,8 @@ static void tegra_smmu_create_default_map(struct smmu_device *smmu)
 	for (i = 0; i < smmu->num_as; i++) {
 		dma_addr_t base = smmu->iovmm_base;
 		size_t size = smmu->page_count << PAGE_SHIFT;
+		if (i == SYSTEM_DC)
+			continue;
 
 		smmu->map[i] = arm_iommu_create_mapping(&platform_bus_type,
 							base, size, 0);

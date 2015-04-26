@@ -582,6 +582,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x0>;
 			enable-method = "psci";
+			cpu-idle-states = <&C7>;
 			next-level-cache = <&L2>;
 		};
 
@@ -590,6 +591,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x1>;
 			enable-method = "psci";
+			cpu-idle-states = <&C7>;
 			next-level-cache = <&L2>;
 		};
 
@@ -598,6 +600,7 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x2>;
 			enable-method = "psci";
+			cpu-idle-states = <&C7>;
 			next-level-cache = <&L2>;
 		};
 
@@ -606,7 +609,21 @@
 			compatible = "arm,cortex-a57", "arm,armv8";
 			reg = <0x0 0x3>;
 			enable-method = "psci";
+			cpu-idle-states = <&C7>;
 			next-level-cache = <&L2>;
+		};
+
+		idle-states {
+			enable-method = "arm,psci";
+
+			C7: c7 {
+				compatible = "arm,idle-state";
+				arm,psci-suspend-param = <0x01010007>;
+				wakeup-latency-us = <130>;
+				min-residency-us = <1000>;
+				idle-state-name = "c7-cpu-powergate";
+				status = "okay";
+			};
 		};
 
 		L2: l2-cache {
@@ -617,6 +634,7 @@
 	psci {
 		compatible = "arm,psci";
 		method = "smc";
+		cpu_suspend = <0xC4000001>;
 		cpu_off = <0x84000002>;
 		cpu_on = <0xC4000003>;
 	};

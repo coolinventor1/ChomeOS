@@ -16,6 +16,24 @@
       "revId": "d7fca78c7754f5ef0592b2d99936c7aa2a91def9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00b02a7_cd619d10",
+        "filename": "arch/x86/kernel/cpu/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-04-27T17:27:18Z",
+      "side": 0,
+      "message": "correct, we don\u0027t have the rapl stuff, this is why there were conflicts.",
+      "parentUuid": "10a416b9_32a3ecad",
+      "revId": "d7fca78c7754f5ef0592b2d99936c7aa2a91def9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

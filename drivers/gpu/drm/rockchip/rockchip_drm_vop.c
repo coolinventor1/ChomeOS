@@ -30,6 +30,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
+#include <linux/workqueue.h>
 
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_fb.h"
@@ -37,6 +38,8 @@
 #include "rockchip_drm_vop.h"
 
 #include <soc/rockchip/dmc-sync.h>
+
+#define VOP_GAMMA_LUT_SIZE 1024
 
 #define VOP_REG(off, _mask, s) \
 		{.offset = off, \
@@ -116,6 +119,11 @@ struct vop {
 	/* physical map length of vop register */
 	uint32_t len;
 
+	void __iomem *lutregs;
+	uint32_t lutlen;
+	uint32_t lut[VOP_GAMMA_LUT_SIZE];
+	struct work_struct load_lut_work;
+
 	/* one time only one process allowed to config the register */
 	spinlock_t reg_lock;
 	/* lock vop irq reg */
@@ -170,6 +178,7 @@ struct vop_ctrl {
 	struct vop_reg out_mode;
 	struct vop_reg dither_down;
 	struct vop_reg dither_up;
+	struct vop_reg dsp_lut_en;
 	struct vop_reg pin_pol;
 
 	struct vop_reg htotal_pw;
@@ -289,6 +298,7 @@ static const struct vop_ctrl ctrl_data = {
 	.mipi_en = VOP_REG(SYS_CTRL, 0x1, 15),
 	.dither_down = VOP_REG(DSP_CTRL1, 0xf, 1),
 	.dither_up = VOP_REG(DSP_CTRL1, 0x1, 6),
+	.dsp_lut_en = VOP_REG(DSP_CTRL1, 0x1, 0),
 	.data_blank = VOP_REG(DSP_CTRL0, 0x1, 19),
 	.out_mode = VOP_REG(DSP_CTRL0, 0xf, 0),
 	.pin_pol = VOP_REG(DSP_CTRL0, 0xf, 4),
@@ -391,6 +401,16 @@ static bool has_rb_swapped(uint32_t format)
 	default:
 		return false;
 	}
+}
+
+static inline void vop_writelut(struct vop *vop, uint32_t offset, uint32_t v)
+{
+	writel(v, vop->lutregs + offset);
+}
+
+static inline uint32_t vop_readlut(struct vop *vop, uint32_t offset)
+{
+	return readl(vop->lutregs + offset);
 }
 
 static enum vop_data_format vop_convert_format(uint32_t format)
@@ -515,6 +535,57 @@ static void vop_line_flag_irq_disable(struct vop *vop)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
 
+#define _wait_for(COND, MS) ({ \
+	unsigned long timeout__ = jiffies + msecs_to_jiffies(MS);	\
+	int ret__ = 0;							\
+	while (!(COND)) {						\
+		if (time_after(jiffies, timeout__)) {			\
+			ret__ = -ETIMEDOUT;				\
+			break;						\
+		}							\
+	}								\
+	ret__;								\
+})
+
+#define wait_for(COND, MS) _wait_for(COND, MS)
+
+static void vop_crtc_do_load_lut(struct vop *vop)
+{
+	int i;
+
+	spin_lock(&vop->reg_lock);
+	VOP_CTRL_SET(vop, dsp_lut_en, 0);
+	vop_cfg_done(vop);
+	spin_unlock(&vop->reg_lock);
+
+	wait_for(!vop_read_reg(vop, 0, &(vop->data->ctrl->dsp_lut_en)), 16);
+
+	spin_lock(&vop->reg_lock);
+	for (i = 0; i < VOP_GAMMA_LUT_SIZE; i++) {
+		vop_writelut(vop, i << 2, vop->lut[i]);
+	}
+	VOP_CTRL_SET(vop, dsp_lut_en, 1);
+	vop_cfg_done(vop);
+	spin_unlock(&vop->reg_lock);
+}
+
+static void vop_crtc_load_lut_worker(struct work_struct *work)
+{
+	struct vop *vop = container_of(work, struct vop, load_lut_work);
+	vop_crtc_do_load_lut(vop);
+}
+
+static void vop_crtc_load_lut(struct drm_crtc *crtc)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (!vop->is_enabled)
+		return;
+
+	flush_work(&vop->load_lut_work);
+	schedule_work(&vop->load_lut_work);
+}
+
 static void vop_enable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -569,6 +640,7 @@ static void vop_enable(struct drm_crtc *crtc)
 	VOP_CTRL_SET(vop, standby, 0);
 
 	spin_unlock(&vop->reg_lock);
+	vop_crtc_do_load_lut(vop);
 
 	enable_irq(vop->irq);
 
@@ -601,6 +673,8 @@ static void vop_disable(struct drm_crtc *crtc)
 		wait_for_completion(&vop_win->completion);
 		complete(&vop_win->completion);
 	}
+
+	cancel_work_sync(&vop->load_lut_work);
 
 	rockchip_dmc_put(&vop->dmc_nb);
 	drm_vblank_off(crtc->dev, vop->pipe);
@@ -1287,6 +1361,7 @@ static const struct drm_crtc_helper_funcs vop_crtc_helper_funcs = {
 	.mode_fixup = vop_crtc_mode_fixup,
 	.mode_set = vop_crtc_mode_set,
 	.mode_set_base = vop_crtc_mode_set_base,
+	.load_lut = vop_crtc_load_lut,
 	.commit = vop_crtc_commit,
 	.disable = vop_crtc_disable,
 };
@@ -1320,7 +1395,44 @@ static void vop_crtc_destroy(struct drm_crtc *crtc)
 	drm_crtc_cleanup(crtc);
 }
 
+static void vop_crtc_gamma_set(struct drm_crtc *crtc, u16 *red, u16 *green,
+                               u16 *blue, uint32_t start, uint32_t size)
+{
+	struct vop *vop = to_vop(crtc);
+	int end = (start + size > VOP_GAMMA_LUT_SIZE) ?
+		  VOP_GAMMA_LUT_SIZE : (start + size);
+	int i;
+
+	for (i = start; i < end; i++) {
+		vop->lut[i] = (((uint32_t)red[i] & 0xFFC0) << 14)
+			    | (((uint32_t)green[i] & 0xFFC0) << 4)
+			    | ((uint32_t)blue[i] >> 6);
+	}
+	vop_crtc_load_lut(crtc);
+}
+
+void vop_crtc_fb_gamma_set(struct drm_crtc *crtc, u16 red, u16 green,
+			   u16 blue, int regno)
+{
+	struct vop *vop = to_vop(crtc);
+
+	vop->lut[regno] = (((uint32_t)red & 0xFFC0) << 14)
+			| (((uint32_t)green & 0xFFC0) << 4)
+			| ((uint32_t)blue >> 6);
+}
+
+void vop_crtc_fb_gamma_get(struct drm_crtc *crtc, u16 *red, u16 *green,
+			   u16 *blue, int regno)
+{
+	struct vop *vop = to_vop(crtc);
+
+	*red = (u16)((vop->lut[regno] >> 14) & 0xFFC0);
+	*green = (u16)((vop->lut[regno] >> 4) & 0xFFC0);
+	*blue = (u16)((vop->lut[regno] << 6) & 0xFFC0);
+}
+
 static const struct drm_crtc_funcs vop_crtc_funcs = {
+	.gamma_set = vop_crtc_gamma_set,
 	.set_config = drm_crtc_helper_set_config,
 	.page_flip = vop_crtc_page_flip,
 	.destroy = vop_crtc_destroy,
@@ -1548,9 +1660,15 @@ static int vop_create_crtc(struct vop *vop)
 	vop->dmc_nb.notifier_call = dmc_notify;
 	init_completion(&vop->dmc_completion);
 	init_completion(&vop->dsp_hold_completion);
+	INIT_WORK(&vop->load_lut_work, vop_crtc_load_lut_worker);
 
 	crtc->port = port;
 	vop->pipe = crtc->index;
+
+	drm_mode_crtc_set_gamma_size(crtc, VOP_GAMMA_LUT_SIZE);
+	for (i = 0; i < VOP_GAMMA_LUT_SIZE; i++) {
+		vop->lut[i] = (i << 20) | (i << 10) | i;
+	}
 
 	return 0;
 
@@ -1736,6 +1854,12 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	vop->regsbak = devm_kzalloc(dev, vop->len, GFP_KERNEL);
 	if (!vop->regsbak)
 		return -ENOMEM;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	vop->lutlen = resource_size(res);
+	vop->lutregs = devm_ioremap_resource(dev, res);
+	if (IS_ERR(vop->lutregs))
+		return PTR_ERR(vop->lutregs);
 
 	ret = vop_initial(vop);
 	if (ret < 0) {

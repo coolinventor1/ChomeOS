@@ -76,6 +76,7 @@ struct rockchip_thermal_sensor {
 };
 
 #define NUM_SENSORS	2 /* Ignore unused sensor 0 */
+#define RANGE_TEMP	5000  /* millicelsius temperature */
 
 struct rockchip_thermal_data {
 	const struct rockchip_tsadc_chip *chip;
@@ -395,6 +396,28 @@ static int rockchip_thermal_set_trips(void *_sensor, long low, long high)
 	return 0;
 }
 
+static int
+rockchip_thermal_get_trend(void *_sensor, int trip, long *trend)
+{
+	struct rockchip_thermal_sensor *sensor = _sensor;
+	struct rockchip_thermal_data *thermal = sensor->thermal;
+	struct thermal_zone_device *tzd = sensor->tzd;
+
+	if (tzd->temperature / RANGE_TEMP >
+		tzd->last_temperature / RANGE_TEMP)
+		*trend = THERMAL_TREND_RAISING;
+	else if (tzd->temperature / RANGE_TEMP ==
+		tzd->last_temperature / RANGE_TEMP)
+		*trend = THERMAL_TREND_STABLE;
+	else
+		*trend = THERMAL_TREND_DROPPING;
+
+	dev_dbg(&thermal->pdev->dev, "sensor %d, trend %ld\n",
+		sensor->id, *trend);
+
+	return 0;
+}
+
 static int rockchip_thermal_get_temp(void *_sensor, long *out_temp)
 {
 	struct rockchip_thermal_sensor *sensor = _sensor;
@@ -481,7 +504,7 @@ rockchip_thermal_register_sensor(struct platform_device *pdev,
 	sensor->id = id;
 	sensor->tzd = thermal_zone_of_sensor_register(&pdev->dev, id, sensor,
 						rockchip_thermal_get_temp,
-						NULL,
+						rockchip_thermal_get_trend,
 						rockchip_thermal_set_trips);
 	if (IS_ERR(sensor->tzd)) {
 		error = PTR_ERR(sensor->tzd);

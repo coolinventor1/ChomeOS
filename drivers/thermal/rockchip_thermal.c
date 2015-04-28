@@ -395,6 +395,34 @@ static int rockchip_thermal_set_trips(void *_sensor, long low, long high)
 	return 0;
 }
 
+static int
+rockchip_thermal_get_trend(void *_sensor, int trip, enum thermal_trend *trend)
+{
+	struct rockchip_thermal_sensor *sensor = _sensor;
+	struct rockchip_thermal_data *thermal = sensor->thermal;
+	const struct rockchip_tsadc_chip *tsadc = sensor->thermal->chip;
+	int retval = 0;
+	unsigned long trip_temp, temp;
+
+	retval = sensor->tzd->ops->get_trip_temp(sensor->tzd, trip, &trip_temp);
+	if (retval < 0)
+		return retval;
+
+	retval = sensor->tzd->ops->get_temp(sensor->tzd, &temp);
+	if (retval < 0)
+		return retval;
+
+	dev_dbg(&thermal->pdev->dev, "sensor %d, trip_temp=%d, temp=%d\n",
+		sensor->id, trip_temp, temp);
+
+	if (temp >= trip_temp)
+		*trend = THERMAL_TREND_RAISE_FULL;
+	else
+		*trend = THERMAL_TREND_DROP_FULL;
+
+	return retval;
+}
+
 static int rockchip_thermal_get_temp(void *_sensor, long *out_temp)
 {
 	struct rockchip_thermal_sensor *sensor = _sensor;
@@ -481,7 +509,7 @@ rockchip_thermal_register_sensor(struct platform_device *pdev,
 	sensor->id = id;
 	sensor->tzd = thermal_zone_of_sensor_register(&pdev->dev, id, sensor,
 						rockchip_thermal_get_temp,
-						NULL,
+						rockchip_thermal_get_trend,
 						rockchip_thermal_set_trips);
 	if (IS_ERR(sensor->tzd)) {
 		error = PTR_ERR(sensor->tzd);

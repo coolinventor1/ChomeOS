@@ -16,6 +16,24 @@
       "revId": "74b7c0907c9d800c054f4398e8cd015cb00696a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "100976af_b176c252",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-04-28T03:42:08Z",
+      "side": 1,
+      "message": "I don\u0027t remember exactly, but do render node semantics disallow render clients accessing the BOs by CPU?\n\nI think even with those IOCTLs available for render nodes, we\u0027re not really giving access to them to arbitrary processes, but only to those which can actually access the nodes, which is virtually identical to times before render nodes.",
+      "parentUuid": "f00b02a7_30d88e18",
+      "revId": "74b7c0907c9d800c054f4398e8cd015cb00696a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

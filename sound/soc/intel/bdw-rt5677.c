@@ -127,7 +127,7 @@ static int broadwell_ssp0_fixup(struct snd_soc_pcm_runtime *rtd,
 
 	/* The ADSP will covert the FE rate to 48k, stereo */
 	rate->min = rate->max = 48000;
-	channels->min = channels->max = 2;
+	channels->min = channels->max = 4;
 
 	/* set SSP0 to 16 bit */
 	snd_mask_set(&params->masks[SNDRV_PCM_HW_PARAM_FORMAT -
@@ -150,6 +150,9 @@ static int bdw_rt5677_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 	}
 
+	PK(2, "TDM Mode-2 PCM Data Mode B");
+	snd_soc_dai_set_tdm_slot(codec_dai, 0xF, 0xF, 4, 25);
+
 	return ret;
 }
 
@@ -163,10 +166,11 @@ static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 	struct sst_hsw *broadwell = pdata->dsp;
 	int ret;
 
+	PK(2, "Setting ADSP SSP port: TDM, clock_divider=4");
 	/* Set ADSP SSP port settings */
 	ret = sst_hsw_device_set_config(broadwell, SST_HSW_DEVICE_SSP_0,
 		SST_HSW_DEVICE_MCLK_FREQ_24_MHZ,
-		SST_HSW_DEVICE_CLOCK_MASTER, 9);
+		SST_HSW_DEVICE_TDM_CLOCK_MASTER, 4);
 	if (ret < 0) {
 		dev_err(rtd->dev, "error: failed to set device config\n");
 		return ret;
@@ -186,7 +190,9 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	 * The ASRC clock source is clk_i2s1_asrc.
 	 */
 	rt5677_sel_asrc_clk_src(codec, RT5677_DA_STEREO_FILTER |
-			RT5677_AD_STEREO1_FILTER | RT5677_I2S1_SOURCE,
+			RT5677_AD_STEREO1_FILTER |
+			RT5677_AD_STEREO2_FILTER |
+			RT5677_I2S1_SOURCE,
 			RT5677_CLK_SEL_I2S1_ASRC);
 
 	/* Request rt5677 GPIO for headphone amp control */
@@ -285,7 +291,7 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 		.no_pcm = 1,
 		.codec_name = "i2c-RT5677CE:00",
 		.codec_dai_name = "rt5677-aif1",
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
+		.dai_fmt = SND_SOC_DAIFMT_DSP_B | SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,

@@ -469,9 +469,9 @@ static int hsw_pcm_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	channels = params_channels(params);
-	map = create_channel_map(SST_HSW_CHANNEL_CONFIG_STEREO);
+	map = create_channel_map(SST_HSW_CHANNEL_CONFIG_QUATRO);
 	sst_hsw_stream_set_map_config(hsw, pcm_data->stream,
-			map, SST_HSW_CHANNEL_CONFIG_STEREO);
+			map, SST_HSW_CHANNEL_CONFIG_QUATRO);
 
 	ret = sst_hsw_stream_set_channels(hsw, pcm_data->stream, channels);
 	if (ret < 0) {
@@ -479,6 +479,8 @@ static int hsw_pcm_hw_params(struct snd_pcm_substream *substream,
 			channels);
 		return ret;
 	}
+
+	PK(2, "Set SST_HSW_CHANNEL_CONFIG_QUATRO, channels=%u", channels);
 
 	ret = snd_pcm_lib_malloc_pages(substream, params_buffer_bytes(params));
 	if (ret < 0) {
@@ -778,7 +780,7 @@ static struct snd_soc_dai_driver hsw_dais[] = {
 		.playback = {
 			.stream_name = "System Playback",
 			.channels_min = 2,
-			.channels_max = 2,
+			.channels_max = 4,
 			.rates = SNDRV_PCM_RATE_48000,
 			.formats = SNDRV_PCM_FMTBIT_S24_LE | SNDRV_PCM_FMTBIT_S16_LE,
 		},

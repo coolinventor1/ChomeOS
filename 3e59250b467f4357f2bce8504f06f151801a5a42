@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d42a38_9d2dea3f",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-28T23:37:12Z",
+      "side": 1,
+      "message": "Note this condition should not ever happen, if your ndo_start_xmit() was correctly preemptively stopping queue when less than MAX_SKB_FRAGS slots are available.",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 24
+      },
+      "revId": "3e59250b467f4357f2bce8504f06f151801a5a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

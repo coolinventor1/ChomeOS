@@ -27,7 +27,6 @@
 #include <linux/rtc.h>
 
 /*
- * TODO: hack alert! Move cros_ec_dev out of here to
  * include/mfd/cros_ec_dev.h.
  */
 #include "../mfd/cros_ec_dev.h"

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d99e70_927cc06f",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-28T23:32:59Z",
+      "side": 1,
+      "message": "The correct way to use rmb() here is more like :\n\nstatus \u003d desc-\u003estatus;\nrmb();",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 23
+      },
+      "revId": "bf8ac4aca15addbb4a38ff24d57f12861a34716a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0d42a38_9dd5eae0",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-28T23:32:59Z",
+      "side": 1,
+      "message": "Same remark here\n\n status \u003d desc-\u003estatus;\n rmb();",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 24
+      },
+      "revId": "bf8ac4aca15addbb4a38ff24d57f12861a34716a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

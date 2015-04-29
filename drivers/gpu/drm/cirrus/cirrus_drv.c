@@ -105,22 +105,6 @@ static struct drm_driver driver = {
 	.dumb_create = cirrus_dumb_create,
 	.dumb_map_offset = cirrus_dumb_mmap_offset,
 	.dumb_destroy = drm_gem_dumb_destroy,
-	.prime_handle_to_fd = drm_gem_prime_handle_to_fd,
-	.prime_fd_to_handle = drm_gem_prime_fd_to_handle,
-	.gem_prime_export = drm_gem_prime_export,
-	.gem_prime_import = drm_gem_prime_import,
-	.gem_prime_pin = cirrus_gem_prime_pin,
-	.gem_prime_get_sg_table = cirrus_gem_prime_get_sg_table,
-	.gem_prime_import_sg_table = cirrus_gem_prime_import_sg_table,
-	.gem_prime_vmap = cirrus_gem_prime_vmap,
-	.gem_prime_vunmap = cirrus_gem_prime_vunmap,
-	.gem_prime_mmap = cirrus_gem_prime_mmap,
-	.atomic_begin     = drm_atomic_begin,
-	.atomic_set_event = drm_atomic_set_event,
-	.atomic_check     = drm_atomic_check,
-	.atomic_commit    = drm_atomic_commit,
-	.atomic_end       = drm_atomic_end,
-	.atomic_funcs     = &drm_atomic_funcs,
 };
 
 static struct pci_driver cirrus_pci_driver = {

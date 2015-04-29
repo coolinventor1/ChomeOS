@@ -486,9 +486,8 @@ static int cdv_intel_lvds_set_property(struct drm_connector *connector,
 			return 0;
 
 		if (drm_object_property_set_value(&connector->base,
-							&connector->propvals,
 							property,
-							value, blob_data))
+							value))
 			return -1;
 
 		if (crtc->saved_mode.hdisplay != 0 &&
@@ -502,9 +501,8 @@ static int cdv_intel_lvds_set_property(struct drm_connector *connector,
 		}
 	} else if (!strcmp(property->name, "backlight") && encoder) {
 		if (drm_object_property_set_value(&connector->base,
-							&connector->propvals,
 							property,
-							value, blob_data))
+							value))
 			return -1;
 		else
                         gma_backlight_set(encoder->dev, value);

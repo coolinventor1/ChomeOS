@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f222e5_ed369291",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-29T00:46:39Z",
+      "side": 1,
+      "message": "Use atomic ops, no locks.",
+      "range": {
+        "startLine": 708,
+        "startChar": 2,
+        "endLine": 708,
+        "endChar": 6
+      },
+      "revId": "ec78f15a185d46dc6279cd55fe267c0a7fdca105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

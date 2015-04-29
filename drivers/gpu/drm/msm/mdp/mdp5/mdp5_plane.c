@@ -103,10 +103,8 @@ int mdp5_plane_set_property(struct drm_plane *plane,
 		struct drm_atomic_state *state, struct drm_property *property,
 		uint64_t val, void *blob_data)
 {
-	struct drm_plane_state *pstate = drm_atomic_get_plane_state(plane, state);
-	if (IS_ERR(pstate))
-		return PTR_ERR(pstate);
-	return drm_plane_set_property(plane, pstate, property, val, blob_data);
+	// XXX
+	return -EINVAL;
 }
 
 static const struct drm_plane_funcs mdp5_plane_funcs = {

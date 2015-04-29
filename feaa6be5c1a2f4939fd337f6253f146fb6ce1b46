@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63758ab8_e1d40d40",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2015-04-29T01:13:33Z",
+      "side": 1,
+      "message": "Conflicts with the comment in another review, though they mean the same. Pls. remove from either one.",
+      "revId": "feaa6be5c1a2f4939fd337f6253f146fb6ce1b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

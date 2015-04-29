@@ -112,6 +112,15 @@ static ssize_t tegra_dpaux_transfer(struct drm_dp_aux *aux,
 	ssize_t ret = 0;
 	u32 value;
 
+	/*
+	 * Weird workaround: apparently register state we set on probe()
+	 * doesn't stick. Do I care? no.
+	 */
+	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
+		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
+	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_EN_AUX);
+	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_AUX);
+
 	/* Tegra has 4x4 byte DP AUX transmit and receive FIFOs. */
 	if (msg->size > 16)
 		return -EINVAL;

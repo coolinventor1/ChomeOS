@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90fd66eb_a6b3e7c7",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-30T17:40:56Z",
+      "side": 1,
+      "message": "Do we want to call the prior callback if ncm-\u003eresponse !\u003d NSS_CMM_RESPONSE_NOTIFY\n\nThis is not clear reading this code.",
+      "range": {
+        "startLine": 219,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "8b5d652cd7c010f0499fac6bafc23d8ab31512d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

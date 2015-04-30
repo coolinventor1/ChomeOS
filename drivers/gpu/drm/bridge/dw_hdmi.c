@@ -88,6 +88,10 @@ ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 	u8 * const hdcp_key = (u8 * const)&hdmi->hdcp_key;
 	unsigned int val;
 	int i, j;
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mode_config = &connector->dev->mode_config;
+	struct drm_property *cp_prop = mode_config->content_protection_property;
+
 
 	/* verify the key format */
 	if (count < sizeof(struct hdcp_keys)*3)
@@ -99,6 +103,10 @@ ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 	}
 
 	hdmi->hdmi_data.hdcp_key_ready = 1;
+	drm_object_property_set_value(&connector->base,
+				&connector->propvals, cp_prop,
+				DRM_MODE_CONTENT_PROTECTION_DESIRED,
+				NULL);
 
 	return count;
 }
@@ -1491,7 +1499,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 		drm_object_property_set_value(&connector->base,
 					&connector->propvals, cp_ksv_prop,
 					1, NULL);
-		dev_dbg(hdmi->dev, "hdcp enable\n");
+		dev_info(hdmi->dev, "hdcp enable\n");
 	}
 
 	/* HDMI Initialization Step B.1 */

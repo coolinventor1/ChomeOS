@@ -245,6 +245,10 @@ ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
 	u8 * const hdcp_key = (u8 * const)&hdmi->hdcp_key;
 	int i, j;
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mode_config = &connector->dev->mode_config;
+	struct drm_property *cp_prop = mode_config->content_protection_property;
+
 
 	/*
 	 * The HDCP Key should look like this: "12,34,56,78...",
@@ -264,6 +268,10 @@ ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 		sscanf(&buf[i], "%2x,", hdcp_key + j);
 
 	hdmi->hdmi_data.hdcp_key_ready = 1;
+	drm_object_property_set_value(&connector->base,
+				&connector->propvals, cp_prop,
+				DRM_MODE_CONTENT_PROTECTION_DESIRED,
+				NULL);
 
 	return count;
 }

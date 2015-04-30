@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0f35e19_bec2d936",
+        "filename": "drivers/pinctrl/pinctrl-max77620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-30T01:29:30Z",
+      "side": 1,
+      "message": "perhaps \"max77620_dt_params\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 46,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "507b34c18d39713a1f87ca726bcc79faccef7de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ece23d_7f520f3a",
+        "filename": "drivers/pinctrl/pinctrl-max77620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-30T01:29:30Z",
+      "side": 1,
+      "message": "nit: using spaces here would avoid the mis-alignment on the last row.",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "507b34c18d39713a1f87ca726bcc79faccef7de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

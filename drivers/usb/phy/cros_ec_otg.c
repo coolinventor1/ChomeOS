@@ -195,6 +195,7 @@ static void cros_ec_otg_check(struct work_struct *work)
 		dev_info(dev, "role switch! role = %s\n",
 			 cros_ec_otg_role_string(role));
 		cros_otg->role = role;
+#if 0
 		if (role == DATA_ROLE_UFP) {
 			pctl = pinctrl_get_select(dev, "dev");
 			if (IS_ERR(pctl)) {
@@ -208,6 +209,7 @@ static void cros_ec_otg_check(struct work_struct *work)
 				return;
 			}
 		}
+#endif
 	}
 
 	schedule_delayed_work(&cros_otg->poll_work, CROS_EC_OTG_POLLING_DELAY);
@@ -302,8 +304,9 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 	}
 	cros_otg->role = role;
 
+#if 0
 	pctl = pinctrl_get_select(dev, role == DATA_ROLE_UFP ? "dev" : "host");
-
+#endif
 	/* Poll for data role state periodically */
 	INIT_DELAYED_WORK(&cros_otg->poll_work, cros_ec_otg_check);
 	schedule_delayed_work(&cros_otg->poll_work, CROS_EC_OTG_POLLING_DELAY);

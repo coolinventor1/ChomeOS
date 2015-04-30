@@ -22,6 +22,30 @@
       "revId": "8b5d652cd7c010f0499fac6bafc23d8ab31512d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01c3e21_190ccfee",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_capwap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-04-30T21:39:24Z",
+      "side": 1,
+      "message": "For the case of !\u003d NSS_CMM_RESPONSE_NOTIFY, the callback set when capwap_msg_init() will be called. This check is to check if NULL is passed as the cb when msg init",
+      "parentUuid": "90fd66eb_a6b3e7c7",
+      "range": {
+        "startLine": 219,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "8b5d652cd7c010f0499fac6bafc23d8ab31512d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

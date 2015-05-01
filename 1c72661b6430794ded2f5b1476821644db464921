@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f06142bc_80b317c8",
+        "filename": "Documentation/devicetree/bindings/usb/cros-ec-otg.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-01T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6350dd3_b2dbe01f",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 32
+      },
+      "revId": "1c72661b6430794ded2f5b1476821644db464921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6350dd3_520cb41e",
         "filename": "drivers/usb/phy/cros_ec_otg.c",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d078be71_7375f7f2",
+        "filename": "drivers/usb/phy/cros_ec_otg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-01T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6350dd3_520cb41e",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "1c72661b6430794ded2f5b1476821644db464921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1147af3f_6c853b1c",
         "filename": "drivers/usb/phy/cros_ec_otg.c",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2015-02-11T01:12:09Z",
       "side": 1,
       "message": "it\u0027s non-fatal : dev_warn() ?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 9
+      },
+      "revId": "1c72661b6430794ded2f5b1476821644db464921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f06142bc_e0cdb338",
+        "filename": "drivers/usb/phy/cros_ec_otg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-01T23:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1147af3f_6c853b1c",
       "range": {
         "startLine": 179,
         "startChar": 2,

@@ -490,6 +490,10 @@ static struct chromeos_laptop bolt = {
 	.has_keyboard_backlight = true,
 };
 
+static struct chromeos_laptop lulu = {
+	.has_keyboard_backlight = true,
+};
+
 
 #define _CBDD(board_) \
 	.callback = chromeos_laptop_dmi_matched, \
@@ -594,6 +598,14 @@ static struct dmi_system_id chromeos_laptop_dmi_table[] __initdata = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Bolt"),
 		},
 		_CBDD(bolt),
+	},
+	{
+		.ident = "Lulu",
+		.matches = {
+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Lulu"),
+		},
+		_CBDD(lulu),
 	},
 	{ }
 };

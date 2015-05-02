@@ -887,12 +887,26 @@ static int rt5677_load_dsp_from_file(struct rt5677_priv *rt5677)
 	ret = request_firmware(&fwp, "rt5677_elf_vad", dev);
 	if (ret) {
 		dev_err(dev, "Request rt5677_elf_vad failed %d\n", ret);
-		return ret;
+		goto error;
 	}
 	dev_info(dev, "Requested rt5677_elf_vad (%zu)\n", fwp->size);
 
 	ret = rt5677_parse_and_load_dsp(rt5677, fwp->data, fwp->size);
 	release_firmware(fwp);
+	if (ret)
+		goto error;
+
+	/* Load hotword language model */
+	if (rt5677->model_buf && rt5677->model_len) {
+		ret = rt5677_spi_write(RT5677_MODEL_ADDR, rt5677->model_buf,
+				       rt5677->model_len);
+		if (ret) {
+			dev_err(dev, "Model load failed %d\n", ret);
+			goto error;
+		}
+		dev_info(dev, "Loaded model (%u)\n", rt5677->model_len);
+	}
+error:
 	return ret;
 }
 
@@ -1002,6 +1016,56 @@ static int rt5677_dsp_vad_put(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+static void rt5677_hotword_model_free(struct rt5677_priv *rt5677)
+{
+	kfree(rt5677->model_buf);
+	rt5677->model_buf = 0;
+	rt5677->model_len = 0;
+}
+
+static int rt5677_hotword_model_get(struct snd_kcontrol *kcontrol,
+		unsigned int __user *bytes, unsigned int size)
+{
+	return 0;
+}
+
+static int rt5677_hotword_model_put(struct snd_kcontrol *kcontrol,
+		const unsigned int __user *bytes, unsigned int size)
+{
+	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+	struct snd_ctl_tlv tlv;
+	int ret = 0;
+
+	if (copy_from_user(&tlv, bytes, sizeof(tlv))) {
+		ret = -EFAULT;
+		goto error;
+	}
+
+	if (tlv.length + sizeof(tlv) != size) {
+		dev_err(codec->dev, "Hotword model too big: %u\n", tlv.length);
+		ret = -EFAULT;
+		goto error;
+	}
+
+	if (!rt5677->model_buf || rt5677->model_len < tlv.length) {
+		rt5677_hotword_model_free(rt5677);
+		rt5677->model_buf = kzalloc(size, GFP_KERNEL);
+		if (!rt5677->model_buf) {
+			ret = -ENOMEM;
+			goto error;
+		}
+	}
+
+	if (copy_from_user(rt5677->model_buf, bytes + 2, tlv.length)) {
+		ret = -EFAULT;
+		goto error;
+	}
+	rt5677->model_len = tlv.length;
+error:
+	return ret;
+}
+
 static const struct snd_kcontrol_new rt5677_snd_controls[] = {
 	/* OUTPUT Control */
 	SOC_SINGLE("OUT1 Playback Switch", RT5677_LOUT1,
@@ -1077,6 +1141,10 @@ static const struct snd_kcontrol_new rt5677_snd_controls[] = {
 	/* TDM Control */
 	SOC_SINGLE_EXT("DSP VAD Switch", SND_SOC_NOPM, 0, 1, 0,
 		rt5677_dsp_vad_get, rt5677_dsp_vad_put),
+
+	/* Size of the model is limited to 0x50000 bytes */
+	SND_SOC_BYTES_TLV("Hotword Model", 0x50000,
+		rt5677_hotword_model_get, rt5677_hotword_model_put),
 };
 
 /**
@@ -4607,6 +4675,7 @@ static int rt5677_remove(struct snd_soc_codec *codec)
 	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
 	if (gpio_is_valid(rt5677->pow_ldo2))
 		gpio_set_value_cansleep(rt5677->pow_ldo2, 0);
+	rt5677_hotword_model_free(rt5677);
 
 	PK(1, "");
 	return 0;

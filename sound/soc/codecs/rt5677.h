@@ -1697,6 +1697,8 @@ struct rt5677_priv {
 	bool is_dsp_mode;
 	bool is_vref_slow;
 	struct delayed_work dsp_work;
+	u8 *model_buf;
+	unsigned int model_len;
 
 	/* Interrupt handling */
 	struct irq_domain *domain;

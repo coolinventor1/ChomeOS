@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7042b231_57871f13",
+        "filename": "drivers/clk/tegra/clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-04T20:36:04Z",
+      "side": 1,
+      "message": "Nit. It looks like the kernel doc for this structure hasn\u0027t been updated to add some of the fields added since 114, (although you did just fixup part of the docs, in an earlier patch Rhyland). lock_bit_idx is actually no longer here (now lock_mask), and the bunch added for 114 (including ext_misc_reg) aren\u0027t documented.",
+      "revId": "ccf04482ebf0b06299e566e10ace51c42ebfb0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

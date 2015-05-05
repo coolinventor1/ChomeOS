@@ -12,10 +12,10 @@
 #include <sound/pcm_params.h>
 #include <sound/jack.h>
 
-#include "sst-dsp.h"
-#include "sst-haswell-ipc.h"
+#include "../common/sst-dsp.h"
+#include "../haswell/sst-haswell-ipc.h"
 
-#include "../codecs/rt5677.h"
+#include "../../codecs/rt5677.h"
 
 /* GPIO indexes defined by ACPI */
 enum {
@@ -130,9 +130,7 @@ static int broadwell_ssp0_fixup(struct snd_soc_pcm_runtime *rtd,
 	channels->min = channels->max = 2;
 
 	/* set SSP0 to 16 bit */
-	snd_mask_set(&params->masks[SNDRV_PCM_HW_PARAM_FORMAT -
-				    SNDRV_PCM_HW_PARAM_FIRST_MASK],
-				    SNDRV_PCM_FORMAT_S16_LE);
+	params_set_format(params, SNDRV_PCM_FORMAT_S16_LE);
 	return 0;
 }
 
@@ -192,12 +190,9 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	gpiod_direction_output(bdw_rt5677->gpio_hp_en, 0);
 
 	/* Create and initialize headphone jack */
-	if (!snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,
-			&headphone_jack)) {
-		if (snd_soc_jack_add_pins(&headphone_jack, 1,
-				&headphone_jack_pin))
-			dev_err(codec->dev, "Can't add headphone jack pin\n");
-
+	if (!snd_soc_card_jack_new(rtd->card, "Headphone Jack",
+			SND_JACK_HEADPHONE, &headphone_jack,
+			&headphone_jack_pin, 1)) {
 		headphone_jack_gpio.gpiod_dev = codec->dev;
 		if (snd_soc_jack_add_gpios(&headphone_jack, 1,
 				&headphone_jack_gpio))
@@ -207,11 +202,9 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	}
 
 	/* Create and initialize mic jack */
-	if (!snd_soc_jack_new(codec, "Mic Jack", SND_JACK_MICROPHONE,
-			&mic_jack)) {
-		if (snd_soc_jack_add_pins(&mic_jack, 1, &mic_jack_pin))
-			dev_err(codec->dev, "Can't add mic jack pin\n");
-
+	if (!snd_soc_card_jack_new(rtd->card, "Mic Jack",
+			SND_JACK_MICROPHONE, &mic_jack,
+			&mic_jack_pin, 1)) {
 		mic_jack_gpio.gpiod_dev = codec->dev;
 		if (snd_soc_jack_add_gpios(&mic_jack, 1, &mic_jack_gpio))
 			dev_err(codec->dev, "Can't add mic jack gpio\n");
@@ -230,7 +223,7 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 	/* Front End DAI links */
 	{
 		.name = "System PCM",
-		.stream_name = "System Playback",
+		.stream_name = "System Playback/Capture",
 		.cpu_dai_name = "System Pin",
 		.platform_name = "haswell-pcm-audio",
 		.dynamic = 1,
@@ -242,19 +235,6 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 			SND_SOC_DPCM_TRIGGER_POST
 		},
 		.dpcm_playback = 1,
-	},
-	{
-		.name = "Capture PCM",
-		.stream_name = "Capture",
-		.cpu_dai_name = "Capture Pin",
-		.platform_name = "haswell-pcm-audio",
-		.dynamic = 1,
-		.codec_name = "snd-soc-dummy",
-		.codec_dai_name = "snd-soc-dummy-dai",
-		.trigger = {
-			SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST
-		},
 		.dpcm_capture = 1,
 	},
 
@@ -267,6 +247,7 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 		.codec_name = "i2c-RT5677CE:00",
 		.codec_dai_name = "rt5677-dspbuffer",
 		.platform_name = "spi-RT5677AA:00",
+		.capture_only = true,
 	},
 
 	/* Back End DAI links */
@@ -291,6 +272,18 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 	},
 };
 
+static int bdw_rt5677_suspend(struct snd_soc_card *card)
+{
+	/* TODO poll rt5677 gpios for jack detect */
+	return 0;
+}
+
+static int bdw_rt5677_resume(struct snd_soc_card *card)
+{
+	/* TODO poll rt5677 gpios for jack detect */
+	return 0;
+}
+
 /* ASoC machine driver for Broadwell DSP + RT5677 */
 static struct snd_soc_card bdw_rt5677_card = {
 	.name = "bdw-rt5677",
@@ -304,6 +297,8 @@ static struct snd_soc_card bdw_rt5677_card = {
 	.controls = bdw_rt5677_controls,
 	.num_controls = ARRAY_SIZE(bdw_rt5677_controls),
 	.fully_routed = true,
+	.suspend_pre = bdw_rt5677_suspend,
+	.resume_post = bdw_rt5677_resume,
 };
 
 static int bdw_rt5677_probe(struct platform_device *pdev)
@@ -330,28 +325,11 @@ static int bdw_rt5677_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static int snd_soc_bdw_rt5677_resume(struct device *dev)
-{
-	struct snd_soc_card *card = dev_get_drvdata(dev);
-	struct bdw_rt5677_priv *bdw_rt5677 = snd_soc_card_get_drvdata(card);
-
-	if (bdw_rt5677->codec)
-		rt5677_poll_gpios(bdw_rt5677->codec);
-
-	return snd_soc_resume(dev);
-}
-
-const struct dev_pm_ops snd_soc_bdw_rt5677_pm_ops = {
-	.resume = snd_soc_bdw_rt5677_resume,
-};
-
 static struct platform_driver bdw_rt5677_audio = {
 	.probe = bdw_rt5677_probe,
 	.remove = bdw_rt5677_remove,
 	.driver = {
 		.name = "bdw-rt5677",
-		.owner = THIS_MODULE,
-		.pm = &snd_soc_bdw_rt5677_pm_ops,
 	},
 };
 

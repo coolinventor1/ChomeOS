@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "102df676_be7bc676",
+        "filename": "drivers/clk/tegra/clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-05T17:13:12Z",
+      "side": 1,
+      "message": "Add kerneldoc for these.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 20
+      },
+      "revId": "d3281d03b82feddc8b43adb190f0d9fc4c52161f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

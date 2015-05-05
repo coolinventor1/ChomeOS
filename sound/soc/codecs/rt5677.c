@@ -997,7 +997,6 @@ static int rt5677_dsp_vad_put(struct snd_kcontrol *kcontrol,
 		struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
 	struct snd_soc_codec *codec = snd_soc_component_to_codec(component);
 
 	rt5677_set_dsp_vad(codec, !!ucontrol->value.integer.value[0]);
@@ -5144,8 +5143,9 @@ static const struct regmap_config rt5677_regmap = {
 };
 
 static const struct i2c_device_id rt5677_i2c_id[] = {
-	{ "rt5677", RT5677 },
-	{ "rt5676", RT5676 },
+	{ "rt5677",		RT5677 },
+	{ "RT5677CE:00",	RT5677 },
+	{ "rt5676",		RT5676 },
 	{ }
 };
 MODULE_DEVICE_TABLE(i2c, rt5677_i2c_id);
@@ -5415,7 +5415,7 @@ static struct irq_domain_ops rt5677_domain_ops = {
 	.xlate	= irq_domain_xlate_twocell,
 };
 
-static void rt5677_irq_init(struct i2c_client *i2c)
+static void rt5677_init_irq(struct i2c_client *i2c)
 {
 	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
 	int ret;
@@ -5474,7 +5474,7 @@ static void rt5677_irq_init(struct i2c_client *i2c)
 	}
 }
 
-static void rt5677_irq_exit(struct i2c_client *i2c)
+static void rt5677_free_irq(struct i2c_client *i2c)
 {
 	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
 	cancel_delayed_work_sync(&rt5677->irq_work);
@@ -5498,6 +5498,7 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	i2c_set_clientdata(i2c, rt5677);
 
 	rt5677->type = id->driver_data;
+
 
 	if (pdata)
 		rt5677->pdata = *pdata;

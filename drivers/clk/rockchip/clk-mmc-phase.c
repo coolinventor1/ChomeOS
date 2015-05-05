@@ -15,6 +15,7 @@
 
 #include <linux/slab.h>
 #include <linux/clk-provider.h>
+#include <linux/clk-private.h>
 #include "clk.h"
 
 struct rockchip_mmc_clock {
@@ -111,6 +112,20 @@ static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 	);
 
 	return 0;
+}
+
+int _rockchip_mmc_set_phase(struct clk *clk, int degrees, int v)
+{
+	struct clk_hw *hw = clk->hw;
+	struct rockchip_mmc_clock *mmc_clock = to_mmc_clock(hw);
+	u8 nineties, remainder;
+	u8 delay_num;
+	u32 raw_value;
+	u64 delay;
+
+	raw_value = ROCKCHIP_MMC_DELAY_SEL | v;
+	raw_value |= degrees << ROCKCHIP_MMC_DELAYNUM_OFFSET;
+	writel(HIWORD_UPDATE(raw_value, 0x07ff, mmc_clock->shift), mmc_clock->reg);
 }
 
 static const struct clk_ops rockchip_mmc_clk_ops = {

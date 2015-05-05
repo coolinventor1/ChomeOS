@@ -1345,9 +1345,11 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 	if (!cmd.error && !data.error) {
 		if (!memcmp(blk_pattern, blk_test, blksz))
 			return 0;
+		dev_info(host->dev,
+			"Tuning error: blk_pattern != blk_test\n");
 		return -EIO;
 	} else {
-		dev_dbg(host->dev,
+		dev_info(host->dev,
 			"Tuning error: cmd.error:%d, data.error:%d\n",
 			cmd.error, data.error);
 		if (cmd.error)
@@ -1355,10 +1357,14 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 		else
 			return data.error;
 	}
+
+	mdelay(1);
 }
 
 #define NUM_PHASES			16
 #define TUNING_ITERATION_TO_PHASE(i)	(DIV_ROUND_UP((i) * 360, NUM_PHASES))
+
+extern int _rockchip_mmc_set_phase(struct clk_hw *hw, int degrees, int v);
 
 static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 					 struct dw_mci_tuning_data *tuning_data)
@@ -1378,6 +1384,7 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	int longest_range_len = -1;
 	int longest_range = -1;
 	int middle_phase;
+	int total_len = 0;
 
 	if (IS_ERR(host->sample_clk)) {
 		dev_err(host->dev, "Tuning clock (sample_clk) not defined.\n");
@@ -1444,14 +1451,16 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 			longest_range = i;
 		}
 
-		dev_dbg(host->dev, "Good phase range %d-%d (%d len)\n",
+		dev_info(host->dev, "Good phase range %d-%d (%d len)\n",
 			TUNING_ITERATION_TO_PHASE(ranges[i].start),
 			TUNING_ITERATION_TO_PHASE(ranges[i].end),
 			len
 		);
+
+		total_len += len;
 	}
 
-	dev_dbg(host->dev, "Best phase range %d-%d (%d len)\n",
+	dev_info(host->dev, "Best phase range %d-%d (%d len)\n",
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].start),
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].end),
 		longest_range_len
@@ -1461,6 +1470,27 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	middle_phase %= NUM_PHASES;
 	dev_info(host->dev, "Successfully tuned phase to %d\n",
 		 TUNING_ITERATION_TO_PHASE(middle_phase));
+
+	if (total_len < 6) {
+		int j;
+		int tuning_buf[200];
+		memset(tuning_buf, 0, sizeof(tuning_buf));
+		for (j = 0; j < 10; j ++) {
+			for (i = 0; i < 130; i ++) {
+				// set delay_num
+				_rockchip_mmc_set_phase(host->sample_clk, i, 0);
+
+				if (dw_mci_tuning_test(slot, opcode,
+							tuning_data, blk_test)) {
+					// record error state
+					tuning_buf[i] ++;
+				}
+			}
+			mdelay(5);
+		}
+		print_hex_dump(KERN_WARNING, "tbl:", DUMP_PREFIX_OFFSET,
+				16, 4, tuning_buf, 130*4, 0);
+	}
 
 	clk_set_phase(host->sample_clk,
 		      TUNING_ITERATION_TO_PHASE(middle_phase));
@@ -1624,7 +1654,7 @@ static int dw_mci_data_complete(struct dw_mci *host, struct mmc_data *data)
 			data->error = -EIO;
 		}
 
-		dev_dbg(host->dev, "data error, status 0x%08x\n", status);
+		dev_info(host->dev, "data error, status 0x%08x\n", status);
 
 		/*
 		 * After an error, there may be data lingering

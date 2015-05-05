@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d026fe9b_971d0b92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-05T18:26:54Z",
+      "side": 1,
+      "message": "This conflict comes from this chromium only patch being in our tree :\n\n810dc8f CHROMIUM: intel_idle: BDW: disable C9/C10 states\n\nPlease change the tag on this commit from UPSTREAM to BACKPORT, and note this conflict in the commit message.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "9cf21897de57a59dae43c362a59c30d5da9c5611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

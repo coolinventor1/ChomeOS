@@ -85,6 +85,11 @@
 	disable-wp;
 };
 
+&usb_otg {
+	dr_mode = "otg";
+	status = "okay";
+};
+
 &vcc50_hdmi {
 	enable-active-high;
 	gpio = <&gpio5 19 GPIO_ACTIVE_HIGH>;

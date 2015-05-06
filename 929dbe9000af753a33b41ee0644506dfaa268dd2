@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2e5992_2b91b950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:30:53Z",
+      "side": 1,
+      "message": "BACKPORT: means you needed to make changes to the patch for it to apply cleanly and/or work on chromeos-3.14\n\nUPSTREAM: means you were able to cherry-pick the patch directly, without any modification.\n\nI think you mean UPSTREAM ... (for all patches in the series)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "929dbe9000af753a33b41ee0644506dfaa268dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_0b96fd48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:30:53Z",
+      "side": 1,
+      "message": "if it is really BACKPORT, add a comment here saying what you needed to change to make the cherry-pick clean and/or work:\n\nExample:\n\n [hl: resolved XXX conflict because chromeos-3.14 doesn\u0027t have YYY]",
+      "revId": "929dbe9000af753a33b41ee0644506dfaa268dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

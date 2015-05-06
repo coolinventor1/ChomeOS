@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1e2d58_3bcd7805",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-06T16:25:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this delay actually runs.\n\nIn the above \"if / else\", you can see:\n* \"if\" part always returns\n* \"else\" part has another \"if / else\"\n  * \"if\" part always returns\n  * \"else part always returns\n\n...so this is a no-op.",
+      "revId": "18608f34ad7830c168adc3b02bb9358a89f00dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24a5a6_90a7cc35",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-06T16:25:08Z",
+      "side": 1,
+      "message": "Do you know if this is actually running?  I haven\u0027t looked in detail at it, but it certainly is different behavior...",
+      "range": {
+        "startLine": 1474,
+        "startChar": 1,
+        "endLine": 1493,
+        "endChar": 2
+      },
+      "revId": "18608f34ad7830c168adc3b02bb9358a89f00dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

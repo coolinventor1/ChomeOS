@@ -415,10 +415,34 @@ static void vop_dsp_hold_valid_irq_enable(struct vop *vop)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
 
+/*
+ * (1) each frame starts at the start of the Vsync pulse which is signaled by
+ *     the "FRAME_SYNC" interrupt.
+ * (2) the active data region of each frame ends at dsp_vact_end
+ * (3) we should program this same number (dsp_vact_end) into dsp_line_frag_num,
+ *      to get "LINE_FLAG" interrupt at the end of the active on screen data.
+ *
+ * VOP_INTR_CTRL0.dsp_line_frag_num = VOP_DSP_VACT_ST_END.dsp_vact_end
+ * Interrupts
+ * LINE_FLAG -------------------------------+
+ * FRAME_SYNC ----+                         |
+ *                |                         |
+ *                v                         v
+ *                | Vsync | Vbp |  Vactive  | Vfp |
+ *                        ^     ^           ^     ^
+ *                        |     |           |     |
+ *                        |     |           |     |
+ * dsp_vs_end ------------+     |           |     |   VOP_DSP_VTOTAL_VS_END
+ * dsp_vact_start --------------+           |     |   VOP_DSP_VACT_ST_END
+ * dsp_vact_end ----------------------------+     |   VOP_DSP_VACT_ST_END
+ * dsp_total -------------------------------------+   VOP_DSP_VTOTAL_VS_END
+ */
+
 static void vop_line_flag_irq_enable(struct vop *vop)
 {
 	unsigned long flags;
 	struct drm_display_mode *mode = &vop->crtc.hwmode;
+	int vact_end = mode->vtotal - mode->vsync_start + mode->vdisplay;
 
 	if (WARN_ON(!vop->is_enabled))
 		return;
@@ -426,7 +450,7 @@ static void vop_line_flag_irq_enable(struct vop *vop)
 	spin_lock_irqsave(&vop->irq_lock, flags);
 
 	vop_mask_write(vop, INTR_CTRL0, DSP_LINE_NUM_MASK | LINE_FLAG_INTR_MASK,
-		       DSP_LINE_NUM(mode->vsync_end) | LINE_FLAG_INTR_EN(1));
+		       DSP_LINE_NUM(vact_end) | LINE_FLAG_INTR_EN(1));
 
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
@@ -1053,9 +1077,59 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
 {
+	u64 dmcc;
+	u64 vblank_cycles;
+	u64 clk_rate = adjusted_mode->clock * 1000;
+
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0 ||
 	    (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE))
 		return false;
+
+	/* required DMC time in pixel clock cycles */
+	dmcc = (u64)(DMC_SET_RATE_TIME_NS + DMC_PAUSE_CPU_TIME_NS) * clk_rate;
+	if (do_div(dmcc, NSEC_PER_SEC))
+		dmcc++;
+	/* current usable blank time in cycles */
+	vblank_cycles = adjusted_mode->htotal
+		      * (adjusted_mode->vtotal - adjusted_mode->vsync_start);
+
+	if (dmcc > vblank_cycles) {
+		u64 new_htotal;
+		u64 new_vtotal;
+		u64 clk_per_frame = clk_rate;
+		int delta;
+
+		do_div(clk_per_frame, drm_mode_vrefresh(adjusted_mode));
+
+		new_htotal = clk_per_frame - dmcc;
+		do_div(new_htotal, adjusted_mode->vsync_start);
+
+		new_vtotal = clk_per_frame;
+		if (do_div(new_vtotal, (u32)new_htotal))
+			new_vtotal++;
+
+		delta = (int)new_htotal - adjusted_mode->htotal;
+		adjusted_mode->hsync_start += delta;
+		if (adjusted_mode->hsync_start < adjusted_mode->hdisplay + 4) {
+			adjusted_mode->hsync_start = adjusted_mode->hdisplay
+						   + 4;
+		}
+		adjusted_mode->hsync_end += delta;
+		adjusted_mode->htotal += delta;
+
+		delta = (int)new_vtotal - adjusted_mode->vtotal;
+		adjusted_mode->vsync_end += delta;
+		adjusted_mode->vtotal += delta;
+
+		adjusted_mode->hsync = 0;
+		adjusted_mode->hsync = drm_mode_hsync(adjusted_mode);
+		adjusted_mode->vrefresh = 0;
+		adjusted_mode->vrefresh = drm_mode_vrefresh(adjusted_mode);
+		drm_mode_set_crtcinfo(adjusted_mode, 0);
+		vblank_cycles = adjusted_mode->htotal * (adjusted_mode->vtotal
+				 - adjusted_mode->vsync_start);
+		WARN_ON(dmcc > vblank_cycles);
+	}
 
 	return true;
 }
@@ -1179,6 +1253,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	vblank_time = (adjusted_mode->vtotal - adjusted_mode->vdisplay);
 	vblank_time *= (u64)NSEC_PER_SEC * adjusted_mode->htotal;
 	do_div(vblank_time, clk_get_rate(vop->dclk));
+	do_div(vblank_time, drm_mode_vrefresh(adjusted_mode));
 
 	if (vblank_time > DMC_SET_RATE_TIME_NS + DMC_PAUSE_CPU_TIME_NS) {
 		rockchip_dmc_lock();

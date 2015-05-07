@@ -1,0 +1,18 @@
+* Mediatek Video Process Unit
+
+Video Processor Unit is a hw video controller. It can accepts commands from
+Application Processor.
+
+Required properties:
+  - compatible: "mediatek,mt8173-vpu"
+  - reg: physical base address of the vpu sram and vpu register, length of
+    memory mapped region, 0x30000 and 0x100 respectively.
+  - interrupts: interrupt number to the cpu.
+
+Example:
+	vpu: vpu@10020000 {
+		compatible = "mediatek,mt8173-vpu";
+		reg = <0 0x10020000 0 0x30000>,
+		      <0 0x10050000 0 0x100>;
+		interrupts = <0 166 IRQ_TYPE_LEVEL_HIGH>;
+	};

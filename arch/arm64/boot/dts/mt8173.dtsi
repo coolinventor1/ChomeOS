@@ -294,6 +294,13 @@
 			clock-names = "spi", "wrap";
 		};
 
+		vpu: vpu@10020000 {
+			compatible = "mediatek,mt8173-vpu";
+			reg = <0 0x10020000 0 0x30000>,
+			      <0 0x10050000 0 0x100>;
+			interrupts = <0 166 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
 		sysirq: intpol-controller@10200620 {
 			compatible = "mediatek,mt8173-sysirq",
 				     "mediatek,mt6577-sysirq";
@@ -690,10 +697,33 @@
 			clock-names = "larb_sub0", "larb_sub1";
 		};
 
-		vdecsys: vdecsys@16000000 {
-			compatible = "mediatek,mt8173-vdecsys", "syscon";
-			reg = <0 0x16000000 0 0x1000>;
-			#clock-cells = <1>;
+		vcodec: vcodec@16000000 {
+			compatible = "mediatek,mt8173-vcodec";
+			reg = <0 0x16000000 0 0x100>,		/* VDEC_SYS */
+			      <0 0x16020000 0 0x1000>,		/* VDEC_MISC */
+			      <0 0x16021000 0 0x800>,		/* VDEC_LD */
+			      <0 0x16021800 0 0x800>,		/* VDEC_TOP */
+			      <0 0x16022000 0 0x1000>,		/* VDEC_CM */
+			      <0 0x16023000 0 0x1000>,		/* VDEC_AD */
+			      <0 0x16024000 0 0x1000>,		/* VDEC_AV */
+			      <0 0x16025000 0 0x1000>;		/* VDEC_PP */
+			interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_LOW>;
+			larb = <&larb1>;
+			iommus = <&iommu M4U_PORT_HW_VDEC_MC_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PP_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_AVC_MV_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PRED_RD_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PRED_WR_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_VLD_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_VLD2_EXT>;
+			clocks = <&scpsys SCP_SYS_VDE>,
+				 <&topckgen TOP_VDEC_SEL>,
+				 <&topckgen TOP_SYSPLL_D3>,
+				 <&apmixedsys APMIXED_VCODECPLL>;
+			clock-names = "vdec_pw",
+				      "syspll_d3",
+				      "vdecpll",
+				      "vdec_sel";
 		};
 
 		larb1: larb@16010000 {

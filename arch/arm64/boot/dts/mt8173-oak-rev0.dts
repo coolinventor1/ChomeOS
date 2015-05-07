@@ -80,6 +80,11 @@
 	};
 };
 
+&gpu {
+	mfgsys-power-supply = <&mt6397_vgpu_reg>;
+	status = "okay";
+};
+
 &pio {
 	spi_gpio0_pins: spi@ec0 {
 		pins1 {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1e2d58_90ffb777",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-05-07T17:04:51Z",
+      "side": 1,
+      "message": "Want to hoist all of the crypto ops to common?",
+      "revId": "f5aebe7b075ec7bad435e0b75bf412174f4ce47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

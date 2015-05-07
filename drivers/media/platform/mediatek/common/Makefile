@@ -1,0 +1,7 @@
+obj-y += \
+    venc_drv_if.o
+
+ccflags-y += \
+    -I$(srctree)/include/ \
+    -I$(srctree)/drivers/media/platform/mediatek \
+    -I$(srctree)/drivers/media/platform/mediatek/include \

@@ -1077,9 +1077,64 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
 {
+	u64 dmc_cycles;
+	u64 vblank_cycles;
+	u64 new_htotal;
+	u64 new_vtotal;
+	u64 clk_per_frame = (u64)adjusted_mode->clock * 1000;
+	int delta;
+
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0 ||
 	    (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE))
 		return false;
+
+	/* required DMC time in pixel clock cycles */
+	dmc_cycles = (u64)(DMC_SET_RATE_TIME_NS + DMC_PAUSE_CPU_TIME_NS) *
+		     (u64)adjusted_mode->clock;
+	if (do_div(dmc_cycles, NSEC_PER_MSEC))
+		dmc_cycles++;
+
+	/* current usable blank time in cycles */
+	vblank_cycles = adjusted_mode->htotal *
+			(adjusted_mode->vtotal - adjusted_mode->vsync_start);
+
+	if (dmc_cycles <= vblank_cycles)
+		return;
+
+	do_div(clk_per_frame, drm_mode_vrefresh(adjusted_mode));
+
+	new_htotal = clk_per_frame - dmc_cycles;
+	do_div(new_htotal, adjusted_mode->vsync_start);
+
+	new_vtotal = clk_per_frame;
+	if (do_div(new_vtotal, (u32)new_htotal))
+		new_vtotal++;
+
+	delta = (int)new_htotal - adjusted_mode->htotal;
+	/* Making hsync shorter causes image distortion and we should have
+	 * enough front porch time to cut from first. Make sure there is
+	 * some (4 cycles) front porch left. I saw 4 cycles used in other
+	 * modes so it seems to be reasonable minumum.
+	 */
+	adjusted_mode->hsync_start += delta;
+	if (adjusted_mode->hsync_start < adjusted_mode->hdisplay + 4) {
+		adjusted_mode->hsync_start = adjusted_mode->hdisplay + 4;
+	}
+	adjusted_mode->hsync_end += delta;
+	adjusted_mode->htotal += delta;
+
+	delta = (int)new_vtotal - adjusted_mode->vtotal;
+	adjusted_mode->vsync_end += delta;
+	adjusted_mode->vtotal += delta;
+
+	adjusted_mode->hsync = 0;
+	adjusted_mode->hsync = drm_mode_hsync(adjusted_mode);
+	adjusted_mode->vrefresh = 0;
+	adjusted_mode->vrefresh = drm_mode_vrefresh(adjusted_mode);
+	drm_mode_set_crtcinfo(adjusted_mode, 0);
+	vblank_cycles = adjusted_mode->htotal * (adjusted_mode->vtotal -
+			adjusted_mode->vsync_start);
+	WARN_ON(dmc_cycles > vblank_cycles);
 
 	return true;
 }

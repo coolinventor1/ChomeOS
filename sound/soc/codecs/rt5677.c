@@ -802,7 +802,7 @@ static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
 	regmap_write(rt5677->regmap, RT5677_GLB_CLK2, 0x0080);
 
 	/* Clock source for Mono L ADC = clk_sys2 */
-	regmap_update_bits(rt5677->regmap, RT5677_ASRC_6, 0xf000, 0x7000);
+	//regmap_update_bits(rt5677->regmap, RT5677_ASRC_6, 0xf000, 0x7000);
 
 	/* SAD Threshold1 */
 	regmap_write(rt5677->regmap, RT5677_VAD_CTRL2, 0x013f);
@@ -2944,7 +2944,9 @@ static const struct snd_soc_dapm_widget rt5677_dapm_widgets[] = {
 		0),
 	SND_SOC_DAPM_SUPPLY_S("DMIC STO4 ASRC", 1, RT5677_ASRC_2, 8, 0, NULL,
 		0),
-	SND_SOC_DAPM_SUPPLY_S("DMIC MONO L ASRC", 1, RT5677_ASRC_2, 7, 0, NULL,
+	//SND_SOC_DAPM_SUPPLY_S("DMIC MONO L ASRC", 1, RT5677_ASRC_2, 7, 0, NULL,
+	//	0),
+	SND_SOC_DAPM_SUPPLY_S("DMIC MONO L ASRC", 1, SND_SOC_NOPM, 0, 0, NULL,
 		0),
 	SND_SOC_DAPM_SUPPLY_S("DMIC MONO R ASRC", 1, RT5677_ASRC_2, 6, 0, NULL,
 		0),
@@ -4440,9 +4442,9 @@ static int rt5677_hw_params(struct snd_pcm_substream *substream,
 	bclk_ms = frame_size > 32;
 	rt5677->bclk[dai->id] = rt5677->lrck[dai->id] * (32 << bclk_ms);
 
-	dev_dbg(dai->dev, "bclk is %dHz and lrck is %dHz\n",
+	dev_info(dai->dev, "bclk is %dHz and lrck is %dHz\n",
 		rt5677->bclk[dai->id], rt5677->lrck[dai->id]);
-	dev_dbg(dai->dev, "bclk_ms is %d and pre_div is %d for iis %d\n",
+	dev_info(dai->dev, "bclk_ms is %d and pre_div is %d for iis %d\n",
 				bclk_ms, pre_div, dai->id);
 
 	switch (params_width(params)) {
@@ -5969,17 +5971,17 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 	if (rt5677->pdata.asrc_en) {
 		/* Enable I2S1 ASRC Function */
-		regmap_write(rt5677->regmap, RT5677_ASRC_1, 0x0001);
+		// regmap_write(rt5677->regmap, RT5677_ASRC_1, 0x0001);
 		/*
 		 * Enable DAC ASRC for Stereo DAC
 		 * Enable DMIC ASRC for Stereo1 ADC
 		 * Enable ADC ASRC for Stereo1
 		 */
-		regmap_write(rt5677->regmap, RT5677_ASRC_2, 0x4820);
+		// regmap_write(rt5677->regmap, RT5677_ASRC_2, 0x4820);
 		/* ASRC Clock Source for Stereo DAC = clk_i2s1_asrc */
-		regmap_write(rt5677->regmap, RT5677_ASRC_3, 0x1000);
+		// regmap_write(rt5677->regmap, RT5677_ASRC_3, 0x1000);
 		/* ASRC Clock Source for Stereo1 ADC = clk_i2s1_asrc */
-		regmap_write(rt5677->regmap, RT5677_ASRC_5, 0x1000);
+		// regmap_write(rt5677->regmap, RT5677_ASRC_5, 0x1000);
 		/* Initial value of ASRC tracking for I2S1 of 48K sample rate
 		and 24M MCLK */
 		regmap_write(rt5677->regmap, RT5677_ASRC_13, 0x126e);

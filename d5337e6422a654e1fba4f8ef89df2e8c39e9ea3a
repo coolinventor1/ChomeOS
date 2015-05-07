@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d338df4_f5b5cabf",
+        "filename": "drivers/clk/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T17:27:16Z",
+      "side": 1,
+      "message": "Do not change permissions.",
+      "revId": "d5337e6422a654e1fba4f8ef89df2e8c39e9ea3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_f8c5c5bd",
+        "filename": "drivers/clk/mediatek/clk-mt8173.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T17:27:16Z",
+      "side": 1,
+      "message": "do not change file permissions.",
+      "revId": "d5337e6422a654e1fba4f8ef89df2e8c39e9ea3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

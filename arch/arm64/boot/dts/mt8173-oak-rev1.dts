@@ -51,7 +51,7 @@
 	};
 
 	panel: panel {
-		compatible = "lg,ld070wx3-sl01";/* for 800 x 1280 panel */
+		compatible = "innolux,n116bge";
 	};
 
 	sdio_fixed_3v3: fixedregulator@0 {
@@ -131,7 +131,8 @@
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
-&drm0 {
+&dsi {
+	disp-bdg-supply = <&mt6397_vgp2_reg>;
 	mediatek,width = <1368>;
 	mediatek,height = <768>;
 	mediatek,mipi-tx-burst-freq = <150>;

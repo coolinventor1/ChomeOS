@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2e5992_5448221e",
+        "filename": "arch/arm64/boot/dts/mt8173-oak-rev1.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T12:24:01Z",
+      "side": 1,
+      "message": "I think I need an explicit CONFIG_SPI_GPIO to get this to work.\n\nAny idea why it does not work with just the MT8173\u0027s SPI driver: CONFIG_SPI_MT65XX\n\n(added later in this patch set)",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "50539079ae72a2280407e2b154301aaa47824ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

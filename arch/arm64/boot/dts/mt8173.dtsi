@@ -445,6 +445,25 @@
 			clock-names = "peri_usb0", "peri_usb1";
 		};
 
+		gpu: mfgsys-gpu@13000000 {
+			compatible = "mediatek,mt8173-gpu";
+			reg = <0 0x13000000 0 0xFFFF>, <0 0x13fff000 0 0x1000>;
+			clocks = <&apmixedsys CLK_APMIXED_MMPLL>,
+				 <&mfgsys CLK_MFG_AXI>,
+				 <&mfgsys CLK_MFG_MEM>,
+				 <&mfgsys CLK_MFG_G3D>,
+				 <&mfgsys CLK_MFG_26M>;
+			clock-names = "mmpll_clk",
+				      "mfg_axi",
+				      "mfg_mem",
+				      "mfg_g3d",
+				      "mfg_26m";
+
+			interrupts = <0 217 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "RGX";
+			status = "disabled";
+		};
+
 		mfgsys: mfgsys@13fff000 {
 			compatible = "mediatek,mt8173-mfgsys", "syscon";
 			reg = <0 0x13fff000 0 0x1000>;

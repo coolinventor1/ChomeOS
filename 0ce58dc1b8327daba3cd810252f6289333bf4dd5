@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d70e1c2_7fc3c7dc",
+        "filename": "drivers/hid/hid-rmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-08T21:10:37Z",
+      "side": 1,
+      "message": "You need to hold input-\u003emutex while checking (and acting upon) value of input-\u003einhibited.",
+      "revId": "0ce58dc1b8327daba3cd810252f6289333bf4dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6d15ec_ce1d8390",
+        "filename": "drivers/hid/hid-rmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-08T21:10:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0ce58dc1b8327daba3cd810252f6289333bf4dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9033a6f4_814e484c",
         "filename": "drivers/hid/hid-rmi.c",
         "patchSetId": 1

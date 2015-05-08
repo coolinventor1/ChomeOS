@@ -1,0 +1,413 @@
+/*
+ * Copyright (c) 2015 MediaTek Inc.
+ * Author: PC Chen <pc.chen@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include <linux/slab.h>
+
+#include "mtk_vcodec_intr.h"
+#include "mtk_vcodec_util.h"
+
+#include "vdec_h264_decode.h"
+
+const unsigned int WAIT_INTR_TIMEOUT = 200;
+
+static int alloc_mv_buf(struct vdec_h264_inst *inst, unsigned int buf_sz,
+			bool free)
+{
+	int i;
+	int err;
+	struct mtk_vcodec_mem *mem = NULL;
+
+	for (i = 0; i < H264_MAX_FB_NUM; i++) {
+		mem = &inst->m_mvbuf[i];
+		if (free)
+			err = mtk_vcodec_mem_free(inst->ctx, mem);
+		mem->size = buf_sz;
+		err = mtk_vcodec_mem_alloc(inst->ctx, mem);
+		if (err) {
+			pr_err("failed to allocate mv buf\n");
+			return -ENOMEM;
+		}
+		inst->vsi->mv_buf_pa[i] = (unsigned int)mem->pa;
+	}
+
+	return 0;
+}
+
+static void free_all_working_buf(struct vdec_h264_inst *inst)
+{
+	int i;
+	struct mtk_vcodec_mem *mem = NULL;
+
+	if (!inst)
+		return;
+
+	pr_debug("%s()->\n", __func__);
+
+	mem = &inst->ppl_buf;
+	if (mem->va)
+		mtk_vcodec_mem_free(inst->ctx, mem);
+
+	for (i = 0; i < H264_MAX_FB_NUM; i++) {
+		mem = &inst->m_mvbuf[i];
+		if (mem->va)
+			mtk_vcodec_mem_free(inst->ctx, mem);
+	}
+}
+
+static int allocate_all_working_buf(struct vdec_h264_inst *inst,
+				    struct vdec_seq_info *seq)
+{
+	int err = 0;
+	unsigned int mv_buf_sz;
+
+	inst->ppl_buf.size = BUF_PREDICTION_SZ + BUF_PP_SZ + BUF_LD_SZ;
+	err = mtk_vcodec_mem_alloc(inst->ctx, &inst->ppl_buf);
+	if (err) {
+		pr_err("failed to allocate ppl buf\n");
+		return -ENOMEM;
+	}
+	inst->vsi->ppl_buf_pa = (unsigned int)inst->ppl_buf.pa;
+
+	mv_buf_sz = 4 * 16 * (seq->width/16) * (seq->height/16);
+	err = alloc_mv_buf(inst, mv_buf_sz, false);
+	if (err != 0)
+		return -ENOMEM;
+
+	return 0;
+}
+
+static int put_fb_to_free(struct vdec_h264_inst *inst, struct vdec_fb *fb)
+{
+	int i;
+	struct h264_fb_list *list;
+
+	if (!inst || !fb)
+		return -EINVAL;
+
+	pr_debug("[FB] put fb into free_list @(0x%lx, 0x%lx)\n",
+		 fb->base.va, fb->base.pa);
+
+	for (i = 0; i < H264_MAX_FB_NUM; i++) {
+		list = &inst->vsi->fb_list_free[i];
+		if (NULL == list->fb) {
+			list->fb = fb;
+			break;
+		}
+	}
+
+	if (i >= H264_MAX_FB_NUM) {
+		pr_err("[FB] can not find free node to set fb\n");
+		return -EBUSY;
+	}
+
+	return 0;
+}
+
+int get_fb_from_free(struct vdec_h264_inst *inst, struct vdec_fb **pp_fb)
+{
+	int i;
+	struct h264_fb_list *list;
+
+	if (!inst || !pp_fb)
+		return -EINVAL;
+
+	for (i = 0; i < H264_MAX_FB_NUM; i++) {
+		list = &inst->vsi->fb_list_free[i];
+		if (NULL != list->fb) {
+			*pp_fb = list->fb;
+			list->fb = NULL;
+			break;
+		}
+	}
+
+	if (i >= H264_MAX_FB_NUM) {
+		pr_debug("[FB] there is no free fb on the list\n");
+		return -EBUSY;
+	}
+
+	pr_debug("[FB] get fb from free list @ (0x%lx)\n",
+		 (*pp_fb)->base.va);
+
+	return 0;
+}
+
+static int get_fb_from_disp(struct vdec_h264_inst *inst, struct vdec_fb **pp_fb)
+{
+	int i;
+	int min_idx = H264_MAX_FB_NUM;
+	int min_poc = 0x7FFFFFFF;
+	struct h264_fb_list *list;
+
+	if (!inst || !pp_fb)
+		return -EINVAL;
+
+	for (i = 0; i < H264_MAX_FB_NUM; i++) {
+		list = &inst->vsi->fb_list_disp[i];
+		if (NULL != list->fb && min_poc > list->poc) {
+			min_idx = i;
+			min_poc = list->poc;
+		}
+	}
+
+	if (min_idx == H264_MAX_FB_NUM) {
+		*pp_fb = NULL;
+		pr_debug("[FB] there is no display fb on the list\n");
+		return -EBUSY;
+	}
+
+	list = &inst->vsi->fb_list_disp[min_idx];
+	*pp_fb = list->fb;
+	list->fb = NULL;
+	pr_debug("[FB] get fb from disp_list %p (POC %d,0x%lx)\n",
+		 *pp_fb, list->poc, (*pp_fb)->base.va);
+
+	return 0;
+}
+
+int vdec_h264_destroy(unsigned long h_inst)
+{
+	struct vdec_h264_inst *inst = NULL;
+
+	pr_info("%s()->\n", __func__);
+	if (!h_inst)
+		return -EINVAL;
+
+	inst = (struct vdec_h264_inst *)h_inst;
+
+	vdec_h264_vpu_deinit(inst);
+	free_all_working_buf(inst);
+
+	kfree(inst);
+	return 0;
+}
+
+int vdec_h264_open(struct vdec_h264 *h, unsigned char *bs_buf,
+		   unsigned int buf_sz, unsigned int bs_pa,
+		   unsigned long *h_inst, struct vdec_seq_info *seq)
+{
+	struct vdec_h264_inst *inst = NULL;
+	int err;
+
+	pr_debug("->%s() buf=%p pa=0x%x sz=0x%x\n", __func__, bs_buf,
+		 bs_pa, buf_sz);
+
+	if (!h	|| !bs_buf || (buf_sz <= 0) || !h_inst || !seq)
+		return -EINVAL;
+
+	inst = kzalloc(sizeof(*inst), GFP_KERNEL);
+	if (!inst)
+		return -ENOMEM;
+
+	inst->ctx = h->ctx;
+	inst->dev = mtk_vcodec_get_plat_dev(h->ctx);
+	inst->ctx_id = mtk_vcodec_get_ctx_id(h->ctx);
+
+	err = vdec_h264_vpu_init((void *)inst, bs_pa, buf_sz);
+	if (err)
+		goto error;
+
+	err = vdec_h264_vpu_get_param((void *)inst, VDEC_H264_GET_SEQ_INFO,
+				      seq);
+	if (err)
+		goto error;
+
+	err = allocate_all_working_buf(inst, seq);
+	if (err)
+		goto error;
+
+	pr_debug("%s() H264 Instance >> %p\n", __func__, inst);
+
+	*h_inst = (unsigned long)inst;
+	return 0;
+error:
+	free_all_working_buf(inst);
+	kfree(inst);
+
+	return err;
+}
+
+static int check_start_code(unsigned char *data, unsigned int data_sz,
+			    unsigned int *offset)
+{
+	int idx = 0;
+
+	/* A start code is 2 or 3 0x00 bytes followed with a 0x01 byte */
+	if (0 == data[idx]) {
+		idx = 0;
+		while (data[idx] != 0x01) {
+			if (data[idx] != 0x0)
+				return -EILSEQ;
+			idx++;
+			if (idx >= data_sz)
+				return -EILSEQ;
+		}
+		idx++;
+	}
+
+	if (idx > 4)
+		return -EILSEQ;
+
+	*offset = idx;
+	return 0;
+}
+
+int vdec_h264_decode(unsigned long h_inst, unsigned char *buf,
+		     unsigned int buf_sz, struct vdec_ringbuf *bs,
+		     struct vdec_fb *fb)
+{
+	struct vdec_h264_inst *inst = NULL;
+	int idx = 0;
+	int err = 0;
+	unsigned int nal_start;
+	unsigned int nal_type;
+	unsigned int res_chg;
+	unsigned long vdec_fb_addr;
+	unsigned int fb_pa;
+
+	if (!h_inst)
+		goto err_free_fb_out;
+
+	inst = (struct vdec_h264_inst *)h_inst;
+
+	fb_pa = fb ? (unsigned int)fb->base.pa : 0;
+
+	pr_debug("\n ### %s() ### [%d] FB PA=0x%x(0x%lx)->\n", __func__,
+		 inst->num_nalu, fb_pa, (unsigned long)fb);
+
+	vdec_fb_addr = (unsigned long)fb;
+
+	if (bs == NULL) {
+		vdec_h264_vpu_dec_start(inst, 0, 0, vdec_fb_addr, fb_pa,
+					0, &res_chg);
+		return 0;
+	}
+
+	err = check_start_code(buf, buf_sz, &idx);
+	if (err)
+		goto err_free_fb_out;
+
+	nal_start = buf[idx];
+	nal_type = NAL_TYPE(buf[idx]);
+	pr_debug("\n -- NALU[%d] type %d --\n", inst->num_nalu, nal_type);
+
+	if (nal_type == H264_PPS) {
+		if (buf_sz > BUF_HDR_PARSING_SZ) {
+			err = -EILSEQ;
+			goto err_free_fb_out;
+		}
+		buf_sz -= idx;
+		memcpy(inst->vpu.hdr_buf, buf+idx, buf_sz);
+	}
+
+	err = vdec_h264_vpu_dec_start(inst, bs->base.pa, buf_sz, vdec_fb_addr,
+				      fb_pa, nal_start, &res_chg);
+	if (err)
+		return err;
+
+	if (res_chg) {
+		struct vdec_pic_info pic;
+		unsigned int mv_buf_sz;
+
+		err = vdec_h264_vpu_get_param(inst, VDEC_H264_GET_PIC_INFO,
+					      &pic);
+		if (err)
+			return err;
+
+		mv_buf_sz = 4 * 16 * (pic.buf_w/16) * (pic.buf_h/16);
+		err = alloc_mv_buf(inst, mv_buf_sz, true);
+		if (err)
+			return err;
+	}
+
+	if ((nal_type == NON_IDR_SLICE) ||
+	    (nal_type == IDR_SLICE)) {
+		/* wait decoder done interrupt */
+		mtk_vcodec_wait_for_done_ctx(inst->ctx, MTK_INST_IRQ_RECEIVED,
+					     WAIT_INTR_TIMEOUT, true);
+		vdec_h264_vpu_dec_end(inst);
+	}
+
+	pr_debug("\n ### %s() ### [%d] <-\n", __func__, inst->num_nalu);
+	inst->num_nalu++;
+	return 0;
+
+err_free_fb_out:
+	put_fb_to_free(inst, fb);
+	return err;
+}
+
+int vdec_h264_get_disp_fb(unsigned long h_inst, struct vdec_fb **pp_fb)
+{
+	struct vdec_h264_inst *inst;
+	struct vdec_fb *fb = NULL;
+	int err;
+
+	if (!h_inst || !pp_fb)
+		return -EINVAL;
+
+	inst = (struct vdec_h264_inst *)h_inst;
+	err = get_fb_from_disp(inst, &fb);
+	*pp_fb = fb;
+
+	return err;
+}
+
+int vdec_h264_get_free_fb(unsigned long h_inst, struct vdec_fb **pp_fb)
+{
+	struct vdec_h264_inst *inst;
+	struct vdec_fb *fb = NULL;
+	int err;
+
+	if (!h_inst || !pp_fb)
+		return -EINVAL;
+
+	inst = (struct vdec_h264_inst *)h_inst;
+	err = get_fb_from_free(inst, &fb);
+	*pp_fb = fb;
+
+	return err;
+}
+
+int vdec_h264_get_para(unsigned long h_inst, enum vdec_get_type type,
+		       void *in, void *out)
+{
+	struct vdec_h264_inst *inst;
+	unsigned int param_id;
+	int err;
+
+	if (!h_inst || !out)
+		return -EINVAL;
+
+	inst = (struct vdec_h264_inst *)h_inst;
+
+	switch (type) {
+	case GET_TYPE_GET_PICTURE_INFO:
+		param_id = VDEC_H264_GET_PIC_INFO;
+		break;
+
+	case GET_TYPE_QUERY_VIDEO_DPB_SIZE:
+		param_id = VDEC_H264_GET_DPB_SIZE;
+		break;
+
+	case GET_TYPE_GET_FRAME_CROP_INFO:
+		param_id = VDEC_H264_GET_CROP_INFO;
+		break;
+
+	default:
+		return -EINVAL;
+	}
+
+	err = vdec_h264_vpu_get_param(inst, param_id, out);
+	return err;
+}

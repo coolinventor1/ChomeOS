@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d39c1d0_a56036b6",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:43:03Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem right.  You might want to enable external control even if you didn\u0027t have a GPIO specified here if someone else was the one controlling the GPIO.  Could be controlled by some automatic feature of the AP (maybe a pin that automatically sets when device goes to sleep or turns off) or controlled by some other embedded controller...\n\nCertainly if you have an enable_gpio, though, you _must_ have enable_external_control, right?",
+      "range": {
+        "startLine": 393,
+        "startChar": 34,
+        "endLine": 393,
+        "endChar": 68
+      },
+      "revId": "f421a3b5309e16cc4119e65e2cd7e3449a02d24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d407d41_ab436204",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:43:03Z",
+      "side": 1,
+      "message": "device tree bindings?\n\n...should this be plural?  Would need to research, but again I always seem to see \"gpios\" even when only one gpio...\n\n...ideally should use gpiod, though you\u0027d have to figure out how that matches with any old code filling in platform data (is there any?).",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 33
+      },
+      "revId": "f421a3b5309e16cc4119e65e2cd7e3449a02d24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d36f5df_c130cc96",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:43:03Z",
+      "side": 1,
+      "message": "|| seems wrong here.  You\u0027ll end up setting ena_gpio to something invalid...",
+      "range": {
+        "startLine": 573,
+        "startChar": 38,
+        "endLine": 573,
+        "endChar": 40
+      },
+      "revId": "f421a3b5309e16cc4119e65e2cd7e3449a02d24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d36f5df_816c0489",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:43:03Z",
+      "side": 1,
+      "message": "I\u0027m probably missing something, but why is the code for the two PMICs so different.  In both cases the GPIO is 1 to enable and 0 to disable, right?  The only thing different is the register bit that you set...",
+      "range": {
+        "startLine": 589,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 15
+      },
+      "revId": "f421a3b5309e16cc4119e65e2cd7e3449a02d24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

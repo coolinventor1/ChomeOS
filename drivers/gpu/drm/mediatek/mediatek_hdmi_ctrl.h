@@ -142,6 +142,7 @@ struct mediatek_hdmi_context {
 	struct dentry *debugfs;
 	#endif
 	struct meidatek_hdmi_display_node *display_node;
+	bool dvi_mode;
 	int en_5v_gpio;
 	int htplg_gpio;
 	int flt_n_5v_gpio;
@@ -180,10 +181,6 @@ bool mtk_hdmi_signal_on(struct mediatek_hdmi_context *hdmi_context);
 bool mtk_hdmi_signal_off(struct mediatek_hdmi_context *hdmi_context);
 bool mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 				      void *private_data);
-
 int mtk_drm_hdmi_debugfs_init(struct mediatek_hdmi_context *hdmi_context);
 void mtk_drm_hdmi_debugfs_exit(struct mediatek_hdmi_context *hdmi_context);
-
-
-
 #endif /*  */

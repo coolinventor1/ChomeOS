@@ -119,6 +119,8 @@ static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
 	if (!edid)
 		return -ENODEV;
 
+	hdmi_context->dvi_mode = !drm_detect_hdmi_monitor(edid);
+
 	drm_mode_connector_update_edid_property(conn, edid);
 
 	return drm_add_edid_modes(conn, edid);

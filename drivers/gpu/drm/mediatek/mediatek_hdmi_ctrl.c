@@ -215,8 +215,7 @@ static bool mtk_hdmi_video_set_display_mode(struct mediatek_hdmi_context
 	mtk_hdmi_hw_reset(hdmi_context, false);
 	mtk_hdmi_hw_enable_notice(hdmi_context, true);
 	mtk_hdmi_hw_write_int_mask(hdmi_context, 0xff);
-	mtk_hdmi_hw_enable_dvi_mode(hdmi_context, false);
-
+	mtk_hdmi_hw_enable_dvi_mode(hdmi_context, hdmi_context->dvi_mode);
 	mtk_hdmi_hw_ncts_auto_write_enable(hdmi_context, true);
 
 	mtk_hdmi_hw_msic_setting(hdmi_context, mode);

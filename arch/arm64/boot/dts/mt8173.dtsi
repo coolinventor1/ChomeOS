@@ -525,7 +525,7 @@
 			reg = <0 0x11220000 0 0x1000>,
 			      <0 0x11221000 0 0x9000>;
 			interrupts = <GIC_SPI 134 IRQ_TYPE_EDGE_FALLING>;
-			/* power-domains = <&scpsys MT8173_POWER_DOMAIN_AUDIO>; */
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_AUDIO>;
 			clocks = <&infracfg INFRA_AUDIO>,
 				 <&topckgen TOP_AUDIO_SEL>,
 				 <&topckgen TOP_AUD_INTBUS_SEL>,

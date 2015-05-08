@@ -1179,6 +1179,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	vblank_time = (adjusted_mode->vtotal - adjusted_mode->vdisplay);
 	vblank_time *= (u64)NSEC_PER_SEC * adjusted_mode->htotal;
 	do_div(vblank_time, clk_get_rate(vop->dclk));
+	do_div(vblank_time, drm_mode_vrefresh(adjusted_mode));
 
 	if (vblank_time > DMC_SET_RATE_TIME_NS + DMC_PAUSE_CPU_TIME_NS) {
 		rockchip_dmc_lock();

@@ -1550,13 +1550,28 @@ gf100_gr_ctor_fw(struct gf100_gr_priv *priv, const char *fwname,
 {
 	struct nvkm_device *device = nv_device(priv);
 	const struct firmware *fw;
-	char f[32];
+	char f[64];
 	int ret;
+	char chip[10];
 
-	snprintf(f, sizeof(f), "nouveau/nv%02x_%s", device->chipset, fwname);
+	memset(chip, 0, sizeof(chip));
+	switch (device->chipset) {
+	case 0xea:
+		memcpy(chip, "tegra124", 8);
+		break;
+	case 0x12b:
+		memcpy(chip, "tegra210", 8);
+		break;
+	default:
+		WARN(1, "Unknown chip, unable to load the FW.\n");
+		return -EINVAL;
+	}
+
+	snprintf(f, sizeof(f), "nvidia/%s/nv%02x_%s",
+			chip, device->chipset, fwname);
 	ret = request_firmware(&fw, f, nv_device_base(device));
 	if (ret) {
-		snprintf(f, sizeof(f), "nouveau/%s", fwname);
+		snprintf(f, sizeof(f), "nvidia/%s/%s", chip, fwname);
 		ret = request_firmware(&fw, f, nv_device_base(device));
 		if (ret) {
 			nv_error(priv, "failed to load %s\n", fwname);

@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d70e1c2_484e474b",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "optional extra-nitty: nice to put a comma even after the last of the enum to make future diffs less.  ;)",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6d15ec_e1ebb5ef",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "nitty: doesn\u0027t match other multiline comments in the same file, which have a \"/*\" by itself on the first line.",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d679d0f_2ce52bd3",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "Without reading the datasheet, I\u0027m confused.\n\nWhat I see below:\n* On max8973: enable_external_control means bit 7 is 0.\n* On max77621: enable_external_control means bit 7 is 1. \n\n...not sure what that has to do with ANDing and ORing bits...\n\nAh, I see, I think.  On max8973:\n* 1 in this bit means it\u0027s forced on.\n* 0 in this bit means controlled by EN pin.\n\nOn max77621:\n* 1 in this bit means nShutdown can control it.\n* 0 in this bit means it\u0027s forced off.\n\nMaybe including that would help?",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d679d0f_ecb5f3bf",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "Should there be an else here?  Does \"!max-\u003eenable_external_control\" mean that you want to leave whatever firmware set of that you want to do the opposite of \"enable_external_control\"",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6d15ec_efb72136",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "Missing device tree documentation for this.",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 32
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6d15ec_81b8b90a",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "Did you intend to match this against the chip that was specified in the device tree?  Seems like a warning would at least be justified...",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 59
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d679d0f_cc76efd0",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "nitty: %#04x instead of 0x%02x",
+      "range": {
+        "startLine": 510,
+        "startChar": 38,
+        "endLine": 510,
+        "endChar": 44
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6d15ec_af4cc9ce",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T23:07:37Z",
+      "side": 1,
+      "message": "This is a new comment but doesn\u0027t seem to match what\u0027s below.  Is it in the wrong place?",
+      "range": {
+        "startLine": 513,
+        "startChar": 1,
+        "endLine": 513,
+        "endChar": 57
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

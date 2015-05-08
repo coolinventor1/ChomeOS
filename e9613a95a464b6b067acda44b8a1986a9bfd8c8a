@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4d6d15ec_81ae7997",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-08T22:59:42Z",
+      "side": 1,
+      "message": "If this boolean is missing what is the behavior, please?\n* Leave whatever FW did\n* Explicitly disable external control",
+      "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d679d0f_81cd2039",
         "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
         "patchSetId": 2

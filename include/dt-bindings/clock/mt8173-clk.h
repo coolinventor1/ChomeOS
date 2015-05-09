@@ -233,6 +233,14 @@
 #define CLK_PERI_UART3_SEL		39
 #define CLK_PERI_NR_CLK			40
 
+/* MFG_SYS */
+
+#define CLK_MFG_AXI			1
+#define CLK_MFG_MEM			2
+#define CLK_MFG_G3D			3
+#define CLK_MFG_26M			4
+#define CLK_MFG_NR_CLK			5
+
 /* IMG_SYS */
 
 #define CLK_IMG_LARB2_SMI		1
@@ -319,5 +327,40 @@
 #define CLK_VENCLT_CKE0			1
 #define CLK_VENCLT_CKE1			2
 #define CLK_VENCLT_NR_CLK		3
+
+/* AUDIO_SYS */
+
+#define CLK_AUD_AFE			1
+#define CLK_AUD_I2S			2
+#define CLK_AUD_22M			3
+#define CLK_AUD_24M			4
+#define CLK_AUD_SPDF2			5
+#define CLK_AUD_APLL2_TNR		6
+#define CLK_AUD_APLL_TNR		7
+#define CLK_AUD_HDMI			8
+#define CLK_AUD_SPDF			9
+#define CLK_AUD_ADDA3			10
+#define CLK_AUD_ADDA2			11
+#define CLK_AUD_ADC			12
+#define CLK_AUD_DAC			13
+#define CLK_AUD_DAC_PREDIS		14
+#define CLK_AUD_TML			15
+#define CLK_AUD_AHB_IDLE_EX		16
+#define CLK_AUD_AHB_IDLE_IN		17
+#define CLK_AUD_NR_CLK			18
+
+/* SCP_SYS */
+
+#define CLK_SCP_SYS_VDE			1
+#define CLK_SCP_SYS_MFG			2
+#define CLK_SCP_SYS_VEN			3
+#define CLK_SCP_SYS_ISP			4
+#define CLK_SCP_SYS_DIS			5
+#define CLK_SCP_SYS_VEN2		6
+#define CLK_SCP_SYS_AUDIO		7
+#define CLK_SCP_SYS_MFG_2D		8
+#define CLK_SCP_SYS_MFG_ASYNC		9
+#define CLK_SCP_SYS_USB			10
+#define CLK_SCP_NR_CLK			11
 
 #endif /* _DT_BINDINGS_CLK_MT8173_H */

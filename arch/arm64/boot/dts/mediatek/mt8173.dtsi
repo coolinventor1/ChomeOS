@@ -631,12 +631,18 @@
 		gpu: mfgsys-gpu@13000000 {
 			compatible = "mediatek,mt8173-gpu";
 			reg = <0 0x13000000 0 0xFFFF>, <0 0x13fff000 0 0x1000>;
+			power-domains =	<&scpsys MT8173_POWER_DOMAIN_MFG>;
 			clocks = <&apmixedsys CLK_APMIXED_MMPLL>,
+				 <&topckgen CLK_TOP_MEM_MFG_IN_SEL>,
+				 <&topckgen CLK_TOP_AXI_MFG_IN_SEL>,
 				 <&mfgsys CLK_MFG_AXI>,
 				 <&mfgsys CLK_MFG_MEM>,
 				 <&mfgsys CLK_MFG_G3D>,
 				 <&mfgsys CLK_MFG_26M>;
+
 			clock-names = "mmpll_clk",
+				      "mfg_mem_in_sel",
+				      "mfg_axi_in_sel",
 				      "mfg_axi",
 				      "mfg_mem",
 				      "mfg_g3d",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad24d1ad_bcd84d18",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-09T12:47:19Z",
+      "side": 1,
+      "message": "because rk3288 tsadc have 5 degree accurate, so every 5 degree temperature is reliable, i think the code should modify to:\n if ((tzd-\u003etemperature / RANGE_TEMP) \u003e (tzd-\u003elast_temperatrue / RANGE_TEMP))\n    *trend \u003d THERMAL_TREND_RAISING;\n else if ((tzd-\u003etemperature / RANGE_TEMP) \u003d\u003d (tzd-\u003elast_temperatrue / RANGE_TEMP))\n    *trend \u003d THERMAL_TREND_STABLE;\n else \n    *trend \u003d THERMAL_TREND_DROPPING;",
+      "revId": "01b8c4a3d3e688adab09965173559263f1435a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d39c1d0_65480e1f",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d70e1c2_484e474b",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6d15ec_e1ebb5ef",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-08T23:07:37Z",
       "side": 1,
       "message": "nitty: doesn\u0027t match other multiline comments in the same file, which have a \"/*\" by itself on the first line.",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d39c1d0_453d0a6f",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6d15ec_e1ebb5ef",
       "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2d39c1d0_a52dd63e",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Will change comment as you suggest",
+      "parentUuid": "0d679d0f_2ce52bd3",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d679d0f_ecb5f3bf",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "2d39c1d0_05370291",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "The alternate case seems to be covered in the probe?  Line 526.",
+      "parentUuid": "0d679d0f_ecb5f3bf",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6d15ec_efb72136",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -81,6 +153,30 @@
       "writtenOn": "2015-05-08T23:07:37Z",
       "side": 1,
       "message": "Missing device tree documentation for this.",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 32
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d36f5df_2128b8ff",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6d15ec_efb72136",
       "range": {
         "startLine": 455,
         "startChar": 18,
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "0d407d41_8699b352",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Can\u0027t speak to the intention.  But I see that this should only be read out for max77621.  I will case it for that.",
+      "parentUuid": "4d6d15ec_81b8b90a",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 59
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d679d0f_cc76efd0",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "4d36f5df_8129a409",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d679d0f_cc76efd0",
+      "range": {
+        "startLine": 510,
+        "startChar": 38,
+        "endLine": 510,
+        "endChar": 44
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6d15ec_af4cc9ce",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -150,6 +294,30 @@
       "writtenOn": "2015-05-08T23:07:37Z",
       "side": 1,
       "message": "This is a new comment but doesn\u0027t seem to match what\u0027s below.  Is it in the wrong place?",
+      "range": {
+        "startLine": 513,
+        "startChar": 1,
+        "endLine": 513,
+        "endChar": 57
+      },
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d407d41_26044718",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-09T01:44:21Z",
+      "side": 1,
+      "message": "Looks to be out of place and referring to line 526.  Removing it anyhow.",
+      "parentUuid": "4d6d15ec_af4cc9ce",
       "range": {
         "startLine": 513,
         "startChar": 1,

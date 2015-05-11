@@ -116,12 +116,6 @@
 				bias-disable;
 			};
 
-			i2c4_pins: i2c4_pinmux {
-				pins = "gpio12", "gpio13";
-				function = "gsbi4";
-				bias-disable;
-			};
-
 			pcie1_pins: pcie1_pinmux {
 				mux {
 					pins = "gpio3";

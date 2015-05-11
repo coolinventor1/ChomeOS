@@ -965,18 +965,17 @@ int drm_crtc_check_state(struct drm_crtc *crtc,
 	int hdisplay, vdisplay;
 	struct drm_display_mode *mode = drm_crtc_get_mode(crtc, state);
 	unsigned x, y;
-	int ret = 0;
 
 	if (IS_ERR(mode))
 		return PTR_ERR(mode);
 
 	/* disabling the crtc is allowed: */
 	if (!(fb && state->mode_valid))
-		goto out;
+		return 0;
 
 	/* We're not committing this state, ignore */
 	if (!state->commit_state)
-		goto out;
+		return 0;
 
 	hdisplay = state->mode.hdisplay;
 	vdisplay = state->mode.vdisplay;
@@ -1002,34 +1001,33 @@ int drm_crtc_check_state(struct drm_crtc *crtc,
 		DRM_DEBUG_KMS("Invalid fb size %ux%u for CRTC viewport %ux%u+%d+%d%s.\n",
 			      fb->width, fb->height, hdisplay, vdisplay,
 			      x, y, state->invert_dimensions ? " (inverted)" : "");
-		ret = -ENOSPC;
-		goto out;
+		return -ENOSPC;
 	}
 
 	if (crtc->enabled && !state->set_config) {
 		if (primary->state->fb->pixel_format != fb->pixel_format) {
 			DRM_DEBUG_KMS("Page flip is not allowed to "
 					"change frame buffer format.\n");
-			ret = -EINVAL;
-			goto out;
+			return -EINVAL;
 		}
 	}
 
 	if (state->num_connector_ids == 0) {
 		DRM_DEBUG_KMS("Count connectors is 0 but mode set\n");
-		ret = -EINVAL;
-		goto out;
+		return -EINVAL;
 	}
 
 	if (state->connectors_change) {
-		ret = check_connectors(crtc, state->state, false,
+		int ret = check_connectors(crtc, state->state, false,
 				state->connector_ids, state->num_connector_ids);
+		if (ret)
+			return ret;
 	}
-out:
+
 	if (mode)
 		drm_mode_destroy(crtc->dev, mode);
 
-	return ret;
+	return 0;
 }
 EXPORT_SYMBOL(drm_crtc_check_state);
 

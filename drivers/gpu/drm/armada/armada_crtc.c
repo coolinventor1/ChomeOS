@@ -9,7 +9,6 @@
 #include <linux/clk.h>
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
-#include <drm/drm_atomic.h>
 #include <drm/drm_plane_helper.h>
 #include "armada_crtc.h"
 #include "armada_drm.h"
@@ -967,12 +966,7 @@ armada_drm_crtc_set_property(struct drm_crtc *crtc,
 {
 	struct armada_private *priv = crtc->dev->dev_private;
 	struct armada_crtc *dcrtc = drm_to_armada_crtc(crtc);
-	struct drm_crtc_state *cstate = drm_atomic_get_crtc_state(crtc, state);
 	bool update_csc = false;
-	int ret = 0;
-
-	if (IS_ERR(cstate))
-		return PTR_ERR(cstate);
 
 	if (property == priv->csc_yuv_prop) {
 		dcrtc->csc_yuv_mode = val;
@@ -980,9 +974,6 @@ armada_drm_crtc_set_property(struct drm_crtc *crtc,
 	} else if (property == priv->csc_rgb_prop) {
 		dcrtc->csc_rgb_mode = val;
 		update_csc = true;
-	} else {
-		ret = drm_crtc_set_property(crtc, cstate, property,
-				val, blob_data);
 	}
 
 	if (update_csc) {
@@ -993,7 +984,7 @@ armada_drm_crtc_set_property(struct drm_crtc *crtc,
 		writel_relaxed(val, dcrtc->base + LCD_SPU_IOPAD_CONTROL);
 	}
 
-	return ret;
+	return 0;
 }
 
 static struct drm_crtc_funcs armada_crtc_funcs = {

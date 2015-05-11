@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d36f5df_ec4f47c2",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-05-11T20:29:40Z",
+      "side": 0,
+      "message": "Any reason to pull this out?",
+      "revId": "219dbc8b982ae0c819c6b51cbd442fc71eae388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

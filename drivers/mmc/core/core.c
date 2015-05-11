@@ -99,6 +99,16 @@ MODULE_PARM_DESC(
 static int mmc_schedule_delayed_work(struct delayed_work *work,
 				     unsigned long delay)
 {
+	struct mmc_host *host =
+		container_of(work, struct mmc_host, detect.work);
+
+	pr_info("DOUG: %s %d - %s\n", __func__, __LINE__, mmc_hostname(host));
+
+	if (strcmp(mmc_hostname(host), "mmc2") == 0) {
+		mdelay(1000);
+		pr_info("DOUG: %s %d - %s\n", __func__, __LINE__, mmc_hostname(host));
+	}
+
 	wake_lock(&mmc_delayed_work_wake_lock);
 	return queue_delayed_work(workqueue, work, delay);
 }
@@ -2555,6 +2565,8 @@ void mmc_rescan(struct work_struct *work)
 	int i;
 	bool extend_wakelock = false;
 
+	pr_info("DOUG: %s %d - %s - start\n", __func__, __LINE__, mmc_hostname(host));
+
 	if (host->rescan_disable)
 		return;
 
@@ -2620,10 +2632,13 @@ void mmc_rescan(struct work_struct *work)
 	mmc_release_host(host);
 
  out:
-	if (extend_wakelock)
+	if (extend_wakelock) {
+		pr_info("DOUG: %s %d - %s - ext\n", __func__, __LINE__, mmc_hostname(host));
 		wake_lock_timeout(&mmc_delayed_work_wake_lock, HZ / 2);
-	else
+	} else {
+		pr_info("DOUG: %s %d - %s - noext\n", __func__, __LINE__, mmc_hostname(host));
 		wake_unlock(&mmc_delayed_work_wake_lock);
+	}
 	if (host->caps & MMC_CAP_NEEDS_POLL)
 		mmc_schedule_delayed_work(&host->detect, HZ);
 }
@@ -3030,6 +3045,7 @@ unregister_bus:
 	mmc_unregister_bus();
 destroy_workqueue:
 	destroy_workqueue(workqueue);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	wake_lock_destroy(&mmc_delayed_work_wake_lock);
 
 	return ret;
@@ -3041,6 +3057,7 @@ static void __exit mmc_exit(void)
 	mmc_unregister_host_class();
 	mmc_unregister_bus();
 	destroy_workqueue(workqueue);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	wake_lock_destroy(&mmc_delayed_work_wake_lock);
 }
 

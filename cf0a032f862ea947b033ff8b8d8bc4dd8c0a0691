@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d338121_d0690a25",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-05-12T16:41:40Z",
+      "side": 1,
+      "message": "May want to take dev / pd_dev parameters to stay consistent with other similar utility functions.",
+      "revId": "cf0a032f862ea947b033ff8b8d8bc4dd8c0a0691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d338121_f0cc0ee7",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-05-12T16:41:40Z",
+      "side": 1,
+      "message": "May want to include the port# in this print for debugging.",
+      "revId": "cf0a032f862ea947b033ff8b8d8bc4dd8c0a0691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

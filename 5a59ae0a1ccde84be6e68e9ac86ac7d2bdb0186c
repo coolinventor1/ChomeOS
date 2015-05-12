@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d338121_6a1ac627",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4102,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-12T18:42:20Z",
+      "side": 1,
+      "message": "My understanding is that this function gets executed as soon as the driver is loaded. if thats correct, how can the user set the ar-\u003ewlan_interfrc_mask before this function gets executed ?",
+      "revId": "5a59ae0a1ccde84be6e68e9ac86ac7d2bdb0186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

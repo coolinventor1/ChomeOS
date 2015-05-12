@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd43c57f_be29ae84",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-05-12T21:28:08Z",
+      "side": 1,
+      "message": "I\u0027d prefer returning a standard error code here such as -ENODEV.",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 12
+      },
+      "revId": "04f4929ad0e690f1f8438d4f90e982c384e397b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

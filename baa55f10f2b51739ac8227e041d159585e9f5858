@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad3e91ea_101b6df4",
+        "filename": "arch/arm64/boot/dts/tegra210.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-12T18:14:05Z",
+      "side": 1,
+      "message": "This symbol doesn\u0027t exist anywhere.",
+      "range": {
+        "startLine": 58,
+        "startChar": 23,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "baa55f10f2b51739ac8227e041d159585e9f5858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "5a59ae0a1ccde84be6e68e9ac86ac7d2bdb0186c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad3e91ea_ab7b273a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4102,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-12T19:15:32Z",
+      "side": 1,
+      "message": "looks like FW will be re downloaded when the mask is set by user.",
+      "parentUuid": "2d338121_6a1ac627",
+      "revId": "5a59ae0a1ccde84be6e68e9ac86ac7d2bdb0186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

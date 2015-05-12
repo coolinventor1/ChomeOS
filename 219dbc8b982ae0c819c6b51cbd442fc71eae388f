@@ -16,6 +16,24 @@
       "revId": "219dbc8b982ae0c819c6b51cbd442fc71eae388f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_c204a4d3",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-12T07:19:59Z",
+      "side": 0,
+      "message": "Yes.  It is currently needed by the MTK SPI driver, which is built-in, so for mediatek this becomes:\n\n CONFIG_SPI_BITBANG\u003dy",
+      "parentUuid": "4d36f5df_ec4f47c2",
+      "revId": "219dbc8b982ae0c819c6b51cbd442fc71eae388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

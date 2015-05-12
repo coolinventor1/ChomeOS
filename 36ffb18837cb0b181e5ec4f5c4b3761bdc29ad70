@@ -1,0 +1,1502 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed42494b_de00a905",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/TEST-ONLY/WIP/. TEST-ONLY usually means that a patch is just needed to test something else. This commit will be merged eventually.\n\ns/video/media/. The subsystem should be media (from drivers/media).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_7e453d78",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Can we remove this and use IS_ENABLED(CONFIG_MEDIATEK_VPU) in the code?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_9b5fd7bf",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "vcodec folder is added in https://chromium-review.googlesource.com/#/c/269878. Move these to that changelist.",
+      "range": {
+        "startLine": 15,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_3f87af69",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "This should be CONFIG_MEDIATEK_VPU. Right?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_e401a0c0",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "sort. move this before mtk_vcodec_drv.h",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_d3cf83d9",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Please change all 2014 to 2015.",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_7300cf6f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Move to mtk_vcodec_dec.c. No need to expose this. Same for mtk_vcodec_dec_ctrls_setup and mtk_vcodec_dec_ctrls_free.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_454f4e17",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Why some functions use prefix mtk_vcodec_dec and some use mtk_vdec? If there\u0027s no special reason, they should be consistent.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_255442a7",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/INTR/PM/",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_e40ac0d2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "sort the includes",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_3385a756",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/BUF_LEN/MAX_LOG_BUF_LEN/ is more descriptive",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_8443f404",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Add parentheses to avoid incorrect macro expansion. For example, ++VPU_PMEM0_VIRT(vpu)\n\n(vpu-\u003emem.bank0.p_va)\n\nSame for other macros.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_04370491",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/value/val/ to be consistent with VPU_REG_WRITEL",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_68823bda",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "nit: I feel it\u0027s more common to have |dev| as the first parameters. Same for other three macro. Up to you.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_c430dc96",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/VPU_REG_WRITEL/VPU_CFG_WRITEL/?\nVPU_SRAM_WRITE is for vpureg.sram. It seems dev-\u003evpureg.cfg should be VPU_CFG_WRITEL.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_05b26677",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "What does SPM stand for? Add a comment.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_08494741",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "This is completely the same as bank0_s. Can we remove bank1_s and rename bank0_s to bank_s?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_e5ae3a13",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Please use a more descriptive name. Is this state? s/st/state/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_6038f800",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Is there hardware requirement of the size for this struct? If yes, we should use standard integer types. For example, int32_t or int16_t for id or len.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_a414b8f4",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Why minus 16?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_b604e546",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "add pr_err for easier debugging",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_c489fcbe",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand. devm_kzalloc is for memory associated with a device. There could be multiple devices. If we only set the last vpu_dev to g_vpu_dev, how do you access the previous vpu_dev?  If g_vpu_dev is singleton, it shouldn\u0027t use devm_kzalloc and should use kzalloc. If vpu_dev is per device, it shouldn\u0027t have g_vpu_dev and should pass vpu_dev to all vpu_* functions (vpu_ipi_registration, vpu_ipi_send, and etc).\n\nHow is previous g_vpu_dev freed when vpu_init is called twice?\n\nAlso, this is not thread safe. You need a lock for this. If g_vpu_dev is singleton, only initialized once, and never freed, you can use pthread_once_t.\n\nvoid vpu_alloc_dev() {\n  g_vpu_dev \u003d  kzalloc(plat_dev, sizeof(struct mtk_vpu_dev), GFP_KERNEL);\n}\n\nint vpu_init(struct mtk_vcodec_dev *dev) {\n...\nstatic pthread_once_t g_alloc_vpu_dev_once \u003d PTHREAD_ONCE_INIT;\n\tpthread_once(\u0026g_alloc_vpu_dev_once, vpu_alloc_dev);\n...\n}\n\nhttp://pubs.opengroup.org/onlinepubs/009695399/functions/pthread_once.html",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_65ac8a17",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "I\u0027m not an expert. In my understanding, unlikely is for optimization. This doesn\u0027t look like performance critical. Remove unlikely if it doesn\u0027t improve much.\n\ns/ret !\u003d 0/ret/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_7661dd0e",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "remove extra space",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_a59152cd",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "need another goto label to free VPU_EXT_P_SIZE memory.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_0469446b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "combine with previous line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_e5975ac1",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Do you intent to overwrite |ret|? Just use the return value of request_irq like two other errors above?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_44a18c1d",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "The caller doesn\u0027t have the return value of vpu_ipi_registration(). This is an internal function. There\u0027s no need to check invalid parameters. Using assertion is enough.\n\nvoid vpu_ipi_registration() {\n  assert (id \u003c VPU_NR_IPI \u0026\u0026 handler !\u003d NULL);\n  ipi_desc[id].name \u003d name;\n  ...\n}",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_8033e426",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "|sw_rstn| means software reset? If yes, why do we use this name? Is |vpu_running| or |vpu_enabled| better?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_b60aa51f",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Is this an error? pr_err?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_d60d313b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Check all function arguments together in the beginning of the function.\n\nint vpu_ipi_send(...) {\n  if (id \u003e\u003d VPU_NR_IPI || len \u003e sizeof(send_obj-\u003eshare_buf) || buf \u003d\u003d NULL) {\n    pr_err();\n    return -EINVAL;\n  }\n  ...\n}",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_240fa8b7",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "The mutex is only needed when writing? No need to lock for line 279-280?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_68647b48",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/uintptr_t/void/. See my comment in line 323.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_6a99d34f",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/uintptr_t */unsigned long/. See my comment in line 323.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_0a9e1f39",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/uintptr_t/void/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_2aa3db7f",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/(unsigned long)dtcm_dmem_addr/ul_dtcm_dmem_addr/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_8abf6f9c",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/uintptr_t/void/. Since you are passing a pointer, this should use void *.\n\nuintptr_t is for pointer arithmetic and usually doesn\u0027t go with *. That is, we can convert a pointer to uintptr_t for calculation. For example,\nvoid foo(uintptr_t addr);\n\nint value;\nfoo(\u0026value);\n\nAnother example is line 326-330. For kernel, sizeof(unsigned long)\u003d\u003dsizeof(void *). Another way is to use uintptr_t. We can cast the pointer to uintptr_t and cast back later.\nuintptr_t d_virt \u003d (uintptr_t)VPU_DEM0_VIRT(vpu_dev);",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_45a7fe35",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "virt_extmem_addr is not a good name because it\u0027s too similar to virt_ext_mem_addr. s/virt_extmem_addr/ul_virt_ext_mem_addr/ to be consistent with line 309",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_a8703304",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/uintptr_t/void/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_cadec706",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Line 337 and this are the same. Can we do this?\n\nbool use_dmem;\nif (d_virt \u003e p_virt)\n  use_dmem \u003d (virt_extmem_addr \u003e d_virt);\nelse\n  use_dmem \u003d !(virt_extmem_addr \u003e p_virt);\nif (use_dmem)\n  return (void *)(d_phy + virt_extmem_addr - d_virt);\nelse\n  return (void *)(p_phy + virt_extmem_addr - p_virt);",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_48665fdb",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "It looks like force_load is always 0. Remove this parameter and line 356-364?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_c5523a6b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "nit: combine with line 357",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_07913850",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "if (sw_rstn \u003d\u003d 0x1) to be consistent with line 499.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_c7a1e0a5",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Check the return value. Same for line 390.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_427d3469",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "All parameters fit in one line?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_425c145a",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_87abe881",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_a22360d3",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Move this before load_requested_vpu to be consistent with line 375",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_82773c89",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_083f07da",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/timout !/timeout!/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_85bf629c",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "id and len are not used by all handlers. Remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_e5b2d6d5",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "This is a simple struct. vpu_dev-\u003elog_info \u003d log_info; is enough.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_646b4aa0",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Please have a consistent line wrapping for buf_full_ipi_handler and vpu_init_ipi_handler. Now buf_full_ipi_handler has |id| in one line and  vpu_init_ipi_handler has |id| and |data| in one line. The parameters should fit in two lines.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_9f0153c2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "|mreg| is not very useful. The types are the same and the variable name is only two-char shorter. Remove |mreg| and use |vpureg| directly. You can rename |vpureg| to |mreg| if you want.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_8463e6c2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "nit: remove blank line. These should belong to the same section of code.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_8573e210",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Move this after if (!mreg-\u003ecfg) and check the return value.\nif (!mreg-\u003ecfg) {\n...\n}\nmreg-\u003eirq \u003d irq_of_parse_and_map(node, 0);\nif (mreq-\u003eirq \u003d\u003d 0) {\n  pr_err()...\n}",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_bf0417d2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "nit: remove blank line. These should belong to the same section of code.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_02d68c45",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Need to iounmap(mreg-\u003esram); when this fails.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_a88113ff",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/u32/size_t/ to have the same type like |fw_size| and |extra_fw_size|",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_44fbaef6",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Does pr_crit reboot the device? Let\u0027s not affects the whole system when only video is not working. How does developer debug if the device reboots? Use pr_err.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_e7297c83",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Function parameter check should be done at the beginning of the function. Move to line 497.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3c09f4_82ebbc75",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "|error| doesn\u0027t handle any resource release. Just return -1 directly and remove |error| label. pr_err in line 534 can be merged with pr_err in line 506.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_872688b2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Use target_size for 0x10000 in case VPU_DTCM_SIZE is changed in the future.\n\npr_debug(\"firmware size \u003e 0x%x, %ld\\n\", target_size, fw_size);",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_48c2df3a",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Combine with the previous line. Ternary operator is easier to read when they are in the same line.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_485f3f77",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "no need to cast?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_67c7cc49",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Ternary operator spanning across multiple lines for function parameters are not easy to read. Separate this to two statements.\n\nvoid *dest;\n\ndest \u003d (void *)(fw_type ? VPU_DMEM0_VIRT(vpu_dev) : VPU_PMEM0_VIRT(vpu_dev));\n\nmemcpy(dest, (const void *)(fw_data + target_size), extra_fw_size);",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_eadb8313",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "no need to cast. VPU_DMEM0_VIRT(vpu_dev) is void *. Same for the next line.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_aad58be1",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "no need to cast?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_c88a4f1c",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_167059d5",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "|size| not used. Remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_e7d89cf2",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Use VPU_PMEM0_IOVA. Same for line 553.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada93160_487dff68",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "add pr_err here for easier debugging.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_c5945ebf",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "|size| not used. Remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_c7db20ed",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Use VPU_DMEM0_IOVA. Same for line 582.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da8ed5c_67cd8c36",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "add pr_err here for easier debugging.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_9619e97b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "This if is not needed because vpu_get_log_buf is not an external interface. This function is only used by this file. So we don\u0027t need to check if function parameter is valid. There\u0027s only one use of vpu_get_log_buf and it\u0027s obvious vpu_log_buf won\u0027t be NULL.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_2032f020",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "why not just return 0?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_c417bcf8",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "I don\u0027t see a special reason to use MACRO for LOG_BUF. It\u0027s only used once and the name is similar (LOG_BUF vs __log_buf). Just expand it directly.\n\nvpu_log_buf[i] \u003d __log_buf[(log_start_idx) \u0026 LOG_BUF_MASK];",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_f366ff53",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/SHARE_BUF_SIZE/sizeof(struct share_obj)/?\n\nWhy recv_buf doesn\u0027t need memset?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_402dfcc0",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Can this happen? If not, this should be pr_err.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_0569466b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/_MT_VPU_CORE_H/MTK_VPU_CORE_H/. Remove the prefix _ to be consistent with other files.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_d3e8a327",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "What does INI stand for? Please add a comment to explain.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_b3e51750",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "What does NR stand for? IPI_MAX?\n\ns/VPU_NR_IPI/IPI_VPU_NR/ to be consistent with other enum?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_a004a046",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "Only used in mtk_vpu_core.c. No need to expose it. Move this and ipi_handler_t to mtk_vpu_core.c.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_040ee4e8",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "s/downloading/download/.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_45c86ef5",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-12T13:29:25Z",
+      "side": 1,
+      "message": "what does DTCM and DMEM stand for?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

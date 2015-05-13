@@ -56,7 +56,7 @@
 };
 
 &backlight {
-	enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
+	enable-gpios = <>;
 	default-brightness-level = <128>;
 };
 
@@ -115,7 +115,7 @@
 &pinctrl {
 	backlight {
 		bl_en: bl-en {
-			rockchip,pins = <7 2 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <7 3 RK_FUNC_GPIO &pcfg_output_high>;
 		};
 	};
 

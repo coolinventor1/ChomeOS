@@ -46,6 +46,30 @@
       "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed2329ea_c75f7ebe",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-13T01:10:49Z",
+      "side": 1,
+      "message": "Once again, when you run this code how often do you observe the trend being anything but \"stable\"? Temperature rising by 5C in 100 msec (that is polling interval once trip point is reached) means that your device is melting.",
+      "parentUuid": "adecd1ce_cd3969a0",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

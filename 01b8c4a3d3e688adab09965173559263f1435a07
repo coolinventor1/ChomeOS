@@ -16,6 +16,24 @@
       "revId": "01b8c4a3d3e688adab09965173559263f1435a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_a6b83a53",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-05-13T02:09:29Z",
+      "side": 1,
+      "message": "OK,the thermal core will call get_tz_trend(),\nWe should align at the trend.",
+      "parentUuid": "ad24d1ad_bcd84d18",
+      "revId": "01b8c4a3d3e688adab09965173559263f1435a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

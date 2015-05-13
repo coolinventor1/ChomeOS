@@ -49,6 +49,10 @@
 		};
 	};
 
+	panel: panel {
+		compatible = "innolux,n116bge";
+	};
+
 	sdio_fixed_3v3: fixedregulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "3V3";
@@ -97,6 +101,14 @@
 &cpu2 {
 	proc-supply = <&da9211_vcpu_reg>;
 	sram-supply = <&mt6397_vsramca7_reg>;
+};
+
+&dsi {
+	disp-bdg-supply = <&mt6397_vgp2_reg>;
+	mediatek,width = <1368>;
+	mediatek,height = <768>;
+	mediatek,mipi-tx-burst-freq = <150>;
+	mediatek,panel = <&panel>;
 };
 
 &gpu {

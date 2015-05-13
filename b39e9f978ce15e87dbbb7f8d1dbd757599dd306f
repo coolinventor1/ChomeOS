@@ -22,6 +22,30 @@
       "revId": "b39e9f978ce15e87dbbb7f8d1dbd757599dd306f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed2329ea_7bc8e7f5",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-05-13T18:05:31Z",
+      "side": 1,
+      "message": "I thought this would be a good way to be sure that the product ID string used by the FW updater and the product ID string when you \"cat\" the sysfs entry stay consistent.\n\nelan_sysfs_read_product_id(...) {\n  struct elan_tp_data *data \u003d dev_get_drvdata(dev);\n  data-\u003eproduct_id \u003d elan_get_product_id(data);\n  return sprintf(buf, \"%d.0\\n\", data-\u003eproduct_id);\n}\n\nI would have to replicate that sprintf\u0027s formatter string in my fw updater patch too, which seems like it could diverge from the sysfs entry and end up being pretty confusing, if someone edits one and not the other.\n\nYou\u0027re right, though, it requires an additional buffer.  If you think the risk of diverging is low (which seems reasonably since this driver probably won\u0027t keep changing much especially since this is a local path on 3.10) then I think it makes sense to copy the formatter and save ourselves from allocating another buffer.  Does that sound like what you were thinking?",
+      "parentUuid": "ad15b184_3febf7a9",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 27
+      },
+      "revId": "b39e9f978ce15e87dbbb7f8d1dbd757599dd306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

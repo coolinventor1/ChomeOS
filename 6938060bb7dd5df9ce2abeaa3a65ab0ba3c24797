@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd1ae5b3_867c6a32",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-13T00:45:58Z",
+      "side": 1,
+      "message": "Hmm, does this mean that we require the readings between 2 consecutive measurements to change by at least 5 degrees before we declare trend changing? Don\u0027t you see mostly \"stable\" reading?",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

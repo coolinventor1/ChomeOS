@@ -184,14 +184,12 @@
 	#address-cells = <0x1>;
 	#size-cells = <0>;
 
-	it6151mipirx@6c {
-		compatible = "ite,it6151mipirx";
-		reg = <0x6c>;
-	};
-
-	it6151dptx@5c {
-		compatible = "ite,it6151dptx";
+	ite6151: edp-bridge@5c {
+		compatible = "ite,it6151";
 		reg = <0x5c>;
+		rxreg = <0x6c>;
+		power-gpio = <&pio 93 GPIO_ACTIVE_HIGH>;
+		reset-gpio = <&pio 94 GPIO_ACTIVE_HIGH>;
 	};
 };
 

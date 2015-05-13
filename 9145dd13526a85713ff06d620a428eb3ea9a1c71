@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d2aa1bf_ec89c3be",
+        "filename": "arch/arm64/boot/dts/mt8173-oak-rev0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-13T10:59:44Z",
+      "side": 1,
+      "message": "This should have been mt8137-pinfunc.h - for the MT8173_PIN_* defines in the mmc nodes.",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "9145dd13526a85713ff06d620a428eb3ea9a1c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

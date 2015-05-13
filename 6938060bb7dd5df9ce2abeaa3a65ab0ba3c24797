@@ -94,6 +94,30 @@
       "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d27d5f4_aa420f1b",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-05-13T02:09:29Z",
+      "side": 1,
+      "message": "No, \nFor the thermal current governor:\n/*\n * If the temperature is higher than a trip point,\n *    a. if the trend is THERMAL_TREND_RAISING, use higher cooling\n *       state for this trip point\n *    b. if the trend is THERMAL_TREND_DROPPING, use lower cooling\n *       state for this trip point\n *    c. if the trend is THERMAL_TREND_RAISE_FULL, use upper limit\n *       for this trip point\n *    d. if the trend is THERMAL_TREND_DROP_FULL, use lower limit\n *       for this trip point\n * If the temperature is lower than a trip point,\n *    a. if the trend is THERMAL_TREND_RAISING, do nothing\n *    b. if the trend is THERMAL_TREND_DROPPING, use lower cooling\n *       state for this trip point, if the cooling state already\n *       equals lower limit, deactivate the thermal instance\n *    c. if the trend is THERMAL_TREND_RAISE_FULL, do nothing\n *    d. if the trend is THERMAL_TREND_DROP_FULL, use lower limit,\n *       if the cooling state already equals lower limit,\n *       deactive the thermal instance\n */\n\n If the temperature is lower than a trip point, the trend rising will do noting.\n\n If the temperature is higher than a trip point,the trend rising wil do more stable.",
+      "parentUuid": "cd1ae5b3_867c6a32",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

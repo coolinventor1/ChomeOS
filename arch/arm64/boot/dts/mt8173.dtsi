@@ -244,6 +244,12 @@
 			reg = <0 0x10005000 0 0x1000>;
 		};
 
+		scpsys: scpsys@10006000 {
+			compatible = "mediatek,mt8173-scpsys";
+			#power-domain-cells = <1>;
+			reg = <0 0x10006000 0 0x1000>;
+		};
+
 		watchdog: watchdog@10007000 {
 			compatible = "mediatek,mt8173-watchdog",
 				     "mediatek,mt6589-wdt";

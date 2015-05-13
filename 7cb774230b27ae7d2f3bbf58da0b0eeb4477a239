@@ -46,6 +46,30 @@
       "revId": "7cb774230b27ae7d2f3bbf58da0b0eeb4477a239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d2aa1bf_291aad26",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-05-13T04:01:25Z",
+      "side": 1,
+      "message": "It\u0027s okay as long as it\u0027s \u003e 12, which is the number of partitions we have on a ChromeOS image.\n\nIIRC, the maximum number of MMC devices allowed is 256/MMC_BLOCK_MINORS, so set it to 32 will limit the number of MMC devices to 8.",
+      "parentUuid": "2d2aa1bf_e98a55e9",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "7cb774230b27ae7d2f3bbf58da0b0eeb4477a239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

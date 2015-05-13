@@ -19,3 +19,13 @@
 	model = "Mediatek Oak rev1 board";
 	compatible = "google,oak-rev1", "google,oak", "mediatek,mt8173";
 };
+
+&pwrap {
+	pmic: mt6397 {
+		mt6397regulator: mt6397regulator {
+			mt6397_vpca7_reg: buck_vpca7 {
+				regulator-always-on;
+			};
+		};
+	};
+};

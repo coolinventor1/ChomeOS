@@ -70,6 +70,30 @@
       "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfb8d85_0c6b77a0",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-13T01:45:55Z",
+      "side": 1,
+      "message": "Okay, i got what you mean, i will test it and got the trend result. And the code do not mean the degreed must change at least 5 degree before we declare trend changing, it mean it must change exceed 5 degree range(65,70,75,80),like:\n temperature      last temperature     trend\n   72                 69                RAISEING\n   75                 79                STABLE\n   74                 76                DROPPING\nIf we use default trend function, we may get the trend DROPPING this 100msec and trend RAISING next 100msec, and may be trend RAISING next next 100msec, since the temperature we get is unstable now, may be 71C this 100msec, and 72C next 100 mesc and 73C next next 100mesc,  like our discuss in issue 39636. The 5 degree is more precision in our tsadc, so we can trust the temperature result we get every 5 degree, like 65, 70, 75...",
+      "parentUuid": "ed2329ea_c75f7ebe",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -118,6 +118,30 @@
       "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d0f3979_a3b7da36",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-13T04:15:42Z",
+      "side": 1,
+      "message": "The code as it is will only report \"tread rising/falling\" when we cross the 5C threshold between 2 consecutive readings. In all other cases the trend will be \"stable\", which indicates to the thermal governor that current cooling settings are adequate. As a result the \"step wise\" governor will only have a few chances to reduce the CPU speed before the system becomes too hot.\n\nIf you want to report thrend properly then I think you need to save last N measurements and figure the trend from them.",
+      "parentUuid": "4d27d5f4_aa420f1b",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -166,6 +166,11 @@
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
 	};
+
+	thermal@4c {
+		compatible = "ti,tmp432";
+		reg = <0x4c>;
+	};
 };
 
 &pio {

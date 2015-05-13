@@ -142,6 +142,30 @@
       "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfb8d85_2c4f534a",
+        "filename": "drivers/thermal/rockchip_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-13T04:33:50Z",
+      "side": 1,
+      "message": "if we do like this, it the same effort like we use 5 degree\n tsadc value accuracy before(now we use 1 degree accuracy). \nAnd i agree we should do more work to figure out the trend.",
+      "parentUuid": "6d0f3979_a3b7da36",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "6938060bb7dd5df9ce2abeaa3a65ab0ba3c24797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

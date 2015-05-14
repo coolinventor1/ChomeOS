@@ -16,6 +16,24 @@
       "revId": "ad659d3a2d7449ffbdebc1a1439545b484091840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda6c9c2_b8035810",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-05-14T20:18:05Z",
+      "side": 1,
+      "message": "Nevermind I see it\u0027s called from i915. In this case you need an EXPORT_SYMBOL since this is cross-module.",
+      "parentUuid": "eda6c9c2_580fcc67",
+      "revId": "ad659d3a2d7449ffbdebc1a1439545b484091840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

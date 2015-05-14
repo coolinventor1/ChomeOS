@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9a7579_0677aacd",
+        "filename": "arch/arm/boot/dts/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T17:19:54Z",
+      "side": 1,
+      "message": "please note in commit message",
+      "range": {
+        "startLine": 529,
+        "startChar": 13,
+        "endLine": 529,
+        "endChar": 21
+      },
+      "revId": "90f1a35517319cd4b2340aca815c0e3a0050218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

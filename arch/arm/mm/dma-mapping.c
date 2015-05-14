@@ -590,6 +590,8 @@ static void *__alloc_simple_buffer(struct device *dev, size_t size, gfp_t gfp,
 }
 
 
+int arm_dma_alloc_debug = 0;
+char arm_dma_alloc_debug_buf[200];
 
 static void *__dma_alloc(struct device *dev, size_t size, dma_addr_t *handle,
 			 gfp_t gfp, pgprot_t prot, bool is_coherent, const void *caller)
@@ -607,8 +609,10 @@ static void *__dma_alloc(struct device *dev, size_t size, dma_addr_t *handle,
 	}
 #endif
 
-	if (!mask)
+	if (!mask) {
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "__dma_alloc: !mask");
 		return NULL;
+	}
 
 	if (mask < 0xffffffffULL)
 		gfp |= GFP_DMA;
@@ -625,14 +629,19 @@ static void *__dma_alloc(struct device *dev, size_t size, dma_addr_t *handle,
 	*handle = DMA_ERROR_CODE;
 	size = PAGE_ALIGN(size);
 
-	if (is_coherent || nommu())
+	if (is_coherent || nommu()) {
 		addr = __alloc_simple_buffer(dev, size, gfp, &page);
-	else if (!(gfp & __GFP_WAIT))
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "__dma_alloc: __alloc_simple_buffer gave %p", addr);
+	} else if (!(gfp & __GFP_WAIT)) {
 		addr = __alloc_from_pool(size, &page);
-	else if (!dev_get_cma_area(dev))
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "__dma_alloc: __alloc_from_pool gave %p", addr);
+	} else if (!dev_get_cma_area(dev)) {
 		addr = __alloc_remap_buffer(dev, size, gfp, prot, &page, caller);
-	else
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "__dma_alloc: __alloc_remap_buffer gave %p", addr);
+	} else {
 		addr = __alloc_from_contiguous(dev, size, prot, &page, caller);
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "__dma_alloc: __alloc_from_contiguous gave %p", addr);
+	} 
 
 	if (addr)
 		*handle = pfn_to_dma(dev, page_to_pfn(page));
@@ -650,8 +659,10 @@ void *arm_dma_alloc(struct device *dev, size_t size, dma_addr_t *handle,
 	pgprot_t prot = __get_dma_pgprot(attrs, PAGE_KERNEL);
 	void *memory;
 
-	if (dma_alloc_from_coherent(dev, size, handle, &memory))
+	if (dma_alloc_from_coherent(dev, size, handle, &memory)) {
+		if (arm_dma_alloc_debug) sprintf(arm_dma_alloc_debug_buf, "arm_dma_alloc: dma_alloc_from_coherent found memory");
 		return memory;
+	}
 
 	return __dma_alloc(dev, size, handle, gfp, prot, false,
 			   __builtin_return_address(0));

@@ -357,6 +357,8 @@ static void spi_qup_fifo_write(struct spi_qup *controller,
 	}
 }
 
+extern int arm_dma_alloc_debug;
+extern char arm_dma_alloc_debug_buf[];
 static int spi_qup_do_dma(struct spi_qup *controller, struct spi_transfer *xfer)
 {
 	struct dma_async_tx_descriptor *rxd, *txd;
@@ -368,6 +370,7 @@ static int spi_qup_do_dma(struct spi_qup *controller, struct spi_transfer *xfer)
 	u32 offset = 0;
 	u32 rx_nents = 0, tx_nents = 0;
 	dma_addr_t rx_dma = 0, tx_dma = 0;
+	static int dbgcnt = 0;
 
 
 	if (xfer->rx_buf) {
@@ -440,16 +443,23 @@ static int spi_qup_do_dma(struct spi_qup *controller, struct spi_transfer *xfer)
 						controller->in_blk_sz;
 			}
 
+			arm_dma_alloc_debug_buf[0] = 0;
+			arm_dma_alloc_debug = 1;
 			txd = dmaengine_prep_slave_sg(controller->tx_chan,
 					tx_sg, tx_nents, DMA_MEM_TO_DEV, 0);
+			arm_dma_alloc_debug = 0;
 			if (!txd) {
 				ret = -ENOMEM;
+				printk("spi_qup_do_dma: !txd, dbg buf (%s)\n", arm_dma_alloc_debug_buf);
 				goto err_unmap;
 			}
 			if (IS_ERR(txd)) {
 				ret = PTR_ERR(txd);
+				printk("spi_qup_do_dma: txd err %d, dbg buf (%s)\n", ret, arm_dma_alloc_debug_buf);
 				goto err_unmap;
 			}
+			if (dbgcnt++ % 5000 == 0)
+				printk("spi_qup_do_dma: txd: dbg buf (%s)\n", arm_dma_alloc_debug_buf);
 
 			atomic_inc(&controller->dma_outstanding);
 
@@ -476,16 +486,23 @@ static int spi_qup_do_dma(struct spi_qup *controller, struct spi_transfer *xfer)
 					controller->dummy_phys;
 			}
 
+			arm_dma_alloc_debug_buf[0] = 0;
+			arm_dma_alloc_debug = 1;
 			rxd = dmaengine_prep_slave_sg(controller->rx_chan,
 					rx_sg, rx_nents, DMA_DEV_TO_MEM, 0);
+			arm_dma_alloc_debug = 0;
 			if (!rxd) {
 				ret = -ENOMEM;
+				printk("spi_qup_do_dma: !rxd, dbg buf (%s)\n", arm_dma_alloc_debug_buf);
 				goto err_unmap;
 			}
 			if (IS_ERR(rxd)) {
 				ret = PTR_ERR(rxd);
+				printk("spi_qup_do_dma: rxd err %d, dbg buf (%s)\n", ret, arm_dma_alloc_debug_buf);
 				goto err_unmap;
 			}
+			if (dbgcnt++ % 5000 == 0)
+				printk("spi_qup_do_dma: rxd: dbg buf (%s)\n", arm_dma_alloc_debug_buf);
 
 			atomic_inc(&controller->dma_outstanding);
 

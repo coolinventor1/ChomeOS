@@ -15,6 +15,7 @@
 
 #define pr_fmt(fmt) "psci: " fmt
 
+#include <linux/cpuidle.h>
 #include <linux/init.h>
 #include <linux/of.h>
 #include <linux/smp.h>
@@ -481,9 +482,16 @@ static int cpu_psci_cpu_kill(unsigned int cpu)
 static int psci_suspend_finisher(unsigned long index)
 {
 	struct psci_power_state *state = __get_cpu_var(psci_power_state);
+	struct psci_power_state system_suspend_state;
 
-	return psci_ops.cpu_suspend(state[index - 1],
-				    virt_to_phys(cpu_resume));
+	if (index <= CPUIDLE_STATE_MAX) {
+		return psci_ops.cpu_suspend(state[index - 1],
+					    virt_to_phys(cpu_resume));
+	} else {
+		psci_power_state_unpack(index, &system_suspend_state);
+		return psci_ops.cpu_suspend(system_suspend_state,
+					    virt_to_phys(cpu_resume));
+	}
 }
 
 static int __maybe_unused cpu_psci_cpu_suspend(unsigned long index)
@@ -497,7 +505,8 @@ static int __maybe_unused cpu_psci_cpu_suspend(unsigned long index)
 	if (WARN_ON_ONCE(!index))
 		return -EINVAL;
 
-	if (state[index - 1].type == PSCI_POWER_STATE_TYPE_STANDBY)
+	if (index <= CPUIDLE_STATE_MAX &&
+			state[index - 1].type == PSCI_POWER_STATE_TYPE_STANDBY)
 		ret = psci_ops.cpu_suspend(state[index - 1], 0);
 	else
 		ret = __cpu_suspend(index, psci_suspend_finisher);

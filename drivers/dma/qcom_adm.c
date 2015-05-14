@@ -257,8 +257,10 @@ static struct dma_async_tx_descriptor *adm_prep_slave_sg(struct dma_chan *chan,
 	}
 
 	async_desc = kzalloc(sizeof(*async_desc), GFP_NOWAIT);
-	if (!async_desc)
+	if (!async_desc) {
+		dev_err(adev->dev, "async_desc kzalloc failed\n");
 		return ERR_PTR(-ENOMEM);
+	}
 
 	async_desc->dma_len = num_desc * sizeof(*desc) + sizeof(*cpl) +
 				2*ADM_DESC_ALIGN;
@@ -266,6 +268,8 @@ static struct dma_async_tx_descriptor *adm_prep_slave_sg(struct dma_chan *chan,
 			&async_desc->dma_addr, GFP_NOWAIT);
 
 	if (!async_desc->cpl) {
+		dev_err(adev->dev, "dma_alloc_writecombine(%d) failed\n",
+			async_desc->dma_len);
 		kfree(async_desc);
 		return ERR_PTR(-ENOMEM);
 	}

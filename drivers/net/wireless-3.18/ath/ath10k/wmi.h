@@ -148,6 +148,7 @@ enum wmi_service {
 	WMI_SERVICE_STA_RX_IPA_OFFLOAD_SUPPORT,
 	WMI_SERVICE_MDNS_OFFLOAD,
 	WMI_SERVICE_SAP_AUTH_OFFLOAD,
+	WMI_SERVICE_64BITS_COUNTER,
 
 	/* keep last */
 	WMI_SERVICE_MAX,
@@ -177,6 +178,7 @@ enum wmi_10x_service {
 	WMI_10X_SERVICE_SMART_ANTENNA_SW_SUPPORT,
 	WMI_10X_SERVICE_FORCE_FW_HANG,
 	WMI_10X_SERVICE_SMART_ANTENNA_HW_SUPPORT,
+	WMI_10X_SERVICE_64BITS_COUNTER,
 };
 
 enum wmi_main_service {
@@ -293,6 +295,7 @@ static inline char *wmi_service_name(int service_id)
 	SVCSTR(WMI_SERVICE_STA_RX_IPA_OFFLOAD_SUPPORT);
 	SVCSTR(WMI_SERVICE_MDNS_OFFLOAD);
 	SVCSTR(WMI_SERVICE_SAP_AUTH_OFFLOAD);
+	SVCSTR(WMI_SERVICE_64BITS_COUNTER);
 	default:
 		return NULL;
 	}
@@ -356,6 +359,8 @@ static inline void wmi_10x_svc_map(const __le32 *in, unsigned long *out,
 	       WMI_SERVICE_FORCE_FW_HANG, len);
 	SVCMAP(WMI_10X_SERVICE_SMART_ANTENNA_HW_SUPPORT,
 	       WMI_SERVICE_SMART_ANTENNA_HW_SUPPORT, len);
+	SVCMAP(WMI_10X_SERVICE_64BITS_COUNTER,
+	       WMI_SERVICE_64BITS_COUNTER, len);
 }
 
 static inline void wmi_main_svc_map(const __le32 *in, unsigned long *out,
@@ -552,6 +557,7 @@ struct wmi_cmd_map {
 	u32 gpio_output_cmdid;
 	u32 pdev_get_temperature_cmdid;
 	u32 vdev_set_wmm_params_cmdid;
+	u32 pdev_chan_survey_update_cmdid;
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
 	u32 pdev_set_smart_ant_cmdid;
 	u32 pdev_set_rx_ant_cmdid;
@@ -1168,6 +1174,7 @@ enum wmi_10_2_cmd_id {
 	WMI_10_2_VDEV_ATF_REQUEST_CMDID,
 	WMI_10_2_PEER_ATF_REQUEST_CMDID,
 	WMI_10_2_PDEV_GET_TEMPERATURE_CMDID,
+	WMI_10_2_PDEV_CHAN_SURVEY_UPDATE_CMDID,
 	WMI_10_2_PDEV_UTF_CMDID = WMI_10_2_END_CMDID - 1,
 };
 
@@ -1211,6 +1218,7 @@ enum wmi_10_2_event_id {
 	WMI_10_2_WDS_PEER_EVENTID,
 	WMI_10_2_PEER_STA_PS_STATECHG_EVENTID,
 	WMI_10_2_PDEV_TEMPERATURE_EVENTID,
+	WMI_10_2_PDEV_CHAN_SURVEY_UPDATE_EVENTID,
 	WMI_10_2_PDEV_UTF_EVENTID = WMI_10_2_END_EVENTID - 1,
 };
 
@@ -4813,6 +4821,20 @@ struct wmi_ch_info_ev_arg {
 	__le32 cycle_count;
 };
 
+struct wmi_ch_survey_ev_arg {
+	__le32 freq;
+	__le32 noise_floor;
+	__le32 rx_clear_count_low;
+	__le32 rx_clear_count_high;
+	__le32 cycle_count_low;
+	__le32 cycle_count_high;
+	__le32 tx_cycle_count_low;
+	__le32 tx_cycle_count_high;
+	__le32 rx_cycle_count_low;
+	__le32 rx_cycle_count_high;
+	__le32 reserved;
+} __packed;
+
 struct wmi_vdev_start_ev_arg {
 	__le32 vdev_id;
 	__le32 req_id;
@@ -4957,6 +4979,16 @@ struct wmi_peer_ratecode_list_event {
 	struct wmi_peer_rate_info peer_rate_info;
 } __packed;
 #endif
+
+enum wmi_ch_survey_req_param {
+	WMI_READ_CH_SURVEY = 1,
+	WMI_READ_AND_RESET_CH_SURVEY = 2,
+};
+
+struct wmi_ch_survey_req_cmd {
+	__le32 param;
+	__le32 reserved;
+} __packed;
 
 struct ath10k;
 struct ath10k_vif;

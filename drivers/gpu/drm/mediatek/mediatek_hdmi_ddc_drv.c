@@ -174,6 +174,7 @@ static int mtk_hdmi_i2c_xfer(struct i2c_adapter *i2c,
 		return -EINVAL;
 	}
 
+	SIF_SET_BIT(DDC_DDCMCTL0, DDCM_SCL_STRECH);
 	SIF_SET_BIT(DDC_DDCMCTL0, DDCM_SM0EN);
 	SIF_CLR_BIT(DDC_DDCMCTL0, DDCM_ODRAIN);
 

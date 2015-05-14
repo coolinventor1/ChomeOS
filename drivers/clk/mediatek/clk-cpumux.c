@@ -73,6 +73,7 @@ static struct clk *mtk_clk_register_cpumux(const struct mtk_composite *mux,
 	init.ops = &clk_cpumux_ops;
 	init.parent_names = mux->parent_names;
 	init.num_parents = mux->num_parents;
+	init.flags = mux->flags;
 
 	cpumux->reg = mux->mux_reg;
 	cpumux->shift = mux->mux_shift;

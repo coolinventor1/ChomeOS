@@ -32,6 +32,7 @@ struct meidatek_hdmi_display_node {
 	struct list_head node;
 	struct device_node *np;
 	void *private_data;
+	struct drm_display_mode mode;
 	struct mediatek_hdmi_display_ops *display_ops;
 	struct meidatek_hdmi_display_node *pre_node;
 	struct meidatek_hdmi_display_node *next_node;

@@ -67,8 +67,27 @@ static void hdmi_encoder_mode_set(struct drm_encoder *encoder,
 		return;
 	}
 
+	mtk_hdmi_info("current display mode information: name:%s, hdisplay:%d\n",
+		      adjusted_mode->name,
+		      adjusted_mode->hdisplay);
+	mtk_hdmi_info("hsync_start:%d,hsync_end:%d, htotal:%d, hskew:%d, vdisplay:%d\n",
+		      adjusted_mode->hsync_start,
+		      adjusted_mode->hsync_end,
+		      adjusted_mode->htotal,
+		      adjusted_mode->hskew,
+		      adjusted_mode->vdisplay);
+	mtk_hdmi_info("vsync_start:%d, vsync_end:%d, vtotal:%d, vscan:%d, flag:%d\n",
+		      adjusted_mode->vsync_start,
+		      adjusted_mode->vsync_end,
+		      adjusted_mode->vtotal,
+		      adjusted_mode->vscan,
+		      adjusted_mode->flags);
+
 	mtk_hdmi_display_set_vid_format(hdmi_context->display_node,
 					adjusted_mode);
+
+	memcpy(&hdmi_context->display_node->mode, adjusted_mode,
+	       sizeof(struct drm_display_mode));
 }
 
 static void hdmi_encoder_prepare(struct drm_encoder *encoder)

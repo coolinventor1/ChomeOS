@@ -25,10 +25,8 @@
 	"\n" \
 	"        res=fmt:\n" \
 	"             set hdmi output video format\n" \
-	"             for example, 'echo res=15 > mtk_hdmi' command will let HDMI output 1080P60HZ format\n" \
 	"        getedid:\n" \
 	"             'echo getedid > mtk_hdmi' command get edid of sink\n"
-
 
 static struct drm_display_mode display_mode[] = {
 	/* 1 - 640x480@60Hz */
@@ -418,6 +416,22 @@ static int mtk_hdmi_process_cmd(char *cmd, struct mediatek_hdmi_context *hctx)
 			}
 			mtk_hdmi_output("\n");
 		}
+	} else if (0 == strncmp(cmd, "status", 6)) {
+		mtk_hdmi_info("current display mode information: name:%s, hdisplay:%d\n",
+			      hctx->display_node->mode.name,
+			      hctx->display_node->mode.hdisplay);
+		mtk_hdmi_info("hsync_start:%d,hsync_end:%d, htotal:%d, hskew:%d, vdisplay:%d\n",
+			      hctx->display_node->mode.hsync_start,
+			      hctx->display_node->mode.hsync_end,
+			      hctx->display_node->mode.htotal,
+			      hctx->display_node->mode.hskew,
+			      hctx->display_node->mode.vdisplay);
+		mtk_hdmi_info("vsync_start:%d, vsync_end:%d, vtotal:%d, vscan:%d, flag:%d\n",
+			      hctx->display_node->mode.vsync_start,
+			      hctx->display_node->mode.vsync_end,
+			      hctx->display_node->mode.vtotal,
+			      hctx->display_node->mode.vscan,
+			      hctx->display_node->mode.flags);
 	} else {
 		np = strsep(&cmd, "=");
 		if (0 != strncmp(np, "res", 3))
@@ -428,12 +442,14 @@ static int mtk_hdmi_process_cmd(char *cmd, struct mediatek_hdmi_context *hctx)
 			goto errcode;
 
 		if (res >= ARRAY_SIZE(display_mode)) {
-			mtk_hdmi_err("doesn't support this format, res = %ld\n", res);
+			mtk_hdmi_err("doesn't support this format, res = %ld\n",
+				     res);
 			goto errcode;
 		}
 
 		mtk_hdmi_info("set format %ld\n", res);
-		mtk_hdmi_display_set_vid_format(hctx->display_node, &display_mode[res]);
+		mtk_hdmi_display_set_vid_format(hctx->display_node,
+						&display_mode[res]);
 	}
 
 	return 0;

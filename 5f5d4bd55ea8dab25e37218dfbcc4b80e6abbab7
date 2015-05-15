@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eda6c9c2_1e343a89",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T22:18:44Z",
+      "side": 1,
+      "message": "nit: maybe call this external-control-gpio?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "5f5d4bd55ea8dab25e37218dfbcc4b80e6abbab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_15009a04",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T22:18:44Z",
+      "side": 1,
+      "message": "I think you actually want direction_output_raw() here.",
+      "range": {
+        "startLine": 569,
+        "startChar": 9,
+        "endLine": 569,
+        "endChar": 31
+      },
+      "revId": "5f5d4bd55ea8dab25e37218dfbcc4b80e6abbab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

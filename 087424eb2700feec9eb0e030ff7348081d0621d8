@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_d90ae4d2",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T08:48:05Z",
+      "side": 1,
+      "message": "I should use \"edp_init_done\", will fix it.",
+      "parentUuid": "6dbd79c9_dcfe6130",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_88d10702",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_d933c4a0",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T08:48:05Z",
+      "side": 1,
+      "message": "This function will be called in the cpu edp reaction driver to work with the thermal framework. The cooling device in thermal framework need to register the callback .get_max_state(), it is used count cooling state.\nIndeed, the thermal framework doesn\u0027t use this value to do anything, just show the max states in the sysfs. so we set it as a meaningless largish number.\n\n\nLet me explain more, for example, in the DT, we will add trips and map them, something like:\n    map1 {\n       trip \u003d \u003c\u0026trip1\u003e;\n       cooling-device \u003d \u003c\u0026edp_cap 1 2\u003e;\n    }\n    map2 {\n       trip \u003d \u003c\u0026trip2\u003e;\n       cooling-device \u003d \u003c\u0026edp_cap 3 5\u003e;\n    }\nIt mean have two trip temperatures \u003c\u0026trip1\u003e and \u003c\u0026trip2\u003e. For the \"trip1\", it can throttle cooling state from 1 to 2; for the \"trip2\", it can throttle cooling state from 3 to 5. Then the count of cooling state is 5.\n\n\nIn our CPU EDP driver, we set one state for on trip, something like:\n    map_x {\n      trip \u003d \u003c\u0026trip_23\u003e; //this trip is 23C\n-     cooling-device \u003d \u003c\u0026edp_cap 1 1\u003e; //this is old driver setting\n+      cooling-device \u003d \u003c\u0026edp_cap 23 23\u003e;\n    }\nThis just mean we will set cooling state to 23 for this 23C trip, then the .get_cur_state() will return \"23\", it will be more readable than \"1\"",
+      "parentUuid": "8dc2ad55_88d10702",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_48f0cf91",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-05-15T00:38:16Z",
       "side": 1,
       "message": "Why isn\u0027t a new limit set when another CPU is brought up?",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_079886bd",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T08:48:05Z",
+      "side": 1,
+      "message": "If run into here, it mean above cpufreq_update_policy(0) run failed, so we need to change back to old limit, and then return notifier_from_errno(ret);  If return fail, it will stop the activity.",
+      "parentUuid": "8dc2ad55_48f0cf91",
       "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

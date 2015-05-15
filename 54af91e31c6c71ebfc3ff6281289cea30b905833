@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_038798ab",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-15T08:54:25Z",
+      "side": 1,
+      "message": "Thinking about it further,\nAny enable gpio for max8973 needs to be switched off in the opposite case...  But in the current state of the driver, no enable gpio is grabbed by the driver to turn off.\n\nAny shutdown gpio for max77621 needs to be turned on.  This should be handled in the next patch.",
+      "parentUuid": "2d39c1d0_05370291",
+      "revId": "54af91e31c6c71ebfc3ff6281289cea30b905833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6d15ec_efb72136",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2

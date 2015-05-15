@@ -16,6 +16,24 @@
       "revId": "b1f951b50f7318008f3379338a173fcb66f04878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda6c9c2_438a6fb3",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-05-15T21:36:38Z",
+      "side": 0,
+      "message": "It is a duplicate of line 2.",
+      "parentUuid": "eda6c9c2_a31f9b14",
+      "revId": "b1f951b50f7318008f3379338a173fcb66f04878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

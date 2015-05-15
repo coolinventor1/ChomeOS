@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_815e2476",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-15T05:15:37Z",
+      "side": 1,
+      "message": "Here\u0027s how I see things working as they are:\n\nmax8973:\nExternal control: this means the EN bit should be set to low and toggling is done via GPIO\nExternal control absent: This means EN bit is the principle means of turning on and off regulator\n\nmax77621:\nExternal control: This means the GPIO is forced high and toggling is done via EN bit\nExternal Control absent: Seems to be an awkward usecase.  I suppose you could supply voltage to SHDN bit and have no GPIO, but otherwise functionally should be the same as external control enabled.\n\nI find this to be kind of an awkward interpretation.  So I\u0027m going to separate things out.  externally-enable will maintain the definition as above for max8973.  For max77621, because the intention isn\u0027t really to externally enable/disable the device when you set it, I will make a shutdown-gpios property that only applies to max77621.  This will be set to high on initialization.",
+      "parentUuid": "4d6d15ec_81ae7997",
+      "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d679d0f_81cd2039",
         "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2015-05-08T22:24:44Z",
       "side": 1,
       "message": "Folks seem to use the plural here \"gpios\" even if only one is required...",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_1c94591a",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-15T05:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d679d0f_81cd2039",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_8832e71e",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-15T05:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d70e1c2_4d5419a8",
+      "range": {
+        "startLine": 18,
+        "startChar": 44,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d70e1c2_2d23e528",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2015-05-08T22:24:44Z",
       "side": 1,
       "message": "Worth error checking that dvs-default-state is really 1 or 0?",
+      "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_fcd5dde0",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-15T05:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d70e1c2_2d23e528",
       "revId": "e9613a95a464b6b067acda44b8a1986a9bfd8c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

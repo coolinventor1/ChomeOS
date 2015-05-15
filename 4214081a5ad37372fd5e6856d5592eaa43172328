@@ -45,6 +45,46 @@
       "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_370e8137",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-15T19:07:52Z",
+      "side": 1,
+      "message": "Should we have a default case where priority is set to 0.",
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_b73fd1d7",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-15T19:07:52Z",
+      "side": 1,
+      "message": "This code should move down after the ethernet length check below.\n \nif (unlikely(skb-\u003elen \u003c ETH_HLEN))\n\t\tgoto fail;",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1853,
+        "endChar": 6
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

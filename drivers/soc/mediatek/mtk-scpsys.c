@@ -381,10 +381,10 @@ static int scpsys_probe(struct platform_device *pdev)
 			pmd->power_on(pmd);
 	}
 
-	pm_genpd_add_subdomain(&scp->domains[MT8173_POWER_DOMAIN_MFG_ASYNC].pmd,
-		&scp->domains[MT8173_POWER_DOMAIN_MFG_2D].pmd);
+	pm_genpd_add_subdomain(pd_data->domains[MT8173_POWER_DOMAIN_MFG_ASYNC],
+		pd_data->domains[MT8173_POWER_DOMAIN_MFG_2D]);
 	pm_genpd_add_subdomain(&scp->domains[MT8173_POWER_DOMAIN_MFG_2D].pmd,
-		&scp->domains[MT8173_POWER_DOMAIN_MFG].pmd);
+		pd_data->domains[MT8173_POWER_DOMAIN_MFG]);
 
 	return of_genpd_add_provider_onecell(pdev->dev.of_node, pd_data);
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbd79c9_dcfe6130",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:38:16Z",
+      "side": 1,
+      "message": "How come you use a different condition below for determining if initialization is done?",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_88d10702",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:38:16Z",
+      "side": 1,
+      "message": "What\u0027s the point of this?",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_48f0cf91",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:38:16Z",
+      "side": 1,
+      "message": "Why isn\u0027t a new limit set when another CPU is brought up?",
+      "revId": "087424eb2700feec9eb0e030ff7348081d0621d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -977,7 +977,7 @@ static int ath10k_vdev_start_restart(struct ath10k_vif *arvif, bool restart)
 	struct cfg80211_chan_def *chandef = &ar->chandef;
 	struct wmi_vdev_start_request_arg arg = {};
 	int ret = 0;
-	u32 burst_enable;
+	u32 burst_enable, burst_val = 0;
 
 	lockdep_assert_held(&ar->conf_mutex);
 
@@ -1016,11 +1016,13 @@ static int ath10k_vdev_start_restart(struct ath10k_vif *arvif, bool restart)
 
 	if (test_bit(WMI_SERVICE_BURST, ar->wmi.svc_map)) {
 		burst_enable = ar->wmi.pdev_param->burst_enable;
-		ret = ath10k_wmi_pdev_set_param(ar, burst_enable, 0);
-		if (ret) {
+		if (chandef->chan->band == IEEE80211_BAND_2GHZ)
+			burst_val = 1;
+		ret = ath10k_wmi_pdev_set_param(ar, burst_enable, burst_val);
+		if (ret)
 			ath10k_warn(ar, "failed to disable burst: %d\n", ret);
-			goto err_core_stop;
-		}
+		ath10k_dbg(ar, ATH10K_DBG_MAC, "burst %s\n",
+			   burst_val ? "enabled" : "disabled");
 	}
 
 	if (restart)

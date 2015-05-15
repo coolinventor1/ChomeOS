@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "6dbd79c9_224f304a",
+        "filename": "arch/arm64/boot/dts/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T17:12:27Z",
+      "side": 1,
+      "message": "Why is this being removed?",
+      "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9a7579_a12c0895",
         "filename": "arch/arm64/boot/dts/tegra210.dtsi",
         "patchSetId": 1
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Hmm, yes it depends on T210 clock patches. When I verify this driver, I need to cherry-pick clock, dvfs, cpu freq patches which are not landed yet.\nI will change it back to TEGRA124_xxx.\n\nBTW, this throttle driver depends on above mentioned drivers, so please just review this series, and it\u0027s better to merge it after those drivers landed.",
       "parentUuid": "4d9a7579_a12c0895",
+      "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_8944a97b",
+        "filename": "arch/arm64/boot/dts/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T17:12:27Z",
+      "side": 1,
+      "message": "Please add necessary CQ-DEPENDs for those other patch series.",
+      "parentUuid": "8dc2ad55_0315d8ef",
       "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

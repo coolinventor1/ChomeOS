@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da4fdb8_68191979",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-15T19:28:08Z",
+      "side": 1,
+      "message": "I\u0027m gathering evidence about why this is useful.  I put printouts on the types of errors I see.  Without this delay, I see:\n\n CMD ERR: 0x00000104 (cmd\u003d12)\n CMD ERR: 0x00000104 (cmd\u003d12)\n CMD ERR: 0x00000104 (cmd\u003d12)\n CMD ERR: 0x00000104 (cmd\u003d12)\n CMD ERR: 0x00000046 (cmd\u003d19)\n CMD ERR: 0x0000004e (cmd\u003d12)\n CMD ERR: 0x00000046 (cmd\u003d19)\n CMD ERR: 0x0000004e (cmd\u003d12)\n CMD ERR: 0x00000046 (cmd\u003d19)\n CMD ERR: 0x0000004e (cmd\u003d12) /* stop */\n DATA ERR: 0x00000208\n DATA ERR: 0x0000020c\n ...\n ...\n\nWith your delay, I see:\n CMD ERR: 0x00000104 (cmd\u003d12), irqnum\u003d44\n CMD ERR: 0x00000104 (cmd\u003d12), irqnum\u003d47\n CMD ERR: 0x00000104 (cmd\u003d12), irqnum\u003d50\n CMD ERR: 0x00000104 (cmd\u003d12), irqnum\u003d53\n CMD ERR: 0x00000046 (cmd\u003d19), irqnum\u003d54\n DATA ERR: 0x00000080, irqnum\u003d55\n CMD ERR: 0x00000104 (cmd\u003d12), irqnum\u003d56\n CMD ERR: 0x000001ce (cmd\u003d12), irqnum\u003d57\n DATA ERR: 0x000001ce, irqnum\u003d57\n CMD ERR: 0x00000046 (cmd\u003d19), irqnum\u003d58\n DATA ERR: 0x00000080, irqnum\u003d59\n\n...note that I _think_ it\u0027s the DATA ERR (irqnum\u003d55) that\u0027s a critical difference.  When we get the response CRC error from the tuning (cmd19) the data transfer still starts (!).  That\u0027s either confusing the driver or the controller...",
+      "range": {
+        "startLine": 1595,
+        "startChar": 0,
+        "endLine": 1596,
+        "endChar": 13
+      },
+      "revId": "a4de618e378c405f0f3c976d1026acac8a0d505e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_e317fcf7",
+        "filename": "arch/arm64/boot/dts/tegra210-throttle.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T05:46:46Z",
+      "side": 1,
+      "message": "These values comes from our thermal team, I ported to here.\nI think they generate and optimize them.",
+      "parentUuid": "4d9a7579_8118e473",
+      "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9a7579_a12c0895",
         "filename": "arch/arm64/boot/dts/tegra210.dtsi",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_0315d8ef",
+        "filename": "arch/arm64/boot/dts/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T05:46:46Z",
+      "side": 1,
+      "message": "Hmm, yes it depends on T210 clock patches. When I verify this driver, I need to cherry-pick clock, dvfs, cpu freq patches which are not landed yet.\nI will change it back to TEGRA124_xxx.\n\nBTW, this throttle driver depends on above mentioned drivers, so please just review this series, and it\u0027s better to merge it after those drivers landed.",
+      "parentUuid": "4d9a7579_a12c0895",
+      "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9a7579_e1d8d019",
         "filename": "arch/arm64/boot/dts/tegra210.dtsi",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-05-14T21:01:45Z",
       "side": 1,
       "message": "Small nit.  Can you assign a label so that you can just have:\nbalanced-states \u003d\u003c\u0026cpu-label\u003e;",
+      "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_2343b406",
+        "filename": "arch/arm64/boot/dts/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T05:46:46Z",
+      "side": 1,
+      "message": "Sure, will do it.",
+      "parentUuid": "4d9a7579_e1d8d019",
       "revId": "88ca86212258a3847a538e7c4e72a11806d22310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

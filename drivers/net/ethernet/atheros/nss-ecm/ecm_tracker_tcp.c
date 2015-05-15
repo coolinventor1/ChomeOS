@@ -147,7 +147,7 @@ static ecm_db_timer_group_t ecm_tracker_tcp_timer_group_from_state[] = {
 							ECM_DB_TIMER_GROUPS_CONNECTION_TCP_RESET_TIMEOUT,	/* ECM_TRACKER_CONNECTION_STATE_FAULT */
 							};
 int ecm_tracker_tcp_count = 0;		/* Counts the number of TCP data trackers right now */
-spinlock_t ecm_tracker_tcp_lock;	/* Global lock for the tracker globals */
+static DEFINE_SPINLOCK(ecm_tracker_tcp_lock);	/* Global lock for the tracker globals */
 
 /*
  * ecm_tracker_tcp_connection_state_matrix[][]
@@ -645,24 +645,3 @@ struct ecm_tracker_tcp_instance *ecm_tracker_tcp_alloc(void)
 	return (struct ecm_tracker_tcp_instance *)ttii;
 }
 EXPORT_SYMBOL(ecm_tracker_tcp_alloc);
-
-
-/*
- * ecm_tracker_tcp_module_init()
- */
-int ecm_tracker_tcp_module_init(void)
-{
-	DEBUG_INFO("TCP Tracker Module init\n");
-	spin_lock_init(&ecm_tracker_tcp_lock);
-	return 0;
-}
-EXPORT_SYMBOL(ecm_tracker_tcp_module_init);
-
-/*
- * ecm_tracker_tcp_module_exit()
- */
-void ecm_tracker_tcp_module_exit(void)
-{
-	DEBUG_INFO("TCP Tracker Module exit\n");
-}
-EXPORT_SYMBOL(ecm_tracker_tcp_module_exit);

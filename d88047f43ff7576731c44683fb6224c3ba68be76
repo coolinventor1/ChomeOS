@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8d8546_0dc974a6",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:41:20Z",
+      "side": 1,
+      "message": "nit: use lower-case for hex constants",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "d88047f43ff7576731c44683fb6224c3ba68be76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_2def1000",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:41:20Z",
+      "side": 1,
+      "message": "mmc_of_parse() already reads this property.",
+      "range": {
+        "startLine": 409,
+        "startChar": 1,
+        "endLine": 409,
+        "endChar": 71
+      },
+      "revId": "d88047f43ff7576731c44683fb6224c3ba68be76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

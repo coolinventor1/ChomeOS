@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc2ad55_09d6d9ec",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-05-15T18:59:20Z",
+      "side": 1,
+      "message": "This comment makes it sound like much more than the skb-\u003eprio is wrong, yet that is the only change being made in the code.  Is there a lot of stuff that is also missing, such as skb-\u003eprotocol?",
+      "range": {
+        "startLine": 1834,
+        "startChar": 1,
+        "endLine": 1839,
+        "endChar": 4
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_2994751a",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-05-15T18:59:20Z",
+      "side": 1,
+      "message": "use sizeof an ethernet header instead of a constant.",
+      "range": {
+        "startLine": 1841,
+        "startChar": 30,
+        "endLine": 1841,
+        "endChar": 32
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

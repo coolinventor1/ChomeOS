@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9a7579_ecd8c719",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:43:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t match above.",
+      "revId": "444fa71d73adaac28cadf433399c1ee77f7c16aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

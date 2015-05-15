@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8d8546_357036d6",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T22:14:46Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think of_match_ptr is necessary here.",
+      "range": {
+        "startLine": 511,
+        "startChar": 26,
+        "endLine": 511,
+        "endChar": 38
+      },
+      "revId": "44add33db6fcf5cee9a12a027242f89d347b5b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

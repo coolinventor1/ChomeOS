@@ -16,6 +16,24 @@
       "revId": "444fa71d73adaac28cadf433399c1ee77f7c16aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_4700be6f",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-05-15T07:55:00Z",
+      "side": 1,
+      "message": "Will fix it",
+      "parentUuid": "4d9a7579_ecd8c719",
+      "revId": "444fa71d73adaac28cadf433399c1ee77f7c16aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

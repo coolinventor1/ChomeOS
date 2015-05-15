@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc2ad55_03d6b8ec",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-15T05:18:53Z",
+      "side": 1,
+      "message": "s/lock/hw_lock/",
+      "revId": "6919262ee30a499554c561bcc241b80aeb9c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_c33f6084",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-15T05:18:53Z",
+      "side": 1,
+      "message": "Perhaps  WARN_ON(!mutex_is_locked(\u0026dev-\u003emutex)) wherever applicable in this file?",
+      "revId": "6919262ee30a499554c561bcc241b80aeb9c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_07824602",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-15T05:18:53Z",
+      "side": 1,
+      "message": "I\u0027d modify this slightly to make it clear that this waits until all previously scheduled tasks are finished, because \"ready for further work\" could be understood as no tasks scheduled status as well.",
+      "revId": "6919262ee30a499554c561bcc241b80aeb9c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_c7004e06",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-15T05:18:53Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need reason and err anymore, we print them out in interrupt handlers and here we could just check for ctx state and if it\u0027s error, handle appropriately.",
+      "revId": "6919262ee30a499554c561bcc241b80aeb9c1fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1591,6 +1591,9 @@ static int dw_mci_command_complete(struct dw_mci *host, struct mmc_command *cmd)
 		/* newer ip versions need a delay between retries */
 		if (host->quirks & DW_MCI_QUIRK_RETRY_DELAY)
 			mdelay(20);
+
+		if (status & SDMMC_INT_RCRC)
+			mdelay(5);
 	}
 
 	return cmd->error;

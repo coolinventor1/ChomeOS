@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8d8546_1be28b52",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_tcp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-16T00:04:16Z",
+      "side": 1,
+      "message": "Use atomic_dec_return to avoid spinlock.",
+      "revId": "50b75e8bcdb566ecb382cec6be4d7a10b538ec48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda6c9c2_6f6672db",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_udp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-16T00:04:16Z",
+      "side": 1,
+      "message": "new_count \u003d atomic_inc_return(\u0026ecm_tracker_udp_count);\nDEBUG_ASSERT(...);\n\nand then you do not need spinlock.",
+      "revId": "50b75e8bcdb566ecb382cec6be4d7a10b538ec48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

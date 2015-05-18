@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cdabc59c_453a1995",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-05-18T19:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8d8546_a3f07792",
+      "revId": "b905106adf1718ab9bbaee49e7761b73e7067d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da4fdb8_dc972ac1",
         "filename": "drivers/input/mouse/elan_i2c.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-15T16:46:13Z",
       "side": 1,
       "message": "I am wary of naked sprintfs. snprintf, or, even better, kasprintf.",
+      "revId": "b905106adf1718ab9bbaee49e7761b73e7067d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0da23dbf_6faf3d10",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-05-18T19:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da4fdb8_dc972ac1",
       "revId": "b905106adf1718ab9bbaee49e7761b73e7067d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

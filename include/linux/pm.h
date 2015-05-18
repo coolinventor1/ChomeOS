@@ -592,6 +592,7 @@ enum pm_wakeup_type {
 	WAKEUP_INVALID,
 };
 
+struct wake_irq;
 struct pm_domain_data;
 
 struct pm_subsys_data {
@@ -635,6 +636,7 @@ struct dev_pm_info {
 	unsigned long		timer_expires;
 	struct work_struct	work;
 	wait_queue_head_t	wait_queue;
+	struct wake_irq		*wakeirq;
 	atomic_t		usage_count;
 	atomic_t		child_count;
 	unsigned int		disable_depth:3;

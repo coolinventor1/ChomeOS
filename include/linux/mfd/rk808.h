@@ -114,6 +114,7 @@ enum rk808_reg {
 #define RK808_INT_STS_REG2	0x4e
 #define RK808_INT_STS_MSK_REG2	0x4f
 #define RK808_IO_POL_REG	0x50
+#define RK808_DCDC_ILMAX_REG	0x90
 
 /* IRQ Definitions */
 #define RK808_IRQ_VOUT_LO	0
@@ -158,6 +159,9 @@ enum rk808_reg {
 
 #define BUCK_UV_ACT_MASK	0x0f
 #define BUCK_UV_ACT_DISABLE	0
+
+#define BUCK_ILMAX_MASK		0xff
+#define BUCK_ILMAX_MAX		0xff
 
 #define SWITCH2_EN	BIT(6)
 #define SWITCH1_EN	BIT(5)

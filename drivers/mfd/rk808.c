@@ -60,7 +60,7 @@ static bool rk808_is_volatile_reg(struct device *dev, unsigned int reg)
 static const struct regmap_config rk808_regmap_config = {
 	.reg_bits = 8,
 	.val_bits = 8,
-	.max_register = RK808_IO_POL_REG,
+	.max_register = RK808_DCDC_ILMAX_REG,
 	.cache_type = REGCACHE_RBTREE,
 	.volatile_reg = rk808_is_volatile_reg,
 };
@@ -90,6 +90,7 @@ static const struct rk808_reg_data pre_init_reg[] = {
 	{ RK808_BUCK1_CONFIG_REG, BUCK1_RATE_MASK,  BUCK_ILMIN_200MA },
 	{ RK808_BUCK2_CONFIG_REG, BUCK2_RATE_MASK,  BUCK_ILMIN_200MA },
 	{ RK808_DCDC_UV_ACT_REG,  BUCK_UV_ACT_MASK, BUCK_UV_ACT_DISABLE},
+	{ RK808_DCDC_ILMAX_REG,   BUCK_ILMAX_MASK,  BUCK_ILMAX_MAX },
 	{ RK808_VB_MON_REG,       MASK_ALL,         VB_LO_ACT |
 						    VB_LO_SEL_3500MV },
 };

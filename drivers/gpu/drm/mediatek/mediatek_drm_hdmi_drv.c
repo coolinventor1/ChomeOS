@@ -270,6 +270,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	struct device_node *prenode;
 	struct mediatek_hdmi_context *hdmi_context = NULL;
 	struct meidatek_hdmi_display_node *display_node = NULL;
+	struct mediatek_hdmi_audio_data *audio_data = NULL;
 
 	hdmi_context = platform_get_drvdata(to_platform_device(dev));
 	if (!hdmi_context) {
@@ -302,6 +303,38 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	if (!mtk_hdmi_display_init(hdmi_context->display_node))
 		mtk_hdmi_err("init display failed!\n");
 
+	hdmi_context->audio_pdev_info =
+		kzalloc(sizeof(*hdmi_context->audio_pdev_info), GFP_KERNEL);
+	if (!hdmi_context->audio_pdev_info) {
+		ret = -ENOMEM;
+		mtk_hdmi_err("no memory!\n");
+		goto errcode;
+	}
+
+	memset(hdmi_context->audio_pdev_info,
+	       0, sizeof(*hdmi_context->audio_pdev_info));
+	hdmi_context->audio_pdev_info->parent = dev;
+	hdmi_context->audio_pdev_info->id = PLATFORM_DEVID_NONE;
+	hdmi_context->audio_pdev_info->name = "mediatek,mt8173-hdmi-audio";
+	hdmi_context->audio_pdev_info->dma_mask = DMA_BIT_MASK(32);
+
+	audio_data = kzalloc(sizeof(*audio_data), GFP_KERNEL);
+	if (!audio_data) {
+		ret = -ENOMEM;
+		mtk_hdmi_err("no memory!\n");
+		goto errcode;
+	}
+	memset(audio_data, 0, sizeof(*audio_data));
+	audio_data->irq = -1;
+	audio_data->mediatek_hdmi = hdmi_context;
+	audio_data->enable = mtk_hdmi_audio_enable;
+	audio_data->disable = mtk_hdmi_audio_disabe;
+	audio_data->set_audio_param = mtk_hdmi_audio_set_param;
+
+	hdmi_context->audio_pdev_info->data = audio_data;
+	hdmi_context->audio_pdev_info->size_data = sizeof(*audio_data);
+	hdmi_context->audio_pdev =
+		platform_device_register_full(hdmi_context->audio_pdev_info);
 	hdmi_context->drm_dev = data;
 	mtk_hdmi_info(" hdmi_context = %p, data = %p , display_node = %p\n",
 		      hdmi_context, data, display_node);
@@ -310,6 +343,10 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	return ret;
 
 errcode:
+	if (!audio_data)
+		kfree(audio_data);
+	if (!hdmi_context->audio_pdev_info)
+		kfree(hdmi_context->audio_pdev_info);
 	return ret;
 }
 
@@ -320,6 +357,13 @@ static void mtk_hdmi_unbind(struct device *dev,
 
 	hdmi_context = platform_get_drvdata(to_platform_device(dev));
 	mtk_hdmi_destroy_conn_enc(hdmi_context);
+
+	platform_device_unregister(hdmi_context->audio_pdev);
+	if (!hdmi_context->audio_pdev_info->data)
+		kfree(hdmi_context->audio_pdev_info->data);
+
+	if (!hdmi_context->audio_pdev_info)
+		kfree(hdmi_context->audio_pdev_info);
 
 	hdmi_context->drm_dev = NULL;
 }

@@ -540,6 +540,42 @@ bool mtk_hdmi_output_init(void *private_data)
 	return true;
 }
 
+void mtk_hdmi_audio_enable(struct mediatek_hdmi_context *hctx)
+{
+	mtk_hdmi_aud_enable_packet(hctx, true);
+	hctx->audio_enable = true;
+}
+
+void mtk_hdmi_audio_disabe(struct mediatek_hdmi_context *hctx)
+{
+	mtk_hdmi_aud_enable_packet(hctx, false);
+	hctx->audio_enable = false;
+}
+
+bool mtk_hdmi_audio_set_param(struct mediatek_hdmi_context *hctx,
+			      struct hdmi_audio_param *param)
+{
+	if (!hctx->audio_enable) {
+		mtk_hdmi_err("hdmi audio is in disable state!\n");
+		return false;
+	}
+
+	hctx->aud_codec = param->aud_codec;
+	hctx->aud_hdmi_fs = param->aud_hdmi_fs;
+	hctx->aud_sampe_size = param->aud_sampe_size;
+	hctx->aud_input_type = param->aud_input_type;
+	hctx->aud_i2s_fmt = param->aud_i2s_fmt;
+	hctx->aud_mclk = param->aud_mclk;
+	hctx->iec_frame_fs = param->iec_frame_fs;
+	hctx->aud_input_chan_type = param->aud_input_chan_type;
+	memcpy(hctx->hdmi_l_channel_state, param->hdmi_l_channel_state,
+	       sizeof(hctx->hdmi_l_channel_state));
+	memcpy(hctx->hdmi_r_channel_state, param->hdmi_r_channel_state,
+	       sizeof(hctx->hdmi_r_channel_state));
+
+	return mtk_hdmi_aud_output_config(hctx, &hctx->display_node->mode);
+}
+
 bool mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 				      void *private_data)
 {

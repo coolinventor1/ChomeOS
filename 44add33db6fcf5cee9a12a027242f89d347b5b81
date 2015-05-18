@@ -22,6 +22,30 @@
       "revId": "44add33db6fcf5cee9a12a027242f89d347b5b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dc4617c_f9ff97f8",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-05-18T22:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8d8546_357036d6",
+      "range": {
+        "startLine": 511,
+        "startChar": 26,
+        "endLine": 511,
+        "endChar": 38
+      },
+      "revId": "44add33db6fcf5cee9a12a027242f89d347b5b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

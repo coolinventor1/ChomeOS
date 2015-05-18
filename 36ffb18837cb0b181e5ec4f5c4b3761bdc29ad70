@@ -162,6 +162,278 @@
     },
     {
       "key": {
+        "uuid": "ada691d3_dd496b94",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Is this used anywhere? If not, remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_bd3e9fda",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Video codec driver needs to be built-in because chrome needs to query the capabilities when chrome starts. So this doesn\u0027t need to be a module parameter.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_1d50f32e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Do we need 8 levels? 5-7 is not used. Change 8 to 5 if you don\u0027t need 5-7.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_fb442f7e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Make this a constant because mtk_vcodec_util.c also uses this.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_5b56832f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "The code cannot guaranteed single thread. For example, mtk_vcodec_probe can be called by two different threads at the same time. I think you need to pass struct mtk_vcodec_dev to mtk_vcodec_dec_clock_on, mtk_vcodec_dec_clock_off, mtk_vcodec_enc_clock_on, and mtk_vcodec_enc_clock_off. Avoid using global variables in general, which can introduce race condition.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_db497394",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Add macros mtk_vcodec_debug_enter and mtk_vcodec_debug_leave for these.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_1c1eb58b",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "mtk_vcodec_probe already clears the entire mtk_vcodec_dev. Remove\n\nnit: usually sizeof(pm) is preferred because if the type of pm changes, this code doesn\u0027t need to be updated. Up to you.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_3daccf98",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "return -1",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_3d53af3f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Is this function not implemented yet? If it\u0027s just a debug message, remove this function.\n\nfinal is not a good abbreviation like init because final is also a word. Change to mtk_vcodec_finalize_pm or mtk_vcodec_release_pm.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_5c243ddb",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "remove extra blank line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_7b593f5d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Is the order important here? If not, please use the same order as mtk_vcodec_dec_clock_on. vdec_pw-\u003esyspll_d3-\u003evdecpll",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_bdb7bfe8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "remove extra blank line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_3c2171cb",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Why there\u0027s no vdec_sel here? vdecpll is the parent of vdec_sel. clk_disable_unprepare(pm-\u003evdec_sel) will disable_unprepare both?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_ddb28bfa",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "print an error if this fails. Same for other clk_prepare_enable calls.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_9dbc03cc",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "nit: move mtk_smi_larb_get() (line 160-166) to line 156 so it\u0027s consistent with mtk_vcodec_enc_clock_off and mtk_vcodec_dec_clock_on.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_bb3ea7da",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "larb4 or larb3 or larb2?\nline 126 says larbvdec is larb1. line 61 seems to indicate larbvenclt is larb3.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d2e5992_255442a7",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.h",
         "patchSetId": 1
@@ -179,6 +451,142 @@
         "endLine": 28,
         "endChar": 28
       },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_9d43e372",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "define a constant for 13",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_dc372d11",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "combine this with line 21. Same for other functions.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_fdad479c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "s/fail/failed/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_5d567b2f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "If data or mem \u003d\u003d NULL, does it mean a bug in codec driver? If it means a bug, add error logs so this error won\u0027t be silently ignored. Same for other functions.\n\nIf data or mem \u003d\u003d NULL means a bug in codec driver, I personally prefer removing the check completely because data or mem \u003d\u003d NULL shouldn\u0027t happen. Removing the check can simplify the code. If it really happens, the code will crash and the bug will be fixed. \n\nWe don\u0027t need to validate the function parameters in every function unless the value comes from userspace or the invalid values can happen (for example, network data or video data).",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_1b77dbcd",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "This is already printed at line 81. Remove?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_9c31a51e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "s/unsigned long/size_t/ because dma_alloc_coherent and dma_free_coherent uses size_t.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_3b7a97b5",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Move to mtk_vcodec_drv.h because its definition is in mtk_vcodec_drv.c.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_bc2c61c6",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-18T01:55:55Z",
+      "side": 1,
+      "message": "Add \\n at the end so we don\u0027t need to add it for every macro.\npr_debug(\"[MTK_VCODEC] level\u003d%d %s,%d: \" fmt \"\\n\",\\\n\nSame for mtk_vcodec_err",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

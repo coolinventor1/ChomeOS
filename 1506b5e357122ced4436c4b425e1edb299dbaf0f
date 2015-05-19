@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4745eb_bef9d9fc",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-19T20:29:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be in some header file that we can share with userspace?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "1506b5e357122ced4436c4b425e1edb299dbaf0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

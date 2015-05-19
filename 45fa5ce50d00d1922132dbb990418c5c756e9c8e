@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ad4211dc_5d9bfbee",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-19T16:23:56Z",
+      "side": 1,
+      "message": "The original patch was based on a different version of the clock driver which included these two, and given that this is a temporary HACK, I opted to change it minimally to unblock ryu development.",
+      "parentUuid": "4d343566_45347c57",
+      "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d3ebd49_290ef536",
         "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-05-19T13:04:57Z",
       "side": 1,
       "message": "Looks like this node is actually a superset of usb@7d000000 below. Could we just have the node below extended with necessary properties and compatible list prepended with \"nvidia,tegra210-udc\"?",
+      "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_3d92afd1",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-19T16:23:56Z",
+      "side": 1,
+      "message": "I think the intention is to have both drivers come up, but I\u0027ll let Benson/Badhri speak to that.",
+      "parentUuid": "0d3ebd49_290ef536",
       "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

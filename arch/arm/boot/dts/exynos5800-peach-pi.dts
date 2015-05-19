@@ -736,18 +736,11 @@
 			samsung,spi-feedback-delay = <1>;
 		};
 
-		i2c-tunnel {
+		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
 			#address-cells = <1>;
 			#size-cells = <0>;
 			google,remote-bus = <0>;
-
-			battery: sbs-battery@b {
-				compatible = "sbs,sbs-battery";
-				reg = <0xb>;
-				sbs,poll-retry-count = <1>;
-				sbs,i2c-retry-count = <2>;
-			};
 
 			power-regulator@48 {
 				compatible = "ti,tps65090";
@@ -852,4 +845,5 @@
 };
 
 #include "cros-ec-keyboard.dtsi"
+#include "cros-ec-sbs.dtsi"
 #include "cros-adc-thermistors.dtsi"

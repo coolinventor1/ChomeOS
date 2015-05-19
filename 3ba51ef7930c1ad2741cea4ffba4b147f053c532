@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d343566_0500b46e",
+        "filename": "drivers/usb/gadget/composite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-19T13:10:30Z",
+      "side": 0,
+      "message": "Hmm, this comment says that composite_disconnect() must already have been called at this point. Why is disconnect being called again after unbind? Aren\u0027t we just masking a real problem with this CL?",
+      "revId": "3ba51ef7930c1ad2741cea4ffba4b147f053c532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

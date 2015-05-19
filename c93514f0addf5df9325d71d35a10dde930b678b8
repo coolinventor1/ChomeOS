@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d343566_651420c7",
+        "filename": "drivers/usb/phy/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-19T12:47:50Z",
+      "side": 1,
+      "message": "Again I don\u0027t think keeping this always enabled for all platforms of ChromeOS 3.18 kernel is really a good idea.\n\nIt shouldn\u0027t cost us to much to move this to drivers/soc indeed and make it obj-$(CONFIG_ARCH_TEGRA).",
+      "revId": "c93514f0addf5df9325d71d35a10dde930b678b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

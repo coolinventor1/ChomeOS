@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d3ebd49_a3f9c495",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-19T06:21:51Z",
+      "side": 1,
+      "message": "Small nit: previously mode oldconfig would do:\n  make ...  silentoldconfig\n\nNow it will do:\n  make ... oldconfig\n\nCan you please restore silent behavior for the oldconfig case.",
+      "range": {
+        "startLine": 70,
+        "startChar": 37,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "f41d4724dc33eb8dae23542703f8e547c4da44ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

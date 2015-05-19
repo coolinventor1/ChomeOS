@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d37016d_50619ab8",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be part of tegra210_cpufreq_priv?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_19d6ef45",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "Just make this a #define?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_99c17f85",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_f663f83e",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 22
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d37016d_b09d863d",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "out_pu_cpu_clk?",
+      "range": {
+        "startLine": 320,
+        "startChar": 7,
+        "endLine": 320,
+        "endChar": 26
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adfdb1c1_ceccf73c",
+        "filename": "drivers/cpufreq/tegra210-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-19T17:49:49Z",
+      "side": 1,
+      "message": "Missing a put of the cpu_lp clock.",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 23
+      },
+      "revId": "0e5c4b6f5d3ce610dc698a4357c0090a55441474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

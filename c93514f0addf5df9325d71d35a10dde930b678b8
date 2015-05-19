@@ -16,6 +16,24 @@
       "revId": "c93514f0addf5df9325d71d35a10dde930b678b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_dda62b39",
+        "filename": "drivers/usb/phy/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-19T16:18:38Z",
+      "side": 1,
+      "message": "I agree with making it obj-$(CONFIG_ARCH_TEGRA) but given that it shouldn\u0027t last very long, I don\u0027t think it\u0027s worth moving.",
+      "parentUuid": "4d343566_651420c7",
+      "revId": "c93514f0addf5df9325d71d35a10dde930b678b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

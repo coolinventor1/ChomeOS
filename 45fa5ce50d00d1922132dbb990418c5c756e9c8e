@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d343566_2537f85e",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-19T13:04:57Z",
+      "side": 1,
+      "message": "Is this maybe the same as \u003cGIC_SPI 20 IRQ_TYPE_LEVEL_HIGH\u003e?",
+      "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_45347c57",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-19T13:04:57Z",
+      "side": 1,
+      "message": "Why numbers are used directly?",
+      "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_290ef536",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-19T13:04:57Z",
+      "side": 1,
+      "message": "Looks like this node is actually a superset of usb@7d000000 below. Could we just have the node below extended with necessary properties and compatible list prepended with \"nvidia,tegra210-udc\"?",
+      "revId": "45fa5ce50d00d1922132dbb990418c5c756e9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

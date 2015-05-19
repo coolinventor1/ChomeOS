@@ -213,6 +213,244 @@
     },
     {
       "key": {
+        "uuid": "ed8ec97f_0fac6598",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "what does dlr stand for? maybe s/mtk_vcodec_dec_intr_dlr/mtk_vcodec_dec_irq_handler/?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8ec97f_ef9b2170",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "What does cg stand for?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8ec97f_2fa92989",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "remove extra space",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_25eff8ff",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Remove line 54-64 if this indicates a driver bug and shouldn\u0027t happen.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_86b36eda",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "irq_status is not used elsewhere besides here? Remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_66df4a03",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "What does line 78-81 do? Add a simple comment in the code.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8ec97f_8f90554e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Define all registers as constants. For example, 41, 0xa4, 0x10, 0x11, and etc.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_050f5468",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adfdb1c1_856a62e8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Can we do this?\nfor (i \u003d 0; i \u003c MAX_NUM_ALLOC_CTX; i++) {\n  dev-\u003ealloc_ctx[i] \u003d vb2_dma_contig_init_ctx(\u0026pdev-\u003edev);\n  if (IS_ERR(dev-\u003ealloc_ctx[i])) {\n    mtk_vcodec_err(\"Failed to alloc vb2 dma context %d\\n\", i);\n    ret \u003d PTR_ERR(dev-\u003ealloc_ctx[i]);\n    for (j \u003d i - 1; j \u003e\u003d 0; j++)\n      vb2_dma_contig_cleanup_ctx(dev-\u003ealloc_ctx[j]);\n    goto err_dec_mem_init;\n  }\n}",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_45055c40",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Does this include both decoder and encoders? This is a bit small. In Hangout, there will be three encoders. This means there can be only 7 other participants although their videos are mostly small (320x180).",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_468806f1",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Change space to tab",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_e6659acd",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Change space to tab",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_8524c4dc",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "not power management. right?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_a66f92a9",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Please add the documentation for all variables. Same for below.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6db0190a_fb442f7e",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -224,6 +462,397 @@
       "writtenOn": "2015-05-18T01:55:55Z",
       "side": 1,
       "message": "Make this a constant because mtk_vcodec_util.c also uses this.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_63b3d6db",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "|interrupt| not used.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_a35d5e7c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "See my comment in line 69 of mtk_vcodec_util.c. If ctx \u003d\u003d NULL indicates a bug and shouldn\u0027t happen, I suggest remove ctx \u003d\u003d NULL check and dev \u003d\u003d NULL check.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_c523d05e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "dev not used?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_e6ad9a9c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "We need a mutex for the variables that can be accessed by a thread (like here) and irq handler (mtk_vcodec_dec_intr_dlr) at the same time. \n\nSee |irqlock| in https://chromium-review.googlesource.com/#/c/256901/5/drivers/media/platform/s5p-mfc/s5p_mfc_common.h\nor https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.14/drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_c04dde4d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right to clear here. These should be done before running the hardware command that will trigger the interrupt. Otherwise, interrupt can happen first and set int_cond \u003d 1. Then int_cond is cleared to 0 here. wait_event_interruptible_timeout() will time out. Right?\n\nAn example of the right sequence should be:\n- Clear int_cond and int_type.\n- vdec_h264_vpu_dec_start\n- mtk_vcodec_wait_for_done_ctx",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfc6dc6_04a9d688",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Use msecs_to_jiffies",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8ec97f_af43d971",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Need |irqlock| to protect |int_cond| and |int_type|. This check can be moved to a function.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d343566_e5e03017",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "status \u003d -1;\nLinux style return minus values for errors.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_9e5d197d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "remove extra blank line",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_86884e24",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "status \u003d -1; This should be an error.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8ec97f_2f50492f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "This cannot happen from the documentation of wait_event_interruptible_timeout. Remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_869fee60",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "return status",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_81dffe01",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "This function is not used anywhere. Remove first. If you need this, add it in a future commit when it\u0027s used.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_4061ceb8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Document timeout is ms.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_8304a219",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "not used?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_251ef48b",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "mtk_dev not used? remove.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_02c88e26",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "Let\u0027s not spam the logs. Use mtk_vcodec_debug.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_c0f4e006",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen. Right? s/pr_debug/pr_err/. Same for line 42 and 51.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_00fbe8f7",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "return -EINVAL?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db0190a_de63a13f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "We don\u0027t need WARN_ON because there\u0027s only one caller of mtk_vcodec_iommu_init. It\u0027s obviously what the stack is. Line 42 also has the error log. Remove WARN_ON.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_c565101c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "include linux/dma-iommu.h?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_055c1858",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "We need to decrease the ref count no matter what. Right?\n\nAdd of_node_put(np);",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_c2b746e8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-19T09:28:48Z",
+      "side": 1,
+      "message": "return err;",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

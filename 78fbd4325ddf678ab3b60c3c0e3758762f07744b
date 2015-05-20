@@ -16,6 +16,24 @@
       "revId": "78fbd4325ddf678ab3b60c3c0e3758762f07744b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adfdb1c1_070f8468",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-05-20T22:39:31Z",
+      "side": 1,
+      "message": "Good eye, you\u0027re totally right, thanks!  I was just mimicking how they had done it, but didn\u0027t really look too deep into it, sorry about that.\n\nIt looks like all the \"done\" cleanup code does is:\n 1. Stop IAP mode if you got there in error\n 2. Finalize the new FW if everything went fine\n 3. Release the old FW\n\nAs you noticed, since all these failure conditions (in this part of the code I\u0027ve edited) occur before the FW is actually loaded, we don\u0027t need to worry about #3.\n\nWe\u0027re there as the result of an error, so #2 wouldn\u0027t run anyway.\n\nAnd finally the touchpad only enters \"IAP mode\" on line 636 of this version of the patch, which is after all the FW loading happens, so there\u0027s no need to exit IAP mode for these errors.  That seems to mean we don\u0027t need to worry about #1 either.\n\nAs a result I think we\u0027re safe to just return all the errors directly from here (not just this no-memory error) if we have trouble loading the FW initially.",
+      "parentUuid": "2d6e217b_a3dbf69f",
+      "revId": "78fbd4325ddf678ab3b60c3c0e3758762f07744b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

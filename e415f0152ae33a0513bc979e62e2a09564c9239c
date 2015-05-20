@@ -22,6 +22,30 @@
       "revId": "e415f0152ae33a0513bc979e62e2a09564c9239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d37016d_7bacac16",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-05-20T17:13:20Z",
+      "side": 1,
+      "message": "Sorry, got confused.\nIt\u0027s atomic_check that grabs the lock, not atomic_begin.\nSo I do want to lock the mutex here.",
+      "parentUuid": "2d37016d_49056396",
+      "range": {
+        "startLine": 4632,
+        "startChar": 7,
+        "endLine": 4632,
+        "endChar": 36
+      },
+      "revId": "e415f0152ae33a0513bc979e62e2a09564c9239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

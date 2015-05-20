@@ -212,6 +212,10 @@
 	ec@1e {
 		compatible = "google,cros-ec-i2c";
 		reg = <0x1e>;
+
+		extcon: extcon-cros-ec-usb {
+			compatible = "google,extcon-cros-ec-usb";
+		};
 	};
 };
 

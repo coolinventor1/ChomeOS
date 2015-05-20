@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd302581_aa12f753",
+        "filename": "drivers/gpu/drm/tegra/gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:15Z",
+      "side": 1,
+      "message": "Should we be updating obj-\u003evaddr in these cases?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "7e0d697fa9ecf23e91d02feb6f07d56296db89cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_9ecbc152",
+        "filename": "drivers/gpu/drm/tegra/gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:15Z",
+      "side": 1,
+      "message": "Same question here",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "7e0d697fa9ecf23e91d02feb6f07d56296db89cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

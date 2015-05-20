@@ -16,6 +16,24 @@
       "revId": "4d6bf9ae6af002ac6402a95eb4339c2aabb46466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_1c5492d8",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4934,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-05-20T02:09:35Z",
+      "side": 1,
+      "message": "I\u0027ve seen an edge case when the headset is unplugged right after the suspend starts:\n\n\n1. The suspend sequence is running half way at\nsnd_soc_suspend -\u003e rt5677_suspend.\n\n\n2. Before disable_irq is called, the headset is unplugged and \nrt5677_irq -\u003e\nhandle_nested_irq -\u003e\ngpio_handler (in soc-jack.c) -\u003e\nqueue_delayed_work(...gpio-\u003edebounce_time...)\nis called.\n\n\n3. Although disable_irq waits for rt5677_irq to return, the delayed work snd_soc_jack_gpio_detect is queued to run 200ms later.\n\n\n4. rt5677_suspend -\u003e regcache_cache_only is called.\n\n\n5. 200ms later,\nsnd_soc_jack_gpio_detect -\u003e\ngpiod_get_value_cansleep -\u003e\nrt5677_gpio_get -\u003e\nregmap_read(RT5677_GPIO_ST),\nbut the regmap is cache only, and RT5677_GPIO_ST is volatile. So the read fails, the error code -EBUSY is interpreted as gpio high which is wrong.\n\n\n6. At resume, there will be no irq because rt5677_irq() has already ran and cleared it at suspend, so we have to explicitly check the gpio again here.\n\nThis could be a quite common use case where people close the lid and unplug the headset right away.",
+      "parentUuid": "cd4745eb_6191701e",
+      "revId": "4d6bf9ae6af002ac6402a95eb4339c2aabb46466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

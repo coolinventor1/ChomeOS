@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adfdb1c1_780b80d8",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-20T17:54:53Z",
+      "side": 1,
+      "message": "You may want to look into using -\u003etransfer_one() instead of -\u003etransfer_one_message() if possible.  It moves handling of iterating over the transfer list and the DMA mapping into the SPI core.  See spi-rockchip.c for an example.",
+      "range": {
+        "startLine": 1365,
+        "startChar": 0,
+        "endLine": 1365,
+        "endChar": 64
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -4136,6 +4136,7 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 			enum snd_soc_bias_level level)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+	static int pop_delay;
 
 	switch (level) {
 	case SND_SOC_BIAS_ON:
@@ -4160,6 +4161,11 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 				RT5677_PWR_CORE, RT5677_PWR_CORE);
 			regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC,
 				0x1, 0x1);
+			/* Delay to remove pop after first power up*/
+			if (pop_delay) {
+				msleep(500);
+				pop_delay--;
+			}
 		}
 		break;
 
@@ -4191,6 +4197,7 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 		regmap_update_bits(rt5677->regmap,
 			RT5677_PR_BASE + RT5677_BIAS_CUR4, 0x0f00, 0x0000);
 
+		pop_delay = 2;
 		break;
 
 	default:

@@ -16,6 +16,24 @@
       "revId": "29d27c34f1834698de26748b675cf838b6e1f127",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d3ebd49_6fdf1d03",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-05-20T08:08:31Z",
+      "side": 1,
+      "message": "You are right, I noticed that there is no i2c_tunnel defined  on master branch, so I just wonder how we should add this section and found we already have this file and that\u0027s why I squeeze it in here.. :(",
+      "parentUuid": "4d343566_ebc7a117",
+      "revId": "29d27c34f1834698de26748b675cf838b6e1f127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

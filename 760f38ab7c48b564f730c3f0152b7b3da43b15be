@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d6e217b_f55443ac",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-20T22:48:20Z",
+      "side": 1,
+      "message": "nit: the DT node name is the device type (e.g. \"cpu\" or \"pmic\"), so this should probably be \"extcon\" or something",
+      "range": {
+        "startLine": 216,
+        "startChar": 10,
+        "endLine": 216,
+        "endChar": 28
+      },
+      "revId": "760f38ab7c48b564f730c3f0152b7b3da43b15be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

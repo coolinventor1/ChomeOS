@@ -328,6 +328,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	audio_data->enable = mtk_hdmi_audio_enable;
 	audio_data->disable = mtk_hdmi_audio_disabe;
 	audio_data->set_audio_param = mtk_hdmi_audio_set_param;
+	audio_data->hpd_detect = mtk_hdmi_hpd_high;
 
 	hdmi_context->audio_pdev_info->data = audio_data;
 	hdmi_context->audio_pdev_info->size_data = sizeof(*audio_data);

@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) 2014 MediaTek Inc.
+ * Author: Jie Qiu <jie.qiu@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
 #ifndef _MEDIATEK_HDMI_AUDIO_H
 #define _MEDIATEK_HDMI_AUDIO_H
 
@@ -125,7 +138,8 @@ struct mediatek_hdmi_context;
 
 struct mediatek_hdmi_audio_data {
 	int irq;
-	 struct mediatek_hdmi_context *mediatek_hdmi;
+	struct mediatek_hdmi_context *mediatek_hdmi;
+	bool (*hpd_detect)(struct mediatek_hdmi_context *hctx);
 	void (*enable)(struct mediatek_hdmi_context *hctx);
 	void (*disable)(struct mediatek_hdmi_context *hctx);
 	bool (*set_audio_param)(struct mediatek_hdmi_context *hctx,

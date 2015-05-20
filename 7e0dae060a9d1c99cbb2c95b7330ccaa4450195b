@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2aad12_8866279b",
+        "filename": "drivers/gpu/drm/tegra/hw_nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Same comment as other review. These should be #defines in nvdec.h",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_69df0d03",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "*_US",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_29d9151c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "The same structures exists in flcn.c, is there any way to share?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_695aad0c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Do you need to assert the reset control here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_4961f1b8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "same comments as flcn review",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_25c0582a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Same as flcn",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_65df3003",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "This is basically the same as flcn.c. You should factor out the common code.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_e9c79d17",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Again, very familiar. Is there an opportunity to share code here?",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_658bb021",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Please move to .c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_059c3c67",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "This is a subset of code_bin_header_v1_flcn. Perhaps you can reuse the header.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2aad12_2863538d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "This is identical to ucode_os_code_header_v1_flcn, please refactor \u0026 reuse.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_e9ea3da4",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Same as ucode_os_header_v1_flcn",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_09f0d990",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Same as ucode_v1_flcn",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_c595e43c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T19:11:53Z",
+      "side": 1,
+      "message": "Belongs in *.c if not used elsewhere.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -188,6 +188,44 @@
 			enable-active-high;
 		};
 	};
+
+	ahub@702d0000 {
+		i2s@702d1000 {
+			status = "okay";
+		};
+	};
+
+	sound {
+		compatible = "nvidia,tegra-audio-rt5677-smaug",
+		        "nvidia,tegra-audio-rt5677";
+		nvidia,model = "NVIDIA Tegra smaug";
+
+		nvidia,audio-routing =
+			"Headphone", "LOUT2",
+			"Headphone", "LOUT1",
+			"Headset Mic", "MICBIAS1",
+			"IN1P", "Headset Mic",
+			"IN1N", "Headset Mic",
+			"DMIC L1", "Internal Mic 1",
+			"DMIC R1", "Internal Mic 1",
+			"DMIC L2", "Internal Mic 2",
+			"DMIC R2", "Internal Mic 2",
+			"Speaker", "PDM1L",
+			"Speaker", "PDM1R";
+
+		nvidia,i2s-controller = <&tegra_i2s0>;
+		nvidia,audio-codec = <&rt5677>;
+
+		nvidia,hp-det-gpios = <&gpio TEGRA_GPIO(E, 7) GPIO_ACTIVE_HIGH>;
+		nvidia,mic-present-gpios = <&gpio TEGRA_GPIO(E, 6) GPIO_ACTIVE_LOW>;
+		nvidia,hp-en-gpios = <&rt5677 1 GPIO_ACTIVE_HIGH>;
+		nvidia,dmic-clk-en-gpios = <&rt5677 2 GPIO_ACTIVE_HIGH>;
+
+		clocks = <&tegra_car TEGRA210_CLK_PLL_A>,
+		         <&tegra_car TEGRA210_CLK_PLL_A_OUT0>,
+		         <&tegra_car TEGRA210_CLK_EXTERN1>;
+		clock-names = "pll_a", "pll_a_out0", "mclk";
+	};
 };
 
 // GEN1_I2C
@@ -563,7 +601,7 @@
 		};
 	};
 
-	audio-codec@2d {
+	rt5677: audio-codec@2d {
 		compatible = "realtek,rt5677";
 		reg = <0x2d>;
 		interrupts-extended = <&gpio TEGRA_GPIO(X, 3) IRQ_TYPE_EDGE_BOTH>;
@@ -571,7 +609,7 @@
 		#gpio-cells = <2>;
 		// TODO: Add more?
 		// See: Documentation/devicetree/bindings/sound/rt5677.txt
-		status = "disabled";
+		status = "okay";
 	};
 
 	audio-jack@3b {

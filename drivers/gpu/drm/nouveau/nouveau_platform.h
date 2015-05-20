@@ -40,6 +40,9 @@ struct nouveau_platform_gpu {
 
 	struct regulator *vdd;
 
+	struct tegra_mc *mc;
+	unsigned int swgroup;
+
 	struct {
 		/*
 		 * Protects accesses to mm from subsystems

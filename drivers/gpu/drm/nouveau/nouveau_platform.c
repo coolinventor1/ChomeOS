@@ -25,11 +25,13 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
 #include <linux/reset.h>
 #include <linux/regulator/consumer.h>
 #include <linux/iommu.h>
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/mc.h>
 
 #include "nouveau_drm.h"
 #include "nouveau_platform.h"
@@ -67,6 +69,10 @@ static int nouveau_platform_power_up(struct nouveau_platform_gpu *gpu)
 	reset_control_deassert(gpu->rst);
 	udelay(10);
 
+	tegra_mc_flush(gpu->mc,
+		tegra_mc_flush_get(gpu->mc, gpu->swgroup), false);
+	udelay(10);
+
 	return 0;
 
 err_clamp:
@@ -85,6 +91,15 @@ err_power:
 static int nouveau_platform_power_down(struct nouveau_platform_gpu *gpu)
 {
 	int err;
+
+	tegra_mc_flush(gpu->mc,
+		tegra_mc_flush_get(gpu->mc, gpu->swgroup), true);
+	udelay(10);
+
+	err = tegra_powergate_gpu_set_clamping(true);
+	if (err)
+		return err;
+	udelay(10);
 
 	reset_control_assert(gpu->rst);
 	udelay(10);
@@ -184,6 +199,33 @@ static void nouveau_platform_remove_iommu(struct device *dev,
 
 #endif
 
+static int nouveau_platform_get_mc(struct device *dev,
+		struct tegra_mc **mc, unsigned int *swgroup)
+{
+	struct of_phandle_args args;
+	struct platform_device *pdev;
+	int ret;
+
+	ret = of_parse_phandle_with_fixed_args(dev->of_node, "mc",
+				1, 0, &args);
+	if (ret)
+		return ret;
+
+	pdev = of_find_device_by_node(args.np);
+	if (!pdev)
+		return -EINVAL;
+
+	*mc = platform_get_drvdata(pdev);
+	if (!*mc)
+		return -EINVAL;
+
+	*swgroup = args.args[0];
+
+	return 0;
+}
+
+
+
 static int nouveau_platform_probe(struct platform_device *pdev)
 {
 	struct nouveau_platform_gpu *gpu;
@@ -218,6 +260,11 @@ static int nouveau_platform_probe(struct platform_device *pdev)
 	}
 
 	nouveau_platform_probe_iommu(&pdev->dev, gpu);
+
+	err = nouveau_platform_get_mc(&pdev->dev, &gpu->mc, &gpu->swgroup);
+	if (err)
+		return err;
+
 
 	err = nouveau_platform_power_up(gpu);
 	if (err)

@@ -1956,9 +1956,22 @@ static DECLARE_WORK(card_reset_work, sdio_card_reset_worker);
 static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
 {
 	struct sdio_mmc_card *card = adapter->card;
+	int claim_retry = 0;
 
 	if (work_pending(&card_reset_work))
 		return;
+
+	while (!work_pending(&card_reset_work)) {
+		if (++claim_retry >= 10) {
+			dev_err(adapter->dev,
+				"%s: host is still claimed, giving up\n",
+				__func__);
+			return;
+		}
+		dev_info(adapter->dev, "%s: host is claimed, retrying\n",
+			 __func__);
+		msleep(100);
+	}
 
 	WARN_ON(1);
 

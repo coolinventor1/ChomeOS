@@ -43,4 +43,9 @@ struct tegra_xusb_mbox_msg {
 	u32 data;
 };
 
+struct phy;
+
+extern int tegra_xusb_utmi_set_vbus_override(struct phy *phy);
+extern int tegra_xusb_utmi_clear_vbus_override(struct phy *phy);
+
 #endif /* __SOC_TEGRA_XUSB_H__ */

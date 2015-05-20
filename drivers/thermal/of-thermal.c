@@ -102,41 +102,15 @@ struct __thermal_zone {
 	const struct thermal_zone_of_device_ops *ops;
 };
 
-/***   Automatic trip handling   ***/
-
-static int of_thermal_set_trips(struct thermal_zone_device *tz, long temp)
+static int of_thermal_set_trips(struct thermal_zone_device *tz,
+                              int low, int high)
 {
-	struct __thermal_zone *data = tz->devdata;
-	long low = LONG_MIN, high = LONG_MAX;
-	int i;
+       struct __thermal_zone *data = tz->devdata;
 
-	/* Hardware trip points not supported */
-	if (!data->ops->set_trips)
-		return 0;
+       if (!data->ops || !data->ops->set_trips)
+               return -ENOSYS;
 
-	/* No need to change trip points */
-	if (temp > data->prev_low_trip && temp < data->prev_high_trip)
-		return 0;
-
-	for (i = 0; i < data->ntrips; ++i) {
-		struct __thermal_trip *trip = data->trips + i;
-		long trip_low = trip->temperature - trip->hysteresis;
-
-		if (trip_low < temp && trip_low > low)
-			low = trip_low;
-
-		if (trip->temperature > temp && trip->temperature < high)
-			high = trip->temperature;
-	}
-
-	dev_dbg(&tz->device,
-		"temperature %ld, updating trip points to %ld, %ld\n",
-		temp, low, high);
-
-	data->prev_low_trip = low;
-	data->prev_high_trip = high;
-
-	return data->ops->set_trips(data->sensor_data, low, high);
+       return data->ops->set_trips(data->sensor_data, low, high);
 }
 
 /***   DT thermal zone device callbacks   ***/
@@ -151,10 +125,6 @@ static int of_thermal_get_temp(struct thermal_zone_device *tz,
 		return -EINVAL;
 
 	err = data->ops->get_temp(data->sensor_data, temp);
-	if (err)
-		return err;
-
-	err = of_thermal_set_trips(tz, *temp);
 	if (err)
 		return err;
 
@@ -292,10 +262,6 @@ static int of_thermal_update_trips(struct thermal_zone_device *tz)
 	if (err)
 		return err;
 
-	err = of_thermal_set_trips(tz, temp);
-	if (err)
-		return err;
-
 	return 0;
 }
 
@@ -393,6 +359,7 @@ static int of_thermal_get_crit_temp(struct thermal_zone_device *tz,
 
 static const struct thermal_zone_device_ops of_thermal_ops = {
 	.get_temp = of_thermal_get_temp,
+	.set_trips = of_thermal_set_trips,
 	.get_trend = of_thermal_get_trend,
 	.set_emul_temp = of_thermal_set_emul_temp,
 

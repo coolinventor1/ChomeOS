@@ -508,6 +508,11 @@ bool mtk_hdmi_hpd_high(struct mediatek_hdmi_context *hdmi_context)
 	return mtk_hdmi_hw_is_hpd_high(hdmi_context);
 }
 
+void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi_context *hdmi_context)
+{
+	mtk_hdmi_hw_clear_htplg_irq(hdmi_context);
+}
+
 bool mtk_hdmi_output_init(void *private_data)
 {
 	struct mediatek_hdmi_context *hdmi_context = private_data;
@@ -534,6 +539,7 @@ bool mtk_hdmi_output_init(void *private_data)
 
 	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
 	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
 
 	hdmi_context->init = true;
 

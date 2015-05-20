@@ -18,6 +18,7 @@ struct mediatek_hdmi_context {
 	struct drm_connector conn;
 	struct i2c_adapter *ddc_adpt;
 	struct task_struct *kthread;
+	struct clk *cec_clk;
 	struct clk *tvd_clk;
 	struct clk *dpi_clk_mux;
 	struct clk *dpi_clk_div2;
@@ -41,10 +42,10 @@ struct mediatek_hdmi_context {
 	struct meidatek_hdmi_display_node *display_node;
 	bool dvi_mode;
 	int en_5v_gpio;
-	int htplg_gpio;
 	int flt_n_5v_gpio;
 	int flt_n_5v_irq;
-	int hpd;
+	bool hpd;
+	int irq;
 	void __iomem *sys_regs;
 	void __iomem *grl_regs;
 	void __iomem *pll_regs;
@@ -75,6 +76,7 @@ struct mediatek_hdmi_context {
 	container_of(e, struct mediatek_hdmi_context, conn)
 bool mtk_hdmi_output_init(void *private_data);
 bool mtk_hdmi_hpd_high(struct mediatek_hdmi_context *hdmi_context);
+void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi_context *hdmi_context);
 bool mtk_hdmi_signal_on(struct mediatek_hdmi_context *hdmi_context);
 bool mtk_hdmi_signal_off(struct mediatek_hdmi_context *hdmi_context);
 bool mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,

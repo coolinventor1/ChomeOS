@@ -106,10 +106,8 @@ static enum drm_connector_status hdmi_conn_detect(struct drm_connector *conn,
 						  bool force)
 {
 	struct mediatek_hdmi_context *hdmi_context = hdmi_ctx_from_conn(conn);
-	int val;
 
-	val = gpio_get_value(hdmi_context->htplg_gpio);
-	if (val == 1)
+	if (hdmi_context->hpd)
 		return connector_status_connected;
 	else
 		return connector_status_disconnected;
@@ -325,7 +323,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 		goto errcode;
 	}
 	memset(audio_data, 0, sizeof(*audio_data));
-	audio_data->irq = -1;
+	audio_data->irq = hdmi_context->irq;
 	audio_data->mediatek_hdmi = hdmi_context;
 	audio_data->enable = mtk_hdmi_audio_enable;
 	audio_data->disable = mtk_hdmi_audio_disabe;
@@ -412,15 +410,19 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 		goto errcode;
 	}
 
-	hdmi_context->htplg_gpio = of_get_gpio(np, 2);
-	if (hdmi_context->htplg_gpio < 0) {
-		mtk_hdmi_err
-		    ("get htplg_gpio failed! hdmi_context->htplg_gpio = %d\n",
-		     hdmi_context->htplg_gpio);
+	hdmi_context->cec_clk = of_clk_get_by_name(np, "cec");
+	if (IS_ERR(hdmi_context->cec_clk)) {
+		mtk_hdmi_err(" get cec_clk failed : %p ,\n",
+			     hdmi_context->cec_clk);
+		goto errcode;
+	}
+	if (clk_prepare_enable(hdmi_context->cec_clk)) {
+		mtk_hdmi_err(" get cec_clk failed : %p ,\n",
+			     hdmi_context->cec_clk);
 		goto errcode;
 	}
 
-	hdmi_context->tvd_clk = of_clk_get_by_name(np, "tvdpll-clk");
+	hdmi_context->tvd_clk = of_clk_get_by_name(np, "tvdpll");
 	if (IS_ERR(hdmi_context->tvd_clk)) {
 		mtk_hdmi_err(" get tvd_clk failed : %p ,\n",
 			     hdmi_context->tvd_clk);
@@ -617,14 +619,27 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 	}
 
 	hdmi_context->pll_regs = mtk_hdmi_resource_ioremap(pdev, 1);
-	if (IS_ERR(hdmi_context->sys_regs)) {
+	if (IS_ERR(hdmi_context->pll_regs)) {
 		mtk_hdmi_err(" mem resource ioremap failed!\n");
 		goto errcode;
 	}
 
 	hdmi_context->grl_regs = mtk_hdmi_resource_ioremap(pdev, 2);
-	if (IS_ERR(hdmi_context->sys_regs)) {
+	if (IS_ERR(hdmi_context->grl_regs)) {
 		mtk_hdmi_err(" mem resource ioremap failed!\n");
+		goto errcode;
+	}
+
+	hdmi_context->cec_regs = mtk_hdmi_resource_ioremap(pdev, 3);
+	if (IS_ERR(hdmi_context->cec_regs)) {
+		mtk_hdmi_err(" mem resource ioremap failed!\n");
+		goto errcode;
+	}
+
+	hdmi_context->irq = irq_of_parse_and_map(np, 0);
+	if (hdmi_context->irq < 0) {
+		mtk_hdmi_err(" get irq failed, irq = %d !\n",
+			     hdmi_context->irq);
 		goto errcode;
 	}
 
@@ -640,13 +655,12 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 		goto errcode;
 	}
 
+	mtk_hdmi_info("irq:%d\n", hdmi_context->irq);
 	mtk_hdmi_info("hdmi_context->ddc_adpt :0x%p\n", hdmi_context->ddc_adpt);
 	mtk_hdmi_info("hdmi_context->en_5v_gpio :%d\n",
 		      hdmi_context->en_5v_gpio);
 	mtk_hdmi_info("hdmi_context->flt_n_5v_gpio :%d\n",
 		      hdmi_context->flt_n_5v_gpio);
-	mtk_hdmi_info("hdmi_context->htplg_gpio :%d\n",
-		      hdmi_context->htplg_gpio);
 	mtk_hdmi_info("hdmi_context->tvd_clk :0x%p\n", hdmi_context->tvd_clk);
 	mtk_hdmi_info("hdmi_context->dpi_clk_mux :0x%p\n",
 		      hdmi_context->dpi_clk_mux);
@@ -680,30 +694,27 @@ errcode:
 	return -ENXIO;
 }
 
-static int mtk_hdmi_thread(void *data)
-{
-	struct mediatek_hdmi_context *hdmi_context = data;
-	int val;
-
-	while (!kthread_should_stop()) {
-		msleep_interruptible(200);
-		val = gpio_get_value(hdmi_context->htplg_gpio);
-		if (hdmi_context->hpd != val) {
-			mtk_hdmi_info
-			    ("hotplug event! hctx hpd=%d,val=%d\n",
-			     hdmi_context->hpd, val);
-			hdmi_context->hpd = val;
-			if (hdmi_context->drm_dev)
-				drm_helper_hpd_irq_event(hdmi_context->drm_dev);
-		}
-	}
-
-	return 0;
-}
-
 static irqreturn_t hdmi_flt_n_5v_irq_thread(int irq, void *arg)
 {
 	mtk_hdmi_err("detected 5v pin error status\n");
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t hdmi_htplg_isr_thread(int irq, void *arg)
+{
+	struct mediatek_hdmi_context *hdmi_context = arg;
+	bool hpd;
+
+	mtk_hdmi_htplg_irq_clr(hdmi_context);
+	hpd = mtk_hdmi_hpd_high(hdmi_context);
+	mtk_hdmi_info("hotplug event!, hdmi_context->hpd = %d, hpd = %d\n",
+		      hdmi_context->hpd, hpd);
+
+	if (hdmi_context->hpd != hpd) {
+		hdmi_context->hpd = hpd;
+		if (hdmi_context->drm_dev)
+			drm_helper_hpd_irq_event(hdmi_context->drm_dev);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -736,12 +747,6 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		goto errcode;
 	}
 
-	ret = gpio_direction_input(hctx->htplg_gpio);
-	if (ret) {
-		mtk_hdmi_err("config htplg_gpio failed! ret = %d\n", ret);
-		goto errcode;
-	}
-
 	hctx->flt_n_5v_irq = gpio_to_irq(hctx->flt_n_5v_gpio);
 	if (hctx->flt_n_5v_irq < 0) {
 		mtk_hdmi_err("hdmi_context->flt_n_5v_irq = %d\n",
@@ -759,10 +764,13 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		goto errcode;
 	}
 
-	hctx->kthread = kthread_run(mtk_hdmi_thread, hctx, "mtk hdmi thread");
-	if (IS_ERR(hctx->kthread)) {
-		mtk_hdmi_err("create kthread failed !\n");
-		ret = PTR_ERR(hctx->kthread);
+	ret = devm_request_threaded_irq(&pdev->dev, hctx->irq,
+					NULL, hdmi_htplg_isr_thread,
+					IRQF_SHARED | IRQF_TRIGGER_LOW |
+					IRQF_ONESHOT,
+					"hdmi hpd", hctx);
+	if (ret) {
+		mtk_hdmi_err("failed to register hdmi hpd interrupt\n");
 		goto errcode;
 	}
 

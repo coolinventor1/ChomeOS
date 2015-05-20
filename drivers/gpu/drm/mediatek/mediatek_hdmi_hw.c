@@ -37,6 +37,12 @@
 	hdmi_sys_write((addr), \
 	(hdmi_sys_read(addr) & (~(msk))) | ((val) & (msk)))
 
+#define hdmi_cec_read(addr) readl(hdmi_context->cec_regs + addr)
+#define hdmi_cec_write(addr, val) writel(val, hdmi_context->cec_regs + addr)
+#define hdmi_cec_write_msk(addr, val, msk) \
+	hdmi_cec_write((addr), \
+	(hdmi_cec_read(addr) & (~(msk))) | ((val) & (msk)))
+
 static u32 internal_read_reg(phys_addr_t addr)
 {
 	void __iomem *ptr = NULL;
@@ -219,11 +225,11 @@ void mtk_hdmi_hw_1p4_verseion_enable(struct mediatek_hdmi_context *hdmi_context,
 
 bool mtk_hdmi_hw_is_hpd_high(struct mediatek_hdmi_context *hdmi_context)
 {
-	u8 status;
+	unsigned int status;
 
-	status = hdmi_grl_read(GRL_STATUS);
-
-	return (STATUS_HTPLG & status) == STATUS_HTPLG;
+	status = hdmi_cec_read(RX_EVENT);
+	return (HDMI_PORD & status) == HDMI_PORD &&
+			(HDMI_HTPLG & status) == HDMI_HTPLG;
 }
 
 void mtk_hdmi_hw_aud_mute(struct mediatek_hdmi_context *hdmi_context, bool mute)
@@ -1154,3 +1160,38 @@ void mtk_hdmi_hw_aud_set_ncts(struct mediatek_hdmi_context *hdmi_context,
 			   AUDIO_I2S_NCTS_SEL);
 	do_hdmi_hw_aud_set_ncts(hdmi_context, depth, freq, pix);
 }
+
+void mtk_hdmi_hw_htplg_irq_enable(struct mediatek_hdmi_context *hdmi_context)
+{
+	hdmi_cec_write_msk(CEC_CKGEN, 0, PDN);
+
+	hdmi_cec_write_msk(CEC_CKGEN, CEC_32K_PDN, CEC_32K_PDN);
+	hdmi_cec_write_msk(RX_GEN_WD, HDMI_PORD_INT_32K_CLR,
+			   HDMI_PORD_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, RX_INT_32K_CLR, RX_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, HDMI_HTPLG_INT_32K_CLR,
+			   HDMI_HTPLG_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, HDMI_PORD_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, RX_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, HDMI_HTPLG_INT_32K_CLR);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, HDMI_PORD_INT_32K_EN);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, RX_INT_32K_EN);
+	hdmi_cec_write_msk(RX_GEN_WD, 0, HDMI_HTPLG_INT_32K_EN);
+
+	hdmi_cec_write_msk(RX_EVENT, HDMI_PORD_INT_EN, HDMI_PORD_INT_EN);
+	hdmi_cec_write_msk(RX_EVENT, HDMI_HTPLG_INT_EN, HDMI_HTPLG_INT_EN);
+}
+
+void mtk_hdmi_hw_clear_htplg_irq(struct mediatek_hdmi_context *hdmi_context)
+{
+	hdmi_cec_write_msk(TR_CONFIG, CLEAR_CEC_IRQ, CLEAR_CEC_IRQ);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, CLEAR_CEC_IRQ, HDMI_HTPLG_INT_CLR);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, CLEAR_CEC_IRQ, HDMI_PORD_INT_CLR);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, CLEAR_CEC_IRQ, HDMI_FULL_INT_CLR);
+	udelay(5);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, 0, HDMI_HTPLG_INT_CLR);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, 0, HDMI_PORD_INT_CLR);
+	hdmi_cec_write_msk(TR_CONFIG, 0, CLEAR_CEC_IRQ);
+	hdmi_cec_write_msk(NORMAL_INT_CTRL, 0, HDMI_FULL_INT_CLR);
+}
+

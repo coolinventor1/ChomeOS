@@ -89,4 +89,7 @@ void mtk_hdmi_hw_msic_setting(struct mediatek_hdmi_context *hdmi_context,
 			      struct drm_display_mode *mode);
 void mtk_hdmi_hw_1p4_verseion_enable(struct mediatek_hdmi_context
 				      *hdmi_context, bool enable);
+void mtk_hdmi_hw_htplg_irq_enable(struct mediatek_hdmi_context *hdmi_context);
+void mtk_hdmi_hw_clear_htplg_irq(struct mediatek_hdmi_context *hdmi_context);
+
 #endif /*  */

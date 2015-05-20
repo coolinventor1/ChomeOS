@@ -499,6 +499,62 @@ void rockchip_edp_set_training_pattern(struct rockchip_edp_device *edp,
 	}
 }
 
+int rockchip_get_pattern(struct rockchip_edp_device *edp)
+{
+	u32 reg;
+
+	reg = readl(edp->regs + TRAINING_PTN_SET);
+
+	reg = (reg & LINK_QUAL_PATTERN_SET_MASK) >>
+		LINK_QUAL_PATTERN_SET_SHIFT;
+	
+	return  reg;
+}
+
+void rockchip_edp_set_lane0_pre_emphasis(struct rockchip_edp_device *edp,
+					 u32 level)
+{
+	u32 reg;
+
+	reg = readl(edp->regs + LN0_LINK_TRAINING_CTL);
+	reg &= ~PRE_EMPHASIS_SET_MASK;
+	reg |= level << PRE_EMPHASIS_SET_SHIFT;
+	writel(reg, edp->regs + LN0_LINK_TRAINING_CTL);
+}
+
+int rockchip_edp_get_lane0_pre_emphasis(struct rockchip_edp_device *edp)
+{
+	u32 reg;
+
+	reg = readl(edp->regs + LN0_LINK_TRAINING_CTL);
+	reg &= PRE_EMPHASIS_SET_MASK;
+	reg = reg >> PRE_EMPHASIS_SET_SHIFT;
+
+	return reg;
+}
+
+void rockchip_edp_set_lane0_drive_current(struct rockchip_edp_device *edp,
+					 u32 level)
+{
+	u32 reg;
+
+	reg = readl(edp->regs + LN0_LINK_TRAINING_CTL);
+	reg &= ~DRIVE_CURRENT_SET_MASK;
+	reg |= level << DRIVE_CURRENT_SET_SHIFT;
+	writel(reg, edp->regs + LN0_LINK_TRAINING_CTL);
+}
+
+int rockchip_edp_get_lane0_drive_current(struct rockchip_edp_device *edp)
+{
+	u32 reg;
+
+	reg = readl(edp->regs + LN0_LINK_TRAINING_CTL);
+	reg &= DRIVE_CURRENT_SET_MASK;
+	reg = reg >> DRIVE_CURRENT_SET_SHIFT;
+
+	return reg;
+}
+
 void rockchip_edp_set_link_training(struct rockchip_edp_device *edp,
 							void *values)
 {

@@ -807,12 +807,111 @@ static const struct component_ops rockchip_edp_component_ops = {
 	.unbind = rockchip_edp_unbind,
 };
 
+static ssize_t
+edp_pattern_show(struct device *dev, struct device_attribute *attr, char *buf)
+
+{
+	int pattern;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+	
+	pattern = rockchip_get_pattern(edp);
+
+	return sprintf(buf, "%d\n", pattern);
+}
+
+static ssize_t
+epd_pattern_store(struct device *dev, struct device_attribute *attr,
+	   const char *buf, size_t count)
+{
+	unsigned long  pattern;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+
+	if (kstrtoul(buf, 10, &pattern)) {
+		return -EINVAL;
+	}
+
+	rockchip_edp_set_training_pattern(edp, pattern);
+	return count;
+}
+#if 1
+static ssize_t
+edp_ln0_drive_current_show(struct device *dev, struct device_attribute *attr, char *buf)
+
+{
+	int drive_current;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+	
+	drive_current = rockchip_edp_get_lane0_drive_current(edp);
+
+	return sprintf(buf, "%d\n", drive_current);
+}
+
+static ssize_t
+edp_ln0_drive_current_store(struct device *dev, struct device_attribute *attr,
+	   			const char *buf, size_t count)
+{
+	unsigned long  drive_current;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+
+	if (kstrtoul(buf, 10, &drive_current))
+		return -EINVAL;
+
+	rockchip_edp_set_lane0_drive_current(edp, drive_current);
+	return count;
+
+}
+
+static ssize_t
+edp_ln0_pre_emphasis_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	int pre_emphasis;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+	
+	pre_emphasis = rockchip_edp_get_lane0_pre_emphasis(edp);
+
+	return sprintf(buf, "%d\n", pre_emphasis);
+}
+
+static ssize_t
+edp_ln0_pre_emphasis_store(struct device *dev, struct device_attribute *attr,
+	   			const char *buf, size_t count)
+{
+	unsigned long  pre_emphasis;
+	struct rockchip_edp_device *edp = dev_get_drvdata(dev);
+
+	if (kstrtoul(buf, 10, &pre_emphasis))
+		return -EINVAL;
+
+	rockchip_edp_set_lane0_pre_emphasis(edp, pre_emphasis);
+	return count;
+
+}
+#endif
+static DEVICE_ATTR(edp_pattern, 0644, edp_pattern_show, epd_pattern_store);
+static DEVICE_ATTR(edp_ln0_drive_current, 0644, edp_ln0_drive_current_show,
+				 edp_ln0_drive_current_store);
+static DEVICE_ATTR(edp_ln0_pre_emphasis, 0644, edp_ln0_pre_emphasis_show,
+				 edp_ln0_pre_emphasis_store);
+
+
+static struct attribute *edp_attributes[] = {
+	&dev_attr_edp_pattern.attr,
+	&dev_attr_edp_ln0_drive_current.attr,
+	&dev_attr_edp_ln0_pre_emphasis.attr,
+	NULL,
+};
+
+static const struct attribute_group edp_attr_group = {
+	.attrs = edp_attributes,
+};
+
 static int rockchip_edp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct drm_panel *panel;
 	struct device_node *panel_node;
 	struct rockchip_edp_device *edp;
+	int ret;
 
 	if (!dev->of_node) {
 		dev_err(dev, "can't find eDP devices\n");
@@ -843,6 +942,13 @@ static int rockchip_edp_probe(struct platform_device *pdev)
 	edp->aux.dev = dev;
 
 	platform_set_drvdata(pdev, edp);
+
+	ret = sysfs_create_group(&dev->kobj, &edp_attr_group);
+	if (ret) {
+		dev_err(dev,
+			"failed to register sysfs. err: %d\n", ret);
+		return ret;
+	}
 
 	return component_add(dev, &rockchip_edp_component_ops);
 }

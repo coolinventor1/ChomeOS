@@ -186,6 +186,13 @@ void rockchip_edp_enable_enhanced_mode(struct rockchip_edp_device *edp,
 				       bool enable);
 void rockchip_edp_set_training_pattern(struct rockchip_edp_device *edp,
 				       enum pattern_set pattern);
+void rockchip_edp_set_lane0_pre_emphasis(struct rockchip_edp_device *edp,
+					 u32 level);
+int rockchip_edp_get_lane0_pre_emphasis(struct rockchip_edp_device *edp);
+void rockchip_edp_set_lane0_drive_current(struct rockchip_edp_device *edp,
+					 u32 level);
+int rockchip_edp_get_lane0_drive_current(struct rockchip_edp_device *edp);
+int rockchip_get_pattern(struct rockchip_edp_device *edp);
 int rockchip_edp_init_video(struct rockchip_edp_device *edp);
 
 void rockchip_edp_set_video_color_format(struct rockchip_edp_device *edp,

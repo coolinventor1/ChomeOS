@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4745eb_6191701e",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4934,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-05-20T01:38:27Z",
+      "side": 1,
+      "message": "this seems to be done already in rt5677_irq.  Why is it needed again here?",
+      "revId": "4d6bf9ae6af002ac6402a95eb4339c2aabb46466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

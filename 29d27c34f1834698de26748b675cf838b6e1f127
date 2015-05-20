@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d343566_ebc7a117",
+        "filename": "arch/arm/boot/dts/cros-ec-sbs.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-05-20T07:57:36Z",
+      "side": 1,
+      "message": "We do not want the charger in cros-ec-sbs.dtsi: this snippet is meant to be shared across multiple boards (even though that\u0027s not the case currently).\n\nBetter put this in arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi, or mt8173-oak-rev1.dts if it\u0027s rev1-specific.",
+      "revId": "29d27c34f1834698de26748b675cf838b6e1f127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

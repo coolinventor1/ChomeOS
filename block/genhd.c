@@ -605,6 +605,11 @@ void add_disk(struct gendisk *disk)
 	disk->major = MAJOR(devt);
 	disk->first_minor = MINOR(devt);
 
+	/* DO NOT COMMIT - no partition scan for sda */
+	printk(" GG: devt: %x\n", devt);
+	if (devt == 0x0800000)
+		disk->flags |= GENHD_FL_NO_PART_SCAN;
+
 	disk_alloc_events(disk);
 
 	/* Register BDI before referencing it from bdev */

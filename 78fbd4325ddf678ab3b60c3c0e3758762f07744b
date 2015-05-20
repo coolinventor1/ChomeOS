@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d6e217b_a3dbf69f",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-20T21:33:14Z",
+      "side": 1,
+      "message": "It looks like in this case we\u0027ll end up calling release_firmware() on garbage pointer. I must say that the original code was not much better either since it would also do \"goto done;\" and release firmware if it failed to load firmware and that is not always (never?) safe.\n\nPlease just do \"return -ENOMEM;\" directly here and also adjust the other code paths so we do not end up calling relelase_frmware() if call to request_firmware() did not succeed.",
+      "revId": "78fbd4325ddf678ab3b60c3c0e3758762f07744b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

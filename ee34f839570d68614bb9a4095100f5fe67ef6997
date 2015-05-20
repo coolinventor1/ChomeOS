@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adfdb1c1_a7dc30e6",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-20T22:58:54Z",
+      "side": 1,
+      "message": "I think we can remove the SPI slave stuff.  We don\u0027t need it for Smaug and it\u0027s not even supported.",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 3
+      },
+      "revId": "ee34f839570d68614bb9a4095100f5fe67ef6997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

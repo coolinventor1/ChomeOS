@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed4089d5_b323505f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "At this point you should switch into marketing mode and promote the useful features of this engine. The name suggests that it\u0027s a decoding engine, but does it decode still images or video? What codecs does it support?\n\nObviously we\u0027re also going to need userspace code to show how to drive this engine since the kernel driver doesn\u0027t do anything useful itself.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_aae98fae",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "We may eventually want to think about a way to do this via some kind of table, so we don\u0027t have to keep checking that the error unwinding is properly done. Perhaps just having an array of drivers and iterating over it calling platform_driver_register(), then iterating backwards calling platform_driver_unregister() on failure might work.\n\nThat\u0027s more of a note to myself and doesn\u0027t have to be done in this series.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2aad12_8866279b",
         "filename": "drivers/gpu/drm/tegra/hw_nvdec.h",
         "patchSetId": 3
@@ -13,6 +47,30 @@
       "writtenOn": "2015-05-20T19:11:53Z",
       "side": 1,
       "message": "Same comment as other review. These should be #defines in nvdec.h",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_d328543b",
+        "filename": "drivers/gpu/drm/tegra/hw_nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Agreed. I think we discussed this elsewhere already, but we should find out how this is generated and tweak it into generating the format that we need for upstream.",
+      "parentUuid": "8d2aad12_8866279b",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -48,6 +106,40 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_f3423801",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_467a43b6",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I\u0027d think it very unlikely that the above would change, so I don\u0027t think they belong in this data structure.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_29d9151c",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -65,6 +157,57 @@
         "endLine": 55,
         "endChar": 19
       },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_06451b78",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Perhaps this could also be part of the shared Falcon structure?",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_6adcf70c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This should take a struct nvdec * in my opinion. It\u0027s only ever called from a context where a struct nvdec * is already available in which case using the existing pointer is going to save some instructions and in the one case where a struct nvdec * is not available (nvdec_reset()) we should introduce one so that it can be reused.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_1348fc1d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Technically the device is still booted at this point.",
       "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -94,6 +237,40 @@
     },
     {
       "key": {
+        "uuid": "ed67a99d_0ad9bb1b",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This should also take a struct nvdec *.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_d34134fb",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I\u0027d prefer these to use value and offset for the second and third parameters, respectively. That\u0027d be consistent with existing DRM drivers. Also the offset parameter should be unsigned int or unsigned long because it doesn\u0027t have to be a fixed size.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_4961f1b8",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -111,6 +288,57 @@
         "endLine": 105,
         "endChar": 1
       },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_93340c8b",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This, too, doesn\u0027t have to be a sized type. A more idiomatic type for timeout values is unsigned long.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_264a9788",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Sean already mentioned this elsewhere, but this isn\u0027t a good way to wait for timeout. You should use usleep_range() and check for the amount of time passed using something like this:\n\ntimeout \u003d jiffies + msecs_to_jiffies(NVDEC_IDLE_TIMEOUT_DEFAULT);\n\nwhile (time_before(jiffies, timeout))\n\nAlternatively you could use one of the macros defined in include/linux/iopoll.h which were specifically designed for cases like this.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_33318099",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This function should leave the decision about whether or not an error message is warranted to the caller. In fact the one place where this is called already outputs an error message, so we\u0027d end up with two messages in case of a timeout.",
       "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -163,6 +391,64 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_531524ee",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "That\u0027s exactly what I meant when I said that Falcon code should be a library of helper functions. It\u0027s strange that NVENC/VIC/NVJPG can be driven using a single driver, but then NVDEC can\u0027t. I\u0027d assume, and the duplication of code corroborates that assumption, that NVDEC uses a Falcon too. A library of helper functions is a much better way of sharing code.",
+      "parentUuid": "cd302581_65df3003",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_b375904a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This is kind of clumsy. Perhaps a better way to do this (and this would also address Sean\u0027s comment of sharing the firmware loading code) would be to create a helper that loads the firmware and returns a pointer to some structure that has all the information about the firmware image. Then instead of having an extra variable you can check for a valid pointer instead.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_532e843a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I knew it! NVDEC has a Falcon, too. \u003d)",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_e9c79d17",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -186,6 +472,244 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_d37a9437",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Could we reference count the number of open channels and then power off NVDEC if there are no users left? Seems like currently it\u0027ll get booted when the first user comes along and will stay powered until the driver is unloaded.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_a656a72c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "This whole direct register access doesn\u0027t look right. You\u0027ll have to come up with some *very* convincing arguments why we need this.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_338ae0b3",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Has this been tested at all? I don\u0027t think you\u0027ll be able to do anything useful with this driver if this function returns 0 unconditionally. The reason is that the host1x firewall will not allow relocations for non-address registers. Perhaps you\u0027ve been running with the firewall disabled all along? Of course wiring this up properly means that we\u0027ll have to expose a subset of NVDEC registers, but if we want to get this upstream that\u0027s inevitable.\n\nIn retrospect I also wonder why we didn\u0027t make this function return bool instead.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_86592b60",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Perhaps the filename could be something nvhost agnostic, too. The file should probably also be somewhere in nvidia/tegra210, maybe nvidia/tegra210/nvdec.fw?",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_1371dc5d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Tegra is OF only, so this will always be true.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_8a9dab3d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Similarly this can never be false, because if there\u0027s no match in the table the driver core would never have called the driver\u0027s -\u003eprobe() in the first place.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_ea98e74e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Technically you don\u0027t need to power on until -\u003einit() time (or perhaps even -\u003eopen_channel()?), but practically it shouldn\u0027t matter all that much.\n\nGenerally I\u0027ve been trying to stick to the guidelines that -\u003eprobe() should request all the resources, whereas -\u003einit() should enable everything. That way we get to save some power on boot until all devices have successfully been probed.\n\nThe problem with failing probe when NVDEC fails to power on is that the whole DRM driver won\u0027t come up on such a failure, which may not be desirable, especially if display is all you\u0027ve got for diagnosing boot problems.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_f36b186f",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Technically you could power off in -\u003eexit() already because there won\u0027t be a way for anyone to use this device after that. Practically this probably doesn\u0027t matter.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_ca93a332",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "No need for this, the platform_driver_register() call initializes this for you.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_86704bd8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "What\u0027s this? I don\u0027t see this defined or used anywhere.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_e66a6fe9",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I don\u0027t understand the use of this. Either we\u0027re going to provide microcode that\u0027s built with NVDEC_BL enabled and then we should stick with that forever (in which case the define is redundant) or the microcode is built with NVDEC_BL disabled and we should stick with that forever (in which case the define is also redundant).\n\nUnless of course there\u0027s a way to detect whether or not the microcode was generated with NVDEC_BL enabled or disabled, then we could make this a runtime decision. Keeping this here is going to require users to delve into the code and make manual changes and rebuild the kernel. It\u0027s going to be very painful.\n\nIs this something that we ever expect to change? Perhaps a future version of Tegra will switch this to 0? If it\u0027s a per-SoC setting we should move it to a SoC data structure and use OF device ID table entries for this.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_a66d4700",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "These also seem unused. In either case we\u0027d need some sort of allocator to deal with this properly. There\u0027s been some discussion on the DRI devel mailing list about this recently, so we should continue taking part in that discussion to make sure it\u0027ll suit our needs.\n\nGiven that these are unused I suspect that we won\u0027t support things like end-to-end content-protection in this driver (yet?)?",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_4adfb302",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I\u0027d like to get rid of the NVHOST_ prefix here and elsewhere. There is no entity upstream with that name, so it\u0027s only going to cause needless keystrokes.\n\nAlso I think a more idiomatic name for this macro would be NVDEC_VERSION(). And I think we can spell major and minor out, they\u0027re short enough not to warrant an abbreviation in my opinion.",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_c665f31b",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Why not pass in version as a u32 in the first place and avoid this cast?",
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd302581_658bb021",
         "filename": "drivers/gpu/drm/tegra/nvdec.h",
         "patchSetId": 3
@@ -197,6 +721,30 @@
       "writtenOn": "2015-05-20T19:11:53Z",
       "side": 1,
       "message": "Please move to .c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_730e28ea",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "I\u0027m thinking it might also be more consistent to turn this into macros, such as NVDEC_MAJOR(version) and NVDEC_MINOR(version) to match the NVDEC_VERSION(major, minor) macro.\n\nRegardless, if these are only used in the C file there\u0027s little point in exposing them in the header file.",
+      "parentUuid": "cd302581_658bb021",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -312,6 +860,30 @@
       "writtenOn": "2015-05-20T19:11:53Z",
       "side": 1,
       "message": "Belongs in *.c if not used elsewhere.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "7e0dae060a9d1c99cbb2c95b7330ccaa4450195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_930bacd7",
+        "filename": "drivers/gpu/drm/tegra/nvdec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T12:16:07Z",
+      "side": 1,
+      "message": "Also uint doesn\u0027t seem like an appropriate type here. I\u0027m assuming (judging by the name) that this is not data from a file but something that the driver sets up. And addresses should probably be phys_addr_t (provided that they are physical addresses, dma_addr_t if they are IO virtual addresses) and sizes size_t.",
+      "parentUuid": "cd302581_c595e43c",
       "range": {
         "startLine": 84,
         "startChar": 0,

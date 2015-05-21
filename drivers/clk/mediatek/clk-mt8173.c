@@ -978,6 +978,25 @@ static struct mtk_gate audio_clks[] __initdata = {
 		30, &mtk_clk_gate_ops_no_setclr_inv),
 };
 
+static const char* const mt8173_critical_topckgen_clocks[] __initconst = {
+	"mem_sel",
+	"ddrphycfg_sel",
+	"cci400_sel",
+	"rtc_sel",
+	"axi_mfg_in_sel",
+	"usb30_sel",
+	"mem_mfg_in_sel",
+};
+
+static const char* const mt8173_critical_infra_clocks[] __initconst = {
+	"infra_pmicwrap",
+	"infra_pmicspi",
+};
+
+static const char* const mt8173_critical_peri_clocks[] __initconst = {
+	"peri_uart0",
+};
+
 static void __init mtk_topckgen_init(struct device_node *node)
 {
 	struct clk_onecell_data *clk_data;
@@ -1394,3 +1413,19 @@ static void __init mtk_audiosys_init(struct device_node *node)
 			__func__, r);
 }
 CLK_OF_DECLARE(mtk_audiosys, "mediatek,mt8173-audiosys", mtk_audiosys_init);
+
+static int __init clk_critical_init(void)
+{
+	init_clk_protect_critical(mt8173_critical_topckgen_clocks,
+			ARRAY_SIZE(mt8173_critical_topckgen_clocks));
+
+	init_clk_protect_critical(mt8173_critical_infra_clocks,
+			ARRAY_SIZE(mt8173_critical_infra_clocks));
+
+	init_clk_protect_critical(mt8173_critical_peri_clocks,
+			ARRAY_SIZE(mt8173_critical_peri_clocks));
+
+	return 0;
+}
+
+module_init(clk_critical_init);

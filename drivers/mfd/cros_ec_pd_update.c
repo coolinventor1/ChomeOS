@@ -672,6 +672,7 @@ static void cros_ec_pd_update_check(struct work_struct *work)
 		/* Don't try to update if we're going to suspend. */
 		if (drv_data->is_suspending)
 			return;
+
 		ret = cros_ec_pd_get_polarity(port, &polarity);
 		if (ret < 0) {
 			dev_err(dev,

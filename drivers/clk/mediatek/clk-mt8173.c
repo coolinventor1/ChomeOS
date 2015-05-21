@@ -701,6 +701,28 @@ static const struct mtk_composite peri_clks[] __initconst = {
 	MUX(CLK_PERI_UART3_SEL, "uart3_ck_sel", uart_ck_sel_parents, 0x40c, 3, 1),
 };
 
+static struct mtk_gate_regs mfg_cg_regs = {
+	.set_ofs = 0x0004,
+	.clr_ofs = 0x0008,
+	.sta_ofs = 0x0000,
+};
+
+#define GATE_MFG(_id, _name, _parent, _shift) {	\
+		.id = _id,					\
+		.name = _name,					\
+		.parent_name = _parent,				\
+		.regs = &mfg_cg_regs,				\
+		.shift = _shift,				\
+		.ops = &mtk_clk_gate_ops_setclr,			\
+	}
+
+static struct mtk_gate mfg_clks[] __initdata = {
+	GATE_MFG(CLK_MFG_AXI, "mfg_axi", "axi_sel", 0),
+	GATE_MFG(CLK_MFG_MEM, "mfg_mem", "mem_sel", 1),
+	GATE_MFG(CLK_MFG_G3D, "mfg_g3d", "mfg_sel", 2),
+	GATE_MFG(CLK_MFG_26M, "mfg_26m", "clk26m", 3),
+};
+
 static struct mtk_gate_regs img_cg_regs = {
 	.set_ofs = 0x0004,
 	.clr_ofs = 0x0008,
@@ -903,6 +925,58 @@ static void mtk_clk_enable_critical(void)
 	clk_prepare_enable(mt8173_top_clk_data->clks[CLK_TOP_CCI400_SEL]);
 	clk_prepare_enable(mt8173_top_clk_data->clks[CLK_TOP_RTC_SEL]);
 }
+
+static struct mtk_gate_regs aud_cg_regs = {
+	.set_ofs = 0x0000,
+	.clr_ofs = 0x0000,
+	.sta_ofs = 0x0000,
+};
+
+#define GATE_AUDIO(_id, _name, _parent, _shift, _ops) {	\
+		.id = _id,					\
+		.name = _name,					\
+		.parent_name = _parent,				\
+		.regs = &aud_cg_regs,				\
+		.shift = _shift,				\
+		.ops = _ops,		\
+	}
+
+static struct mtk_gate audio_clks[] __initdata = {
+	GATE_AUDIO(CLK_AUD_AFE, "aud_afe", "audio_sel",
+		2, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_I2S, "aud_i2s", "clk_null",
+		6, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_22M, "aud_22m", "apll1_ck",
+		8, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_24M, "aud_24m", "apll2_ck",
+		9, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_SPDF2, "aud_spdf2", "clk_null",
+		11, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_APLL2_TNR, "aud_apll2_tnr", "apll2_ck",
+		18, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_APLL_TNR, "aud_apll_tnr", "apll1_ck",
+		19, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_HDMI, "aud_hdmi", "clk_null",
+		20, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_SPDF, "aud_spdf", "clk_null",
+		21, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_ADDA3, "aud_adda3", "audio_sel",
+		22, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_ADDA2, "aud_adda2", "audio_sel",
+		23, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_ADC, "aud_adc", "audio_sel",
+		24, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_DAC, "aud_dac", "audio_sel",
+		25, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_DAC_PREDIS, "aud_dac_predis",
+		"audio_sel", 26, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_TML, "aud_tml", "audio_sel",
+		27, &mtk_clk_gate_ops_no_setclr),
+	GATE_AUDIO(CLK_AUD_AHB_IDLE_EX, "aud_ahb_idle_ex", "axi_sel",
+		29, &mtk_clk_gate_ops_no_setclr_inv),
+	GATE_AUDIO(CLK_AUD_AHB_IDLE_IN, "aud_ahb_idle_in", "axi_sel",
+		30, &mtk_clk_gate_ops_no_setclr_inv),
+};
 
 static void __init mtk_topckgen_init(struct device_node *node)
 {
@@ -1152,6 +1226,30 @@ static void __init mtk_apmixedsys_init(struct device_node *node)
 CLK_OF_DECLARE(mtk_apmixedsys, "mediatek,mt8173-apmixedsys",
 		mtk_apmixedsys_init);
 
+static void __init mtk_mfgsys_init(struct device_node *node)
+{
+	struct clk_onecell_data *clk_data;
+	void __iomem *base;
+	int r;
+
+	base = of_iomap(node, 0);
+	if (!base) {
+		pr_err("%s(): ioremap failed\n", __func__);
+		return;
+	}
+
+	clk_data = mtk_alloc_clk_data(CLK_MFG_NR_CLK);
+
+	mtk_clk_register_gates(node, mfg_clks, ARRAY_SIZE(mfg_clks),
+						clk_data);
+
+	r = of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+			__func__, r);
+}
+CLK_OF_DECLARE(mtk_mfgsys, "mediatek,mt8173-mfgsys", mtk_mfgsys_init);
+
 static void __init mtk_imgsys_init(struct device_node *node)
 {
 	struct clk_onecell_data *clk_data;
@@ -1272,3 +1370,27 @@ static void __init mtk_vencltsys_init(struct device_node *node)
 			__func__, r);
 }
 CLK_OF_DECLARE(mtk_vencltsys, "mediatek,mt8173-vencltsys", mtk_vencltsys_init);
+
+static void __init mtk_audiosys_init(struct device_node *node)
+{
+	struct clk_onecell_data *clk_data;
+	void __iomem *base;
+	int r;
+
+	base = of_iomap(node, 0);
+	if (!base) {
+		pr_err("%s(): ioremap failed\n", __func__);
+		return;
+	}
+
+	clk_data = mtk_alloc_clk_data(CLK_AUD_NR_CLK);
+
+	mtk_clk_register_gates(node, audio_clks, ARRAY_SIZE(audio_clks),
+						clk_data);
+
+	r = of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+			__func__, r);
+}
+CLK_OF_DECLARE(mtk_audiosys, "mediatek,mt8173-audiosys", mtk_audiosys_init);

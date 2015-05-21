@@ -275,7 +275,6 @@ struct nss_gmac_global_ctx {
 enum nss_gmac_state {
 	__NSS_GMAC_UP,		/* set to indicate the interface is UP	      */
 	__NSS_GMAC_CLOSING,	/* set to indicate the interface is closing   */
-	__NSS_GMAC_RXCSUM,	/* Rx checksum enabled			      */
 	__NSS_GMAC_AUTONEG,	/* Autonegotiation Enabled		      */
 	__NSS_GMAC_RXPAUSE,
 	__NSS_GMAC_TXPAUSE,

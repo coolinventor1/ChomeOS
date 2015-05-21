@@ -456,14 +456,6 @@ static int32_t nss_gmac_set_features(struct net_device *netdev,
 	if (!(changed & (NETIF_F_RXCSUM | NETIF_F_HW_CSUM | NETIF_F_GRO)))
 		return 0;
 
-	if (changed & NETIF_F_RXCSUM) {
-		if (features & NETIF_F_RXCSUM)
-			set_bit(__NSS_GMAC_RXCSUM, &gmacdev->flags);
-		else
-			clear_bit(__NSS_GMAC_RXCSUM, &gmacdev->flags);
-		nss_gmac_ipc_offload_init(gmacdev);
-	}
-
 	if (changed & NETIF_F_GRO) {
 		if (!(features & NETIF_F_GRO)) {
 #if (LINUX_VERSION_CODE <= KERNEL_VERSION(3, 6, 0))
@@ -474,9 +466,13 @@ static int32_t nss_gmac_set_features(struct net_device *netdev,
 		}
 	}
 
+	if (changed & NETIF_F_RXCSUM) {
+		if (!(features & NETIF_F_RXCSUM))
+			return -1;
+	}
+
 	return 0;
 }
-
 
 /**
  * Netdevice operations
@@ -974,7 +970,6 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 		gmacdev->phydev = ERR_PTR(-ENODEV);
 	}
 
-	set_bit(__NSS_GMAC_RXCSUM, &gmacdev->flags);
 	nss_gmac_ipc_offload_init(gmacdev);
 
 	/* Register the network interface */

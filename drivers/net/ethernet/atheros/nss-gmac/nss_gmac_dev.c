@@ -970,19 +970,15 @@ void nss_gmac_config_flow_control(struct nss_gmac_dev *gmacdev)
  */
 void nss_gmac_ipc_offload_init(struct nss_gmac_dev *gmacdev)
 {
-	if (test_bit(__NSS_GMAC_RXCSUM, &gmacdev->flags)) {
-		/* Enable the offload engine in the receive path */
-		nss_gmac_enable_rx_chksum_offload(gmacdev);
+	/* Enable the offload engine in the receive path */
+	nss_gmac_enable_rx_chksum_offload(gmacdev);
 
-		/* DMA drops the packets if error in encapsulated ethernet
-		 * payload.
-		 */
-		nss_gmac_rx_tcpip_chksum_drop_enable(gmacdev);
-		netdev_dbg(gmacdev->netdev, "%s: enable Rx checksum", __func__);
-	} else {
-		nss_gmac_disable_rx_chksum_offload(gmacdev);
-		netdev_dbg(gmacdev->netdev, "%s: disable Rx checksum", __func__);
-	}
+	/*
+	 * By default when checksum offload engine enables, DMA drops the
+	 * packets if error in encapsulated ethernet payload. Disable dropping
+	 * so we can keep track of these error packets.
+	 */
+	nss_gmac_rx_tcpip_chksum_drop_disable(gmacdev);
 }
 
 

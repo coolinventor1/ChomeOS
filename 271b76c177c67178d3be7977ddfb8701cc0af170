@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d3ebd49_0a00bc87",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001878
+      },
+      "writtenOn": "2015-05-21T11:20:06Z",
+      "side": 1,
+      "message": "Why do we not include DRM_MODE_CONTENT_PROTECTION_ENABLED like in https://chromium-review.googlesource.com/#/c/63346?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 2
+      },
+      "revId": "271b76c177c67178d3be7977ddfb8701cc0af170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

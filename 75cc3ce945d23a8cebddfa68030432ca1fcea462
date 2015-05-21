@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed67a99d_4adc93e5",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:48:04Z",
+      "side": 1,
+      "message": "Why is this passing in struct device? I think we should pass in struct tegra_drm_context * like we do for all the others.\n\nOr, seeing that the call is done in the job (and hence context is not available) maybe pass in struct tegra_drm_client *?\n\nAlso, doesn\u0027t this potentially screw up other contexts? What\u0027s the plan to deal with that?",
+      "revId": "75cc3ce945d23a8cebddfa68030432ca1fcea462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d162dff_7408685a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2015-05-21T22:25:22Z",
+      "side": 1,
+      "message": "\"idea\"  :-)",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "df72dccd99d1e402aea62513b893fcde8105810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d162dff_14fbf4ba",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 1

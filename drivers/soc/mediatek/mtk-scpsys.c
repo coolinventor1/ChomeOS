@@ -57,7 +57,10 @@ enum clk_id {
 	MT8173_CLK_NONE,
 	MT8173_CLK_MM,
 	MT8173_CLK_MFG,
-	MT8173_CLK_MAX = MT8173_CLK_MFG,
+	MT8173_CLK_VDEC,
+	MT8173_CLK_VENC,
+	MT8173_CLK_VENC_LT,
+	MT8173_CLK_MAX = MT8173_CLK_VENC_LT,
 };
 
 struct scp_domain_data {
@@ -77,7 +80,7 @@ static const struct scp_domain_data scp_domain_data[] __initconst = {
 		.ctl_offs = SPM_VDE_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.clk_id = MT8173_CLK_MM,
+		.clk_id = MT8173_CLK_VDEC,
 	},
 	[MT8173_POWER_DOMAIN_VENC] = {
 		.name = "venc",
@@ -85,7 +88,7 @@ static const struct scp_domain_data scp_domain_data[] __initconst = {
 		.ctl_offs = SPM_VEN_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.clk_id = MT8173_CLK_MM,
+		.clk_id = MT8173_CLK_VENC,
 	},
 	[MT8173_POWER_DOMAIN_ISP] = {
 		.name = "isp",
@@ -111,7 +114,7 @@ static const struct scp_domain_data scp_domain_data[] __initconst = {
 		.ctl_offs = SPM_VEN2_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.clk_id = MT8173_CLK_MM,
+		.clk_id = MT8173_CLK_VENC_LT,
 	},
 	[MT8173_POWER_DOMAIN_AUDIO] = {
 		.name = "audio",
@@ -382,6 +385,27 @@ static int __init scpsys_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Failed to get mfg clk: %ld\n",
 				PTR_ERR(scp->clk[MT8173_CLK_MFG]));
 		return PTR_ERR(scp->clk[MT8173_CLK_MFG]);
+	}
+
+	scp->clk[MT8173_CLK_VDEC] = devm_clk_get(&pdev->dev, "vdec");
+	if (IS_ERR(scp->clk[MT8173_CLK_VDEC])) {
+		dev_err(&pdev->dev, "Failed to get vdec clk: %ld\n",
+				PTR_ERR(scp->clk[MT8173_CLK_VDEC]));
+		return PTR_ERR(scp->clk[MT8173_CLK_VDEC]);
+	}
+
+	scp->clk[MT8173_CLK_VENC] = devm_clk_get(&pdev->dev, "venc");
+	if (IS_ERR(scp->clk[MT8173_CLK_VENC])) {
+		dev_err(&pdev->dev, "Failed to get venc clk: %ld\n",
+				PTR_ERR(scp->clk[MT8173_CLK_VENC]));
+		return PTR_ERR(scp->clk[MT8173_CLK_VENC]);
+	}
+
+	scp->clk[MT8173_CLK_VENC_LT] = devm_clk_get(&pdev->dev, "venc_lt");
+	if (IS_ERR(scp->clk[MT8173_CLK_VENC_LT])) {
+		dev_err(&pdev->dev, "Failed to get venc_lt clk: %ld\n",
+				PTR_ERR(scp->clk[MT8173_CLK_VENC_LT]));
+		return PTR_ERR(scp->clk[MT8173_CLK_VENC_LT]);
 	}
 
 	scp->infracfg = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,

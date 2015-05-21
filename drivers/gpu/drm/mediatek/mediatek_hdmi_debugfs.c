@@ -753,6 +753,8 @@ static int mtk_hdmi_process_cmd(char *cmd, struct mediatek_hdmi_context *hctx)
 			      hctx->display_node->mode.vtotal,
 			      hctx->display_node->mode.vscan,
 			      hctx->display_node->mode.flags);
+		mtk_hdmi_info("current display mode:%s\n",
+			      hctx->dvi_mode ? "dvi" : "hdmi");
 	} else {
 		np = strsep(&cmd, "=");
 		if (0 != strncmp(np, "res", 3))

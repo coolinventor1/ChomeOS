@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed4089d5_5360c47d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "This needs to explain what ISP does and what it\u0027s features are.",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_a688e723",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "Does the T12 prefix here imply that this is actually a driver that will run on Tegra124 as well?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_a975254a",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -59,6 +93,23 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_f3bd584a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "Why does this need to be disabled? Will it be reenabled somewhere?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_69806d95",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -82,6 +133,40 @@
     },
     {
       "key": {
+        "uuid": "ed67a99d_aad66fc6",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "Most certainly not. -ENOTTY would be more appropriate here.",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_8ad12bd3",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "No need to introducing the IOCTLs if they don\u0027t do anything.",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_c9b2e148",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -99,6 +184,23 @@
         "endLine": 440,
         "endChar": 35
       },
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_93af2c0f",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:41:44Z",
+      "side": 1,
+      "message": "This makes the driver unusable on anything but Tegra210.",
       "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

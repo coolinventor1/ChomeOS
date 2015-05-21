@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4211dc_e6feef7a",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:53:10Z",
+      "side": 1,
+      "message": "This is rather ugly since there are now two ways to report fences back to userspace. Might be worth looking into breaking ABI once more while this is still conditional on STAGING.",
+      "revId": "9afd203bfd33a410bca796b3b49ab2b039370cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

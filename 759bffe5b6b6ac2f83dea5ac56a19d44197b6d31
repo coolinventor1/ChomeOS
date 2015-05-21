@@ -16,6 +16,24 @@
       "revId": "759bffe5b6b6ac2f83dea5ac56a19d44197b6d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_6edf1f03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-21T19:23:10Z",
+      "side": 1,
+      "message": "I looked into this, and it seems that there\u0027s two paths for setting registers.  The one path is enabled by this patch, and makes it so that each tegradrm module implements read/write register ops for direct register setting.  This is called via the userspace nvrm library\u0027s NvRmChannelRegRd(), NvRmChannelRegWr(), etc. in core/drivers/nvrm/graphics/nvrm_channel_linux.c\n\nBut I notice in our nvrm library that we also have an implementation of NvRmChannelRegRd() and NvrmChannelRegWr() in core/drivers/nvrm/graphics/host1x/host1x_channel.c.  I don\u0027t fully understand this implementation (we end up in functions called NvRmHostModuleRegRd() and NvRmHostModuleRegWr()), but if I had to guess, we\u0027re setting registers via cdma pushbuffer?)\n\nSo Thierry, should we be using the already existing latter implementation?  The only problem I see is that in NvRmHostModuleReg[Rd|Wr](), we\u0027re asserting on the module being either display or dsi...we probably want to expand that to include the other modules, right?\n\nArto, should we have done this in the first place?\n\nOr guys, is my explanation completely off base, and there\u0027s something fundamental I\u0027m not understanding about all of this?",
+      "parentUuid": "ad4211dc_a601c709",
+      "revId": "759bffe5b6b6ac2f83dea5ac56a19d44197b6d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

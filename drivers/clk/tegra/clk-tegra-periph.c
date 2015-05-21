@@ -834,7 +834,7 @@ static struct tegra_periph_init_data gate_clks[] = {
 };
 
 static struct tegra_periph_init_data div_clks[] = {
-	DIV8("usb2_hsic_trk", "clk_m", CLK_SOURCE_USB2_HSIC_TRK, tegra_clk_usb2_hsic_trk, 0),
+	DIV8("usb2_hsic_trk", "osc", CLK_SOURCE_USB2_HSIC_TRK, tegra_clk_usb2_hsic_trk, 0),
 };
 
 struct pll_out_data {

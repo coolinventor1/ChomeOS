@@ -167,6 +167,8 @@
 #define UTMIP_PLL_CFG2_FORCE_PD_SAMP_B_POWERUP BIT(3)
 #define UTMIP_PLL_CFG2_FORCE_PD_SAMP_C_POWERDOWN BIT(4)
 #define UTMIP_PLL_CFG2_FORCE_PD_SAMP_C_POWERUP BIT(5)
+#define UTMIP_PLL_CFG2_FORCE_PD_SAMP_D_POWERDOWN BIT(24)
+#define UTMIP_PLL_CFG2_FORCE_PD_SAMP_D_POWERUP BIT(25)
 
 #define UTMIP_PLL_CFG1 0x484
 #define UTMIP_PLL_CFG1_ENABLE_DLY_COUNT(x) (((x) & 0x1f) << 27)
@@ -191,8 +193,10 @@
 #define XUSBIO_PLL_CFG0_SEQ_ENABLE		BIT(24)
 
 #define UTMIPLL_HW_PWRDN_CFG0			0x52c
+#define UTMIPLL_HW_PWRDN_CFG0_UTMIPLL_LOCK	BIT(31)
 #define UTMIPLL_HW_PWRDN_CFG0_SEQ_START_STATE	BIT(25)
 #define UTMIPLL_HW_PWRDN_CFG0_SEQ_ENABLE	BIT(24)
+#define UTMIPLL_HW_PWRDN_CFG0_IDDQ_PD_INCLUDE	BIT(7)
 #define UTMIPLL_HW_PWRDN_CFG0_USE_LOCKDET	BIT(6)
 #define UTMIPLL_HW_PWRDN_CFG0_SEQ_RESET_INPUT_VALUE	BIT(5)
 #define UTMIPLL_HW_PWRDN_CFG0_SEQ_IN_SWCTL	BIT(4)
@@ -210,6 +214,7 @@
 
 #define XUSB_PLL_CFG0				0x534
 #define XUSB_PLL_CFG0_UTMIPLL_LOCK_DLY		0x3ff
+#define XUSB_PLL_CFG0_PLLU_LOCK_DLY_MASK	(0x3ff << 14)
 
 #define SPARE_REG0 0x55c
 #define CLK_M_DIVISOR_SHIFT 2
@@ -409,6 +414,13 @@ static const char *mux_pllmcp_clkm[] = {
 #define PLLU_BASE_LOCK			(1 << 27)
 #define PLLU_BASE_OVERRIDE		(1 << 24)
 #define PLLU_BASE_CLKENABLE_USB		(1 << 21)
+#define PLLU_BASE_CLKENABLE_HSIC	(1 << 22)
+#define PLLU_BASE_CLKENABLE_ICUSB	(1 << 23)
+#define PLLU_BASE_CLKENABLE_48M		(1 << 25)
+#define PLLU_BASE_CLKENABLE_ALL		(PLLU_BASE_CLKENABLE_USB |\
+					 PLLU_BASE_CLKENABLE_HSIC |\
+					 PLLU_BASE_CLKENABLE_ICUSB |\
+					 PLLU_BASE_CLKENABLE_48M)
 
 #define PLLU_MISC0_IDDQ			(1 << 31)
 #define PLLU_MISC0_LOCK_ENABLE		(1 << 29)
@@ -2058,9 +2070,9 @@ struct utmi_clk_param {
 };
 
 static const struct utmi_clk_param utmi_parameters[] = {
-	{.osc_frequency = 38400000, .enable_delay_count = 0x05,
-	 .stable_count = 0x96, .active_delay_count = 0x18,
-	 .xtal_freq_count = 0x177},
+	{.osc_frequency = 38400000, .enable_delay_count = 0x0,
+	 .stable_count = 0x0, .active_delay_count = 0x6,
+	 .xtal_freq_count = 0x80},
 	{.osc_frequency = 13000000, .enable_delay_count = 0x02,
 	 .stable_count = 0x33, .active_delay_count = 0x05,
 	 .xtal_freq_count = 0x7F},
@@ -2379,6 +2391,8 @@ static void tegra210_utmi_param_configure(void __iomem *clk_base)
 	reg &= ~UTMIPLL_HW_PWRDN_CFG0_IDDQ_OVERRIDE;
 	writel_relaxed(reg, clk_base + UTMIPLL_HW_PWRDN_CFG0);
 
+	udelay(10);
+
 	reg = readl_relaxed(clk_base + UTMIP_PLL_CFG2);
 
 	/* Program UTMIP PLL stable and active counts */
@@ -2411,16 +2425,15 @@ static void tegra210_utmi_param_configure(void __iomem *clk_base)
 	reg &= ~UTMIP_PLL_CFG1_FORCE_PLL_ENABLE_POWERDOWN;
 	reg |= UTMIP_PLL_CFG1_FORCE_PLL_ENABLE_POWERUP;
 	writel_relaxed(reg, clk_base + UTMIP_PLL_CFG1);
-	udelay(1);
 
 	/* Enable samplers for SNPS, XUSB_HOST, XUSB_DEV */
 	reg = readl_relaxed(clk_base + UTMIP_PLL_CFG2);
 	reg |= UTMIP_PLL_CFG2_FORCE_PD_SAMP_A_POWERUP;
 	reg |= UTMIP_PLL_CFG2_FORCE_PD_SAMP_B_POWERUP;
-	reg |= UTMIP_PLL_CFG2_FORCE_PD_SAMP_C_POWERUP;
+	reg |= UTMIP_PLL_CFG2_FORCE_PD_SAMP_D_POWERUP;
 	reg &= ~UTMIP_PLL_CFG2_FORCE_PD_SAMP_A_POWERDOWN;
 	reg &= ~UTMIP_PLL_CFG2_FORCE_PD_SAMP_B_POWERDOWN;
-	reg &= ~UTMIP_PLL_CFG2_FORCE_PD_SAMP_C_POWERDOWN;
+	reg &= ~UTMIP_PLL_CFG2_FORCE_PD_SAMP_D_POWERDOWN;
 	writel_relaxed(reg, clk_base + UTMIP_PLL_CFG2);
 
 	/* Setup HW control of UTMIPLL */

@@ -34,6 +34,24 @@
       "revId": "759bffe5b6b6ac2f83dea5ac56a19d44197b6d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d11f908_567732cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-22T12:20:59Z",
+      "side": 1,
+      "message": "What I\u0027d like to understand is why we even need this functionality in the first place. This is a can of worms that I\u0027d rather not open. As far as I can tell this gives userspace unrestricted access to registers and that\u0027s a very bad idea.\n\nSo what I\u0027m saying is that we shouldn\u0027t use either mechanism to allow direct register access. I first need to be convinced that this is absolutely necessary and the risks associated with it are controllable.",
+      "parentUuid": "ed4089d5_6edf1f03",
+      "revId": "759bffe5b6b6ac2f83dea5ac56a19d44197b6d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

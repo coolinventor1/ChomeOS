@@ -16,6 +16,24 @@
       "revId": "9afd203bfd33a410bca796b3b49ab2b039370cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edba4936_8f1eb517",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-05-22T11:12:16Z",
+      "side": 1,
+      "message": "I agree, it would be better to have only a single way to return fences.",
+      "parentUuid": "ad4211dc_e6feef7a",
+      "revId": "9afd203bfd33a410bca796b3b49ab2b039370cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -4111,8 +4111,15 @@ static int rt5677_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	unsigned int reg_val = 0;
 
+	dev_err(codec->dev, "rt5677_set_dai_fmt : %d %x %x %x %x\n",
+			dai->id, fmt,
+			fmt & SND_SOC_DAIFMT_MASTER_MASK,
+			fmt & SND_SOC_DAIFMT_INV_MASK,
+			fmt & SND_SOC_DAIFMT_FORMAT_MASK);
+
 	switch (fmt & SND_SOC_DAIFMT_MASTER_MASK) {
 	case SND_SOC_DAIFMT_CBM_CFM:
+		dev_err(codec->dev, "rt5677_set_dai_fmt : master\n");
 		rt5677->master[dai->id] = 1;
 		break;
 	case SND_SOC_DAIFMT_CBS_CFS:
@@ -4156,6 +4163,7 @@ static int rt5677_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 			RT5677_I2S_DF_MASK, reg_val);
 		break;
 	case RT5677_AIF2:
+		dev_err(codec->dev, "rt5677_set_dai_fmt : RT5677_AIF2\n");
 		regmap_update_bits(rt5677->regmap, RT5677_I2S2_SDP,
 			RT5677_I2S_MS_MASK | RT5677_I2S_BP_MASK |
 			RT5677_I2S_DF_MASK, reg_val);

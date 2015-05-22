@@ -1346,6 +1346,18 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 		dev_dbg(host->dev,
 			"Tuning error: cmd.error:%d, data.error:%d\n",
 			cmd.error, data.error);
+
+		dw_mci_ctrl_reset(host,
+				 SDMMC_CTRL_FIFO_RESET |
+				 SDMMC_CTRL_RESET |
+				 SDMMC_CTRL_DMA_RESET);
+
+		mci_writel(host, CMD, 0xa0200000);
+		while (mci_readl(host,CMD) & 0x80000000) {;}
+		mdelay(1);
+
+		dev_info(host->dev, "zyw: try to reset emmc controller\n");
+
 		if (cmd.error)
 			return cmd.error;
 		else
@@ -1440,14 +1452,14 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 			longest_range = i;
 		}
 
-		dev_dbg(host->dev, "Good phase range %d-%d (%d len)\n",
+		dev_info(host->dev, "Good phase range %d-%d (%d len)\n",
 			TUNING_ITERATION_TO_PHASE(ranges[i].start),
 			TUNING_ITERATION_TO_PHASE(ranges[i].end),
 			len
 		);
 	}
 
-	dev_dbg(host->dev, "Best phase range %d-%d (%d len)\n",
+	dev_info(host->dev, "Best phase range %d-%d (%d len)\n",
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].start),
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].end),
 		longest_range_len

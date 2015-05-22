@@ -16,6 +16,7 @@
 #include <linux/of_gpio.h>
 #include <linux/regmap.h>
 #include <linux/acpi.h>
+#include <linux/dmi.h>
 
 #include <sound/core.h>
 #include <sound/jack.h>
@@ -269,6 +270,26 @@ static int ts3a227e_parse_dt(struct ts3a227e *ts3a227e, struct device_node *np)
 
 	return 0;
 }
+static unsigned int *micbias;
+static unsigned int cyan_bias = 2;
+
+static int cyan_quirk_cb(const struct dmi_system_id *id)
+{
+	micbias = &cyan_bias;
+
+	return 1;
+}
+
+static struct dmi_system_id dmi_platform_intel_braswell[] = {
+	{
+		.ident = "Braswell Cyan",
+		.callback = cyan_quirk_cb,
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Cyan"),
+		},
+	},
+	{ }
+};
 
 static int ts3a227e_i2c_probe(struct i2c_client *i2c,
 			      const struct i2c_device_id *id)
@@ -294,6 +315,14 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c,
 			dev_err(dev, "Failed to parse device tree: %d\n", ret);
 			return ret;
 		}
+	}
+
+	if (dmi_check_system(dmi_platform_intel_braswell)) {
+
+		regmap_update_bits(ts3a227e->regmap, TS3A227E_REG_SETTING_3,
+			MICBIAS_SETTING_MASK,
+			(*micbias & 0x07) << MICBIAS_SETTING_SFT);
+
 	}
 
 	ret = devm_request_threaded_irq(dev, i2c->irq, NULL, ts3a227e_interrupt,

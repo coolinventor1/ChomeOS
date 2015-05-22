@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d031dc0_1fcdb504",
+        "filename": "sound/soc/codecs/ts3a227e.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-05-22T21:40:23Z",
+      "side": 1,
+      "message": "you can change this to device_property_read_u32, then pass this in through ACPI.",
+      "revId": "4c49cb9c7246a365791d608603914aa33a739d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

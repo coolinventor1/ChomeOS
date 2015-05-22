@@ -1548,4 +1548,7 @@ struct max98090_priv {
 int max98090_mic_detect(struct snd_soc_codec *codec,
 	struct snd_soc_jack *jack);
 
+int max98090_set_mic_bias_voltage(struct snd_soc_codec *codec,
+	unsigned int bias_voltage);
+
 #endif

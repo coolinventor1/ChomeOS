@@ -2383,6 +2383,29 @@ int max98090_mic_detect(struct snd_soc_codec *codec,
 }
 EXPORT_SYMBOL_GPL(max98090_mic_detect);
 
+/**
+ * max98090_set_mic_bias_voltage
+ *
+ * @codec:  MAX98090 codec
+ * @bias_voltage:mic bias voltage
+ *
+ * This api will set max98090 mic bias voltage.it support below voltage
+ * M98090_MBVSEL_2V8
+ * M98090_MBVSEL_2V55
+ * M98090_MBVSEL_2V4
+ * M98090_MBVSEL_2V2
+ *
+ */
+int max98090_set_mic_bias_voltage(struct snd_soc_codec *codec,
+	 unsigned int bias_voltage)
+{
+	snd_soc_update_bits(codec, M98090_REG_MIC_BIAS_VOLTAGE,
+			M98090_MBVSEL_MASK, bias_voltage);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(max98090_set_mic_bias_voltage);
+
 #define MAX98090_RATES SNDRV_PCM_RATE_8000_96000
 #define MAX98090_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE)
 

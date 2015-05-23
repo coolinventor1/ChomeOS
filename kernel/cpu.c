@@ -310,6 +310,8 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen)
 		.hcpu = hcpu,
 	};
 
+	pr_info("%s:%d,cpu%d, tasks=%d\n",__func__,__LINE__,cpu,tasks_frozen);
+
 	if (num_online_cpus() == 1)
 		return -EBUSY;
 
@@ -347,10 +349,10 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen)
 	/*
 	 * So now all preempt/rcu users must observe !cpu_active().
 	 */
-
 	err = __stop_machine(take_cpu_down, &tcd_param, cpumask_of(cpu));
 	if (err) {
 		/* CPU didn't die: tell everyone.  Can't complain. */
+		pr_info("%s:%d,err=%d\n", __func__, __LINE__, err);
 		smpboot_unpark_threads(cpu);
 		cpu_notify_nofail(CPU_DOWN_FAILED | mod, hcpu);
 		goto out_release;
@@ -366,13 +368,15 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen)
 	 */
 	while (!idle_cpu(cpu))
 		cpu_relax();
-
+	pr_info("%s:%d,cpu=%d\n", __func__, __LINE__, cpu);
 	/* This actually kills the CPU. */
 	__cpu_die(cpu);
 
+	pr_info("%s:%d,cpu=%d,mod=%d\n", __func__, __LINE__, cpu, mod);
 	/* CPU is completely dead: tell everyone.  Too late to complain. */
 	cpu_notify_nofail(CPU_DEAD | mod, hcpu);
 
+	pr_info("%s:%d,cpu=%d\n", __func__, __LINE__, cpu);
 	check_for_tasks(cpu);
 
 out_release:
@@ -518,6 +522,7 @@ int disable_nonboot_cpus(void)
 		}
 	}
 
+	pr_info("Disabling CPUs success ...\n");
 	if (!error) {
 		BUG_ON(num_online_cpus() > 1);
 		/* Make sure the CPUs won't be enabled by someone else */
@@ -525,6 +530,7 @@ int disable_nonboot_cpus(void)
 	} else {
 		printk(KERN_ERR "Non-boot CPUs are not disabled\n");
 	}
+
 	cpu_maps_update_done();
 	return error;
 }

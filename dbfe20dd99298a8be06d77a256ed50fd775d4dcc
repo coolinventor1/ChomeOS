@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d162dff_5d88eff0",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-05-23T08:19:19Z",
+      "side": 1,
+      "message": "bus_width should be determined from t-\u003etx_nbits and t-\u003erx_nbits to match the spidev UAPI",
+      "range": {
+        "startLine": 823,
+        "startChar": 1,
+        "endLine": 823,
+        "endChar": 43
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0995dc_155483a6",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-05-23T08:19:19Z",
+      "side": 1,
+      "message": "Is \"dymmy\" here a typo?",
+      "range": {
+        "startLine": 1269,
+        "startChar": 1,
+        "endLine": 1271,
+        "endChar": 45
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d031dc0_b94dc9cb",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-05-23T08:19:19Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 45
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adfdb1c1_780b80d8",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 2

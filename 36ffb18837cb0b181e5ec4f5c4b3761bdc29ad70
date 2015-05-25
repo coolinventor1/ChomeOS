@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "8dfd4deb_227d0a2d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-25T04:44:47Z",
+      "side": 1,
+      "message": "Chrome decides to use V4L2VideoDecodeAccelerator or V4L2SliceVideoDecodeAccelerator based on the format. If the format is V4L2_PIX_FMT_H264, chrome uses V4L2VDA. If V4L2_PIX_FMT_H264_SLICE, chrome uses V4L2SVDA.",
+      "parentUuid": "8dfd4deb_c26b866f",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfd4deb_02760e55",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 1

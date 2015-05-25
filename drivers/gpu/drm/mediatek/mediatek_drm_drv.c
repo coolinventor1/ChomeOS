@@ -230,7 +230,8 @@ static struct drm_driver mediatek_drm_driver = {
 	.prime_fd_to_handle = drm_gem_prime_fd_to_handle,
 	.gem_prime_export = mtk_dmabuf_prime_export,
 	.gem_prime_import = mtk_dmabuf_prime_import,
-	.num_ioctls = 0,
+	.ioctls = mtk_ioctls,
+	.num_ioctls = ARRAY_SIZE(mtk_ioctls),
 	.fops = &mediatek_drm_fops,
 
 	.set_busid = drm_platform_set_busid,

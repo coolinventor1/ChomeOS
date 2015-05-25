@@ -76,6 +76,7 @@ static struct mtk_drm_fb *mtk_drm_framebuffer_init(struct drm_device *dev,
 	return mtk_fb;
 }
 
+#ifdef CONFIG_DRM_MEDIATEK_FBDEV
 static int mtk_drm_fb_mmap(struct fb_info *info, struct vm_area_struct *vma)
 {
 	struct drm_fb_helper *helper = info->par;
@@ -292,6 +293,7 @@ void mtk_drm_mode_output_poll_changed(struct drm_device *dev)
 	if (priv->fb_helper)
 		drm_fb_helper_hotplug_event(priv->fb_helper);
 }
+#endif
 
 struct drm_framebuffer *mtk_drm_mode_fb_create(struct drm_device *dev,
 					       struct drm_file *file,

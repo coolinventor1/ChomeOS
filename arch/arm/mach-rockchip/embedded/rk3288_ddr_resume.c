@@ -208,9 +208,11 @@ void rk3288_ddr_resume_early(const struct rk3288_ddr_save_data *ddr_save_data)
 				       ddr_save_data->phy_zqcr_vals);
 
 		memory_init(phy_addrs[ch]);
-
-		move_to_access_state(pctrl_addrs[ch], phy_addrs[ch]);
 	}
+
+	/* disable self-refresh */
+	for (ch = 0; ch < ARRAY_SIZE(pctrl_addrs); ch++)
+		move_to_access_state(pctrl_addrs[ch], phy_addrs[ch]);
 
 	/* disable retention */
 	writel_relaxed(readl_relaxed(PMU_PWRMODE_CON_ADDR) |

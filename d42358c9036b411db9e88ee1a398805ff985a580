@@ -22,6 +22,30 @@
       "revId": "d42358c9036b411db9e88ee1a398805ff985a580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_452dc08e",
+        "filename": "arch/arm/boot/dts/rk3288-thea-thermal.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-25T08:40:34Z",
+      "side": 1,
+      "message": "thea thermal team test their board and give us this data, it is base on their experiment.",
+      "parentUuid": "ed05e9c3_40a2c4aa",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "d42358c9036b411db9e88ee1a398805ff985a580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

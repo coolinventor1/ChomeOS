@@ -630,18 +630,16 @@
 			clocks = <&apmixedsys CLK_APMIXED_MMPLL>,
 				 <&topckgen CLK_TOP_MEM_MFG_IN_SEL>,
 				 <&topckgen CLK_TOP_AXI_MFG_IN_SEL>,
-				 <&mfgsys CLK_MFG_AXI>,
-				 <&mfgsys CLK_MFG_MEM>,
-				 <&mfgsys CLK_MFG_G3D>,
-				 <&mfgsys CLK_MFG_26M>;
+				 <&topckgen CLK_TOP_AXI_SEL>,
+				 <&topckgen CLK_TOP_MEM_SEL>,
+				 <&topckgen CLK_TOP_MFG_SEL>;
 
 			clock-names = "mmpll_clk",
 				      "mfg_mem_in_sel",
 				      "mfg_axi_in_sel",
-				      "mfg_axi",
-				      "mfg_mem",
-				      "mfg_g3d",
-				      "mfg_26m";
+				      "top_axi",
+				      "top_mem",
+				      "top_mfg";
 
 			interrupts = <0 217 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "RGX";

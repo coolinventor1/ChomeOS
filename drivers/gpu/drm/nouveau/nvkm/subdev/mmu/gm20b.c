@@ -21,6 +21,7 @@
  */
 
 #include "gf100.h"
+#include "gk20a.h"
 
 /* Map from compressed to corresponding uncompressed storage type.
  * The value 0xff represents an invalid storage type.
@@ -69,7 +70,7 @@ gm20b_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	struct gf100_mmu_priv *priv;
 	int ret;
 
-	ret = gf100_mmu_ctor(parent, engine, oclass, data, size, pobject);
+	ret = gk20a_mmu_ctor(parent, engine, oclass, data, size, pobject);
 	if (ret)
 		return ret;
 

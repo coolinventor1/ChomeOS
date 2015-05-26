@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfd4deb_45430022",
+        "filename": "drivers/media/platform/mediatek/vcodec/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-26T03:23:09Z",
+      "side": 1,
+      "message": "Do we need vcodec/ directory? Why not remove vcodec/ and move all files one layer up?",
+      "revId": "1cef55182cf1beeaa33c091abe839c1008947ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

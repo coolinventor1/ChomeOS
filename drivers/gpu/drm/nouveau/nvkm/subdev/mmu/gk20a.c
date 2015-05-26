@@ -298,7 +298,7 @@ gk20a_vm_unmap_iommu(struct nvkm_vma *vma, void *priv)
 
 extern const u8 gf100_pte_storage_type_map[256];
 
-static int
+int
 gk20a_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	       struct nvkm_oclass *oclass, void *data, u32 size,
 	       struct nvkm_object **pobject)

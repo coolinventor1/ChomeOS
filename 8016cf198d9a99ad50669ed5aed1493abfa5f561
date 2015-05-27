@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed05e9c3_80afb75c",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-27T12:49:55Z",
+      "side": 1,
+      "message": "This patch introduces a race that will oops the system at boot.\n\ncpufreq.c will send events in this order:\n CPUFREQ_GOV_POLICY_INIT\n   input_register_handler()\n CPUFREQ_GOV_START\n   for_each_cpu(j, policy-\u003ecpus)\n     pcpu-\u003epolicy \u003d policy;\n\nSo... if an input even arrives between CPUFREQ_GOV_POLICY_INIT, and CPUFREQ_GOV_START:\n\n  CPUFREQ_GOV_POLICY_INIT\n   input_register_handler()\n\n\u003d\u003d\u003d\u003e input_event \u003c\u003d\u003d\u003d\n      --\u003e cpufreq_interactive_input_event()\n          cpufreq_interactive_boost()\n            for_each_cpu(j, policy-\u003ecpus)\n              this_tunable \u003d pcpu-\u003epolicy-\u003egovernor_data;\n\nBut, pcpu-\u003epolicy \u003d\u003d NULL...\n  \u003d\u003e OOPS\n\n\nWe trigger this when using oak on chromeos-3.18 by holding down keys on the keyboard during firmware, before it boots the kernel (eg Ctrl-U to boot from USB).\n\nIt may also be  chromeos-3.14 as well, although I haven\u0027t verified it.",
+      "range": {
+        "startLine": 1301,
+        "startChar": 0,
+        "endLine": 1304,
+        "endChar": 14
+      },
+      "revId": "8016cf198d9a99ad50669ed5aed1493abfa5f561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

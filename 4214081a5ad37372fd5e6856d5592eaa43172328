@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad1771fa_5e0584cb",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-05-27T09:45:08Z",
+      "side": 1,
+      "message": "yes.. But except skb-\u003eprio, others members(i.e protocol) are not used in tx path. So only the necessary field is filled up",
+      "parentUuid": "8dc2ad55_09d6d9ec",
+      "range": {
+        "startLine": 1834,
+        "startChar": 1,
+        "endLine": 1839,
+        "endChar": 4
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_2994751a",
         "filename": "net/mac80211-3.18/tx.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-05-15T18:59:20Z",
       "side": 1,
       "message": "use sizeof an ethernet header instead of a constant.",
+      "range": {
+        "startLine": 1841,
+        "startChar": 30,
+        "endLine": 1841,
+        "endChar": 32
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_7687d0aa",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-05-27T09:45:08Z",
+      "side": 1,
+      "message": "constants are used just to minimize cpu usage.",
+      "parentUuid": "8dc2ad55_2994751a",
       "range": {
         "startLine": 1841,
         "startChar": 30,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "ed05e9c3_20706b88",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-05-27T09:45:08Z",
+      "side": 1,
+      "message": "priority is 0 by default. no need to have default case",
+      "parentUuid": "cd8d8546_370e8137",
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd8d8546_b73fd1d7",
         "filename": "net/mac80211-3.18/tx.c",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2015-05-15T19:07:52Z",
       "side": 1,
       "message": "This code should move down after the ethernet length check below.\n \nif (unlikely(skb-\u003elen \u003c ETH_HLEN))\n\t\tgoto fail;",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1853,
+        "endChar": 6
+      },
+      "revId": "4214081a5ad37372fd5e6856d5592eaa43172328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_d654e4ac",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-05-27T09:45:08Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "cd8d8546_b73fd1d7",
       "range": {
         "startLine": 1831,
         "startChar": 0,

@@ -1850,6 +1850,151 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	return 0;
 }
 
+#include <linux/fs.h>
+#include <linux/debugfs.h>
+#include <linux/seq_file.h>
+#include "dw_hdmi_dbg.h"
+
+struct dw_hdmi_reg_table {
+	int reg_base;
+	int reg_end;
+};
+
+static const struct dw_hdmi_reg_table hdmi_reg_table[] = {
+	{IDENTIFICATION_BASE, CONFIG3_ID},
+	{INTERRUPT_BASE, IH_MUTE},
+	{VIDEO_SAMPLER_BASE, TX_BCBDATA1},
+	{VIDEO_PACKETIZER_BASE, VP_MASK},
+	{FRAME_COMPOSER_BASE, FC_DBGTMDS2},
+	{HDMI_SOURCE_PHY_BASE, PHY_PLLCFGFREQ2},
+	{I2C_MASTER_PHY_BASE, PHY_I2CM_SDA_HOLD},
+	{AUDIO_SAMPLER_BASE, AHB_DMA_STPADDR_SET1_0},
+	{MAIN_CONTROLLER_BASE, MC_SWRSTZREQ_2},
+	{COLOR_SPACE_CONVERTER_BASE, CSC_SPARE_2},
+	{HDCP_ENCRYPTION_ENGINE_BASE, HDCP_REVOC_LIST},
+	{HDCP_BKSV_BASE, HDCPREG_BKSV4},
+	{HDCP_AN_BASE, HDCPREG_AN7},
+	{ENCRYPTED_DPK_EMBEDDED_BASE, HDCPREG_DPK6},
+	{CEC_ENGINE_BASE, CEC_WKUPCTRL},
+	{I2C_MASTER_BASE, I2CM_SCDC_UPDATE1},
+};
+
+static inline void hdmi_writel(struct dw_hdmi *hdmi, int offset, u8 val)
+{
+	hdmi_writeb(hdmi, val, offset);
+}
+
+int dw_hdmi_hw_read_phy(struct dw_hdmi *hdmi, int reg_addr)
+{
+	int trytime = 2, i = 0, op_status = 0;
+	int val = 0;
+
+	while (trytime--) {
+		hdmi_writel(hdmi, PHY_I2CM_ADDRESS, reg_addr);
+		hdmi_writel(hdmi, PHY_I2CM_DATAI_1, 0x00);
+		hdmi_writel(hdmi, PHY_I2CM_DATAI_0, 0x00);
+		hdmi_writel(hdmi, PHY_I2CM_OPERATION, m_PHY_I2CM_READ);
+
+		i = 20;
+		while (i--) {
+			usleep_range(1, 10);
+			op_status = hdmi_readb(hdmi, IH_I2CMPHY_STAT0);
+			if (op_status)
+				hdmi_writel(hdmi, IH_I2CMPHY_STAT0,
+					    op_status);
+
+			if (op_status & (m_I2CMPHY_DONE | m_I2CMPHY_ERR))
+				break;
+
+			usleep_range(4, 10);
+		}
+
+		if (op_status & m_I2CMPHY_DONE) {
+			val = hdmi_readb(hdmi, PHY_I2CM_DATAI_1);
+			val = (val & 0xff) << 8;
+			val += (hdmi_readb(hdmi, PHY_I2CM_DATAI_0) & 0xff);
+			return val;
+		} else {
+			dev_err(hdmi->dev, "[%s] error, trytime = %d\n",
+				__func__, trytime);
+		}
+		usleep_range(100, 150);
+	}
+
+	return -1;
+}
+static int dw_hdmi_reg_show(struct seq_file *s, void *v)
+{
+	int i = 0, j = 0;
+	u32 val = 0;
+	struct dw_hdmi *hdmi = s->private;
+
+	seq_puts(s, "\n>>>hdmi_ctl reg");
+	for (i = 0; i < 16; i++)
+		seq_printf(s, " %2x", i);
+
+	for (i = 0; i < ARRAY_SIZE(hdmi_reg_table); i++) {
+		for (j = hdmi_reg_table[i].reg_base;
+		     j <= hdmi_reg_table[i].reg_end; j++) {
+			val = hdmi_readb(hdmi, j);
+			if ((j - hdmi_reg_table[i].reg_base) % 16 == 0)
+				seq_printf(s, "\n>>>hdmi_ctl %2x:", j);
+			seq_printf(s, " %02x", val);
+		}
+	}
+
+	seq_puts(s, "\n>>>hdmi_phy_reg>>>\n");
+	for (i = 0; i <= 0x26; i++) {
+		val = dw_hdmi_hw_read_phy(hdmi, i);
+		if (i % 6 == 5)
+			seq_puts(s, "\n");
+		seq_printf(s, " %04x", val);
+	}
+
+	return 0;
+}
+
+static ssize_t dw_hdmi_reg_write(struct file *file,
+				       const char __user *buf,
+				       size_t count, loff_t *ppos)
+{
+	u32 reg;
+	u32 val;
+	char kbuf[25];
+	struct dw_hdmi *hdmi =
+		((struct seq_file *)file->private_data)->private;
+
+	if (copy_from_user(kbuf, buf, count))
+		return -EFAULT;
+	if (sscanf(kbuf, "%x%x", &reg, &val) != 2)
+		return -EINVAL;
+
+	if ((reg < 0) || (reg > I2CM_SCDC_UPDATE1)) {
+		dev_info(hdmi->dev, "it is no hdmi reg\n");
+		return count;
+	}
+	DRM_DEBUG_DRIVER("/********** dw hdmi reg config ******/");
+	DRM_DEBUG_DRIVER("\n reg=%x val=%x\n", reg, val);
+	hdmi_writeb(hdmi, val, reg);
+
+	return count;
+}
+
+static int dw_hdmi_reg_open(struct inode *inode, struct file *file)
+{
+	struct dw_hdmi *hdmi = inode->i_private;
+
+	return single_open(file, dw_hdmi_reg_show, hdmi);
+}
+
+static const struct file_operations dw_hdmi_reg_fops = {
+	.owner = THIS_MODULE,
+	.open = dw_hdmi_reg_open,
+	.read = seq_read,
+	.write = dw_hdmi_reg_write,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
 int dw_hdmi_bind(struct device *dev, struct device *master,
 		 void *data, struct drm_encoder *encoder,
 		 struct resource *iores, int irq,
@@ -1999,6 +2144,17 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	pdevinfo.size_data = sizeof(audio);
 	pdevinfo.dma_mask = DMA_BIT_MASK(32);
 	hdmi->audio_pdev = platform_device_register_full(&pdevinfo);
+
+{
+	struct dentry *debugfs_dir;
+
+	debugfs_dir = debugfs_create_dir("dw-hdmi", NULL);
+	if (IS_ERR(debugfs_dir))
+		dev_err(dev, "failed to create debugfs dir!\n");
+
+	debugfs_create_file("hdmi", S_IRUSR, debugfs_dir,
+			    hdmi, &dw_hdmi_reg_fops);
+}
 
 	return 0;
 

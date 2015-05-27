@@ -13,7 +13,7 @@
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/iommu.h>
-#include <linux/jiffies.h>
+#include <linux/ktime.h>
 #include <linux/list.h>
 #include <linux/mm.h>
 #include <linux/module.h>
@@ -109,21 +109,21 @@ static inline void rk_table_flush(u32 *va, unsigned int count)
 
 /**
  * Inspired by _wait_for in intel_drv.h
- * This is NOT safe for use in interrupt context.
+ * This is SAFE for use in interrupt context and WASTEFUL outside of such.
  *
  * Note that it's important that we check the condition again after having
  * timed out, since the timeout could be due to preemption or similar and
  * we've never had a chance to check the condition before the timeout.
  */
 #define rk_wait_for(COND, MS) ({ \
-	unsigned long timeout__ = jiffies + msecs_to_jiffies(MS) + 1;	\
+	ktime_t timeout__ = ktime_add_ms(ktime_get(), MS);		\
 	int ret__ = 0;							\
 	while (!(COND)) {						\
-		if (time_after(jiffies, timeout__)) {			\
+		if (ktime_compare(ktime_get(), timeout__) > 0) {	\
 			ret__ = (COND) ? 0 : -ETIMEDOUT;		\
 			break;						\
 		}							\
-		usleep_range(50, 100);					\
+		cpu_relax();						\
 	}								\
 	ret__;								\
 })

@@ -133,6 +133,7 @@ static void mediatek_ovl_start(void __iomem *ovl_base)
 static void mediatek_ovl_roi(void __iomem *ovl_base,
 	unsigned int w, unsigned int h, unsigned int bg_color)
 {
+	if (w != 0 && h != 0)
 	writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
 	writel(bg_color, ovl_base + DISP_REG_OVL_ROI_BGCLR);
 }

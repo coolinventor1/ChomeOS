@@ -2976,6 +2976,17 @@ static int ath10k_start(struct ieee80211_hw *hw)
 		goto err_core_stop;
 	}
 
+	if (test_bit(WMI_SERVICE_SMART_ANTENNA_HW_SUPPORT, ar->wmi.svc_map)) {
+		ret = ath10k_wmi_pdev_sa_disabled_ant_sel(ar,
+				WMI_SMART_ANT_DISABLED_MODE_PARALLEL,
+				ATH10K_DEFAULT_ANTENNA, ATH10K_DEFAULT_ANTENNA);
+
+		if (ret) {
+			ath10k_warn(ar, "failed to set default antenna : %d\n",
+				    ret);
+		}
+	}
+
 	ar->num_started_vdevs = 0;
 	ath10k_regd_update(ar);
 

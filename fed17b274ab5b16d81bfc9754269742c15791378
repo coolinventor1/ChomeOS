@@ -167,6 +167,57 @@
     },
     {
       "key": {
+        "uuid": "ed05e9c3_e0f03365",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-27T10:42:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this actually be below in the exit path? Do we want to free this multiple times? And not free it if any of the other things below fail?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_16a12c1f",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-27T10:42:45Z",
+      "side": 1,
+      "message": "Do we need to check if context-\u003echannel !\u003d NULL?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed05e9c3_00f0c75e",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-27T10:42:45Z",
+      "side": 1,
+      "message": "Can count be negative? If not, looks like always false?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_c9b2e148",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4

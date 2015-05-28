@@ -973,6 +973,17 @@ static ssize_t write_update_fw(struct device *dev,
 		return error;
 
 	error = elants_i2c_fw_update(ts);
+	if (error) {
+		/*
+		 * In some case,ec reset or shutdown be triggered
+		 * when the fw is updating.
+		 * The elants devices always can't work if it's happened.
+		 */
+		msleep(60);
+		elants_i2c_sw_reset(client);
+		msleep(20);
+	}
+
 	dev_dbg(dev, "firmware update result: %d\n", error);
 
 	mutex_unlock(&ts->sysfs_mutex);

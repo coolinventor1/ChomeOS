@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "0d54fde2_0571d65d",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-28T23:46:46Z",
+      "side": 1,
+      "message": "Do what Stephane and Dominik say below: use mode_fixup.\n\nIf that doesn\u0027t work for some reason, could we just do the hack in \"rockchip/rockchip_drm_vop.c\"?  You could have fixup function before clk_set_rate().\n\nNote that for upstream I think we can avoid the fixup because they have clk_set_rate_range() and we could have used that to allow the common clock framework to go either up or down.  I don\u0027t think backporting that to our tree is a good idea at this point, though.",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_8b95deba",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8
@@ -71,6 +94,29 @@
       "side": 1,
       "message": "Yeah, mode_fixup for the connector would be the best place to modify modes. mode_valid could be called with an argumen that points to memory that should not be modified. mode_fixup has two pointers to original and modified mode.",
       "parentUuid": "0d54fde2_8b95deba",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_0599d650",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-28T23:46:46Z",
+      "side": 1,
+      "message": "This one confuses me.  From email, I see that we want 146.25 but we\u0027re going to get 146.18\n\nTwo reasons I\u0027m confused:\n* I think the common clock framework is OK with rounding down, so if you request 146.25 it ought to round down for you to get 146.18.\n* You\u0027re requesting 148.20 instead of 146.18.  Why?",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 25
+      },
       "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1025,7 +1025,6 @@ static const struct drm_plane_funcs vop_plane_funcs = {
 	.update_plane = vop_update_plane,
 	.disable_plane = vop_disable_plane,
 	.destroy = vop_plane_destroy,
-	.set_property = drm_atomic_plane_set_property
 };
 
 int rockchip_drm_crtc_mode_config(struct drm_crtc *crtc,
@@ -1324,7 +1323,6 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_config = drm_crtc_helper_set_config,
 	.page_flip = vop_crtc_page_flip,
 	.destroy = vop_crtc_destroy,
-	.set_property = drm_atomic_crtc_set_property
 };
 
 static bool vop_win_pending_is_complete_fb(struct vop_win *vop_win)

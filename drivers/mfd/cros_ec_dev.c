@@ -365,12 +365,38 @@ static const struct mfd_cell cros_usb_pd_charger_devs[] = {
 
 static int cros_usb_pd_charger_idx;
 
+static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
+{
+	if (ec->features[0] == -1U && ec->features[1] == -1U) {
+		/* features bitmap not read yet */
+		int ret;
+		struct cros_ec_command msg = {
+			.version = 0,
+			.command = EC_CMD_GET_FEATURES + ec->cmd_offset,
+			.outdata = NULL,
+			.outsize = 0,
+			.indata = (uint8_t *)ec->features,
+			.insize = sizeof(ec->features),
+		};
+		ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+		if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+			dev_warn(ec->dev, "cannot get EC features: %d/%d\n",
+				 ret, msg.result);
+			memset(ec->features, 0, sizeof(ec->features));
+		}
+		dev_dbg(ec->dev, "EC features %08x %08x\n",
+			ec->features[0], ec->features[1]);
+	}
+
+	return ec->features[feature / 32] & EC_FEATURE_MASK_0(feature);
+}
+
 static int cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
 {
-	/*
-	 * TODO (crbug.com/428364): Query the EC to know whether it supports
-	 * charger functionality and add the charger device only if it does.
-	 */
+	/* check whether this EC instance has the PD charge manager */
+	if (!cros_ec_check_features(ec, EC_FEATURE_USB_PD))
+		return -ENODEV;
+
 	return mfd_add_devices(ec->dev, cros_usb_pd_charger_idx++,
 			       cros_usb_pd_charger_devs,
 			       ARRAY_SIZE(cros_usb_pd_charger_devs),
@@ -394,6 +420,8 @@ static int ec_device_probe(struct platform_device *pdev)
 	ec->ec_dev = dev_get_drvdata(dev->parent);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;
+	ec->features[0] = -1U; /* Not cached yet */
+	ec->features[1] = -1U; /* Not cached yet */
 	device_initialize(&ec->class_dev);
 	cdev_init(&ec->cdev, &fops);
 
@@ -418,6 +446,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	ec->class_dev.class = &cros_class;
 	ec->class_dev.parent = dev;
 	ec->class_dev.release = __remove;
+	dev_dbg(dev, "%s: name=%s\n", __func__, ec_platform->ec_name);
 	retval = dev_set_name(&ec->class_dev, "%s", ec_platform->ec_name);
 	if (retval) {
 		dev_err(dev, "dev_set_name failed => %d\n", retval);

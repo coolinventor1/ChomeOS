@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0d54fde2_22141078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-28T22:36:44Z",
+      "side": 1,
+      "message": "Due not Dut",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_8a2a3176",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8
@@ -30,6 +53,24 @@
       "writtenOn": "2015-05-28T19:33:49Z",
       "side": 1,
       "message": "can we do this in mode_fixup? mode_valid is, in theory, not supposed to modify the modes. I know that exynos does it, but IIRC that\u0027s to work around other issues...",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_024aac87",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-28T22:36:44Z",
+      "side": 1,
+      "message": "Yeah, mode_fixup for the connector would be the best place to modify modes. mode_valid could be called with an argumen that points to memory that should not be modified. mode_fixup has two pointers to original and modified mode.",
+      "parentUuid": "0d54fde2_8b95deba",
       "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

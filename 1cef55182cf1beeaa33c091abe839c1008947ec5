@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8dfd4deb_30671052",
+        "filename": "drivers/media/platform/mediatek/vcodec/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-05-28T08:32:53Z",
+      "side": 1,
+      "message": "From the documentation below, this should be obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC). Right? Building as module should also work.\n\nSee 3.6 Descending down in directories.\nhttps://www.kernel.org/doc/Documentation/kbuild/makefiles.txt",
+      "revId": "1cef55182cf1beeaa33c091abe839c1008947ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfd4deb_45430022",
         "filename": "drivers/media/platform/mediatek/vcodec/Makefile",
         "patchSetId": 1

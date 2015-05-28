@@ -2262,16 +2262,21 @@ force_ro_fail:
 
 static const struct mmc_fixup blk_fixups[] =
 {
+	/*
+	 * These SanDisk parts occasionally get into a state where setting
+	 * power off notification causes the drive to stop responding to
+	 * commands.
+	 */
 	MMC_FIXUP("SEM02G", CID_MANFID_SANDISK, 0x100, add_quirk,
-		  MMC_QUIRK_INAND_CMD38),
+		  MMC_QUIRK_INAND_CMD38 | MMC_QUIRK_BROKEN_PON),
 	MMC_FIXUP("SEM04G", CID_MANFID_SANDISK, 0x100, add_quirk,
-		  MMC_QUIRK_INAND_CMD38),
+		  MMC_QUIRK_INAND_CMD38 | MMC_QUIRK_BROKEN_PON),
 	MMC_FIXUP("SEM08G", CID_MANFID_SANDISK, 0x100, add_quirk,
-		  MMC_QUIRK_INAND_CMD38),
+		  MMC_QUIRK_INAND_CMD38 | MMC_QUIRK_BROKEN_PON),
 	MMC_FIXUP("SEM16G", CID_MANFID_SANDISK, 0x100, add_quirk,
-		  MMC_QUIRK_INAND_CMD38),
+		  MMC_QUIRK_INAND_CMD38 | MMC_QUIRK_BROKEN_PON),
 	MMC_FIXUP("SEM32G", CID_MANFID_SANDISK, 0x100, add_quirk,
-		  MMC_QUIRK_INAND_CMD38),
+		  MMC_QUIRK_INAND_CMD38 | MMC_QUIRK_BROKEN_PON),
 
 	/*
 	 * Some MMC cards experience performance degradation with CMD23

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed56c9ec_f8e480d8",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-28T00:13:06Z",
+      "side": 1,
+      "message": "Nit : kerneldoc for event_raw_data, event_type, and event_size?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 16
+      },
+      "revId": "c70ac3f15db4ed2c3664b3c6b683c363df9d5360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

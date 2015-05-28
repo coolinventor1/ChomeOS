@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1bb95b_0d7bbeee",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-05-28T22:18:41Z",
+      "side": 1,
+      "message": "hum, to be removed",
+      "range": {
+        "startLine": 449,
+        "startChar": 1,
+        "endLine": 449,
+        "endChar": 63
+      },
+      "revId": "a9b083819bcb9a7967d5fa45c6f5a855861cbef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

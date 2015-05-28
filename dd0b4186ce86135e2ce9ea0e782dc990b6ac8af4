@@ -25,6 +25,69 @@
     },
     {
       "key": {
+        "uuid": "b9f6d849_e0599c0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-28T23:51:55Z",
+      "side": 1,
+      "message": "NPLL, not MPLL",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_250a5aa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-28T23:51:55Z",
+      "side": 1,
+      "message": "Are we planning to deal with these (by adding multiples) eventually?\n\nNOTE: Please don\u0027t delay this patch by trying to add them now.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_450f5eb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-28T23:51:55Z",
+      "side": 1,
+      "message": "Still missing Signed-off-by",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_8a2a3176",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8

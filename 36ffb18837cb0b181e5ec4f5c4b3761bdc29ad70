@@ -2362,6 +2362,24 @@
     },
     {
       "key": {
+        "uuid": "4d3355d7_2dfb39bb",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-05-28T13:21:28Z",
+      "side": 1,
+      "message": "we will refine to clean int_cond and int_type at end of wait_event_interruptible_timeout",
+      "parentUuid": "0d3ebd49_c04dde4d",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfc6dc6_04a9d688",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
         "patchSetId": 1
@@ -2390,6 +2408,24 @@
       "writtenOn": "2015-05-19T09:28:48Z",
       "side": 1,
       "message": "Need |irqlock| to protect |int_cond| and |int_type|. This check can be moved to a function.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_c5f43a07",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-05-28T13:21:28Z",
+      "side": 1,
+      "message": "I check and think its ok for now.\nThere are two threads and irq handler will modify |int_cond| and |int_type|.\nEven I add irqlock for these values, they could still be modified by  other thread after release irqlock.\nex: \nwork_thread wait for decode irq done.\nIrq handler modify these value\nv4l2 call stop streaming modify these value.\nThen work_thread timeout because int_type is mismatch.\n\nBut it is ok, because after timeout, we will check register status and ctx status. The side effect is wait more time (interrupt timeout).",
+      "parentUuid": "ed8ec97f_af43d971",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "75cc3ce945d23a8cebddfa68030432ca1fcea462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_4d3f7ed8",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-28T22:55:12Z",
+      "side": 1,
+      "message": "I think it\u0027s because we simply end up assigning the reset function pointer from struct tegra_drm_client_ops into the struct host1x_job\u0027s reset, so they have to be the same type.  I guess host1x already has a reset mechanism that we are trying to leverage here in tegradrm.\n\nArto?  Any comments?  Thierry, Arto, can we stick to what\u0027s in this patch for now, or do you insist on a refactor here?",
+      "parentUuid": "ed67a99d_4adc93e5",
+      "revId": "75cc3ce945d23a8cebddfa68030432ca1fcea462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

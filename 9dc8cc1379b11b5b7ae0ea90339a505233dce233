@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f6d849_520f026a",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T04:36:50Z",
+      "side": 1,
+      "message": "You removed 75MHz between 8 and 9.  Was that on purpose?  I know marcheu@ wanted it, but if it\u0027s not usable definitely leave it out...\n\nIn his email he claimed he tested it...",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_cf50be32",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T04:36:50Z",
+      "side": 1,
+      "message": "This one is not in the commit message.\n\n...also, didn\u0027t marcheu@ request 172.8?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

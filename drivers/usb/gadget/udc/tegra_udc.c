@@ -2589,6 +2589,7 @@ static void tegra_udc_non_std_charger_detect_work(struct work_struct *work)
 }
 
 /* Restart device controller in the OTG mode on VBUS detection */
+#if 0
 static void tegra_udc_restart(struct tegra_udc *udc)
 {
 	DBG("%s(%d) BEGIN\n", __func__, __LINE__);
@@ -2607,7 +2608,7 @@ static void tegra_udc_restart(struct tegra_udc *udc)
 
 	DBG("%s(%d) END\n", __func__, __LINE__);
 }
-
+#endif
 /* USB device controller interrupt handler */
 static irqreturn_t tegra_udc_irq(int irq, void *_udc)
 {
@@ -3482,6 +3483,7 @@ static void tegra_udc_complete(struct device *dev)
 	udc->vbus_in_lp0 = false;
 }
 
+#if 0
 static int tegra_udc_suspend(struct device *dev)
 {
 	struct tegra_udc *udc = dev_get_drvdata(dev);
@@ -3615,12 +3617,12 @@ static int tegra_udc_resume(struct device *dev)
 	DBG("%s(%d) END\n", __func__, __LINE__);
 	return 0;
 }
-
+#endif
 static const struct dev_pm_ops tegra_udc_pm_ops = {
 	.prepare = tegra_udc_prepare,
 	.complete = tegra_udc_complete,
-	.suspend = tegra_udc_suspend,
-	.resume = tegra_udc_resume,
+//	.suspend = tegra_udc_suspend,
+//	.resume = tegra_udc_resume,
 };
 #endif /* CONFIG_PM */
 

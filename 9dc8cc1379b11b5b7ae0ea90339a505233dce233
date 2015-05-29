@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_4cc233a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T07:07:46Z",
+      "side": 1,
+      "message": "Those words mean that I have expand the Rockchip PLL clock rate table, so NPLL would able to divider the follow pixel_clock. Doug have start up an e-mail to discuss what kind of RK3066_PLL_RATE we should add in clk-rk3288.c to support the new pixel_clock, and actually this patch are depend on it (sorry for forget loop you in :-( \nhttps://chromium-review.googlesource.com/#/c/265810/\n\n  And I guess you are confused by the new HDMI PHY MPLL config parameters, am I right?\n  Our IC guys have ask for an new copy of the latest mpll configuration table, but I still can not find those tmds (28.32, 30.24, 57.28, 172.8). My colleague have send them an e-mail, see whether they could debug an new param for us.\n  Before vendor reply us, IC guys suggest we can take an another way to fix it. For example, if we want 28.32 then we can choose the MPLL params of 27MHz with 8 color_depth (which tmds : pixel_clock \u003d 1 : 1 ). This is how those new MPLL params come from.",
+      "parentUuid": "ad213187_0b6ae118",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f6d849_520f026a",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ad213187_4e0ea737",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T07:07:46Z",
+      "side": 1,
+      "message": "My bad, I mistake that we don\u0027t need it, recovery it next patch set.",
+      "parentUuid": "b9f6d849_520f026a",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_cf50be32",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2015-05-29T04:36:50Z",
       "side": 1,
       "message": "This one is not in the commit message.\n\n...also, didn\u0027t marcheu@ request 172.8?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_6e0b6326",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T07:07:46Z",
+      "side": 1,
+      "message": "Misleading by my previous patch commit message, it should be 172.8MHz",
+      "parentUuid": "ed56c9ec_cf50be32",
       "range": {
         "startLine": 181,
         "startChar": 2,

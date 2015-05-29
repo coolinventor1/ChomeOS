@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad213187_0b6ae118",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-29T04:37:03Z",
+      "side": 1,
+      "message": "What does this mean?\n\nWho is we?\nWhere did you add them?\nWhen?\nHow did you test these rates?\n\nI would be happier to hear that you asked your HDMI IP provider (Synopsys/DesignWare) and they approve either this new rate table, or at the very least, the algorithm used to generate these new values.\n\nIn addition, if you generated the values, please provide the algorithm how you generated them, and how exactly you are testing that they work for the HDMI IP in RK3288.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f6d849_520f026a",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 9

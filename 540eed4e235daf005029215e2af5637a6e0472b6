@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d54fde2_ddd6baeb",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T22:49:52Z",
+      "side": 1,
+      "message": "Please double-check my work here, but I checked the table and I think these are all 0x38.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 40
+      },
+      "revId": "540eed4e235daf005029215e2af5637a6e0472b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

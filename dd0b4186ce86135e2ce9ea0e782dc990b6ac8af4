@@ -375,6 +375,30 @@
       "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd26659c_0c2d9b8f",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:59:17Z",
+      "side": 1,
+      "message": "Doug, sorry for miss your comment, this is my mistaken, 148.2MHz should be 146.20MHz",
+      "parentUuid": "4d3355d7_305710e4",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_0c703bd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d54fde2_22141078",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d3355d7_308e3000",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Thanks, but I means MPLL is an config param of HDMI PHY, NPLL can support this clock rate, but HDMI MPLL are missing this clock rate params ().",
+      "parentUuid": "b9f6d849_e0599c0c",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_250a5aa7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2015-05-28T23:51:55Z",
       "side": 1,
       "message": "Are we planning to deal with these (by adding multiples) eventually?\n\nNOTE: Please don\u0027t delay this patch by trying to add them now.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_4be699b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "No, although NPLL can generate, and they all got good jitter performance, but I can not find the config param(prep/tmdsmhl/opmode/fbdiv/ref/n/prop/int/gmp) of HDMI PHY MPLL in DW_HDMI databook param config excel.\n\nexcel in databook like this:\nPixclk repeter color_dep  baba(config param above) TMDS_clock\n\nIn a word, although we can generate the above pixel_clock from NPLL, but we can not pass it to TMDS while missing the corresponding HDMI MPLL config params. But I will trying to find how this MPLL param come from, maybe I can build my own param.",
+      "parentUuid": "0d54fde2_250a5aa7",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_8c442b7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d54fde2_450f5eb5",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_8a2a3176",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "4d3355d7_506484ca",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed56c9ec_8a2a3176",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_0571d65d",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8
@@ -116,6 +224,30 @@
       "writtenOn": "2015-05-28T23:46:46Z",
       "side": 1,
       "message": "Do what Stephane and Dominik say below: use mode_fixup.\n\nIf that doesn\u0027t work for some reason, could we just do the hack in \"rockchip/rockchip_drm_vop.c\"?  You could have fixup function before clk_set_rate().\n\nNote that for upstream I think we can avoid the fixup because they have clk_set_rate_range() and we could have used that to allow the common clock framework to go either up or down.  I don\u0027t think backporting that to our tree is a good idea at this point, though.",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_eb28253b",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "hmm... for chrome tree I think mode_fixup would be okay, and I would upload patchset soon. But for upstream, do you mean we can adjust the rockchip pll round_rate, or clk framework ?",
+      "parentUuid": "0d54fde2_0571d65d",
       "range": {
         "startLine": 244,
         "startChar": 3,
@@ -174,6 +306,66 @@
       "writtenOn": "2015-05-28T23:46:46Z",
       "side": 1,
       "message": "This one confuses me.  From email, I see that we want 146.25 but we\u0027re going to get 146.18\n\nTwo reasons I\u0027m confused:\n* I think the common clock framework is OK with rounding down, so if you request 146.25 it ought to round down for you to get 146.18.\n* You\u0027re requesting 148.20 instead of 146.18.  Why?",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_abf54d53",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "0d54fde2_024aac87",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_8bf09164",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "0d54fde2_8b95deba",
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d3355d7_305710e4",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "I think I have try to explain the reason in my latest email \"NPLLs for hdmi\", and look forward to your idea on this point.",
+      "parentUuid": "0d54fde2_0599d650",
       "range": {
         "startLine": 246,
         "startChar": 3,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed56c9ec_8523f226",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-05-29T19:55:22Z",
+      "side": 1,
+      "message": "Use this function to call cros_ec_usb_pd_charger_register, so that we can remove the -ENODEV exception line 461.",
+      "revId": "789a5b89f365f76fbcbd0aea9f0cb3579101f483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

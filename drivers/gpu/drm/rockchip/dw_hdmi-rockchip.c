@@ -264,6 +264,21 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 				    const struct drm_display_mode *mode,
 				    struct drm_display_mode *adj_mode)
 {
+	/*
+         * Hareware: Cause we can not find an NPLL rate which have
+         * generate accurate 136.75MHz and good jitter performance
+         * both, so after disscuss with doug and stephane, we plan
+         * to range dclk_vop0 to 136.80MHz, so dclk_vop0 could good
+         * jitter performance(118.790ps). In order the make clk
+         * driver could chose the 1368MHz when we set dclk_vop0 to
+         * 136.75MHz, we have to force dclk_vop0 to 136.80MHz
+         * (same reason for 146.25MHz).
+         */
+        if (mode->clock == 136750)
+                adj_mode->clock = 136800;
+        if (mode->clock == 146250)
+                adj_mode->clock = 146200;
+
 	return true;
 }
 

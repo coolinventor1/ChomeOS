@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f6d849_a38cbe08",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-05-29T00:16:41Z",
+      "side": 1,
+      "message": "bus_width is not used ?",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 812,
+        "endChar": 18
+      },
+      "revId": "8517f4d6e5b06386c896903010d90714d99b983d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

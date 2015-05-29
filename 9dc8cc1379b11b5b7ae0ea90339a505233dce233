@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_af371911",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-29T07:17:54Z",
+      "side": 1,
+      "message": "Thanks!\n\nThis is the kind of detail we like to see in the commit message.  Otherwise nobody knows where these random numbers come from :-).\n\nSo, split this patch into two.\n\nIn the first patch, add the values that are in the new configuration table that you received from your vendor.  Say so in the commit message.\n\nIn the second patch, add values that you are generating, and say how you generated them, why you generated them, and why you think that the way you generated them makes sense.\n\nBasically, the same story you just told us here :-)",
+      "parentUuid": "cd26659c_4cc233a5",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "9dc8cc1379b11b5b7ae0ea90339a505233dce233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f6d849_520f026a",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 9

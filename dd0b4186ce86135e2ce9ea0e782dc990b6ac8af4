@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0d54fde2_36a60e37",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T04:12:05Z",
+      "side": 1,
+      "message": "For upstream purposes, I was suggesting perhaps we could change rockchip/rockchip_drm_vop.c\n\nInstead of doing:\n\n  clk_set_rate(vop-\u003edclk, adjusted_mode-\u003eclock * 1000);\n\nWe could change it to:\n\n  /* Give a .2% tolerance up and down */\n  tolerance \u003d adjusted_mode-\u003eclock * 2\n  clk_set_rate_range(vop-\u003edclk,\n                     adjusted_mode-\u003eclock * 1000 - tolerance,\n                     adjusted_mode-\u003eclock * 1000 + tolerance);\n\nIn order for that to work, you\u0027d need to remove high-jitter PLL settings (like 585MHz) that happen to match.",
+      "parentUuid": "ad213187_eb28253b",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "dd0b4186ce86135e2ce9ea0e782dc990b6ac8af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_8b95deba",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 8

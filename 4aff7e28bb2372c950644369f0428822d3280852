@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d3355d7_aa9b8f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T01:15:14Z",
+      "side": 1,
+      "message": "No, MPLL is an config params of HDMI phy, cause we can not find an suitable mpll config, so I can not support the follow tmds",
+      "parentUuid": "0d5f9dfa_9180a796",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "4aff7e28bb2372c950644369f0428822d3280852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d9499c1_6967cc50",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd26659c_cfdb759f",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-05-31T04:45:32Z",
+      "side": 1,
+      "message": "LGTM but we\u0027ll also need w25q128fw for newer boards.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 60
+      },
+      "revId": "92c59badf3580d640a0b8461903961bca4329e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

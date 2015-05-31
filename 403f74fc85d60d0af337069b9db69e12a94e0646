@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_4fd06579",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-31T07:32:48Z",
+      "side": 1,
+      "message": "Yes, I found it in the latest datebook from vendor",
+      "parentUuid": "0d54fde2_8c808a96",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 4
+      },
+      "revId": "403f74fc85d60d0af337069b9db69e12a94e0646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b91fb853_81b09d4f",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 10

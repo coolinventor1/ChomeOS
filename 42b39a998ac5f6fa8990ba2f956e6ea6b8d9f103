@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9fb8c32_6809ec33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-01T13:24:16Z",
+      "side": 1,
+      "message": "I guesss this is \"WIP: \" (not yet sent upstream, but will be?)",
+      "revId": "42b39a998ac5f6fa8990ba2f956e6ea6b8d9f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

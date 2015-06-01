@@ -40,6 +40,8 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5650_irq>;
 		status = "okay";
+		realtek,dmic-en = "true";
+		realtek,jd-mode = <2>;
 	};
 
 	rt5676: audio-codec@2c {

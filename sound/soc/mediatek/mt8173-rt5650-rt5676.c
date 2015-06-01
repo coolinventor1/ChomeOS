@@ -134,12 +134,9 @@ static int mt8173_rt5650_rt5676_init(struct snd_soc_pcm_runtime *runtime)
 		dev_err(card->dev, "Can't new Mic Jack %d\n", ret);
 		return ret;
 	}
-#if 0
+
 	return rt5645_set_jack_detect(codec, &mt8173_rt5650_rt5676_hp_jack,
 				      &mt8173_rt5650_rt5676_mic_jack, NULL);
-#else
-	return 0;
-#endif
 }
 
 static struct snd_soc_dai_link_component mt8173_rt5650_rt5676_codecs[] = {

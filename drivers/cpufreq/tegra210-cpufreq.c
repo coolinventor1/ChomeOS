@@ -253,6 +253,9 @@ static int tegra210_cpufreq_init(struct cpufreq_policy *policy)
 
 	of_node_put(np);
 
+        if (!IS_ERR(priv.emc_clk))
+                clk_prepare_enable(priv.emc_clk);
+
 	return 0;
 out_unregister:
 	dev_pm_opp_free_cpufreq_table(priv.cpu_dev, &freq_table);
@@ -264,6 +267,9 @@ out_put_node:
 
 static int tegra210_cpufreq_exit(struct cpufreq_policy *policy)
 {
+        if (!IS_ERR(priv.emc_clk))
+                clk_disable_unprepare(priv.emc_clk);
+
 	dev_pm_opp_free_cpufreq_table(priv.cpu_dev, &policy->freq_table);
 
 	return 0;

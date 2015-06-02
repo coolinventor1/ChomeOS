@@ -18,6 +18,7 @@ tegra-drm-y := \
 	nvenc.o \
 	nvdec.o \
 	nvjpg.o \
-	vic.o
+	vic.o \
+	isp.o
 
 obj-$(CONFIG_DRM_TEGRA) += tegra-drm.o

@@ -357,14 +357,6 @@ static void __remove(struct device *dev)
 	kfree(ec);
 }
 
-static const struct mfd_cell cros_usb_pd_charger_devs[] = {
-	{
-		.name = "cros-usb-pd-charger",
-	},
-};
-
-static int cros_usb_pd_charger_idx;
-
 static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 {
 	if (ec->features[0] == -1U && ec->features[1] == -1U) {
@@ -391,12 +383,103 @@ static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 	return ec->features[feature / 32] & EC_FEATURE_MASK_0(feature);
 }
 
+static const struct mfd_cell cros_usb_pd_charger_devs[] = {
+	{
+		.name = "cros-usb-pd-charger",
+		.id   = -1,
+	},
+};
+
 static int cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
 {
-	return mfd_add_devices(ec->dev, cros_usb_pd_charger_idx++,
-			       cros_usb_pd_charger_devs,
+	return mfd_add_devices(ec->dev, 0, cros_usb_pd_charger_devs,
 			       ARRAY_SIZE(cros_usb_pd_charger_devs),
 			       NULL, 0, NULL);
+}
+
+static int cros_ec_sensors_register(struct cros_ec_dev *ec)
+{
+	/*
+	 * Issue a command to get the number of sensor reported.
+	 * Build an array of sensors driver and register them all.
+	 */
+	int ret, i, sensor_num;
+	struct mfd_cell *sensor_cells;
+	int sensor_type[MOTIONSENSE_TYPE_MAX];
+
+	struct ec_params_motion_sense   params = {
+		.cmd = MOTIONSENSE_CMD_DUMP,
+		.dump.max_sensor_count = 0,
+	};
+
+	struct ec_response_motion_sense resp;
+
+	struct cros_ec_command msg = {
+		.version = 2,
+		.command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset,
+		.outdata = (uint8_t *)&params,
+		.outsize = sizeof(params),
+		.indata = (uint8_t *)&resp,
+		.insize = sizeof(resp),
+	};
+
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+		dev_warn(ec->dev, "cannot get EC sensor information: %d/%d\n",
+			 ret, msg.result);
+		return -ENODEV;
+	}
+
+	sensor_num = resp.dump.sensor_count;
+	/* Allocate one extra sensor for the lid angle if needed */
+	sensor_cells = kzalloc(sizeof(struct mfd_cell) * (sensor_num + 1),
+			       GFP_KERNEL);
+	if (sensor_cells == NULL) {
+		return -ENOMEM;
+	}
+	memset(sensor_type, 0, sizeof(sensor_type));
+	for (i = 0; i < sensor_num; i++) {
+		params.cmd = MOTIONSENSE_CMD_INFO;
+		params.info.sensor_num = i;
+		ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+		if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+			dev_warn(ec->dev, "no info for EC sensor %d : %d/%d\n",
+				 i, ret, msg.result);
+			goto end_sensor_register;
+		}
+		if (resp.info.type >= MOTIONSENSE_TYPE_MAX) {
+			dev_warn(ec->dev, "Unknonw sensor type: %d\n",
+				 resp.info.type);
+			goto end_sensor_register;
+		}
+		switch (resp.info.type) {
+		case MOTIONSENSE_TYPE_ACCEL:
+			sensor_cells[i].name = "cros-ec-accel";
+			break;
+		case MOTIONSENSE_TYPE_GYRO:
+			sensor_cells[i].name = "cros-ec-gyro";
+			break;
+		case MOTIONSENSE_TYPE_MAG:
+			sensor_cells[i].name = "cros-ec-mag";
+			break;
+		default:
+			dev_warn(ec->dev, "unknown type %d\n", resp.info.type);
+			ret = -EINVAL;
+			goto end_sensor_register;
+		}
+		sensor_cells[i].id = i;
+		sensor_type[resp.info.type]++;
+	}
+	if (sensor_type[MOTIONSENSE_TYPE_ACCEL] >= 2) {
+		sensor_num++;
+		sensor_cells[sensor_num].name = "cros-ec-angle";
+		sensor_cells[sensor_num].id = 0;
+	}
+	ret = mfd_add_devices(ec->dev, 0, sensor_cells, sensor_num,
+			      NULL, 0, NULL);
+end_sensor_register:
+	kfree(sensor_cells);
+	return ret;
 }
 
 static int ec_device_probe(struct platform_device *pdev)
@@ -458,6 +541,12 @@ static int ec_device_probe(struct platform_device *pdev)
 		retval = cros_ec_usb_pd_charger_register(ec);
 		if (retval)
 			dev_err(dev, "failed to add usb-pd-charger device\n");
+	}
+	/* check whether this EC is a sensor hub. */
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE)) {
+		retval = cros_ec_sensors_register(ec);
+		if (retval)
+			dev_err(dev, "failed to add sensor hub\n");
 	}
 
 	/* Take control of the lightbar from the EC. */

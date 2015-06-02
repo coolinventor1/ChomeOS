@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a97860_8e9e9f6a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:33:26Z",
+      "side": 1,
+      "message": "WARNING: suspect code indent for conditional statements (8, 8)\n\nWas this supposed to be for both writel, or just the first?  An indent here would help.",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "bf38891f0a001c779cd65294887bbdeb9054ecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_0d5dd94a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:33:26Z",
+      "side": 1,
+      "message": "personally I find \"#if 0 / #endif\" easier to see than /* */ ... I think it will also work better if there are multi-line comments within the block that you are commenting out.",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 922,
+        "endChar": 2
+      },
+      "revId": "bf38891f0a001c779cd65294887bbdeb9054ecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ae2c65_499bc551",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T12:20:21Z",
+      "side": 1,
+      "message": "this line is getting too long.",
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_89e1bdbd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T12:20:21Z",
+      "side": 1,
+      "message": "why is this oak-rev2 and not oak-rev1.5?",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_a87273bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T12:20:21Z",
+      "side": 1,
+      "message": "Please rebase on latest CL:270743, this part is already in mt8173-oak.dtsi",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "d9ae2c65_6941e1eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T13:22:33Z",
+      "side": 1,
+      "message": "We need to clean this up.\nWe really can\u0027t have one board called both \"1.5\" and \"2\".  \nThat is going to confuse everybody.  \n\nHaving oak rev1.5 was very confusing - we should never have done that in the first place.\n\nFor now, can we hide this in coreboot?  When coreboot sees \"board id 2\", can it look for compatible\u003d\"google,oak-rev1.5\"?",
+      "parentUuid": "d9c54c25_f45a90c7",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_a87273bf",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
         "patchSetId": 1

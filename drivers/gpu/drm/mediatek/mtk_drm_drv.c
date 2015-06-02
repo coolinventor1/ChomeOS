@@ -27,6 +27,7 @@
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_debugfs.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
@@ -192,6 +193,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
+	mtk_drm_debugfs_init(drm);
+
 	return 0;
 
 err_larb_get:
@@ -210,6 +213,7 @@ err_crtc:
 
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
+	mtk_drm_debugfs_deinit();
 	drm_kms_helper_poll_fini(drm);
 
 	drm_vblank_cleanup(drm);

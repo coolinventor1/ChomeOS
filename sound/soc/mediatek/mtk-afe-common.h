@@ -22,7 +22,40 @@
 
 #include <linux/clk.h>
 #include <linux/regmap.h>
-#include <dt-bindings/sound/mtk-afe.h>
+
+enum {
+	MTK_AFE_MEMIF_DL1,
+	MTK_AFE_MEMIF_DL2,
+	MTK_AFE_MEMIF_VUL,
+	MTK_AFE_MEMIF_DAI,
+	MTK_AFE_MEMIF_AWB,
+	MTK_AFE_MEMIF_MOD_DAI,
+	MTK_AFE_MEMIF_HDMI,
+	MTK_AFE_MEMIF_NUM,
+	MTK_AFE_IO_MOD_PCM1 = MTK_AFE_MEMIF_NUM,
+	MTK_AFE_IO_MOD_PCM2,
+	MTK_AFE_IO_PMIC,
+	MTK_AFE_IO_I2S,
+	MTK_AFE_IO_2ND_I2S,
+	MTK_AFE_IO_HW_GAIN1,
+	MTK_AFE_IO_HW_GAIN2,
+	MTK_AFE_IO_MRG_O,
+	MTK_AFE_IO_MRG_I,
+	MTK_AFE_IO_DAIBT,
+	MTK_AFE_IO_HDMI,
+};
+
+enum {
+	MTK_AFE_IRQ_1,
+	MTK_AFE_IRQ_2,
+	MTK_AFE_IRQ_3,
+	MTK_AFE_IRQ_4,
+	MTK_AFE_IRQ_5,
+	MTK_AFE_IRQ_6,
+	MTK_AFE_IRQ_7,
+	MTK_AFE_IRQ_8,
+	MTK_AFE_IRQ_NUM,
+};
 
 enum {
 	MTK_CLK_INFRASYS_AUD,
@@ -41,34 +74,6 @@ enum {
 struct mtk_afe;
 struct snd_pcm_substream;
 
-struct mtk_afe_io_data {
-	int num;
-	const char *name;
-	int (*startup)(struct mtk_afe *, struct snd_pcm_substream *);
-	void (*shutdown)(struct mtk_afe *, struct snd_pcm_substream *);
-	int (*prepare)(struct mtk_afe *, struct snd_pcm_substream *);
-	int (*start)(struct mtk_afe *, struct snd_pcm_substream *);
-	void (*pause)(struct mtk_afe *, struct snd_pcm_substream *);
-};
-
-struct mtk_afe_io {
-	const struct mtk_afe_io_data *data;
-	struct clk *m_ck;
-	struct clk *b_ck;
-	u32 mck_mul;
-	u32 *connections;
-	int num_connections;
-	int mem[2]; /* playback and capture */
-};
-
-struct mtk_afe_irq_data {
-	int reg_cnt;
-	int cnt_shift;
-	int en_shift;
-	int fs_shift;
-	int clr_shift;
-};
-
 struct mtk_afe_memif_data {
 	int id;
 	const char *name;
@@ -77,6 +82,11 @@ struct mtk_afe_memif_data {
 	int fs_shift;
 	int mono_shift;
 	int enable_shift;
+	int irq_reg_cnt;
+	int irq_cnt_shift;
+	int irq_en_shift;
+	int irq_fs_shift;
+	int irq_clr_shift;
 };
 
 struct mtk_afe_memif {
@@ -94,18 +104,12 @@ struct mtk_afe {
 	void __iomem *base_addr;
 	void __iomem *sram_address;
 
-	/* FIXME: to remove */
-	void __iomem *apmixedsys_base_addr; /* FIXME APLL tuner move to CCF */
-	int apll_enable;
-	void __iomem *topckgen_base_addr; /* FIXME SPDIF clk move to CCF */
-
 	u32 sram_phy_address;
 	u32 sram_size;
 	struct device *dev;
 	struct regmap *regmap;
 
 	struct mtk_afe_memif memif[MTK_AFE_MEMIF_NUM];
-	struct mtk_afe_io ios[MTK_AFE_IO_NUM];
 
 	struct clk *clocks[MTK_CLK_NUM];
 };

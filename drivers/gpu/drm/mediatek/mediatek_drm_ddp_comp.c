@@ -110,6 +110,21 @@ enum {
 };
 
 
+void mediatek_ovl_enable_vblank(void __iomem *disp_base)
+{
+	writel(0x2, disp_base + DISP_REG_OVL_INTEN);
+}
+
+void mediatek_ovl_disable_vblank(void __iomem *disp_base)
+{
+	writel(0x0, disp_base + DISP_REG_OVL_INTEN);
+}
+
+void mediatek_ovl_clear_vblank(void __iomem *disp_base)
+{
+	writel(0x0, disp_base + DISP_REG_OVL_INTSTA);
+}
+
 static void mediatek_ovl_start(void __iomem *ovl_base)
 {
 	writel(0x01, ovl_base + DISP_REG_OVL_EN);
@@ -222,6 +237,7 @@ void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
 	bool alpha_en = 0;
 	unsigned char alpha = 0x0;
 	unsigned int src_con, new_set;
+	unsigned int roi_w = ((width + 3) >> 2) << 2;
 
 	unsigned int rgb_swap, bpp;
 	unsigned int fmt = ovl_fmt_convert(format);
@@ -260,6 +276,7 @@ void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
 	else
 		new_set = src_con & ~(0x1);
 
+	mediatek_ovl_roi(ovl_base, roi_w, height, 0x00000000);
 	writel(0x1, ovl_base + DISP_REG_OVL_RST);
 	writel(0x0, ovl_base + DISP_REG_OVL_RST);
 
@@ -379,11 +396,27 @@ void main_disp_path_power_on(void __iomem *ovl_base,
 	mediatek_rdma_start(rdma_base);
 
 	mediatek_ovl_roi(ovl_base, width, height, 0x00000000);
-	mediatek_ovl_layer_switch(ovl_base, 0, 1);
 	mediatek_rdma_config_direct_link(rdma_base, width, height);
 	mediatek_od_start(od_base, width, height);
 	mediatek_ufoe_start(ufoe_base);
 	mediatek_color_start(color_base);
 }
 
+void ext_disp_path_power_on(void __iomem *ovl_base,
+	void __iomem *rdma_base,
+	void __iomem *color_base)
+{
+	unsigned int width, height;
+
+	width = 1920;
+	height = 1080;
+	DRM_INFO("DBG_YT ExtDispPathSetup %d %d\n", width, height);
+
+	mediatek_ovl_start(ovl_base);
+	mediatek_rdma_start(rdma_base);
+
+	mediatek_ovl_roi(ovl_base, width, height, 0x00000000);
+	mediatek_rdma_config_direct_link(rdma_base, width, height);
+	mediatek_color_start(color_base);
+}
 

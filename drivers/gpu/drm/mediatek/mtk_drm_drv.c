@@ -24,6 +24,7 @@
 #include <drm/mediatek_drm.h>
 
 #include "mtk_drm_crtc.h"
+#include "mtk_drm_debugfs.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
@@ -118,6 +119,7 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	if (err)
 		goto err_larb_get;
 #endif
+	mtk_drm_debugfs_init(dev);
 
 	return 0;
 
@@ -137,6 +139,7 @@ err_crtc:
 
 static void mtk_drm_kms_deinit(struct drm_device *dev)
 {
+	mtk_drm_debugfs_deinit();
 	drm_kms_helper_poll_fini(dev);
 
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV

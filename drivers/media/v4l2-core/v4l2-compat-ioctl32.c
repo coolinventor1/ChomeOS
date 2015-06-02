@@ -733,9 +733,65 @@ static int put_v4l2_ext_controls32(struct v4l2_ext_controls *kp, struct v4l2_ext
 	return 0;
 }
 
+struct v4l2_event_ctrl32 {
+	__u32 changes;
+	__u32 type;
+	union {
+		__s32 value;
+		__s64 value64;
+	};
+	__u32 flags;
+	__s32 minimum;
+	__s32 maximum;
+	__s32 step;
+	__s32 default_value;
+} __attribute__ ((packed));
+
+static inline int put_v4l2_event_vsync(struct v4l2_event_vsync *kp, struct v4l2_event_vsync __user *up)
+{
+  if (copy_to_user(up, kp, sizeof(struct v4l2_event_vsync)))
+    return -EFAULT;
+  return 0;
+}
+
+/* The 64-bit v4l2_event_ctrl struct has extra padding at the end of the struct.
+   Otherwise it is identical to the 32-bit version. */
+static inline int put_v4l2_event_ctrl32(struct v4l2_event_ctrl *kp, struct v4l2_event_ctrl32 __user *up)
+{
+  if (copy_to_user(up, kp, sizeof(struct v4l2_event_ctrl32)))
+    return -EFAULT;
+  return 0;
+}
+
+static inline int put_v4l2_event_frame_sync(struct v4l2_event_frame_sync *kp, struct v4l2_event_frame_sync __user *up)
+{
+  if (copy_to_user(up, kp, sizeof(struct v4l2_event_frame_sync)))
+    return -EFAULT;
+  return 0;
+}
+
+static inline int put_v4l2_event_src_change(struct v4l2_event_src_change *kp, struct v4l2_event_src_change __user *up)
+{
+  if (copy_to_user(up, kp, sizeof(struct v4l2_event_src_change)))
+    return -EFAULT;
+  return 0;
+}
+
+static inline int put_v4l2_event_motion_det(struct v4l2_event_motion_det *kp, struct v4l2_event_motion_det __user *up)
+{
+  if (copy_to_user(up, kp, sizeof(struct v4l2_event_motion_det)))
+    return -EFAULT;
+  return 0;
+}
+
 struct v4l2_event32 {
 	__u32				type;
 	union {
+		struct v4l2_event_vsync		vsync;
+		struct v4l2_event_ctrl32	ctrl;
+		struct v4l2_event_frame_sync	frame_sync;
+		struct v4l2_event_src_change	src_change;
+		struct v4l2_event_motion_det	motion_det;
 		__u8			data[64];
 	} u;
 	__u32				pending;
@@ -747,10 +803,34 @@ struct v4l2_event32 {
 
 static int put_v4l2_event32(struct v4l2_event *kp, struct v4l2_event32 __user *up)
 {
+	long ret = 0;
 	if (!access_ok(VERIFY_WRITE, up, sizeof(struct v4l2_event32)) ||
-		put_user(kp->type, &up->type) ||
-		copy_to_user(&up->u, &kp->u, sizeof(kp->u)) ||
-		put_user(kp->pending, &up->pending) ||
+		put_user(kp->type, &up->type))
+			return -EFAULT;
+	switch (kp->type) {
+	case V4L2_EVENT_VSYNC:
+		ret = put_v4l2_event_vsync(&kp->u.vsync, &up->u.vsync);
+	break;
+	case V4L2_EVENT_CTRL:
+		ret = put_v4l2_event_ctrl32(&kp->u.ctrl, &up->u.ctrl);
+	break;
+	case V4L2_EVENT_FRAME_SYNC:
+		ret = put_v4l2_event_frame_sync(&kp->u.frame_sync, &up->u.frame_sync);
+	break;
+	case V4L2_EVENT_SOURCE_CHANGE:
+		ret = put_v4l2_event_src_change(&kp->u.src_change, &up->u.src_change);
+	break;
+	case V4L2_EVENT_MOTION_DET:
+		ret = put_v4l2_event_motion_det(&kp->u.motion_det, &up->u.motion_det);
+	break;
+	default:
+		printk(KERN_INFO "compat_ioctl32: unexpected VIDIOC_DQEVENT type %d\n",
+			kp->type);
+		return -EINVAL;
+	}
+	if (ret)
+		return ret;
+	if (put_user(kp->pending, &up->pending) ||
 		put_user(kp->sequence, &up->sequence) ||
 		compat_put_timespec(&kp->timestamp, &up->timestamp) ||
 		put_user(kp->id, &up->id) ||

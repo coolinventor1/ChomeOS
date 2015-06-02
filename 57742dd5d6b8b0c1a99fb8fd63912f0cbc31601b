@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99a8345d_6d97ad9c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T18:10:22Z",
+      "side": 1,
+      "message": "We really need to solve this before we land this patch.\nI think we only have two options:\n\n (1) officially rename this board \"oak-rev2\", and change the name in the model string and .dts file, convince everyone to start calling these \"1.5\" boards \"rev2\", and make the next version \"oak-rev3\".\n\nor,\n\n (2) make the firmware look for oak-rev1.5.dts if it sees board id 2.\n\n\nWhat do you think?  I think (1) may be harder in the short term, but a better long term solution;  it should be relatively easy to renumber future boards (e.g., start calling the future \"rev2\" \"rev3\").  And, it is still early enough to change all of this patch to be just -rev2.\n\nOtherwise, our future oak-revN.dts will always be \"board id N+1\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "57742dd5d6b8b0c1a99fb8fd63912f0cbc31601b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

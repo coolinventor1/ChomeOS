@@ -6,11 +6,14 @@ mediatek-drm-y := mtk_drm_drv.o \
                   mtk_drm_fb.o \
                   mtk_drm_gem.o \
                   mtk_drm_plane.o
+ifeq ($(CONFIG_DEBUG_FS),y)
+mediatek-drm-y += mtk_drm_debugfs.o
+endif
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 
 mediatek-drm-hdmi-objs := mtk_hdmi_display_core.o \
-                  mediatek_drm_hdmi_drv.o \
+                  mtk_drm_hdmi_drv.o \
                   mtk_hdmi_ddc_drv.o \
                   mtk_hdmi_dpi_drv.o \
                   mtk_hdmi_dpi_ctrl.o \

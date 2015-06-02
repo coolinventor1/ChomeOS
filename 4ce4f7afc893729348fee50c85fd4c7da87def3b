@@ -110,6 +110,30 @@
       "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_c90815e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T13:18:59Z",
+      "side": 1,
+      "message": "I am currently preparing a new branch update based on CL:270743 (which just landed).\n\nI will include this patch, and manually remove this pwrap node, since it is now part of mt8173-oak.dtsi.",
+      "parentUuid": "19dc44fc_13d16ec5",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

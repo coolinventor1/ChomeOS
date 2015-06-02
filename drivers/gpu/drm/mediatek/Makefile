@@ -6,6 +6,9 @@ mediatek-drm-y := mediatek_drm_drv.o \
                   mediatek_drm_fb.o \
                   mediatek_drm_gem.o \
                   mediatek_drm_plane.o
+ifeq ($(CONFIG_DEBUG_FS),y)
+mediatek-drm-y += mediatek_drm_debugfs.o
+endif
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 

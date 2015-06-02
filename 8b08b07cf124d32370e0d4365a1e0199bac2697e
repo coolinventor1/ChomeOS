@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99a8345d_0d2639f1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:30:07Z",
+      "side": 1,
+      "message": "WARNING: Avoid CamelCase: \u003cError\u003e",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "8b08b07cf124d32370e0d4365a1e0199bac2697e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_2eb0cbfb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:30:07Z",
+      "side": 1,
+      "message": "ERROR: do not initialise globals to 0 or NULL",
+      "range": {
+        "startLine": 500,
+        "startChar": 27,
+        "endLine": 500,
+        "endChar": 34
+      },
+      "revId": "8b08b07cf124d32370e0d4365a1e0199bac2697e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_2d2bf5b9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:30:07Z",
+      "side": 1,
+      "message": "do not cast to/from void *",
+      "range": {
+        "startLine": 509,
+        "startChar": 1,
+        "endLine": 509,
+        "endChar": 75
+      },
+      "revId": "8b08b07cf124d32370e0d4365a1e0199bac2697e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

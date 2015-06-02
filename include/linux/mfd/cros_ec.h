@@ -17,8 +17,10 @@
 #define __LINUX_MFD_CROS_EC_H
 
 #include <linux/cdev.h>
+#include <linux/device.h>
 #include <linux/notifier.h>
 #include <linux/power_supply.h>
+#include <linux/mfd/cros_ec_dev.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mfd/cros_ec_dev.h>
 #include <linux/mutex.h>
@@ -56,6 +58,29 @@ enum {
 	/* Max length of messages */
 	EC_MSG_BYTES		= EC_PROTO2_MAX_PARAM_SIZE +
 					EC_MSG_TX_PROTO_BYTES,
+};
+
+struct cros_ec_device;
+
+/*
+ * struct cros_ec_dev - ChromeOS EC device entry point
+ *
+ * @class_dev: Device structure used in sysfs
+ * @cdev: Character device structure in /dev
+ * @ec_dev: cros_ec_device structure to talk to the physical device
+ * @dev: pointer to the platform device
+ * @debug_info: cros_ec_debugfs structure for debugging information
+ * @cmd_offset: offset to apply for each command.
+ * @features: features supported by the EC.
+ */
+struct cros_ec_dev {
+	struct device class_dev;
+	struct cdev cdev;
+	struct cros_ec_device *ec_dev;
+	struct device *dev;
+	struct cros_ec_debugfs *debug_info;
+	u16 cmd_offset;
+	u32 features[2];
 };
 
 /**

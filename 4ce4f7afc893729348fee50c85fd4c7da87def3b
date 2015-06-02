@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "d9c54c25_f45a90c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2015-06-02T12:55:47Z",
+      "side": 1,
+      "message": "the board id read from coreboot is 2.",
+      "parentUuid": "d9ae2c65_89e1bdbd",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_a87273bf",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
         "patchSetId": 1

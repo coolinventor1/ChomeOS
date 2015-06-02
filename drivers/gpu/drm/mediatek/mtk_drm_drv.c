@@ -28,6 +28,7 @@
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_debugfs.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_fbdev.h"
@@ -440,6 +441,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	if (ret)
 		goto err_kms_helper_poll_fini;
 
+	mtk_drm_debugfs_init(drm, private);
+
 	return 0;
 
 err_kms_helper_poll_fini:
@@ -456,6 +459,7 @@ err_config_cleanup:
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
 	mtk_fbdev_fini(drm);
+	mtk_drm_debugfs_deinit();
 	drm_kms_helper_poll_fini(drm);
 	drm_vblank_cleanup(drm);
 	component_unbind_all(drm->dev, drm);

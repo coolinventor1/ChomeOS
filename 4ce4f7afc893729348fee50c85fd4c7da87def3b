@@ -86,6 +86,30 @@
       "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_13d16ec5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2015-06-02T13:14:54Z",
+      "side": 1,
+      "message": "This patch is based on CL:272864 patch set 6.\nAnd I saw this part is included in rev1 dts.\nCan you indicate which patch set should I rebase to?",
+      "parentUuid": "b9a97860_a87273bf",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "4ce4f7afc893729348fee50c85fd4c7da87def3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

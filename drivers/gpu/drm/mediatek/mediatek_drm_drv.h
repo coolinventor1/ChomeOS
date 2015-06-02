@@ -17,6 +17,7 @@
 #define MAX_CRTC	2
 #define MAX_PLANE	4
 
+extern struct platform_driver mediatek_ddp_driver;
 
 struct mtk_drm_private {
 	struct drm_fb_helper *fb_helper;

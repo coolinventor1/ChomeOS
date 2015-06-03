@@ -48,6 +48,9 @@
 #define I2C_HID_PWR_ON		0x00
 #define I2C_HID_PWR_SLEEP	0x01
 
+/* for probe deferral */
+static bool inited;
+
 /* debug option */
 static bool debug;
 module_param(debug, bool, 0444);
@@ -917,7 +920,7 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 		dev_dbg(&client->dev,
 			"basic IO failed (%d), assuming device is not present\n",
 			ret);
-		return -ENXIO;
+		return (inited) ? -ENXIO : -EPROBE_DEFER;
 	}
 
 	return 0;
@@ -935,6 +938,14 @@ static inline int i2c_hid_of_probe(struct i2c_client *client,
 	return -ENODEV;
 }
 #endif
+
+static int __init i2c_hid_late_initcall(void)
+{
+	inited = true;
+
+	return 0;
+}
+late_initcall(i2c_hid_late_initcall);
 
 static int i2c_hid_probe(struct i2c_client *client,
 			 const struct i2c_device_id *dev_id)

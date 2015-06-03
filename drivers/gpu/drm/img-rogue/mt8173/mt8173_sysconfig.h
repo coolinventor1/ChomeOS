@@ -47,33 +47,19 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if !defined(__SYSCCONFIG_H__)
 #define __SYSCCONFIG_H__
 
-
 #define RGX_HW_CORE_CLOCK_SPEED 395000000
-#define RGX_HW_SYSTEM_NAME "RGX HW"
+#define RGX_HW_SYSTEM_NAME      "RGX HW"
+#define RGX_ACTIVE_POWER_LATENCY_MS (100)
 
-#define SYS_RGX_ACTIVE_POWER_LATENCY_MS (100)
-
-
-
-static IMG_UINT32 gauiBIFTilingHeapXStrides[RGXFWIF_NUM_BIF_TILING_CONFIGS] =
-{
+static IMG_UINT32 gauiBIFTilingHeapXStrides[RGXFWIF_NUM_BIF_TILING_CONFIGS] = {
 	0, /* BIF tiling heap 1 x-stride */
 	1, /* BIF tiling heap 2 x-stride */
 	2, /* BIF tiling heap 3 x-stride */
 	3  /* BIF tiling heap 4 x-stride */
 };
 
-
-#define SYS_MTK_RGX_REGS_SYS_PHYS_BASE  0x13000000 //? DeviceConfig
-
-#define SYS_MTK_RGX_REGS_SIZE           0xFFFF //?
-
-#define SYS_MTK_RGX_IRQ				 220 //?
-
-
-
 /*****************************************************************************
  * system specific data structures
  *****************************************************************************/
- 
+
 #endif	/* __SYSCCONFIG_H__ */

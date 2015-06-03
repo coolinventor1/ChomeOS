@@ -45,54 +45,46 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "syscommon.h"
 #include "mt8173_sysconfig.h"
 #include "physheap.h"
-#if defined(SUPPORT_ION)
-#include "ion_support.h"
-#endif
 #include "mt8173_mfgsys.h"
-#if defined (LINUX)
+#if defined(LINUX)
 #include <linux/interrupt.h>
 #endif
 
-#if 1 //using device tree
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 
 #include <linux/platform_device.h>
-extern struct platform_device *mtkBackupPVRLDMDev;
-#endif
 
-#define RGX_CR_ISP_GRIDOFFSET                             (0x0FA0U)
+#define RGX_CR_ISP_GRIDOFFSET (0x0FA0U)
 
 
-static RGX_TIMING_INFORMATION	gsRGXTimingInfo;
-static RGX_DATA					gsRGXData;
-static PVRSRV_DEVICE_CONFIG 	gsDevices[1];
-static PVRSRV_SYSTEM_CONFIG 	gsSysConfig;
+static RGX_TIMING_INFORMATION gsRGXTimingInfo;
+static RGX_DATA	gsRGXData;
+static PVRSRV_DEVICE_CONFIG gsDevices[1];
+static PVRSRV_SYSTEM_CONFIG gsSysConfig;
 
-static PHYS_HEAP_FUNCTIONS	gsPhysHeapFuncs;
-static PHYS_HEAP_CONFIG		gsPhysHeapConfig;
+static PHYS_HEAP_FUNCTIONS gsPhysHeapFuncs;
+static PHYS_HEAP_CONFIG	   gsPhysHeapConfig;
 
 /*
 	CPU to Device physcial address translation
 */
 static
 void UMAPhysHeapCpuPAddrToDevPAddr(IMG_HANDLE hPrivData,
-								   IMG_UINT32 ui32NumOfAddr,
-								   IMG_DEV_PHYADDR *psDevPAddr,
-								   IMG_CPU_PHYADDR *psCpuPAddr)
+				   IMG_UINT32 ui32NumOfAddr,
+				   IMG_DEV_PHYADDR *psDevPAddr,
+				   IMG_CPU_PHYADDR *psCpuPAddr)
 {
 	PVR_UNREFERENCED_PARAMETER(hPrivData);
-	
+
 	/* Optimise common case */
 	psDevPAddr[0].uiAddr = psCpuPAddr[0].uiAddr;
-	if (ui32NumOfAddr > 1)
-	{
+	if (ui32NumOfAddr > 1) {
 		IMG_UINT32 ui32Idx;
+
 		for (ui32Idx = 1; ui32Idx < ui32NumOfAddr; ++ui32Idx)
-		{
 			psDevPAddr[ui32Idx].uiAddr = psCpuPAddr[ui32Idx].uiAddr;
-		}
 	}
 }
 
@@ -101,21 +93,19 @@ void UMAPhysHeapCpuPAddrToDevPAddr(IMG_HANDLE hPrivData,
 */
 static
 void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
-								   IMG_UINT32 ui32NumOfAddr,
-								   IMG_CPU_PHYADDR *psCpuPAddr,
-								   IMG_DEV_PHYADDR *psDevPAddr)
+				   IMG_UINT32 ui32NumOfAddr,
+				   IMG_CPU_PHYADDR *psCpuPAddr,
+				   IMG_DEV_PHYADDR *psDevPAddr)
 {
 	PVR_UNREFERENCED_PARAMETER(hPrivData);
 
 	/* Optimise common case */
 	psCpuPAddr[0].uiAddr = psDevPAddr[0].uiAddr;
-	if (ui32NumOfAddr > 1)
-	{
+	if (ui32NumOfAddr > 1) {
 		IMG_UINT32 ui32Idx;
+
 		for (ui32Idx = 1; ui32Idx < ui32NumOfAddr; ++ui32Idx)
-		{
 			psCpuPAddr[ui32Idx].uiAddr = psDevPAddr[ui32Idx].uiAddr;
-		}
 	}
 }
 
@@ -125,12 +115,81 @@ int MTKSysGetIRQ(void)
 	return g32SysIrq;
 }
 
-/*
-	SysCreateConfigData
-*/
-PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
+#if defined(PVR_DVFS)
+void SetFrequency(IMG_UINT32 ui64Freq)
 {
-	PVR_UNREFERENCED_PARAMETER(hDevice);
+	if (gsDevices[0].hSysData)
+		MTKSysSetFreq((struct mtk_mfg_base *)gsDevices[0].hSysData,
+			      ui64Freq);
+}
+
+void SetVoltage(IMG_UINT32 ui64Volt)
+{
+	if (gsDevices[0].hSysData)
+		MTKSysSetVolt((struct mtk_mfg_base *)gsDevices[0].hSysData,
+			      ui64Volt);
+}
+
+
+void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
+{
+	struct platform_device *pDevice = (struct platform_device *)hDevice;
+	struct mtk_mfg_base *mfg_base;
+	IMG_OPP *opp_table;
+	IMG_DVFS_DEVICE_CFG *img_dvfs_cfg;
+	int i;
+
+	mfg_base = (struct mtk_mfg_base *)pDevice->dev.platform_data;
+
+	if (!mfg_base || !mfg_base->fv_table)
+		return;
+
+	opp_table = devm_kcalloc(&pDevice->dev,
+				 mfg_base->fv_table_length,
+				 sizeof(*opp_table),
+				 GFP_KERNEL);
+
+	if (!opp_table)
+		return;
+
+	img_dvfs_cfg = &hDVFS->sDVFSDeviceCfg;
+
+	for (i = 0; i < mfg_base->fv_table_length; ++i) {
+		opp_table[i].ui32Freq = mfg_base->fv_table[i].freq;
+		opp_table[i].ui32Volt = mfg_base->fv_table[i].volt;
+	}
+
+	img_dvfs_cfg->bIdleReq = IMG_FALSE;
+	img_dvfs_cfg->pasOPPTable = (IMG_OPP_TABLE)opp_table;
+	img_dvfs_cfg->ui32OPPTableSize = mfg_base->fv_table_length;
+	img_dvfs_cfg->ui32FreqMin = opp_table[0].ui32Freq;
+	img_dvfs_cfg->ui32FreqMax = opp_table[mfg_base->max_level].ui32Freq;
+	img_dvfs_cfg->pfnSetFrequency = SetFrequency;
+	img_dvfs_cfg->pfnSetVoltage = SetVoltage;
+	img_dvfs_cfg->ui32PollMs = 100;
+
+	hDVFS->sDVFSGovernorCfg.ui32UpThreshold = 90;
+	hDVFS->sDVFSGovernorCfg.ui32DownDifferential = 10;
+	gsDevices[0].hSysData = mfg_base;
+}
+
+#else
+#define SetupDVFSInfo(x, y)
+#endif
+/*
+ *	SysCreateConfigData
+ */
+PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig,
+				 void *hDevice)
+{
+	struct platform_device *pDevice = (struct platform_device *)hDevice;
+	struct resource *irq_res;
+	struct resource *reg_res;
+
+	if (!pDevice) {
+		PVR_DPF((PVR_DBG_ERROR, "pDevice = NULL!"));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
 
 	/*
 	 * Setup information about physaical memory heap(s) we have
@@ -143,32 +202,31 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	gsPhysHeapConfig.eType = PHYS_HEAP_TYPE_UMA;
 	gsPhysHeapConfig.psMemFuncs = &gsPhysHeapFuncs;
 	gsPhysHeapConfig.hPrivData = (IMG_HANDLE)&gsSysConfig;
-	#if 1
-	gsPhysHeapConfig.sStartAddr.uiAddr= 0;
+	gsPhysHeapConfig.sStartAddr.uiAddr = 0;
 	gsPhysHeapConfig.uiSize = 0;
-	#endif
 
 	gsSysConfig.pasPhysHeaps = &gsPhysHeapConfig;
-	gsSysConfig.ui32PhysHeapCount = sizeof(gsPhysHeapConfig) / sizeof(PHYS_HEAP_CONFIG);
-/*
-add for new DDK 1.1.2550513
-*/
+	gsSysConfig.ui32PhysHeapCount = sizeof(gsPhysHeapConfig)/
+					sizeof(PHYS_HEAP_CONFIG);
+
 	gsSysConfig.pui32BIFTilingHeapConfigs = gauiBIFTilingHeapXStrides;
-	gsSysConfig.ui32BIFTilingHeapCount = IMG_ARR_NUM_ELEMS(gauiBIFTilingHeapXStrides);
+	gsSysConfig.ui32BIFTilingHeapCount =
+				IMG_ARR_NUM_ELEMS(gauiBIFTilingHeapXStrides);
 
 	/*
 	 * Setup RGX specific timing data
 	 */
-	gsRGXTimingInfo.ui32CoreClockSpeed        = RGX_HW_CORE_CLOCK_SPEED;
-	
+	gsRGXTimingInfo.ui32CoreClockSpeed    = RGX_HW_CORE_CLOCK_SPEED;
+
 	#if MTK_PM_SUPPORT
-	gsRGXTimingInfo.bEnableActivePM           = IMG_TRUE;
-	gsRGXTimingInfo.ui32ActivePMLatencyms       = SYS_RGX_ACTIVE_POWER_LATENCY_MS;
+	gsRGXTimingInfo.bEnableActivePM       = IMG_TRUE;
+	gsRGXTimingInfo.ui32ActivePMLatencyms = RGX_ACTIVE_POWER_LATENCY_MS;
 	#else
-	gsRGXTimingInfo.bEnableActivePM           = IMG_FALSE;
+	gsRGXTimingInfo.bEnableActivePM       = IMG_FALSE;
 	#endif
-	
-	gsRGXTimingInfo.bEnableRDPowIsland        = IMG_FALSE;
+
+	/* for HWAPM enable */
+	gsRGXTimingInfo.bEnableRDPowIsland    = IMG_TRUE;
 
 	/*
 	 *Setup RGX specific data
@@ -181,60 +239,41 @@ add for new DDK 1.1.2550513
 	gsDevices[0].eDeviceType            = PVRSRV_DEVICE_TYPE_RGX;
 	gsDevices[0].pszName                = "RGX";
 
-#if 1 //using device tree
-
-	{
-		struct resource *irq_res;
-		struct resource *reg_res;
-
-		irq_res = platform_get_resource(mtkBackupPVRLDMDev, IORESOURCE_IRQ, 0);
-
-		if (irq_res)
-		{
-			gsDevices[0].ui32IRQ				= irq_res->start;
-			gsDevices[0].bIRQIsShared			= IMG_FALSE;
-			gsDevices[0].eIRQActiveLevel        = PVRSRV_DEVICE_IRQ_ACTIVE_LOW;
-			g32SysIrq = irq_res->start;
-
-			PVR_DPF((PVR_DBG_ERROR, "irq_res = 0x%x", (int)irq_res->start));
-		}
-		else
-		{
-			PVR_DPF((PVR_DBG_ERROR, "irq_res = NULL!"));
-			return PVRSRV_ERROR_INIT_FAILURE;
-		}
-
-		reg_res = platform_get_resource(mtkBackupPVRLDMDev, IORESOURCE_MEM, 0);
-
-		if (reg_res)
-		{
-			gsDevices[0].sRegsCpuPBase.uiAddr	= reg_res->start;
-			gsDevices[0].ui32RegsSize			= resource_size(reg_res);
-
-			PVR_DPF((PVR_DBG_ERROR, "reg_res = 0x%x, 0x%x", (int)reg_res->start, (int)resource_size(reg_res)));
-		}
-		else
-		{
-			PVR_DPF((PVR_DBG_ERROR, "reg_res = NULL!"));
-			return PVRSRV_ERROR_INIT_FAILURE;
-		}
+	irq_res = platform_get_resource(pDevice, IORESOURCE_IRQ, 0);
+	if (irq_res) {
+		gsDevices[0].ui32IRQ		= irq_res->start;
+		gsDevices[0].bIRQIsShared	= IMG_FALSE;
+		gsDevices[0].eIRQActiveLevel    = PVRSRV_DEVICE_IRQ_ACTIVE_LOW;
+		g32SysIrq = irq_res->start;
+	} else {
+		PVR_DPF((PVR_DBG_ERROR, "irq_res = NULL!"));
+		return PVRSRV_ERROR_INIT_FAILURE;
 	}
-#else
-	/* Device setup information */
-	gsDevices[0].sRegsCpuPBase.uiAddr   = SYS_MTK_RGX_REGS_SYS_PHYS_BASE;// SYS_MTK_RGX_REGS_SYS_PHYS_BASE
-	gsDevices[0].ui32RegsSize           = SYS_MTK_RGX_REGS_SIZE; //SYS_MTK_RGX_REGS_SIZE
-	gsDevices[0].ui32IRQ                = SYS_MTK_RGX_IRQ; // SYS_MTK_RGX_IRQ
-	gsDevices[0].bIRQIsShared           = IMG_FALSE;
-	gsDevices[0].eIRQActiveLevel        = PVRSRV_DEVICE_IRQ_ACTIVE_LOW;
-#endif
+
+	reg_res = platform_get_resource(pDevice, IORESOURCE_MEM, 0);
+	if (reg_res) {
+		gsDevices[0].sRegsCpuPBase.uiAddr = reg_res->start;
+		gsDevices[0].ui32RegsSize	  = resource_size(reg_res);
+	} else {
+		PVR_DPF((PVR_DBG_ERROR, "reg_res = NULL!"));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
 	/*  power management on  HW system */
-	#if MTK_PM_SUPPORT
-	gsDevices[0].pfnPrePowerState       =MTKSysDevPrePowerState;
-	gsDevices[0].pfnPostPowerState      =MTKSysDevPostPowerState;
-	#else
-	gsDevices[0].pfnPrePowerState       =NULL;
-	gsDevices[0].pfnPostPowerState      =NULL;
-	#endif
+	gsDevices[0].pfnPrePowerState  = MTKSysDevPrePowerState;
+	gsDevices[0].pfnPostPowerState = MTKSysDevPostPowerState;
+
+
+	SetupDVFSInfo(hDevice , (PVRSRV_DVFS *)(&gsDevices[0].sDVFS));
+
+#if defined(PVR_POWER_ACTOR)
+	gsDevices[0].sDVFS.sDVFSPACfg.i32Ta = 113;
+	gsDevices[0].sDVFS.sDVFSPACfg.i32Tb = -11375;
+	gsDevices[0].sDVFS.sDVFSPACfg.i32Tc = 800472;
+	gsDevices[0].sDVFS.sDVFSPACfg.i32Td = -7651043;
+	gsDevices[0].sDVFS.sDVFSPACfg.ui32Other = 0;
+	gsDevices[0].sDVFS.sDVFSPACfg.ui32Weight = 0;
+#endif
 
 	/*  clock frequency  */
 	gsDevices[0].pfnClockFreqGet        = NULL;
@@ -244,18 +283,6 @@ add for new DDK 1.1.2550513
 
 	gsDevices[0].hDevData               = &gsRGXData;
 
-	#if 0
-	gsDevices[0].bBPSet = IMG_FALSE;
-	gsDevices[0].eBPDM = RGXFWIF_DM_TA; //need to check
-	gsDevices[0].hSysData = NULL;
-	gsDevices[0].ui32PhysHeapID = 0;
-	gsDevices[0].uiFlags = 0; // currently unused
-	#endif
-
-	
-
-	
-
 	/*
 	 * Setup system config
 	 */
@@ -264,74 +291,27 @@ add for new DDK 1.1.2550513
 	gsSysConfig.pasDevices = &gsDevices[0];
 
 	/*  power management on  HW system */
-	#if MTK_PM_SUPPORT
 	gsSysConfig.pfnSysPrePowerState = MTKSystemPrePowerState;
 	gsSysConfig.pfnSysPostPowerState = MTKSystemPostPowerState;
-	#else
-	gsSysConfig.pfnSysPrePowerState = NULL;
-	gsSysConfig.pfnSysPostPowerState =NULL;
-	#endif
 
 	/*  cache snooping */
-	//gsSysConfig.bHasCacheSnooping = IMG_FALSE; // new DDK has new variable
-    gsSysConfig.eCacheSnoopingMode = 0;
+	gsSysConfig.eCacheSnoopingMode = 0;
 
-	#if 1 //chenzhu add 
+	/* chenzhu add */
 	gsSysConfig.uiSysFlags = 0;
-	#endif
-
-	/* Setup other system specific stuff */
-#if defined(SUPPORT_ION)
-	IonInit();
-#endif
 
 	*ppsSysConfig = &gsSysConfig;
-
-#if 0
-	PVR_TRACE(("SysCreateConfigData: start to OSMapPhysToLin "));
-	
-	void *pvRegsBaseKM = OSMapPhysToLin(gsDevices[0].sRegsCpuPBase, gsDevices[0].ui32RegsSize , 0);
-	IMG_UINT32 ui32Value;
-		
-    PVR_TRACE(("PVRCore_Init:pvRegsBaseKM = %p ",pvRegsBaseKM));
-		
-
-	ui32Value = OSReadHWReg32(pvRegsBaseKM, 0x20);
-	PVR_TRACE(("PVRCore_Init:ui32Value = 0x%X ",ui32Value));
-	ui32Value = OSReadHWReg32(pvRegsBaseKM, 0x28);
-	PVR_TRACE(("PVRCore_Init:ui32Value = 0x%X ",ui32Value));
-
-	OSWriteHWReg32(pvRegsBaseKM, RGX_CR_ISP_GRIDOFFSET, 0x55555555);
-	ui32Value = OSReadHWReg32(pvRegsBaseKM, RGX_CR_ISP_GRIDOFFSET);
-	PVR_TRACE(("PVRCore_Init:ui32Value = 0x%X ",ui32Value));
-
-	OSWriteHWReg32(pvRegsBaseKM, RGX_CR_ISP_GRIDOFFSET, 0xAAAAAAAA);
-	ui32Value = OSReadHWReg32(pvRegsBaseKM, RGX_CR_ISP_GRIDOFFSET);
-	PVR_TRACE(("PVRCore_Init:ui32Value = 0x%X ",ui32Value));
-#endif		
-
-	MTKSysSetInitialPowerState();
 
 	return PVRSRV_OK;
 }
 
-
-/*
-	SysDestroyConfigData
-*/
 void SysDestroyConfigData(PVRSRV_SYSTEM_CONFIG *psSysConfig)
 {
 	PVR_UNREFERENCED_PARAMETER(psSysConfig);
-
-#if defined(SUPPORT_ION)
-	IonDeinit();
-#endif
-
-	MTKSysRestoreInitialPowerState();
 }
 
 PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,
-						  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
+			  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
 {
 	PVR_UNREFERENCED_PARAMETER(psSysConfig);
 	PVR_UNREFERENCED_PARAMETER(pfnDumpDebugPrintf);

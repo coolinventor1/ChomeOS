@@ -17,21 +17,8 @@
 #ifndef MT8173_MFGSYS_H
 #define MT8173_MFGSYS_H
 
-/* control APM is enabled or not  */
-#define MTK_PM_SUPPORT 1
-
-/* control RD is enabled or not */
-/* RD_POWER_ISLAND only enable with E2 IC, disalbe in E1 IC @2013/9/17 */
-/* #define RD_POWER_ISLAND 1 */
-
-/*  unit ms, timeout interval for DVFS detection */
-#define MTK_DVFS_SWITCH_INTERVAL  300
-
-/*  need idle device before switching DVFS  */
-#define MTK_DVFS_IDLE_DEVICE  0
-
-/* used created thread to handle DVFS switch or not */
-#define MTK_DVFS_CREATE_THREAD  0
+#define MTK_PM_SUPPORT    1
+#define MTK_MFG_DEBUG_SYS 1
 
 #define ENABLE_MTK_MFG_DEBUG 0
 
@@ -41,24 +28,56 @@
 #define mtk_mfg_debug(fmt, args...)
 #endif
 
-extern struct regulator *g_vgpu;
-extern struct clk *g_mmpll;
+/*
+ * freq : khz, volt : uV
+ */
+struct mfgsys_fv_table {
+	u32 freq;
+	u32 volt;
+};
 
-/* extern to be used by PVRCore_Init in RGX DDK module.c  */
-extern int MTKMFGSystemInit(void);
-extern int MTKMFGSystemDeInit(void);
+struct mtk_mfg_base {
+	struct platform_device *pdev;
 
-extern void MTKSysSetInitialPowerState(void);
-extern void MTKSysRestoreInitialPowerState(void);
+	struct clk **top_clk;
+	void __iomem *reg_base;
+
+	/* for gpu device freq/volt update */
+	struct regulator *vgpu;
+	struct clk *mmpll;
+	struct mutex set_freq_lock;
+	struct mfgsys_fv_table *fv_table;
+	u32  fv_table_length;
+
+	u32 curr_freq; /* kHz */
+	u32 curr_volt; /* uV  */
+
+	/* for dvfs control*/
+	bool dvfs_enable;
+	int  max_level;
+	int  current_level;
+
+	/* gpu info */
+	u32 gpu_power_index;
+	u32 gpu_power_current;
+	unsigned long gpu_utilisation;
+};
+
+/*used in mtk_module.c  */
+int MTKMFGSystemInit(struct platform_device *pdev);
+void MTKMFGSystemDeInit(struct platform_device *pdev);
+
+void MTKSysSetFreq(struct mtk_mfg_base *base, u32 freq);
+void MTKSysSetVolt(struct mtk_mfg_base *base, u32 volt);
 
 /* below register interface in RGX sysconfig.c */
-extern PVRSRV_ERROR MTKSysDevPrePowerState(PVRSRV_DEV_POWER_STATE eNew,
-					   PVRSRV_DEV_POWER_STATE eCurrent,
-					   IMG_BOOL bForced);
-extern PVRSRV_ERROR MTKSysDevPostPowerState(PVRSRV_DEV_POWER_STATE eNew,
-					    PVRSRV_DEV_POWER_STATE eCurrent,
-					    IMG_BOOL bForced);
-extern PVRSRV_ERROR MTKSystemPrePowerState(PVRSRV_SYS_POWER_STATE eNew);
-extern PVRSRV_ERROR MTKSystemPostPowerState(PVRSRV_SYS_POWER_STATE eNew);
+PVRSRV_ERROR MTKSysDevPrePowerState(PVRSRV_DEV_POWER_STATE eNew,
+				    PVRSRV_DEV_POWER_STATE eCurrent,
+				    IMG_BOOL bForced);
+PVRSRV_ERROR MTKSysDevPostPowerState(PVRSRV_DEV_POWER_STATE eNew,
+				     PVRSRV_DEV_POWER_STATE eCurrent,
+				     IMG_BOOL bForced);
+PVRSRV_ERROR MTKSystemPrePowerState(PVRSRV_SYS_POWER_STATE eNew);
+PVRSRV_ERROR MTKSystemPostPowerState(PVRSRV_SYS_POWER_STATE eNew);
 
 #endif /* MT8173_MFGSYS_H*/

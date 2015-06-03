@@ -881,6 +881,19 @@ static inline int i2c_hid_acpi_pdata(struct i2c_client *client,
 }
 #endif
 
+#ifndef CONFIG_MODULES
+/* for probe deferral */
+static bool inited;
+
+static int __init i2c_hid_late_initcall(void)
+{
+	inited = true;
+
+	return 0;
+}
+late_initcall_sync(i2c_hid_late_initcall);
+#endif /* CONFIG_MODULES */
+
 #ifdef CONFIG_OF
 static int i2c_hid_of_probe(struct i2c_client *client,
 		struct i2c_hid_platform_data *pdata)
@@ -917,7 +930,11 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 		dev_dbg(&client->dev,
 			"basic IO failed (%d), assuming device is not present\n",
 			ret);
+#ifndef CONFIG_MODULES
+		return (inited) ? -ENXIO : -EPROBE_DEFER;
+#else
 		return -ENXIO;
+#endif /* CONFIG_MODULES */
 	}
 
 	return 0;

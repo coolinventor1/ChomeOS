@@ -22,149 +22,508 @@
 #include "mt8173_mfgsys.h"
 #include "mt8173_mfgdvfs.h"
 
+#include "rgxdevice.h"
 #include "pvrsrv_error.h"
 #include "allocmem.h"
 #include "osfunc.h"
 #include "pvrsrv.h"
 #include "power.h"
+#include "rgxhwperf.h"
 
 
-/* MT8173 GPU Frequency Table */
-static struct mt_gpufreq_table_info mt_gpufreqs[] = {
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ1, GPU_DVFS_VOLT1, 0),
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ2, GPU_DVFS_VOLT1, 1),
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ3, GPU_DVFS_VOLT2, 2),
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ4, GPU_DVFS_VOLT2, 3),
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ5, GPU_DVFS_VOLT2, 4),
-	GPUOP_FREQ_TBL(GPU_DVFS_FREQ6, GPU_DVFS_VOLT2, 5),
-};
+#define REG_GPU_POWER_CAL_EN     0x6320
+#define REG_GPU_POWER_CAL_RESULT 0x6328
+#define	REG_MFG_GPIO_REG_OFFSET  0x30
 
-static unsigned int g_cur_gpu_freq = GPU_DVFS_FREQ3;
-static unsigned int g_cur_gpu_volt = GPU_DVFS_VOLT2;
-static unsigned int g_cur_gpu_idx  = 0xFF;
+#define VAL_MFG_GPIO_INPUT_REG   BIT(0)
+#define VAL_MFG_GPIO_OUTPUT_REG  BIT(16)
+#define VAL_MFG_GPIO_OUTPUT_ACK  BIT(17)
+#define VAL_MFG_GPIO_OUTPUT_DATA BIT(24)
 
-/*
-static bool         mt_gpufreq_fixed_freq_volt_state = false;
-static unsigned int mt_gpufreq_fixed_frequency;
-static unsigned int mt_gpufreq_fixed_voltage;
-*/
+static bool power_index_start;
 
-static unsigned int g_gpufreq_volt_enable_state;
-static DEFINE_MUTEX(mt_gpufreq_lock);
-
-
-/* TODO : ADD DVFS in drivers\devfreq\mediatek for gpu vol and freq settting*/
-static void _mtk_dfs_mmpll(unsigned int freq_new)
+static void mtk_gpu_dfs_mmpll(struct clk *mmpll, unsigned int freq_new)
 {
 	unsigned int err;
-	/* mmpll setting is on mt_freghopping.c  */
-	mtk_mfg_debug("_mtk_dfs_mmpll set freq_new = %d\n", freq_new);
 
-	err = clk_set_rate(g_mmpll, freq_new * 1000);
+	/* mmpll setting is on mt_freghopping.c  */
+	mtk_mfg_debug("mtk_gpu_dfs_mmpll set freq_new = %d\n", freq_new);
+
+	err = clk_set_rate(mmpll, freq_new * 1000);
 	if (err)
-		mtk_mfg_debug("_mtk_dfs_mmpll err %d\n", err);
+		pr_err("mmpll err %d\n", err);
 
 	udelay(100);
-	mtk_mfg_debug("_mtk_dfs_mmpll freq = %ld\n", clk_get_rate(g_mmpll));
+	mtk_mfg_debug("mmpll get freq = %ld\n",  clk_get_rate(mmpll));
 }
 
-static void _mtk_gpu_clock_switch(unsigned int freq_new)
+static void mtk_gpu_clock_switch(struct clk *mmpll,
+				 unsigned int freq_old, unsigned int freq_new)
 {
-	if (freq_new == g_cur_gpu_freq)
+	if (freq_new == freq_old)
 		return;
 
-	switch (freq_new) {
-	case GPU_DVFS_FREQ1:
-	case GPU_DVFS_FREQ2:
-	case GPU_DVFS_FREQ3:
-	case GPU_DVFS_FREQ4:
-	case GPU_DVFS_FREQ5:
-	case GPU_DVFS_FREQ6:
-		_mtk_dfs_mmpll(freq_new*4);
-		break;
-
-	default:
-		mtk_mfg_debug("GPU_DVFS: new freq not valid: %d\n", freq_new);
-		break;
-	}
-
-	g_cur_gpu_freq = freq_new;
+	mtk_gpu_dfs_mmpll(mmpll, freq_new);
 
 	mtk_mfg_debug("_mtk_gpu_clock_switch, freq_new = %d\n", freq_new);
 }
 
-static void _mtk_gpu_volt_switch(unsigned int volt_old, unsigned int volt_new)
+static void mtk_gpu_volt_switch(struct regulator *vgpu,
+				unsigned int volt_old, unsigned int volt_new)
 {
 	int ret;
 
-	if (volt_new == g_cur_gpu_volt)
+	if (volt_new == volt_old)
 		return;
-	ret = regulator_set_voltage(g_vgpu, GPU_VOLT_TO_EXTBUCK_VAL(volt_new),
+	ret = regulator_set_voltage(vgpu, volt_new,
 				    GPU_VOLT_TO_EXTBUCK_MAXVAL(volt_new));
 	if (ret != 0) {
-		mtk_mfg_debug("_mtk_gpu_volt_switch: fail to set 0x%X (%d -> %d)\n",
+		mtk_mfg_debug("mtk_gpu_volt_switch: fail to set 0x%X (%d -> %d)\n",
 			      ret, volt_old, volt_new);
 		return;
 	}
 
-	udelay(GPU_DVFS_VOLT_SETTLE_TIME(volt_old, volt_new));
+	udelay(GPU_DVFS_VOLT_SETTLE_TIME(volt_old/1000, volt_new/1000));
 
-	g_cur_gpu_volt = volt_new;
-
-	mtk_mfg_debug("_mtk_gpu_volt_switch, volt_new = %d\n", volt_new);
+	mtk_mfg_debug("mtk_gpu_volt_switch, volt_new = %d\n", volt_new);
 }
 
-
-static void _mtk_gpufreq_set_initial(void)
+/***********************************************************
+* [note]
+* 1. frequency ramp up need to wait voltage settle
+* 2. frequency ramp down do not need to wait voltage settle
+************************************************************/
+static void mtk_mfg_fv_set_by_level(struct mtk_mfg_base *mfg_base, int level)
 {
-	int index = GPU_DVFS_INIT_LVL, volt , freq;
+	unsigned int curr_freq, curr_volt;
+	unsigned int target_freq, target_volt;
 
-	volt = regulator_get_voltage(g_vgpu);
-	freq = clk_get_rate(g_mmpll);
-	mtk_mfg_debug("Before _mtk_gpufreq_set_initial[freq, volt] = [%d, %d]\n",
-		      volt, freq);
+	curr_freq = clk_get_rate(mfg_base->mmpll)/1000;
+	curr_volt = regulator_get_voltage(mfg_base->vgpu);
 
-	mutex_lock(&mt_gpufreq_lock);
+	target_freq = mfg_base->fv_table[level].freq;
+	target_volt = mfg_base->fv_table[level].volt;
 
-	g_cur_gpu_freq = freq / 1000;
-	g_cur_gpu_volt = volt / 1000;
+	pr_info("Setting dvfs level %d, freq %d kHz, volt %d uV\n",
+		level, target_freq, target_volt);
 
-	_mtk_gpu_volt_switch(volt / 1000, mt_gpufreqs[index].gpufreq_volt);
-	_mtk_gpu_clock_switch(mt_gpufreqs[index].gpufreq_khz);
-	g_cur_gpu_idx = mt_gpufreqs[index].gpufreq_idx;
+	mutex_lock(&mfg_base->set_freq_lock);
 
-	mutex_unlock(&mt_gpufreq_lock);
+	if (target_freq > curr_freq) {
+		mtk_gpu_volt_switch(mfg_base->vgpu, curr_volt, target_volt);
+		mtk_gpu_clock_switch(mfg_base->mmpll, curr_freq, target_freq);
+	} else {
+		mtk_gpu_clock_switch(mfg_base->mmpll, curr_freq, target_freq);
+		mtk_gpu_volt_switch(mfg_base->vgpu, curr_volt, target_volt);
+	}
 
-	volt = regulator_get_voltage(g_vgpu);
-	freq = clk_get_rate(g_mmpll);
-	mtk_mfg_debug("After _mtk_gpufreq_set_initial[freq, volt]=[%d, %d]\n",
-		      volt, freq);
+	mfg_base->current_level = level;
 
-	pr_info("[MFG] Set GPU Initial Freq. : freq = %d, volt = %d\n",
-		g_cur_gpu_freq, g_cur_gpu_volt);
+	mutex_unlock(&mfg_base->set_freq_lock);
+
+	if (1) {
+		curr_freq = clk_get_rate(mfg_base->mmpll)/1000;
+		curr_volt = regulator_get_voltage(mfg_base->vgpu);
+
+		pr_info("[MFG] mtk_gpufreq_set : freq = %d, volt = %d\n",
+			curr_freq, curr_volt);
+	}
+}
+
+static void mtk_mfg_fv_set_initial(struct mtk_mfg_base *mfg_base,
+				   unsigned int freq, unsigned int volt)
+{
+	unsigned int curr_freq, curr_volt;
+	unsigned long freq_in_hz;
+
+	freq_in_hz = clk_get_rate(mfg_base->mmpll);
+	curr_freq = freq_in_hz / 1000;
+	curr_volt = regulator_get_voltage(mfg_base->vgpu);
+
+	mutex_lock(&mfg_base->set_freq_lock);
+
+	mtk_gpu_volt_switch(mfg_base->vgpu, curr_volt, volt);
+	mtk_gpu_clock_switch(mfg_base->mmpll, curr_freq, freq);
+
+	mutex_unlock(&mfg_base->set_freq_lock);
+
+	if (1) {
+		freq_in_hz = clk_get_rate(mfg_base->mmpll);
+		curr_freq = freq_in_hz / 1000;
+		curr_volt = regulator_get_voltage(mfg_base->vgpu);
+		pr_info("[MFG] Set GPU Initial Freq. : freq = %d, volt = %d\n",
+			curr_freq, curr_volt);
+	}
+}
+
+static u32 mtk_mfg_get_rgx_device_idx(void)
+{
+	static u32 device_idx = -1;
+	PVRSRV_DATA *psPVRSRVData = PVRSRVGetPVRSRVData();
+	PVRSRV_DEVICE_NODE *node;
+	int i;
+
+	if (device_idx != -1)
+		return device_idx;
+
+	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++) {
+		node = psPVRSRVData->apsRegisteredDevNodes[i];
+		if (node && node->psDevConfig &&
+		    node->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX) {
+			device_idx = i;
+			break;
+		}
+	}
+	return device_idx;
+}
+
+static PVRSRV_DEVICE_NODE *mtk_mfg_get_rgx_device_node(void)
+{
+	int i;
+	PVRSRV_DATA *psPVRSRVData = PVRSRVGetPVRSRVData();
+	PVRSRV_DEVICE_NODE *node;
+
+	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++) {
+		node = psPVRSRVData->apsRegisteredDevNodes[i];
+		if (node && node->psDevConfig &&
+		    node->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX) {
+			return node;
+		}
+	}
+	return NULL;
 }
 
 
-IMG_INT32 MTKInitFreqInfo(struct platform_device *dev)
+static void __iomem *mtk_gpu_get_reg_base_km(void)
+{
+	static void __iomem *reg_base;
+
+	if (!reg_base) {
+		PVRSRV_DEVICE_NODE *psDevNode;
+
+		psDevNode = mtk_mfg_get_rgx_device_node();
+		if (psDevNode) {
+			PVRSRV_RGXDEV_INFO *psDevInfo = psDevNode->pvDevice;
+
+			if (psDevInfo)
+				reg_base = psDevInfo->pvRegsBaseKM;
+		}
+	}
+	return reg_base;
+}
+
+static void mtk_gpu_start_power_index(bool force)
+{
+	void __iomem *reg_base = mtk_gpu_get_reg_base_km();
+
+	if (!reg_base)
+		return;
+	if (force || (!force && power_index_start))
+		writel(0x1, reg_base + REG_GPU_POWER_CAL_EN);
+
+	power_index_start = true;
+}
+
+static void mtk_gpu_stop_power_index(void)
+{
+	void __iomem *reg_base = mtk_gpu_get_reg_base_km();
+
+	if (reg_base)
+		writel(0x0, reg_base + REG_GPU_POWER_CAL_EN);
+
+	power_index_start = false;
+}
+
+static u32 mtk_gpu_calc_power_index(struct mtk_mfg_base *mfg_base)
+{
+	PVRSRV_DEV_POWER_STATE  ePowerState;
+
+	u32 result = 0;
+	bool bTimeout = false;
+	unsigned long timeout;
+	u32 value;
+	void __iomem *mfg_gpio_addr = mfg_base->reg_base
+				      + REG_MFG_GPIO_REG_OFFSET;
+	void __iomem *gpu_reg_base = mtk_gpu_get_reg_base_km();
+
+	if (PVRSRVGetInitServerState(PVRSRV_INIT_SERVER_SUCCESSFUL))
+		mtk_gpu_start_power_index(false);
+
+	if ((!mfg_gpio_addr) || (!gpu_reg_base))
+		return 0;
+
+	if (PVRSRVPowerLock() != PVRSRV_OK)
+		return 0;
+
+	PVRSRVGetDevicePowerState(mtk_mfg_get_rgx_device_idx(), &ePowerState);
+	if (ePowerState != PVRSRV_DEV_POWER_STATE_ON) {
+		PVRSRVPowerUnlock();
+		pr_err("mtk_gpu_calc_power_index power not on\n");
+		return 0;
+	}
+
+	value = readl(mfg_gpio_addr);
+	writel(value | VAL_MFG_GPIO_INPUT_REG, mfg_gpio_addr);
+
+	timeout = jiffies + msecs_to_jiffies(5);
+	while (1) {
+		if (VAL_MFG_GPIO_OUTPUT_REG & readl(mfg_gpio_addr))
+			break;
+		if (time_after(jiffies, timeout)) {
+			bTimeout = true;
+			break;
+		}
+	}
+
+	value = readl(mfg_gpio_addr);
+	writel(value & (~VAL_MFG_GPIO_INPUT_REG), mfg_gpio_addr);
+	if (bTimeout) {
+		PVRSRVPowerUnlock();
+		return 0;
+	}
+
+	value = readl(mfg_gpio_addr) & VAL_MFG_GPIO_OUTPUT_DATA;
+	if (value)
+		result = readl(gpu_reg_base + REG_GPU_POWER_CAL_RESULT);
+
+	value = readl(mfg_gpio_addr);
+	writel(value | VAL_MFG_GPIO_OUTPUT_ACK, mfg_gpio_addr);
+
+	timeout = jiffies + msecs_to_jiffies(5);
+	while (1) {
+		if (!(VAL_MFG_GPIO_OUTPUT_REG & readl(mfg_gpio_addr)))
+			break;
+		if (time_after(jiffies, timeout)) {
+			bTimeout = true;
+			break;
+		}
+	}
+
+	value = readl(mfg_gpio_addr);
+	writel(value & (~VAL_MFG_GPIO_OUTPUT_ACK), mfg_gpio_addr);
+	if (bTimeout) {
+		PVRSRVPowerUnlock();
+		return 0;
+	}
+
+	/* restart */
+	mtk_gpu_start_power_index(true);
+	PVRSRVPowerUnlock();
+	return result;
+}
+
+void mtk_mfg_gpu_get_current_power(struct mtk_mfg_base *mfg_base)
+{
+	struct power_mapping_table {
+		u32 index;
+		u32 power;
+		u32 diff_index;
+		u32 diff_power;
+	};
+	struct power_mapping_table mapping[4] = {
+		{10000,  50,     1,   0},
+		{30000, 430, 20000, 380},
+		{50000, 750, 20000, 320},
+		{50000, 750,     1,   0},
+	};
+
+	if (1) {
+		u32 value;
+		int idx = 0;
+
+		mfg_base->gpu_power_index = mtk_gpu_calc_power_index(mfg_base);
+		for (idx = 0; idx < 3; idx++) {
+			if (mfg_base->gpu_power_index < mapping[idx].index)
+				break;
+		}
+		pr_info("gpu_power[%d] index = %d\n",
+			idx, mfg_base->gpu_power_index);
+		value = (mfg_base->gpu_power_index - mapping[idx].index);
+		value = value * mapping[idx].diff_power /
+			mapping[idx].diff_index;
+
+		mfg_base->gpu_power_current = mapping[idx].power + value;
+		pr_info("gpu_power_current %d, gpu_utilisation %ld\n",
+			mfg_base->gpu_power_current,
+			mfg_base->gpu_utilisation);
+	} else {
+		mfg_base->gpu_power_index = 0;
+		mfg_base->gpu_power_current = 0;
+	}
+}
+
+
+#if MTK_MFG_DEBUG_SYS
+
+static struct mtk_mfg_base *debug_sys_mfg_base;
+
+static ssize_t show_available_frequencies(struct device *dev,
+					  struct device_attribute *attr,
+					  char *buf)
+{
+	ssize_t ret = 0;
+	u32 i;
+
+	for (i = 0; i < debug_sys_mfg_base->fv_table_length; i++)
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "%d\n",
+				 debug_sys_mfg_base->fv_table[i].freq);
+
+	return ret;
+}
+
+static ssize_t show_gpu_current_power(struct device *dev,
+				      struct device_attribute *attr,
+				      char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n",
+			 debug_sys_mfg_base->gpu_power_current);
+}
+
+static ssize_t show_clock(struct device *dev,
+			  struct device_attribute *attr, char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%lu\n",
+			 clk_get_rate(debug_sys_mfg_base->mmpll)/1000);
+}
+
+static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	unsigned long freq;
+	int level;
+	ssize_t ret;
+
+	ret = kstrtoul(buf, 10, &freq);
+	if (ret)
+		return ret;
+
+	if (debug_sys_mfg_base->fv_table_length == 0)
+		return count;
+
+	for (level = debug_sys_mfg_base->max_level; level > 0; level--) {
+		if (debug_sys_mfg_base->fv_table[level].freq <= freq)
+			break;
+	}
+
+	mtk_mfg_fv_set_by_level(debug_sys_mfg_base, level);
+
+	return count;
+}
+
+static ssize_t show_dvfs_enable(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%u\n",
+			 debug_sys_mfg_base->dvfs_enable);
+}
+
+static ssize_t set_dvfs_enable(struct device *dev,
+			       struct device_attribute *attr, const char *buf,
+			       size_t count)
+{
+	unsigned long enable;
+	ssize_t ret;
+
+	ret = kstrtoul(buf, 0, &enable);
+	if (ret)
+		return ret;
+
+	if (enable == 0)
+		debug_sys_mfg_base->dvfs_enable = false;
+	else
+		return -EINVAL;
+
+	return count;
+}
+
+
+DEVICE_ATTR(available_frequencies, S_IRUGO, show_available_frequencies, NULL);
+DEVICE_ATTR(gpu_current_power, S_IRUGO, show_gpu_current_power, NULL);
+DEVICE_ATTR(clock, S_IRUGO | S_IWUSR, show_clock, set_clock);
+DEVICE_ATTR(dvfs_enable, S_IRUGO | S_IWUSR, show_dvfs_enable, set_dvfs_enable);
+
+
+static struct attribute *mfgsys_sysfs_entries[] = {
+	&dev_attr_available_frequencies.attr,
+	&dev_attr_gpu_current_power.attr,
+	&dev_attr_clock.attr,
+	&dev_attr_dvfs_enable.attr,
+	NULL,
+};
+
+static const struct attribute_group mgfsys_attr_group = {
+	.attrs	= mfgsys_sysfs_entries,
+};
+
+static int mtk_mfg_create_sysfs(struct mtk_mfg_base *mfg_base)
 {
 	int ret;
+	struct device *dev = &mfg_base->pdev->dev;
 
-	if (dev == NULL)
-		return PVRSRV_ERROR_INVALID_PARAMS;
+	ret = sysfs_create_group(&dev->kobj, &mgfsys_attr_group);
+	if (ret)
+		dev_err(dev, "create sysfs group error, %d\n", ret);
 
-	ret = regulator_enable(g_vgpu);
-	if (ret != 0) {
-		pr_err("GPU_DVFS: Failed to enable reg-vgpu: %d\n", ret);
-		return ret;
-	}
-	g_gpufreq_volt_enable_state = 1;
-	_mtk_gpufreq_set_initial();
-	return PVRSRV_OK;
+	/* backup mfg_base */
+	debug_sys_mfg_base = mfg_base;
+	return ret;
 }
 
-void MTKDeInitFreqInfo(struct platform_device *dev)
+void mtk_mfg_remove_sysfs(struct mtk_mfg_base *mfg_base)
 {
-	if (dev == NULL)
+	struct device *dev = &mfg_base->pdev->dev;
+
+	sysfs_remove_group(&dev->kobj, &mgfsys_attr_group);
+}
+#else
+static int mtk_mfg_create_sysfs(struct mtk_mfg_base *mfg_base)
+{
+	return 0;
+}
+
+static void mtk_mfg_remove_sysfs(struct mtk_mfg_base *mfg_base)
+{
+
+}
+#endif
+
+void mtk_mfg_gpu_calc_power_on(struct mtk_mfg_base *mfg_base)
+{
+	if (PVRSRVGetInitServerState(PVRSRV_INIT_SERVER_SUCCESSFUL))
+		mtk_gpu_start_power_index(false);
+}
+
+void mtk_mfg_gpu_calc_power_off(struct mtk_mfg_base *mfg_base)
+{
+	if (PVRSRVGetInitServerState(PVRSRV_INIT_SERVER_SUCCESSFUL))
+		mtk_gpu_stop_power_index();
+}
+
+void mtk_mfg_gpu_dvfs_init(struct mtk_mfg_base *mfg_base)
+{
+	int index = GPU_DVFS_INIT_LVL;
+	unsigned int curr_freq, curr_volt;
+
+	mutex_init(&mfg_base->set_freq_lock);
+
+	if (mfg_base->fv_table)	{
+		curr_freq = mfg_base->fv_table[index].freq;
+		curr_volt = mfg_base->fv_table[index].volt;
+		mfg_base->current_level = index;
+		mfg_base->max_level =  mfg_base->fv_table_length - 1;
+	} else {
+		curr_freq = GPU_DVFS_FREQ3;
+		curr_volt = GPU_DVFS_VOLT2 * 1000;
+		mfg_base->current_level = -1;
+	}
+
+	mtk_mfg_fv_set_initial(mfg_base, curr_freq, curr_volt);
+
+	if (mtk_mfg_create_sysfs(mfg_base))
 		return;
-	mtk_mfg_debug("MTKDeInitFreqInfo\n");
+}
+
+void mtk_mfg_gpu_dvfs_deinit(struct mtk_mfg_base *mfg_base)
+{
+	mtk_mfg_remove_sysfs(mfg_base);
 }

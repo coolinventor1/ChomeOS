@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99a8345d_84f3db6a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-03T18:41:09Z",
+      "side": 1,
+      "message": "This causes:\n\n\n[   11.891567] ------------[ cut here ]------------\n[   11.896161] WARNING: CPU: 1 PID: 800 at /mnt/host/source/src/third_party/kernel/v3.18/kernel/locking/lockdep.c:2744 lockdep_trace_alloc+0xa4/0xd8()\n[   11.909264] DEBUG_LOCKS_WARN_ON(irqs_disabled_flags(flags))\n[   11.914611] Modules linked in: cfg80211 nf_conntrack_ipv6 nf_defrag_ipv6 ip6table_filter ip6_tables asix usbnet mii joydev ppp_async ppp_generic slhc tun\n[   11.928471] CPU: 1 PID: 800 Comm: chrome Not tainted 3.18.0 #49\n[   11.934335] Hardware name: Mediatek Oak rev1 board (DT)\n[   11.939511] Call trace:\n[   11.941934] [\u003cffffffc000089198\u003e] dump_backtrace+0x0/0x10c\n[   11.947284] [\u003cffffffc0000892b4\u003e] show_stack+0x10/0x1c\n[   11.952290] [\u003cffffffc0005e8a14\u003e] dump_stack+0x74/0x94\n[   11.957297] [\u003cffffffc00009f3d8\u003e] warn_slowpath_common+0x88/0xb0\n[   11.963163] [\u003cffffffc00009f44c\u003e] warn_slowpath_fmt+0x4c/0x58\n[   11.968777] [\u003cffffffc0000dcd30\u003e] lockdep_trace_alloc+0xa0/0xd8\n[   11.974559] [\u003cffffffc000182848\u003e] __kmalloc_track_caller+0x6c/0x19c\n[   11.980685] [\u003cffffffc000160d24\u003e] krealloc+0x60/0xa8\n[   11.985520] [\u003cffffffc000397b10\u003e] reservation_object_reserve_shared+0x58/0x80\n[   11.992509] [\u003cffffffc00035f37c\u003e] mtk_drm_crtc_page_flip+0x110/0x26c\n[   11.998723] [\u003cffffffc00031dab8\u003e] drm_mode_page_flip_ioctl+0x1e4/0x2a0\n[   12.005108] [\u003cffffffc00030fe20\u003e] drm_ioctl+0x374/0x42c\n[   12.010201] [\u003cffffffc0003289a4\u003e] drm_compat_ioctl+0x14/0x44\n[   12.015725] [\u003cffffffc0001cf780\u003e] compat_SyS_ioctl+0x10c/0x1494\n[   12.021504] ---[ end trace 12f81ee9c451c8c2 ]---\n\n\ndue to:\nint reservation_object_reserve_shared(struct reservation_object *obj)\n{\n...\n        fobj \u003d krealloc(obj-\u003estaged, offsetof(typeof(*fobj), shared[max]),\n                        GFP_KERNEL);",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "e75ba5db3fbc2ed7f3aa6530e9ffc1438428c2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

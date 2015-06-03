@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d96c6c17_cb12f55f",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-03T22:19:25Z",
+      "side": 1,
+      "message": "This one could go here if needed.  Since this port doesn\u0027t have any OTG support on it, though, I\u0027d expect that the software would just be able to detect that it only supports host mode.  Is that not possible?",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b967b830_fede90f9",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-03T22:19:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t belong here--it belongs in individual board dts files.\n\nIt\u0027s already in rk3288-veyron.dtsi",
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

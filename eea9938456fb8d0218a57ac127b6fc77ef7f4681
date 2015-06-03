@@ -16,6 +16,24 @@
       "revId": "eea9938456fb8d0218a57ac127b6fc77ef7f4681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_2f14497c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128947
+      },
+      "writtenOn": "2015-06-03T01:20:30Z",
+      "side": 1,
+      "message": "It just need to add \"realtek,jd-mode \u003d \u003c3\u003e;\".\nIt still need a usb patch, and mtk will submit it ASAP;",
+      "parentUuid": "cd26659c_b5f5aa53",
+      "revId": "eea9938456fb8d0218a57ac127b6fc77ef7f4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

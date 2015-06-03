@@ -53,14 +53,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/interrupt.h>
 #endif
 
-#if 1 //using device tree
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 
 #include <linux/platform_device.h>
-extern struct platform_device *mtkBackupPVRLDMDev;
-#endif
 
 #define RGX_CR_ISP_GRIDOFFSET                             (0x0FA0U)
 
@@ -130,7 +127,7 @@ int MTKSysGetIRQ(void)
 */
 PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
 {
-	PVR_UNREFERENCED_PARAMETER(hDevice);
+	struct platform_device *pDevice = (struct platform_device *)hDevice;
 
 	/*
 	 * Setup information about physaical memory heap(s) we have
@@ -167,8 +164,9 @@ add for new DDK 1.1.2550513
 	#else
 	gsRGXTimingInfo.bEnableActivePM           = IMG_FALSE;
 	#endif
-	
-	gsRGXTimingInfo.bEnableRDPowIsland        = IMG_FALSE;
+
+
+	gsRGXTimingInfo.bEnableRDPowIsland        = IMG_TRUE;
 
 	/*
 	 *Setup RGX specific data
@@ -181,13 +179,12 @@ add for new DDK 1.1.2550513
 	gsDevices[0].eDeviceType            = PVRSRV_DEVICE_TYPE_RGX;
 	gsDevices[0].pszName                = "RGX";
 
-#if 1 //using device tree
-
+	if (pDevice)
 	{
 		struct resource *irq_res;
 		struct resource *reg_res;
 
-		irq_res = platform_get_resource(mtkBackupPVRLDMDev, IORESOURCE_IRQ, 0);
+		irq_res = platform_get_resource(pDevice, IORESOURCE_IRQ, 0);
 
 		if (irq_res)
 		{
@@ -204,7 +201,7 @@ add for new DDK 1.1.2550513
 			return PVRSRV_ERROR_INIT_FAILURE;
 		}
 
-		reg_res = platform_get_resource(mtkBackupPVRLDMDev, IORESOURCE_MEM, 0);
+		reg_res = platform_get_resource(pDevice, IORESOURCE_MEM, 0);
 
 		if (reg_res)
 		{
@@ -218,23 +215,14 @@ add for new DDK 1.1.2550513
 			PVR_DPF((PVR_DBG_ERROR, "reg_res = NULL!"));
 			return PVRSRV_ERROR_INIT_FAILURE;
 		}
+	} else {
+		PVR_DPF((PVR_DBG_ERROR, "platform == NULL!"));
+		return PVRSRV_ERROR_INIT_FAILURE;
 	}
-#else
-	/* Device setup information */
-	gsDevices[0].sRegsCpuPBase.uiAddr   = SYS_MTK_RGX_REGS_SYS_PHYS_BASE;// SYS_MTK_RGX_REGS_SYS_PHYS_BASE
-	gsDevices[0].ui32RegsSize           = SYS_MTK_RGX_REGS_SIZE; //SYS_MTK_RGX_REGS_SIZE
-	gsDevices[0].ui32IRQ                = SYS_MTK_RGX_IRQ; // SYS_MTK_RGX_IRQ
-	gsDevices[0].bIRQIsShared           = IMG_FALSE;
-	gsDevices[0].eIRQActiveLevel        = PVRSRV_DEVICE_IRQ_ACTIVE_LOW;
-#endif
+
 	/*  power management on  HW system */
-	#if MTK_PM_SUPPORT
 	gsDevices[0].pfnPrePowerState       =MTKSysDevPrePowerState;
 	gsDevices[0].pfnPostPowerState      =MTKSysDevPostPowerState;
-	#else
-	gsDevices[0].pfnPrePowerState       =NULL;
-	gsDevices[0].pfnPostPowerState      =NULL;
-	#endif
 
 	/*  clock frequency  */
 	gsDevices[0].pfnClockFreqGet        = NULL;
@@ -264,13 +252,8 @@ add for new DDK 1.1.2550513
 	gsSysConfig.pasDevices = &gsDevices[0];
 
 	/*  power management on  HW system */
-	#if MTK_PM_SUPPORT
 	gsSysConfig.pfnSysPrePowerState = MTKSystemPrePowerState;
 	gsSysConfig.pfnSysPostPowerState = MTKSystemPostPowerState;
-	#else
-	gsSysConfig.pfnSysPrePowerState = NULL;
-	gsSysConfig.pfnSysPostPowerState =NULL;
-	#endif
 
 	/*  cache snooping */
 	//gsSysConfig.bHasCacheSnooping = IMG_FALSE; // new DDK has new variable
@@ -310,7 +293,6 @@ add for new DDK 1.1.2550513
 	PVR_TRACE(("PVRCore_Init:ui32Value = 0x%X ",ui32Value));
 #endif		
 
-	MTKSysSetInitialPowerState();
 
 	return PVRSRV_OK;
 }
@@ -327,7 +309,6 @@ void SysDestroyConfigData(PVRSRV_SYSTEM_CONFIG *psSysConfig)
 	IonDeinit();
 #endif
 
-	MTKSysRestoreInitialPowerState();
 }
 
 PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,

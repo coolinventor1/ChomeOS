@@ -662,8 +662,17 @@ static void pinctrl_resume(void)
 
 	for (i = 0; i < pmx->nbanks; i++) {
 		regs = pmx->regs[i];
-		for (j = 0; j < pmx->reg_bank_size[i] / 4; j++)
+		for (j = 0; j < pmx->reg_bank_size[i] / 4; j++) {
+			/*
+			 * HACK: not restore sdmmc1_dat0_pm5
+			 */
+			if (i == 1 && j == 5) {
+				pg_data++;
+				regs++;
+				continue;
+			}
 			writel(*pg_data++, regs++);
+		}
 	}
 
 	/* Clear parking bit for EMMC IO brick pads */

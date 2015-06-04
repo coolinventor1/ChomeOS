@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f923f0e9_67fe92e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-04T00:12:03Z",
+      "side": 1,
+      "message": "This is an odd statement, since you conveniently fail to mention that this also wastes a lot more memory in return. High-bandwidth isochronous endpoints are far from the most common, and most other endpoints will never need that many TRBs. I think it would make much more sense to default to smaller rings and then manually single out the few ones that need to be larger.",
+      "revId": "d2af502b5599ccd25601bab2de3cd84cc81fc8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

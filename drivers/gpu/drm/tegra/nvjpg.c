@@ -205,12 +205,30 @@ static int nvjpg_is_addr_reg(struct device *dev, u32 class, u32 offset)
 	return 0;
 }
 
+static int nvjpg_read_module_regs(struct device *dev, u32 offset, int count,
+				  u32 *values)
+{
+	struct nvjpg *nvjpg = dev_get_drvdata(dev);
+
+	return falcon_read_module_regs(&nvjpg->falcon, offset, count, values);
+}
+
+static int nvjpg_write_module_regs(struct device *dev, u32 offset, int count,
+				   const u32 *values)
+{
+	struct nvjpg *nvjpg = dev_get_drvdata(dev);
+
+	return falcon_write_module_regs(&nvjpg->falcon, offset, count, values);
+}
+
 static const struct tegra_drm_client_ops nvjpg_ops = {
 	.open_channel = nvjpg_open_channel,
 	.close_channel = nvjpg_close_channel,
 	.is_addr_reg = nvjpg_is_addr_reg,
 	.reset = nvjpg_reset,
 	.submit = tegra_drm_submit,
+	.read_regs = nvjpg_read_module_regs,
+	.write_regs = nvjpg_write_module_regs,
 };
 
 static void *nvjpg_falcon_alloc(struct falcon *falcon, size_t size,

@@ -55,6 +55,16 @@ static inline struct isp *to_isp(struct tegra_drm_client *client)
 	return container_of(client, struct isp, client);
 }
 
+static u32 isp_readl(struct isp *isp, u32 offset)
+{
+	return readl(isp->regs + offset);
+}
+
+static void isp_writel(struct isp *isp, u32 value, u32 offset)
+{
+	writel(value, isp->regs + offset);
+}
+
 static int isp_power_off(struct device *dev)
 {
 	struct isp *isp = dev_get_drvdata(dev);
@@ -197,12 +207,72 @@ static int isp_is_addr_reg(struct device *dev, u32 class, u32 offset)
 	return 0;
 }
 
+static int validate_reg(struct device *dev, u32 offset, int count)
+{
+	int err = 0;
+	struct resource *r;
+
+	r = platform_get_resource(to_platform_device(dev), IORESOURCE_MEM, 0);
+	if (!r) {
+		dev_err(dev, "failed to get memory resource\n");
+		return -ENODEV;
+	}
+
+	if ((offset + 4 * count > resource_size(r)) ||
+	    (offset + 4 * count < offset))
+		err = -EPERM;
+
+	return err;
+}
+
+static int isp_read_module_regs(struct device *dev, u32 offset, int count,
+				u32 *values)
+{
+	struct isp *isp = dev_get_drvdata(dev);
+	int err;
+
+	/* verify offset */
+	err = validate_reg(dev, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		*(values++) = isp_readl(isp, offset);
+		offset += 4;
+	}
+	rmb();
+
+	return 0;
+}
+
+static int isp_write_module_regs(struct device *dev, u32 offset, int count,
+				 const u32 *values)
+{
+	struct isp *isp = dev_get_drvdata(dev);
+	int err;
+
+	/* verify offset */
+	err = validate_reg(dev, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		isp_writel(isp, *(values++), offset);
+		offset += 4;
+	}
+	wmb();
+
+	return 0;
+}
+
 static const struct tegra_drm_client_ops isp_ops = {
 	.open_channel = isp_open_channel,
 	.close_channel = isp_close_channel,
 	.is_addr_reg = isp_is_addr_reg,
 	.submit = tegra_drm_submit,
 	.reset = isp_reset,
+	.read_regs = isp_read_module_regs,
+	.write_regs = isp_write_module_regs,
 };
 
 static const struct isp_config ispa_t210_config = {

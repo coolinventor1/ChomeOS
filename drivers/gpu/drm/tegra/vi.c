@@ -101,9 +101,14 @@ static inline struct vi *to_vi(struct tegra_drm_client *client)
 	return container_of(client, struct vi, client);
 }
 
-static inline void vi_writel(struct vi *vi, u32 v, u32 r)
+static u32 vi_readl(struct vi *vi, u32 offset)
 {
-	writel(v, vi->regs + r);
+	return readl(vi->regs + offset);
+}
+
+static void vi_writel(struct vi *vi, u32 value, u32 offset)
+{
+	writel(value, vi->regs + offset);
 }
 
 static int vi_power_off(struct device *dev)
@@ -302,12 +307,72 @@ static int vi_is_addr_reg(struct device *dev, u32 class, u32 offset)
 	return 0;
 }
 
+static int validate_reg(struct device *dev, u32 offset, int count)
+{
+	int err = 0;
+	struct resource *r;
+
+	r = platform_get_resource(to_platform_device(dev), IORESOURCE_MEM, 0);
+	if (!r) {
+		dev_err(dev, "failed to get memory resource\n");
+		return -ENODEV;
+	}
+
+	if ((offset + 4 * count > resource_size(r)) ||
+	    (offset + 4 * count < offset))
+		err = -EPERM;
+
+	return err;
+}
+
+static int vi_read_module_regs(struct device *dev, u32 offset, int count,
+			       u32 *values)
+{
+	struct vi *vi = dev_get_drvdata(dev);
+	int err;
+
+	/* verify offset */
+	err = validate_reg(dev, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		*(values++) = vi_readl(vi, offset);
+		offset += 4;
+	}
+	rmb();
+
+	return 0;
+}
+
+static int vi_write_module_regs(struct device *dev, u32 offset, int count,
+				const u32 *values)
+{
+	struct vi *vi = dev_get_drvdata(dev);
+	int err;
+
+	/* verify offset */
+	err = validate_reg(dev, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		vi_writel(vi, *(values++), offset);
+		offset += 4;
+	}
+	wmb();
+
+	return 0;
+}
+
 static const struct tegra_drm_client_ops vi_ops = {
 	.open_channel = vi_open_channel,
 	.close_channel = vi_close_channel,
 	.is_addr_reg = vi_is_addr_reg,
 	.submit = tegra_drm_submit,
 	.reset = vi_reset,
+	.read_regs = vi_read_module_regs,
+	.write_regs = vi_write_module_regs,
 };
 
 static const struct vi_config vi_t210_config = {

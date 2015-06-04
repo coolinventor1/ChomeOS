@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d96c6c17_aa03297a",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-06-04T20:58:57Z",
+      "side": 1,
+      "message": "The comment is wrong because it assumes the packet is in Ethernet II (aka DIX) rather than 802.3 format.\nWhich begs the question of what will happen when an 802.3 packet really does come in? We will wind up with no skb-\u003epriority being set up.",
+      "range": {
+        "startLine": 1840,
+        "startChar": 1,
+        "endLine": 1841,
+        "endChar": 57
+      },
+      "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

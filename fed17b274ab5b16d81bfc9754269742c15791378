@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_13e26bc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T21:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4089d5_5360c47d",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad4211dc_a688e723",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4

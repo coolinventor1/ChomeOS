@@ -766,7 +766,7 @@
 		status = "okay";
 
 		cpu {
-			polling-delay-passive = <0>;
+			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 
 			thermal-sensors =
@@ -782,7 +782,7 @@
 		};
 
 		gpu {
-			polling-delay-passive = <0>;
+			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 
 			thermal-sensors =

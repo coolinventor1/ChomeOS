@@ -229,12 +229,30 @@ static int vic_is_addr_reg(struct device *dev, u32 class, u32 offset)
 	return 0;
 }
 
+static int vic_read_module_regs(struct device *dev, u32 offset, int count,
+				u32 *values)
+{
+	struct vic *vic = dev_get_drvdata(dev);
+
+	return falcon_read_module_regs(&vic->falcon, offset, count, values);
+}
+
+static int vic_write_module_regs(struct device *dev, u32 offset, int count,
+				 const u32 *values)
+{
+	struct vic *vic = dev_get_drvdata(dev);
+
+	return falcon_write_module_regs(&vic->falcon, offset, count, values);
+}
+
 static const struct tegra_drm_client_ops vic_ops = {
 	.open_channel = vic_open_channel,
 	.close_channel = vic_close_channel,
 	.is_addr_reg = vic_is_addr_reg,
 	.reset = vic_reset,
 	.submit = tegra_drm_submit,
+	.read_regs = vic_read_module_regs,
+	.write_regs = vic_write_module_regs,
 };
 
 static void *vic_falcon_alloc(struct falcon *falcon, size_t size,

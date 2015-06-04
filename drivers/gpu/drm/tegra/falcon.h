@@ -138,4 +138,10 @@ int falcon_power_off(struct falcon *falcon);
 /* Request the Falcon firmware to execute a VIC-specific method */
 void falcon_execute_method(struct falcon *falcon, u32 method, u32 data);
 
+/* Direct register ops that falcon-based clients can use */
+int falcon_read_module_regs(struct falcon *falcon, u32 offset, int count,
+			    u32 *values);
+int falcon_write_module_regs(struct falcon *falcon, u32 offset, int count,
+			     const u32 *values);
+
 #endif /* _FALCON_H_ */

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f90a105c_af2fb942",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-06-04T02:46:04Z",
+      "side": 1,
+      "message": "the dwc2 will detect it by try to init both otg \u0026 hcd...(when no \"dr_mode\"), but i found if we enabled the otg configs, we should specify usb_host1\u0027s \"dr_mode\" as \"host\" at the same time, otherwise it would not work(most likely something wrong happened when tring to init otg...maybe it\u0027s a bug we needs to be fixed)",
+      "parentUuid": "d96c6c17_cb12f55f",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b967b830_fede90f9",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2015-06-03T22:19:25Z",
       "side": 1,
       "message": "This doesn\u0027t belong here--it belongs in individual board dts files.\n\nIt\u0027s already in rk3288-veyron.dtsi",
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1908c462_d019fc82",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-06-04T02:46:04Z",
+      "side": 1,
+      "message": "yes, i was thinking about add a default config, then override it later..",
+      "parentUuid": "b967b830_fede90f9",
       "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

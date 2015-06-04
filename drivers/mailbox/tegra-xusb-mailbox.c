@@ -17,6 +17,7 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
+#include <linux/delay.h>
 
 #include <soc/tegra/xusb.h>
 
@@ -39,7 +40,7 @@
 #define  MBOX_OWNER_FW				1
 #define  MBOX_OWNER_SW				2
 #define XUSB_CFG_ARU_SMI_INTR			0x428
-#define  MBOX_SMI_INTR_FW_HANG			BIT(1)
+#define  MBOX_SMI_INTR_FW_HANG			BIT(1) /*FW_REINIT*/
 #define  MBOX_SMI_INTR_EN			BIT(3)
 
 struct tegra_xusb_mbox {
@@ -47,6 +48,7 @@ struct tegra_xusb_mbox {
 	struct regmap *fpci_regs;
 	spinlock_t lock;
 	int irq;
+	atomic_t tx_done;
 };
 
 static inline u32 mbox_readl(struct tegra_xusb_mbox *mbox, unsigned long offset)
@@ -102,6 +104,7 @@ static int tegra_xusb_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct tegra_xusb_mbox *mbox = to_tegra_mbox(chan->mbox);
 	struct tegra_xusb_mbox_msg *msg = data;
 	unsigned long flags;
+	unsigned long target;
 	u32 reg;
 
 	dev_dbg(mbox->mbox.dev, "TX message %#x:%#x\n", msg->cmd, msg->data);
@@ -112,18 +115,40 @@ static int tegra_xusb_mbox_send_data(struct mbox_chan *chan, void *data)
 	 * ACK/NAK messages.
 	 */
 	if (!(msg->cmd == MBOX_CMD_ACK || msg->cmd == MBOX_CMD_NAK)) {
-		if (mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER) !=
-		    MBOX_OWNER_NONE) {
+		/* wait mailbox to become IDLE, timeout in 20ms */
+		target = jiffies + msecs_to_jiffies(20);
+		while ((reg = mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER)) !=
+		    MBOX_OWNER_NONE && time_is_after_jiffies(target)) {
+			spin_unlock_irqrestore(&mbox->lock, flags);
+			usleep_range(100, 200);
+			spin_lock_irqsave(&mbox->lock, flags);
+		}
+		if (reg != MBOX_OWNER_NONE) {
 			dev_err(mbox->mbox.dev, "Mailbox not idle\n");
 			goto busy;
 		}
 
+		/* wait mailbox to be acquired, timeout in 10ms */
+		target = jiffies + msecs_to_jiffies(10);
 		mbox_writel(mbox, MBOX_OWNER_SW, XUSB_CFG_ARU_MBOX_OWNER);
-		if (mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER) !=
-		    MBOX_OWNER_SW) {
-			dev_err(mbox->mbox.dev, "Failed to acquire mailbox");
+		while ((reg = mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER)) !=
+		    MBOX_OWNER_SW && time_is_after_jiffies(target)) {
+			spin_unlock_irqrestore(&mbox->lock, flags);
+			usleep_range(100, 200);
+			spin_lock_irqsave(&mbox->lock, flags);
+			mbox_writel(mbox, MBOX_OWNER_SW,
+					XUSB_CFG_ARU_MBOX_OWNER);
+		}
+		if (reg != MBOX_OWNER_SW) {
+			dev_err(mbox->mbox.dev, "Failed to acquire mailbox\n");
 			goto busy;
 		}
+		atomic_set(&mbox->tx_done, 0);
+	} else {
+		/* mark tx_done so we don't need to check MBOX_OWNER==0 */
+		dev_dbg(mbox->mbox.dev, "%s: no need to wait FW TX done ack\n",
+				__func__);
+		atomic_set(&mbox->tx_done, 1);
 	}
 
 	mbox_writel(mbox, mbox_pack_msg(msg), XUSB_CFG_ARU_MBOX_DATA_IN);
@@ -151,8 +176,8 @@ static void tegra_xusb_mbox_shutdown(struct mbox_chan *chan)
 static bool tegra_xusb_mbox_last_tx_done(struct mbox_chan *chan)
 {
 	struct tegra_xusb_mbox *mbox = to_tegra_mbox(chan->mbox);
-
-	return mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER) == MBOX_OWNER_NONE;
+	return atomic_read(&mbox->tx_done) ||
+		mbox_readl(mbox, XUSB_CFG_ARU_MBOX_OWNER) == MBOX_OWNER_NONE;
 }
 
 static const struct mbox_chan_ops tegra_xusb_mbox_chan_ops = {
@@ -173,20 +198,25 @@ static irqreturn_t tegra_xusb_mbox_irq(int irq, void *p)
 
 	/* Clear mbox interrupts */
 	reg = mbox_readl(mbox, XUSB_CFG_ARU_SMI_INTR);
+	mbox_writel(mbox, reg, XUSB_CFG_ARU_SMI_INTR);
+
+	dev_dbg(mbox->mbox.dev, "%s: SMI INTR status 0x%x\n", __func__, reg);
 	if (reg & MBOX_SMI_INTR_FW_HANG)
 		dev_err(mbox->mbox.dev, "Controller firmware hang\n");
-	mbox_writel(mbox, reg, XUSB_CFG_ARU_SMI_INTR);
 
 	reg = mbox_readl(mbox, XUSB_CFG_ARU_MBOX_DATA_OUT);
 	mbox_unpack_msg(reg, &msg);
 
-	reg = mbox_readl(mbox, XUSB_CFG_ARU_MBOX_CMD);
-	reg &= ~MBOX_DEST_SMI;
-	mbox_writel(mbox, reg, XUSB_CFG_ARU_MBOX_CMD);
-
 	/* Clear mailbox owner if no ACK/NAK is required. */
-	if (!mbox_cmd_requires_ack(msg.cmd))
+	if (!mbox_cmd_requires_ack(msg.cmd)) {
+		reg = mbox_readl(mbox, XUSB_CFG_ARU_MBOX_CMD);
+		reg &= ~MBOX_DEST_SMI;
+		mbox_writel(mbox, reg, XUSB_CFG_ARU_MBOX_CMD);
+		dev_dbg(mbox->mbox.dev,
+			"%s: No ACK/NAK is required. Clear mailbox ownership\n",
+			__func__);
 		mbox_writel(mbox, MBOX_OWNER_NONE, XUSB_CFG_ARU_MBOX_OWNER);
+	}
 
 	dev_dbg(mbox->mbox.dev, "RX message %#x:%#x\n", msg.cmd, msg.data);
 	for (i = 0; i < XUSB_MBOX_NUM_CHANS; i++) {
@@ -249,6 +279,7 @@ static int tegra_xusb_mbox_probe(struct platform_device *pdev)
 	mbox->mbox.txdone_poll = true;
 	mbox->mbox.txpoll_period = 1;
 	mbox->mbox.of_xlate = tegra_xusb_mbox_of_xlate;
+	atomic_set(&mbox->tx_done, 0);
 
 	mbox->irq = platform_get_irq(pdev, 0);
 	if (mbox->irq < 0)

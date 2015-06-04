@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3901083e_31633094",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-06-04T04:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ec18cf_f3aec81c",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b967b830_fede90f9",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 2
@@ -101,6 +125,24 @@
       "writtenOn": "2015-06-04T02:46:04Z",
       "side": 1,
       "message": "yes, i was thinking about add a default config, then override it later..",
+      "parentUuid": "b967b830_fede90f9",
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f90a105c_92f5bac5",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2015-06-04T04:47:43Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "b967b830_fede90f9",
       "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

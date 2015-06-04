@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d96c6c17_2048e37b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-04T00:11:59Z",
+      "side": 1,
+      "message": "So, okay, I\u0027m a little confused about this one: the fact that you\u0027re not generating this interrupt is a very clear hardware bug in your controller. By enabling this ugly and wasteful quirk unconditionally on every current and future Intel controller, are you essentially conceding that you will never fix it and will just knowingly keep designing uncompliant controllers forever? (Seriously, how is this even still in Skylake? You\u0027ve known it for three years now!)",
+      "revId": "29b48bb1689cae369adcc5938a6d782e45282999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

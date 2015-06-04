@@ -69,6 +69,26 @@ static void falcon_writel(struct falcon *falcon, u32 value, u32 offset)
 	writel(value, falcon->regs + offset);
 }
 
+static int falcon_validate_reg(struct falcon *falcon, u32 offset, int count)
+{
+	struct resource *r;
+
+	if (count < 0)
+		return -EINVAL;
+
+	r = platform_get_resource(to_platform_device(falcon->dev),
+				  IORESOURCE_MEM, 0);
+	if (!r) {
+		dev_err(falcon->dev, "failed to get memory resource\n");
+		return -ENODEV;
+	}
+
+	if (offset + 4 * count > resource_size(r))
+		return -EPERM;
+
+	return 0;
+}
+
 static int falcon_wait_idle(struct falcon *falcon)
 {
 	return wait_for(
@@ -318,4 +338,42 @@ void falcon_execute_method(struct falcon *falcon, u32 method, u32 data)
 {
 	falcon_writel(falcon, method >> 2, FALCON_UCLASS_METHOD_OFFSET);
 	falcon_writel(falcon, data, FALCON_UCLASS_METHOD_DATA);
+}
+
+int falcon_read_module_regs(struct falcon *falcon, u32 offset, int count,
+			    u32 *values)
+{
+	int err;
+
+	/* verify offset */
+	err = falcon_validate_reg(falcon, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		*(values++) = falcon_readl(falcon, offset);
+		offset += 4;
+	}
+	rmb();
+
+	return 0;
+}
+
+int falcon_write_module_regs(struct falcon *falcon, u32 offset, int count,
+			     const u32 *values)
+{
+	int err;
+
+	/* verify offset */
+	err = falcon_validate_reg(falcon, offset, count);
+	if (err)
+		return err;
+
+	while (count--) {
+		falcon_writel(falcon, *(values++), offset);
+		offset += 4;
+	}
+	wmb();
+
+	return 0;
 }

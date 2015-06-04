@@ -22,6 +22,40 @@
       "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f955b039_8fee3b82",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-06-04T22:51:18Z",
+      "side": 1,
+      "message": "ETH_HLEN",
+      "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "790f0079_bb36d2ed",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-06-04T22:51:18Z",
+      "side": 1,
+      "message": "This assumes skb-\u003elen \u003e\u003d ETH_HLEN + sizeof(ip_hdr)\n\n(same remark for ipv6)",
+      "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

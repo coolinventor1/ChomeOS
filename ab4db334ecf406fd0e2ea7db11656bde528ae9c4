@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b9ec18cf_f3aec81c",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-04T03:11:02Z",
+      "side": 1,
+      "message": "So is dwc2 detecting that this port supports OTG?  If so and if there\u0027s no way to avoid that then you should definitely keep this part of the patch.",
+      "parentUuid": "f90a105c_af2fb942",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "ab4db334ecf406fd0e2ea7db11656bde528ae9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b967b830_fede90f9",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 2

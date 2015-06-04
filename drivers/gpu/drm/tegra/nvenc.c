@@ -205,12 +205,30 @@ static int nvenc_is_addr_reg(struct device *dev, u32 class, u32 offset)
 	return 0;
 }
 
+static int nvenc_read_module_regs(struct device *dev, u32 offset, int count,
+				  u32 *values)
+{
+	struct nvenc *nvenc = dev_get_drvdata(dev);
+
+	return falcon_read_module_regs(&nvenc->falcon, offset, count, values);
+}
+
+static int nvenc_write_module_regs(struct device *dev, u32 offset, int count,
+				   const u32 *values)
+{
+	struct nvenc *nvenc = dev_get_drvdata(dev);
+
+	return falcon_write_module_regs(&nvenc->falcon, offset, count, values);
+}
+
 static const struct tegra_drm_client_ops nvenc_ops = {
 	.open_channel = nvenc_open_channel,
 	.close_channel = nvenc_close_channel,
 	.is_addr_reg = nvenc_is_addr_reg,
 	.reset = nvenc_reset,
 	.submit = tegra_drm_submit,
+	.read_regs = nvenc_read_module_regs,
+	.write_regs = nvenc_write_module_regs,
 };
 
 static void *nvenc_falcon_alloc(struct falcon *falcon, size_t size,

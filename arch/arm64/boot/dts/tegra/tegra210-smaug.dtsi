@@ -689,7 +689,7 @@
 
 &pmc {
 	status = "okay";
-
+	nvidia,invert-interrupt;
 	// TODO: check these properties
 	nvidia,core-power-req-active-high;
 	nvidia,sys-clock-req-active-high;

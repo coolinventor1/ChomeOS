@@ -16,6 +16,24 @@
       "revId": "bfb71981753c803c25320a627e4a90d36c359b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_3e09159e",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-06-05T22:00:24Z",
+      "side": 1,
+      "message": "That sounds reasonable to me, Gwendal. Feel free to post a patch to clean this up here and in the other drivers that do the same too.",
+      "parentUuid": "39b828d4_5c26d1f1",
+      "revId": "bfb71981753c803c25320a627e4a90d36c359b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

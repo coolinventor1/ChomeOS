@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b130f2_7a2b95b8",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "Still used?",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_db7027d4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "-\u003ecmd_offset is missing but I guess that\u0027s fine, we don\u0027t expect interrupt from behind the main EC.",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_3b04c31c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "We don\u0027t need an allocation, max_response is well known.\nkeyboard event is p to 13 bytes, next_event is a uint32.\n\nIf we want to be forward compatible, we should do the alloc after cros_ec_probe_all, where the real max_response is calculated.",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_1aa1b9b1",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "mkbp_event_supported missing",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_bbbd33b6",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "this begs to be in its own data structure.",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_fbdecbf9",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "event_data is a constant (event_raw_data+1), we could use a macro.",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_7c14757d",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:30:51Z",
+      "side": 1,
+      "message": "constant (always event_raw_data, or we can fill event_raw_data[0] for backward compatibility. Should be a macro.",
+      "revId": "0b12e6ea40827af028f79e0e10ed20bbdf16fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

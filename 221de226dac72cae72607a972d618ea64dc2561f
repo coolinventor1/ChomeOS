@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e914d2_0b9c0971",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "Spacing inconsistent with the fields above.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 32
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_0b1a4976",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u003c ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 17,
+        "endLine": 536,
+        "endChar": 19
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_8dd66dbc",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "Is it possible for td-\u003elut_min to be less than out_min?",
+      "range": {
+        "startLine": 627,
+        "startChar": 12,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_b2361eee",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "This seems like it races with the clk_set_rate() path.  Is there really no need for locking here?",
+      "range": {
+        "startLine": 1572,
+        "startChar": 4,
+        "endLine": 1572,
+        "endChar": 35
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_2db1d983",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "nit: use switch statement (here and below)",
+      "range": {
+        "startLine": 1626,
+        "startChar": 0,
+        "endLine": 1631,
+        "endChar": 17
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_4dd2a5fc",
+        "filename": "drivers/clk/tegra/clk-dfll.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "Please document the other added fields as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_ab6cf52f",
+        "filename": "drivers/clk/tegra/cvb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "See my comment in the previous patch.  I think it would be cleaner to just update table-\u003ethermal_floor_table in place.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_4b7e11de",
+        "filename": "drivers/clk/tegra/cvb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "Instead of fixed-size arrays, maybe make these pointers instead and add a size field?  e.g.\n\nstruct thermal_tv *thermal_floor_table;\nunsigned int thermal_floor_table_size;\n\nstruct thermal_tv *thermal_cap_table;\nunsigned int thermal_cap_table_size;",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_8b1e59ed",
+        "filename": "drivers/clk/tegra/cvb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:24:43Z",
+      "side": 1,
+      "message": "unsigned?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

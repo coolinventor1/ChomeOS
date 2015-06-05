@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b828d4_8d24b170",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T19:01:24Z",
+      "side": 1,
+      "message": "WARNING: suspect code indent for conditional statements (8, 8)\nWas this supposed to be for both writel, or just the first?  An indent here would help.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "26bde72eb8e034ac058ebe592eeaaa0ebbe42bca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

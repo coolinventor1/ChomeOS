@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b5dcd8_dd12df0d",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-06-05T14:08:08Z",
+      "side": 1,
+      "message": "rx_buf",
+      "range": {
+        "startLine": 789,
+        "startChar": 8,
+        "endLine": 789,
+        "endChar": 14
+      },
+      "revId": "3e454e4bae0497ff4cc845361072ab3952d37344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9da5833_8378026f",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-06-05T14:08:08Z",
+      "side": 1,
+      "message": "rx_nbits",
+      "range": {
+        "startLine": 790,
+        "startChar": 13,
+        "endLine": 790,
+        "endChar": 21
+      },
+      "revId": "3e454e4bae0497ff4cc845361072ab3952d37344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e914d2_56315429",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-thermal-action.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "maybe just say \u003cchip\u003e-dfll-trips.h",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_f83331fc",
+        "filename": "drivers/thermal/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "This depends-on is not necessary.  CONFIG_THERMAL must be set to even get to this Kconfig menu.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_92491ae5",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "Sort alphabetically.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_d8abd55c",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "Why is this global?  Couldn\u0027t it instead by stored in the drvdata of the dfll_cdev device?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_b694584d",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "Unnecessary cast (here and in the following times this is done).",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_d8403507",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 69
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_35e3f81a",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "I think it makes more sense to have tegra_dfll_cdev_data be the thermal devdata.  Also, the cast is unnecessary.",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_38c7590c",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 67
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_d8fe7530",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "IMO it would be cleaner to have an interface (exported by the DFLL driver) like:\n\nstruct tegra_dfll *tegra_dfll_get_by_phandle(struct device_node *np, const char *prop);\n\nIt would also avoid having to get the DFLL clock below.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_98c06dc0",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "!cdev_type (of_get_property does not return ERR_PTRs)",
+      "range": {
+        "startLine": 218,
+        "startChar": 5,
+        "endLine": 218,
+        "endChar": 30
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_12928aac",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "PTR_ERR(cpu_dfll_clk)",
+      "range": {
+        "startLine": 229,
+        "startChar": 9,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_f63340fc",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "EINVAL",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 15
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_58f9857a",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T17:49:58Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 24
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

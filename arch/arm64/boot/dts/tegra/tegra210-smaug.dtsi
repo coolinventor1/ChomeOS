@@ -627,6 +627,7 @@
 		maxim,externally-enable;
 		maxim,external-control-gpio = <&max77620 6 0>;
 		maxim,dvs-default-state = <1>;
+		regulator-always-on;
 	};
 };
 

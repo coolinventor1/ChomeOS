@@ -376,7 +376,7 @@
 			in-ldo7-8-supply = <&pp1350>;
 
 			ppvar_soc: sd0 {
-				regulator-name = "PPVAR_SOC";
+				regulator-name = "vdd_core";
 				regulator-min-microvolt = <825000>;
 				regulator-max-microvolt = <1125000>;
 				regulator-enable-ramp-delay = <146>;
@@ -539,7 +539,7 @@
 	max77621_cpu: pmic@1b {
 		compatible = "maxim,max77621";
 		reg = <0x1b>;
-		regulator-name = "PPVAR_CPU";
+		regulator-name = "vdd_cpu";
 		regulator-min-microvolt = <850000>;
 		regulator-max-microvolt = <1170000>;
 		maxim,externally-enable;

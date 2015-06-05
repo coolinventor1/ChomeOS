@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9df0c22_92884c71",
+        "filename": "arch/arm/mach-rockchip/platsmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-05T16:29:51Z",
+      "side": 1,
+      "message": "As per upstream comment, I think you need:\n\n  reset_control_put(rstc);\n\n...in the non-error case.",
+      "revId": "7219c61b93c544a5921267f295214e35f5624de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

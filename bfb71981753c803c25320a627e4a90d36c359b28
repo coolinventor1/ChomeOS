@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b828d4_5c26d1f1",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-05T06:39:50Z",
+      "side": 1,
+      "message": "We should put the process of MKBP events in mfd/cros_ec, to avoid code duplication.\n\nhost_event \u003d cros_ec_get_mkbp_host_event(ec);\n(would return 0 if not host_event found to fail the bitmask test).",
+      "revId": "bfb71981753c803c25320a627e4a90d36c359b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

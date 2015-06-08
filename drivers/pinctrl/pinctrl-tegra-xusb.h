@@ -68,7 +68,11 @@ struct tegra_xusb_padctl_soc {
 	bool (*is_phy_message)(struct tegra_xusb_mbox_msg *msg);
 	void (*handle_message)(struct tegra_xusb_padctl *padctl,
 			       struct tegra_xusb_mbox_msg *msg);
-
+	int (*utmi_phy_get_t_p_rpd_ctrl)(struct phy *phy,
+		u32 *tctrl, u32 *pctrl, u32 *rpd_ctrl);
+	bool (*is_phy_wakeup)(struct phy *phy);
+	int (*phy_wake_enable)(struct phy *phy);
+	int (*phy_wake_disable)(struct phy *phy);
 	int (*probe)(struct tegra_xusb_padctl *padctl);
 	void (*remove)(struct tegra_xusb_padctl *padctl);
 };

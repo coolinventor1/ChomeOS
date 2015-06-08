@@ -2142,7 +2142,7 @@ static int
 ar8xxx_sw_reset_switch(struct switch_dev *dev)
 {
 	struct ar8xxx_priv *priv = swdev_to_ar8xxx(dev);
-	int i;
+	int i, rv;
 
 	mutex_lock(&priv->reg_mutex);
 	memset(&priv->vlan, 0, sizeof(struct ar8xxx_priv) -
@@ -2166,7 +2166,10 @@ ar8xxx_sw_reset_switch(struct switch_dev *dev)
 
 	mutex_unlock(&priv->reg_mutex);
 
-	return ar8xxx_sw_hw_apply(dev);
+	rv = ar8xxx_sw_hw_apply(dev);
+	if (chip_is_ar8327(priv) || chip_is_ar8337(priv))
+		ar8327_port_phy_init(priv);
+	return rv;
 }
 
 static int

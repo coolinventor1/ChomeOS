@@ -881,6 +881,69 @@ static int tegra_xusb_setup_usb(struct tegra_xusb_padctl *padctl)
 	return 0;
 }
 
+bool tegra_xusb_is_phy_wakeup(struct phy *phy)
+{
+	struct tegra_xusb_utmi_phy *utmi;
+	struct tegra_xusb_padctl *padctl;
+
+	if (!phy)
+		return false;
+
+	utmi = phy_get_drvdata(phy);
+	padctl = utmi->padctl;
+	if (padctl->soc->is_phy_wakeup)
+		return padctl->soc->is_phy_wakeup(phy);
+	return false;
+}
+EXPORT_SYMBOL(tegra_xusb_is_phy_wakeup);
+
+int tegra_xusb_phy_wake_enable(struct phy *phy)
+{
+	struct tegra_xusb_utmi_phy *utmi;
+	struct tegra_xusb_padctl *padctl;
+
+	if (!phy)
+		return 0;
+
+	utmi = phy_get_drvdata(phy);
+	padctl = utmi->padctl;
+	if (padctl->soc->phy_wake_enable)
+		return padctl->soc->phy_wake_enable(phy);
+	return 0;
+}
+EXPORT_SYMBOL(tegra_xusb_phy_wake_enable);
+
+int tegra_xusb_phy_wake_disable(struct phy *phy)
+{
+	struct tegra_xusb_utmi_phy *utmi;
+	struct tegra_xusb_padctl *padctl;
+
+	if (!phy)
+		return 0;
+
+	utmi = phy_get_drvdata(phy);
+	padctl = utmi->padctl;
+	if (padctl->soc->phy_wake_disable)
+		return padctl->soc->phy_wake_disable(phy);
+	return 0;
+}
+EXPORT_SYMBOL(tegra_xusb_phy_wake_disable);
+
+int tegra_xusb_utmi_phy_get_t_p_rpd_ctrl(struct phy *phy,
+	u32 *tctrl, u32 *pctrl, u32 *rpd_ctrl)
+{
+	struct tegra_xusb_utmi_phy *utmi = phy_get_drvdata(phy);
+	struct tegra_xusb_padctl *padctl = utmi->padctl;
+
+	if (padctl->soc->utmi_phy_get_t_p_rpd_ctrl) {
+		padctl->soc->utmi_phy_get_t_p_rpd_ctrl(phy,
+				tctrl, pctrl, rpd_ctrl);
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_xusb_utmi_phy_get_t_p_rpd_ctrl);
+
 static int tegra_xusb_padctl_probe(struct platform_device *pdev)
 {
 	struct tegra_xusb_padctl *padctl;

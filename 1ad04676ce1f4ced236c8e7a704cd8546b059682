@@ -16,6 +16,24 @@
       "revId": "1ad04676ce1f4ced236c8e7a704cd8546b059682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_25f90e7c",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-08T03:40:34Z",
+      "side": 1,
+      "message": "Yes, I will remove it.",
+      "parentUuid": "99e914d2_f6d42034",
+      "revId": "1ad04676ce1f4ced236c8e7a704cd8546b059682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

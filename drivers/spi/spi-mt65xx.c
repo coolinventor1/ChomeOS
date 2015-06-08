@@ -490,8 +490,6 @@ static int mtk_spi_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
-	platform_set_drvdata(pdev, master);
-
 	master->dev.of_node = pdev->dev.of_node;
 	master->bus_num = pdev->id;
 	master->num_chipselect = 1;
@@ -505,6 +503,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	mdata->bitbang.txrx_bufs = mtk_spi_txrx_bufs;
 	mdata->platform_compat = mtk_get_device_prop(pdev);
 
+	platform_set_drvdata(pdev, master);
 	init_completion(&mdata->done);
 
 	mdata->clk = devm_clk_get(&pdev->dev, "main");
@@ -578,9 +577,50 @@ static int mtk_spi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM
+static int mtk_spi_suspend(struct device *dev)
+{
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct mtk_spi_ddata *mdata = spi_master_get_devdata(master);
+	int ret;
+
+	ret = spi_master_suspend(master);
+	if (ret)
+		return ret;
+
+	clk_disable_unprepare(mdata->clk);
+	return 0;
+}
+
+static int mtk_spi_resume(struct device *dev)
+{
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct mtk_spi_ddata *mdata = spi_master_get_devdata(master);
+	int ret;
+
+	ret = clk_prepare_enable(mdata->clk);
+	if (ret < 0) {
+		dev_err(dev, "failed to enable clock (%d)\n", ret);
+		return ret;
+	}
+
+	return spi_master_resume(master);
+}
+
+static const struct dev_pm_ops mtk_spi_pmops = {
+	.suspend = mtk_spi_suspend,
+	.resume	= mtk_spi_resume,
+};
+
+#define MTK_SPI_PMOPS (&mtk_spi_pmops)
+#else
+#define MTK_SPI_PMOPS NULL
+#endif /* CONFIG_PM */
+
 struct platform_driver mtk_spi_driver = {
 	.driver = {
 		.name = "mtk-spi",
+		.pm	= MTK_SPI_PMOPS,
 		.of_match_table = mtk_spi_of_match,
 	},
 	.probe = mtk_spi_probe,

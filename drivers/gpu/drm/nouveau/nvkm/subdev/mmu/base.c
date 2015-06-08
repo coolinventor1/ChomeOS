@@ -29,6 +29,27 @@
 static int
 nvkm_vm_map_pgt(struct nvkm_vm *vm, u32 pde, u32 type);
 
+static bool
+nvkm_vm_is_bp_mapped(struct nvkm_vma *vma, u32 pde, u32 pte, void **priv)
+{
+	struct nvkm_vm_bp_list *list;
+
+	if (!vma->has_iommu_bp) {
+		INIT_LIST_HEAD(&vma->bp);
+		vma->has_iommu_bp = true;
+		return false;
+	}
+
+	list_for_each_entry(list, &vma->bp, head) {
+		if (list->pde == pde && list->pte == pte) {
+			*priv = list->priv;
+			return true;
+		}
+	}
+
+	return false;
+}
+
 static int
 nvkm_vm_link_bp(struct nvkm_vma *vma, u32 pde, u32 pte,
 	struct nvkm_vm_pgt *vpgt, void *priv)
@@ -37,21 +58,24 @@ nvkm_vm_link_bp(struct nvkm_vma *vma, u32 pde, u32 pte,
 	struct nvkm_mmu *mmu = vm->mmu;
 	struct nvkm_vm_bp_list *list;
 	list = kzalloc(sizeof(*list), GFP_KERNEL);
-	if (!list)
+	if (!list) {
+		WARN_ON(1);
 		return -ENOMEM;
+	}
 
-	mutex_lock(&nv_subdev(mmu)->mutex);
+	//mutex_lock(&nv_subdev(mmu)->mutex);
 
 	if (!vma->has_iommu_bp) {
 		INIT_LIST_HEAD(&vma->bp);
 		vma->has_iommu_bp = true;
 	}
+
 	list->pde = pde;
 	list->pte = pte;
 	list->priv = priv;
 	list_add_tail(&list->head, &vma->bp);
 
-	mutex_unlock(&nv_subdev(mmu)->mutex);
+	//mutex_unlock(&nv_subdev(mmu)->mutex);
 
 	return 0;
 }
@@ -77,6 +101,7 @@ nvkm_vm_map_at(struct nvkm_vma *vma, u64 delta, struct nvkm_mem *node)
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
 
+	mutex_lock(&nv_subdev(mmu)->mutex);
 	delta = 0;
 	list_for_each_entry(r, &node->regions, rl_entry) {
 		u64 phys = (u64)r->offset << 12;
@@ -103,6 +128,7 @@ nvkm_vm_map_at(struct nvkm_vma *vma, u64 delta, struct nvkm_mem *node)
 			delta += (u64)len << vma->node->type;
 		}
 	}
+	mutex_unlock(&nv_subdev(mmu)->mutex);
 
 	mmu->flush(vm);
 }
@@ -125,6 +151,7 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 	int i;
 	struct scatterlist *sg;
 
+	mutex_lock(&nv_subdev(mmu)->mutex);
 	for_each_sg(mem->sg->sgl, sg, mem->sg->nents, i) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 		sglen = sg_dma_len(sg) >> PAGE_SHIFT;
@@ -141,8 +168,11 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 			num--;
 			pte++;
 
-			if (num == 0)
+			if (num == 0) {
+				if (m != len - 1)
+					WARN(1, "%s() this should be a bug!\n", __func__);
 				goto finish;
+			}
 		}
 		if (unlikely(end >= max)) {
 			pde++;
@@ -157,13 +187,17 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 				num--;
 				pte++;
 				/* XXX - We should check for pde overrun here too! */
-				if (num == 0)
+				if (num == 0) {
+					if (m != sglen - 1)
+						WARN(1, "%s() this should be a bug!\n", __func__);
 					goto finish;
+				}
 			}
 		}
 
 	}
 finish:
+	mutex_unlock(&nv_subdev(mmu)->mutex);
 	mmu->flush(vm);
 }
 
@@ -183,20 +217,31 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 	u32 bpoff, i;
 	u32 multiple = 1 << bits;
 
+	nv_trace(mmu, "mapping offset = 0x%0016x, length=0x%0016x\n",
+			(u64)(offset << 12), length);
+
+	mutex_lock(&nv_subdev(mmu)->mutex);
 	i = 0;
 	for_each_sg_page(mem->sg->sgl, &iter, mem->sg->nents, 0) {
-		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
+		struct nvkm_gpuobj *pgt;
 		void *priv;
 
 		bpoff = offset + i;
 
-		pde = (bpoff >> mmu->pgt_bits) - vm->fpde;
+		pde = (bpoff >> (mmu->pgt_bits + bits)) - vm->fpde;
 		pte = (bpoff & ((1 << mmu->pgt_bits) - 1)) >> bits;
 		pgt = vm->pgt[pde].obj[1];
 
-		mmu->map_sg_iommu(vma, pgt, mem, pte, &iter, &priv);
-
-		nvkm_vm_link_bp(vma, pde, pte, &vm->pgt[pde], priv);
+		if (nvkm_vm_is_bp_mapped(vma, pde, pte, &priv)) {
+			int m = 0;
+			/* XXX do this in the map_sg_iommu() */
+			mmu->update_kind(vma, pgt, mem, pte, priv);
+			while (m++ < (multiple - 1))
+				__sg_page_iter_next(&iter);
+		} else {
+			mmu->map_sg_iommu(vma, pgt, mem, pte, &iter, &priv);
+			nvkm_vm_link_bp(vma, pde, pte, &vm->pgt[pde], priv);
+		}
 
 		i += multiple;
 		pte++;
@@ -206,6 +251,7 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 		}
 	}
 
+	mutex_unlock(&nv_subdev(mmu)->mutex);
 	mmu->flush(vm);
 }
 
@@ -225,6 +271,7 @@ nvkm_vm_map_sg(struct nvkm_vma *vma, u64 delta, u64 length,
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
 
+	mutex_lock(&nv_subdev(mmu)->mutex);
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 
@@ -243,6 +290,7 @@ nvkm_vm_map_sg(struct nvkm_vma *vma, u64 delta, u64 length,
 			pte = 0;
 		}
 	}
+	mutex_unlock(&nv_subdev(mmu)->mutex);
 
 	mmu->flush(vm);
 }
@@ -262,6 +310,8 @@ nvkm_vm_map_sg_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 	u32 pte  = (offset & ((1 << mmu->pgt_bits) - 1)) >> bits;
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 multiple = 1 << bits;
+
+	WARN_ON(1);
 
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
@@ -348,15 +398,21 @@ nvkm_vm_unmap_iommu(struct nvkm_vma *vma)
 	struct nvkm_mmu *mmu = vm->mmu;
 	struct nvkm_vm_bp_list *list, *tmp;
 
+	mutex_lock(&nv_subdev(mmu)->mutex);
+
+	nv_trace(mmu, "un-mapping offset = 0x%0016x\n",
+		(u64)(vma->node->offset << 12));
+
 	list_for_each_entry_safe(list, tmp, &vma->bp, head) {
 		struct nvkm_gpuobj *pgt = vm->pgt[list->pde].obj[1];
 
-		mmu->unmap(pgt, list->pte, 1);
+		//mmu->unmap(pgt, list->pte, 1);
 		mmu->unmap_iommu(vma, list->priv);
 		nvkm_vm_unlink_bp(vma, list);
 	}
 
 	vma->has_iommu_bp = false;
+	mutex_unlock(&nv_subdev(mmu)->mutex);
 }
 
 void
@@ -468,6 +524,7 @@ nvkm_vm_get(struct nvkm_vm *vm, u64 size, u32 page_shift, u32 access,
 				nvkm_vm_unmap_pgt(vm, big, fpde, pde - 1);
 			nvkm_mm_free(&vm->mm, &vma->node);
 			mutex_unlock(&nv_subdev(mmu)->mutex);
+			BUG_ON(1);
 			return ret;
 		}
 	}

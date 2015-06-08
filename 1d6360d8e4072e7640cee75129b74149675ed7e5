@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9762c12_a669861f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-06-08T09:10:24Z",
+      "side": 1,
+      "message": "Why in crtc_main_power_on() do not mediatek_ddp_clock_on() ?",
+      "revId": "1d6360d8e4072e7640cee75129b74149675ed7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_66914ea4",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-06-08T09:10:24Z",
+      "side": 1,
+      "message": "This looks like work around. So please move these code to another commit such as https://chromium-review.googlesource.com/#/c/273455/",
+      "revId": "1d6360d8e4072e7640cee75129b74149675ed7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_e6d7fe63",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-06-08T09:10:24Z",
+      "side": 1,
+      "message": "If you prepare in probe(), why not unprepare() in remove()?",
+      "revId": "1d6360d8e4072e7640cee75129b74149675ed7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

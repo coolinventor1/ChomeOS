@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_a2eb2428",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Yes, as far as I know, this driver can be used on Tegra124 as well.",
+      "parentUuid": "ad4211dc_a688e723",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_a975254a",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -65,6 +83,30 @@
       "writtenOn": "2015-05-20T19:56:52Z",
       "side": 1,
       "message": "Oh my. This doesn\u0027t seem safe, given we expect to have 2 ISP drivers at the same time.\n\nWho ends up calling tegra_isp_register_mfi_cb? Is there a better way we can do this?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_e208fc9b",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Done.  I\u0027m actually going to get rid of this.  This locking was for calling some callback in the ISR, and I\u0027m removing the ISR completely in this submission and just trying to get the boilerplate tegradrm client in for now.",
+      "parentUuid": "ad2bf115_a975254a",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -94,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "b9a6d8d3_913aacd4",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_29d03578",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd302581_c5ef2480",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -111,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "b9a6d8d3_713720ec",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd302581_c5ef2480",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4089d5_f3bd584a",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -122,6 +200,24 @@
       "writtenOn": "2015-05-21T13:41:44Z",
       "side": 1,
       "message": "Why does this need to be disabled? Will it be reenabled somewhere?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_ad4e753a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removing ISR.",
+      "parentUuid": "ed4089d5_f3bd584a",
       "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -151,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_a90d4941",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removing ISR.",
+      "parentUuid": "ad2bf115_69806d95",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed67a99d_aad66fc6",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -162,6 +282,24 @@
       "writtenOn": "2015-05-21T13:41:44Z",
       "side": 1,
       "message": "Most certainly not. -ENOTTY would be more appropriate here.",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_8d44d11a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removing ISR.",
+      "parentUuid": "ed67a99d_aad66fc6",
       "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -185,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_8913a564",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removing ISR.",
+      "parentUuid": "ed67a99d_8ad12bd3",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed05e9c3_e0f03365",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -196,6 +352,24 @@
       "writtenOn": "2015-05-27T10:42:45Z",
       "side": 1,
       "message": "Shouldn\u0027t this actually be below in the exit path? Do we want to free this multiple times? And not free it if any of the other things below fail?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a6d8d3_513424e5",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed05e9c3_e0f03365",
       "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -219,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "b9a6d8d3_11cd7c5a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dfd4deb_16a12c1f",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed05e9c3_00f0c75e",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -230,6 +422,24 @@
       "writtenOn": "2015-05-27T10:42:45Z",
       "side": 1,
       "message": "Can count be negative? If not, looks like always false?",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_6d417d08",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removing this module_regs stuff.",
+      "parentUuid": "ed05e9c3_00f0c75e",
       "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -259,6 +469,30 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_4d3eb998",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "ad2bf115_c9b2e148",
+      "range": {
+        "startLine": 440,
+        "startChar": 32,
+        "endLine": 440,
+        "endChar": 35
+      },
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4089d5_93af2c0f",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 4
@@ -276,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "b9a6d8d3_d1d6f4ed",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "Yeah, I see what you mean.",
+      "parentUuid": "ed4089d5_93af2c0f",
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd302581_650e50ea",
         "filename": "include/soc/tegra/isp_ioctl.h",
         "patchSetId": 4
@@ -287,6 +539,30 @@
       "writtenOn": "2015-05-20T19:56:52Z",
       "side": 1,
       "message": "Why is this header located in soc/tegra instead of drm?",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "fed17b274ab5b16d81bfc9754269742c15791378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59c15c6b_6e3737ec",
+        "filename": "include/soc/tegra/isp_ioctl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:50:40Z",
+      "side": 1,
+      "message": "I\u0027m going to remove this ioctl header (and the private ioctl in general).  NVIDIA camera stack needs some private ioctls, and it\u0027s not clear to me whether we should go out-of-band (in relation to DRM) to provide those via a different devnode, or just make another DRM ioctl.  I\u0027ll leave it up to NVIDIA camera team to follow up with whatever ioctl support they need. I am only going to try to land the boilerplate ISP driver, so that upper layers can open the ISP host1x channel.",
+      "parentUuid": "cd302581_650e50ea",
       "range": {
         "startLine": 2,
         "startChar": 1,

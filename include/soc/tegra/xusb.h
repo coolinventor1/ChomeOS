@@ -43,4 +43,13 @@ struct tegra_xusb_mbox_msg {
 	u32 data;
 };
 
+struct phy;
+
+extern int tegra_xusb_phy_wake_enable(struct phy *phy);
+extern int tegra_xusb_phy_wake_disable(struct phy *phy);
+
+extern bool tegra_xusb_is_phy_wakeup(struct phy *phy);
+extern int tegra_xusb_utmi_phy_get_t_p_rpd_ctrl(struct phy *phy,
+		u32 *tctrl, u32 *pctrl, u32 *rpd_ctrl);
+
 #endif /* __SOC_TEGRA_XUSB_H__ */

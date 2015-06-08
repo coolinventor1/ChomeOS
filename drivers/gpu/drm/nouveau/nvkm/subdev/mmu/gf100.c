@@ -76,10 +76,13 @@ gf100_vm_map_pgt(struct nvkm_gpuobj *pgd, u32 index, struct nvkm_gpuobj *pgt[2])
 {
 	u32 pde[2] = { 0, 0 };
 
-	if (pgt[0])
+	if (pgt[0]) /* small */
 		pde[1] = 0x00000001 | (pgt[0]->addr >> 8);
-	if (pgt[1])
+	if (pgt[1]) /* big */
 		pde[0] = 0x00000001 | (pgt[1]->addr >> 8);
+
+	/* set PTE as un-cahced */
+	pde[1] |= 0x0000000c;
 
 	nv_wo32(pgd, (index * 8) + 0, pde[0]);
 	nv_wo32(pgd, (index * 8) + 4, pde[1]);
@@ -119,7 +122,7 @@ void
 gf100_vm_map_sg(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
 		struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
 {
-	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 7 : 5;
+	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 1 : 1;
 	/* compressed storage types are invalid for system memory */
 	u32 memtype = vma->vm->mmu->storage_type_map[mem->memtype & 0xff];
 	struct nvkm_object *parent = pgt->parent;

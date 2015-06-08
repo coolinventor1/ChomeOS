@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_63207029",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T19:46:54Z",
+      "side": 1,
+      "message": "We need an allocator that\u0027s aware of the Tegra IOMMU we\u0027re using on smaug.  This firmware buffer needs to be accessible by the falcon for the entire lifetime of the driver because the falcon pages in falcon code as it needs it...the falcon doesn\u0027t have enough memory to just read in the entire firmware and be done with it.  Else, I\u0027d have just detached the iommu, loaded the firmware, and reattached it.\n\nI know what we\u0027re doing here is a hack, and it needs to be fixed.  We need to do this to unblock progress.  I think there is general acknowledgement that this needs to be revisited.",
+      "parentUuid": "b971781d_45344a0a",
+      "revId": "341b722e164d743a49ebf33d82240a38a9c8941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_65394601",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1

@@ -65,6 +65,14 @@
 #define XUSB_PADCTL_SS_PORT_MAP_PORT_MASK 0x7
 #define XUSB_PADCTL_SS_PORT_MAP_PORT_DISABLED 0x7
 
+#define XUSB_PADCTL_ELPG_PROGRAM0 0x020
+#define HSIC_PORT_WAKEUP_EVENT(x)	  (1 << ((x) + 30))
+#define HSIC_PORT_WAKE_INTERRUPT_ENABLE(x) (1 << ((x) + 28))
+#define SS_PORT_WAKEUP_EVENT(x)	  (1 << ((x) + 21))
+#define SS_PORT_WAKE_INTERRUPT_ENABLE(x) (1 << ((x) + 14))
+#define USB2_PORT_WAKEUP_EVENT(x) (1 << ((x) + 7))
+#define USB2_PORT_WAKE_INTERRUPT_ENABLE(x) (1 << (x))
+
 #define XUSB_PADCTL_ELPG_PROGRAM1 0x024
 #define XUSB_PADCTL_ELPG_PROGRAM1_AUX_MUX_LP0_VCORE_DOWN (1 << 31)
 #define XUSB_PADCTL_ELPG_PROGRAM1_AUX_MUX_LP0_CLAMP_EN_EARLY (1 << 30)
@@ -105,6 +113,11 @@
 #define XUSB_PADCTL_USB2_BIAS_PAD_CTL0_HS_SQUELCH_LEVEL_VAL 0x2
 
 #define XUSB_PADCTL_USB2_BIAS_PAD_CTL1 0x288
+#define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TCTRL_MASK 0x1f
+#define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TCTRL_SHIFT 0
+#define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_PCTRL_MASK 0x3f
+#define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_PCTRL_SHIFT 6
+
 #define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_PD_TRK (1 << 26)
 #define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TRK_DONE_RESET_TIMER_SHIFT 19
 #define XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TRK_DONE_RESET_TIMER_MASK 0x7f
@@ -234,6 +247,7 @@
 #define XUSB_PADCTL_UPHY_USB3_PADX_ECTL6(x) (0xa74 + (x) * 0x40)
 #define XUSB_PADCTL_UPHY_USB3_PAD_ECTL6_RX_EQ_CTRL_H_VAL 0xfcf01368
 
+
 struct tegra210_xusb_fuse_calibration {
 	u32 hs_curr_level[4];
 	u32 hs_term_range_adj;
@@ -260,6 +274,9 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 	unsigned long timeout;
 	u32 value;
 	int err;
+
+	dev_dbg(padctl->dev, "%s enable count: %d\n", __func__,
+		priv->pex_enable);
 
 	mutex_lock(&padctl->lock);
 
@@ -339,6 +356,8 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 	value |= XUSB_PADCTL_UPHY_PLL_CTL2_CAL_EN;
 	padctl_writel(padctl, value, XUSB_PADCTL_UPHY_PLL_P0_CTL2);
 
+	dev_dbg(padctl->dev, "Polling for CAL_DONE\n");
+
 	timeout = jiffies + msecs_to_jiffies(100);
 
 	while (time_before(jiffies, timeout)) {
@@ -358,6 +377,8 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 	value &= ~XUSB_PADCTL_UPHY_PLL_CTL2_CAL_EN;
 	padctl_writel(padctl, value, XUSB_PADCTL_UPHY_PLL_P0_CTL2);
 
+	dev_dbg(padctl->dev, "Polling for !CAL_DONE\n");
+
 	timeout = jiffies + msecs_to_jiffies(100);
 
 	while (time_before(jiffies, timeout)) {
@@ -376,6 +397,8 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 	value = padctl_readl(padctl, XUSB_PADCTL_UPHY_PLL_P0_CTL1);
 	value |= XUSB_PADCTL_UPHY_PLL_CTL1_ENABLE;
 	padctl_writel(padctl, value, XUSB_PADCTL_UPHY_PLL_P0_CTL1);
+
+	dev_dbg(padctl->dev, "Polling for LOCKDET\n");
 
 	timeout = jiffies + msecs_to_jiffies(100);
 
@@ -397,6 +420,8 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 		 XUSB_PADCTL_UPHY_PLL_CTL8_RCAL_CLK_EN;
 	padctl_writel(padctl, value, XUSB_PADCTL_UPHY_PLL_P0_CTL8);
 
+	dev_dbg(padctl->dev, "Polling for RCAL_DONE\n");
+
 	timeout = jiffies + msecs_to_jiffies(100);
 
 	while (time_before(jiffies, timeout)) {
@@ -415,6 +440,8 @@ static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 	value = padctl_readl(padctl, XUSB_PADCTL_UPHY_PLL_P0_CTL8);
 	value &= ~XUSB_PADCTL_UPHY_PLL_CTL8_RCAL_EN;
 	padctl_writel(padctl, value, XUSB_PADCTL_UPHY_PLL_P0_CTL8);
+
+	dev_dbg(padctl->dev, "Polling for !RCAL_DONE\n");
 
 	timeout = jiffies + msecs_to_jiffies(100);
 
@@ -469,6 +496,8 @@ static void tegra210_pex_uphy_disable(struct tegra_xusb_padctl *padctl)
 {
 	struct tegra210_xusb_padctl *priv = padctl->priv;
 
+	dev_dbg(padctl->dev, "%s enable count: %d\n", __func__,
+		priv->pex_enable);
 	mutex_lock(&padctl->lock);
 
 	if (WARN_ON(priv->pex_enable == 0))
@@ -920,8 +949,11 @@ static int tegra210_usb3_phy_power_on(struct phy *phy)
 		err = tegra210_sata_uphy_enable(padctl, true);
 	else
 		err = tegra210_pex_uphy_enable(padctl);
-	if (err)
+	if (err) {
+		dev_err(&phy->dev, "%s: uphy enabling failed: %d\n", __func__,
+			err);
 		return err;
+	}
 
 	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM1);
 	value &= ~XUSB_PADCTL_ELPG_PROGRAM1_SSPX_ELPG_VCORE_DOWN(port);
@@ -953,11 +985,13 @@ static int tegra210_usb3_phy_power_off(struct phy *phy)
 	value |= XUSB_PADCTL_ELPG_PROGRAM1_SSPX_ELPG_CLAMP_EN_EARLY(port);
 	padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM1);
 
-	usleep_range(250, 350);
+	usleep_range(100, 200);
 
 	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM1);
 	value |= XUSB_PADCTL_ELPG_PROGRAM1_SSPX_ELPG_CLAMP_EN(port);
 	padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM1);
+
+	usleep_range(250, 350);
 
 	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM1);
 	value |= XUSB_PADCTL_ELPG_PROGRAM1_SSPX_ELPG_VCORE_DOWN(port);
@@ -1009,6 +1043,11 @@ static const struct phy_ops tegra210_usb3_phy_ops = {
 	.power_off = tegra210_usb3_phy_power_off,
 	.owner = THIS_MODULE,
 };
+
+static bool is_usb3_phy(struct phy *phy)
+{
+	return phy->ops == &tegra210_usb3_phy_ops;
+}
 
 static int tegra210_utmi_phy_init(struct phy *phy)
 {
@@ -1167,6 +1206,42 @@ out:
 	mutex_unlock(&padctl->lock);
 	return 0;
 }
+int tegra210_xusb_utmi_phy_get_t_p_rpd_ctrl(struct phy *phy,
+	u32 *tctrl, u32 *pctrl, u32 *rpd_ctrl)
+{
+	struct tegra_xusb_utmi_phy *utmi = phy_get_drvdata(phy);
+	struct tegra_xusb_padctl *padctl = utmi->padctl;
+	unsigned int port = utmi->index;
+	u32 value;
+
+	if (!phy)
+		return -EINVAL;
+
+	/* turn on TRK */
+	/*
+	value = padctl_readl(padctl, XUSB_PADCTL_USB2_BIAS_PAD_CTL0);
+	value &= ~XUSB_PADCTL_USB2_BIAS_PAD_CTL0_PD;
+	padctl_writel(padctl, value, XUSB_PADCTL_USB2_BIAS_PAD_CTL0);
+	usleep_range(50, 60);
+	*/
+	value = padctl_readl(padctl, XUSB_PADCTL_USB2_BIAS_PAD_CTL1);
+	*tctrl = (value & XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TCTRL_MASK) >>
+		XUSB_PADCTL_USB2_BIAS_PAD_CTL1_TCTRL_SHIFT;
+	*pctrl = (value & XUSB_PADCTL_USB2_BIAS_PAD_CTL1_PCTRL_MASK) >>
+		XUSB_PADCTL_USB2_BIAS_PAD_CTL1_PCTRL_SHIFT;
+	value = padctl_readl(padctl, XUSB_PADCTL_USB2_OTG_PADX_CTL1(port));
+	*rpd_ctrl = (value & XUSB_PADCTL_USB2_OTG_PAD_CTL1_RPD_CTRL_MASK) >>
+		XUSB_PADCTL_USB2_OTG_PAD_CTL1_RPD_CTRL_SHIFT;
+
+	/* turn off TRK */
+	/*
+	value = padctl_readl(padctl, XUSB_PADCTL_USB2_BIAS_PAD_CTL0);
+	value |= XUSB_PADCTL_USB2_BIAS_PAD_CTL0_PD;
+	padctl_writel(padctl, value, XUSB_PADCTL_USB2_BIAS_PAD_CTL0);
+	*/
+	return 0;
+}
+EXPORT_SYMBOL(tegra210_xusb_utmi_phy_get_t_p_rpd_ctrl);
 
 static const struct phy_ops tegra210_utmi_phy_ops = {
 	.init = tegra210_utmi_phy_init,
@@ -1175,6 +1250,11 @@ static const struct phy_ops tegra210_utmi_phy_ops = {
 	.power_off = tegra210_utmi_phy_power_off,
 	.owner = THIS_MODULE,
 };
+
+static bool is_utmi_phy(struct phy *phy)
+{
+	return phy->ops == &tegra210_utmi_phy_ops;
+}
 
 static int tegra210_hsic_phy_init(struct phy *phy)
 {
@@ -1333,6 +1413,126 @@ static const struct phy_ops tegra210_hsic_phy_ops = {
 	.power_off = tegra210_hsic_phy_power_off,
 	.owner = THIS_MODULE,
 };
+
+static bool is_hsic_phy(struct phy *phy)
+{
+	return phy->ops == &tegra210_hsic_phy_ops;
+}
+
+static struct tegra_xusb_padctl *phy_get_padctl(struct phy *phy)
+{
+	void *drvdata;
+
+	if (!phy)
+		return NULL;
+
+	drvdata	= phy_get_drvdata(phy);
+	if (is_usb3_phy(phy))
+		return ((struct tegra_xusb_usb3_phy *)drvdata)->padctl;
+	else if (is_utmi_phy(phy))
+		return ((struct tegra_xusb_utmi_phy *)drvdata)->padctl;
+	else if (is_hsic_phy(phy))
+		return ((struct tegra_xusb_hsic_phy *)drvdata)->padctl;
+	else
+		return NULL;
+}
+
+static int phy_to_port(struct phy *phy)
+{
+	void *drvdata;
+
+	if (!phy)
+		return -1;
+
+	drvdata = phy_get_drvdata(phy);
+	if (is_usb3_phy(phy))
+		return ((struct tegra_xusb_usb3_phy *)drvdata)->index;
+	else if (is_utmi_phy(phy))
+		return ((struct tegra_xusb_utmi_phy *)drvdata)->index;
+	else if (is_hsic_phy(phy))
+		return ((struct tegra_xusb_hsic_phy *)drvdata)->index;
+	else
+		return -1;
+}
+
+int tegra210_xusb_get_int_src(struct phy *phy)
+{
+	struct tegra_xusb_padctl *padctl = phy_get_padctl(phy);
+	u32 value;
+
+	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+	dev_dbg(&phy->dev, "%s: ELPG_PROGRAM0: %#x\n", __func__, value);
+	return value;
+}
+EXPORT_SYMBOL(tegra210_xusb_get_int_src);
+
+int tegra210_xusb_phy_wake_enable(struct phy *phy)
+{
+	struct tegra_xusb_padctl *padctl = phy_get_padctl(phy);
+	unsigned int port = phy_to_port(phy);
+	u32 value;
+
+	if (!padctl || port < 0)
+		return -EINVAL;
+
+	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+	if (is_usb3_phy(phy)) {
+		value |= SS_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value |= SS_PORT_WAKE_INTERRUPT_ENABLE(port);
+	} else if (is_utmi_phy(phy)) {
+		value |= USB2_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value |= USB2_PORT_WAKE_INTERRUPT_ENABLE(port);
+	} else if (is_hsic_phy(phy)) {
+		value |= HSIC_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value |= HSIC_PORT_WAKE_INTERRUPT_ENABLE(port);
+	}
+	padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+	return 0;
+}
+EXPORT_SYMBOL(tegra210_xusb_phy_wake_enable);
+
+int tegra210_xusb_phy_wake_disable(struct phy *phy)
+{
+	struct tegra_xusb_padctl *padctl = phy_get_padctl(phy);
+	unsigned int port = phy_to_port(phy);
+	u32 value;
+
+	if (!padctl || port < 0)
+		return -EINVAL;
+
+	value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+	if (is_usb3_phy(phy)) {
+		value |= SS_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value &= ~SS_PORT_WAKE_INTERRUPT_ENABLE(port);
+	} else if (is_utmi_phy(phy)) {
+		value |= USB2_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value &= ~USB2_PORT_WAKE_INTERRUPT_ENABLE(port);
+	} else if (is_hsic_phy(phy)) {
+		value |= HSIC_PORT_WAKEUP_EVENT(port);
+		padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+		usleep_range(10, 20);
+		value = padctl_readl(padctl, XUSB_PADCTL_ELPG_PROGRAM0);
+		value &= ~HSIC_PORT_WAKE_INTERRUPT_ENABLE(port);
+	}
+	padctl_writel(padctl, value, XUSB_PADCTL_ELPG_PROGRAM0);
+	return 0;
+}
+EXPORT_SYMBOL(tegra210_xusb_phy_wake_disable);
 
 static void tegra210_handle_message(struct tegra_xusb_padctl *padctl,
 				    struct tegra_xusb_mbox_msg *msg)

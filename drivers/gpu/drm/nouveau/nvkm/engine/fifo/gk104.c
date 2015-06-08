@@ -377,7 +377,8 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
-	nv_wo32(base, 0x0200, lower_32_bits(base->pgd->addr));
+	/* Mark PDE as L2 un-cached */
+	nv_wo32(base, 0x0200, lower_32_bits(base->pgd->addr) | 0x4);
 	nv_wo32(base, 0x0204, upper_32_bits(base->pgd->addr));
 	nv_wo32(base, 0x0208, 0xffffffff);
 	nv_wo32(base, 0x020c, 0x000000ff);

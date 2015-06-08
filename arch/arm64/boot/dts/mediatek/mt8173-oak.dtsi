@@ -114,6 +114,28 @@
 			};
 		};
 	};
+
+	spi_gpio1: spidev@0 {
+	        compatible = "spi-gpio";
+	        #address-cells = <0x1>;
+	        #size-cells = <0>;
+
+	        gpio-sck = <&pio 9 GPIO_ACTIVE_HIGH>;
+	        gpio-miso = <&pio 5 GPIO_ACTIVE_HIGH>;
+	        gpio-mosi = <&pio 8 GPIO_ACTIVE_HIGH>;
+	        num-chipselects = <1>;
+	        cs-gpios = <&pio 6 GPIO_ACTIVE_LOW>;
+
+	        pinctrl-names = "default";
+	        pinctrl-0 = <&spi_gpio1_pins>;
+	        status = "okay";
+
+	        spi@0{
+	                compatible = "spidev";
+	                reg = <0>;
+	                spi-max-frequency = <50000000>;
+	        };
+	};
 };
 
 &afe {
@@ -537,6 +559,16 @@
 			bias-pull-up;
 		};
 	};
+
+	 spi_gpio1_pins: spidev@0 {
+	         pins1 {
+	                 pinmux = <MT8173_PIN_5_EINT5__FUNC_GPIO5>,
+	                          <MT8173_PIN_6_EINT6__FUNC_GPIO6>,
+	                          <MT8173_PIN_8_EINT8__FUNC_GPIO8>,
+	                          <MT8173_PIN_9_EINT9__FUNC_GPIO9>;
+	                 bias-disable;
+	         };
+	 };
 
 	usb_pins: usb@0 {
 		pins1 {

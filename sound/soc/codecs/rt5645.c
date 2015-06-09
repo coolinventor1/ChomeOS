@@ -21,6 +21,7 @@
 #include <linux/gpio/consumer.h>
 #include <linux/acpi.h>
 #include <linux/dmi.h>
+#include <linux/clk.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -2206,6 +2207,13 @@ static int rt5645_set_dai_sysclk(struct snd_soc_dai *dai,
 	if (freq == rt5645->sysclk && clk_id == rt5645->sysclk_src)
 		return 0;
 
+	/* FIXME: This seems more theoritical than anything: it never happens
+	 * in our setup */
+	if (clk_id == RT5645_SCLK_S_MCLK && !IS_ERR(rt5645->mclk)) {
+		freq = clk_round_rate(rt5645->mclk, freq);
+		clk_set_rate(rt5645->mclk, freq);
+	}
+
 	switch (clk_id) {
 	case RT5645_SCLK_S_MCLK:
 		reg_val |= RT5645_SCLK_SRC_MCLK;
@@ -2225,7 +2233,7 @@ static int rt5645_set_dai_sysclk(struct snd_soc_dai *dai,
 	rt5645->sysclk = freq;
 	rt5645->sysclk_src = clk_id;
 
-	dev_dbg(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
+	dev_info(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
 
 	return 0;
 }
@@ -2375,6 +2383,10 @@ static int rt5645_set_bias_level(struct snd_soc_codec *codec,
 	switch (level) {
 	case SND_SOC_BIAS_ON:
 		dev_info(codec->dev, "BIAS ON");
+		if (!IS_ERR(rt5645->mclk)) {
+			dev_info(codec->dev, "MCLK enable");
+			clk_prepare_enable(rt5645->mclk);
+		}
 		break;
 	case SND_SOC_BIAS_PREPARE:
 		dev_info(codec->dev, "BIAS PREPARE");
@@ -2403,6 +2415,10 @@ static int rt5645_set_bias_level(struct snd_soc_codec *codec,
 		snd_soc_update_bits(codec, RT5645_PWR_ANLG1,
 			RT5645_PWR_FV1 | RT5645_PWR_FV2,
 			RT5645_PWR_FV1 | RT5645_PWR_FV2);
+		if (!IS_ERR(rt5645->mclk)) {
+			dev_info(codec->dev, "MCLK disable");
+			clk_disable_unprepare(rt5645->mclk);
+		}
 		break;
 
 	case SND_SOC_BIAS_OFF:
@@ -2706,6 +2722,10 @@ static int rt5645_irq_detection(struct rt5645_priv *rt5645)
 static int rt5645_probe(struct snd_soc_codec *codec)
 {
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
+
+	rt5645->mclk = devm_clk_get(codec->dev, "mclk");
+	if (PTR_ERR(rt5645->mclk) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
 
 	rt5645->codec = codec;
 

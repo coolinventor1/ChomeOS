@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_81eff9f9",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:40:49Z",
+      "side": 1,
+      "message": "What you say makes sense, but doesn\u0027t work for some reason, and needs further debug.",
+      "parentUuid": "b971781d_aef4fbff",
+      "revId": "341b722e164d743a49ebf33d82240a38a9c8941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_65394601",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1

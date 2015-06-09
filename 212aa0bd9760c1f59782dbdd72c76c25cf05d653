@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_21b70d2a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:31:14Z",
+      "side": 1,
+      "message": "Yes, thanks for catching this.  vi.c has the same issue, which I\u0027ve also fixed.",
+      "parentUuid": "d9762c12_2c3bb75d",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9970341a_de9f25ae",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 15
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_4f77cdfa",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:31:14Z",
+      "side": 1,
+      "message": "We should just be using nvdec-\u003edev, etc.  I guess I missed some spots.\n\nAnd you\u0027re right...isp-\u003edev was never set.  Fixed.",
+      "parentUuid": "9970341a_de9f25ae",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_ac46c7cf",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 15
@@ -47,6 +83,24 @@
       "writtenOn": "2015-06-09T10:39:37Z",
       "side": 1,
       "message": "Hm, will we always have ispb if we have ispa?",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_f39fb03a",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:31:14Z",
+      "side": 1,
+      "message": "Yes, so far, for the chips that this driver will care about.  I know this is ugly.  I\u0027ll be happy to fix this if you have a cleaner suggestion.",
+      "parentUuid": "d9762c12_ac46c7cf",
       "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

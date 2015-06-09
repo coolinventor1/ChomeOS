@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9762c12_2c3bb75d",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-09T10:39:37Z",
+      "side": 1,
+      "message": "We still need to host1x_syncpt_free() all syncpts for which host1x_syncpt_request() succeeded in earlier iterations of this loop.",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_de9f25ae",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-09T10:39:37Z",
+      "side": 1,
+      "message": "We never set isp-\u003edev in probe, so it\u0027s NULL here.\n\nAlso, we use client.base.dev everywhere in this driver, while in others we use nvdec-\u003edev, etc.",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_ac46c7cf",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-09T10:39:37Z",
+      "side": 1,
+      "message": "Hm, will we always have ispb if we have ispa?",
+      "revId": "212aa0bd9760c1f59782dbdd72c76c25cf05d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

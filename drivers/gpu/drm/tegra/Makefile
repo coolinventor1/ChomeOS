@@ -23,3 +23,4 @@ tegra-drm-y := \
 	vi.o
 
 obj-$(CONFIG_DRM_TEGRA) += tegra-drm.o
+obj-$(CONFIG_VIDEO_IMX219) += camera/

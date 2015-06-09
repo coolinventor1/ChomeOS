@@ -16,6 +16,24 @@
       "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59c15c6b_61d5052d",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:39:07Z",
+      "side": 1,
+      "message": "Done.  Applied to other clients also.",
+      "parentUuid": "d9762c12_6c492f03",
+      "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

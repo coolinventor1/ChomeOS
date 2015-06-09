@@ -34,6 +34,24 @@
       "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a6d8d3_d7e704a3",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:59:41Z",
+      "side": 1,
+      "message": "Ugh, I take it back.  Platform driver data is retrieved in, for example, vic_power_on().  So we\u0027ll still want to set it back to NULL in the error case, but I\u0027ll put the platform_set_drvdata(pdev, vic) after the falcon_init() so that a falcon_init failure can just return err.",
+      "parentUuid": "59c15c6b_61d5052d",
+      "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

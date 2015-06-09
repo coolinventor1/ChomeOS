@@ -15,8 +15,7 @@
  */
 
 #include <linux/module.h>
-#include <linux/gpio.h>
-#include <linux/of_gpio.h>
+#include <linux/clk.h>
 #include <linux/regulator/consumer.h>
 #include <sound/soc.h>
 #include <sound/jack.h>
@@ -26,8 +25,8 @@
 #define MCLK_FOR_CODECS		12288000
 
 struct mt8173_rt5650_rt5676 {
-	int gpio_rt5650_mclk_en;
-	int gpio_rt5676_mclk_en;
+	struct clk *rt5650_mclk;
+	struct clk *rt5676_mclk;
 };
 
 static const struct snd_soc_dapm_widget mt8173_rt5650_rt5676_widgets[] = {
@@ -66,12 +65,8 @@ static int mt8173_rt5650_rt5676_startup(struct snd_pcm_substream *substream)
 	struct snd_soc_card *card = rtd->card;
 	struct mt8173_rt5650_rt5676 *machine = snd_soc_card_get_drvdata(card);
 
-	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
-	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
-		return 0;
-
-	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 1);
-	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 1);
+	clk_prepare_enable(machine->rt5650_mclk);
+	clk_prepare_enable(machine->rt5676_mclk);
 	return 0;
 }
 
@@ -81,12 +76,8 @@ static void mt8173_rt5650_rt5676_shutdown(struct snd_pcm_substream *substream)
 	struct snd_soc_card *card = rtd->card;
 	struct mt8173_rt5650_rt5676 *machine = snd_soc_card_get_drvdata(card);
 
-	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
-	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
-		return;
-
-	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 0);
-	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 0);
+	clk_disable_unprepare(machine->rt5650_mclk);
+	clk_disable_unprepare(machine->rt5676_mclk);
 }
 
 static int mt8173_rt5650_rt5676_hw_params(struct snd_pcm_substream *substream,
@@ -255,28 +246,18 @@ static int mt8173_rt5650_rt5676_driver_probe(struct platform_device *pdev)
 	mt8173_rt5650_rt5676_dais[1].codec_of_node =
 		mt8173_rt5650_rt5676_codecs[1].of_node;
 
-	machine->gpio_rt5650_mclk_en =
-		of_get_named_gpio(pdev->dev.of_node, "rt5650-clk-en-gpios", 0);
-
-	ret = devm_gpio_request_one(&pdev->dev,
-				    machine->gpio_rt5650_mclk_en,
-				    GPIOF_OUT_INIT_LOW, "mclk_en_5650");
-	if (ret) {
-		dev_err(&pdev->dev, "%s mclk_en_5650 req fail %d\n",
-			__func__, ret);
-		return ret;
+	machine->rt5650_mclk = devm_clk_get(&pdev->dev, "rt5650");
+	if (IS_ERR(machine->rt5650_mclk)) {
+		dev_err(&pdev->dev, "%s rt5650-mclk get fail %ld\n",
+			__func__, PTR_ERR(machine->rt5650_mclk));
+		return PTR_ERR(machine->rt5650_mclk);
 	}
 
-	machine->gpio_rt5676_mclk_en =
-		of_get_named_gpio(pdev->dev.of_node, "rt5676-clk-en-gpios", 0);
-
-	ret = devm_gpio_request_one(&pdev->dev,
-				    machine->gpio_rt5676_mclk_en,
-				    GPIOF_OUT_INIT_LOW, "mclk_en_5676");
-	if (ret) {
-		dev_err(&pdev->dev, "%s mclk_en_5676 req fail %d\n",
-			__func__, ret);
-		return ret;
+	machine->rt5676_mclk = devm_clk_get(&pdev->dev, "rt5676");
+	if (IS_ERR(machine->rt5676_mclk)) {
+		dev_err(&pdev->dev, "%s rt5676-mclk get fail %ld\n",
+			__func__, PTR_ERR(machine->rt5676_mclk));
+		return PTR_ERR(machine->rt5676_mclk);
 	}
 
 	/* set 5650 codec AVDD/DACREF/CPVDD/DBVDD voltage */

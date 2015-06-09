@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8d162dff_432770e1",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-09T22:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0995dc_155483a6",
+      "range": {
+        "startLine": 1269,
+        "startChar": 1,
+        "endLine": 1271,
+        "endChar": 45
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d031dc0_b94dc9cb",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2015-05-23T08:19:19Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 1,
+        "endLine": 1279,
+        "endChar": 45
+      },
+      "revId": "dbfe20dd99298a8be06d77a256ed50fd775d4dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d162dff_2324f4da",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-09T22:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d031dc0_b94dc9cb",
       "range": {
         "startLine": 1277,
         "startChar": 1,

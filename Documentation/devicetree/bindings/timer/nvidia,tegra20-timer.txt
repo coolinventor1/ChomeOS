@@ -5,7 +5,7 @@ running counter. The first two channels may also trigger a watchdog reset.
 
 Required properties:
 
-- compatible : should be "nvidia,tegra20-timer".
+- compatible : should be "nvidia,tegra<chip>-timer".
 - reg : Specifies base physical address and size of the registers.
 - interrupts : A list of 4 interrupts; one per timer channel.
 - clocks : Must contain one entry, for the module clock.

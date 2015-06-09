@@ -897,6 +897,7 @@ static inline void device_unlock(struct device *dev)
 }
 
 void driver_init(void);
+void driver_give_up_on_deferrals(void);
 
 /*
  * High level routines for use by the bus drivers

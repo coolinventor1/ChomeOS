@@ -838,6 +838,13 @@ static int __ref kernel_init(void *unused)
 	int ret;
 
 	kernel_init_freeable();
+
+	/*
+	 * Give up on deferred probing. Everything that could have been
+	 * resolved, shoudl have been resolved by now,
+	 */
+	driver_give_up_on_deferrals();
+
 	/* need to finish all async __init code before freeing the memory */
 	async_synchronize_full();
 	free_initmem();

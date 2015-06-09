@@ -180,6 +180,39 @@ static int deferred_probe_initcall(void)
 }
 late_initcall(deferred_probe_initcall);
 
+/*
+ * This flushes the deferred work queue and then waits for whatever
+ * asynchronous probes to complete as well, giving drivers last chance
+ * to try and bind to devices. Afterwards we disable deferred probing.
+ */
+static void deferrals_disable(struct work_struct *work)
+{
+	pr_info("Final chance for deferrals to complete\n");
+	flush_workqueue(deferred_wq);
+	wait_for_device_probe();
+
+	pr_info("Disabling deferred probes\n");
+	driver_deferred_probe_enable = false;
+}
+
+static DECLARE_WORK(give_up_on_deferrals_work, deferrals_disable);
+
+/*
+ * At the very end of kernel init process we disable deferred
+ * processing assuming that whatever drivers could bind to devices
+ * would do so by now.
+ */
+void driver_give_up_on_deferrals(void)
+{
+	/*
+	 * We are using workqueue instead of calling directly so that
+	 * boot process does not stall while we are flushing deferred
+	 * work queue and waiting for any outstanding asynchronous
+	 * probes.
+	 */
+	schedule_work(&give_up_on_deferrals_work);
+}
+
 static void driver_bound(struct device *dev)
 {
 	if (klist_node_attached(&dev->p->knode_driver)) {

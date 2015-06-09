@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9762c12_6c492f03",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-09T08:34:07Z",
+      "side": 1,
+      "message": "Nit: perhaps alternatively just call platform_set_drvdata() at the end of the function before return 0?",
+      "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

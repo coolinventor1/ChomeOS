@@ -30,6 +30,11 @@
 #include "linux/dmi.h"
 #include "linux/mfd/cros_ec_pd_update.h"
 
+#ifdef CONFIG_SND_HDA_I915
+#include <sound/core.h>
+static bool (*hda_device)(void);
+#endif
+
 /* HDMI/DVI modes ignore everything but the last 2 items. So we share
  * them for both DP and FDI transports, allowing those ports to
  * automatically adapt to HDMI connections as well
@@ -396,7 +401,23 @@ void hsw_fdi_link_train(struct drm_crtc *crtc)
 	DRM_ERROR("FDI link training failed!\n");
 }
 
-static void intel_ddi_mode_set(struct intel_encoder *encoder)
+#ifdef CONFIG_SND_HDA_I915
+static bool hda_device_probe(void)
+{
+       bool ret ;
+
+       hda_device = symbol_request(snd_hda_chip_probe);
+       if (!hda_device) {
+               DRM_DEBUG_DRIVER(" hda_device_probe symbol get fail\n");
+               return false;
+       }
+
+       ret  =  hda_device();
+       return ret;
+}
+#endif
+
+static int intel_ddi_mode_set(struct intel_encoder *encoder)
 {
 	struct intel_crtc *crtc = to_intel_crtc(encoder->base.crtc);
 	int port = intel_ddi_get_encoder_port(encoder);
@@ -421,6 +442,17 @@ static void intel_ddi_mode_set(struct intel_encoder *encoder)
 			DRM_DEBUG_DRIVER("DP audio on pipe %c on DDI\n",
 					 pipe_name(crtc->pipe));
 
+#ifdef CONFIG_SND_HDA_I915
+			/* Checking for HDA device readiness before writing ELD
+			 * data otherwise audio is reading NULL ELD data , so defer
+			 * writing ELD data till audio device is ready
+			 */
+			if (hda_device_probe() == false) {
+				DRM_DEBUG_DRIVER(" Defer writing ELD data \n");
+				return -EINVAL;
+			}
+#endif
+
 			/* write eld */
 			DRM_DEBUG_DRIVER("DP audio: write eld information\n");
 			intel_write_eld(&encoder->base, adjusted_mode);
@@ -436,6 +468,17 @@ static void intel_ddi_mode_set(struct intel_encoder *encoder)
 			DRM_DEBUG_DRIVER("HDMI audio on pipe %c on DDI\n",
 					 pipe_name(crtc->pipe));
 
+#ifdef CONFIG_SND_HDA_I915
+			/* Checking for HDA device readiness before writing ELD
+			 * data otherwise audio is reading NULL ELD data , so defer
+			 * writing ELD data till audio device is ready
+			 */
+			if (hda_device_probe() == false) {
+				DRM_DEBUG_DRIVER(" Defer writing ELD data \n");
+				return -EINVAL;
+			}
+#endif
+
 			/* write eld */
 			DRM_DEBUG_DRIVER("HDMI audio: write eld information\n");
 			intel_write_eld(&encoder->base, adjusted_mode);
@@ -443,6 +486,7 @@ static void intel_ddi_mode_set(struct intel_encoder *encoder)
 
 		intel_hdmi->set_infoframes(&encoder->base, adjusted_mode);
 	}
+	return 0;
 }
 
 static struct intel_encoder *

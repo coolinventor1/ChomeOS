@@ -78,6 +78,7 @@ static int probe_only[SNDRV_CARDS];
 static int jackpoll_ms[SNDRV_CARDS];
 static bool single_cmd;
 static int enable_msi = -1;
+static bool snd_hda_ready;
 #ifdef CONFIG_SND_HDA_PATCH_LOADER
 static char *patch[SNDRV_CARDS];
 #endif
@@ -1686,6 +1687,13 @@ static unsigned int azx_max_codecs[AZX_NUM_DRIVERS] = {
 	[AZX_DRIVER_TERA] = 1,
 };
 
+/* export chip running succesful to display driver */
+bool snd_hda_chip_probe(void)
+{
+	return snd_hda_ready;
+}
+EXPORT_SYMBOL(snd_hda_chip_probe);
+
 static int azx_probe_continue(struct azx *chip)
 {
 	int dev = chip->dev_index;
@@ -1751,6 +1759,7 @@ static int azx_probe_continue(struct azx *chip)
 		goto out_free;
 
 	chip->running = 1;
+	snd_hda_ready = true;
 	power_down_all_codecs(chip);
 	azx_notifier_register(chip);
 	azx_add_card_list(chip);

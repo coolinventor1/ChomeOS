@@ -26,12 +26,14 @@
 #include "mediatek_drm_gem.h"
 #include "mediatek_drm_ddp.h"
 #include "mediatek_drm_ddp_comp.h"
+#include "mediatek_drm_plane.h"
 
 
 struct crtc_ext_context {
 	struct device		*dev;
 	struct drm_device	*drm_dev;
 	struct mtk_drm_crtc	*crtc;
+	struct mediatek_drm_plane		planes[OVL_LAYER_NR];
 	int	pipe;
 
 	struct device		*ddp_dev;
@@ -47,6 +49,7 @@ struct crtc_ext_context {
 
 	bool			pending_ovl_config;
 	bool			pending_ovl_enable;
+	unsigned int		pending_ovl_zpos;
 	unsigned int		pending_ovl_addr;
 	unsigned int		pending_ovl_width;
 	unsigned int		pending_ovl_height;
@@ -154,7 +157,7 @@ static void crtc_ext_disable_vblank(struct mtk_drm_crtc *crtc)
 }
 
 static void crtc_ext_ovl_layer_config(struct mtk_drm_crtc *crtc,
-	bool enable, unsigned int addr)
+	bool enable, unsigned int zpos, unsigned int addr)
 {
 	struct crtc_ext_context *ctx = (struct crtc_ext_context *)crtc->ctx;
 	unsigned int pitch = 0;
@@ -164,6 +167,7 @@ static void crtc_ext_ovl_layer_config(struct mtk_drm_crtc *crtc,
 
 	ctx->pending_ovl_enable = enable;
 	if (enable) {
+		ctx->pending_ovl_zpos = zpos;
 		ctx->pending_ovl_addr = addr;
 		ctx->pending_ovl_width = crtc->base.mode.hdisplay;
 		ctx->pending_ovl_height = crtc->base.mode.vdisplay;
@@ -202,6 +206,7 @@ static void crtc_ext_irq(struct crtc_ext_context *ctx)
 	if (ctx->pending_ovl_config) {
 		ctx->pending_ovl_config = false;
 		mediatek_ovl_layer_config(ctx->ovl1_regs,
+			ctx->pending_ovl_zpos,
 			ctx->pending_ovl_enable,
 			ctx->pending_ovl_addr,
 			ctx->pending_ovl_width,
@@ -250,6 +255,8 @@ static int crtc_ext_bind(struct device *dev, struct device *master, void *data)
 {
 	struct crtc_ext_context *ctx = dev_get_drvdata(dev);
 	struct drm_device *drm_dev = data;
+	enum drm_plane_type type;
+	unsigned int zpos;
 	int ret;
 
 	ret = crtc_ext_ctx_initialize(ctx, drm_dev);
@@ -258,8 +265,17 @@ static int crtc_ext_bind(struct device *dev, struct device *master, void *data)
 		return ret;
 	}
 
-	ctx->crtc = mtk_drm_crtc_create(drm_dev, ctx->pipe,
-		&crtc_ext_crtc_ops, ctx);
+	for (zpos = 0; zpos < OVL_LAYER_NR; zpos++) {
+		type = (zpos == 0) ? DRM_PLANE_TYPE_PRIMARY :
+						DRM_PLANE_TYPE_OVERLAY;
+		ret = mediatek_plane_init(drm_dev, &ctx->planes[zpos],
+					1 << ctx->pipe, type, zpos);
+		if (ret)
+			return ret;
+	}
+
+	ctx->crtc = mtk_drm_crtc_create(drm_dev, &(ctx->planes[0].base),
+		ctx->pipe, &crtc_ext_crtc_ops, ctx);
 
 	if (IS_ERR(ctx->crtc)) {
 		crtc_ext_ctx_remove(ctx);

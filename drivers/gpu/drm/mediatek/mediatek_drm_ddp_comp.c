@@ -226,9 +226,9 @@ static unsigned int ovl_fmt_convert(unsigned int fmt)
 	}
 }
 
-void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
-	unsigned int addr, unsigned int width, unsigned int height,
-	unsigned int pitch,	unsigned int format)
+void mediatek_ovl_layer_config(void __iomem *ovl_base, unsigned int layer,
+	bool enabled, unsigned int addr, unsigned int width,
+	unsigned int height, unsigned int pitch,	unsigned int format)
 {
 	unsigned int reg;
 	unsigned int dst_x = 0;

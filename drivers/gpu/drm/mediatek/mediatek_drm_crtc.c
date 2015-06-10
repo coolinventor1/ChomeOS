@@ -22,6 +22,7 @@
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_fb.h"
 #include "mediatek_drm_gem.h"
+#include "mediatek_drm_plane.h"
 
 
 void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
@@ -41,8 +42,18 @@ void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 static void mediatek_drm_crtc_pending_ovl_config(struct mtk_drm_crtc *mtk_crtc,
 	bool enable, unsigned int addr)
 {
-	if (mtk_crtc->ops && mtk_crtc->ops->ovl_layer_config)
-		mtk_crtc->ops->ovl_layer_config(mtk_crtc, enable, addr);
+	struct drm_crtc *crtc = &mtk_crtc->base;
+	struct drm_framebuffer *fb = crtc->primary->fb;
+	unsigned int crtc_w, crtc_h;
+
+	if (fb) {
+		crtc_w = fb->width - crtc->x;
+		crtc_h = fb->height - crtc->y;
+	}
+
+	mediatek_update_plane(crtc->primary, crtc, crtc->primary->fb, 0, 0,
+		crtc_w, crtc_h, crtc->x, crtc->y,
+		crtc_w, crtc_h);
 }
 
 static void mediatek_drm_crtc_pending_ovl_cursor_config(
@@ -394,7 +405,7 @@ static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
 };
 
 struct mtk_drm_crtc *mtk_drm_crtc_create(
-	struct drm_device *drm_dev, int pipe,
+	struct drm_device *drm_dev, struct drm_plane *primary, int pipe,
 	struct mediatek_drm_crtc_ops *ops,
 	void *ctx)
 {
@@ -414,7 +425,8 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(
 
 	priv->crtc[pipe] = &mtk_crtc->base;
 
-	drm_crtc_init(drm_dev, &mtk_crtc->base, &mediatek_crtc_funcs);
+	drm_crtc_init_with_planes(drm_dev, &mtk_crtc->base, primary, NULL,
+		&mediatek_crtc_funcs);
 	drm_crtc_helper_add(&mtk_crtc->base, &mediatek_crtc_helper_funcs);
 
 	mtk_crtc->fence_context = fence_context_alloc(1);

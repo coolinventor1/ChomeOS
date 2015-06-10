@@ -26,7 +26,7 @@ struct mediatek_drm_crtc_ops {
 	int (*enable_vblank)(struct mtk_drm_crtc *crtc);
 	void (*disable_vblank)(struct mtk_drm_crtc *crtc);
 	void (*ovl_layer_config)(struct mtk_drm_crtc *crtc,
-		bool enable, unsigned int addr);
+		bool enable, unsigned int zpos, unsigned int addr);
 	void (*ovl_layer_config_cursor)(struct mtk_drm_crtc *crtc,
 		bool enable, unsigned int addr);
 };
@@ -80,7 +80,7 @@ struct mtk_drm_crtc {
 #define to_mtk_crtc(x) container_of(x, struct mtk_drm_crtc, base)
 
 struct mtk_drm_crtc *mtk_drm_crtc_create(
-	struct drm_device *drm_dev,	int pipe,
+	struct drm_device *drm_dev, struct drm_plane *primary, int pipe,
 	struct mediatek_drm_crtc_ops *ops,
 	void *ctx);
 void mtk_drm_crtc_irq(struct mtk_drm_crtc *mtk_crtc);

@@ -2,6 +2,368 @@
   "comments": [
     {
       "key": {
+        "uuid": "193e044a_e9aa4ddf",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "#includes should be sorted.",
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_a5956949",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t a great way to do polling.  It\u0027s better to do something like:\n\ntimeout \u003d jiffies + msecs_to_jiffies(...);\nwhile (time_before(jiffies, timeout) {\n    // poll\n};",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 17
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5934fc65_089d2beb",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "The DMA buffers were allocated via dma_alloc_coherent(), so I don\u0027t thee the dma_sync_* operations are necessary.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 39
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_a82f7314",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Use dma_request_slave_channel()",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 2
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_684a9bd9",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 688,
+        "startChar": 1,
+        "endLine": 688,
+        "endChar": 43
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "193e044a_29f27513",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "The warning Vincent mentioned is because you\u0027re making a devm_* allocation with the device before it\u0027s been registered with the driver core (setup() is called before the SPI core actually registers the SPI device).",
+      "range": {
+        "startLine": 950,
+        "startChar": 9,
+        "endLine": 950,
+        "endChar": 39
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3937486d_aaa43390",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "The SPI core already does this for you.  Same goes for the other ops.",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 2
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_68d17b73",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Why is this necessary?  setup() should not be changing CS.",
+      "range": {
+        "startLine": 964,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 66
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99fcb4c6_aabacb5d",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Please use the SPI core\u0027s message handling (i.e. providing a transfer_one() rather than a transfer_one_message() callback).  It will also handle the DMA mapping stuff if you provide a can_dma() callback.\n\nSee spi-rockchip.c and spi-img-spfi.c upstream for examples.",
+      "range": {
+        "startLine": 1008,
+        "startChar": 0,
+        "endLine": 1009,
+        "endChar": 26
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_2844a3c6",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "The dmaengine subsystem will parse the slave_id when the channel is requested.  This driver shouldn\u0027t need to parse it\u0027s slave_id.",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 33
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_a8189303",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Why would this be necessary?",
+      "range": {
+        "startLine": 1305,
+        "startChar": 0,
+        "endLine": 1306,
+        "endChar": 32
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_e897abca",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Needs a binding document in a separate patch.",
+      "range": {
+        "startLine": 1312,
+        "startChar": 18,
+        "endLine": 1312,
+        "endChar": 38
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_a891b3d7",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "This driver only supports probing via DT - there will never be platform data...",
+      "range": {
+        "startLine": 1322,
+        "startChar": 1,
+        "endLine": 1322,
+        "endChar": 66
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_8896f7cb",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "... and there will always be an of_node.",
+      "range": {
+        "startLine": 1326,
+        "startChar": 1,
+        "endLine": 1326,
+        "endChar": 23
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_0841e7b6",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "devm_request_threaded_irq()?",
+      "range": {
+        "startLine": 1387,
+        "startChar": 7,
+        "endLine": 1387,
+        "endChar": 27
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_657191d5",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "nit: extra whitespace in this line",
+      "range": {
+        "startLine": 1453,
+        "startChar": 0,
+        "endLine": 1453,
+        "endChar": 71
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d902ac8c_c67d02e1",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -18,6 +380,92 @@
         "startChar": 7,
         "endLine": 1459,
         "endChar": 34
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_a8bad35d",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Wrong indentation.  Also needs a newline afterwards.",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1579,
+        "endChar": 3
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_4500cd32",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 1583,
+        "startChar": 3,
+        "endLine": 1583,
+        "endChar": 24
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f94050d5_dffe1b7d",
+        "filename": "include/linux/spi/qspi-tegra.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "All of this is private to the driver, so it should just go in the driver itself.",
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_45456d61",
+        "filename": "include/linux/spi/qspi-tegra.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-10T02:02:37Z",
+      "side": 1,
+      "message": "Since it only probes via DT, there\u0027s no point in having a separate platform_data struct.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
       },
       "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

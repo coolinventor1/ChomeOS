@@ -13,6 +13,7 @@
  */
 
 #include <drm/drmP.h>
+#include <drm/drm_plane_helper.h>
 
 #include "mediatek_drm_plane.h"
 #include "mediatek_drm_crtc.h"
@@ -170,9 +171,35 @@ static int mediatek_disable_plane(struct drm_plane *plane)
 }
 
 static struct drm_plane_funcs mediatek_plane_funcs = {
-	.update_plane	= mediatek_update_plane,
+	.update_plane	= drm_plane_helper_update,
 	.disable_plane	= mediatek_disable_plane,
 	.destroy	= drm_plane_cleanup,
+};
+
+static int mediatek_plane_atomic_check(struct drm_plane *plane,
+	struct drm_plane_state *state)
+{
+	return mediatek_check_plane(plane, state->fb);
+}
+
+static void mediatek_plane_atomic_update(struct drm_plane *plane,
+	struct drm_plane_state *old_state)
+{
+	struct drm_plane_state *state = plane->state;
+
+	if (!state->crtc)
+		return;
+
+	mediatek_update_plane(plane, state->crtc, state->fb,
+		state->crtc_x, state->crtc_y,
+		state->crtc_w, state->crtc_h,
+		state->src_x, state->src_y,
+		state->src_w, state->src_h);
+}
+
+static const struct drm_plane_helper_funcs plane_helper_funcs = {
+	.atomic_check = mediatek_plane_atomic_check,
+	.atomic_update = mediatek_plane_atomic_update,
 };
 
 static void mediatek_plane_attach_zpos_property(struct drm_plane *plane,
@@ -210,6 +237,8 @@ int mediatek_plane_init(struct drm_device *dev,
 		DRM_ERROR("failed to initialize plane\n");
 		return err;
 	}
+
+	drm_plane_helper_add(&mediatek_plane->base, &plane_helper_funcs);
 
 	mediatek_plane->zpos = zpos;
 

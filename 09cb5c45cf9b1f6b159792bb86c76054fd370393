@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9970341a_c40f5335",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-edp.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T22:19:13Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "09cb5c45cf9b1f6b159792bb86c76054fd370393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f919300f_d74fdc39",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-10T19:51:59Z",
+      "side": 1,
+      "message": "Probably something that can go into isp_config, this can happen in a follow-up if you\u0027d like.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "8dee49c1b697241ff352051dcb45433c5b5b50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

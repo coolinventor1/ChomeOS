@@ -19,6 +19,7 @@
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_fb_helper.h>
+#include <drm/drm_sync_helper.h>
 
 #include <linux/module.h>
 #include <linux/component.h>
@@ -32,6 +33,10 @@
 struct drm_device;
 struct drm_connector;
 
+struct rockchip_atomic_commit;
+struct vop_win_data;
+struct vop;
+
 /*
  * Rockchip drm_file private structure.
  *
@@ -39,6 +44,43 @@ struct drm_connector;
  */
 struct rockchip_drm_file_private {
 	struct list_head		gem_cpu_acquire_list;
+};
+
+#define to_vop_win(x) container_of(x, struct vop_win, base)
+
+struct vop_plane_state {
+	struct drm_plane_state base;
+
+	uint32_t dsp_info;
+	uint32_t dsp_st;
+	uint32_t lb_mode;
+	dma_addr_t yrgb_mst;
+	bool enable;
+
+#ifdef CONFIG_DRM_DMA_SYNC
+	struct drm_reservation_cb rcb;
+	struct fence *fence;
+#endif
+};
+
+static inline struct vop_plane_state *
+to_vop_plane_state(struct drm_plane_state *state)
+{
+	if (!state)
+		return NULL;
+
+	return container_of(state, struct vop_plane_state, base);
+}
+
+struct vop_win {
+	struct drm_plane base;
+	const struct vop_win_data *data;
+	struct vop *vop;
+
+#ifdef CONFIG_DRM_DMA_SYNC
+	unsigned fence_context;
+	atomic_t fence_seqno;
+#endif
 };
 
 /*
@@ -59,7 +101,7 @@ struct rockchip_drm_private {
 #endif
 	struct work_struct commit_work;
 	struct mutex commit_lock;
-	struct drm_atomic_state *commit_state;
+	struct rockchip_atomic_commit *commit;
 	struct completion commit_complete;
 };
 

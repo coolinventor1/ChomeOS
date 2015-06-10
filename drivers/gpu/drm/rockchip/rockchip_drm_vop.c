@@ -63,32 +63,7 @@
 		vop_readl(vop, win->base + win->phy->yrgb_mst.offset)
 
 #define to_vop(x) container_of(x, struct vop, crtc)
-#define to_vop_win(x) container_of(x, struct vop_win, base)
-
-struct vop_plane_state {
-	struct drm_plane_state base;
-
-	uint32_t dsp_info;
-	uint32_t dsp_st;
 	uint32_t lb_mode;
-	dma_addr_t yrgb_mst;
-	bool enable;
-};
-
-static inline struct vop_plane_state *
-to_vop_plane_state(struct drm_plane_state *state)
-{
-	if (!state)
-		return NULL;
-
-	return container_of(state, struct vop_plane_state, base);
-}
-
-struct vop_win {
-	struct drm_plane base;
-	const struct vop_win_data *data;
-	struct vop *vop;
-};
 
 struct vop {
 	struct drm_crtc crtc;
@@ -708,6 +683,9 @@ vop_plane_atomic_duplicate_state(struct drm_plane *plane)
 
 	if (vop_state->base.fb)
 		drm_framebuffer_reference(vop_state->base.fb);
+#ifdef CONFIG_DRM_DMA_SYNC
+	fence_get(vop_state->fence);
+#endif
 
 	return &vop_state->base;
 }
@@ -719,6 +697,9 @@ static void vop_plane_atomic_destroy_state(struct drm_plane *plane,
 
 	if (state->fb)
 		drm_framebuffer_unreference(state->fb);
+#ifdef CONFIG_DRM_DMA_SYNC
+	fence_put(vop_state->fence);
+#endif
 
 	kfree(vop_state);
 }
@@ -1546,6 +1527,10 @@ static void vop_win_init(struct vop *vop)
 
 		vop_win->data = win_data;
 		vop_win->vop = vop;
+#ifdef CONFIG_DRM_DMA_SYNC
+		vop_win->fence_context = fence_context_alloc(1);
+		atomic_set(&vop_win->fence_seqno, 0);
+#endif
 	}
 }
 

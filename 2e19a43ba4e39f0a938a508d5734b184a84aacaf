@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9970341a_01415db6",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Is there a good reason this uses the s_cpu? The only caller seems to be tegra_edp_update_limit which already has the cpu_edp structure which is known to be initialized.\nThis also clarifies things so when you have something like tegra_cpu_edp_update_thermal_index, it\u0027s clear that when the temperature is being updated, it\u0027s also being used when it gets to this function through tegra_edp_update_limit.",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_21dd798d",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Some version of the comments from draft 1 should be included here because the existing comment isn\u0027t useful for readers of the code.",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_35ccda2d",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Can you add a comment to explain why it\u0027s being quantized to 4 degrees?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_ff305ff2",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "This isn\u0027t a cpufreq event is it?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_15eefe83",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "hcpu?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_01ef9d29",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "hijack",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_55e87674",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "I think this would be more readable if this was in the previous if statement where ret is actually set.",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_75ed7283",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Nit: how come one is called _notify and one is called _notifier?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_bf36e7ed",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "hijack",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_d5fb863d",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Protect with PPV?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_1fcd3b5b",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "Protect with PPV?  Also, move together with other initialization.",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_3fd2f7fb",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "cpufreq_unregister_notifier and the other things that need to be cleaned up?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_15c7de0b",
+        "filename": "include/soc/tegra/tegra-edp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-10T18:58:19Z",
+      "side": 1,
+      "message": "How come you changed only tegra_cpu_edp_ready to static inline?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

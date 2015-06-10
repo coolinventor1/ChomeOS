@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "b9fdf8c1_0befa129",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-10T07:27:55Z",
+      "side": 1,
+      "message": "That\u0027s actually on purpose. The Tegra IOMMU is never hooked up to the DMA API madness, so IOMMU integration with the DMA API isn\u0027t going to work. This might change at some point in the future as the DMA/IOMMU integration matures upstream, but until that time none of the allocated DMA memory is automatically mapped through IOMMU.",
+      "parentUuid": "59c15c6b_81eff9f9",
+      "revId": "341b722e164d743a49ebf33d82240a38a9c8941d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_65394601",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1

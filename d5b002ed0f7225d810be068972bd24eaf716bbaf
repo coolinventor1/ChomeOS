@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b971781d_b988c7a6",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2015-06-10T09:46:08Z",
+      "side": 1,
+      "message": "no, it won\u0027t break other byt boards. This only takes effect when bios has claimed speaker obj. This should be depended on customized bios.",
+      "parentUuid": "9970341a_7e49d102",
+      "revId": "d5b002ed0f7225d810be068972bd24eaf716bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_8c490be5",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1

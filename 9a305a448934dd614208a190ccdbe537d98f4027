@@ -52,6 +52,24 @@
       "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9fdf8c1_4bf599f9",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-10T07:27:55Z",
+      "side": 1,
+      "message": "This is completely unnecessary. If you look at the implementation of really_probe() (drivers/base/dd.c) it will reset the driver data to NULL for you on failure.",
+      "parentUuid": "b9a6d8d3_d7e704a3",
+      "revId": "9a305a448934dd614208a190ccdbe537d98f4027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

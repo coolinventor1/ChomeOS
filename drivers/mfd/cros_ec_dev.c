@@ -399,6 +399,31 @@ static int cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
 			       NULL, 0, NULL);
 }
 
+static const struct mfd_cell cros_ec_sensors_devs[] = {
+	{
+		.name = "cros-ec-sensors",
+	},
+};
+
+/**
+ * cros_ec_sensors_register - register EC sensor hub.
+ *
+ * @ec_dev Pointer to cros_ec_device
+ * @return 0 if ok, -ve on error
+ *
+ * Return 0 if successfully registered EC drivers. Return -ENODEV if EC does
+ * not have sensors or we can't read from the EC.
+ */
+static int cros_ec_sensors_register(struct cros_ec_dev *ec)
+{
+	static int cros_ec_sensors_id;
+
+	return mfd_add_devices(ec->dev, cros_ec_sensors_id++,
+			cros_ec_sensors_devs,
+			ARRAY_SIZE(cros_ec_sensors_devs),
+			NULL, 0, NULL);
+}
+
 static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOMEM;
@@ -458,6 +483,13 @@ static int ec_device_probe(struct platform_device *pdev)
 		retval = cros_ec_usb_pd_charger_register(ec);
 		if (retval)
 			dev_err(dev, "failed to add usb-pd-charger device\n");
+	}
+
+	/* check whether this EC instance has the PD charge manager */
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE)) {
+		retval = cros_ec_sensors_register(ec);
+		if (retval)
+			dev_err(dev, "failed to add sensor hub device\n");
 	}
 
 	/* Take control of the lightbar from the EC. */

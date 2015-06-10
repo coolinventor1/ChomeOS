@@ -23,6 +23,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
 #include <linux/slab.h>
+#include <linux/usb/of.h>
 #include <linux/workqueue.h>
 
 #include <soc/tegra/fuse.h>
@@ -625,6 +626,32 @@ static void tegra_xusb_phy_mbox_rx(struct mbox_client *cl, void *data)
 	}
 }
 
+int tegra_xusb_utmi_set_vbus_override(struct phy *phy)
+{
+	struct tegra_xusb_utmi_phy *utmi = phy_get_drvdata(phy);
+	struct tegra_xusb_padctl *padctl = utmi->padctl;
+
+	if (!padctl->soc->utmi_vbus_override)
+		return -ENOTSUPP;
+
+	padctl->soc->utmi_vbus_override(utmi, true);
+	return 0;
+}
+EXPORT_SYMBOL_GPL(tegra_xusb_utmi_set_vbus_override);
+
+int tegra_xusb_utmi_clear_vbus_override(struct phy *phy)
+{
+	struct tegra_xusb_utmi_phy *utmi = phy_get_drvdata(phy);
+	struct tegra_xusb_padctl *padctl = utmi->padctl;
+
+	if (!padctl->soc->utmi_vbus_override)
+		return -ENOTSUPP;
+
+	padctl->soc->utmi_vbus_override(utmi, false);
+	return 0;
+}
+EXPORT_SYMBOL_GPL(tegra_xusb_utmi_clear_vbus_override);
+
 static struct phy *tegra_xusb_padctl_xlate(struct device *dev,
 					   struct of_phandle_args *args)
 {
@@ -810,6 +837,7 @@ static struct phy *tegra_xusb_utmi_phy_create(struct tegra_xusb_padctl *padctl,
 	phy_set_drvdata(phy, utmi);
 	utmi->padctl = padctl;
 	utmi->index = index;
+	utmi->dr_mode = of_usb_get_dr_mode(np);
 
 	utmi->supply = devm_regulator_get(&phy->dev, "vbus");
 	if (IS_ERR(utmi->supply))

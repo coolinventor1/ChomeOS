@@ -19,6 +19,7 @@
 #include <linux/mailbox_client.h>
 #include <linux/mutex.h>
 #include <linux/pinctrl/pinctrl.h>
+#include <linux/usb/of.h>
 #include <linux/workqueue.h>
 
 #include <soc/tegra/xusb.h>
@@ -30,6 +31,7 @@ struct phy_provider;
 struct platform_device;
 struct regulator;
 struct tegra_xusb_padctl;
+struct tegra_xusb_utmi_phy;
 
 struct tegra_xusb_padctl_function {
 	const char *name;
@@ -60,6 +62,7 @@ struct tegra_xusb_padctl_soc {
 
 	const struct phy_ops *utmi_phy_ops;
 	unsigned int num_utmi_phys;
+	void (*utmi_vbus_override)(struct tegra_xusb_utmi_phy *utmi, bool set);
 
 	const struct phy_ops *hsic_phy_ops;
 	unsigned int num_hsic_phys;
@@ -68,7 +71,6 @@ struct tegra_xusb_padctl_soc {
 	bool (*is_phy_message)(struct tegra_xusb_mbox_msg *msg);
 	void (*handle_message)(struct tegra_xusb_padctl *padctl,
 			       struct tegra_xusb_mbox_msg *msg);
-
 	int (*probe)(struct tegra_xusb_padctl *padctl);
 	void (*remove)(struct tegra_xusb_padctl *padctl);
 };
@@ -104,6 +106,7 @@ struct tegra_xusb_utmi_phy {
 
 	u32 hs_curr_level_offset;
 	struct regulator *supply;
+	enum usb_dr_mode dr_mode;
 };
 
 struct tegra_xusb_hsic_phy {

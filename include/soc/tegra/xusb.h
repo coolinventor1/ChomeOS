@@ -45,6 +45,9 @@ struct tegra_xusb_mbox_msg {
 
 struct phy;
 
+extern int tegra_xusb_utmi_set_vbus_override(struct phy *phy);
+extern int tegra_xusb_utmi_clear_vbus_override(struct phy *phy);
+
 extern int tegra210_xusb_phy_wake_enable(struct phy *phy);
 extern int tegra210_xusb_phy_wake_disable(struct phy *phy);
 

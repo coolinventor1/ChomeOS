@@ -462,6 +462,42 @@ static irqreturn_t accel_capture(int irq, void *p)
 	return IRQ_HANDLED;
 }
 
+#if CONFIG_IIO_CROS_EC_SENSORS_RING
+static ssize_t cros_ec_sensors_flush(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec
+		*chan, const char *buf,
+		size_t len)
+{
+	struct cros_ec_sensors_state *state = iio_priv(indio_dev);
+	bool flush;
+	int ret = 0;
+
+	ret = strtobool(buf, &flush);
+	if (ret < 0)
+		return ret;
+	if (!flush)
+		return -EINVAL;
+
+	CROS_EC_SENSORS_LOCK(state);
+	state->core.param.cmd = MOTIONSENSE_CMD_FIFO_FLUSH;
+	ret = send_motion_host_cmd(&state->core, NULL, 0);
+	if (ret != 0)
+		dev_warn(&indio_dev->dev, "Unable to flush sensor\n");
+	CROS_EC_SENSORS_UNLOCK(state);
+	return ret ? ret : len;
+}
+
+static const struct iio_chan_spec_ext_info cros_ec_sensors_flush_info[] = {
+        {
+                .name = "flush",
+                .shared = IIO_SHARED_BY_TYPE,
+                .write = cros_ec_sensors_flush
+        },
+        { },
+};
+#endif
+
+
 static int cros_ec_sensors_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -535,6 +571,9 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		channel->extend_name =
 			cros_ec_loc[state->core.resp.info.location];
 		channel->scan_index = i;
+#if CONFIG_IIO_CROS_EC_SENSORS_RING
+		channel->ext_info = cros_ec_sensors_flush_info;
+#endif
 	}
 
 	/* Timestamp */

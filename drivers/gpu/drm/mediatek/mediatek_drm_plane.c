@@ -51,6 +51,9 @@ int mediatek_check_plane(struct drm_plane *plane, struct drm_framebuffer *fb)
 	struct mtk_drm_gem_buf *buffer =
 		to_mtk_gem_obj(mtk_fb->gem_obj[0])->buffer;
 
+	if (!fb)
+		return 0;
+
 	if (!buffer) {
 		DRM_DEBUG_KMS("buffer is null\n");
 		return -EFAULT;
@@ -158,21 +161,9 @@ mediatek_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	return 0;
 }
 
-static int mediatek_disable_plane(struct drm_plane *plane)
-{
-	struct mediatek_drm_plane *mediatek_plane = to_mediatek_plane(plane);
-	struct mtk_drm_crtc *mediatek_crtc = to_mtk_crtc(plane->crtc);
-
-	if (mediatek_crtc && mediatek_crtc->ops->ovl_layer_config)
-		mediatek_crtc->ops->ovl_layer_config(mediatek_crtc,
-			false, 0);
-
-	return 0;
-}
-
 static struct drm_plane_funcs mediatek_plane_funcs = {
 	.update_plane	= drm_plane_helper_update,
-	.disable_plane	= mediatek_disable_plane,
+	.disable_plane	= drm_plane_helper_disable,
 	.destroy	= drm_plane_cleanup,
 };
 
@@ -195,6 +186,20 @@ static void mediatek_plane_atomic_update(struct drm_plane *plane,
 		state->crtc_w, state->crtc_h,
 		state->src_x, state->src_y,
 		state->src_w, state->src_h);
+}
+
+static void mediatek_plane_atomic_disable(struct drm_plane *plane,
+	struct drm_plane_state *old_state)
+{
+	struct mediatek_drm_plane *mediatek_plane = to_mediatek_plane(plane);
+	struct mtk_drm_crtc *mediatek_crtc = to_mtk_crtc(old_state->crtc);
+
+	if (!old_state->crtc)
+		return;
+
+	if (mediatek_crtc && mediatek_crtc->ops->ovl_layer_config)
+		mediatek_crtc->ops->ovl_layer_config(mediatek_crtc,
+			false, 0);
 }
 
 static const struct drm_plane_helper_funcs plane_helper_funcs = {

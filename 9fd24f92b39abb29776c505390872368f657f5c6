@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b971781d_74dc960e",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-06-10T08:07:34Z",
+      "side": 1,
+      "message": "I do not find any reference in mac80211 that handles VLAN tagged frames. For example, in ieee80211_build_hdr ethertype is directly extracted from 12th offset.\n\n/* convert Ethernet header to proper 802.11 header (based on\n * operation mode) */\nethertype \u003d (skb-\u003edata[12] \u003c\u003c 8) | skb-\u003edata[13];\n\nAssumption is that mac80211 always receives Ethernet II frames.\n\nSince the frames from NSS, does not fill any of skb fields, skb_vlan_tag_present can not be used as well.",
+      "parentUuid": "d96c6c17_aa03297a",
+      "range": {
+        "startLine": 1840,
+        "startChar": 1,
+        "endLine": 1841,
+        "endChar": 57
+      },
+      "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f955b039_8fee3b82",
         "filename": "net/mac80211-3.18/tx.c",
         "patchSetId": 2
@@ -53,6 +77,24 @@
       "writtenOn": "2015-06-04T22:51:18Z",
       "side": 1,
       "message": "This assumes skb-\u003elen \u003e\u003d ETH_HLEN + sizeof(ip_hdr)\n\n(same remark for ipv6)",
+      "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_21b7392a",
+        "filename": "net/mac80211-3.18/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2015-06-10T08:07:34Z",
+      "side": 1,
+      "message": "Ideally the first check in the function entry should return failure if skb-\u003elen \u003c\u003d ETH_HLEN. I do not prefer to have more conditional checks in xmit path. It is more unlikely to hit IPv4/v6 frames without proper layload.",
+      "parentUuid": "790f0079_bb36d2ed",
       "revId": "9fd24f92b39abb29776c505390872368f657f5c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

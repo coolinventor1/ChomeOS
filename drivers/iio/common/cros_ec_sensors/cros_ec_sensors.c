@@ -22,6 +22,8 @@
 #include <linux/iio/buffer.h>
 #include <linux/iio/iio.h>
 #include <linux/iio/kfifo_buf.h>
+#include <linux/iio/trigger.h>
+#include <linux/iio/triggered_buffer.h>
 #include <linux/iio/trigger_consumer.h>
 #include <linux/kernel.h>
 #include <linux/mfd/cros_ec.h>
@@ -31,6 +33,8 @@
 #include <linux/slab.h>
 #include <linux/sysfs.h>
 #include <linux/platform_device.h>
+
+#include "cros_ec_sensors_core.h"
 
 static char *cros_ec_loc[] = {
 	"base",		/* MOTIONSENSE_LOC_BASE */
@@ -70,7 +74,15 @@ typedef int (*read_ec_sensors_data_t)(struct iio_dev *indio_dev,
 
 /* State data for ec_sensors iio driver. */
 struct cros_ec_sensors_state {
-	struct cros_ec_device *ec;
+	/* Shared by all sensors */
+	struct cros_ec_sensors_core_state core;
+
+	/* Type of sensor */
+	enum motionsensor_type type;
+
+	/* Pointer to function used for accessing sensors values. */
+	read_ec_sensors_data_t read_ec_sensors_data;
+
 	/*
 	 * Calibration parameters. Note that trigger captured data will always
 	 * provide the calibrated values.
@@ -86,25 +98,6 @@ struct cros_ec_sensors_state {
 	 * is always last and is always 8-byte aligned.
 	 */
 	u8 samples[SAMPLE_SIZE];
-
-	/*
-	 *  Location to store command and response to the EC.
-	 */
-	struct mutex cmd_lock;
-
-	/*
-	 * Statically allocated command structure that holds parameters
-	 * and response.
-	 */
-	struct cros_ec_command msg;
-	struct ec_params_motion_sense param;
-	struct ec_response_motion_sense resp;
-
-	/* Pointer to function used for accessing sensors values. */
-	read_ec_sensors_data_t read_ec_sensors_data;
-
-	/* Type of sensor */
-	enum motionsensor_type type;
 };
 
 /*
@@ -122,7 +115,7 @@ static unsigned idx_to_reg(struct cros_ec_sensors_state *state,
 	 */
 	if (state->type == MOTIONSENSE_TYPE_ACCEL)
 		return EC_MEMMAP_ACC_DATA + sizeof(u16) *
-			(idx + state->param.info.sensor_num * MAX_AXIS);
+			(idx + state->core.param.info.sensor_num * MAX_AXIS);
 	else
 		return EC_MEMMAP_GYRO_DATA + sizeof(u16) * idx;
 }
@@ -153,11 +146,11 @@ static s16 apply_calibration(struct cros_ec_sensors_state *state,
  */
 static int read_ec_until_not_busy(struct cros_ec_sensors_state *state)
 {
-	struct cros_ec_device *ec = state->ec;
+	struct cros_ec_device *ec = state->core.ec;
 	u8 status;
 	int attempts = 0;
 
-	ec->cmd_read_u8(state->ec, EC_MEMMAP_ACC_STATUS, &status);
+	ec->cmd_read_u8(state->core.ec, EC_MEMMAP_ACC_STATUS, &status);
 	while (status & EC_MEMMAP_ACC_STATUS_BUSY_BIT) {
 		/* Give up after enough attempts, return error. */
 		if (attempts++ >= 50)
@@ -167,7 +160,7 @@ static int read_ec_until_not_busy(struct cros_ec_sensors_state *state)
 		if (attempts % 5 == 0)
 			msleep(25);
 
-		ec->cmd_read_u8(state->ec, EC_MEMMAP_ACC_STATUS, &status);
+		ec->cmd_read_u8(state->core.ec, EC_MEMMAP_ACC_STATUS, &status);
 	}
 
 	return status;
@@ -189,7 +182,7 @@ static void read_ec_sensors_data_unsafe(struct iio_dev *indio_dev,
 			 enum accel_data_format ret_format)
 {
 	struct cros_ec_sensors_state *state = iio_priv(indio_dev);
-	struct cros_ec_device *ec = state->ec;
+	struct cros_ec_device *ec = state->core.ec;
 	unsigned i = 0;
 
 	/*
@@ -197,7 +190,7 @@ static void read_ec_sensors_data_unsafe(struct iio_dev *indio_dev,
 	 * bytes.
 	 */
 	for_each_set_bit(i, &scan_mask, indio_dev->masklength) {
-		ec->cmd_read_u16(state->ec, idx_to_reg(state, i), data);
+		ec->cmd_read_u16(state->core.ec, idx_to_reg(state, i), data);
 
 		/* Calibrate the data if desired. */
 		if (ret_format == CALIBRATED)
@@ -224,7 +217,7 @@ static int read_ec_sensors_data_lpc(struct iio_dev *indio_dev,
 			      enum accel_data_format ret_format)
 {
 	struct cros_ec_sensors_state *state = iio_priv(indio_dev);
-	struct cros_ec_device *ec = state->ec;
+	struct cros_ec_device *ec = state->core.ec;
 	u8 samp_id = 0xff, status = 0;
 	int attempts = 0;
 
@@ -256,27 +249,10 @@ static int read_ec_sensors_data_lpc(struct iio_dev *indio_dev,
 					  ret_format);
 
 		/* Read status byte. */
-		ec->cmd_read_u8(state->ec, EC_MEMMAP_ACC_STATUS, &status);
+		ec->cmd_read_u8(state->core.ec, EC_MEMMAP_ACC_STATUS, &status);
 	}
 
 	return 0;
-}
-
-/*
- * send_motion_host_cmd - send motion sense host command
- *
- * @st Pointer to state information for device.
- * @return 0 if ok, -ve on error.
- *
- * Note, when called, the sub-command is assumed to be set in param->cmd.
- */
-static int send_motion_host_cmd(struct cros_ec_sensors_state *state)
-{
-	/* Send host command. */
-	if (cros_ec_cmd_xfer_status(state->ec, &state->msg) > 0)
-		return 0;
-	else
-		return -EIO;
 }
 
 static int read_ec_sensors_data_cmd(struct iio_dev *indio_dev,
@@ -290,15 +266,15 @@ static int read_ec_sensors_data_cmd(struct iio_dev *indio_dev,
 	/*
 	 * read all sensor data through a command.
 	 */
-	state->param.cmd = MOTIONSENSE_CMD_DATA;
-	ret = send_motion_host_cmd(state);
+	state->core.param.cmd = MOTIONSENSE_CMD_DATA;
+	ret = send_motion_host_cmd(&state->core, NULL, 0);
 	if (ret != 0) {
 		dev_warn(&indio_dev->dev, "Unable to read sensor data\n");
 		return ret;
 	}
 
 	for_each_set_bit(i, &scan_mask, indio_dev->masklength) {
-			*data = state->resp.data.data[i];
+			*data = state->core.resp.data.data[i];
 		/* Calibrate the data if desired. */
 		if (ret_format == CALIBRATED)
 			*data = apply_calibration(state, *data, i);
@@ -317,7 +293,7 @@ static int ec_sensors_read(struct iio_dev *indio_dev,
 	s16 data = 0;
 	int ret = IIO_VAL_INT, sensor_num;
 
-	mutex_lock(&state->cmd_lock);
+	CROS_EC_SENSORS_LOCK(state);
 
 	switch (mask) {
 	case IIO_CHAN_INFO_RAW:
@@ -344,38 +320,38 @@ static int ec_sensors_read(struct iio_dev *indio_dev,
 		*val = state->calib[chan->scan_index].offset;
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
-		state->param.cmd = MOTIONSENSE_CMD_EC_RATE;
+		state->core.param.cmd = MOTIONSENSE_CMD_EC_RATE;
 		/* save sensor_num value */
-		sensor_num = state->param.info.sensor_num;
-		state->param.ec_rate.data = EC_MOTION_SENSE_NO_VALUE;
+		sensor_num = state->core.param.info.sensor_num;
+		state->core.param.ec_rate.data = EC_MOTION_SENSE_NO_VALUE;
 
-		if (send_motion_host_cmd(state))
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
 		else
-			*val = state->resp.ec_rate.ret;
-		state->param.info.sensor_num = sensor_num;
+			*val = state->core.resp.ec_rate.ret;
+		state->core.param.info.sensor_num = sensor_num;
 		break;
 	case IIO_CHAN_INFO_PEAK_SCALE:
-		state->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-		state->param.sensor_range.data = EC_MOTION_SENSE_NO_VALUE;
-		if (send_motion_host_cmd(state))
+		state->core.param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+		state->core.param.sensor_range.data = EC_MOTION_SENSE_NO_VALUE;
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
 		else
-			*val = state->resp.sensor_range.ret;
+			*val = state->core.resp.sensor_range.ret;
 		break;
 	case IIO_CHAN_INFO_FREQUENCY:
-		state->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
-		state->param.sensor_odr.data = EC_MOTION_SENSE_NO_VALUE;
-		if (send_motion_host_cmd(state))
+		state->core.param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
+		state->core.param.sensor_odr.data = EC_MOTION_SENSE_NO_VALUE;
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
 		else
-			*val = state->resp.sensor_odr.ret;
+			*val = state->core.resp.sensor_odr.ret;
 		break;
 	default:
 
 		break;
 	}
-	mutex_unlock(&state->cmd_lock);
+	CROS_EC_SENSORS_UNLOCK(state);
 	return ret;
 }
 
@@ -386,7 +362,7 @@ static int ec_sensors_write(struct iio_dev *indio_dev,
 	struct cros_ec_sensors_state *state = iio_priv(indio_dev);
 	int ret = 0, sensor_num;
 
-	mutex_lock(&state->cmd_lock);
+	CROS_EC_SENSORS_LOCK(state);
 
 	switch (mask) {
 	case IIO_CHAN_INFO_CALIBSCALE:
@@ -396,33 +372,33 @@ static int ec_sensors_write(struct iio_dev *indio_dev,
 		state->calib[chan->scan_index].offset = val;
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
-		state->param.cmd = MOTIONSENSE_CMD_EC_RATE;
+		state->core.param.cmd = MOTIONSENSE_CMD_EC_RATE;
 		/* save sensor_num value */
-		sensor_num = state->param.info.sensor_num;
-		state->param.ec_rate.data = val;
+		sensor_num = state->core.param.info.sensor_num;
+		state->core.param.ec_rate.data = val;
 
-		if (send_motion_host_cmd(state))
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
-		state->param.info.sensor_num = sensor_num;
+		state->core.param.info.sensor_num = sensor_num;
 		break;
 	case IIO_CHAN_INFO_PEAK_SCALE:
-		state->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-		state->param.sensor_range.data = val;
+		state->core.param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+		state->core.param.sensor_range.data = val;
 
 		/* Always roundup, so caller gets at least what it asks for. */
-		state->param.sensor_range.roundup = 1;
+		state->core.param.sensor_range.roundup = 1;
 
-		if (send_motion_host_cmd(state))
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
 		break;
 	case IIO_CHAN_INFO_FREQUENCY:
-		state->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
-		state->param.sensor_odr.data = val;
+		state->core.param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
+		state->core.param.sensor_odr.data = val;
 
 		/* Always roundup, so caller gets at least what it asks for. */
-		state->param.sensor_odr.roundup = 1;
+		state->core.param.sensor_odr.roundup = 1;
 
-		if (send_motion_host_cmd(state))
+		if (send_motion_host_cmd(&state->core, NULL, 0))
 			ret = -EIO;
 		break;
 	default:
@@ -430,7 +406,7 @@ static int ec_sensors_write(struct iio_dev *indio_dev,
 		break;
 	}
 
-	mutex_unlock(&state->cmd_lock);
+	CROS_EC_SENSORS_UNLOCK(state);
 	return ret;
 }
 
@@ -457,7 +433,7 @@ static irqreturn_t accel_capture(int irq, void *p)
 	struct iio_dev *indio_dev = pf->indio_dev;
 	struct cros_ec_sensors_state *state = iio_priv(indio_dev);
 
-	mutex_lock(&state->cmd_lock);
+	CROS_EC_SENSORS_LOCK(state);
 	/* Clear capture data. */
 	memset(state->samples, 0, indio_dev->scan_bytes);
 
@@ -481,61 +457,9 @@ static irqreturn_t accel_capture(int irq, void *p)
 	 * next one.
 	 */
 	iio_trigger_notify_done(indio_dev->trig);
-	mutex_unlock(&state->cmd_lock);
+	CROS_EC_SENSORS_UNLOCK(state);
 
 	return IRQ_HANDLED;
-}
-
-static const struct iio_buffer_setup_ops iio_simple_dummy_buffer_setup_ops = {
-	/* Generic function that attaches the pollfunc to the trigger. */
-	.postenable = &iio_triggered_buffer_postenable,
-
-	/* Generic function that detaches the pollfunc from the trigger. */
-	.predisable = &iio_triggered_buffer_predisable,
-};
-
-static int configure_buffer(struct iio_dev *indio_dev)
-{
-	int ret;
-	struct iio_buffer *buffer;
-
-	/* Allocate a buffer to use - here a kfifo. */
-	buffer = iio_kfifo_allocate(indio_dev);
-	if (buffer == NULL) {
-		ret = -ENOMEM;
-		goto error_ret;
-	}
-
-	buffer->scan_timestamp = true;
-
-	indio_dev->buffer = buffer;
-	indio_dev->setup_ops = &iio_simple_dummy_buffer_setup_ops;
-	indio_dev->pollfunc =
-		iio_alloc_pollfunc(NULL, &accel_capture, IRQF_ONESHOT,
-				   indio_dev, "");
-
-	if (indio_dev->pollfunc == NULL) {
-		ret = -ENOMEM;
-		goto error_free_buffer;
-	}
-
-	/* This device uses buffered captures driven by trigger. */
-	indio_dev->modes |= INDIO_BUFFER_TRIGGERED;
-
-	ret = iio_buffer_register(indio_dev,
-			indio_dev->channels,
-			indio_dev->num_channels);
-	if (ret)
-		goto error_dealloc_pollfunc;
-
-	return 0;
-
-error_dealloc_pollfunc:
-	iio_dealloc_pollfunc(indio_dev->pollfunc);
-error_free_buffer:
-	iio_kfifo_free(indio_dev->buffer);
-error_ret:
-	return ret;
 }
 
 static int cros_ec_sensors_probe(struct platform_device *pdev)
@@ -561,15 +485,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, indio_dev);
 
 	state = iio_priv(indio_dev);
-	state->ec = ec_device;
-	mutex_init(&state->cmd_lock);
-	/* Set up the host command structure. */
-	state->msg.version = 2;
-	state->msg.command = EC_CMD_MOTION_SENSE_CMD + ec_dev->cmd_offset;
-	state->msg.outdata = (u8 *)&state->param;
-	state->msg.outsize = sizeof(struct ec_params_motion_sense);
-	state->msg.indata = (u8 *)&state->resp;
-	state->msg.insize = sizeof(struct ec_response_motion_sense);
+	cros_ec_sensors_core_init(&state->core, ec_dev);
 
 	channels = devm_kcalloc(&pdev->dev, MAX_CHANNELS,
 			sizeof(struct iio_chan_spec), GFP_KERNEL);
@@ -578,15 +494,15 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	channel = channels;
 
 	/* For each retrieve type and location */
-	state->param.cmd = MOTIONSENSE_CMD_INFO;
-	state->param.info.sensor_num = pdev->id;
-	if (send_motion_host_cmd(state)) {
+	state->core.param.cmd = MOTIONSENSE_CMD_INFO;
+	state->core.param.info.sensor_num = pdev->id;
+	if (send_motion_host_cmd(&state->core, NULL, 0)) {
 		dev_warn(&pdev->dev,
 				"Can not access sensor %d info\n", i);
 		return -EIO;
 	}
-	state->type = state->resp.info.type;
-	for (i = X; i <= Z; i++, channel++) {
+	state->type = state->core.resp.info.type;
+	for (i = X; i < MAX_AXIS; i++, channel++) {
 		switch (state->type) {
 		case MOTIONSENSE_TYPE_ACCEL:
 			channel->type = IIO_ACCEL;
@@ -617,7 +533,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		channel->scan_type.shift = 0;
 		channel->channel2 = IIO_MOD_X + i;
 		channel->extend_name =
-			cros_ec_loc[state->resp.info.location];
+			cros_ec_loc[state->core.resp.info.location];
 		channel->scan_index = i;
 	}
 
@@ -649,9 +565,9 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	indio_dev->name = pdev->name;
 	indio_dev->modes = INDIO_DIRECT_MODE;
 
-	/* Configure buffered capture support. */
-	ret = configure_buffer(indio_dev);
-	if (ret)
+	ret = iio_triggered_buffer_setup(indio_dev, NULL,
+					 accel_capture, NULL);
+	if (ret < 0)
 		return ret;
 
 	ret = iio_device_register(indio_dev);
@@ -666,8 +582,7 @@ static int cros_ec_sensors_remove(struct platform_device *pdev)
 
 	/* Unconfigure and free buffer. */
 	iio_buffer_unregister(indio_dev);
-	iio_dealloc_pollfunc(indio_dev->pollfunc);
-	iio_kfifo_free(indio_dev->buffer);
+	iio_triggered_buffer_cleanup(indio_dev);
 	return 0;
 }
 

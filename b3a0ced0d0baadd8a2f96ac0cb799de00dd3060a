@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95e2ccf_cf497508",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T23:55:30Z",
+      "side": 1,
+      "message": "would chage -\u003e will change",
+      "revId": "b3a0ced0d0baadd8a2f96ac0cb799de00dd3060a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e07c3c_9c771dfa",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T23:55:30Z",
+      "side": 1,
+      "message": "Nit: missing space",
+      "revId": "b3a0ced0d0baadd8a2f96ac0cb799de00dd3060a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_114f9b0b",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T23:55:30Z",
+      "side": 1,
+      "message": "How come this logic differs than tegra_edp_governor_speed?",
+      "revId": "b3a0ced0d0baadd8a2f96ac0cb799de00dd3060a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

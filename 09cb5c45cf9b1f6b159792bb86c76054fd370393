@@ -16,6 +16,24 @@
       "revId": "09cb5c45cf9b1f6b159792bb86c76054fd370393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95978ea_a523fe66",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-edp.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:14:11Z",
+      "side": 1,
+      "message": "The original data \"25000\" is from our downstream kernel, it is used for our internal platform. In this Smaug platform, we only use one regulator max77621, it can provide 16A.",
+      "parentUuid": "9970341a_c40f5335",
+      "revId": "09cb5c45cf9b1f6b159792bb86c76054fd370393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

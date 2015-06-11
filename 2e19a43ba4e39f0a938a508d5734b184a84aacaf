@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_494a65d9",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T08:07:12Z",
+      "side": 1,
+      "message": "Sure, I\u0027m preparing to update patches.",
+      "parentUuid": "b95978ea_e54016eb",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_ff305ff2",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "hijack is a word, highjack isn\u0027t. :)",
       "parentUuid": "f967709d_670672d3",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_242ab209",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T08:07:12Z",
+      "side": 1,
+      "message": "hmm, got it, thanks.",
+      "parentUuid": "d95e2ccf_e91311e6",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -382,6 +418,24 @@
       "side": 1,
       "message": "PPV \u003d\u003d pre-processor variable, eg\n#ifdef CONFIG_DEBUG_FS",
       "parentUuid": "995834e7_445ecebe",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95978ea_257e2e27",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T08:07:12Z",
+      "side": 1,
+      "message": "ok, got it, will do it.",
+      "parentUuid": "b95978ea_a53a1e85",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

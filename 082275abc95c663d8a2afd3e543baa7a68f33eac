@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59e07c3c_28f5effa",
+        "filename": "Documentation/devicetree/bindings/usb/mt8173-xhci.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:06:05Z",
+      "side": 1,
+      "message": "Like I said on the other patch, this should be using the generic PHY framework, not USB PHY, e.g.\n\nphys \u003d \u003c...\u003e;\nphy-names \u003d \"...\";",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "082275abc95c663d8a2afd3e543baa7a68f33eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

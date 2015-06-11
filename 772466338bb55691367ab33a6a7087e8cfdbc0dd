@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "795380ca_c39156a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T09:08:02Z",
+      "side": 1,
+      "message": "Thanks for noting that this is a \"BACKPORT\" of the FROMLIST patch.\n\nCan you please add a note here about what was changed from the FROMLIST version?  In this case, I think there must be other patches to drivers/usb/host/xhci-plat.c that chromeos-3.18 lacks.  Are these patches that we should cherry-pick into chromoes-3.18?  If not, why not?",
+      "revId": "772466338bb55691367ab33a6a7087e8cfdbc0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

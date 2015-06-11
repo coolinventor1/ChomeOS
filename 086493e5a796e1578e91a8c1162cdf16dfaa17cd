@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9ecd03d_a24e400c",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T17:32:25Z",
+      "side": 1,
+      "message": "hijack",
+      "revId": "086493e5a796e1578e91a8c1162cdf16dfaa17cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92b3816_d4c5957f",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T17:32:25Z",
+      "side": 1,
+      "message": "highjack -\u003e hijack",
+      "revId": "086493e5a796e1578e91a8c1162cdf16dfaa17cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

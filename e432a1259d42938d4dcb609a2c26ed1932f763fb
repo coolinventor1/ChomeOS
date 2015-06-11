@@ -22,6 +22,30 @@
       "revId": "e432a1259d42938d4dcb609a2c26ed1932f763fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79254042_48748bf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-11T18:59:55Z",
+      "side": 1,
+      "message": "Yes, I did mean dual role. Fixing.",
+      "parentUuid": "19652496_71acea75",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "e432a1259d42938d4dcb609a2c26ed1932f763fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

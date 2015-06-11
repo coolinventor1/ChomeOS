@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "795380ca_2355ca94",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "yes, you are right, it should pass ctx to here.",
+      "parentUuid": "9970341a_01415db6",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9970341a_21dd798d",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f967709d_871e061e",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "This value come from our thermal team, they do experiment to get this value, and keep the balance between efficiency and functionality.",
+      "parentUuid": "d9762c12_35ccda2d",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_ff305ff2",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -64,6 +100,24 @@
       "writtenOn": "2015-06-10T18:58:19Z",
       "side": 1,
       "message": "This isn\u0027t a cpufreq event is it?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_c43b9e8c",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "oh, it should be cpu hotplug event",
+      "parentUuid": "b971781d_ff305ff2",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "f967709d_4709eee1",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "Will change to \"data\" in this function.",
+      "parentUuid": "d9762c12_15eefe83",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9970341a_01ef9d29",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -98,6 +170,24 @@
       "writtenOn": "2015-06-10T18:58:19Z",
       "side": 1,
       "message": "hijack",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_670672d3",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "Will do it.\nBTW, what difference between \"hijack\" and \"highjack\"",
+      "parentUuid": "9970341a_01ef9d29",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "f967709d_0713f613",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "d9762c12_55e87674",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_75ed7283",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -132,6 +240,24 @@
       "writtenOn": "2015-06-10T18:58:19Z",
       "side": 1,
       "message": "Nit: how come one is called _notify and one is called _notifier?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_642d0a49",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "will fix it to _notifier",
+      "parentUuid": "d9762c12_75ed7283",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_e5f25667",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "Will change it.",
+      "parentUuid": "b971781d_bf36e7ed",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_d5fb863d",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -166,6 +310,24 @@
       "writtenOn": "2015-06-10T18:58:19Z",
       "side": 1,
       "message": "Protect with PPV?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_445ecebe",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "Sorry, what\u0027s the PPV?",
+      "parentUuid": "d9762c12_d5fb863d",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_c514fa01",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "Do you mean move together with debugfs_create_dir ?",
+      "parentUuid": "b971781d_1fcd3b5b",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_3fd2f7fb",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -200,6 +380,24 @@
       "writtenOn": "2015-06-10T18:58:19Z",
       "side": 1,
       "message": "cpufreq_unregister_notifier and the other things that need to be cleaned up?",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_876cc681",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:05:32Z",
+      "side": 1,
+      "message": "will fix it.",
+      "parentUuid": "b971781d_3fd2f7fb",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

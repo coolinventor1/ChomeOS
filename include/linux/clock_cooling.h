@@ -26,6 +26,7 @@
 #include <linux/of.h>
 #include <linux/thermal.h>
 #include <linux/cpumask.h>
+#include <linux/regulator/consumer.h>
 
 #ifdef CONFIG_CLOCK_THERMAL
 /**
@@ -34,7 +35,8 @@
  * @clock_name: string containing the clock used as cooling mechanism.
  */
 struct thermal_cooling_device *
-clock_cooling_register(struct device *dev, const char *clock_name);
+clock_cooling_register(struct device *dev, const char *clock_name,
+				struct regulator *regulator);
 
 /**
  * clock_cooling_unregister - function to remove clock cooling device.
@@ -46,7 +48,8 @@ unsigned long clock_cooling_get_level(struct thermal_cooling_device *cdev,
 				      unsigned long freq);
 #else /* !CONFIG_CLOCK_THERMAL */
 static inline struct thermal_cooling_device *
-clock_cooling_register(struct device *dev, const char *clock_name)
+clock_cooling_register(struct device *dev, const char *clock_name,
+				struct regulator *regulator);
 {
 	return NULL;
 }

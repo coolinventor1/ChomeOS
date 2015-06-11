@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95e2ccf_6cd88fe8",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-06-11T10:35:18Z",
+      "side": 1,
+      "message": "gpiod_set_value_cansleep(data-\u003ereset_gpio, 0);\ndo we need hold the reset pin on low level?",
+      "range": {
+        "startLine": 3637,
+        "startChar": 29,
+        "endLine": 3637,
+        "endChar": 31
+      },
+      "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

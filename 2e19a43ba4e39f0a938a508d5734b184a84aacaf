@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_e54016eb",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T07:54:27Z",
+      "side": 1,
+      "message": "Can you add a comment in the code to that effect.",
+      "parentUuid": "f967709d_871e061e",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_ff305ff2",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "Will do it.\nBTW, what difference between \"hijack\" and \"highjack\"",
       "parentUuid": "9970341a_01ef9d29",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d95e2ccf_e91311e6",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T07:54:27Z",
+      "side": 1,
+      "message": "hijack is a word, highjack isn\u0027t. :)",
+      "parentUuid": "f967709d_670672d3",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -328,6 +364,24 @@
       "side": 1,
       "message": "Sorry, what\u0027s the PPV?",
       "parentUuid": "d9762c12_d5fb863d",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95978ea_a53a1e85",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-11T07:54:27Z",
+      "side": 1,
+      "message": "PPV \u003d\u003d pre-processor variable, eg\n#ifdef CONFIG_DEBUG_FS",
+      "parentUuid": "995834e7_445ecebe",
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

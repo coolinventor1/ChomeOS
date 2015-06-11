@@ -46,6 +46,47 @@
       "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ecd03d_f9c5977f",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2015-06-11T22:04:36Z",
+      "side": 1,
+      "message": "this is covered already, no? see my description in the bug. if \"status\" is non-empty and doesn\u0027t contain \"Charging\", we don\u0027t report the port as supplying power. if you\u0027re seeing otherwise in conjunction with this change, please let me know.",
+      "parentUuid": "f9ecd03d_eeecaf89",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 24
+      },
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79254042_1241ddec",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2015-06-11T22:04:36Z",
+      "side": 1,
+      "message": "i don\u0027t love these placeholder values. could we just report 0 or negative or something and have powerd interpret that as \"we don\u0027t know yet\", or is there a reason that wouldn\u0027t work?",
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

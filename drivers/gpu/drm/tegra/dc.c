@@ -1305,6 +1305,11 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
 	dev_dbg(dc->dev, "> %s(crtc=%p)\n", __func__, crtc);
+
+	reset_control_assert(dc->rst);
+	usleep_range(2000, 5000);
+	reset_control_deassert(dc->rst);
+
 	drm_crtc_vblank_off(crtc);
 	dev_dbg(dc->dev, "< %s()\n", __func__);
 }

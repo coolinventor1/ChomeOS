@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b95978ea_85fda2e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T12:41:32Z",
+      "side": 1,
+      "message": "Please create a separate patches for mt8173.dtsi and mt8173-oak.dtsi",
+      "revId": "370ce792b0774f4a14924eb3ecac9ec1ba8651e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d95e2ccf_4cf833f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T12:41:32Z",
+      "side": 1,
+      "message": "lowercase",
+      "range": {
+        "startLine": 521,
+        "startChar": 25,
+        "endLine": 521,
+        "endChar": 26
+      },
+      "revId": "370ce792b0774f4a14924eb3ecac9ec1ba8651e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_671d0c97",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T12:41:32Z",
+      "side": 1,
+      "message": "Remove spaces before ; here and in pins2",
+      "range": {
+        "startLine": 530,
+        "startChar": 17,
+        "endLine": 530,
+        "endChar": 18
+      },
+      "revId": "370ce792b0774f4a14924eb3ecac9ec1ba8651e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_472010d2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T12:41:32Z",
+      "side": 1,
+      "message": "(1) use lowercase hex values\n(2) sort by reg value, so this one should be after:\n\n spi: spi@1100a000",
+      "range": {
+        "startLine": 568,
+        "startChar": 21,
+        "endLine": 568,
+        "endChar": 22
+      },
+      "revId": "370ce792b0774f4a14924eb3ecac9ec1ba8651e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

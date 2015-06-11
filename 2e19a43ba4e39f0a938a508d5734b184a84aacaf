@@ -477,6 +477,24 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_a9ebd927",
+        "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T08:11:13Z",
+      "side": 1,
+      "message": "There already has #ifdef CONFIG_DEBUG_FS to protect this function.",
+      "parentUuid": "b95978ea_c514fa01",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b971781d_3fd2f7fb",
         "filename": "drivers/soc/tegra/tegra_cpu_edp.c",
         "patchSetId": 5

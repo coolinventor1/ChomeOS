@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79254042_ff918aa8",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-06-11T21:32:45Z",
+      "side": 1,
+      "message": "will this cause the charging icon to come on?",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 24
+      },
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

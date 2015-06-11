@@ -301,33 +301,15 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 	return true;
 }
 
-static int mtk_drm_crtc_mode_set(struct drm_crtc *crtc,
-		struct drm_display_mode *mode,
-		struct drm_display_mode *adjusted_mode,
-		int x, int y, struct drm_framebuffer *old_fb)
+static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct drm_framebuffer *fb;
-	struct mtk_drm_fb *mtk_fb;
-	struct mtk_drm_gem_buf *buffer;
 
-	fb = crtc->primary->fb;
-	mtk_fb = to_mtk_fb(fb);
+	if (WARN_ON(!crtc->state))
+		return;
 
-	buffer = to_mtk_gem_obj(mtk_fb->gem_obj[0])->buffer;
-
-	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, true,
-		buffer->mva_addr);
-	/*
-	 * copy the mode data adjusted by mode_fixup() into crtc->mode
-	 * so that hardware can be seet to proper mode.
-	 */
-	memcpy(&crtc->mode, adjusted_mode, sizeof(*adjusted_mode));
-
-	/* Take a reference to the new fb as we're using it */
-	drm_framebuffer_reference(crtc->primary->fb);
-
-	return 0;
+	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, false,
+		0);
 }
 
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe)
@@ -385,7 +367,8 @@ static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
 	.prepare	= mtk_drm_crtc_prepare,
 	.commit		= mtk_drm_crtc_commit,
 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
-	.mode_set	= mtk_drm_crtc_mode_set,
+	.mode_set	= drm_helper_crtc_mode_set,
+	.mode_set_nofb  = mtk_drm_crtc_mode_set_nofb,
 	.disable	= mtk_drm_crtc_disable,
 };
 

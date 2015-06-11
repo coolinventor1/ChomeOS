@@ -121,6 +121,8 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	if (err)
 		DRM_ERROR("mtk_smi_larb_get fail %d\n", err);
 
+	drm_mode_config_reset(dev);
+
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	mtk_fbdev_create(dev);
 #endif

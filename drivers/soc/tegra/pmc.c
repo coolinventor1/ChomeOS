@@ -33,6 +33,7 @@
 #include <linux/reset.h>
 #include <linux/seq_file.h>
 #include <linux/spinlock.h>
+#include <linux/slab.h>
 
 #include <soc/tegra/common.h>
 #include <soc/tegra/fuse.h>
@@ -239,11 +240,21 @@
 struct tegra_pmc_soc {
 	unsigned int num_powergates;
 	const char *const *powergates;
+	const char *const *powergate_clks;
+	const char *const *powergate_resets;
+	const bool const *powergate_init_off;
 	unsigned int num_cpu_powergates;
 	const u8 *cpu_powergates;
 
 	bool has_tsense_reset;
 	bool has_gpu_clamps;
+
+};
+
+struct tegra_pmc_partition {
+	struct clk *clk;
+	struct reset_control *rst;
+	int enable_counts;
 };
 
 /**
@@ -287,6 +298,8 @@ struct tegra_pmc {
 	u32 lp0_vec_phys;
 	u32 lp0_vec_size;
 
+	struct tegra_pmc_partition *pgs;
+
 	struct mutex powergates_lock;
 };
 
@@ -307,6 +320,7 @@ static void tegra_pmc_writel(u32 value, unsigned long offset)
 
 /**
  * tegra_powergate_set() - set the state of a partition
+ * caller must hold pmc->powergates_lock
  * @id: partition ID
  * @new_state: new state of the partition
  */
@@ -314,18 +328,12 @@ static int tegra_powergate_set(int id, bool new_state)
 {
 	bool status;
 
-	mutex_lock(&pmc->powergates_lock);
-
 	status = tegra_pmc_readl(PWRGATE_STATUS) & (1 << id);
 
-	if (status == new_state) {
-		mutex_unlock(&pmc->powergates_lock);
+	if (status == new_state)
 		return 0;
-	}
 
 	tegra_pmc_writel(PWRGATE_TOGGLE_START | id, PWRGATE_TOGGLE);
-
-	mutex_unlock(&pmc->powergates_lock);
 
 	return 0;
 }
@@ -336,10 +344,54 @@ static int tegra_powergate_set(int id, bool new_state)
  */
 int tegra_powergate_power_on(int id)
 {
+	int ret = 0;
+
 	if (!pmc->soc || id < 0 || id >= pmc->soc->num_powergates)
 		return -EINVAL;
 
-	return tegra_powergate_set(id, true);
+	mutex_lock(&pmc->powergates_lock);
+
+	pr_debug("%s %s enable_counts %d\n", __func__,
+		pmc->soc->powergates[id], pmc->pgs[id].enable_counts);
+
+	WARN_ON(pmc->pgs[id].enable_counts < 0);
+
+	if (pmc->pgs[id].enable_counts++ > 0)
+		goto done;
+
+	if (pmc->pgs[id].rst)
+		reset_control_assert(pmc->pgs[id].rst);
+
+	tegra_powergate_set(id, true);
+
+	if (pmc->pgs[id].clk) {
+		ret = clk_prepare_enable(pmc->pgs[id].clk);
+		if (ret)
+			goto err_clk;
+		usleep_range(10, 20);
+	}
+
+	ret = tegra_powergate_remove_clamping(id);
+	if (ret)
+		goto err_clamp;
+
+	if (pmc->pgs[id].rst) {
+		usleep_range(10, 20);
+		reset_control_deassert(pmc->pgs[id].rst);
+	}
+
+done:
+	mutex_unlock(&pmc->powergates_lock);
+	return ret;
+
+err_clamp:
+	clk_disable_unprepare(pmc->pgs[id].clk);
+err_clk:
+	tegra_powergate_set(id, false);
+	pmc->pgs[id].enable_counts--;
+
+	mutex_unlock(&pmc->powergates_lock);
+	return ret;
 }
 
 /**
@@ -351,7 +403,30 @@ int tegra_powergate_power_off(int id)
 	if (!pmc->soc || id < 0 || id >= pmc->soc->num_powergates)
 		return -EINVAL;
 
-	return tegra_powergate_set(id, false);
+	mutex_lock(&pmc->powergates_lock);
+
+	pr_debug("%s %s enable_counts %d\n", __func__,
+		pmc->soc->powergates[id], pmc->pgs[id].enable_counts);
+
+	if (!pmc->pgs[id].enable_counts) {
+		WARN_ON(!pmc->pgs[id].enable_counts);
+		goto done;
+	}
+
+	if (--pmc->pgs[id].enable_counts > 0)
+		goto done;
+
+	if (pmc->pgs[id].rst)
+		reset_control_assert(pmc->pgs[id].rst);
+
+	if (pmc->pgs[id].clk)
+		clk_disable_unprepare(pmc->pgs[id].clk);
+
+	tegra_powergate_set(id, false);
+
+done:
+	mutex_unlock(&pmc->powergates_lock);
+	return 0;
 }
 EXPORT_SYMBOL(tegra_powergate_power_off);
 
@@ -422,6 +497,7 @@ int tegra_powergate_sequence_power_up(int id, struct clk *clk,
 {
 	int ret;
 
+/* Note: tegra_powergate_power_on() has implemented this sequence */
 	reset_control_assert(rst);
 
 	ret = tegra_powergate_power_on(id);
@@ -581,15 +657,16 @@ static int powergate_show(struct seq_file *s, void *data)
 {
 	unsigned int i;
 
-	seq_printf(s, " powergate powered\n");
-	seq_printf(s, "------------------\n");
+	seq_puts(s, " powergate powered enable_counts\n");
+	seq_puts(s, "--------------------------------\n");
 
 	for (i = 0; i < pmc->soc->num_powergates; i++) {
 		if (!pmc->soc->powergates[i])
 			continue;
 
-		seq_printf(s, " %9s %7s\n", pmc->soc->powergates[i],
-			   tegra_powergate_is_powered(i) ? "yes" : "no");
+		seq_printf(s, " %9s %7s %13d\n", pmc->soc->powergates[i],
+			   tegra_powergate_is_powered(i) ? "yes" : "no",
+			   pmc->pgs[i].enable_counts);
 	}
 
 	return 0;
@@ -1203,7 +1280,10 @@ static int tegra_pmc_parse_dt(struct tegra_pmc *pmc, struct device_node *np)
 
 static void tegra_pmc_init(struct tegra_pmc *pmc)
 {
+	const struct tegra_pmc_soc *soc = pmc->soc;
+	struct device *dev = pmc->dev;
 	u32 value;
+	int id;
 
 	/* Always enable CPU power request */
 	value = tegra_pmc_readl(PMC_CNTRL);
@@ -1224,6 +1304,36 @@ static void tegra_pmc_init(struct tegra_pmc *pmc)
 	value = tegra_pmc_readl(PMC_CNTRL);
 	value |= PMC_CNTRL_SYSCLK_OE;
 	tegra_pmc_writel(value, PMC_CNTRL);
+
+	for (id = 0; id < soc->num_powergates; id++) {
+		pmc->pgs[id].enable_counts =
+					tegra_powergate_is_powered(id) ? 1 : 0;
+
+		dev_dbg(dev, "pmc init: %s enable_counts %d\n",
+			soc->powergates[id], pmc->pgs[id].enable_counts);
+
+		if (soc->powergate_clks && soc->powergate_clks[id]) {
+			pmc->pgs[id].clk = devm_clk_get(dev,
+						soc->powergate_clks[id]);
+			if (IS_ERR(pmc->pgs[id].clk))
+				pmc->pgs[id].clk = NULL;
+		}
+
+		if (soc->powergate_resets && soc->powergate_resets[id]) {
+			pmc->pgs[id].rst = devm_reset_control_get(dev,
+						soc->powergate_resets[id]);
+			if (IS_ERR(pmc->pgs[id].rst))
+				pmc->pgs[id].rst = NULL;
+		}
+
+	}
+
+	for (id = 0; id < soc->num_powergates; id++) {
+		if (soc->powergate_init_off && soc->powergate_init_off[id]) {
+			if (tegra_powergate_is_powered(id))
+				tegra_powergate_power_off(id);
+		}
+	}
 }
 
 void tegra_pmc_init_tsense_reset(struct tegra_pmc *pmc)
@@ -1532,6 +1642,27 @@ static const char * const tegra210_powergates[] = {
 	[TEGRA_POWERGATE_VE2] = "ve2",
 };
 
+static const char * const
+tegra210_powergate_clks[ARRAY_SIZE(tegra210_powergates)] = {
+	[TEGRA_POWERGATE_XUSBA] = "xusb_ss",
+	[TEGRA_POWERGATE_XUSBB] = "xusb_dev",
+	[TEGRA_POWERGATE_XUSBC] = "xusb_host",
+};
+
+static const char * const
+tegra210_powergate_resets[ARRAY_SIZE(tegra210_powergates)] = {
+	[TEGRA_POWERGATE_XUSBA] = "xusb_ss",
+	[TEGRA_POWERGATE_XUSBB] = "xusb_dev",
+	[TEGRA_POWERGATE_XUSBC] = "xusb_host",
+};
+
+static const bool const
+tegra210_powergate_init_off[ARRAY_SIZE(tegra210_powergates)] = {
+	[TEGRA_POWERGATE_XUSBA] = true,
+	[TEGRA_POWERGATE_XUSBB] = true,
+	[TEGRA_POWERGATE_XUSBC] = true,
+};
+
 static const u8 tegra210_cpu_powergates[] = {
 	TEGRA_POWERGATE_CPU0,
 	TEGRA_POWERGATE_CPU1,
@@ -1542,6 +1673,9 @@ static const u8 tegra210_cpu_powergates[] = {
 static const struct tegra_pmc_soc tegra210_pmc_soc = {
 	.num_powergates = ARRAY_SIZE(tegra210_powergates),
 	.powergates = tegra210_powergates,
+	.powergate_clks = tegra210_powergate_clks,
+	.powergate_resets = tegra210_powergate_resets,
+	.powergate_init_off = tegra210_powergate_init_off,
 	.num_cpu_powergates = ARRAY_SIZE(tegra210_cpu_powergates),
 	.cpu_powergates = tegra210_cpu_powergates,
 	.has_tsense_reset = true,
@@ -1594,6 +1728,9 @@ static int __init tegra_pmc_early_init(void)
 		pr_warn("Using memory region %pR\n", &regs);
 	} else {
 		pmc->soc = match->data;
+		pmc->pgs = kcalloc(pmc->soc->num_powergates,
+				   sizeof(struct tegra_pmc_partition),
+				   GFP_KERNEL);
 	}
 
 	if (of_address_to_resource(np, 0, &regs) < 0) {

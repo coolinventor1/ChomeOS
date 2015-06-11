@@ -15,6 +15,7 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <linux/dma-buf.h>
 #include <linux/reservation.h>
@@ -257,6 +258,9 @@ static int mtk_drm_crtc_page_flip(struct drm_crtc *crtc,
 	mediatek_update_plane(crtc->primary, crtc, fb, 0, 0,
 		crtc_w, crtc_h, crtc->x, crtc->y,
 		crtc_w, crtc_h);
+
+	if (crtc->primary->state)
+		drm_atomic_set_fb_for_plane(crtc->primary->state, fb);
 
 	return ret;
 }

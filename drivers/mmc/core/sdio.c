@@ -1001,6 +1001,12 @@ static int mmc_sdio_suspend(struct mmc_host *host)
 	if (!mmc_card_keep_power(host))
 		mmc_power_off(host);
 
+	if ((host->sdio_gpio_irq >= 0) && device_may_wakeup(host->parent) &&
+	    (host->pm_caps & MMC_PM_WAKE_SDIO_IRQ))
+		host->sdio_gpio_wake = !enable_irq_wake(host->sdio_gpio_irq);
+	else
+		host->sdio_gpio_wake = false;
+
 	return 0;
 }
 
@@ -1010,6 +1016,9 @@ static int mmc_sdio_resume(struct mmc_host *host)
 
 	BUG_ON(!host);
 	BUG_ON(!host->card);
+
+	if (host->sdio_gpio_wake)
+		disable_irq_wake(host->sdio_gpio_irq);
 
 	/* Basic card reinitialization. */
 	mmc_claim_host(host);

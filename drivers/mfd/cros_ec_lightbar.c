@@ -93,10 +93,11 @@ out:
 	return ret;
 }
 
+/* Take in account the cmd field for the outdata buffer */
 #define INIT_MSG(ec, P, R) { \
 		.command = EC_CMD_LIGHTBAR_CMD + (ec)->cmd_offset, \
-		.outdata = (uint8_t *)&P, \
-		.outsize = sizeof(P), \
+		.outdata = (uint8_t *)&P - 1, \
+		.outsize = sizeof(P) + 1, \
 		.indata = (uint8_t *)&R, \
 		.insize = sizeof(R), \
 	}
@@ -106,7 +107,7 @@ static int get_lightbar_version(struct cros_ec_dev *ec,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.version, resp.version);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_VERSION;
@@ -163,7 +164,8 @@ static ssize_t store_brightness(struct device *dev,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.set_brightness,
+					      resp.set_brightness);
 	int ret;
 	unsigned int val;
 
@@ -199,7 +201,7 @@ static ssize_t store_rgb(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.set_rgb, resp.set_rgb);
 	unsigned int val[4];
 	int ret, i = 0, j = 0, ok = 0;
 
@@ -260,7 +262,7 @@ static ssize_t show_seq(struct device *dev,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.get_seq, resp.get_seq);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_GET_SEQ;
@@ -304,7 +306,8 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.manual_suspend_ctrl,
+					      resp.manual_suspend_ctrl);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_MANUAL_SUSPEND_CTRL;
@@ -337,7 +340,7 @@ static ssize_t store_seq(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.seq, resp.seq);
 	unsigned int num;
 	int ret, len;
 
@@ -373,7 +376,8 @@ static ssize_t store_program(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param.set_program,
+			resp.set_program);
 	int bytes, ret;
 
 	if (count > EC_LB_PROG_LEN) {

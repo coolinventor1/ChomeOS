@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "59e07c3c_dc2b65ba",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-11T23:15:02Z",
+      "side": 1,
+      "message": "the status will be \"Not Charging\", so it would \"contain\" Charging (unless you meant \"equal\"?).",
+      "parentUuid": "f9ecd03d_f9c5977f",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 24
+      },
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79254042_1241ddec",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -84,6 +108,24 @@
       "writtenOn": "2015-06-11T22:04:36Z",
       "side": 1,
       "message": "i don\u0027t love these placeholder values. could we just report 0 or negative or something and have powerd interpret that as \"we don\u0027t know yet\", or is there a reason that wouldn\u0027t work?",
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_d10da340",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-11T23:15:02Z",
+      "side": 1,
+      "message": "yes, me either :/\n\nI put these in to avoid adding special cases in powerd (which 0 would trigger).  We could try INT_MAX/INT_MIN but since power is derived by multiplying these two fields we will probably have to deal with some fun there too.\n\nreporting these two fields as 0 and having powerd special case 0 power when determining low power chargers SGTM.  open to other suggestions as well.",
+      "parentUuid": "79254042_1241ddec",
       "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

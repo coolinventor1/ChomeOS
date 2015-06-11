@@ -58,6 +58,7 @@ struct clock_cooling_device {
 	struct thermal_cooling_device *cdev;
 	struct notifier_block clk_rate_change_nb;
 	struct cpufreq_frequency_table *freq_table;
+	struct regulator *regulator;
 	unsigned long clock_state;
 	unsigned long clock_val;
 	struct clk *clk;
@@ -267,27 +268,73 @@ static int clock_cooling_apply(struct clock_cooling_device *ccdev,
 			       unsigned long cooling_state)
 {
 	unsigned long clip_freq, cur_freq;
+	long freq_hz, freq_exact;
 	int ret = 0;
+	struct dev_pm_opp *opp;
+	unsigned long volt = 0, volt_old = 0;
 
 	/* Here we write the clipping */
 	/* Check if the old cooling action is same as new cooling action */
 	if (ccdev->clock_state == cooling_state)
 		return 0;
 
-	clip_freq = clock_cooling_get_frequency(ccdev, cooling_state);
+	clip_freq = clock_cooling_get_frequency(ccdev, cooling_state) * 1000;
 	if (!clip_freq)
 		return -EINVAL;
 
+	freq_hz = clk_round_rate(ccdev->clk, clip_freq);
+	if (freq_hz <= 0)
+		freq_hz = clip_freq;
+
+	freq_exact = freq_hz;
 	cur_freq = clk_get_rate(ccdev->clk);
 
 	mutex_lock(&ccdev->lock);
 	ccdev->clock_state = cooling_state;
-	ccdev->clock_val = clip_freq;
-	/* enforce clock level */
-	if (cur_freq > clip_freq)
-		ret = clk_set_rate(ccdev->clk, clip_freq);
-	mutex_unlock(&ccdev->lock);
+	ccdev->clock_val = freq_exact;
+	if (!IS_ERR(ccdev->regulator)) {
+		rcu_read_lock();
+		opp = dev_pm_opp_find_freq_ceil(ccdev->dev, &freq_hz);
+		if (IS_ERR(opp)) {
+			rcu_read_unlock();
+			pr_err("failed to find OPP for %ld\n", freq_hz);
+			ret = PTR_ERR(opp);
+			goto err;
+		}
+		volt = dev_pm_opp_get_voltage(opp);
+		rcu_read_unlock();
+		volt_old = regulator_get_voltage(ccdev->regulator);
+	}
 
+	/* scaling up?  scale voltage before frequency */
+	if (!IS_ERR(ccdev->regulator) &&  freq_exact > cur_freq) {
+		ret = regulator_set_voltage(ccdev->regulator, volt, volt);
+		if (ret) {
+			pr_err("failed to scale voltage up: %d\n", ret);
+			goto err;
+		}
+	}
+	ret = clk_set_rate(ccdev->clk, freq_exact);
+	if (ret) {
+		pr_err("failed to set clock rate: %d\n", ret);
+		ccdev->clock_val = cur_freq;
+		if (!IS_ERR(ccdev->regulator))
+			regulator_set_voltage(ccdev->regulator,
+						volt_old, volt_old);
+		goto err;
+	}
+
+	/* scaling down?  scale voltage after frequency */
+	if (!IS_ERR(ccdev->regulator) && freq_exact < cur_freq) {
+		ret = regulator_set_voltage(ccdev->regulator, volt, volt);
+		if (ret) {
+			pr_err("failed to scale voltage down: %d\n", ret);
+			ccdev->clock_val = cur_freq;
+			clk_set_rate(ccdev->clk, cur_freq);
+		}
+	}
+err:
+	mutex_unlock(&ccdev->lock);
 	return ret;
 }
 
@@ -415,7 +462,8 @@ static struct thermal_cooling_device_ops const clock_cooling_ops = {
  * on failure, it returns a corresponding ERR_PTR().
  */
 struct thermal_cooling_device *
-clock_cooling_register(struct device *dev, const char *clock_name)
+clock_cooling_register(struct device *dev, const char *clock_name,
+				struct regulator *regulator)
 {
 	struct thermal_cooling_device *cdev;
 	struct clock_cooling_device *ccdev = NULL;
@@ -425,7 +473,6 @@ clock_cooling_register(struct device *dev, const char *clock_name)
 	ccdev = devm_kzalloc(dev, sizeof(*ccdev), GFP_KERNEL);
 	if (!ccdev)
 		return ERR_PTR(-ENOMEM);
-
 	ccdev->dev = dev;
 	ccdev->clk = devm_clk_get(dev, clock_name);
 	if (IS_ERR(ccdev->clk))
@@ -437,7 +484,7 @@ clock_cooling_register(struct device *dev, const char *clock_name)
 
 	snprintf(dev_name, sizeof(dev_name), "thermal-clock-%d", ccdev->id);
 
-	cdev = thermal_cooling_device_register(dev_name, ccdev,
+	cdev = thermal_of_cooling_device_register(dev->of_node, dev_name, ccdev,
 					       &clock_cooling_ops);
 	if (IS_ERR(cdev)) {
 		release_idr(ccdev->id);
@@ -452,10 +499,15 @@ clock_cooling_register(struct device *dev, const char *clock_name)
 		release_idr(ccdev->id);
 		return ERR_PTR(ret);
 	}
+
 	ccdev->clock_state = 0;
-	ccdev->clock_val = clock_cooling_get_frequency(ccdev, 0);
+	ccdev->clock_val = clock_cooling_get_frequency(ccdev, 0) * 1000;
+	if (regulator)
+		ccdev->regulator = regulator;
 
 	clk_notifier_register(ccdev->clk, &ccdev->clk_rate_change_nb);
+
+	mutex_init(&ccdev->lock);
 
 	return cdev;
 }

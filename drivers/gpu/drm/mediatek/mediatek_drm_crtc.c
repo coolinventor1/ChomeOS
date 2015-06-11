@@ -15,6 +15,7 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_atomic_helper.h>
 #include <linux/dma-buf.h>
 #include <linux/reservation.h>
 
@@ -361,6 +362,9 @@ static const struct drm_crtc_funcs mediatek_crtc_funcs = {
 	.set_config		= drm_crtc_helper_set_config,
 	.page_flip		= mtk_drm_crtc_page_flip,
 	.destroy		= mtk_drm_crtc_destroy,
+	.reset			= drm_atomic_helper_crtc_reset,
+	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
 };
 
 static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {

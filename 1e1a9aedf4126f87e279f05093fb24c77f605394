@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9ecd03d_4513fe64",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "insert newline here",
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92b3816_f762138e",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "xhci_dbg()",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 9
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_0e41bfec",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "xhci_dbg()",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 9
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92b3816_37672bca",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "bool?",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ecd03d_25d87ae7",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "periodic?",
+      "range": {
+        "startLine": 290,
+        "startChar": 13,
+        "endLine": 290,
+        "endChar": 24
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ecd03d_a5192a3a",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "kcalloc()",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 45
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_ced507b2",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Putting it in platform_data is a bit of a hack.  Why not just put in struct xhci_hcd and only include it if CONFIG_USB_XHCI_MTK?",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 32
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ecd03d_852a2630",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Probably should use GFP_NOIO here.",
+      "range": {
+        "startLine": 378,
+        "startChar": 51,
+        "endLine": 378,
+        "endChar": 61
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_ae352b97",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Needs an EXPORT_SYMBOL_GPL()",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 1
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_ce3ae786",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Needs an EXPORT_SYMBOL_GPL()",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 1
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_ce80a7d1",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t make sense with respect to the code below - it\u0027s returning the number of packets left, not the bytes.",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 3
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_8e938f2b",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "How is this different than xhci_v1_0_td_remainder()?",
+      "range": {
+        "startLine": 446,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 31
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e07c3c_4b678d1a",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Needs an EXPORT_SYMBOL_GPL()",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 1
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ecd03d_e524d2b8",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "Gratuitous whitespace.  There should one blank line. between functions and none at the end of the file.",
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79254042_084f730b",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "As an aside, I really don\u0027t like this pattern of littering xhci-plat with things like:\n\nif (of_device_is_compatible(...))\n    do_some_vendor_specific_quirk();\n\n... but it looks like the xhci maintainers are fine with this.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_8e5b8fcc",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-11T18:40:13Z",
+      "side": 1,
+      "message": "xhci_endpoint_init() allocates memory which I think we need to free on failure here.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 0,
+        "endLine": 1803,
+        "endChar": 14
+      },
+      "revId": "1e1a9aedf4126f87e279f05093fb24c77f605394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

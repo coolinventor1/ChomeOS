@@ -607,25 +607,6 @@
 			status = "disabled";
 		};
 
-		usb: usb30@11270000 {
-			compatible = "mediatek,mt8173-xhci", "generic-xhci";
-			reg = <0 0x11270000 0 0x1000>;
-			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_LOW>;
-			mediatek,phy = <&u3phy>;
-		};
-
-		u3phy: usb-phy@11271000 {
-			compatible = "mediatek,mt8173-u3phy";
-			reg = <0 0x11271000 0 0x3000>,
-			      <0 0x11280000 0 0x20000>;
-			power-domains = <&scpsys MT8173_POWER_DOMAIN_USB>;
-			usb-host = <&usb>;
-			usb3_ref_clk = <&apmixedsys>;
-			clocks = <&pericfg CLK_PERI_USB0>,
-				 <&pericfg CLK_PERI_USB1>;
-			clock-names = "peri_usb0", "peri_usb1";
-		};
-
 		gpu: mfgsys-gpu@13000000 {
 			compatible = "mediatek,mt8173-gpu";
 			reg = <0 0x13000000 0 0xFFFF>, <0 0x13fff000 0 0x1000>;

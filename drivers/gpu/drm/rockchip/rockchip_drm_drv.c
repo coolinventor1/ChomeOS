@@ -102,21 +102,25 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 		ret = PTR_ERR(mapping);
 		goto err_config_cleanup;
 	}
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
 	if (ret)
 		goto err_release_mapping;
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	dma_set_max_seg_size(dev, DMA_BIT_MASK(32));
 
 	ret = arm_iommu_attach_device(dev, mapping);
 	if (ret)
 		goto err_release_mapping;
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	/* Try to bind all sub drivers. */
 	ret = component_bind_all(dev, drm_dev);
 	if (ret)
 		goto err_detach_device;
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	/*
 	 * All components are now added, we can publish the connector sysfs
@@ -134,6 +138,7 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 			goto err_unbind;
 		}
 	}
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	/* init kms poll for handling hpd */
 	drm_kms_helper_poll_init(drm_dev);
@@ -147,6 +152,7 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	ret = drm_vblank_init(drm_dev, ROCKCHIP_MAX_CRTC);
 	if (ret)
 		goto err_kms_helper_poll_fini;
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	/*
 	 * with vblank_disable_allowed = true, vblank interrupt will be disabled
@@ -158,20 +164,28 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	ret = rockchip_drm_fbdev_init(drm_dev);
 	if (ret)
 		goto err_vblank_cleanup;
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	return 0;
 err_vblank_cleanup:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_vblank_cleanup(drm_dev);
 err_kms_helper_poll_fini:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_kms_helper_poll_fini(drm_dev);
 err_unbind:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	component_unbind_all(dev, drm_dev);
 err_detach_device:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	arm_iommu_detach_device(dev);
 err_release_mapping:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	arm_iommu_release_mapping(dev->archdata.mapping);
 err_config_cleanup:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_mode_config_cleanup(drm_dev);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_dev->dev_private = NULL;
 	return ret;
 }

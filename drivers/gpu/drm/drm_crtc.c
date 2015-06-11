@@ -1365,6 +1365,9 @@ int drm_encoder_init(struct drm_device *dev,
 {
 	int ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	dump_stack();
+
 	drm_modeset_lock_all(dev);
 
 	ret = drm_mode_object_get(dev, &encoder->base, DRM_MODE_OBJECT_ENCODER);
@@ -1405,6 +1408,10 @@ EXPORT_SYMBOL(drm_encoder_init);
 void drm_encoder_cleanup(struct drm_encoder *encoder)
 {
 	struct drm_device *dev = encoder->dev;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	dump_stack();
+
 	drm_modeset_lock_all(dev);
 	drm_mode_object_put(dev, &encoder->base);
 	kfree(encoder->name);
@@ -1438,6 +1445,9 @@ int drm_universal_plane_init(struct drm_device *dev, struct drm_plane *plane,
 {
 	struct drm_mode_config *config = &dev->mode_config;
 	int ret;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	dump_stack();
 
 	/* this is now required: */
 	WARN_ON(!funcs->set_property);
@@ -1537,6 +1547,9 @@ EXPORT_SYMBOL(drm_plane_init);
 void drm_plane_cleanup(struct drm_plane *plane)
 {
 	struct drm_device *dev = plane->dev;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	dump_stack();
 
 	drm_modeset_lock_all(dev);
 	kfree(plane->format_types);
@@ -2865,7 +2878,7 @@ int drm_mode_setplane(struct drm_device *dev, void *data,
  *
  * This is a little helper to wrap internal calls to the ->set_config driver
  * interface. The only thing it adds is correct refcounting dance.
- * 
+ *
  * Returns:
  * Zero on success, errno on failure.
  */

@@ -357,6 +357,8 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
 	if (!hdmi)
 		return -ENOMEM;
 
+	platform_set_drvdata(pdev, hdmi);
+
 	match = of_match_node(dw_hdmi_rockchip_ids, pdev->dev.of_node);
 	plat_data = match->data;
 	hdmi->dev = &pdev->dev;
@@ -377,8 +379,10 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
 	 * not been registered yet.  Defer probing, and hope that
 	 * the required CRTC is added later.
 	 */
-	if (encoder->possible_crtcs == 0)
+	if (encoder->possible_crtcs == 0) {
+		dev_info(hdmi->dev, "DOUG: defer\n");
 		return -EPROBE_DEFER;
+	}
 
 	ret = rockchip_hdmi_parse_dt(hdmi);
 	if (ret) {
@@ -390,13 +394,25 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
 	drm_encoder_init(drm, encoder, &dw_hdmi_rockchip_encoder_funcs,
 			 DRM_MODE_ENCODER_TMDS);
 
-	return dw_hdmi_bind(dev, master, data, encoder, iores, irq, plat_data);
+	ret = dw_hdmi_bind(dev, master, data, encoder, iores, irq, plat_data);
+
+	if (ret) {
+		dev_info(hdmi->dev, "DOUG: HDMI bind: %d\n", ret);
+		drm_encoder_cleanup(encoder);
+	}
+
+	return ret;
 }
 
 static void dw_hdmi_rockchip_unbind(struct device *dev, struct device *master,
 				    void *data)
 {
-	return dw_hdmi_unbind(dev, master, data);
+	struct rockchip_hdmi *hdmi = dev_get_drvdata(dev);
+	struct drm_encoder *encoder = &hdmi->encoder;
+
+	drm_encoder_cleanup(encoder);
+
+	dw_hdmi_unbind(dev, master, data);
 }
 
 static const struct component_ops dw_hdmi_rockchip_ops = {

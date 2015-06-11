@@ -1471,7 +1471,7 @@ static int vop_create_crtc(struct vop *vop)
 	const struct vop_data *vop_data = vop->data;
 	struct device *dev = vop->dev;
 	struct drm_device *drm_dev = vop->drm_dev;
-	struct drm_plane *primary, *cursor, *plane;
+	struct drm_plane *primary, *cursor, *plane, *tmp;
 	struct drm_crtc *crtc = &vop->crtc;
 	struct device_node *port;
 	int ret;
@@ -1557,7 +1557,7 @@ static int vop_create_crtc(struct vop *vop)
 err_cleanup_crtc:
 	drm_crtc_cleanup(crtc);
 err_cleanup_planes:
-	list_for_each_entry(plane, &drm_dev->mode_config.plane_list, head)
+	list_for_each_entry_safe(plane, tmp, &drm_dev->mode_config.plane_list, head)
 		drm_plane_cleanup(plane);
 	return ret;
 }
@@ -1565,9 +1565,14 @@ err_cleanup_planes:
 static void vop_destroy_crtc(struct vop *vop)
 {
 	struct drm_crtc *crtc = &vop->crtc;
+	struct drm_device *drm_dev = vop->drm_dev;
+	struct drm_plane *plane, *tmp;
 
 	of_node_put(crtc->port);
 	drm_crtc_cleanup(crtc);
+
+	list_for_each_entry_safe(plane, tmp, &drm_dev->mode_config.plane_list, head)
+		drm_plane_cleanup(plane);
 }
 
 static int vop_initial(struct vop *vop)
@@ -1762,9 +1767,11 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	/* IRQ is initially disabled; it gets enabled in power_on */
 	disable_irq(vop->irq);
 
+	pr_info("DOUG: calling vop_create_crtc\n");
 	ret = vop_create_crtc(vop);
 	if (ret)
 		return ret;
+	pr_info("DOUG: ...done calling vop_create_crtc\n");
 
 	pm_runtime_enable(&pdev->dev);
 	return 0;
@@ -1775,7 +1782,10 @@ static void vop_unbind(struct device *dev, struct device *master, void *data)
 	struct vop *vop = dev_get_drvdata(dev);
 
 	pm_runtime_disable(dev);
+
+	pr_info("DOUG: calling vop_destroy_crtc\n");
 	vop_destroy_crtc(vop);
+	pr_info("DOUG: ...done calling vop_destroy_crtc\n");
 }
 
 static const struct component_ops vop_component_ops = {

@@ -418,6 +418,24 @@
       "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_a771ca5a",
+        "filename": "include/soc/tegra/tegra-edp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-06-11T07:07:33Z",
+      "side": 1,
+      "message": "will fix it.",
+      "parentUuid": "d9762c12_15c7de0b",
+      "revId": "2e19a43ba4e39f0a938a508d5734b184a84aacaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

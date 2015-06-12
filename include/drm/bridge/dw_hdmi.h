@@ -76,4 +76,5 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 		 void *data, struct drm_encoder *encoder,
 		 struct resource *iores, int irq,
 		 const struct dw_hdmi_plat_data *plat_data);
+struct drm_encoder *dw_hdmi_get_encoder(struct device *dev);
 #endif /* __IMX_HDMI_H__ */

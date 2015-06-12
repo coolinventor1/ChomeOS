@@ -2029,6 +2029,19 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 }
 EXPORT_SYMBOL_GPL(dw_hdmi_unbind);
 
+
+struct drm_encoder *dw_hdmi_get_encoder(struct device *dev)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+
+	if (!hdmi)
+		return NULL;
+
+	return hdmi->encoder;
+}
+EXPORT_SYMBOL_GPL(dw_hdmi_get_encoder);
+
+
 int dw_hdmi_suspend(struct device *dev)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);

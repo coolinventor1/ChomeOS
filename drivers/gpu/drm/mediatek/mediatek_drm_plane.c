@@ -48,12 +48,14 @@ static int mediatek_plane_get_size(int start, unsigned length, unsigned last)
 int mediatek_check_plane(struct drm_plane *plane, struct drm_framebuffer *fb)
 {
 	struct mediatek_drm_plane *mediatek_plane = to_mediatek_plane(plane);
-	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
-	struct mtk_drm_gem_buf *buffer =
-		to_mtk_gem_obj(mtk_fb->gem_obj[0])->buffer;
+	struct mtk_drm_fb *mtk_fb;
+	struct mtk_drm_gem_buf *buffer;
 
 	if (!fb)
 		return 0;
+
+	mtk_fb = to_mtk_fb(fb);
+	buffer = to_mtk_gem_obj(mtk_fb->gem_obj[0])->buffer;
 
 	if (!buffer) {
 		DRM_DEBUG_KMS("buffer is null\n");

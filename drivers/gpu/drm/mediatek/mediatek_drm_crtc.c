@@ -363,7 +363,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 static const struct drm_crtc_funcs mediatek_crtc_funcs = {
 	.cursor_set		= mtk_drm_crtc_cursor_set,
 	.cursor_move	= mtk_drm_crtc_cursor_move,
-	.set_config		= drm_crtc_helper_set_config,
+	.set_config		= drm_atomic_helper_set_config,
 	.page_flip		= mtk_drm_crtc_page_flip,
 	.destroy		= mtk_drm_crtc_destroy,
 	.reset			= drm_atomic_helper_crtc_reset,

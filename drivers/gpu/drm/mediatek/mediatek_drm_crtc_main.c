@@ -210,8 +210,11 @@ static void crtc_main_ovl_layer_config(struct mtk_drm_crtc *crtc,
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 	unsigned int pitch = 0;
 
-	if (crtc->base.primary->fb && crtc->base.primary->fb->pitches[0])
-		pitch = crtc->base.primary->fb->pitches[0];
+	if (crtc->base.primary && crtc->base.primary->fb) {
+		if (crtc->base.primary->fb->pitches[0])
+			pitch = crtc->base.primary->fb->pitches[0];
+	} else
+		enable = false;
 
 	ctx->pending_ovl_enable = enable;
 	ctx->pending_ovl_addr = addr;

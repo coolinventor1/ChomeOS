@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "390ca8ed_4edb0fe6",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-06-12T23:16:47Z",
+      "side": 1,
+      "message": "I am also confused about the units here.\nSince they are supposed to be decakilobits from the comment on intel_dp_max_data_rate(), shouldn\u0027t the number be 396000, corresponding to 3.96 Gbit/s max data rate for single-link DVI?",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "2123663be80dcfa56ee1762fa59b89246789cc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

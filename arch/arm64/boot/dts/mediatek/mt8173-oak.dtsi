@@ -313,6 +313,8 @@
 	bus-width = <4>;
 	max-frequency = <25000000>;
 	cap-sd-highspeed;
+	keep-power-in-suspend;
+	enable-sdio-wakeup;
 	#sd-uhs-sdr25;
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "390ca8ed_b935df69",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-12T16:53:41Z",
+      "side": 1,
+      "message": "so should the mutex lock/unlock go in set_property() itself then?",
+      "revId": "1a83c497ff873ce92395500b4a840edb8b7010fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

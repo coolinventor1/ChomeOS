@@ -1766,6 +1766,7 @@ struct rt5677_priv {
 	struct regmap *regmap, *regmap_physical;
 	const struct firmware *fw1, *fw2;
 	struct mutex dsp_cmd_lock, dsp_pri_lock;
+	struct clk *mclk;
 
 	int sysclk;
 	int sysclk_src;

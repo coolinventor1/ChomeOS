@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59095cdc_4edb13e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-06-12T20:25:26Z",
+      "side": 1,
+      "message": "kernel patches should be prefixed with CHROMIUM:",
+      "revId": "39e735f400d32f12c42775470a4e36328a01a09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_a5746147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-06-12T20:25:26Z",
+      "side": 1,
+      "message": "Need BUG\u003d and TEST\u003d fields.",
+      "revId": "39e735f400d32f12c42775470a4e36328a01a09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

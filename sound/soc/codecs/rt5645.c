@@ -2986,6 +2986,22 @@ static struct dmi_system_id dmi_platform_intel_braswell[] __initdata = {
 	{ }
 };
 
+static int rt5645_parse_dt(struct rt5645_priv *rt5645, struct device *dev)
+{
+	struct device_node *node = dev->of_node;
+
+	rt5645->pdata.in2_diff = of_property_read_bool(node,
+		"realtek,in2-differential");
+	of_property_read_u32(node,
+		"realtek,dmic1-data-pin", &rt5645->pdata.dmic1_data_pin);
+	of_property_read_u32(node,
+		"realtek,dmic2-data-pin", &rt5645->pdata.dmic2_data_pin);
+	of_property_read_u32(node,
+		"realtek,jd-mode", &rt5645->pdata.jd_mode);
+
+	return 0;
+}
+
 static int rt5645_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
@@ -3003,22 +3019,20 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 	rt5645->i2c = i2c;
 	i2c_set_clientdata(i2c, rt5645);
 
-	if (pdata) {
+	if (pdata)
 		rt5645->pdata = *pdata;
-	} else {
-		if (dmi_check_system(dmi_platform_intel_braswell)) {
-			rt5645->pdata = *rt5645_pdata;
-			gpiod = devm_gpiod_get_index(&i2c->dev, "rt5645", 0);
+	else if (dmi_check_system(dmi_platform_intel_braswell))
+		rt5645->pdata = *rt5645_pdata;
+	else
+		rt5645_parse_dt(rt5645, &i2c->dev);
 
-			if (IS_ERR(gpiod) || gpiod_direction_input(gpiod)) {
-				rt5645->pdata.hp_det_gpio = -1;
-				dev_err(&i2c->dev, "failed to initialize gpiod\n");
-			} else {
-				rt5645->pdata.hp_det_gpio = desc_to_gpio(gpiod);
-				rt5645->pdata.gpio_hp_det_active_high
-						= !gpiod_is_active_low(gpiod);
-			}
-		}
+	if (IS_ERR(gpiod) || gpiod_direction_input(gpiod)) {
+		rt5645->pdata.hp_det_gpio = -1;
+		dev_err(&i2c->dev, "failed to initialize gpiod\n");
+	} else {
+		rt5645->pdata.hp_det_gpio = desc_to_gpio(gpiod);
+		rt5645->pdata.gpio_hp_det_active_high
+				= !gpiod_is_active_low(gpiod);
 	}
 
 	rt5645->regmap = devm_regmap_init_i2c(i2c, &rt5645_regmap);

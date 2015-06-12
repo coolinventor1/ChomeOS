@@ -13,6 +13,7 @@
 #define __RT5677_H__
 
 #include <sound/rt5677.h>
+#include <linux/clk.h>
 #include <linux/gpio/driver.h>
 #include <linux/gpio/consumer.h>
 
@@ -1768,6 +1769,7 @@ struct rt5677_priv {
 	struct regmap *regmap, *regmap_physical;
 	const struct firmware *fw1, *fw2;
 	struct mutex dsp_cmd_lock, dsp_pri_lock;
+	struct clk *mclk;
 
 	int sysclk;
 	int sysclk_src;

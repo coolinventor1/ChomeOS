@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "59095cdc_faaaa98c",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2015-06-12T12:03:00Z",
+      "side": 1,
+      "message": "sorry, by \"contain\" i meant \"the file contains exactly this string\". :-P we don\u0027t do any substring matches within these files.",
+      "parentUuid": "59e07c3c_dc2b65ba",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 24
+      },
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79254042_1241ddec",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 3

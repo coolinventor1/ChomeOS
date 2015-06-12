@@ -54,6 +54,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "allocmem.h"
 #include "pdump_km.h"
 #include "pdump_osfunc.h"
+#include "services_km.h"
 
 #include <linux/kernel.h> // sprintf
 #include <linux/string.h> // strncpy, strlen
@@ -425,9 +426,9 @@ void PDumpOSSetFrame(IMG_UINT32 ui32Frame)
 	return;
 }
 
-IMG_BOOL PDumpOSAllowInitPhaseToComplete(IMG_UINT32 eModuleID)
+IMG_BOOL PDumpOSAllowInitPhaseToComplete(IMG_UINT32 ui32ModuleID)
 {
- 	return (eModuleID != IMG_PDUMPCTRL);
+	return (ui32ModuleID != IMG_PDUMPCTRL);
 }
 
 #if defined(PVR_TESTING_UTILS)

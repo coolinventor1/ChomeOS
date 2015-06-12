@@ -66,7 +66,7 @@ PVRSRV_ERROR SysReleaseSystemData(IMG_HANDLE hSysData);
 PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig, DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf);
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
-#include "services.h"
+#include "services_km.h"
 void SysSetOSidRegisters(IMG_UINT32 aui32OSidMin[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS], IMG_UINT32 aui32OSidMax[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS]);
 void SysPrintAndResetFaultStatusRegister(void);
 #endif
@@ -79,10 +79,6 @@ PVRSRV_ERROR SysInstallDeviceLISR(IMG_UINT32 ui32IRQ,
 				  IMG_HANDLE *phLISRData);
 
 PVRSRV_ERROR SysUninstallDeviceLISR(IMG_HANDLE hLISRData);
-
-#if defined(SUPPORT_DRM)
-IMG_BOOL SystemISRHandler(void *pvData);
-#endif
 #endif /* defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING) */
 
 

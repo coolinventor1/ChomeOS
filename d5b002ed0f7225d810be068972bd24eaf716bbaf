@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59095cdc_1d93172d",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-06-12T16:45:26Z",
+      "side": 1,
+      "message": "Can you make this more flexible so that the code will still work if the codec chip is on a different I2C port?",
+      "parentUuid": "b971781d_b988c7a6",
+      "revId": "d5b002ed0f7225d810be068972bd24eaf716bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_8c490be5",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1

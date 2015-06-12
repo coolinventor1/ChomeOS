@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992af412_6a64d8c2",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-06-12T18:19:04Z",
+      "side": 1,
+      "message": "Can we make the tegra210_init_dvfs() also use this function and read regulator name from device tree instead of using hard-coded regulator name.",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 29
+      },
+      "revId": "969ac288e0d5eee796914072669dfbdd072b4c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

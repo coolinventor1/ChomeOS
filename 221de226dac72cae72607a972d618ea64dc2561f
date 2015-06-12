@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b971781d_4520caa3",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "OK, I will fix it.",
+      "parentUuid": "99e914d2_0b9c0971",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 32
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_0b1a4976",
         "filename": "drivers/clk/tegra/clk-dfll.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-05T17:24:43Z",
       "side": 1,
       "message": "Shouldn\u0027t this be \u003c ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 17,
+        "endLine": 536,
+        "endChar": 19
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_ebaee21c",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "The td-\u003ethermal_floor_output maybe changed by tegra_dfll_update_thermal_index() which is invoked when CPU temperature is changed. The value maybe lower or higher than td-\u003elut_min.",
+      "parentUuid": "99e914d2_0b1a4976",
       "range": {
         "startLine": 536,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_7af601d1",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "yes, this logic is not correct, I will change it.",
+      "parentUuid": "d9df0c22_8dd66dbc",
+      "range": {
+        "startLine": 627,
+        "startChar": 12,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_b2361eee",
         "filename": "drivers/clk/tegra/clk-dfll.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-05T17:24:43Z",
       "side": 1,
       "message": "This seems like it races with the clk_set_rate() path.  Is there really no need for locking here?",
+      "range": {
+        "startLine": 1572,
+        "startChar": 4,
+        "endLine": 1572,
+        "endChar": 35
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_cb4686d1",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "Yes, it races with the clk_set_rate() path, I will modify this.",
+      "parentUuid": "f9a690c2_b2361eee",
       "range": {
         "startLine": 1572,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_c77040d4",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "OK. I will use it.",
+      "parentUuid": "d9df0c22_2db1d983",
+      "range": {
+        "startLine": 1626,
+        "startChar": 0,
+        "endLine": 1631,
+        "endChar": 17
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9df0c22_4dd2a5fc",
         "filename": "drivers/clk/tegra/clk-dfll.h",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-05T17:24:43Z",
       "side": 1,
       "message": "Please document the other added fields as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_8612ca5e",
+        "filename": "drivers/clk/tegra/clk-dfll.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "OK, I will add the other fields.",
+      "parentUuid": "d9df0c22_4dd2a5fc",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_874d6891",
+        "filename": "drivers/clk/tegra/cvb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "99e914d2_ab6cf52f",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_4b7e11de",
         "filename": "drivers/clk/tegra/cvb.h",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_6625ceb2",
+        "filename": "drivers/clk/tegra/cvb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "OK, I will change them.",
+      "parentUuid": "99e914d2_4b7e11de",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_8b1e59ed",
         "filename": "drivers/clk/tegra/cvb.h",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2015-06-05T17:24:43Z",
       "side": 1,
       "message": "unsigned?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_65dce60e",
+        "filename": "drivers/clk/tegra/cvb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-12T03:47:01Z",
+      "side": 1,
+      "message": "Yes, I will fix it.",
+      "parentUuid": "99e914d2_8b1e59ed",
       "range": {
         "startLine": 79,
         "startChar": 0,

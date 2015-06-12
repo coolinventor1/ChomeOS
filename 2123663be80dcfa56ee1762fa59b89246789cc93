@@ -46,6 +46,30 @@
       "revId": "2123663be80dcfa56ee1762fa59b89246789cc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "992af412_061e7cee",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2015-06-12T23:32:26Z",
+      "side": 1,
+      "message": "Are you sure?\nmax_link_clock will be either 162000, 270000, 540000.\nSo for 4 lane link, drm_dp_bw_code_to_link_rate() will return either 518400, 864000, 1728000, corresponding to 5.184, 8.64, 17.28 Gbit/s.\nThus, I don\u0027t think max_rate and mode_rate are in pixel clock units. target_clock seems to be. For target_clock of 165000 mode_rate should be 297000, i.e. 2.97 Gbit/s.\n\nWhich makes the comparison confusing, as DP seems to use 18bpp, but HDMI 24bpp, which would give 3.96 Gbit/s.",
+      "parentUuid": "390ca8ed_2e069bd1",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "2123663be80dcfa56ee1762fa59b89246789cc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

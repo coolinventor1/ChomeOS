@@ -209,6 +209,24 @@
     },
     {
       "key": {
+        "uuid": "795380ca_c335d668",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "actually this return is for information.\nctx-\u003edst_bufs[i].b will not change after vb2ops_vdec_buf_init",
+      "parentUuid": "ad1771fa_dedfd951",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1771fa_3ef52dcf",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 1
@@ -634,6 +652,24 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_e93a3158",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "This could be happened in vp8",
+      "parentUuid": "ad1771fa_7b9b37bd",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfd4deb_bf5493ab",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 1
@@ -645,6 +681,24 @@
       "writtenOn": "2015-05-22T12:25:08Z",
       "side": 1,
       "message": "Can this happen?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d95e2ccf_892ffd14",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "In seek case, no need to init vdec again.",
+      "parentUuid": "8dfd4deb_bf5493ab",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -900,6 +954,24 @@
       "writtenOn": "2015-05-22T12:25:08Z",
       "side": 1,
       "message": "Remove because we have registered v4l2 ctrl handler by v4l2_ctrl_handler_init. Remove vidioc_vdec_g_ctrl().",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_ad0d2941",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "after i remove this, playback fail.\nafter g_ctrl fail, vda will call stop streaming.\nkeep this before find out the root cause",
+      "parentUuid": "ad1771fa_1b3a0346",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1716,6 +1788,24 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_a9867919",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "will enlarge to 32",
+      "parentUuid": "4d343566_45055c40",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed8ec97f_03ac3e15",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -1727,6 +1817,24 @@
       "writtenOn": "2015-05-21T14:14:46Z",
       "side": 1,
       "message": "Do decoder, encoder, and image processor all have the same states?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f90a105c_4f244d6f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "ed8ec97f_03ac3e15",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1801,6 +1909,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_45132a65",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "it is used in encoder",
+      "parentUuid": "8dfd4deb_5f2e2f3a",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1771fa_7bd05779",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -1812,6 +1938,24 @@
       "writtenOn": "2015-05-22T12:25:08Z",
       "side": 1,
       "message": "not used. remove",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_87aa868c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "it is reserved for encoder",
+      "parentUuid": "ad1771fa_7bd05779",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1835,6 +1979,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_6510a657",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "we could get information what state this ctx go through.\nBy using different bit, it could avoid race condition.\nex: working thread only set MTK_STATE_RUNNING bit, and v4l2 could use this information to know working thread is working on this ctx instance.",
+      "parentUuid": "8dfd4deb_1f66679c",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed8ec97f_439246d2",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -1846,6 +2008,24 @@
       "writtenOn": "2015-05-21T14:14:46Z",
       "side": 1,
       "message": "How about mtk_encode_param? It\u0027s better to show this is for encoding from the name. s/MTK_PARAM_CHANGE_NONE/MTK_ENCODE_PARAM_NONE/",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "795380ca_43e806a3",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "will change these",
+      "parentUuid": "ed8ec97f_439246d2",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1880,6 +2060,24 @@
       "writtenOn": "2015-05-21T14:14:46Z",
       "side": 1,
       "message": "I assume you\u0027ll have other formats like venc_video_fmt in a future CL. That\u0027s why you need an enum. Right?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1908c462_90bdb4b6",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "yes.\nNo we remove enum venc_video_fmt enc; for now",
+      "parentUuid": "ed8ec97f_03051e97",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1971,6 +2169,24 @@
     },
     {
       "key": {
+        "uuid": "d95e2ccf_662d0e49",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "will document these later",
+      "parentUuid": "ed8ec97f_befea579",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d3ebd49_468806f1",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -2039,6 +2255,24 @@
     },
     {
       "key": {
+        "uuid": "b95978ea_051d326e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "no, when this bdisplay is true, it means this frame buffer is ready to display. When this buffer queue from user space, this flag will be clear since it already displayed",
+      "parentUuid": "0d3ebd49_87a125ef",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d3ebd49_07975548",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -2067,6 +2301,24 @@
       "writtenOn": "2015-05-21T14:14:46Z",
       "side": 1,
       "message": "I feel b prefix doesn\u0027t add much information. All the variables are for the buffer. |bused| is harder to read than |used|. Can we remove b prefix from the names from |bused| to |blastframe|?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d95e2ccf_e667be9b",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "i will remove b preifx",
+      "parentUuid": "4d343566_9134068b",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2203,6 +2455,24 @@
       "writtenOn": "2015-05-21T14:14:46Z",
       "side": 1,
       "message": "What\u0027s lt?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95978ea_655ae602",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-06-12T09:01:23Z",
+      "side": 1,
+      "message": "This is for vp8 encoder",
+      "parentUuid": "4d343566_912406dd",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

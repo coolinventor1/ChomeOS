@@ -118,6 +118,30 @@
       "revId": "2123663be80dcfa56ee1762fa59b89246789cc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f98850a6_5f1acba0",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-13T00:42:01Z",
+      "side": 1,
+      "message": "i suppose i can change it to \nif (intel_dp-\u003eis_hdmi \u0026\u0026 intel_dp-\u003eis_dvi \u0026\u0026 target_clock \u003e 165000)\n\t\treturn MODE_CLOCK_HIGH;",
+      "parentUuid": "390ca8ed_8ef24711",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "2123663be80dcfa56ee1762fa59b89246789cc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

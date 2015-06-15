@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "b99c18d9_f3b48843",
+        "filename": "drivers/clk/tegra/cvb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-15T10:35:43Z",
+      "side": 1,
+      "message": "Since we don\u0027t store thermal table data into tegra_dfll_soc_data structure, so we should not update original table data directly. I think creating another table to store calculated data for dfll driver using is better.",
+      "parentUuid": "9970341a_874d6891",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_4b7e11de",
         "filename": "drivers/clk/tegra/cvb.h",
         "patchSetId": 1
@@ -390,6 +414,30 @@
       "side": 1,
       "message": "OK, I will change them.",
       "parentUuid": "99e914d2_4b7e11de",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_f52590e4",
+        "filename": "drivers/clk/tegra/cvb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-15T10:35:43Z",
+      "side": 1,
+      "message": "After checking the following CL: https://chromium-review.googlesource.com/#/c/274311/, if using pointers instead of fixed-size arrays, it cannot apply pre-defined thermal table data.\n\nBTW, same implementation was also used on cvb_table as above.",
+      "parentUuid": "d9762c12_6625ceb2",
       "range": {
         "startLine": 77,
         "startChar": 1,

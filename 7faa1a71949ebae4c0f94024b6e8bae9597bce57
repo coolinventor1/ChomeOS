@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99c18d9_f643d6e2",
+        "filename": "drivers/trusty/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T18:47:15Z",
+      "side": 1,
+      "message": "Some additional details would be useful here on what Trusty is.",
+      "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_d577ac7b",
+        "filename": "include/linux/trusty/sm_err.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T18:47:15Z",
+      "side": 1,
+      "message": "Nit: an -\u003e a",
+      "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

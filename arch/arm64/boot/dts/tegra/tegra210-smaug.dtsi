@@ -560,6 +560,7 @@
 		regulator-name = "PPVAR_GPU";
 		regulator-min-microvolt = <840000>;
 		regulator-max-microvolt = <1150000>;
+		regulator-enable-ramp-delay = <200>;
 		maxim,externally-enable;
 		maxim,external-control-gpio = <&max77620 6 0>;
 		maxim,dvs-default-state = <1>;

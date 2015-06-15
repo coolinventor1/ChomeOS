@@ -22,6 +22,30 @@
       "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_efe77da2",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-06-15T03:40:40Z",
+      "side": 1,
+      "message": "In order to prevent leakage, Anndy suggest us pull low to this reset pin, not only in this driver. so: gpiod_set_value_cansleep(data-\u003ereset_gpio, 1);",
+      "parentUuid": "d95e2ccf_6cd88fe8",
+      "range": {
+        "startLine": 3637,
+        "startChar": 29,
+        "endLine": 3637,
+        "endChar": 31
+      },
+      "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

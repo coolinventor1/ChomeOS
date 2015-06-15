@@ -6,10 +6,13 @@
  * published by the Free Software FoundatIon.
  */
 
+#include <linux/clock_cooling.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/driver.h>
 #include "mali_kbase_rk.h"
+
+static struct thermal_cooling_device *cdev;
 
 static int kbase_rk_rt_power_on_callback(struct kbase_device *kbdev)
 {
@@ -542,6 +545,17 @@ static int kbase_rk_platform_init(struct kbase_device *kbdev)
 	ret = kbase_rk_dvfs_init(kbdev);
 	if (ret)
 		goto remove_sysfs;
+
+	/* OPPs might be populated at runtime, don't check for error here */
+	of_init_opp_table(kbdev->dev);
+
+	if (of_find_property(kbdev->dev->of_node, "#cooling-cells", NULL)) {
+		cdev = clock_cooling_register(kbdev->dev, "aclk_gpu",
+							kbase_rk->regulator);
+		if (IS_ERR(cdev))
+			pr_err("running gpufreq without cooling device: %ld\n",
+			       PTR_ERR(cdev));
+	}
 
 	return 0;
 remove_sysfs:

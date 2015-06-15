@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39b10858_94f88a79",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193e044a_e9aa4ddf",
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39c4a87c_a5956949",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "nit: this isn\u0027t a great way to do polling.  It\u0027s better to do something like:\n\ntimeout \u003d jiffies + msecs_to_jiffies(...);\nwhile (time_before(jiffies, timeout) {\n    // poll\n};",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 17
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_34e8bea2",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c4a87c_a5956949",
       "range": {
         "startLine": 285,
         "startChar": 4,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "39b10858_74e246c2",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5934fc65_089d2beb",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 39
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fdf8c1_a82f7314",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_3377324e",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_a82f7314",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 2
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fdf8c1_684a9bd9",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -99,6 +189,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 688,
+        "startChar": 1,
+        "endLine": 688,
+        "endChar": 43
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_d3022c77",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_684a9bd9",
       "range": {
         "startLine": 688,
         "startChar": 1,
@@ -145,6 +259,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "The SPI core already does this for you.  Same goes for the other ops.",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 2
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_73f25814",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Seems to be necessary otherwise I\u0027m getting a hang (clocks off?)",
+      "parentUuid": "3937486d_aaa43390",
       "range": {
         "startLine": 957,
         "startChar": 0,
@@ -226,6 +364,30 @@
     },
     {
       "key": {
+        "uuid": "f9ba1036_151db497",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_2844a3c6",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 33
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fdf8c1_a8189303",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -237,6 +399,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "Why would this be necessary?",
+      "range": {
+        "startLine": 1305,
+        "startChar": 0,
+        "endLine": 1306,
+        "endChar": 32
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_f4a47691",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "b9fdf8c1_a8189303",
       "range": {
         "startLine": 1305,
         "startChar": 0,
@@ -295,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_934ede0c",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_a891b3d7",
+      "range": {
+        "startLine": 1322,
+        "startChar": 1,
+        "endLine": 1322,
+        "endChar": 66
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fdf8c1_8896f7cb",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -306,6 +516,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "... and there will always be an of_node.",
+      "range": {
+        "startLine": 1326,
+        "startChar": 1,
+        "endLine": 1326,
+        "endChar": 23
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_f343eae2",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_8896f7cb",
       "range": {
         "startLine": 1326,
         "startChar": 1,
@@ -341,6 +575,30 @@
     },
     {
       "key": {
+        "uuid": "39b10858_54b622c6",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_0841e7b6",
+      "range": {
+        "startLine": 1387,
+        "startChar": 7,
+        "endLine": 1387,
+        "endChar": 27
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39c4a87c_657191d5",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -352,6 +610,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "nit: extra whitespace in this line",
+      "range": {
+        "startLine": 1453,
+        "startChar": 0,
+        "endLine": 1453,
+        "endChar": 71
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_9486caeb",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c4a87c_657191d5",
       "range": {
         "startLine": 1453,
         "startChar": 0,
@@ -410,6 +692,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_b397a2cb",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fdf8c1_a8bad35d",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1579,
+        "endChar": 3
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39c4a87c_4500cd32",
         "filename": "drivers/spi/spi-tegra210-qspi.c",
         "patchSetId": 6
@@ -421,6 +727,30 @@
       "writtenOn": "2015-06-10T02:02:37Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 1583,
+        "startChar": 3,
+        "endLine": 1583,
+        "endChar": 24
+      },
+      "revId": "bc24ccbadd1e372050a2fe884a91223dc30fce80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_72ec1005",
+        "filename": "drivers/spi/spi-tegra210-qspi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-15T11:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c4a87c_4500cd32",
       "range": {
         "startLine": 1583,
         "startChar": 3,

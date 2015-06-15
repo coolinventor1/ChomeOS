@@ -232,6 +232,20 @@
 	};
 };
 
+&i2c3 {
+	status = "okay";
+	anx7816@72 {
+		compatible = "analogix,anx7816";
+		status = "ok";
+		reg = <0x72>;
+		analogix,p-dwn-gpio = <&pio 33 0x0>;
+		analogix,reset-gpio = <&pio 98 0x0>;
+		analogix,v10-ctrl-gpio = <&pio 35 0x0>;
+		analogix,external-ldo-control = <1>;
+		analogix,i2c-pull-up = <1>;
+	};
+};
+
 &i2c4 {
 	status = "okay";
 

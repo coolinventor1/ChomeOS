@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "39b10858_f443d6e2",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-15T17:54:54Z",
+      "side": 1,
+      "message": "I prefer to keep original implementation since it was accepted on 3.10 and 3.14 before.",
+      "parentUuid": "9970341a_07889829",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9df0c22_98c06dc0",
         "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
         "patchSetId": 1

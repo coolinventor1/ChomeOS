@@ -69,7 +69,7 @@ gpu_thermal: gpu_thermal {
 
 	trips {
 		gpu_alert0: gpu_alert0 {
-			temperature = <80000>; /* millicelsius */
+			temperature = <75000>; /* millicelsius */
 			hysteresis = <2000>; /* millicelsius */
 			type = "passive";
 		};
@@ -84,7 +84,7 @@ gpu_thermal: gpu_thermal {
 		map0 {
 			trip = <&gpu_alert0>;
 			cooling-device =
-				<&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 		};
 	};
 };

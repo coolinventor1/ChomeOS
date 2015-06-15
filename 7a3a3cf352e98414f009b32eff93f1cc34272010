@@ -153,6 +153,24 @@
       "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "597cfc56_e8ba075f",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-15T15:58:05Z",
+      "side": 1,
+      "message": "Changed max design voltage \u0026 current to 0 for USB_CHG_TYPE_UNKNOWN.",
+      "parentUuid": "992af412_d10da340",
+      "revId": "7a3a3cf352e98414f009b32eff93f1cc34272010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

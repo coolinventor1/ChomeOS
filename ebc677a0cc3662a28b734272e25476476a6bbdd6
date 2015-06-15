@@ -46,6 +46,30 @@
       "revId": "ebc677a0cc3662a28b734272e25476476a6bbdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "597cfc56_a80e3fbd",
+        "filename": "drivers/net/wireless/mwifiex/11n_rxreorder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-06-15T16:07:53Z",
+      "side": 1,
+      "message": "Oh.  I was conerned about side effects of the \"FATAL\" flag, but looking at the definition of mwifiex_dbg() it\u0027s just a different error mask and doesn\u0027t invoke any special behavior.",
+      "parentUuid": "99abd4ef_b252f83a",
+      "range": {
+        "startLine": 459,
+        "startChar": 30,
+        "endLine": 459,
+        "endChar": 35
+      },
+      "revId": "ebc677a0cc3662a28b734272e25476476a6bbdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

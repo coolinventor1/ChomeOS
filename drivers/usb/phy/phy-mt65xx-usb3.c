@@ -327,6 +327,20 @@ static void phy_index_power_off(struct mt65xx_u3phy *u3phy, int index)
 	dev_dbg(u3phy->dev, "%s(%d)\n", __func__, index);
 }
 
+static void u3phy_power_on(struct mt65xx_u3phy *u3phy)
+{
+	phy_index_power_on(u3phy, 0);
+	if (u3phy->enable_usb2_p1)
+		phy_index_power_on(u3phy, 1);
+}
+
+static void u3phy_power_off(struct mt65xx_u3phy *u3phy)
+{
+	phy_index_power_off(u3phy, 0);
+	if (u3phy->enable_usb2_p1)
+		phy_index_power_off(u3phy, 1);
+}
+
 
 static int check_ip_clk_status(struct mt65xx_u3phy *u3phy)
 {
@@ -539,9 +553,7 @@ static int mt65xx_u3phy_init(struct usb_phy *phy)
 		goto port_err;
 	}
 	u3phy_timing_init(u3phy);
-	phy_index_power_on(u3phy, 0);
-	if (u3phy->enable_usb2_p1)
-		phy_index_power_on(u3phy, 1);
+	u3phy_power_on(u3phy);
 
 	return 0;
 
@@ -566,9 +578,8 @@ static void mt65xx_u3phy_shutdown(struct usb_phy *phy)
 	u3phy = container_of(phy, struct mt65xx_u3phy, phy);
 	dev_dbg(u3phy->dev, "%s+\n", __func__);
 
-	phy_index_power_off(u3phy, 0);
+	u3phy_power_off(u3phy);
 	if (u3phy->enable_usb2_p1) {
-		phy_index_power_off(u3phy, 1);
 		regulator_disable(u3phy->p1_vbus);
 	}
 	u3phy_clks_disable(u3phy);
@@ -582,11 +593,13 @@ static int mt65xx_u3phy_suspend(struct usb_phy *x, int suspend)
 	struct mt65xx_u3phy *u3phy = container_of(x, struct mt65xx_u3phy, phy);
 
 	if (suspend) {
-		mt65xx_u3phy_shutdown(&u3phy->phy);
-		return 0;
+		u3phy_power_off(u3phy);
+		u3phy_clks_disable(u3phy);
 	} else {
-		return mt65xx_u3phy_init(&u3phy->phy);
+		u3phy_clks_enable(u3phy);
+		u3phy_power_on(u3phy);
 	}
+	return 0;
 }
 
 
@@ -675,6 +688,7 @@ static int mt65xx_u3phy_probe(struct platform_device *pdev)
 		goto err;
 	}
 
+	device_init_wakeup(dev, 1);
 	pm_runtime_enable(dev);
 	u3phy->phy.dev = u3phy->dev;
 	u3phy->phy.label = "mt65xx-usb3phy";
@@ -703,6 +717,7 @@ static int mt65xx_u3phy_remove(struct platform_device *pdev)
 	struct mt65xx_u3phy *u3phy = platform_get_drvdata(pdev);
 
 	mt65xx_u3phy_shutdown(&u3phy->phy);
+	device_init_wakeup(&pdev->dev, 0);
 	pm_runtime_disable(&pdev->dev);
 	usb_remove_phy(&u3phy->phy);
 

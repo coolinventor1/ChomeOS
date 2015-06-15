@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5965dcc2_e3d6a0ed",
+        "filename": "Documentation/devicetree/bindings/trusty/trusty-smc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-06-15T19:02:36Z",
+      "side": 1,
+      "message": "This documentation is on the thin side. :-)",
+      "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "597cfc56_7f86a899",
+        "filename": "drivers/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-06-15T19:02:36Z",
+      "side": 1,
+      "message": "Note to self: we\u0027ll want to move this from a toplevel driver directory at some point down the road (especially if this code is going in upstream). But that\u0027s not urgent now.",
+      "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b99c18d9_f643d6e2",
         "filename": "drivers/trusty/Kconfig",
         "patchSetId": 1
@@ -13,6 +47,23 @@
       "writtenOn": "2015-06-15T18:47:15Z",
       "side": 1,
       "message": "Some additional details would be useful here on what Trusty is.",
+      "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "594a3c43_f8dc8957",
+        "filename": "drivers/trusty/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-06-15T19:02:36Z",
+      "side": 1,
+      "message": "depends on ARM should be in here somewhere too.",
       "revId": "7faa1a71949ebae4c0f94024b6e8bae9597bce57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

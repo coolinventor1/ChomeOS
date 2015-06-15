@@ -121,6 +121,7 @@ gm20b_volt_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		volt->vid[i].vid = i;
 		if (volt->vid[i].uv < speedo_to_vmin[plat->gpu_speedo_id])
 			volt->vid[i].uv = speedo_to_vmin[plat->gpu_speedo_id];
+		volt->vid[i].uv += 50000;
 		nv_debug(priv, "%2d: vid=%d, uv=%d\n", i, volt->vid[i].vid,
 					volt->vid[i].uv);
 	}

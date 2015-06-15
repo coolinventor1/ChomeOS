@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5965dcc2_eefda7e7",
+        "filename": "drivers/gpu/drm/i915/intel_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-15T22:10:39Z",
+      "side": 1,
+      "message": "small nitpick: elsewhere this is called has_hdmi_sink, maybe we should consistently name it?",
+      "revId": "a8195554f409be1d2c399aa0048eab8c82f51c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

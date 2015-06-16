@@ -61,3 +61,4 @@ obj-$(CONFIG_UID_CPUTIME) += uid_cputime.o
 obj-$(CONFIG_BLUEDROID_PM)      += bluedroid_pm.o
 obj-$(CONFIG_VIDEO_IMX219)     += tegra/
 obj-$(CONFIG_VIDEO_AD5823)     += tegra/
+obj-$(CONFIG_VIDEO_IMX208)     += tegra/

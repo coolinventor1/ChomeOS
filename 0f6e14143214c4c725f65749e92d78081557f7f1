@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b8c43c_647452f5",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-16T16:47:31Z",
+      "side": 1,
+      "message": "Mind the tabbing.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 20
+      },
+      "revId": "0f6e14143214c4c725f65749e92d78081557f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_832a0e30",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-16T16:47:31Z",
+      "side": 1,
+      "message": "Don\u0027t need the else.  This will save you a level of indentation and look nicer.",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 7
+      },
+      "revId": "0f6e14143214c4c725f65749e92d78081557f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

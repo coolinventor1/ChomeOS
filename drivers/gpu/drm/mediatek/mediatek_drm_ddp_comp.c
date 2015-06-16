@@ -225,13 +225,31 @@ static unsigned int ovl_fmt_convert(unsigned int fmt)
 	}
 }
 
+void mediatek_ovl_layer_on(void __iomem *ovl_base)
+{
+	unsigned int reg;
+
+	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
+	reg = reg | 0x1;
+	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
+}
+
+void mediatek_ovl_layer_off(void __iomem *ovl_base)
+{
+	unsigned int reg;
+
+	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
+	reg = reg & ~0x1;
+	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
+}
+
 void mediatek_ovl_layer_addr(void __iomem *ovl_base,
 	unsigned int addr)
 {
 	writel(addr, ovl_base + DISP_REG_OVL_L0_ADDR);
 }
 
-void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
+void mediatek_ovl_layer_config(void __iomem *ovl_base,
 		unsigned int addr, unsigned int width, unsigned int height,
 		unsigned int pitch, unsigned int format)
 {
@@ -282,17 +300,9 @@ void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
 	if (pitch == 0)
 		pitch = width * bpp;
 
-	src_con = readl(ovl_base + DISP_REG_OVL_SRC_CON);
-	if (enabled == true)
-		new_set = src_con | 0x1;
-	else
-		new_set = src_con & ~(0x1);
-
 	mediatek_ovl_roi(ovl_base, roi_w, height, 0x00000000);
 	writel(0x1, ovl_base + DISP_REG_OVL_RST);
 	writel(0x0, ovl_base + DISP_REG_OVL_RST);
-
-	writel(new_set, ovl_base + DISP_REG_OVL_SRC_CON);
 
 	writel(0x00000001, ovl_base + DISP_REG_OVL_RDMA0_CTRL);
 	writel(0x40402020, ovl_base + DISP_REG_OVL_RDMA0_MEM_GMC_SETTING);

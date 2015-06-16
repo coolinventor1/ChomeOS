@@ -82,11 +82,14 @@ struct mtk_drm_crtc {
 #define to_mtk_crtc(x) container_of(x, struct mtk_drm_crtc, base)
 
 struct mtk_drm_crtc *mtk_drm_crtc_create(
-		struct drm_device *drm_dev, int pipe,
-		const struct mediatek_drm_crtc_ops *ops, void *ctx);
+	struct drm_device *drm_dev, struct drm_plane *primary, int pipe,
+	const struct mediatek_drm_crtc_ops *ops,
+	void *ctx);
 void mtk_drm_crtc_irq(struct mtk_drm_crtc *mtk_crtc);
-
 void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc);
+void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params);
+int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
+	struct reservation_object *resv);
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
 

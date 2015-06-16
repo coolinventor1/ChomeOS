@@ -22,6 +22,7 @@
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_fb.h"
 #include "mediatek_drm_gem.h"
+#include "mediatek_drm_plane.h"
 
 
 void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
@@ -136,13 +137,14 @@ static int mtk_drm_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
 	return 0;
 }
 
-static void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params)
+void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params)
 {
 	struct mtk_drm_crtc *mtk_crtc = params;
 	struct drm_device *dev = mtk_crtc->base.dev;
 	unsigned long flags;
 
-	if (mtk_crtc->ops && mtk_crtc->ops->ovl_layer_addr)
+	if (mtk_crtc->flip_buffer && mtk_crtc->ops &&
+		mtk_crtc->ops->ovl_layer_addr)
 		mtk_crtc->ops->ovl_layer_addr(mtk_crtc,
 			mtk_crtc->flip_buffer->mva_addr);
 
@@ -158,7 +160,7 @@ static void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params)
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 }
 
-static int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
+int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
 	struct reservation_object *resv)
 {
 	struct fence *fence;
@@ -214,6 +216,7 @@ static int mtk_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
 	struct drm_device *dev = crtc->dev;
 	unsigned long flags;
+	unsigned int crtc_w, crtc_h;
 	bool busy;
 	int ret;
 
@@ -248,18 +251,11 @@ static int mtk_drm_crtc_page_flip(struct drm_crtc *crtc,
 	crtc->primary->fb = fb;
 	mtk_crtc->flip_buffer = to_mtk_gem_obj(mtk_fb->gem_obj[0])->buffer;
 
-	if (mtk_fb->gem_obj[0]->dma_buf && mtk_fb->gem_obj[0]->dma_buf->resv) {
-		mtk_drm_crtc_update_sync(mtk_crtc,
-			mtk_fb->gem_obj[0]->dma_buf->resv);
-	} else {
-		mediatek_drm_crtc_pending_ovl_config(mtk_crtc, true,
-			mtk_crtc->flip_buffer->mva_addr);
-
-		spin_lock_irqsave(&dev->event_lock, flags);
-		if (mtk_crtc->event)
-			mtk_crtc->pending_needs_vblank = true;
-		spin_unlock_irqrestore(&dev->event_lock, flags);
-	}
+	crtc_w = fb->width - crtc->x;
+	crtc_h = fb->height - crtc->y;
+	mediatek_update_plane(crtc->primary, crtc, fb, 0, 0,
+		crtc_w, crtc_h, crtc->x, crtc->y,
+		crtc_w, crtc_h);
 
 	return ret;
 }
@@ -393,8 +389,10 @@ static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
 	.disable	= mtk_drm_crtc_disable,
 };
 
-struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm_dev, int pipe,
-		const struct mediatek_drm_crtc_ops *ops, void *ctx)
+struct mtk_drm_crtc *mtk_drm_crtc_create(
+	struct drm_device *drm_dev, struct drm_plane *primary, int pipe,
+	const struct mediatek_drm_crtc_ops *ops,
+	void *ctx)
 {
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	struct mtk_drm_crtc *mtk_crtc;
@@ -411,7 +409,8 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm_dev, int pipe,
 
 	priv->crtc[pipe] = &mtk_crtc->base;
 
-	drm_crtc_init(drm_dev, &mtk_crtc->base, &mediatek_crtc_funcs);
+	drm_crtc_init_with_planes(drm_dev, &mtk_crtc->base, primary, NULL,
+		&mediatek_crtc_funcs);
 	drm_crtc_helper_add(&mtk_crtc->base, &mediatek_crtc_helper_funcs);
 
 	mtk_crtc->fence_context = fence_context_alloc(1);

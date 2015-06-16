@@ -16,6 +16,24 @@
       "revId": "a8195554f409be1d2c399aa0048eab8c82f51c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98a589d_354fdb39",
+        "filename": "drivers/gpu/drm/i915/intel_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-16T19:07:18Z",
+      "side": 1,
+      "message": "by other place you mean intel_hdmi.c ? it has little different meaning here, but if you insist I can rename both these variables.",
+      "parentUuid": "5965dcc2_eefda7e7",
+      "revId": "a8195554f409be1d2c399aa0048eab8c82f51c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

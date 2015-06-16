@@ -543,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "39b10858_b704b04e",
+        "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-06-16T02:54:39Z",
+      "side": 1,
+      "message": "This change doesn\u0027t work due to the dfll clock is not ready, we still need to return defer_probe.",
+      "parentUuid": "9970341a_47829009",
+      "range": {
+        "startLine": 229,
+        "startChar": 9,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "2bae791ff7761a7d80859e58104fd2275864cfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_f63340fc",
         "filename": "drivers/thermal/tegra/tegra_dfll_action.c",
         "patchSetId": 1

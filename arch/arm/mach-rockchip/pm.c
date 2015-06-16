@@ -46,6 +46,8 @@ static bool deep_sleep = true;
 module_param(deep_sleep, bool, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(deep_sleep, "Go into deep sleep");
 
+static int osc_24m_holding;
+
 static void __iomem *rk3288_bootram_base;
 static phys_addr_t rk3288_bootram_phy;
 
@@ -135,8 +137,10 @@ static void rk3288_slp_mode_set(int level)
 		/* arm off, logic deep sleep */
 		mode_set |= BIT(PMU_BUS_PD_EN) |
 			    BIT(PMU_DDR1IO_RET_EN) | BIT(PMU_DDR0IO_RET_EN) |
-			    BIT(PMU_OSC_24M_DIS) | BIT(PMU_PMU_USE_LF) |
 			    BIT(PMU_ALIVE_USE_LF) | BIT(PMU_PLL_PD_EN);
+
+		if (!osc_24m_holding)
+			mode_set |= BIT(PMU_OSC_24M_DIS) | BIT(PMU_PMU_USE_LF);
 
 		mode_set1 |= BIT(PMU_CLR_ALIVE) | BIT(PMU_CLR_BUS) |
 			     BIT(PMU_CLR_PERI) | BIT(PMU_CLR_DMA);
@@ -300,6 +304,9 @@ void __init rockchip_suspend_init(void)
 		return;
 	}
 	pm_data = (struct rockchip_pm_data *) match->data;
+
+	if (of_find_property(np, "holding-24m-osc", NULL))
+		osc_24m_holding = true;
 
 	if (pm_data->init) {
 		ret = pm_data->init(np);

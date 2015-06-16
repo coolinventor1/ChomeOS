@@ -45,6 +45,30 @@
       "revId": "148086445f4b902fd946eae16b8cf7ad98ee560d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_e2af8c9a",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-06-16T11:40:41Z",
+      "side": 1,
+      "message": "how can we add extra checks here to make this safe?",
+      "parentUuid": "799460c1_fe1d5df2",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "148086445f4b902fd946eae16b8cf7ad98ee560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

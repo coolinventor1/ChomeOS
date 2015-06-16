@@ -5,12 +5,16 @@ The pmu is used to turn off and on different power domains of the SoCs
 This includes the power to the CPU cores.
 
 Required node properties:
-- compatible value : = "rockchip,rk3066-pmu";
-- reg : physical base address and the size of the registers window
+- compatible value : = "rockchip,rk3066-pmu" for rk3066, "rockchip,rk3288-pmu"
+  for rk3288.
+- reg : physical base address and the size of the registers window.
+- holding-24m-osc : a boolean property. If present, the 24Mhz osc would not be
+  disabled during suspend. If not, the system clock will be switched to 32Khz.
 
 Example:
 
 	pmu@20004000 {
 		compatible = "rockchip,rk3066-pmu";
 		reg = <0x20004000 0x100>;
+		holding-24m-osc;
 	};

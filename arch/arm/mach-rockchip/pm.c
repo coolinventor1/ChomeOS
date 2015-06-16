@@ -51,6 +51,7 @@ static phys_addr_t rk3288_bootram_phy;
 
 static struct regmap *pmu_regmap;
 static struct regmap *sgrf_regmap;
+static struct regmap *grf_regmap;
 
 static u32 rk3288_pmu_pwr_mode_con;
 static u32 rk3288_sgrf_soc_con0;
@@ -93,7 +94,15 @@ static void rk3288_slp_mode_set(int level)
 	struct rk3288_resume_params *params =
 		(struct rk3288_resume_params *)rk3288_bootram_base;
 
-	u32 mode_set, mode_set1;
+	u32 mode_set, mode_set1, reg, osc_switch_to_32k = GRF_SIDDQ;
+	u32 reg_offset[] = { GRF_UOC0_CON0, GRF_UOC1_CON0, GRF_UOC2_CON0 };
+	u32 i;
+
+	/* if any usb phy is still on(GRF_SIDDQ==0), do not switch to 32khz */
+	for (i = 0; i < ARRAY_SIZE(reg_offset); i++) {
+		regmap_read(grf_regmap, reg_offset[i], &reg);
+		osc_switch_to_32k &= reg;
+	}
 
 	regmap_read(sgrf_regmap, RK3288_SGRF_CPU_CON0, &rk3288_sgrf_cpu_con0);
 	regmap_read(sgrf_regmap, RK3288_SGRF_SOC_CON0, &rk3288_sgrf_soc_con0);
@@ -135,8 +144,10 @@ static void rk3288_slp_mode_set(int level)
 		/* arm off, logic deep sleep */
 		mode_set |= BIT(PMU_BUS_PD_EN) |
 			    BIT(PMU_DDR1IO_RET_EN) | BIT(PMU_DDR0IO_RET_EN) |
-			    BIT(PMU_OSC_24M_DIS) | BIT(PMU_PMU_USE_LF) |
 			    BIT(PMU_ALIVE_USE_LF) | BIT(PMU_PLL_PD_EN);
+
+		if (osc_switch_to_32k)
+			mode_set |= BIT(PMU_OSC_24M_DIS) | BIT(PMU_PMU_USE_LF);
 
 		mode_set1 |= BIT(PMU_CLR_ALIVE) | BIT(PMU_CLR_BUS) |
 			     BIT(PMU_CLR_PERI) | BIT(PMU_CLR_DMA);
@@ -233,6 +244,13 @@ static int __init rk3288_suspend_init(struct device_node *np)
 				"rockchip,rk3288-sgrf");
 	if (IS_ERR(sgrf_regmap)) {
 		pr_err("%s: could not find sgrf regmap\n", __func__);
+		return PTR_ERR(pmu_regmap);
+	}
+
+	grf_regmap = syscon_regmap_lookup_by_compatible(
+				"rockchip,rk3288-grf");
+	if (IS_ERR(grf_regmap)) {
+		pr_err("%s: could not find grf regmap\n", __func__);
 		return PTR_ERR(pmu_regmap);
 	}
 

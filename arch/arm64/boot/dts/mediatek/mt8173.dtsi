@@ -165,6 +165,7 @@
 				 <&iommu M4U_PORT_DISP_RDMA1>;
 			connectors = <&dsi>, <&hdmi0>;
 			crtcs = <&crtc_main>, <&crtc_ext>;
+			ddp = <&ddp>;
 		};
 
 		topckgen: clock-controller@10000000 {

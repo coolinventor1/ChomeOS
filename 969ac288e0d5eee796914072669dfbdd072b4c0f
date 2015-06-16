@@ -22,6 +22,30 @@
       "revId": "969ac288e0d5eee796914072669dfbdd072b4c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_b5494209",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-06-16T07:55:41Z",
+      "side": 1,
+      "message": "But this may make the regulator name vary from boards. We expect \"vdd-core\"/\"vdd-cpu\" to identify different rails in tegra_dvfs_init_rails(). Using a virtual dvfs device node can avoid this.",
+      "parentUuid": "992af412_6a64d8c2",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 29
+      },
+      "revId": "969ac288e0d5eee796914072669dfbdd072b4c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

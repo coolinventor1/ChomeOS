@@ -22,6 +22,30 @@
       "revId": "23ed22f2a234a1ee59153b26912f31cc10aaaa04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_3ca6dd0e",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-06-16T07:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39858859_57f8c4f4",
+      "range": {
+        "startLine": 212,
+        "startChar": 82,
+        "endLine": 212,
+        "endChar": 84
+      },
+      "revId": "23ed22f2a234a1ee59153b26912f31cc10aaaa04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

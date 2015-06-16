@@ -595,6 +595,7 @@ struct dwc2_hsotg {
 	enum usb_dr_mode dr_mode;
 	unsigned int hcd_enabled:1;
 	unsigned int gadget_enabled:1;
+	unsigned int phy_suspended:1;
 
 	struct phy *phy;
 	struct usb_phy *uphy;

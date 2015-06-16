@@ -50,6 +50,11 @@ void rk3288_ddr_resume(void);
 #define SGRF_DAPDEVICEEN		BIT(0)
 #define SGRF_DAPDEVICEEN_WRITE		BIT(16)
 
+#define GRF_UOC0_CON0			0x320
+#define GRF_UOC1_CON0			0x334
+#define GRF_UOC2_CON0			0x348
+#define GRF_SIDDQ			BIT(13)
+
 #define RK3288_CRU_MODE_CON (0x50)
 #define RK3288_CRU_SEL0_CON (0x60)
 #define RK3288_CRU_SEL1_CON (0x64)

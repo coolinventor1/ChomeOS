@@ -48,6 +48,15 @@ enum tpm_duration {
 #define TPM_MAX_PROTECTED_ORDINAL 12
 #define TPM_PROTECTED_ORDINAL_MASK 0xFF
 
+#define TPM_INTERNAL_RESULT_SIZE 200
+#define TPM_TAG_RQU_COMMAND cpu_to_be16(193)
+#define TPM_ORD_GET_CAP cpu_to_be32(101)
+#define TPM_ORD_GET_RANDOM cpu_to_be32(70)
+#define TPM_ORD_EXTEND cpu_to_be32(0x14)
+#define TSC_ORD_PHYSICALPRESENCE cpu_to_be32(0x4000000A)
+#define TPM_ORD_PHYSICALENABLE cpu_to_be32(0x6F)
+#define TPM_ORD_PHYSICALDISABLE cpu_to_be32(0x70)
+
 /*
  * Bug workaround - some TPM's don't flush the most
  * recently changed pcr on suspend, so force the flush
@@ -355,6 +364,39 @@ static void set_needs_resume(struct tpm_chip *chip)
 	mutex_unlock(&chip->resume_mutex);
 }
 
+/* After a command which changes the volatile state, performing a Savestate
+ * operation within 30 seconds avoids throttling delays.
+ *
+ * The delay has to be less than 30s.
+ */
+#define SAVESTATE_MAX_DELAY (28 * HZ)
+
+/* Schedule a savestate command if it might prevent delays at suspend.
+ *
+ * By saving the state proactively we avoid possible delays at suspend time
+ * when the TPM may throttle the savestate command to protect the nvram.  (Of
+ * course we also introduce spurious savestates which increase the nvram wear
+ * :P)
+ */
+static void schedule_savestate(struct tpm_chip *chip, u32 ordinal)
+{
+	/* This is a check for commands that may change the volatile flags or
+	 * other volatile state.  It is both incomplete and has extraneous
+	 * entries (both in the sense that some of the commands are unlikely to
+	 * ever been sent at user level, and that conservatively we include
+	 * some commands which don't necessarily ever change the volatile
+	 * state).  Neither of these properties should cause serious problems,
+	 * but we may have to add more commands as we find them.
+	 */
+	if (ordinal == TPM_ORD_EXTEND ||
+	    ordinal == TSC_ORD_PHYSICALPRESENCE ||
+	    ordinal == TPM_ORD_PHYSICALENABLE ||
+	    ordinal == TPM_ORD_PHYSICALDISABLE) {
+		mod_timer(&chip->savestate_timer,
+			  jiffies + SAVESTATE_MAX_DELAY);
+	}
+}
+
 /* The maximum time in milliseconds that the TPM self test will take to
  * complete.  TODO(semenzato): 1s should be plenty for all TPMs, but how can we
  * ensure it?
@@ -543,6 +585,9 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 	if (chip->cpend_flag_set_cb && (tag == 0xc2 || tag == 0xc3))
 		tpm_set_cpend_flag(chip);
 
+	/* Conservatively assume the TPM state may have changed. */
+	chip->state_was_saved = 0;
+
 	if ((rc = chip->vendor.send(chip, (u8 *) buf, count)) < 0) {
 		dev_err(chip->dev,
 			"tpm_transmit: tpm_send: error %zd\n", rc);
@@ -585,6 +630,10 @@ out:
 	mutex_unlock(&chip->tpm_mutex);
 	dev_info(chip->dev, "command 0x%x (size %d) returned code 0x%x\n",
 		 ordinal, count, be32_to_cpu(*((__be32 *) (buf + 6))));
+
+	if (rc == 0)
+		schedule_savestate(chip, ordinal);
+
 	return rc;
 }
 
@@ -628,11 +677,6 @@ static ssize_t transmit_cmd(struct tpm_chip *chip, struct tpm_cmd_t *cmd,
 
 	return err;
 }
-
-#define TPM_INTERNAL_RESULT_SIZE 200
-#define TPM_TAG_RQU_COMMAND cpu_to_be16(193)
-#define TPM_ORD_GET_CAP cpu_to_be32(101)
-#define TPM_ORD_GET_RANDOM cpu_to_be32(70)
 
 static const struct tpm_input_header tpm_getcap_header = {
 	.tag = TPM_TAG_RQU_COMMAND,
@@ -1338,6 +1382,8 @@ int tpm_release(struct inode *inode, struct file *file)
 
 	del_singleshot_timer_sync(&chip->user_read_timer);
 	flush_work(&chip->work);
+	del_singleshot_timer_sync(&chip->savestate_timer);
+	flush_work(&chip->savestate_work);
 	file->private_data = NULL;
 	atomic_set(&chip->data_pending, 0);
 	kzfree(chip->data_buffer);
@@ -1455,31 +1501,16 @@ static struct tpm_input_header savestate_header = {
 };
 
 /*
- * We are about to suspend. Save the TPM state
- * so that it can be restored.
+ * Send the savestate command, trying multiple times if necessary.
  */
-int tpm_pm_suspend(struct device *dev)
+int tpm_savestate(struct tpm_chip *chip)
 {
-	struct tpm_chip *chip = dev_get_drvdata(dev);
 	struct tpm_cmd_t cmd;
 	int rc, try;
 
-	u8 dummy_hash[TPM_DIGEST_SIZE] = { 0 };
+	if (chip->state_was_saved)
+		return 0;
 
-	if (chip == NULL)
-		return -ENODEV;
-
-	/* for buggy tpm, flush pcrs with extend to selected dummy */
-	if (tpm_suspend_pcr) {
-		cmd.header.in = pcrextend_header;
-		cmd.params.pcrextend_in.pcr_idx = cpu_to_be32(tpm_suspend_pcr);
-		memcpy(cmd.params.pcrextend_in.hash, dummy_hash,
-		       TPM_DIGEST_SIZE);
-		rc = transmit_cmd(chip, &cmd, EXTEND_PCR_RESULT_SIZE,
-				  "extending dummy pcr before suspend");
-	}
-
-	/* now do the actual savestate */
 	for (try = 0; try < TPM_RETRY; try++) {
 		cmd.header.in = savestate_header;
 		rc = transmit_cmd(chip, &cmd, SAVESTATE_RESULT_SIZE, NULL);
@@ -1499,12 +1530,62 @@ int tpm_pm_suspend(struct device *dev)
 		msleep(TPM_TIMEOUT_RETRY);
 	}
 
+	if (rc == 0) {
+		chip->state_was_saved = 1;
+		if (try > 0)
+			dev_warn(chip->dev, "TPM savestate took %dms\n",
+				 try * TPM_TIMEOUT_RETRY);
+	}
+
+	return rc;
+}
+
+static void savestate_timeout(unsigned long ptr)
+{
+	struct tpm_chip *chip = (struct tpm_chip *) ptr;
+	schedule_work(&chip->savestate_work);
+}
+
+static void savestate_work(struct work_struct *work)
+{
+	struct tpm_chip *chip = container_of(work, struct tpm_chip, work);
+	int rc;
+
+	rc = tpm_savestate(chip);
+	if (rc)
+		dev_err(chip->dev, "Error (%d) in savestate_work\n", rc);
+}
+
+/*
+ * We are about to suspend. Save the TPM state
+ * so that it can be restored.
+ */
+int tpm_pm_suspend(struct device *dev)
+{
+	struct tpm_chip *chip = dev_get_drvdata(dev);
+	struct tpm_cmd_t cmd;
+	int rc;
+
+	u8 dummy_hash[TPM_DIGEST_SIZE] = { 0 };
+
+	if (chip == NULL)
+		return -ENODEV;
+
+	/* for buggy tpm, flush pcrs with extend to selected dummy */
+	if (tpm_suspend_pcr) {
+		cmd.header.in = pcrextend_header;
+		cmd.params.pcrextend_in.pcr_idx = cpu_to_be32(tpm_suspend_pcr);
+		memcpy(cmd.params.pcrextend_in.hash, dummy_hash,
+		       TPM_DIGEST_SIZE);
+		rc = transmit_cmd(chip, &cmd, EXTEND_PCR_RESULT_SIZE,
+				  "extending dummy pcr before suspend");
+	}
+
+	/* now do the actual savestate */
+	rc = tpm_savestate(chip);
 	if (rc)
 		dev_err(chip->dev,
-			"Error (%d) sending savestate before suspend\n", rc);
-	else if (try > 0)
-		dev_warn(chip->dev, "TPM savestate took %dms\n",
-			 try * TPM_TIMEOUT_RETRY);
+			"Error (%d) sending savestate at suspend\n", rc);
 
 	return rc;
 }
@@ -1670,8 +1751,11 @@ struct tpm_chip *tpm_register_hardware(struct device *dev,
 	INIT_LIST_HEAD(&chip->list);
 
 	INIT_WORK(&chip->work, timeout_work);
-
 	setup_timer(&chip->user_read_timer, user_reader_timeout,
+			(unsigned long)chip);
+
+	INIT_WORK(&chip->savestate_work, savestate_work);
+	setup_timer(&chip->savestate_timer, savestate_timeout,
 			(unsigned long)chip);
 
 	memcpy(&chip->vendor, entry, sizeof(struct tpm_vendor_specific));
@@ -1729,6 +1813,12 @@ struct tpm_chip *tpm_register_hardware(struct device *dev,
 	chip->shutdown_nb.notifier_call = tpm_shutdown_notify;
 	dev_info(chip->dev, "registering reboot notifier [gentle shutdown]\n");
 	register_reboot_notifier(&chip->shutdown_nb);
+
+	/* The firmware most certainly has changed the volatile flags (locking
+	 * physical presence, for instance) so we do Savestate proactively, to
+	 * minimize suspend delays due to savestate throttling.
+	 */
+	tpm_savestate(chip);
 
 	return chip;
 

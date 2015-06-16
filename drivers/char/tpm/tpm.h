@@ -130,6 +130,9 @@ struct tpm_chip {
 	struct timer_list user_read_timer;	/* user needs to claim result */
 	struct work_struct work;
 	struct mutex tpm_mutex;	/* tpm is processing */
+	struct timer_list savestate_timer;	/* for proactive savestate */
+	struct work_struct savestate_work;
+	int state_was_saved;
 
 	struct tpm_vendor_specific vendor;
 

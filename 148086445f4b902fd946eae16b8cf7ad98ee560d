@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_64457262",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-06-16T11:58:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397f484e_e70eb66c",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 71
+      },
+      "revId": "148086445f4b902fd946eae16b8cf7ad98ee560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "799460c1_de18a105",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-16T08:25:45Z",
       "side": 1,
       "message": "Everything related to FCE should be moved into the vic specific structure and the Falcon structure should be cleaned up",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 41
+      },
+      "revId": "148086445f4b902fd946eae16b8cf7ad98ee560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_c4a09eb0",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-06-16T11:58:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "799460c1_de18a105",
       "range": {
         "startLine": 213,
         "startChar": 2,
@@ -107,6 +155,30 @@
       "side": 1,
       "message": "See above.",
       "parentUuid": "b99c18d9_e2af8c9a",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "148086445f4b902fd946eae16b8cf7ad98ee560d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_a4a59abe",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-06-16T11:58:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195444e3_d0a4fc91",
       "range": {
         "startLine": 218,
         "startChar": 1,

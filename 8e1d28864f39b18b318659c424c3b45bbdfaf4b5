@@ -46,6 +46,30 @@
       "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98a589d_952a6f30",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-16T19:17:03Z",
+      "side": 1,
+      "message": "I do not understand why we would need to keep reset pin low, given that we are cutting power to the chip. If anything, components are usually not optimized for lowering power consumption while resetting as such state is expected to be short-lived.",
+      "parentUuid": "99abd4ef_efe77da2",
+      "range": {
+        "startLine": 3637,
+        "startChar": 29,
+        "endLine": 3637,
+        "endChar": 31
+      },
+      "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

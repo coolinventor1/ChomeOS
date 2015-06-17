@@ -70,6 +70,8 @@
 #define PLLM_MISC0 0x9c
 #define PLLM_MISC1 0x98
 #define PLLP_BASE 0xa0
+#define PLLP_OUTA 0xa4
+#define PLLP_OUTB 0xa8
 #define PLLP_MISC0 0xac
 #define PLLP_MISC1 0x680
 #define PLLA_BASE 0xb0
@@ -3100,13 +3102,17 @@ static unsigned long pll_re_vco_rate, pll_d_rate, pll_a_rate;
 static unsigned long pll_m_out1_rate, pll_c_out1_rate;
 static unsigned long pll_a_out0_rate, pll_c4_out3_rate;
 static unsigned long pll_p_out_rate[5];
-static u32 pll_u_vco;
+static unsigned long pll_p_rate, pll_p_hsio_rate;
+static unsigned long pll_u_rate, pll_u_out_rate, pll_u_out1_rate,
+	pll_u_out2_rate;
 static u32 pll_re_out_div, pll_re_out_1;
 static u32 cpu_softrst_ctx[3];
 static u32 cclkg_burst_policy_ctx[2];
 static u32 cclklp_burst_policy_ctx[2];
 static u32 sclk_burst_policy_ctx[3];
 static u32 sclk_ctx, spare_ctx, misc_clk_enb_ctx, clk_arm_ctx;
+static u32 pll_p_outb, pll_p_misc1;
+static u32 pll_u_outa, pll_u_vco;
 
 static struct platform_device *dfll_pdev;
 #define car_readl(_base, _off) readl_relaxed(clk_base + (_base) + (_off * 4))
@@ -3224,7 +3230,17 @@ static int tegra210_clk_suspend(void)
 	pll_re_vco_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_RE_VCO]);
 	pll_re_out_div = car_readl(PLLRE_BASE, 0) & (0xf << 16);
 	pll_re_out_1 = car_readl(PLLRE_OUT1, 0);
-	pll_u_vco = clk_get_rate(clks[TEGRA210_CLK_PLL_U]);
+
+	pll_p_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_P]);
+	pll_p_hsio_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_P_OUT_HSIO]);
+	pll_u_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_U]);
+	pll_u_out_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_U_OUT]);
+	pll_u_out1_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_U_OUT1]);
+	pll_u_out2_rate = clk_get_rate(clks[TEGRA210_CLK_PLL_U_OUT2]);
+	pll_p_outb = car_readl(PLLP_OUTB, 0);
+	pll_p_misc1 = car_readl(PLLP_MISC1, 0);
+	pll_u_outa = car_readl(PLLU_OUTA, 0);
+	pll_u_vco = car_readl(PLLU_BASE, 0);
 
 	for (i = 0; i < ARRAY_SIZE(cpu_softrst_ctx); i++)
 		cpu_softrst_ctx[i] = car_readl(CPU_SOFTRST_CTRL, i);
@@ -3278,6 +3294,7 @@ static void tegra210_clk_resume(void)
 	int i;
 	unsigned long off;
 	u32 val;
+	u32 pll_p_out_mask, pll_u_mask;
 	u32 *clk_rst_ctx = periph_clk_src_ctx;
 
 	tegra_clk_osc_resume(clk_base);
@@ -3295,6 +3312,9 @@ static void tegra210_clk_resume(void)
 	tegra_clk_pll_out_resume(clks[TEGRA210_CLK_PLL_P_OUT3], pll_p_out_rate[2]);
 	tegra_clk_pll_out_resume(clks[TEGRA210_CLK_PLL_P_OUT4], pll_p_out_rate[3]);
 	tegra_clk_pll_out_resume(clks[TEGRA210_CLK_PLL_P_OUT5], pll_p_out_rate[4]);
+
+	tegra_clk_pll_resume(clks[TEGRA210_CLK_PLL_P], pll_p_rate);
+
 	tegra_clk_pll_resume(clks[TEGRA210_CLK_PLL_C2], pll_c2_rate);
 	tegra_clk_pll_resume(clks[TEGRA210_CLK_PLL_C3], pll_c3_rate);
 	tegra_clk_pll_resume(clks[TEGRA210_CLK_PLL_C], pll_c_rate);
@@ -3311,6 +3331,38 @@ static void tegra210_clk_resume(void)
 	/* reprogram PLLRE VCO */
 	tegra_clk_pllre_vco_resume(clks[TEGRA210_CLK_PLL_RE_VCO],
 					pll_re_vco_rate);
+
+	/* PLLP_OUTB */
+	/* PLL_OUT_CLKEN, PLL_OUT_RESET_DISABLE */
+	val = (1 << 1) | (1 << 0);
+	val |= val << 16;
+	car_writel(pll_p_outb | val, PLLP_OUTB, 0);
+
+	/* PLLP_MISC1 */
+	pll_p_out_mask = PLLP_MISC1_HSIO_EN | PLLP_MISC1_XUSB_EN;
+	val  = car_readl(PLLP_MISC1, 0) | pll_p_out_mask;
+	/* hsio */
+	car_writel(val, PLLP_MISC1, 0);
+
+	/* PLLU_OUTA */
+	val = car_readl(PLLU_BASE, 0);
+	val &= ~PLLU_BASE_OVERRIDE;
+	car_writel(val, PLLU_BASE, 0);
+	/* PLL_OUT_CLKEN, PLL_OUT_RESET_DISABLE */
+	val = (1 << 1) | (1 << 0);
+	car_writel(val | pll_u_outa, PLLU_OUTA, 0);
+
+	/* PLLU_BASE: 480M 60M 48M */
+	pll_u_mask = (1 << 22) | (1 << 23) | (1 << 25);
+	val = car_readl(PLLU_BASE, 0) | pll_u_mask;
+	car_writel(val, PLLU_BASE, 0);
+
+	/* resume PLLU */
+	tegra_clk_pllre_vco_resume(clks[TEGRA210_CLK_PLL_U], pll_u_rate);
+	tegra_clk_pll_out_resume(clks[TEGRA210_CLK_PLL_U_OUT1],
+				pll_u_out1_rate);
+	tegra_clk_pll_out_resume(clks[TEGRA210_CLK_PLL_U_OUT2],
+				pll_u_out2_rate);
 
 	car_writel(pll_re_out_1, PLLRE_OUT1, 0);
 	/* reprogram PLLE post divider */
@@ -3346,6 +3398,9 @@ static void tegra210_clk_resume(void)
 			off += 4)
 			car_writel(*clk_rst_ctx++, off, 0);
 
+	tegra_clk_sync_state_pll_out(clks[TEGRA210_CLK_PLL_U_OUT1]);
+	tegra_clk_sync_state_pll_out(clks[TEGRA210_CLK_PLL_U_OUT2]);
+
 	tegra_clk_sync_state_pllcx(clks[TEGRA210_CLK_PLL_C2]);
 	tegra_clk_sync_state_pllcx(clks[TEGRA210_CLK_PLL_C3]);
 	tegra_clk_sync_state_iddq(clks[TEGRA210_CLK_PLL_C]);
@@ -3357,13 +3412,13 @@ static void tegra210_clk_resume(void)
 	tegra_clk_sync_state_pll(clks[TEGRA210_CLK_PLL_A]);
 	tegra_clk_sync_state_pll(clks[TEGRA210_CLK_PLL_D]);
 
+	tegra_clk_sync_state_pll(clks[TEGRA210_CLK_PLL_P]);
+	tegra_clk_sync_state_pll(clks[TEGRA210_CLK_PLL_U]);
+
 	tegra_clk_sync_state_pll_out(clks[TEGRA210_CLK_PLL_C_OUT1]);
 	tegra_clk_sync_state_pll_out(clks[TEGRA210_CLK_PLL_M_OUT1]);
 	tegra_clk_sync_state_pll_out(clks[TEGRA210_CLK_PLL_A_OUT0]);
 
-	val = car_readl(PLLU_BASE, 0);
-	val &= ~PLLU_BASE_OVERRIDE;
-	car_writel(val, PLLU_BASE, 0);
 
 	/* FIXME: depend on the DFLL patches landing */
 	/* if (dfll_pdev)
@@ -3384,10 +3439,18 @@ static void tegra210_clk_resume(void)
 
 	tegra210_emc_timing_invalidate();
 
+	/* restore the actual PLL and secondary divider values */
+	car_writel(pll_p_outb, PLLP_OUTB, 0);
+	val = car_readl(PLLP_MISC1, 0) & (~pll_p_out_mask);
+	val |= pll_p_misc1 & pll_p_out_mask;
+	car_writel(val, PLLP_MISC1, 0);
+	car_writel(pll_u_outa, PLLU_OUTA, 0);
+	val = car_readl(PLLU_BASE, 0) & (~pll_u_mask);
+	car_writel(val | (pll_u_vco & pll_u_mask), PLLU_BASE, 0);
+
 	tegra210_utmi_param_configure(clk_base);
 
 	tegra_clk_plle_tegra210_resume(clks[TEGRA210_CLK_PLL_E]);
-
 }
 
 static struct syscore_ops tegra_clk_syscore_ops = {

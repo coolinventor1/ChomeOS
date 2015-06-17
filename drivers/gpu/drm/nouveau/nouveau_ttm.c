@@ -173,6 +173,11 @@ nouveau_gart_manager_new(struct ttm_mem_type_manager *man,
 		return -ENOMEM;
 
 	node->page_shift = 12;
+	if (nvbo->gpu_cacheable && !nvbo->force_coherent)
+		node->cached = 1;
+
+	pr_info("%s: node = %p, coherent = %d, cacheable = %d\n",
+		__func__, node, nvbo->force_coherent, nvbo->gpu_cacheable);
 
 	switch (drm->device.info.family) {
 	case NV_DEVICE_INFO_V0_TESLA:

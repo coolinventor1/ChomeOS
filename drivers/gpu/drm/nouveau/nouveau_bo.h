@@ -14,6 +14,7 @@ struct nouveau_bo {
 	struct ttm_place placements[3];
 	struct ttm_place busy_placements[3];
 	bool force_coherent;
+	bool gpu_cacheable;
 	struct ttm_bo_kmap_obj kmap;
 	struct list_head head;
 

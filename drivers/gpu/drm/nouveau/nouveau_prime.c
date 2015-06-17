@@ -56,6 +56,12 @@ void nouveau_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr)
 	ttm_bo_kunmap(&nvbo->dma_buf_vmap);
 }
 
+extern int
+nouveau_bo_new_c(struct drm_device *dev, int size, int align,
+	       uint32_t flags, uint32_t tile_mode, uint32_t tile_flags,
+	       struct sg_table *sg, struct reservation_object *robj,
+	       struct nouveau_bo **pnvbo, bool cacheable);
+
 struct drm_gem_object *nouveau_gem_prime_import_sg_table(struct drm_device *dev,
 							 struct dma_buf_attachment *attach,
 							 struct sg_table *sg)
@@ -68,8 +74,8 @@ struct drm_gem_object *nouveau_gem_prime_import_sg_table(struct drm_device *dev,
 	flags = TTM_PL_FLAG_TT;
 
 	ww_mutex_lock(&robj->lock, NULL);
-	ret = nouveau_bo_new(dev, attach->dmabuf->size, 0, flags, 0, 0,
-			     sg, robj, &nvbo);
+	ret = nouveau_bo_new_c(dev, attach->dmabuf->size, 0, flags, 0, 0,
+			     sg, robj, &nvbo, true);
 	ww_mutex_unlock(&robj->lock);
 	if (ret)
 		return ERR_PTR(ret);

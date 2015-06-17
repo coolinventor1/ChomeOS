@@ -179,10 +179,10 @@ nouveau_bo_fixup_align(struct nouveau_bo *nvbo, u32 flags,
 }
 
 int
-nouveau_bo_new(struct drm_device *dev, int size, int align,
+nouveau_bo_new_c(struct drm_device *dev, int size, int align,
 	       uint32_t flags, uint32_t tile_mode, uint32_t tile_flags,
 	       struct sg_table *sg, struct reservation_object *robj,
-	       struct nouveau_bo **pnvbo)
+	       struct nouveau_bo **pnvbo, bool cacheable)
 {
 	struct nouveau_drm *drm = nouveau_drm(dev);
 	struct nouveau_bo *nvbo;
@@ -212,6 +212,7 @@ nouveau_bo_new(struct drm_device *dev, int size, int align,
 	INIT_LIST_HEAD(&nvbo->vma_list);
 	nvbo->tile_mode = tile_mode;
 	nvbo->tile_flags = tile_flags;
+	nvbo->gpu_cacheable = cacheable;
 	nvbo->bo.bdev = &drm->ttm.bdev;
 
 	if (!nv_device_is_cpu_coherent(nvxx_device(&drm->device)))
@@ -241,6 +242,16 @@ nouveau_bo_new(struct drm_device *dev, int size, int align,
 
 	*pnvbo = nvbo;
 	return 0;
+}
+
+int
+nouveau_bo_new(struct drm_device *dev, int size, int align,
+	       uint32_t flags, uint32_t tile_mode, uint32_t tile_flags,
+	       struct sg_table *sg, struct reservation_object *robj,
+	       struct nouveau_bo **pnvbo)
+{
+	return nouveau_bo_new_c(dev, size, align, flags, tile_mode,
+				tile_flags, sg, robj, pnvbo, false);
 }
 
 static void
@@ -455,6 +466,58 @@ nouveau_bo_unmap(struct nouveau_bo *nvbo)
 		ttm_bo_kunmap(&nvbo->kmap);
 }
 
+DEFINE_SPINLOCK(l2_op_lock);
+
+static void l2_invalidate(struct nvkm_device *device)
+{
+	spin_lock(&l2_op_lock);
+
+	nv_wr32(device, 0x70004, 0x00000001);
+	if (!nv_wait(device, 0x070004, 0x00000001, 0x00000000))
+		nv_warn(device, "L2 invalidate timeout\n");
+
+	spin_unlock(&l2_op_lock);
+}
+
+static void l2_flush(struct nvkm_device *device)
+{
+	spin_lock(&l2_op_lock);
+
+	nv_wr32(device, 0x70010, 0x00000001);
+	if (!nv_wait(device, 0x070010, 0x00000001, 0x00000000))
+		nv_warn(device, "L2 flush timeout\n");
+
+	spin_unlock(&l2_op_lock);
+}
+
+void nouveau_l2_invalidate(struct nouveau_bo *nvbo)
+{
+	struct ttm_tt *ttm;
+	struct nvkm_device *device;
+
+	if (!nvbo->gpu_cacheable)
+		return;
+
+	ttm = nvbo->bo.ttm;
+	device = nvxx_device(&nouveau_bdev(ttm->bdev)->device);
+
+	l2_invalidate(device);
+}
+
+void nouveau_l2_flush(struct nouveau_bo *nvbo)
+{
+	struct ttm_tt *ttm;
+	struct nvkm_device *device;
+
+	if (!nvbo->gpu_cacheable)
+		return;
+
+	ttm = nvbo->bo.ttm;
+	device = nvxx_device(&nouveau_bdev(ttm->bdev)->device);
+
+	l2_flush(device);
+}
+
 void
 nouveau_bo_sync_for_device(struct nouveau_bo *nvbo)
 {
@@ -473,6 +536,8 @@ nouveau_bo_sync_for_device(struct nouveau_bo *nvbo)
 	for (i = 0; i < ttm_dma->ttm.num_pages; i++)
 		dma_sync_single_for_device(nv_device_base(device),
 			ttm_dma->dma_address[i], PAGE_SIZE, DMA_TO_DEVICE);
+
+	nouveau_l2_invalidate(nvbo);
 }
 
 void
@@ -489,6 +554,8 @@ nouveau_bo_sync_for_cpu(struct nouveau_bo *nvbo)
 	/* Don't waste time looping if the object is coherent */
 	if (nvbo->force_coherent)
 		return;
+
+	nouveau_l2_flush(nvbo);
 
 	for (i = 0; i < ttm_dma->ttm.num_pages; i++)
 		dma_sync_single_for_cpu(nv_device_base(device),

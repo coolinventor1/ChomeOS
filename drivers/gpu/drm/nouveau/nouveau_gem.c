@@ -230,6 +230,12 @@ out:
 	return ret;
 }
 
+extern int
+nouveau_bo_new_c(struct drm_device *dev, int size, int align,
+	       uint32_t flags, uint32_t tile_mode, uint32_t tile_flags,
+	       struct sg_table *sg, struct reservation_object *robj,
+	       struct nouveau_bo **pnvbo, bool cacheable);
+
 int
 nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 		uint32_t tile_mode, uint32_t tile_flags,
@@ -239,6 +245,9 @@ nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 	struct nouveau_bo *nvbo;
 	u32 flags = 0;
 	int ret;
+
+	pr_info("%s: size = %d, domain = %u\n",
+		__func__, size, domain);
 
 	if (domain & NOUVEAU_GEM_DOMAIN_VRAM)
 		flags |= TTM_PL_FLAG_VRAM;
@@ -250,8 +259,8 @@ nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 	if (domain & NOUVEAU_GEM_DOMAIN_COHERENT)
 		flags |= TTM_PL_FLAG_UNCACHED;
 
-	ret = nouveau_bo_new(dev, size, align, flags, tile_mode,
-			     tile_flags, NULL, NULL, pnvbo);
+	ret = nouveau_bo_new_c(dev, size, align, flags, tile_mode,
+			     tile_flags, NULL, NULL, pnvbo, true);
 	if (ret)
 		return ret;
 	nvbo = *pnvbo;
@@ -1270,8 +1279,8 @@ nouveau_gem_ioctl_cpu_fini(struct drm_device *dev, void *data,
 	if (!gem)
 		return -ENOENT;
 	nvbo = nouveau_gem_object(gem);
-
 	nouveau_bo_sync_for_device(nvbo);
+
 	drm_gem_object_unreference_unlocked(gem);
 	return 0;
 }

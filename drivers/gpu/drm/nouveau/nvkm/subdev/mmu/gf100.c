@@ -27,6 +27,7 @@
 #include <subdev/ltc.h>
 #include <subdev/timer.h>
 
+#include <core/device.h>
 #include <core/gpuobj.h>
 
 #include "gf100.h"

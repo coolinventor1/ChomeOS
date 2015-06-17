@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b99c18d9_9086daeb",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2015-06-17T02:19:49Z",
+      "side": 1,
+      "message": "we refer to the baytrail acpi mainboard modification https://chromium-review.googlesource.com/#/c/276159/ .\nIt seems reasonable here I think.",
+      "parentUuid": "59095cdc_1d93172d",
+      "revId": "d5b002ed0f7225d810be068972bd24eaf716bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_8c490be5",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1

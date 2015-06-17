@@ -1298,6 +1298,8 @@ nouveau_gem_ioctl_cpu_prep(struct drm_device *dev, void *data,
 		else
 			ret = lret;
 	}
+
+	nouveau_bo_l2_flush(nvbo);
 	nouveau_bo_sync_for_cpu(nvbo);
 	drm_gem_object_unreference_unlocked(gem);
 
@@ -1318,6 +1320,7 @@ nouveau_gem_ioctl_cpu_fini(struct drm_device *dev, void *data,
 	nvbo = nouveau_gem_object(gem);
 
 	nouveau_bo_sync_for_device(nvbo);
+	nouveau_bo_l2_invalidate(nvbo);
 	drm_gem_object_unreference_unlocked(gem);
 	return 0;
 }

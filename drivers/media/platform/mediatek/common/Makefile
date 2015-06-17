@@ -5,3 +5,4 @@ ccflags-y += \
     -I$(srctree)/include/ \
     -I$(srctree)/drivers/media/platform/mediatek \
     -I$(srctree)/drivers/media/platform/mediatek/include \
+    -I$(srctree)/drivers/media/platform/mediatek/vp8_enc

@@ -19,6 +19,7 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
  * DEALINGS IN THE SOFTWARE.
  */
+#include <linux/thermal.h>
 
 #include <subdev/clk.h>
 #include <subdev/timer.h>
@@ -229,6 +230,8 @@ struct gm20b_clk_priv {
 	u32 safe_fmax_vmin; /* in KHz */
 	struct clk *emc;
 	unsigned long emc_rate;
+	bool suspend;
+	struct thermal_cooling_device *throt_cdev;
 };
 
 /*
@@ -1233,6 +1236,9 @@ gm20b_clk_tidy(struct nvkm_clk *clk)
 }
 
 static int
+gm20b_clk_throttle_cdev_register(struct gm20b_clk_priv *priv);
+
+static int
 gm20b_clk_fini(struct nvkm_object *object, bool suspend)
 {
 	struct gm20b_clk_priv *priv = (void *)object;
@@ -1241,6 +1247,8 @@ gm20b_clk_fini(struct nvkm_object *object, bool suspend)
 	ret = nvkm_clk_fini(&priv->base, false);
 
 	gm20b_pllg_disable(priv);
+
+	priv->suspend = suspend;
 
 	return ret;
 }
@@ -1407,7 +1415,23 @@ gm20b_clk_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	priv->base.tidy = gm20b_clk_tidy;
 	priv->napll_enabled = plat->gpu_speedo_id >= 1;
 	priv->pldiv_glitchless_supported = true;
+
+	priv->suspend = true;
+	gm20b_clk_throttle_cdev_register(priv);
+
 	return 0;
+}
+
+static void
+gm20b_clk_throttle_cdev_unregister(struct gm20b_clk_priv *priv);
+
+static void
+gm20b_clk_dtor(struct nvkm_object *object)
+{
+	struct gm20b_clk_priv *priv = (void *)object;
+
+	gm20b_clk_throttle_cdev_unregister(priv);
+	_nvkm_subdev_dtor(object);
 }
 
 struct nvkm_oclass
@@ -1415,8 +1439,101 @@ gm20b_clk_oclass = {
 	.handle = NV_SUBDEV(CLK, 0x12b),
 	.ofuncs = &(struct nvkm_ofuncs) {
 		.ctor = gm20b_clk_ctor,
-		.dtor = _nvkm_subdev_dtor,
+		.dtor = gm20b_clk_dtor,
 		.init = gm20b_clk_init,
 		.fini = gm20b_clk_fini,
 	},
 };
+
+#ifdef CONFIG_THERMAL
+/* Implement GPU throttle */
+static int
+gm20b_clk_throt_get_cdev_max_state(struct thermal_cooling_device *cdev,
+				unsigned long *max_state)
+{
+	struct gm20b_clk_priv *priv = (struct gm20b_clk_priv *)cdev->devdata;
+	struct nvkm_clk *clk = &priv->base;
+
+	*max_state = clk->state_nr - 1;
+	return 0;
+}
+
+static int
+gm20b_clk_throt_get_cdev_cur_state(struct thermal_cooling_device *cdev,
+				unsigned long *cur_state)
+{
+	struct gm20b_clk_priv *priv = (struct gm20b_clk_priv *)cdev->devdata;
+	struct nvkm_clk *clk = &priv->base;
+
+	*cur_state = -clk->tstate;
+	return 0;
+}
+
+static int
+gm20b_clk_throt_set_cdev_state(struct thermal_cooling_device *cdev,
+				unsigned long cur_state)
+{
+	struct gm20b_clk_priv *priv = (struct gm20b_clk_priv *)cdev->devdata;
+	struct nvkm_clk *clk = &priv->base;
+
+	if (priv->suspend)
+		return 0;
+
+	nvkm_clk_tstate(clk, -cur_state, 0);
+	return 0;
+}
+
+static struct thermal_cooling_device_ops gm20b_clk_throt_cooling_ops = {
+	.get_max_state = gm20b_clk_throt_get_cdev_max_state,
+	.get_cur_state = gm20b_clk_throt_get_cdev_cur_state,
+	.set_cur_state = gm20b_clk_throt_set_cdev_state,
+};
+
+static int
+gm20b_clk_throttle_cdev_register(struct gm20b_clk_priv *priv)
+{
+	struct nvkm_clk *clk = &priv->base;
+	struct thermal_cooling_device *tcd;
+	struct platform_device *pdev;
+	struct device_node *np, *child;
+
+	pdev = nv_device(clk)->platformdev;
+	if (IS_ERR_OR_NULL(pdev))
+		return -EINVAL;
+	np = pdev->dev.of_node;
+	child = of_get_child_by_name(np, "gpu-throttle-cdev");
+	if (!child) {
+		nv_error(clk, " No support for gpu_throttle cooling device\n");
+		return -EINVAL;
+	}
+	of_node_put(child);
+	tcd = thermal_of_cooling_device_register(child,
+						"gpu_throttle",
+						priv,
+						&gm20b_clk_throt_cooling_ops);
+	if (IS_ERR_OR_NULL(tcd)) {
+		nv_error(clk,
+			 "Failed register gpu_throttle cooling device\n");
+		return PTR_ERR(tcd);
+	}
+	priv->throt_cdev = tcd;
+
+	return 0;
+}
+
+static void
+gm20b_clk_throttle_cdev_unregister(struct gm20b_clk_priv *priv)
+{
+	if (priv->throt_cdev)
+		thermal_cooling_device_unregister(priv->throt_cdev);
+}
+#else
+static inline int
+gm20b_clk_throttle_cdev_register(struct gm20b_clk_priv *priv)
+{
+	return -EINVAL;
+}
+static inline void
+gm20b_clk_throttle_cdev_unregister(struct gm20b_clk_priv *priv)
+{ }
+#endif

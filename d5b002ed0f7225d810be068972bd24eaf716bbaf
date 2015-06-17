@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "393668c8_bd54b7cf",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-06-17T23:05:42Z",
+      "side": 1,
+      "message": "You\u0027re assuming that the codec will always reside on I2C2, which I don\u0027t think is reasonable. If we ever want to use this feature with the codec on another port then we\u0027ll need another driver modification and the code is going to get ugly quickly.",
+      "parentUuid": "b99c18d9_9086daeb",
+      "revId": "d5b002ed0f7225d810be068972bd24eaf716bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_8c490be5",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1

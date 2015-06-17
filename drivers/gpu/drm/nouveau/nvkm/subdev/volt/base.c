@@ -27,7 +27,31 @@
 #include <subdev/bios/volt.h>
 
 static int
-nvkm_volt_get(struct nvkm_volt *volt)
+nvkm_volt_get_lock(struct nvkm_volt *volt)
+{
+	if (volt->vid_get) {
+		int ret, i;
+
+		mutex_lock(&volt->therm_lock);
+		ret = volt->vid_get(volt);
+		if (ret >= 0) {
+			for (i = 0; i < volt->vid_nr; i++) {
+				if (volt->vid[i].vid == ret) {
+					int uv = volt->vid[i].uv;
+					mutex_unlock(&volt->therm_lock);
+					return uv;
+				}
+			}
+			ret = -EINVAL;
+		}
+		mutex_unlock(&volt->therm_lock);
+		return ret;
+	}
+	return -ENODEV;
+}
+
+static int
+nvkm_volt_get_unlock(struct nvkm_volt *volt)
 {
 	if (volt->vid_get) {
 		int ret = volt->vid_get(volt), i;
@@ -46,14 +70,40 @@ nvkm_volt_get(struct nvkm_volt *volt)
 static int
 nvkm_volt_get_voltage_by_id(struct nvkm_volt *volt, u8 id)
 {
+	int uv;
+
 	if (id >= volt->vid_nr)
 		return -EINVAL;
 
-	return volt->vid[id].uv;
+	mutex_lock(&volt->therm_lock);
+	uv = volt->vid[id].uv;
+	mutex_unlock(&volt->therm_lock);
+
+	return uv;
 }
 
 static int
-nvkm_volt_set(struct nvkm_volt *volt, u32 uv)
+nvkm_volt_set_lock(struct nvkm_volt *volt, u32 uv)
+{
+	if (volt->vid_set) {
+		int i, ret = -EINVAL;
+
+		mutex_lock(&volt->therm_lock);
+		for (i = 0; i < volt->vid_nr; i++) {
+			if (volt->vid[i].uv == uv) {
+				ret = volt->vid_set(volt, volt->vid[i].vid);
+				nv_debug(volt, "set %duv: %d\n", uv, ret);
+				break;
+			}
+		}
+		mutex_unlock(&volt->therm_lock);
+		return ret;
+	}
+	return -ENODEV;
+}
+
+static int
+nvkm_volt_set_unlock(struct nvkm_volt *volt, u32 uv)
 {
 	if (volt->vid_set) {
 		int i, ret = -EINVAL;
@@ -95,16 +145,18 @@ static int
 nvkm_volt_set_id(struct nvkm_volt *volt, u8 id, int condition)
 {
 	int ret = nvkm_volt_map(volt, id);
+	mutex_lock(&volt->therm_lock);
 	if (ret >= 0) {
-		int prev = nvkm_volt_get(volt);
+		int prev = nvkm_volt_get_unlock(volt);
 		if (!condition || prev < 0 ||
 		    (condition < 0 && ret < prev) ||
 		    (condition > 0 && ret > prev)) {
-			ret = nvkm_volt_set(volt, ret);
+			ret = nvkm_volt_set_unlock(volt, ret);
 		} else {
 			ret = 0;
 		}
 	}
+	mutex_unlock(&volt->therm_lock);
 	return ret;
 }
 
@@ -185,10 +237,12 @@ nvkm_volt_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
-	volt->get = nvkm_volt_get;
-	volt->set = nvkm_volt_set;
+	volt->get = nvkm_volt_get_lock;
+	volt->set = nvkm_volt_set_lock;
 	volt->set_id = nvkm_volt_set_id;
 	volt->get_voltage_by_id = nvkm_volt_get_voltage_by_id;
+
+	mutex_init(&volt->therm_lock);
 
 	/* Assuming the non-bios device should build the voltage table later */
 	if (bios)

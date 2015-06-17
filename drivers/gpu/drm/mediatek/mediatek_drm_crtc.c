@@ -282,6 +282,32 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	drm_crtc_cleanup(crtc);
 }
 
+static void mtk_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (mtk_crtc->dpms == mode)
+		return;
+
+	switch (mode) {
+	case DRM_MODE_DPMS_ON:
+		mtk_crtc->ops->dpms(mtk_crtc, mode);
+		drm_crtc_vblank_on(crtc);
+		break;
+	case DRM_MODE_DPMS_STANDBY:
+	case DRM_MODE_DPMS_SUSPEND:
+	case DRM_MODE_DPMS_OFF:
+		drm_crtc_vblank_off(crtc);
+		mtk_crtc->ops->dpms(mtk_crtc, mode);
+		break;
+	default:
+		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
+		break;
+	}
+
+	mtk_crtc->dpms = mode;
+}
+
 static void mtk_drm_crtc_prepare(struct drm_crtc *crtc)
 {
 	/* drm framework doesn't check NULL. */
@@ -322,11 +348,6 @@ static int mtk_drm_crtc_mode_set(struct drm_crtc *crtc,
 
 	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, true,
 		buffer->mva_addr);
-	/*
-	 * copy the mode data adjusted by mode_fixup() into crtc->mode
-	 * so that hardware can be seet to proper mode.
-	 */
-	memcpy(&crtc->mode, adjusted_mode, sizeof(*adjusted_mode));
 
 	/* Take a reference to the new fb as we're using it */
 	drm_framebuffer_reference(crtc->primary->fb);
@@ -375,6 +396,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 
 	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, false, 0);
 	mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc, false, 0);
+	mtk_drm_crtc_dpms(crtc, DRM_MODE_DPMS_OFF);
 }
 
 static const struct drm_crtc_funcs mediatek_crtc_funcs = {
@@ -386,6 +408,7 @@ static const struct drm_crtc_funcs mediatek_crtc_funcs = {
 };
 
 static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
+	.dpms		= mtk_drm_crtc_dpms,
 	.prepare	= mtk_drm_crtc_prepare,
 	.commit		= mtk_drm_crtc_commit,
 	.mode_fixup	= mtk_drm_crtc_mode_fixup,

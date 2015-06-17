@@ -466,7 +466,7 @@ static void it6151_disable(struct drm_bridge *bridge)
 	ite_bridge->enabled = false;
 
 	if (gpio_is_valid(ite_bridge->gpio_rst_n))
-		gpio_set_value(ite_bridge->gpio_rst_n, 1);
+		gpio_set_value(ite_bridge->gpio_rst_n, 0);
 }
 
 static void it6151_post_disable(struct drm_bridge *bridge)
@@ -551,12 +551,23 @@ int it6151_bridge_attach(struct drm_bridge *bridge)
 		&it6151_connector_helper_funcs);
 
 	drm_connector_register(&ite_bridge->connector);
+
+	ite_bridge->connector.dpms = DRM_MODE_DPMS_OFF;
+	ite_bridge->connector.encoder = bridge->encoder;
 	drm_mode_connector_attach_encoder(&ite_bridge->connector,
 		bridge->encoder);
 
 	return ret;
 }
 
+static bool it6151_bridge_mode_fixup(struct drm_bridge *bridge,
+		const struct drm_display_mode *mode,
+		struct drm_display_mode *adjusted_mode)
+{
+	adjusted_mode->hdisplay = ALIGN(mode->hdisplay, 4);
+
+	return true;
+}
 
 static struct drm_bridge_funcs it6151_bridge_funcs = {
 	.pre_enable = it6151_pre_enable,
@@ -564,6 +575,7 @@ static struct drm_bridge_funcs it6151_bridge_funcs = {
 	.disable = it6151_disable,
 	.post_disable = it6151_post_disable,
 	.attach = it6151_bridge_attach,
+	.mode_fixup = it6151_bridge_mode_fixup,
 };
 
 static int it6151_probe(struct i2c_client *client,

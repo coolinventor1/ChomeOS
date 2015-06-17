@@ -55,6 +55,7 @@ struct mtk_drm_crtc {
 	struct drm_pending_vblank_event	*event;
 	struct mtk_drm_gem_buf *flip_buffer;
 	const struct mediatek_drm_crtc_ops	*ops;
+	int				dpms;
 	void				*ctx;
 
 	unsigned fence_context;
@@ -89,6 +90,10 @@ void mtk_drm_crtc_irq(struct mtk_drm_crtc *mtk_crtc);
 void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc);
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
+
+struct crtc_main_context;
+void crtc_main_hw_init(struct crtc_main_context *ctx);
+void crtc_main_hw_fini(struct crtc_main_context *ctx);
 
 #endif /* MEDIATEL_DRM_CRTC_H */
 

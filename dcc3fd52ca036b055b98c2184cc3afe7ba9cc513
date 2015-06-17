@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "195444e3_532ad632",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-17T07:09:18Z",
+      "side": 1,
+      "message": "I would prefer leaving here only the fields that are used.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "dcc3fd52ca036b055b98c2184cc3afe7ba9cc513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

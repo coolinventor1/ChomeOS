@@ -59,6 +59,9 @@ struct nvkm_mmu {
 	void (*unmap)(struct nvkm_gpuobj *pgt, u32 pte, u32 cnt);
 	void (*flush)(struct nvkm_vm *);
 
+	void (*l2_invalidate)(struct nvkm_mmu *);
+	void (*l2_flush)(struct nvkm_mmu *);
+
 	const u8 *storage_type_map;
 };
 

@@ -238,6 +238,7 @@ nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 	struct nouveau_drm *drm = nouveau_drm(dev);
 	struct nouveau_bo *nvbo;
 	u32 flags = 0;
+	bool cacheable;
 	int ret;
 
 	if (domain & NOUVEAU_GEM_DOMAIN_VRAM)
@@ -250,8 +251,10 @@ nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 	if (domain & NOUVEAU_GEM_DOMAIN_COHERENT)
 		flags |= TTM_PL_FLAG_UNCACHED;
 
+	cacheable = !(domain & NOUVEAU_GEM_DOMAIN_UNCACHED);
+
 	ret = nouveau_bo_new(dev, size, align, flags, tile_mode,
-			     tile_flags, NULL, NULL, pnvbo);
+			     tile_flags, NULL, NULL, pnvbo, cacheable);
 	if (ret)
 		return ret;
 	nvbo = *pnvbo;
@@ -1008,6 +1011,9 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	pb_data->bo = bo;
 	ret = nouveau_abi16_put(abi16, ret);
 
+	/* Make sure that our push buffers are coherent with GPU L2 cache. */
+	nouveau_l2_invalidate(drm);
+
 	spin_lock_irqsave(&chan->pushbuf_lock, flags);
 	run_queue = list_empty(&chan->pushbuf_queue);
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
@@ -1122,6 +1128,9 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
 			goto out;
 		}
 	}
+
+	/* Make sure that our push buffers are coherent with GPU L2 cache. */
+	nouveau_l2_invalidate(drm);
 
 	if (chan->dma.ib_max) {
 		ret = nouveau_dma_wait(chan, req->nr_push + 1, 16);

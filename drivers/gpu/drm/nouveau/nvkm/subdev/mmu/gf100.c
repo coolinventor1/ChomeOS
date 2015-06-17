@@ -27,6 +27,7 @@
 #include <subdev/ltc.h>
 #include <subdev/timer.h>
 
+#include <core/device.h>
 #include <core/gpuobj.h>
 
 #include "gf100.h"
@@ -119,11 +120,14 @@ void
 gf100_vm_map_sg(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
 		struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
 {
-	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 7 : 5;
+	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 6 : 4;
 	/* compressed storage types are invalid for system memory */
 	u32 memtype = vma->vm->mmu->storage_type_map[mem->memtype & 0xff];
 	struct nvkm_object *parent = pgt->parent;
 	unsigned long flags = gk20a_instobj_lock(parent);
+
+	if (!mem->cached)
+		target |= 1;
 
 	pte <<= 3;
 	while (cnt--) {
@@ -189,6 +193,36 @@ gf100_vm_create(struct nvkm_mmu *mmu, u64 offset, u64 length, u64 mm_offset,
 	return nvkm_vm_create(mmu, offset, length, mm_offset, 4096, pvm);
 }
 
+static void gf100_l2_invalidate(struct nvkm_mmu *mmu)
+{
+	struct gf100_mmu_priv *priv = container_of(mmu,
+					struct gf100_mmu_priv, base);
+	struct nvkm_device *device = nv_device(mmu->base.object.parent);
+
+	spin_lock(&priv->l2_op_lock);
+
+	nv_wr32(device, 0x70004, 0x00000001);
+	if (!nv_wait(device, 0x70004, 0x00000003, 0x00000000))
+		nv_warn(device, "L2 invalidate timeout\n");
+
+	spin_unlock(&priv->l2_op_lock);
+}
+
+static void gf100_l2_flush(struct nvkm_mmu *mmu)
+{
+	struct gf100_mmu_priv *priv = container_of(mmu,
+					struct gf100_mmu_priv, base);
+	struct nvkm_device *device = nv_device(mmu->base.object.parent);
+
+	spin_lock(&priv->l2_op_lock);
+
+	nv_wr32(device, 0x70010, 0x00000001);
+	if (!nv_wait(device, 0x70010, 0x00000003, 0x00000000))
+		nv_warn(device, "L2 flush timeout\n");
+
+	spin_unlock(&priv->l2_op_lock);
+}
+
 int
 gf100_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	       struct nvkm_oclass *oclass, void *data, u32 size,
@@ -202,6 +236,8 @@ gf100_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
+	spin_lock_init(&priv->l2_op_lock);
+
 	priv->base.limit = 1ULL << 40;
 	priv->base.dma_bits = 40;
 	priv->base.pgt_bits  = 27 - 12;
@@ -214,6 +250,8 @@ gf100_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	priv->base.unmap = gf100_vm_unmap;
 	priv->base.flush = gf100_vm_flush;
 	priv->base.storage_type_map = gf100_pte_storage_type_map;
+	priv->base.l2_invalidate = gf100_l2_invalidate;
+	priv->base.l2_flush = gf100_l2_flush;
 	return 0;
 }
 

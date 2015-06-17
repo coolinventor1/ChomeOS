@@ -14,6 +14,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/firmware.h>
 #include <linux/interrupt.h>
+#include <linux/irq.h>
 #include <linux/kernel.h>
 #include <linux/mailbox_client.h>
 #include <linux/module.h>
@@ -43,15 +44,32 @@
 #define XUSB_CFG_4				0x010
 #define  XUSB_BASE_ADDR_SHIFT			15
 #define  XUSB_BASE_ADDR_MASK			0x1ffff
+#define XUSB_CFG_16                             0x040
+#define XUSB_CFG_24                             0x060
+#define XUSB_CFG_FPCICFG                        0x0f8
 #define XUSB_CFG_ARU_C11_CSBRANGE		0x41c
+#define XUSB_CFG_ARU_CONTEXT                    0x43c
+#define XUSB_CFG_ARU_CONTEXT_HS_PLS             0x478
+#define XUSB_CFG_ARU_CONTEXT_FS_PLS             0x47c
+#define XUSB_CFG_ARU_CONTEXT_HSFS_SPEED         0x480
+#define XUSB_CFG_ARU_CONTEXT_HSFS_PP            0x484
 #define XUSB_CFG_CSB_BASE_ADDR			0x800
 
 /* IPFS registers */
+#define IPFS_XUSB_HOST_MSI_BAR_SZ_0		0x0c0
+#define IPFS_XUSB_HOST_MSI_AXI_BAR_ST_0		0x0c4
+#define IPFS_XUSB_HOST_MSI_FPCI_BAR_ST_0	0x0c8
+#define IPFS_XUSB_HOST_MSI_VEC0_0		0x100
+#define IPFS_XUSB_HOST_MSI_EN_VEC0_0		0x140
 #define IPFS_XUSB_HOST_CONFIGURATION_0		0x180
 #define  IPFS_EN_FPCI				BIT(0)
+#define IPFS_XUSB_HOST_FPCI_ERROR_MASKS_0	0x184
 #define IPFS_XUSB_HOST_INTR_MASK_0		0x188
 #define  IPFS_IP_INT_MASK			BIT(16)
+#define IPFS_XUSB_HOST_IPFS_INTR_ENABLE_0	0x198
+#define IPFS_XUSB_HOST_UFPCI_CONFIG_0		0x19c
 #define IPFS_XUSB_HOST_CLKGATE_HYSTERESIS_0	0x1bc
+#define IPFS_XUSB_HOST_MCCIF_FIFOCTRL_0		0x1dc
 
 #define CSB_PAGE_SELECT_MASK			0x7fffff
 #define CSB_PAGE_SELECT_SHIFT			9
@@ -86,6 +104,8 @@
 #define  L2IMEMOP_ACTION_SHIFT			24
 #define  L2IMEMOP_INVALIDATE_ALL		(0x40 << L2IMEMOP_ACTION_SHIFT)
 #define  L2IMEMOP_LOAD_LOCKED_RESULT		(0x11 << L2IMEMOP_ACTION_SHIFT)
+#define XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT        0x101a18
+#define  XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT_VLD   BIT(31)
 #define XUSB_CSB_MP_APMAP			0x10181c
 #define  APMAP_BOOTPATH				BIT(31)
 
@@ -125,6 +145,31 @@ struct tegra_xhci_fw_cfgtbl {
 	u8 padding[139]; /* Pad to 256 bytes */
 };
 
+struct tegra_xhci_ipfs_context {
+	u32 msi_bar_sz;
+	u32 msi_axi_barst;
+	u32 msi_fpci_barst;
+	u32 msi_vec0;
+	u32 msi_en_vec0;
+	u32 fpci_error_masks;
+	u32 intr_mask;
+	u32 ipfs_intr_enable;
+	u32 ufpci_config;
+	u32 clkgate_hysteresis;
+	u32 mccif_fifoctrl;
+};
+
+struct tegra_xhci_fpci_context {
+	u32 hs_pls;
+	u32 fs_pls;
+	u32 hsfs_speed;
+	u32 hsfs_pp;
+	u32 cfg_aru;
+	u32 cfg_order;
+	u32 cfg_fladj;
+	u32 cfg_sid;
+};
+
 struct tegra_xhci_phy_type {
 	const char *name;
 	unsigned int num;
@@ -143,7 +188,10 @@ struct tegra_xhci_hcd {
 	struct device *dev;
 	struct usb_hcd *hcd;
 
-	int irq;
+	int host_irq;
+	int padctl_irq;
+	int usb2_irq;
+	int usb3_irq;
 
 	void __iomem *ipfs_base;
 	struct regmap *fpci_regs;
@@ -172,6 +220,9 @@ struct tegra_xhci_hcd {
 	struct tegra_xusb_mbox_msg mbox_req;
 	struct mbox_client mbox_client;
 	struct mbox_chan *mbox_chan;
+
+	struct tegra_xhci_ipfs_context ipfs_ctx;
+	struct tegra_xhci_fpci_context fpci_ctx;
 
 	/* Firmware loading related */
 	void *fw_data;
@@ -326,7 +377,20 @@ static int tegra_xhci_load_firmware(struct tegra_xhci_hcd *tegra)
 	csb_writel(tegra, val, XUSB_FALC_IMFILLRNG1);
 
 	csb_writel(tegra, 0, XUSB_FALC_DMACTL);
-	msleep(50);
+
+	/* wait for RESULT_VLD to get set */
+	timeout = jiffies + msecs_to_jiffies(10);
+	do {
+		usleep_range(50, 60);
+		val = csb_readl(tegra, XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT);
+	} while (!(val & XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT_VLD) &&
+			time_is_after_jiffies(timeout));
+	if (time_is_before_jiffies(timeout) &&
+		!(val & XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT_VLD)) {
+		dev_err(dev, "DMA controller not ready 0x08%x\n",
+		csb_readl(tegra, XUSB_CSB_MEMPOOL_L2IMEMOP_RESULT));
+		return -EFAULT;
+	}
 
 	csb_writel(tegra, le32_to_cpu(cfg_tbl->boot_codetag),
 		   XUSB_FALC_BOOTVEC);
@@ -339,7 +403,8 @@ static int tegra_xhci_load_firmware(struct tegra_xhci_hcd *tegra)
 			break;
 		usleep_range(100, 200);
 	}
-	if (csb_readl(tegra, XUSB_FALC_CPUCTL) != CPUCTL_STATE_STOPPED) {
+
+	if (csb_readl(tegra, XUSB_FALC_CPUCTL) == CPUCTL_STATE_HALTED) {
 		dev_err(dev, "Falcon failed to start, state: %#x\n",
 			csb_readl(tegra, XUSB_FALC_CPUCTL));
 		return -EIO;
@@ -488,13 +553,15 @@ static void tegra_xhci_phy_disable(struct tegra_xhci_hcd *tegra)
 	}
 }
 
+/* FW-to-SW messages */
 static bool is_host_mbox_message(u32 cmd)
 {
 	switch (cmd) {
-	case MBOX_CMD_INC_SSPI_CLOCK:
-	case MBOX_CMD_DEC_SSPI_CLOCK:
 	case MBOX_CMD_INC_FALC_CLOCK:
 	case MBOX_CMD_DEC_FALC_CLOCK:
+	case MBOX_CMD_INC_SSPI_CLOCK:
+	case MBOX_CMD_DEC_SSPI_CLOCK:
+	case MBOX_CMD_SAVE_DFE_CTLE_CTX:
 	case MBOX_CMD_SET_BW:
 		return true;
 	default:
@@ -509,6 +576,8 @@ static void tegra_xhci_mbox_work(struct work_struct *work)
 	struct tegra_xusb_mbox_msg resp;
 	int ret;
 
+	dev_dbg(tegra->dev, "%s: got message %#x:%#x\n", __func__,
+			msg->cmd, msg->data);
 	resp.cmd = 0;
 	switch (msg->cmd) {
 	case MBOX_CMD_INC_SSPI_CLOCK:
@@ -540,12 +609,23 @@ static void tegra_xhci_mbox_work(struct work_struct *work)
 		 * messages.
 		 */
 		break;
+	case MBOX_CMD_SAVE_DFE_CTLE_CTX:
+		/* TODO: */
+		dev_warn(tegra->dev, "%s: SAVE_DFE_CTLE_CTX not supported!\n",
+				__func__);
+		resp.cmd = MBOX_CMD_ACK;
+		resp.data = msg->data;
+		break;
 	default:
+		dev_warn(tegra->dev, "%s: unexpected command!\n", __func__);
 		break;
 	}
 
-	if (resp.cmd)
+	if (resp.cmd) {
+		dev_dbg(tegra->dev, "%s: sending response msg %#x:%#x\n",
+				__func__, resp.cmd, resp.data);
 		mbox_send_message(tegra->mbox_chan, &resp);
+	}
 }
 
 static void tegra_xhci_mbox_rx(struct mbox_client *cl, void *data)
@@ -553,10 +633,51 @@ static void tegra_xhci_mbox_rx(struct mbox_client *cl, void *data)
 	struct tegra_xhci_hcd *tegra = dev_get_drvdata(cl->dev);
 	struct tegra_xusb_mbox_msg *msg = data;
 
+	dev_dbg(tegra->dev, "%s: got mailbox msg %#x:%#x\n", __func__,
+			msg->cmd, msg->data);
 	if (is_host_mbox_message(msg->cmd)) {
 		tegra->mbox_req = *msg;
 		schedule_work(&tegra->mbox_req_work);
+	} else
+		dev_dbg(tegra->dev, "%s: Got non-host mailbox msg %#x:%#x\n",
+				__func__, msg->cmd, msg->data);
+}
+
+static irqreturn_t tegra_xhci_padctl_irq(int irq, void *dev_id)
+{
+	struct tegra_xhci_hcd *tegra = (struct tegra_xhci_hcd *)dev_id;
+	bool wakeup = false;
+	int i;
+
+	dev_dbg(tegra->dev, "%s: INT from IRQ:%d\n", __func__, irq);
+
+	/* check ELPG_PROGRAM0 register for wakeup event */
+	for (i = 0; i < tegra->num_phys; i++)
+		if (tegra->phys[i])
+			if (tegra_xusb_is_phy_wakeup(tegra->phys[i])) {
+				wakeup = true;
+				break;
+			}
+
+	if (wakeup) {
+		dev_dbg(tegra->dev, "%s: got INT for xhci\n", __func__);
+		/* Clear XUSB wakeup events */
+		for (i = 0; i < tegra->num_phys; i++)
+			tegra_xusb_phy_wake_disable(tegra->phys[i]);
+	} else {
+		dev_dbg(tegra->dev, "%s: INT isn't for xhci\n", __func__);
+		return IRQ_NONE;
 	}
+
+	/* request to exit ELPG */
+	pm_request_resume(tegra->dev);
+
+	return IRQ_HANDLED;
+}
+
+static inline struct tegra_xhci_hcd *hcd_to_tegra_xhci(struct usb_hcd *hcd)
+{
+	return (struct tegra_xhci_hcd *) dev_get_drvdata(hcd->self.controller);
 }
 
 static void tegra_xhci_quirks(struct device *dev, struct xhci_hcd *xhci)
@@ -612,6 +733,9 @@ static const struct tegra_xhci_phy_type tegra210_phy_types[] = {
 	{ .name = "hsic", .num = 1, },
 };
 
+enum {TEGRA_XUSB_USB3_PHY, TEGRA_XUSB_UTMI_PHY, TEGRA_XUSB_HSIC_PHY};
+#define NUM_PHY(type) (tegra->soc->phy_types[(type)].num)
+
 static const struct tegra_xhci_soc_data tegra210_soc_data = {
 	.firmware_file = "nvidia/tegra210/xusb.bin",
 	.supply_names = tegra210_supply_names,
@@ -655,7 +779,7 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 	if (ret < 0)
 		goto put_usb2_hcd;
 
-	ret = usb_add_hcd(tegra->hcd, tegra->irq, IRQF_SHARED);
+	ret = usb_add_hcd(tegra->hcd, tegra->host_irq, IRQF_SHARED);
 	if (ret < 0)
 		goto put_usb2_hcd;
 	device_wakeup_enable(tegra->hcd->self.controller);
@@ -672,7 +796,7 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 	if (!xhci->shared_hcd)
 		goto dealloc_usb2_hcd;
 
-	ret = usb_add_hcd(xhci->shared_hcd, tegra->irq, IRQF_SHARED);
+	ret = usb_add_hcd(xhci->shared_hcd, tegra->host_irq, IRQF_SHARED);
 	if (ret < 0)
 		goto put_usb3_hcd;
 
@@ -685,6 +809,10 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 
 	tegra->fw_loaded = true;
 	release_firmware(fw);
+
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+
 	return;
 
 	/* Free up as much as we can and wait to be unbound. */
@@ -746,11 +874,26 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 		goto put_hcd;
 	}
 
-	tegra->irq = platform_get_irq(pdev, 0);
-	if (tegra->irq < 0) {
-		ret = tegra->irq;
+	tegra->host_irq = platform_get_irq_byname(pdev, "host");
+	if (tegra->host_irq < 0) {
+		ret = tegra->host_irq;
 		goto put_hcd;
 	}
+
+	tegra->padctl_irq = platform_get_irq_byname(pdev, "padctl");
+	if (tegra->padctl_irq < 0) {
+		ret = tegra->padctl_irq;
+		dev_err(tegra->dev, "%s: padctl IRQ request failed!\n",
+				__func__);
+		goto put_hcd;
+	}
+
+	ret = devm_request_threaded_irq(&pdev->dev, tegra->padctl_irq, NULL,
+			tegra_xhci_padctl_irq,
+			IRQ_TYPE_LEVEL_HIGH | IRQF_ONESHOT,
+			dev_name(&pdev->dev), tegra);
+	if (ret < 0)
+		goto put_hcd;
 
 	tegra->host_rst = devm_reset_control_get(&pdev->dev, "xusb_host");
 	if (IS_ERR(tegra->host_rst)) {
@@ -840,6 +983,13 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	if (ret)
 		goto disable_clk;
 
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
+	if (ret)
+		goto disable_regulator;
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBC);
+	if (ret)
+		goto power_off_usba;
+
 	INIT_WORK(&tegra->mbox_req_work, tegra_xhci_mbox_work);
 	tegra->mbox_client.dev = &pdev->dev;
 	tegra->mbox_client.tx_block = true;
@@ -848,7 +998,7 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	tegra->mbox_chan = mbox_request_channel(&tegra->mbox_client, 0);
 	if (IS_ERR(tegra->mbox_chan)) {
 		ret = PTR_ERR(tegra->mbox_chan);
-		goto disable_regulator;
+		goto power_off_usba;
 	}
 
 	for (i = 0; i < tegra->soc->num_types; i++)
@@ -893,6 +1043,8 @@ disable_phy:
 	tegra_xhci_phy_disable(tegra);
 put_mbox:
 	mbox_free_channel(tegra->mbox_chan);
+power_off_usba:
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 disable_regulator:
 	regulator_bulk_disable(tegra->soc->num_supplies, tegra->supplies);
 disable_clk:
@@ -907,6 +1059,7 @@ powergate_xusba:
 					    tegra->ss_rst);
 put_hcd:
 	usb_put_hcd(hcd);
+	pr_err("%s: probe failure: %d\n", __func__, ret);
 	return ret;
 }
 
@@ -947,28 +1100,374 @@ static int tegra_xhci_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_PM_SLEEP) || IS_ENABLED(CONFIG_PM_RUNTIME)
+
+static inline u32 read_portsc(struct tegra_xhci_hcd *tegra, unsigned int port)
+{
+	struct xhci_hcd *xhci = hcd_to_xhci(tegra->hcd);
+
+	return readl(&xhci->op_regs->port_status_base + NUM_PORT_REGS * port);
+}
+
+static enum usb_device_speed port_speed(struct tegra_xhci_hcd *tegra,
+					unsigned int port)
+{
+	u32 portsc = read_portsc(tegra, port);
+
+	if (DEV_FULLSPEED(portsc))
+		return USB_SPEED_FULL;
+	else if (DEV_HIGHSPEED(portsc))
+		return USB_SPEED_HIGH;
+	else if (DEV_LOWSPEED(portsc))
+		return USB_SPEED_LOW;
+	else if (DEV_SUPERSPEED(portsc))
+		return USB_SPEED_SUPER;
+	else
+		return USB_SPEED_UNKNOWN;
+}
+
+static bool port_connected(struct tegra_xhci_hcd *tegra, unsigned int port)
+{
+	u32 portsc = read_portsc(tegra, port);
+
+	return !!(portsc & PORT_CONNECT);
+}
+
+static void tegra_xhci_save_fpci_context(struct tegra_xhci_hcd *tegra)
+{
+	tegra->fpci_ctx.hs_pls =
+		fpci_readl(tegra, XUSB_CFG_ARU_CONTEXT_HS_PLS);
+	tegra->fpci_ctx.fs_pls =
+		fpci_readl(tegra, XUSB_CFG_ARU_CONTEXT_FS_PLS);
+	tegra->fpci_ctx.hsfs_speed =
+		fpci_readl(tegra, XUSB_CFG_ARU_CONTEXT_HSFS_SPEED);
+	tegra->fpci_ctx.hsfs_pp =
+		fpci_readl(tegra, XUSB_CFG_ARU_CONTEXT_HSFS_PP);
+	tegra->fpci_ctx.cfg_aru = fpci_readl(tegra, XUSB_CFG_ARU_CONTEXT);
+	tegra->fpci_ctx.cfg_order = fpci_readl(tegra, XUSB_CFG_FPCICFG);
+	tegra->fpci_ctx.cfg_fladj = fpci_readl(tegra, XUSB_CFG_24);
+	tegra->fpci_ctx.cfg_sid = fpci_readl(tegra, XUSB_CFG_16);
+}
+
+static void tegra_xhci_restore_fpci_context(struct tegra_xhci_hcd *tegra)
+{
+	fpci_writel(tegra, tegra->fpci_ctx.hs_pls, XUSB_CFG_ARU_CONTEXT_HS_PLS);
+	fpci_writel(tegra, tegra->fpci_ctx.fs_pls, XUSB_CFG_ARU_CONTEXT_FS_PLS);
+	fpci_writel(tegra, tegra->fpci_ctx.hsfs_speed,
+		    XUSB_CFG_ARU_CONTEXT_HSFS_SPEED);
+	fpci_writel(tegra, tegra->fpci_ctx.hsfs_pp,
+		    XUSB_CFG_ARU_CONTEXT_HSFS_PP);
+	fpci_writel(tegra, tegra->fpci_ctx.cfg_aru, XUSB_CFG_ARU_CONTEXT);
+	fpci_writel(tegra, tegra->fpci_ctx.cfg_order, XUSB_CFG_FPCICFG);
+	fpci_writel(tegra, tegra->fpci_ctx.cfg_fladj, XUSB_CFG_24);
+	fpci_writel(tegra, tegra->fpci_ctx.cfg_sid, XUSB_CFG_16);
+}
+
+static void tegra_xhci_save_ipfs_context(struct tegra_xhci_hcd *tegra)
+{
+	tegra->ipfs_ctx.msi_bar_sz =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MSI_BAR_SZ_0);
+	tegra->ipfs_ctx.msi_axi_barst =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MSI_AXI_BAR_ST_0);
+	tegra->ipfs_ctx.msi_fpci_barst =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MSI_FPCI_BAR_ST_0);
+	tegra->ipfs_ctx.msi_vec0 =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MSI_VEC0_0);
+	tegra->ipfs_ctx.msi_en_vec0 =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MSI_EN_VEC0_0);
+	tegra->ipfs_ctx.fpci_error_masks =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_FPCI_ERROR_MASKS_0);
+	tegra->ipfs_ctx.intr_mask =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_INTR_MASK_0);
+	tegra->ipfs_ctx.ipfs_intr_enable =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_IPFS_INTR_ENABLE_0);
+	tegra->ipfs_ctx.ufpci_config =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_UFPCI_CONFIG_0);
+	tegra->ipfs_ctx.clkgate_hysteresis =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_CLKGATE_HYSTERESIS_0);
+	tegra->ipfs_ctx.mccif_fifoctrl =
+		ipfs_readl(tegra, IPFS_XUSB_HOST_MCCIF_FIFOCTRL_0);
+}
+
+static void tegra_xhci_restore_ipfs_context(struct tegra_xhci_hcd *tegra)
+{
+	ipfs_writel(tegra, tegra->ipfs_ctx.msi_bar_sz,
+		    IPFS_XUSB_HOST_MSI_BAR_SZ_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.msi_axi_barst,
+		    IPFS_XUSB_HOST_MSI_AXI_BAR_ST_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.msi_fpci_barst,
+		    IPFS_XUSB_HOST_MSI_FPCI_BAR_ST_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.msi_vec0,
+		    IPFS_XUSB_HOST_MSI_VEC0_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.msi_en_vec0,
+		    IPFS_XUSB_HOST_MSI_EN_VEC0_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.fpci_error_masks,
+		    IPFS_XUSB_HOST_FPCI_ERROR_MASKS_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.intr_mask,
+		    IPFS_XUSB_HOST_INTR_MASK_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.ipfs_intr_enable,
+		    IPFS_XUSB_HOST_IPFS_INTR_ENABLE_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.ufpci_config,
+		    IPFS_XUSB_HOST_UFPCI_CONFIG_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.clkgate_hysteresis,
+		    IPFS_XUSB_HOST_CLKGATE_HYSTERESIS_0);
+	ipfs_writel(tegra, tegra->ipfs_ctx.mccif_fifoctrl,
+		    IPFS_XUSB_HOST_MCCIF_FIFOCTRL_0);
+}
+
+static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra)
+{
+	struct xhci_hcd *xhci = hcd_to_xhci(tegra->hcd);
+	int ret, i;
+
+	dev_dbg(tegra->dev, "Entering ELPG...\n");
+
+	/* wait for ports to enter U3 */
+	usleep_range(10000, 11000);
+
+	ret = xhci_suspend(xhci, device_may_wakeup(tegra->dev));
+	if (ret)
+		return ret;
+
+	/*
+	 * Wake events must be set before starting the XUSB_SS power-down
+	 * sequence.
+	 */
+	for (i = 0; i < tegra->num_phys; i++)
+		tegra_xusb_phy_wake_enable(tegra->phys[i]);
+
+	/*
+	 * XUSB_SS power-off sequence:
+	 *  - enable clamps for the USB3 PHYs
+	 *  - powergate XUSBA partition
+	 *  - turn off VCORE for USB3 PHYs
+	 */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_USB3_PHY); i++)
+		phy_power_off(tegra->phys[i]);
+
+	/* TODO: MC XUSB_HOST_FLUSH_ENABLE=1 */
+
+	ret = tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
+	if (ret < 0)
+		return ret;
+
+	/* Save FPCI and IPFS context. */
+	tegra_xhci_save_fpci_context(tegra);
+	tegra_xhci_save_ipfs_context(tegra);
+
+	/* Hand over UTMI and HSIC ports to the PMC. */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_UTMI_PHY); i++) {
+		struct phy *phy = tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) + i];
+		enum usb_device_speed speed;
+		u32 tctrl, pctrl, rpd_ctrl;
+
+		if (!phy)
+			continue;
+
+		tegra_xusb_utmi_phy_get_t_p_rpd_ctrl(phy,
+				&tctrl, &pctrl, &rpd_ctrl);
+		/* utmi port starts at 4 */
+		speed = port_speed(tegra, i + NUM_PHY(TEGRA_XUSB_USB3_PHY));
+		tegra_pmc_utmi_sleep_enter(i, speed, tctrl, pctrl, rpd_ctrl);
+	}
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_HSIC_PHY); i++) {
+		struct phy *phy = tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) +
+			NUM_PHY(TEGRA_XUSB_UTMI_PHY) + i];
+
+		if (!phy)
+			continue;
+
+		/* hsic port starts at 8 */
+		if (port_connected(tegra, i + NUM_PHY(TEGRA_XUSB_USB3_PHY) +
+				NUM_PHY(TEGRA_XUSB_UTMI_PHY)))
+			tegra_pmc_hsic_sleep_enter(i);
+	}
+
+	/* Power off XUSB_HOST partition. */
+	ret = tegra_powergate_power_off(TEGRA_POWERGATE_XUSBC);
+	if (ret < 0)
+		return ret;
+	clk_disable_unprepare(tegra->falc_clk);
+
+	/* Power off UTMI and HSIC PHYs. */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_UTMI_PHY) +
+			NUM_PHY(TEGRA_XUSB_HSIC_PHY); i++)
+		phy_power_off(tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) + i]);
+
+	dev_dbg(tegra->dev, "%s: XUSB in ELPG now\n", __func__);
+	return 0;
+}
+
+static int tegra_xhci_unpowergate(struct tegra_xhci_hcd *tegra)
+{
+	struct tegra_xusb_mbox_msg msg;
+	unsigned int i;
+	int ret;
+
+	dev_dbg(tegra->dev, "Exiting ELPG...\n");
+
+	/* Clear XUSB wake events. */
+	for (i = 0; i < tegra->num_phys; i++)
+		tegra_xusb_phy_wake_disable(tegra->phys[i]);
+
+	/* Power on UTMI and HSIC PHYs. */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_UTMI_PHY) +
+			NUM_PHY(TEGRA_XUSB_HSIC_PHY); i++)
+		phy_power_on(tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) + i]);
+
+	/* TODO: MC XUSB_HOST_FLUSH_ENABLE=0 */
+
+	/* Power on XUSB_HOST partition. */
+	clk_prepare_enable(tegra->falc_clk);
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBC);
+	if (ret < 0)
+		return ret;
+
+	/* Restore host context. */
+	tegra_xhci_ipfs_config(tegra);
+	tegra_xhci_restore_fpci_context(tegra);
+	tegra_xhci_restore_ipfs_context(tegra);
+
+	/* Power on XUSB_SS partition and USB3 PHYs. */
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
+	if (ret < 0)
+		return ret;
+
+	/* Power on USB3 phy */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_USB3_PHY); i++)
+		phy_power_on(tegra->phys[i]);
+
+	/* Load firmware and restart controller. */
+	ret = tegra_xhci_load_firmware(tegra);
+	if (ret < 0)
+		return ret;
+
+	msg.cmd = MBOX_CMD_MSG_ENABLED;
+	msg.data = 0;
+	ret = mbox_send_message(tegra->mbox_chan, &msg);
+	if (ret < 0) {
+		dev_err(tegra->dev, "%s: mbox send error: %d\n", __func__, ret);
+		return ret;
+	}
+
+	/* Release PMC control of UTMI and HSIC pads. */
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_UTMI_PHY); i++) {
+		struct phy *phy = tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) + i];
+
+		if (!phy)
+			continue;
+		tegra_pmc_utmi_sleep_exit(i);
+	}
+	for (i = 0; i < NUM_PHY(TEGRA_XUSB_HSIC_PHY); i++) {
+		struct phy *phy = tegra->phys[NUM_PHY(TEGRA_XUSB_USB3_PHY) +
+			NUM_PHY(TEGRA_XUSB_UTMI_PHY) + i];
+
+		if (!phy)
+			continue;
+		tegra_pmc_hsic_sleep_exit(i);
+	}
+
+	ret = xhci_resume(hcd_to_xhci(tegra->hcd), 0);
+	if (ret) {
+		dev_err(tegra->dev, "%s: resume error=%d\n", __func__, ret);
+		return ret;
+	}
+
+	dev_dbg(tegra->dev, "%s: XUSB exits ELPG now\n", __func__);
+	return ret;
+}
+#endif
+
 #ifdef CONFIG_PM_SLEEP
 static int tegra_xhci_suspend(struct device *dev)
 {
 	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
-	struct xhci_hcd *xhci = hcd_to_xhci(tegra->hcd);
-	bool wakeup = device_may_wakeup(dev);
+	int ret;
 
-	/* TODO: Powergate controller across suspend/resume. */
-	return xhci_suspend(xhci, wakeup);
+	dev_dbg(tegra->dev, "%s: system suspend: begin\n", __func__);
+
+	if (!pm_runtime_suspended(dev)) {
+		dev_dbg(tegra->dev, "%s: LP0 entry, do ELPG now\n", __func__);
+		ret = tegra_xhci_powergate(tegra);
+		if (ret < 0) {
+			dev_err(tegra->dev, "%s: failed to powergate host:%d\n",
+				__func__, ret);
+			return ret;
+		}
+	}
+
+	pm_runtime_disable(dev);
+
+	/* disable regulator and clocks */
+	ret = regulator_bulk_disable(tegra->soc->num_supplies, tegra->supplies);
+	if (ret < 0)
+		dev_warn(tegra->dev, "%s: failed to disable regulators: %d\n",
+				__func__, ret);
+
+	clk_disable_unprepare(tegra->hs_src_clk);
+	clk_disable_unprepare(tegra->fs_src_clk);
+	clk_disable_unprepare(tegra->pll_e);
+
+	dev_dbg(tegra->dev, "%s: system suspend: end\n", __func__);
+	return ret;
 }
 
 static int tegra_xhci_resume(struct device *dev)
 {
 	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
-	struct xhci_hcd *xhci = hcd_to_xhci(tegra->hcd);
+	int ret;
 
-	return xhci_resume(xhci, 0);
+	dev_dbg(tegra->dev, "%s: system resume: begin\n", __func__);
+
+	/* enable clocks and regulators */
+	clk_prepare_enable(tegra->pll_e);
+	clk_prepare_enable(tegra->fs_src_clk);
+	clk_prepare_enable(tegra->hs_src_clk);
+
+	ret = regulator_bulk_enable(tegra->soc->num_supplies, tegra->supplies);
+	if (ret < 0) {
+		dev_err(tegra->dev, "%s: failed to enable regulators: %d",
+				__func__, ret);
+		return ret;
+	}
+
+	ret = tegra_xhci_unpowergate(tegra);
+	if (ret < 0) {
+		dev_err(tegra->dev, "%s: failed to unpowergate host: %d\n",
+				__func__, ret);
+		return ret;
+	}
+
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+
+	dev_dbg(tegra->dev, "%s: system resume: end\n", __func__);
+
+	return ret;
 }
+
+static int tegra_xhci_runtime_suspend(struct device *dev)
+{
+	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
+
+	dev_dbg(tegra->dev, "%s\n", __func__);
+	return tegra_xhci_powergate(tegra);
+}
+
+static int tegra_xhci_runtime_resume(struct device *dev)
+{
+	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
+
+	dev_dbg(tegra->dev, "%s\n", __func__);
+	return tegra_xhci_unpowergate(tegra);
+}
+
 #endif
 
 static const struct dev_pm_ops tegra_xhci_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(tegra_xhci_suspend, tegra_xhci_resume)
+	SET_RUNTIME_PM_OPS(tegra_xhci_runtime_suspend,
+			tegra_xhci_runtime_resume, NULL)
 };
 
 static struct platform_driver tegra_xhci_driver = {

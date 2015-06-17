@@ -954,14 +954,6 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	dsi->vm.vback_porch = adjusted->vtotal - adjusted->vsync_end;
 	dsi->vm.vfront_porch = adjusted->vsync_start - adjusted->vdisplay;
 	dsi->vm.vsync_len = adjusted->vsync_end - adjusted->vsync_start;
-
-#ifndef MEDIATEK_DRM_UPSTREAM
-	if (of_find_compatible_node(NULL, NULL, "ite,it6151") != NULL) {
-		dsi->vm.hactive  = dsi->vm.hactive + 2;
-		dsi->vm.hsync_len = dsi->vm.hsync_len - 2;
-		DRM_ERROR("mtk_dsi_encoder_mode_set adjust for it6151\n");
-	}
-#endif /* MEDIATEK_DRM_UPSTREAM */
 }
 
 static void mtk_dsi_encoder_commit(struct drm_encoder *encoder)

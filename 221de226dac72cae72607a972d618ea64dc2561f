@@ -379,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "f92f706e_0d7cb597",
+        "filename": "drivers/clk/tegra/cvb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-17T22:06:11Z",
+      "side": 1,
+      "message": "What I\u0027m suggesting is to just store the table in struct tegra_dfll_soc_data.  That avoids having copies of tables and these extra accessor functions.",
+      "parentUuid": "b99c18d9_f3b48843",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "221de226dac72cae72607a972d618ea64dc2561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_4b7e11de",
         "filename": "drivers/clk/tegra/cvb.h",
         "patchSetId": 1

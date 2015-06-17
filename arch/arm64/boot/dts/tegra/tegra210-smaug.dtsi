@@ -820,7 +820,7 @@
 	phys {
 		utmi-0 {
 			vbus-supply = <&usbc_vbus>;
-			dr_mode = "peripheral";
+			dr_mode = "host";
 		};
 
 		usb3-0 {

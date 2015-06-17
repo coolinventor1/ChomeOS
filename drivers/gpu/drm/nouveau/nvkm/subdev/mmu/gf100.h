@@ -6,6 +6,7 @@
 
 struct gf100_mmu_priv {
 	struct nvkm_mmu base;
+	spinlock_t l2_op_lock;
 };
 
 int gf100_vm_create(struct nvkm_mmu *mmu, u64 offset, u64 length,

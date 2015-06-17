@@ -881,6 +881,8 @@ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 		domain = NOUVEAU_GEM_DOMAIN_VRAM;
 	else
 		domain = NOUVEAU_GEM_DOMAIN_GART;
+	/* Do not enable GPU L2 cache */
+	domain |= NOUVEAU_GEM_DOMAIN_UNCACHED;
 
 	ret = nouveau_gem_new(dev, args->size, 0, domain, 0, 0, &bo);
 	if (ret)

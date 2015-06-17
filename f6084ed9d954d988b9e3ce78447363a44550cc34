@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99c18d9_ac3a9656",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "(u32) casts are not necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_9bb55771",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "use BIT(31)",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_5b55af93",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "All of these hex constants should be lowercase",
+      "range": {
+        "startLine": 37,
+        "startChar": 34,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_8adb3f93",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "STRETCH ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_65172e76",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "\"_context\" is not necessary.",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_bbb01381",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "Remove this - or document the lock",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_055d824a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "Remove these macros.\n\nNever hide variable names like this in a macro.  It confines the macro to a particular scope.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 72
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_25640614",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "lowercase hex values, and spaces around all operators except \u0027,\u0027:\n\n 0xff \u003c\u003c ((index * 8) % 32), (index * 8) % 32, val)",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_ac08d69a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "Just make this a function.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_0ab58f3d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-17T10:21:48Z",
+      "side": 1,
+      "message": "meidatek ?\n\nThis appears 31 times...  Please fix.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

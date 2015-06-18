@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "feb756b3_e751825c",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2015-06-18T14:03:21Z",
+      "side": 1,
+      "message": "ok! I will add it. It should be scanning each I2c port then lookup SPKR obj. Also modify the codes as Cheng-Yi\u0027s comments.",
+      "parentUuid": "393668c8_bd54b7cf",
+      "revId": "d5b002ed0f7225d810be068972bd24eaf716bbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9762c12_8c490be5",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1

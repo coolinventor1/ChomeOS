@@ -745,6 +745,7 @@
 		larb0: larb@14021000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x14021000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&mmsys CLK_MM_SMI_LARB0>;
 			clock-names = "larb_sub0", "larb_sub1";
@@ -753,6 +754,7 @@
 		larb4: larb@14027000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x14027000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&mmsys CLK_MM_SMI_LARB4>;
 			clock-names = "larb_sub0", "larb_sub1";
@@ -767,6 +769,7 @@
 		larb2: larb@15010000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x15001000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_ISP>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&imgsys CLK_IMG_LARB2_SMI>;
 			clock-names = "larb_sub0", "larb_sub1";
@@ -781,6 +784,7 @@
 		larb1: larb@16010000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x16010000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_VDEC>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&vdecsys CLK_VDEC_CKEN>,
 				 <&vdecsys CLK_VDEC_LARB_CKEN>;
@@ -796,6 +800,7 @@
 		larb3: larb@18001000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x18001000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_VENC>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&vencsys CLK_VENC_CKE0>,
 				 <&vencsys CLK_VENC_CKE1>;
@@ -811,6 +816,7 @@
 		larb5: larb@19001000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x19001000 0 0x1000>;
+			power-domains = <&scpsys MT8173_POWER_DOMAIN_VENC_LT>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,
 				 <&vencltsys CLK_VENCLT_CKE0>,
 				 <&vencltsys CLK_VENCLT_CKE1>;

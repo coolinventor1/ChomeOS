@@ -25,6 +25,7 @@ struct mtk_smi_larb {
 	void __iomem *larb_base;
 	spinlock_t portlock;
 	struct clk *larb_clk[3];/* each larb has 3 clk at most */
+	u32	mmu;
 };
 
 static const char * const mtk_smi_clk_name[] = {
@@ -129,12 +130,42 @@ static int mtk_smi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int mtk_smi_runtime_suspend(struct device *dev)
+{
+	struct mtk_smi_larb *larbpriv = dev_get_drvdata(dev);
+	unsigned long flags;
+
+	spin_lock_irqsave(&larbpriv->portlock, flags);
+	larbpriv->mmu = readl(larbpriv->larb_base + SMI_LARB_MMU_EN);
+	spin_unlock_irqrestore(&larbpriv->portlock, flags);
+
+	return 0;
+}
+
+static int mtk_smi_runtime_resume(struct device *dev)
+{
+	struct mtk_smi_larb *larbpriv = dev_get_drvdata(dev);
+	unsigned long flags;
+
+	spin_lock_irqsave(&larbpriv->portlock, flags);
+	writel(larbpriv->mmu, larbpriv->larb_base + SMI_LARB_MMU_EN);
+	spin_unlock_irqrestore(&larbpriv->portlock, flags);
+
+	return 0;
+}
+
+static const struct dev_pm_ops mtk_smi_pm_ops = {
+       SET_SYSTEM_SLEEP_PM_OPS(mtk_smi_runtime_suspend,
+                              mtk_smi_runtime_resume)
+};
+
 static struct platform_driver mtk_smi_driver = {
 	.probe	= mtk_smi_probe,
 	.remove	= mtk_smi_remove,
 	.driver	= {
 		.name = "mtksmi",
 		.of_match_table = mtk_smi_of_ids,
+		.pm = &mtk_smi_pm_ops,
 	}
 };
 

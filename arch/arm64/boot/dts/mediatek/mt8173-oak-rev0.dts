@@ -95,6 +95,12 @@
 	regulator-always-on = "false";
 };
 
+&hdmi0 {
+	gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
+		<&pio 127 GPIO_ACTIVE_HIGH>;/* 5v enable */
+	status = "okay";
+};
+
 &pio {
 	max98090_irq: max98090_irq {
 		pins1 {

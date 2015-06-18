@@ -688,7 +688,7 @@ static int mtk_hdmi_resume(struct device *dev)
 static SIMPLE_DEV_PM_OPS(mtk_hdmi_pm_ops,
 			 mtk_hdmi_suspend, mtk_hdmi_resume);
 
-static const struct of_device_id mediatek_drm_hdmi_of_ids[] = {
+static const struct of_device_id mtk_drm_hdmi_of_ids[] = {
 	{ .compatible = "mediatek,mt8173-hdmi", },
 	{}
 };
@@ -699,7 +699,7 @@ struct platform_driver mtk_hdmi_driver = {
 	.driver = {
 		.owner = THIS_MODULE,
 		.name = "mediatek-drm-hdmi",
-		.of_match_table = mediatek_drm_hdmi_of_ids,
+		.of_match_table = mtk_drm_hdmi_of_ids,
 		.pm = &mtk_hdmi_pm_ops,
 	},
 };

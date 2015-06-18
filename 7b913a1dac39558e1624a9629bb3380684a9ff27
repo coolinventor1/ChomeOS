@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e598a45_284b0b2e",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "Why is this in this driver? I do not see any users inside of this module.",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e84e2cb_abd9199b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "So this is being called from timer and if gpio can\u0027t support non-sleeping mode it\u0027s not going to be happy. I guess you should always use gpio_get_value_cansleep() and user workqueue instead of timer.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be4dde87_2521eea8",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "0 is valid GPIO number.",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4c9a8c_84454666",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "If it is a single byte that you need just do get_user().",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e872ed3_e1650614",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "Should we return some kind of error if the device is blocked? -EBUSY?",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e598a45_48cbdf15",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "Can\u0027t the state change while we executing? Is it OK?",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e598a45_28e9cb77",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "Why proc and not sysfs? New /proc nodes are frowned upon upstream.",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e598a45_88e0b790",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T00:57:41Z",
+      "side": 1,
+      "message": "module_platform_driver(\u0026bluedroid_pm_driver);",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 31
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

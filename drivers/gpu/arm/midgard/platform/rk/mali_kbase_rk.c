@@ -176,7 +176,7 @@ static int kbase_rk_set_level(struct kbase_device *kbdev, int level)
 		mutex_unlock(&kbase_rk->set_level_lock);
 		return 0;
 	}
-	if (level > current_level) {
+	if (level < current_level) {
 		ret = regulator_set_voltage(kbase_rk->regulator, volt, volt);
 		if (ret)
 			goto err_set_level;
@@ -234,7 +234,7 @@ int kbase_rk_set_freq(struct kbase_device *kbdev, unsigned long freq)
 	 * Start at highest operating point, and iterate backwards.
 	 * Stop when we find a frequency <= freq, or no more entries.
 	 */
-	for (level = kbase_rk->fv_table_length - 1; level > 0; level--) {
+	for (level = 0; level < kbase_rk->fv_table_length - 1; level++) {
 		struct kbase_rk_fv *fv  = &kbase_rk->fv_table[level];
 		if (fv->freq <= freq)
 			break;

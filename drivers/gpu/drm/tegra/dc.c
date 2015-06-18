@@ -1292,6 +1292,11 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	tegra_dc_commit(dc);
 }
 
+static void tegra_crtc_enable(struct drm_crtc *crtc)
+{
+	tegra_crtc_mode_set_nofb(crtc);
+}
+
 static void tegra_crtc_prepare(struct drm_crtc *crtc)
 {
 	drm_crtc_vblank_off(crtc);
@@ -1332,6 +1337,7 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
 	.disable = tegra_crtc_disable,
+	.enable = tegra_crtc_enable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set_nofb = tegra_crtc_mode_set_nofb,
 	.prepare = tegra_crtc_prepare,

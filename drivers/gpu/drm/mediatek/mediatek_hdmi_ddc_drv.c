@@ -153,10 +153,15 @@ static u32 hdmi_ddc_read(struct mediatek_hdmi_i2c_context *i2c, u32 addr)
 
 #define DDCM_TRIGMODE(mode) \
 	do {\
+		int timeout = 20 * 1000;\
 		DDCM_SIF_MODE_WRITE(mode);\
 		SIF_SET_BIT(DDC_DDCMCTL1, DDCM_TRI);\
-		while (IS_SIF_BIT(DDC_DDCMCTL1, DDCM_TRI))\
+		while (IS_SIF_BIT(DDC_DDCMCTL1, DDCM_TRI)) {\
+			timeout -= 2;\
 			udelay(2);\
+			if (timeout <= 0)\
+				break;\
+		} \
 	} while (0)
 
 static int mtk_hdmi_i2c_xfer(struct i2c_adapter *i2c,
@@ -174,6 +179,7 @@ static int mtk_hdmi_i2c_xfer(struct i2c_adapter *i2c,
 		return -EINVAL;
 	}
 
+	SIF_SET_BIT(DDC_DDCMCTL0, DDCM_SCL_STRECH);
 	SIF_SET_BIT(DDC_DDCMCTL0, DDCM_SM0EN);
 	SIF_CLR_BIT(DDC_DDCMCTL0, DDCM_ODRAIN);
 
@@ -393,6 +399,53 @@ static int mtk_hdmi_i2c_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int mtk_hdmi_i2c_suspend(struct device *dev)
+{
+	struct mediatek_hdmi_i2c_context *i2c = NULL;
+	int ret = 0;
+
+	i2c = dev_get_drvdata(dev);
+	if (!i2c) {
+		mtk_hdmi_err("hctx is null\n");
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+	clk_disable_unprepare(i2c->clk);
+
+errcode:
+	return ret;
+}
+
+static int mtk_hdmi_i2c_resume(struct device *dev)
+{
+	struct mediatek_hdmi_i2c_context *i2c = NULL;
+	int ret = 0;
+
+	i2c = dev_get_drvdata(dev);
+	if (!i2c) {
+		mtk_hdmi_err("hctx is null\n");
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+	ret = clk_prepare_enable(i2c->clk);
+	if (ret) {
+		mtk_hdmi_err("enable ddc clk failed!\n");
+		goto errcode;
+	}
+
+errcode:
+	return ret;
+}
+
+static const struct dev_pm_ops mediatek_hdmi_i2c_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_hdmi_i2c_suspend, mtk_hdmi_i2c_resume)
+};
+
+#endif
+
 static const struct of_device_id mediatek_hdmi_i2c_match[] = {
 	{
 	 .compatible = "mediatek,8173-hdmi-ddc",
@@ -406,6 +459,9 @@ struct platform_driver mediatek_hdmi_ddc_driver = {
 		   .owner = THIS_MODULE,
 		   .name = "mediatek-hdmi-ddc",
 		   .of_match_table = mediatek_hdmi_i2c_match,
+#ifdef CONFIG_PM_SLEEP
+			.pm = &mediatek_hdmi_i2c_pm_ops,
+#endif
 		   },
 };
 

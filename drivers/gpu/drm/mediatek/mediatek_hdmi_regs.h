@@ -304,4 +304,39 @@
 #define RGS_HDMITX_5T1_LEV (0xf << 8)
 #define RGS_HDMITX_5T1_EDG (0xf << 4)
 #define RGS_HDMITX_PLUG_TST (0x1 << 0)
+
+#define TR_CONFIG 0x00
+#define CLEAR_CEC_IRQ (0x1 << 15)
+
+#define CEC_CKGEN 0x04
+#define CEC_32K_PDN (0x1 << 19)
+#define PDN  (0x1 << 16)
+
+#define RX_EVENT 0x54
+#define HDMI_PORD (0x1 << 25)
+#define HDMI_HTPLG (0x1 << 24)
+#define HDMI_PORD_INT_EN (0x1 << 9)
+#define HDMI_HTPLG_INT_EN (0x1 << 8)
+
+#define RX_GEN_WD 0x58
+#define HDMI_PORD_INT_32K_STATUS (0x1 << 26)
+#define RX_RISC_INT_32K_STATUS (0x1 << 25)
+#define HDMI_HTPLG_INT_32K_STATUS (0x1 << 24)
+#define HDMI_PORD_INT_32K_CLR (0x1 << 18)
+#define RX_INT_32K_CLR (0x1 << 17)
+#define HDMI_HTPLG_INT_32K_CLR (0x1 << 16)
+#define HDMI_PORD_INT_32K_STA_MASK (0x1 << 10)
+#define RX_RISC_INT_32K_STA_MASK (0x1 << 9)
+#define HDMI_HTPLG_INT_32K_STA_MASK (0x1 << 8)
+#define HDMI_PORD_INT_32K_EN (0x1 << 2)
+#define RX_INT_32K_EN (0x1 << 1)
+#define HDMI_HTPLG_INT_32K_EN (0x1 << 0)
+
+#define NORMAL_INT_CTRL 0x5C
+#define HDMI_HTPLG_INT_STA  (0x1 << 0)
+#define HDMI_PORD_INT_STA  (0x1 << 1)
+#define HDMI_HTPLG_INT_CLR  (0x1 << 16)
+#define HDMI_PORD_INT_CLR  (0x1 << 17)
+#define HDMI_FULL_INT_CLR  (0x1 << 20)
+
 #endif

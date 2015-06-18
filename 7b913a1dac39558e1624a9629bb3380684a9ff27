@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_0391145b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T20:03:08Z",
+      "side": 1,
+      "message": "Umm, just convert the timer to a work struct and use the cansleep version always.",
+      "parentUuid": "5e6dc2eb_6089e62c",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_fc4a51d5",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -389,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_43886c26",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T20:03:08Z",
+      "side": 1,
+      "message": "Fetch it from device tree?",
+      "parentUuid": "5e6dc2eb_a06ffeef",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 68
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be4dde87_2521eea8",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -418,6 +466,24 @@
       "side": 1,
       "message": "I could use -1 and test for at least one non-negative value.  Do you have another suggestion?",
       "parentUuid": "be4dde87_2521eea8",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e67ca0f_87d1b0f9",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T20:03:08Z",
+      "side": 1,
+      "message": "If you switch to gpio_desc it will resolve automatically (You\u0027d be testing with IS_ERR() or IS_ERR_OR_NULL()).",
+      "parentUuid": "1e67ca0f_6c68039e",
       "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -512,6 +578,23 @@
         "endLine": 464,
         "endChar": 31
       },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e7adaa8_bde08390",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T20:03:08Z",
+      "side": 1,
+      "message": "On 3.18 I am sure you do not need to set owner anymore.",
       "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -617,6 +700,24 @@
       "side": 1,
       "message": "It sounds like you\u0027re worried about a race condition.  Could you help me understand it?",
       "parentUuid": "1e598a45_48cbdf15",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_827d20e1",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-18T20:03:08Z",
+      "side": 1,
+      "message": "You test condition of gpio host_wake and reset ext_wake, otherwise restart timer. What happen if host_wake will become active after you tested but before you reset ext_wake? What does ext_wake pin do?",
+      "parentUuid": "7e9c462a_6fdf994d",
       "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

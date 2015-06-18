@@ -6,6 +6,7 @@
  * published by the Free Software FoundatIon.
  */
 
+#include <linux/device_cooling.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/driver.h>
@@ -244,11 +245,40 @@ int kbase_rk_set_freq(struct kbase_device *kbdev, unsigned long freq)
 		level, kbase_rk->fv_table[level].freq,
 		kbase_rk->fv_table[level].volt, freq);
 
+	/* if request freq higher than thermal throttling freq, return */
+	if (level < kbase_rk->thermal_throttling_level)
+		return 0;
+
 	ret = kbase_rk_set_level(kbdev, level);
 	if (ret) {
 		dev_err(kbdev->dev, "set level error, %d\n", ret);
 		return ret;
 	}
+
+	return 0;
+}
+
+/**
+ * gpufreq_thermal_notifier - notifier callback for devfreq_cooling.
+ * @nb:	struct notifier_block * with callback info.
+ * @event: value showing gpu thermal throttling frequency state.
+ *
+ * Return: 0 (success)
+ */
+static int gpufreq_thermal_notifier(struct notifier_block *nb,
+				    unsigned long event, void *data)
+{
+	struct kbase_rk *kbase_rk =
+		container_of(nb, struct kbase_rk, thermal_change_nb);
+	struct kbase_device *kbdev = kbase_rk->kbdev;
+	int ret;
+
+	ret = kbase_rk_set_level(kbdev, event);
+	if (ret) {
+		dev_err(kbdev->dev, "set level error, %d\n", ret);
+		return NOTIFY_BAD;
+	}
+	kbase_rk->thermal_throttling_level = event;
 
 	return 0;
 }
@@ -556,6 +586,19 @@ static int kbase_rk_platform_init(struct kbase_device *kbdev)
 	ret = kbase_rk_dvfs_init(kbdev);
 	if (ret)
 		goto remove_sysfs;
+
+	if (of_find_property(kbdev->dev->of_node, "#cooling-cells", NULL)) {
+		struct thermal_cooling_device *cdev;
+		int length = kbase_rk->fv_table_length - 1;
+
+		cdev = devfreq_cooling_register(kbdev->dev, length);
+		if (IS_ERR(cdev))
+			pr_err("running gpufreq without cooling device: %ld\n",
+			       PTR_ERR(cdev));
+		kbase_rk->thermal_change_nb.notifier_call =
+				gpufreq_thermal_notifier;
+		register_devfreq_cooling_notifier(&kbase_rk->thermal_change_nb);
+	}
 
 	return 0;
 remove_sysfs:

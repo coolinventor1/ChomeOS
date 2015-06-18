@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e7adaa8_6351ecdf",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-18T22:09:51Z",
+      "side": 1,
+      "message": "I supposed if we don\u0027t check it has_hdmi_sink would be set to true again. So this if is somewhat redundant.",
+      "parentUuid": "7e9c462a_d573dcc4",
+      "range": {
+        "startLine": 3264,
+        "startChar": 4,
+        "endLine": 3264,
+        "endChar": 31
+      },
+      "revId": "4498c615db94ae14a86adebb45c020fae4670fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e6dc2eb_aeb7efc2",
         "filename": "drivers/gpu/drm/i915/intel_dp.c",
         "patchSetId": 3

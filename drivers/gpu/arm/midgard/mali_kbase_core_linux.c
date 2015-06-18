@@ -3524,19 +3524,19 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 		if (err == -EPROBE_DEFER)
 			goto out_clock_prepare;
 		kbdev->regulator = NULL;
-		dev_info(kbdev->dev, "Continuing without Mali regulator control\n");
-		/* Allow probe to continue without regulator */
+		dev_err(kbdev->dev, "Failed to get Mali regulator (%d)\n", err);
+		goto out_clock_prepare;
 	}
 #endif /* LINUX_VERSION_CODE >= 3, 12, 0 */
 
-	kbdev->clock = clk_get(kbdev->dev, "clk_mali");
-	if (IS_ERR_OR_NULL(kbdev->clock)) {
+	kbdev->clock = clk_get(kbdev->dev, NULL);
+	if (IS_ERR(kbdev->clock)) {
 		err = PTR_ERR(kbdev->clock);
-		dev_info(kbdev->dev, "Continuing without Mali clock control\n");
 		if (err == -EPROBE_DEFER)
 			goto out_clock_prepare;
 		kbdev->clock = NULL;
-		/* Allow probe to continue without clock. */
+		dev_err(kbdev->dev, "Failed to get Mali clock (%d)\n", err);
+		goto out_clock_prepare;
 	} else {
 		err = clk_prepare_enable(kbdev->clock);
 		if (err) {

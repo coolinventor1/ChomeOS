@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb756b3_2736ba73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "I think you tested video_decode_accelerator_unittest. Right?",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deae1265_e6417e0a",
+        "filename": "drivers/media/platform/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "s/mediatek/mt81xx/. In the future, you may have other MTK chipset that use different drivers.",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ebe4e91_ac55ab97",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "vcodec folder is removed. This should be common/ and h264_dec/",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eca863a_ab7ca92d",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "Same here. vcodec is removed.",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ebe4e91_cc21ff2f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "s/mtk_vcodec_dec/mt81xx-vcodec-dec/ so we don\u0027t need to ln -s /dev/video0 /dev/video-dec again.",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eca863a_6bb5616f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "s/mtk_vcodec_enc/mt81xx-vcodec-enc/",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ebe4e91_ec4723cd",
+        "filename": "include/uapi/drm/drm_fourcc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-06-18T10:52:50Z",
+      "side": 1,
+      "message": "Let me ask Daniel to do this in the right CL so we don\u0027t need to change it here.",
+      "revId": "d01f99959651faf062ec461a128ff203e2292278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

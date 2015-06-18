@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7e9c462a_4460842b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "I\u0027m working on it.",
+      "parentUuid": "3e872ed3_01426a0e",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 69
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_284b0b2e",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_c06c72fd",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e598a45_284b0b2e",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be4dde87_c5ffba2a",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -76,6 +118,30 @@
       "writtenOn": "2015-06-18T01:30:11Z",
       "side": 1,
       "message": "I don\u0027t see that happening anywhere...",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_1f6c0b7f",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Should I remove the comment or look into implementing it?",
+      "parentUuid": "be4dde87_c5ffba2a",
       "range": {
         "startLine": 111,
         "startChar": 4,
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_6089e62c",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Can you point me to a good example?",
+      "parentUuid": "5e84e2cb_abd9199b",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_fc4a51d5",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -122,6 +212,30 @@
       "writtenOn": "2015-06-18T01:30:11Z",
       "side": 1,
       "message": "Why is this necessary??",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 13
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e67ca0f_010030bc",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "I don\u0027t know.  I\u0027ll ask Dmitry.",
+      "parentUuid": "1e598a45_fc4a51d5",
       "range": {
         "startLine": 173,
         "startChar": 1,
@@ -157,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "7e9c462a_a17ffa21",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e84e2cb_f754e24e",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 6
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_5c3cbd52",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -168,6 +306,30 @@
       "writtenOn": "2015-06-18T01:30:11Z",
       "side": 1,
       "message": "This doesn\u0027t appear to be used.",
+      "range": {
+        "startLine": 231,
+        "startChar": 35,
+        "endLine": 231,
+        "endChar": 57
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_5fa043ae",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e598a45_5c3cbd52",
       "range": {
         "startLine": 231,
         "startChar": 35,
@@ -203,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_a06ffeef",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Should we just not allow updating the resume frequency, or is there a better way?",
+      "parentUuid": "1e598a45_fc21312f",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 68
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be4dde87_2521eea8",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -220,6 +406,24 @@
     },
     {
       "key": {
+        "uuid": "1e67ca0f_6c68039e",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "I could use -1 and test for at least one non-negative value.  Do you have another suggestion?",
+      "parentUuid": "be4dde87_2521eea8",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e872ed3_214bee2d",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -231,6 +435,30 @@
       "writtenOn": "2015-06-18T01:30:11Z",
       "side": 1,
       "message": "IRQF_DISABLED is a no-op now.",
+      "range": {
+        "startLine": 338,
+        "startChar": 5,
+        "endLine": 338,
+        "endChar": 20
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e9c462a_419876f8",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e872ed3_214bee2d",
       "range": {
         "startLine": 338,
         "startChar": 5,
@@ -266,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "3e700ec3_df3a13d4",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e872ed3_a1905e1f",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 31
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e4c9a8c_84454666",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -277,6 +529,24 @@
       "writtenOn": "2015-06-18T00:57:41Z",
       "side": 1,
       "message": "If it is a single byte that you need just do get_user().",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_ff37d7ea",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4c9a8c_84454666",
       "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -300,6 +570,24 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_00c7ca87",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e872ed3_e1650614",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_48cbdf15",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -311,6 +599,24 @@
       "writtenOn": "2015-06-18T00:57:41Z",
       "side": 1,
       "message": "Can\u0027t the state change while we executing? Is it OK?",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e9c462a_6fdf994d",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "It sounds like you\u0027re worried about a race condition.  Could you help me understand it?",
+      "parentUuid": "1e598a45_48cbdf15",
       "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -334,6 +640,24 @@
     },
     {
       "key": {
+        "uuid": "3e700ec3_ff41170a",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "I\u0027m looking to see if using sysfs is supported by the system",
+      "parentUuid": "1e598a45_28e9cb77",
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e598a45_88e0b790",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 1
@@ -345,6 +669,30 @@
       "writtenOn": "2015-06-18T00:57:41Z",
       "side": 1,
       "message": "module_platform_driver(\u0026bluedroid_pm_driver);",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 31
+      },
+      "revId": "7b913a1dac39558e1624a9629bb3380684a9ff27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e7adaa8_f7685a1a",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-18T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e598a45_88e0b790",
       "range": {
         "startLine": 576,
         "startChar": 0,

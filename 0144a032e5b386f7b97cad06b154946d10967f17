@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eca863a_11d96c65",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-06-19T22:37:27Z",
+      "side": 1,
+      "message": "Should this really be the default for all Chrome OS devices? Seems like it\u0027d be better on a per-device basis?",
+      "revId": "0144a032e5b386f7b97cad06b154946d10967f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

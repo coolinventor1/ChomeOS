@@ -190,6 +190,9 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		return;
 
 
+	regulator_set_voltage(ps_bridge->power_supplies, 3300000, 3300000);
+	regulator_enable(ps_bridge->power_supplies);
+
 	if (drm_panel_prepare(ps_bridge->panel)) {
 		DRM_ERROR("failed to prepare panel\n");
 		return;
@@ -237,6 +240,7 @@ static void ps8640_disable(struct drm_bridge *bridge)
 		return;
 	}
 
+	regulator_disable(ps_bridge->power_supplies);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	gpiod_set_value(ps_bridge->gpio_pwr_n, 0);
 }
@@ -400,42 +404,6 @@ static int ps8640_probe(struct i2c_client *client,
 	}
 
 
-	ret = regulator_set_voltage(ps_bridge->power_supplies,
-		3300000, 3300000);
-	if (ret != 0) {
-		dev_err(dev, "failed to set ps_bridge voltage:  %d\n", ret);
-		return PTR_ERR(ps_bridge->power_supplies);
-	}
-
-	ret = regulator_enable(ps_bridge->power_supplies);
-	if (ret != 0) {
-		dev_err(dev, "Failed to enable ps_bridge voltage: %d\n", ret);
-		return PTR_ERR(ps_bridge->power_supplies);
-	}
-
-
-/*
-	ps_bridge->power_1v2_supplies = devm_regulator_get(dev, "pwr-1v2");
-	if (IS_ERR(ps_bridge->power_1v2_supplies)) {
-		dev_err(dev, "cannot get ps_bridge->power_1v2_supplies\n");
-		return PTR_ERR(ps_bridge->power_1v2_supplies);
-	}
-
-	ret = regulator_set_voltage(ps_bridge->power_1v2_supplies,
-		1200000, 1200000);
-	if (ret != 0) {
-		dev_err(dev, "failed to set ps_bridge voltage:  %d\n", ret);
-		return PTR_ERR(ps_bridge->power_1v2_supplies);
-	}
-
-	ret = regulator_enable(ps_bridge->power_1v2_supplies);
-	if (ret != 0) {
-		dev_err(dev, "Failed to enable ps_bridge voltage: %d\n", ret);
-		return PTR_ERR(ps_bridge->power_supplies);
-	}
-
-*/
-
 	ps_bridge->gpio_mode_sel_n = devm_gpiod_get(&client->dev, "mode-sel");
 	if (IS_ERR(ps_bridge->gpio_mode_sel_n)) {
 		ret = PTR_ERR(ps_bridge->gpio_mode_sel_n);
@@ -526,6 +494,57 @@ static int ps8640_remove(struct i2c_client *client)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int ps8640_suspend(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct ps8640_bridge *ps_bridge = i2c_get_clientdata(client);
+	int ret = 0;
+
+	if (!ps_bridge) {
+		dev_err(&client->dev, "%s: ps_bridge is null\n", __func__);
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	ps8640_disable(&ps_bridge->bridge);
+
+	return 0;
+
+errcode:
+	dev_err(&client->dev, "%s: suspend failed\n", __func__);
+	return ret;
+}
+
+static int ps8640_resume(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct ps8640_bridge *ps_bridge = i2c_get_clientdata(client);
+	int ret = 0;
+
+	if (!ps_bridge) {
+		dev_err(&client->dev, "%s: ps_bridge is null\n", __func__);
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	ps8640_enable(&ps_bridge->bridge);
+
+	return 0;
+
+errcode:
+	dev_err(&client->dev, "%s: resume failed\n", __func__);
+	return ret;
+}
+
+static const struct dev_pm_ops ps8640_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(ps8640_suspend, ps8640_resume)
+};
+#endif
+
+
 static const struct i2c_device_id ps8640_i2c_table[] = {
 	{"parade,ps8640", 0},
 	{},
@@ -546,6 +565,9 @@ static struct i2c_driver ps8640_driver = {
 		.name	= "parade,ps8640",
 		.owner	= THIS_MODULE,
 		.of_match_table = ps8640_match,
+#ifdef CONFIG_PM_SLEEP
+		.pm = &ps8640_pm_ops,
+#endif
 	},
 };
 module_i2c_driver(ps8640_driver);

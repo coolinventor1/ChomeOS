@@ -12,6 +12,7 @@
  */
 
 #include <linux/delay.h>
+#include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/mailbox_client.h>
 #include <linux/module.h>
@@ -23,7 +24,6 @@
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
 #include <linux/slab.h>
-#include <linux/workqueue.h>
 
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/xusb.h>
@@ -600,29 +600,48 @@ static const struct pinconf_ops tegra_xusb_padctl_pinconf_ops = {
 #endif
 };
 
-static inline struct tegra_xusb_padctl *
-mbox_work_to_padctl(struct work_struct *work)
+static void tegra_xusb_phy_mbox_task(unsigned long data)
 {
-	return container_of(work, struct tegra_xusb_padctl, mbox_req_work);
-}
+	struct tegra_xusb_padctl *padctl = (struct tegra_xusb_padctl *)data;
+	unsigned long flags;
 
-static void tegra_xusb_phy_mbox_work(struct work_struct *work)
-{
-	struct tegra_xusb_padctl *padctl = mbox_work_to_padctl(work);
-	struct tegra_xusb_mbox_msg *msg = &padctl->mbox_req;
+	spin_lock_irqsave(&padctl->mbox_lock, flags);
+	while (!list_empty(&padctl->mbox_queue)) {
+		struct tegra_xusb_request *req;
 
-	padctl->soc->handle_message(padctl, msg);
+		req = list_first_entry(&padctl->mbox_queue,
+				       struct tegra_xusb_request, list);
+		list_del(&req->list);
+
+		spin_unlock_irqrestore(&padctl->mbox_lock, flags);
+		padctl->soc->handle_message(padctl, &req->msg);
+		kfree(req);
+		spin_lock_irqsave(&padctl->mbox_lock, flags);
+	}
+	spin_unlock_irqrestore(&padctl->mbox_lock, flags);
 }
 
 static void tegra_xusb_phy_mbox_rx(struct mbox_client *cl, void *data)
 {
 	struct tegra_xusb_padctl *padctl = dev_get_drvdata(cl->dev);
 	struct tegra_xusb_mbox_msg *msg = data;
+	struct tegra_xusb_request *req;
+	unsigned long flags;
 
-	if (padctl->soc->is_phy_message(msg)) {
-		padctl->mbox_req = *msg;
-		schedule_work(&padctl->mbox_req_work);
+	if (!padctl->soc->is_phy_message(msg))
+		return;
+
+	req = kzalloc(sizeof(*req), GFP_ATOMIC);
+	if (!req) {
+		dev_err(padctl->dev, "no memory to queue mailbox message\n");
+		return;
 	}
+	req->msg = *msg;
+
+	spin_lock_irqsave(&padctl->mbox_lock, flags);
+	list_add_tail(&req->list, &padctl->mbox_queue);
+	tasklet_schedule(&padctl->mbox_task);
+	spin_unlock_irqrestore(&padctl->mbox_lock, flags);
 }
 
 static struct phy *tegra_xusb_padctl_xlate(struct device *dev,
@@ -967,7 +986,10 @@ static int tegra_xusb_padctl_probe(struct platform_device *pdev)
 	padctl->phys[TEGRA_XUSB_PADCTL_SATA] = phy;
 	phy_set_drvdata(phy, padctl);
 
-	INIT_WORK(&padctl->mbox_req_work, tegra_xusb_phy_mbox_work);
+	spin_lock_init(&padctl->mbox_lock);
+	INIT_LIST_HEAD(&padctl->mbox_queue);
+	tasklet_init(&padctl->mbox_task, tegra_xusb_phy_mbox_task,
+		     (unsigned long)padctl);
 	padctl->mbox_client.dev = &pdev->dev;
 	padctl->mbox_client.tx_block = true;
 	padctl->mbox_client.tx_tout = 0;
@@ -1012,7 +1034,7 @@ static int tegra_xusb_padctl_remove(struct platform_device *pdev)
 	int err;
 
 	if (!IS_ERR(padctl->mbox_chan)) {
-		cancel_work_sync(&padctl->mbox_req_work);
+		tasklet_kill(&padctl->mbox_task);
 		mbox_free_channel(padctl->mbox_chan);
 	}
 

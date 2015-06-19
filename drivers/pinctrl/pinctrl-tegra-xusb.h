@@ -15,11 +15,11 @@
 #ifndef __PINCTRL_TEGRA_XUSB_H
 #define __PINCTRL_TEGRA_XUSB_H
 
+#include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/mailbox_client.h>
 #include <linux/mutex.h>
 #include <linux/pinctrl/pinctrl.h>
-#include <linux/workqueue.h>
 
 #include <soc/tegra/xusb.h>
 
@@ -120,6 +120,11 @@ struct tegra_xusb_hsic_phy {
 	bool auto_term;
 };
 
+struct tegra_xusb_request {
+	struct tegra_xusb_mbox_msg msg;
+	struct list_head list;
+};
+
 struct tegra_xusb_padctl {
 	struct device *dev;
 	void __iomem *regs;
@@ -139,10 +144,11 @@ struct tegra_xusb_padctl {
 
 	unsigned int enable;
 
-	struct work_struct mbox_req_work;
-	struct tegra_xusb_mbox_msg mbox_req;
+	spinlock_t mbox_lock;
+	struct tasklet_struct mbox_task;
 	struct mbox_client mbox_client;
 	struct mbox_chan *mbox_chan;
+	struct list_head mbox_queue;
 
 	unsigned int utmi_enable;
 	struct regulator *vddio_hsic;

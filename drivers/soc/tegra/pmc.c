@@ -669,7 +669,6 @@ static int tegra_powergate_sequence_power_up(int id)
 			clk_disable_unprepare(pg_clk->clk);
 	}
 	mutex_unlock(&pmc->powergates_lock);
-
 	return ret;
 
 err_clamp:
@@ -704,8 +703,9 @@ static int tegra_powergate_sequence_power_down(int id)
 
 	mutex_lock(&pmc->powergates_lock);
 	if (WARN_ON(pmc->powergate_count[id] == 0)) {
-		ret = -EINVAL;
-	} else if (--pmc->powergate_count[id] == 0) {
+		pmc->powergate_count[id] = 1;
+	}
+	if (--pmc->powergate_count[id] == 0) {
 		list_for_each_entry(pg_clk, &pg->clk_list, list) {
 			ret = clk_prepare_enable(pg_clk->clk);
 			if (ret)
@@ -930,15 +930,16 @@ static int powergate_show(struct seq_file *s, void *data)
 {
 	unsigned int i;
 
-	seq_printf(s, " powergate powered count\n");
-	seq_printf(s, "------------------------\n");
+	seq_printf(s, "id powergate powered count\n");
+	seq_printf(s, "--------------------------\n");
+	seq_printf(s, "--------------------\n");
 
 	mutex_lock(&pmc->powergates_lock);
 	for (i = 0; i < pmc->soc->num_powergates; i++) {
 		if (!pmc->soc->powergates[i])
 			continue;
 
-		seq_printf(s, " %9s %7s %5u\n", pmc->soc->powergates[i],
+		seq_printf(s, "%2d %9s %7s %5u\n", i, pmc->soc->powergates[i],
 			   tegra_powergate_is_powered(i) ? "yes" : "no",
 			   pmc->powergate_count[i]);
 	}
@@ -959,6 +960,21 @@ static const struct file_operations powergate_fops = {
 	.release = single_release,
 };
 
+static int powergate_toggle_op(void *data, u64 id)
+{
+	int status = tegra_powergate_is_powered(id);
+	if (status < 0)
+		return status;
+
+	if (status)
+		return tegra_pmc_powergate(id);
+	return tegra_pmc_unpowergate(id);
+}
+
+
+DEFINE_SIMPLE_ATTRIBUTE(powergate_toggle_fops, NULL, powergate_toggle_op,
+			"%llu\n");
+
 static int tegra_powergate_debugfs_init(void)
 {
 	struct dentry *d;
@@ -967,6 +983,10 @@ static int tegra_powergate_debugfs_init(void)
 				&powergate_fops);
 	if (!d)
 		return -ENOMEM;
+
+
+	d = debugfs_create_file("powergate_toggle", S_IWUGO, NULL, NULL,
+				&powergate_toggle_fops);
 
 	return 0;
 }

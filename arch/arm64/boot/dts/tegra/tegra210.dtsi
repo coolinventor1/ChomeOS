@@ -74,8 +74,9 @@
 			interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>;
 			//power-domains = <&pmc TEGRA_POWERGATE_DIS>;
 			clocks = <&tegra_car TEGRA210_CLK_DISP1>,
-				 <&tegra_car TEGRA210_CLK_PLL_D_OUT0>;
-			clock-names = "dc", "parent";
+				 <&tegra_car TEGRA210_CLK_PLL_D_OUT0>,
+				 <&tegra_car TEGRA210_CLK_DISP1_EMC>;
+			clock-names = "dc", "parent", "emc";
 			resets = <&tegra_car TEGRA210_CLK_DISP1>;
 			reset-names = "dc";
 			iommus = <&mc TEGRA_SWGROUP_DC>;
@@ -179,8 +180,9 @@
 		interrupt-names = "stall", "nonstall";
 		clocks = <&tegra_car TEGRA210_CLK_GPU>,
 			 <&tegra_car TEGRA210_CLK_PLL_P_OUT5>,
-			 <&tegra_car TEGRA210_CLK_PLL_G_REF>;
-		clock-names = "gpu", "pwr", "pllg_ref";
+			 <&tegra_car TEGRA210_CLK_PLL_G_REF>,
+			 <&tegra_car TEGRA210_CLK_GM20B_EMC>;
+		clock-names = "gpu", "pwr", "pllg_ref", "emc";
 		resets = <&tegra_car 184>;
 		reset-names = "gpu";
 		status = "disabled";

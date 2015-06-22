@@ -61,7 +61,6 @@ struct mtk_drm_crtc {
 	atomic_t fence_seqno;
 	struct fence *fence;
 	struct drm_reservation_cb rcb;
-	struct fence *pending_fence;
 	bool pending_needs_vblank;
 
 	bool pending_ovl_config;

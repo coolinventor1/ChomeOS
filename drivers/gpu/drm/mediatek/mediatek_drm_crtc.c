@@ -30,8 +30,6 @@ void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 
 	if (mtk_crtc->fence)
 		drm_fence_signal_and_put(&mtk_crtc->fence);
-	mtk_crtc->fence = mtk_crtc->pending_fence;
-	mtk_crtc->pending_fence = NULL;
 
 	drm_send_vblank_event(dev, mtk_crtc->event->pipe, mtk_crtc->event);
 	drm_crtc_vblank_put(&mtk_crtc->base);
@@ -152,8 +150,6 @@ static void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params)
 	} else {
 		if (mtk_crtc->fence)
 			drm_fence_signal_and_put(&mtk_crtc->fence);
-		mtk_crtc->fence = mtk_crtc->pending_fence;
-		mtk_crtc->pending_fence = NULL;
 	}
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 }
@@ -181,7 +177,7 @@ static int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		DRM_ERROR("Failed to create fence: %d.\n", ret);
 		goto err_mutex;
 	}
-	mtk_crtc->pending_fence = fence;
+	mtk_crtc->fence = fence;
 	drm_reservation_cb_init(&mtk_crtc->rcb, mtk_drm_crtc_update_cb,
 		mtk_crtc);
 	ret = drm_reservation_cb_add(&mtk_crtc->rcb, resv, false);
@@ -190,12 +186,12 @@ static int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		goto err_fence;
 	}
 	drm_reservation_cb_done(&mtk_crtc->rcb);
-	reservation_object_add_shared_fence(resv, mtk_crtc->pending_fence);
+	reservation_object_add_shared_fence(resv, mtk_crtc->fence);
 	ww_mutex_unlock(&resv->lock);
 	return 0;
 err_fence:
-	fence_put(mtk_crtc->pending_fence);
-	mtk_crtc->pending_fence = NULL;
+	fence_put(mtk_crtc->fence);
+	mtk_crtc->fence = NULL;
 err_mutex:
 	ww_mutex_unlock(&resv->lock);
 
@@ -274,8 +270,6 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	if (mtk_crtc->fence)
 		drm_fence_signal_and_put(&mtk_crtc->fence);
 
-	if (mtk_crtc->pending_fence)
-		drm_fence_signal_and_put(&mtk_crtc->pending_fence);
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 
 	drm_crtc_cleanup(crtc);

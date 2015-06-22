@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "be3ebeea_a01d1499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-22T15:15:34Z",
+      "side": 1,
+      "message": "Leave the original commit message intact, and add this in [] as shown below...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 76
+      },
+      "revId": "fce44e303566be6ffb5a98a419e4b954942df593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e5c8e63_1c6d59ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +59,24 @@
       "writtenOn": "2015-06-22T15:00:26Z",
       "side": 1,
       "message": "Here describe what needed to change for backport, and why (which UPSTREAM patch is missing, and/or what patch does chromeos-3.18 have that is not upstream).",
+      "revId": "fce44e303566be6ffb5a98a419e4b954942df593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4d7ab1_1687ec96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-22T15:15:34Z",
+      "side": 1,
+      "message": "[pi-cheng.chen: this patch has a trivial conflict with\n chromeos-3.18 commit [0] which added of_init_opp_table_named()\n and converted of_init_opp_table() to call it.\n [0] 6aff17c221456a710682af44a42147a8e60a96a9\n CHROMIUM: PM / OPP: introduce of_init_opp_table_named\n]",
+      "parentUuid": "3e5c8e63_1c6d59ad",
       "revId": "fce44e303566be6ffb5a98a419e4b954942df593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

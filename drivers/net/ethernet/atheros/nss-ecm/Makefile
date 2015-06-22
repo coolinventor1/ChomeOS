@@ -31,6 +31,14 @@ ecm-y := \
 	 ecm_interface.o \
 	 ecm_init.o
 
+
+# #############################################################################
+# Define ECM_INTERFACE_PPP_ENABLE=y in order
+# to enable support for PPP and, specifically, PPPoE acceleration.
+# #############################################################################
+ECM_INTERFACE_PPP_ENABLE=y
+ccflags-$(ECM_INTERFACE_PPP_ENABLE) += -DECM_INTERFACE_PPP_ENABLE
+
 # #############################################################################
 # Define ECM_IPV6_ENABLE=y in order to enable IPv6 support in the ECM.
 # #############################################################################
@@ -63,6 +71,7 @@ ccflags-y += -DECM_TRACKER_UDP_DEBUG_LEVEL=1
 ccflags-y += -DECM_STATE_DEBUG_LEVEL=1
 ccflags-y += -DECM_DB_XREF_ENABLE=1
 ccflags-y += -DECM_BAND_STEERING_ENABLE=1
+ccflags-y += -DECM_INTERFACE_DEBUG_LEVEL=1
 
 ccflags-y += -DECM_NSS
 

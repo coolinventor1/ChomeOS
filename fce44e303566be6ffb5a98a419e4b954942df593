@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "3e5c8e63_1c6d59ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-22T15:00:26Z",
+      "side": 1,
+      "message": "Here describe what needed to change for backport, and why (which UPSTREAM patch is missing, and/or what patch does chromeos-3.18 have that is not upstream).",
+      "revId": "fce44e303566be6ffb5a98a419e4b954942df593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be3ebeea_602caccf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

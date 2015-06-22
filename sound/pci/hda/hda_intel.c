@@ -1920,7 +1920,7 @@ static int azx_probe_continue(struct azx *chip)
 		if (err < 0) {
 			dev_err(chip->card->dev,
 				"Error request power-well from i915\n");
-			goto i915_power_fail;
+			goto skip_i915;
 		}
 		err = hda_display_power(hda, true);
 		if (err < 0) {
@@ -1930,6 +1930,7 @@ static int azx_probe_continue(struct azx *chip)
 		}
 	}
 
+ skip_i915:
 	err = azx_first_init(chip);
 	if (err < 0)
 		goto out_free;

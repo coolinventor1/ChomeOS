@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e5c8e63_3ca01dae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-22T09:27:30Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/Documentation/SubmittingPatches\n\nIf you want to refer to a specific commit, don\u0027t just refer to the\nSHA-1 ID of the commit. Please also include the oneline summary of\nthe commit, to make it easier for reviewers to know what it is about.\nExample:\n\n\tCommit e21d2170f36602ae2708 (\"video: remove unnecessary\n\tplatform_set_drvdata()\") removed the unnecessary\n\tplatform_set_drvdata(), but left the variable \"dev\" unused,\n\tdelete it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "a848f6dbcfd9d2263ecfbb7ae3f00eb403ed8153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

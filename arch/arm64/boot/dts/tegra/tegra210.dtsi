@@ -188,6 +188,11 @@
 		resets = <&tegra_car 184>;
 		reset-names = "gpu";
 		status = "disabled";
+
+		gpu_scaling_cdev: gpu-scaling-cdev {
+			status = "disabled";
+			#cooling-cells = <2>; /* min followed by max */
+		};
 	};
 
 	mipi: mipi@700e3000 {

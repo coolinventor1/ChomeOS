@@ -233,11 +233,6 @@
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
 	};
-
-	thermal@4c {
-		compatible = "ti,tmp432";
-		reg = <0x4c>;
-	};
 };
 
 &i2c_tunnel {
@@ -253,6 +248,11 @@
 		reg = <0x6a>;
 		monitor-mode;
 		ti,charger-detect-gpio = <&pio 13 GPIO_ACTIVE_HIGH>;
+	};
+
+	thermal@4c {
+		compatible = "ti,tmp432";
+		reg = <0x4c>;
 	};
 };
 

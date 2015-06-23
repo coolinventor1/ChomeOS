@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e594272_9d2de74b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-23T03:09:56Z",
+      "side": 1,
+      "message": "remove this line to restore original commit message",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 76
+      },
+      "revId": "78d01b957b64232ad96ee022c8ec89fed5bfcac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e5c8e63_5c719158",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-23T03:09:56Z",
+      "side": 1,
+      "message": "For all of the cpufreq patches ... so, it is probably easier to just \"git rebase -i\" locally, and re-upload the entire patch set.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "78d01b957b64232ad96ee022c8ec89fed5bfcac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e594272_fd2a232f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-23T03:09:56Z",
+      "side": 1,
+      "message": "oak-rev1? or oak-rev2?\n\nTEST\u003d should describe how you confirmed that cpufreq is still working after applying the whole patch set.",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "78d01b957b64232ad96ee022c8ec89fed5bfcac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

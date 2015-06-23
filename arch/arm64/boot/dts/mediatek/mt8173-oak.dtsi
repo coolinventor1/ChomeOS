@@ -170,6 +170,7 @@
 			reg = <1>;
 
 			dsi_out: endpoint {
+				remote-endpoint = <&ps8640_in>;
 			};
 		};
 	};
@@ -247,6 +248,24 @@
 		reg = <0x15>;
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
+	};
+
+	ps8640: edp-bridge@18 {
+		compatible = "parade,ps8640";
+		reg = <0x18>;
+		edid_reg = <0x50>;
+		power-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
+		power-1v2-gpios = <&pio 30 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
+		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
+		disp-bdg-supply = <&mt6397_vgp2_reg>;
+		mediatek,panel = <&panel>;
+
+		port {
+			ps8640_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
 	};
 
 	thermal@4c {

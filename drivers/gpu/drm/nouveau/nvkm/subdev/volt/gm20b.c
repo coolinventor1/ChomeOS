@@ -20,7 +20,7 @@
  * DEALINGS IN THE SOFTWARE.
  */
 #include <core/device.h>
-#include <dt-bindings/thermal/tegra210-gpu-trips.h>
+#include <dt-bindings/thermal/tegra210-trips.h>
 
 #include <subdev/volt.h>
 #ifdef __KERNEL__

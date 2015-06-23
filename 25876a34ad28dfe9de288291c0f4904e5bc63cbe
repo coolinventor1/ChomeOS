@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e5c8e63_5c77d17e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-23T11:09:59Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8173-oak: Disable highest 2 OPP for -rev0 and -rev1\n    \nThe MT8173 on oak-rev0 and some oak-rev1 boards do not support the two highest OPPs for the big core.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "25876a34ad28dfe9de288291c0f4904e5bc63cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

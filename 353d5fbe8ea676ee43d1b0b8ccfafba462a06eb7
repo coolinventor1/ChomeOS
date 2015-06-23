@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be3ebeea_e0171c75",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-23T11:09:59Z",
+      "side": 0,
+      "message": "Instead of removing these from mt8173.dtsi, over-ride the \u0026cpu2.operating-points and \u0026cpu3.operating-points in mt8173-oak-rev0.dts and mt8173-oak-rev1.dts, like this:\n\n+/* MT8173 on oak-rev0 boards does not support highest two big core OPP */\n+\u0026cpu2 {\n+\toperating-points \u003d \u003c\n+\t\t507000  828000\n+\t\t702000  867000\n+\t\t1001000 927000\n+\t\t1209000 968000\n+\t\t1404000 1007000\n+\t\t1612000 1049000\n+\t\u003e;\n+};\n+\n+\u0026cpu3 {\n+\toperating-points \u003d \u003c\n+\t\t507000  828000\n+\t\t702000  867000\n+\t\t1001000 927000\n+\t\t1209000 968000\n+\t\t1404000 1007000\n+\t\t1612000 1049000\n+\t\u003e;\n+};\n+",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "353d5fbe8ea676ee43d1b0b8ccfafba462a06eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

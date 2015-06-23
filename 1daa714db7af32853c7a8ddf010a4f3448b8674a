@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "feb756b3_f6a36efc",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-23T05:22:03Z",
+      "side": 1,
+      "message": "The overhead of two spin lock/unlock per page is high, so yes we need this...",
+      "parentUuid": "be3ebeea_c0d940ed",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e665a35_7a5c514e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7eca863a_b4e966f4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-23T05:22:03Z",
+      "side": 1,
+      "message": "yup, I am aware of this :)",
+      "parentUuid": "9e665a35_7a5c514e",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e5c8e63_bc754d47",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-06-23T03:41:31Z",
       "side": 1,
       "message": "This in particular will make IOMMU break. If you can perform a vmap() instead, and store the CPU address into struct gk20a_instobj_priv, the functions will be safely usable in both cases.",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feb756b3_96a0f2f1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-23T05:22:03Z",
+      "side": 1,
+      "message": "Yeah obviously this is only for dma api for now, we can make another path later.\n\nBut overall, I would like to have a discussion around the API change we need here, to expose gk20a_instmem_write(page list) or something like this. That would allow us to:\n- test for iommu vs dma api once and for all as opposed to per-access (all these function pointers and tests contribute to the performance here as well)\n- do the spinlock/unlock once per set of pages",
+      "parentUuid": "3e5c8e63_bc754d47",
       "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

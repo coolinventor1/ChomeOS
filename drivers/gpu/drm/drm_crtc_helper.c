@@ -305,6 +305,9 @@ void drm_helper_disable_unused_functions(struct drm_device *dev)
 
 	list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
 		struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
+		/* If the crtc is not enabled before, don't try to disable it again. */
+		if (!crtc->enabled)
+			continue;
 		crtc->enabled = drm_helper_crtc_in_use(crtc);
 		if (!crtc->enabled) {
 			if (crtc_funcs->disable)

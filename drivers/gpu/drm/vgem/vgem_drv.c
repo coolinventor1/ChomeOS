@@ -401,6 +401,8 @@ static int __init vgem_init(void)
 	vgem_device->dev.coherent_dma_mask = ~0ULL;
 	vgem_device->dev.dma_mask = &vgem_device->dev.coherent_dma_mask;
 
+	drm_dev_set_unique(vgem_device, "vgem");
+
 	ret = platform_device_add(vgem_device);
 	if (ret)
 		goto put_out;

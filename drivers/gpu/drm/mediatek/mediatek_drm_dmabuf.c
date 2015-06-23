@@ -157,10 +157,17 @@ static void mtk_gem_dmabuf_kunmap(struct dma_buf *dma_buf,
 	/* TODO */
 }
 
-static int mtk_gem_dmabuf_mmap(struct dma_buf *dma_buf,
+static int mtk_gem_dmabuf_mmap(struct dma_buf *buf,
 	struct vm_area_struct *vma)
 {
-	return -ENOTTY;
+	struct drm_gem_object *obj = buf->priv;
+	int err;
+
+	mutex_lock(&obj->dev->struct_mutex);
+	err = drm_gem_mmap_obj(obj, obj->size, vma);
+	mutex_unlock(&obj->dev->struct_mutex);
+
+	return err;
 }
 
 static void *mtk_gem_dmabuf_vmap(struct dma_buf *buf)

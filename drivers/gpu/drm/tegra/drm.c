@@ -729,18 +729,39 @@ static int tegra_drm_platform_remove(struct platform_device *pdev)
 static int tegra_drm_platform_suspend(struct device *dev)
 {
 	struct tegra_drm *tegra = dev_get_drvdata(dev);
+	struct drm_device *drm = tegra->drm;
+	struct drm_connector *connector;
 
-	drm_kms_helper_poll_disable(tegra->drm);
+	drm_modeset_lock_all(drm);
+	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
+		int old_dpms = connector->dpms;
 
+		if (connector->funcs->dpms)
+			connector->funcs->dpms(connector, DRM_MODE_DPMS_OFF);
+
+		/* Set the old mode back to the connector for resume */
+		connector->dpms = old_dpms;
+	}
+	drm_modeset_unlock_all(drm);
+
+	drm_kms_helper_poll_disable(drm);
 	return 0;
 }
 
 static int tegra_drm_platform_resume(struct device *dev)
 {
 	struct tegra_drm *tegra = dev_get_drvdata(dev);
+	struct drm_device *drm = tegra->drm;
+	struct drm_connector *connector;
 
-	drm_kms_helper_poll_enable(tegra->drm);
+	drm_modeset_lock_all(drm);
+	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
+		if (connector->funcs->dpms)
+			connector->funcs->dpms(connector, connector->dpms);
+	}
+	drm_modeset_unlock_all(drm);
 
+	drm_kms_helper_poll_enable(drm);
 	return 0;
 }
 #endif

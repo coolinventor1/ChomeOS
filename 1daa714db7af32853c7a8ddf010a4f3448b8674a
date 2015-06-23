@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be3ebeea_c0d940ed",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-23T03:41:31Z",
+      "side": 1,
+      "message": "Are these lock/unlock functions still needed? These are gk20a-specific and might be difficult to upstream as-is.",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e665a35_7a5c514e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-23T03:41:31Z",
+      "side": 1,
+      "message": "Note that the rd32/wr32 functions are used for both the DMA and IOMMU paths. So when we switch to IOMMU this function will break very badly.",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e5c8e63_bc754d47",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-23T03:41:31Z",
+      "side": 1,
+      "message": "This in particular will make IOMMU break. If you can perform a vmap() instead, and store the CPU address into struct gk20a_instobj_priv, the functions will be safely usable in both cases.",
+      "revId": "1daa714db7af32853c7a8ddf010a4f3448b8674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

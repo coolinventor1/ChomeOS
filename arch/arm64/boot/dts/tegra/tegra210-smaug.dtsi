@@ -225,10 +225,6 @@
 		};
 	};
 
-	cpu_edp: cpu-edp {
-		nvidia,edp-limit = <16000>;
-	};
-
 	thermal-zones {
 		cpu {
 			trips {

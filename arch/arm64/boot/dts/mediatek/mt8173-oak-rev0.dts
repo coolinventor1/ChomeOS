@@ -42,6 +42,12 @@
 	remote-endpoint = <&dsi_in>;
 };
 
+&hdmi0 {
+	gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
+		<&pio 127 GPIO_ACTIVE_HIGH>;/* 5v enable */
+	status = "okay";
+};
+
 &i2c0 {
 	max98090: audio-codec@10 {
 		compatible = "maxim,max98090";

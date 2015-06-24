@@ -109,12 +109,14 @@ gk20a_volt_vid_get(struct nvkm_volt *volt)
 	int i, uv;
 
 	uv = regulator_get_voltage(priv->vdd);
+	if (uv < 0)
+		return uv;
 
 	for (i = 0; i < volt->vid_nr; i++)
 		if (volt->vid[i].uv >= uv)
 			return i;
 
-	return -EINVAL;
+	return volt->vid_nr - 1;
 }
 
 int

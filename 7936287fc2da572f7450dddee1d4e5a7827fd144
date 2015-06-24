@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "becf9e9d_b536c0a1",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2015-06-24T17:03:02Z",
+      "side": 1,
+      "message": "I thought you want this node name to be \"memory-controller@7001b00\" instead of \"emc: memory-controller@7001b00\". Am I correct?",
+      "range": {
+        "startLine": 484,
+        "startChar": 1,
+        "endLine": 484,
+        "endChar": 4
+      },
+      "revId": "7936287fc2da572f7450dddee1d4e5a7827fd144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

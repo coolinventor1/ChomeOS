@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e0f82b1_add549e4",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec1426b_fa61c98b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ebb4af3_b830f977",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-24T15:22:53Z",
       "side": 1,
       "message": "Still needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "befddec1_254f2eb6",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebb4af3_b830f977",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "befddec1_e8b56b21",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded45230_b6e80875",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "becf9e9d_95ed0485",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-24T15:22:53Z",
       "side": 1,
       "message": "Never used.  Remove.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0f82b1_8dda8510",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becf9e9d_95ed0485",
       "range": {
         "startLine": 21,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5e0f82b1_4dbdadb1",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becf9e9d_750388cc",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ded45230_96ed0c85",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-24T15:22:53Z",
       "side": 1,
       "message": "All you need is the np, right?  You could just pass that in.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "676a6e2bb83c88f82ccb95060e993f5b8660e659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0bd6a6_6ada97e2",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T18:02:04Z",
+      "side": 1,
+      "message": "Not important.",
+      "parentUuid": "ded45230_96ed0c85",
       "range": {
         "startLine": 121,
         "startChar": 4,

@@ -299,18 +299,19 @@ nvkm_vm_map_pgt(struct nvkm_vm *vm, u32 pde, u32 type)
 }
 
 int
-nvkm_vm_get(struct nvkm_vm *vm, u64 size, u32 page_shift, u32 access,
-	    struct nvkm_vma *vma)
+nvkm_vm_get_offset(struct nvkm_vm *vm, u64 size, u32 page_shift, u32 access,
+		   struct nvkm_vma *vma, u64 offset)
 {
 	struct nvkm_mmu *mmu = vm->mmu;
 	u32 align = (1 << page_shift) >> 12;
 	u32 msize = size >> 12;
+	u32 moffset = offset >> 12;
 	u32 fpde, lpde, pde;
 	int ret;
 
 	mutex_lock(&nv_subdev(mmu)->mutex);
-	ret = nvkm_mm_head(&vm->mm, 0, page_shift, msize, msize, align,
-			   &vma->node);
+	ret = nvkm_mm_head_offset(&vm->mm, 0, page_shift, msize, msize, align,
+				  &vma->node, moffset);
 	if (unlikely(ret != 0)) {
 		mutex_unlock(&nv_subdev(mmu)->mutex);
 		return ret;
@@ -344,6 +345,13 @@ nvkm_vm_get(struct nvkm_vm *vm, u64 size, u32 page_shift, u32 access,
 	vma->offset = (u64)vma->node->offset << 12;
 	vma->access = access;
 	return 0;
+}
+
+int
+nvkm_vm_get(struct nvkm_vm *vm, u64 size, u32 page_shift, u32 access,
+	    struct nvkm_vma *vma)
+{
+	return nvkm_vm_get_offset(vm, size, page_shift, access, vma, 0);
 }
 
 void

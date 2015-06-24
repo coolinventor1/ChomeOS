@@ -34,12 +34,12 @@ nvkm_mm_dump(struct nvkm_mm *mm, const char *header)
 	printk(KERN_ERR "nvkm: %s\n", header);
 	printk(KERN_ERR "nvkm: node list:\n");
 	list_for_each_entry(node, &mm->nodes, nl_entry) {
-		printk(KERN_ERR "nvkm: \t%08x %08x %d\n",
+		printk(KERN_ERR "nvkm: \t%016llx %08x %d\n",
 		       node->offset, node->length, node->type);
 	}
 	printk(KERN_ERR "nvkm: free list:\n");
 	list_for_each_entry(node, &mm->free, fl_entry) {
-		printk(KERN_ERR "nvkm: \t%08x %08x %d\n",
+		printk(KERN_ERR "nvkm: \t%016llx %08x %d\n",
 		       node->offset, node->length, node->type);
 	}
 }
@@ -108,8 +108,9 @@ region_head(struct nvkm_mm *mm, struct nvkm_mm_node *a, u32 size)
 }
 
 int
-nvkm_mm_head(struct nvkm_mm *mm, u8 heap, u8 type, u32 size_max, u32 size_min,
-	     u32 align, struct nvkm_mm_node **pnode)
+nvkm_mm_head_offset(struct nvkm_mm *mm, u8 heap, u8 type,
+		    u32 size_max, u32 size_min,
+		    u32 align, struct nvkm_mm_node **pnode, u64 offset)
 {
 	struct nvkm_mm_node *prev, *this, *next;
 	u32 mask = align - 1;
@@ -118,11 +119,19 @@ nvkm_mm_head(struct nvkm_mm *mm, u8 heap, u8 type, u32 size_max, u32 size_min,
 
 	BUG_ON(type == NVKM_MM_TYPE_NONE || type == NVKM_MM_TYPE_HOLE);
 
+	/**
+	 * If there is an offset supplied, check to see if it is aligned.
+	 * If not, caller screwed up.
+	 */
+	if (offset && (offset & mask))
+		return -EINVAL;
+
 	list_for_each_entry(this, &mm->free, fl_entry) {
 		if (unlikely(heap != NVKM_MM_HEAP_ANY)) {
 			if (this->heap != heap)
 				continue;
 		}
+
 		e = this->offset + this->length;
 		s = this->offset;
 
@@ -134,15 +143,51 @@ nvkm_mm_head(struct nvkm_mm *mm, u8 heap, u8 type, u32 size_max, u32 size_min,
 		if (next && next->type != type)
 			e = rounddown(e, mm->block_size);
 
-		s  = (s + mask) & ~mask;
-		e &= ~mask;
+		/**
+		 * If there is an offset supplied, and it is within the range
+		 * of this node, try to use that as the new s.
+		 */
+		if (offset) {
+			if (s > offset)
+				continue;
+			if (e < (offset+size_min))
+				continue;
+
+			s = offset;
+		} else {
+			/**
+			 * This aligns s to align by potentially bumping it
+			 * forward.
+			 */
+			s  = (s + mask) & ~mask;
+			/**
+			 * This aligns e to align by potentially bumping it
+			 * backward.
+			 */
+			e &= ~mask;
+		}
+
+		/**
+		 * If this s modification (in the first case) or realignment
+		 * (in the second case) shrank the usable region of this node
+		 * enough that we don't fit anymore, fail.
+		 *
+		 * You would think we're done at this point...not sure why
+		 * we're continuing.
+		 */
 		if (s > e || e - s < size_min)
 			continue;
 
+		/* I think this splits off the first half of a node. */
 		splitoff = s - this->offset;
 		if (splitoff && !region_head(mm, this, splitoff))
 			return -ENOMEM;
 
+		/**
+		 * I think this splits off the rest of the node from the part
+		 * that we want.  "this" ends up being the chunk in the middle
+		 * that we are interested in.
+		 */
 		this = region_head(mm, this, min(size_max, e - s));
 		if (!this)
 			return -ENOMEM;
@@ -154,6 +199,14 @@ nvkm_mm_head(struct nvkm_mm *mm, u8 heap, u8 type, u32 size_max, u32 size_min,
 	}
 
 	return -ENOSPC;
+}
+
+int
+nvkm_mm_head(struct nvkm_mm *mm, u8 heap, u8 type, u32 size_max, u32 size_min,
+	     u32 align, struct nvkm_mm_node **pnode)
+{
+	return nvkm_mm_head_offset(mm, heap, type, size_max, size_min, align,
+				   pnode, 0);
 }
 
 static struct nvkm_mm_node *

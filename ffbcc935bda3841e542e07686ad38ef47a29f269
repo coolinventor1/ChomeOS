@@ -39,6 +39,30 @@
       "revId": "ffbcc935bda3841e542e07686ad38ef47a29f269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "befddec1_d99de3eb",
+        "filename": "drivers/net/wireless/bcmdhd/linux_osl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-24T22:14:43Z",
+      "side": 1,
+      "message": "Why do we do this at all? In 3.18 skb_set_tail_pointer() does:\n\nstatic inline void skb_set_tail_pointer(struct sk_buff *skb, const int offset)\n{\n|-------skb-\u003etail \u003d skb-\u003edata + offset;\n}\n\nin base of !NET_SKBUFF_DATA_USES_OFFSET, so why not use it always?",
+      "parentUuid": "de02928c_da7cb5e4",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 872,
+        "endChar": 6
+      },
+      "revId": "ffbcc935bda3841e542e07686ad38ef47a29f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eea6a20_20918a5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T22:06:23Z",
+      "side": 1,
+      "message": "If this is coming from the Android tree, I believe we\u0027re using an ANDROID: tag on the beginning of the line.\n\nI\u0027d wish the commit descriptions were not as terse, but in this case it\u0027s fairly clear what is the problem it is solving and how it is being fixed, so I think I\u0027m OK with this one as is (except for the addition of the ANDROID: tag if applicable.)",
+      "revId": "ffbcc935bda3841e542e07686ad38ef47a29f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de02928c_da7cb5e4",
+        "filename": "drivers/net/wireless/bcmdhd/linux_osl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T22:06:23Z",
+      "side": 1,
+      "message": "It would be nice if this block, which is repeated 4 times in this code alone, would be turned into an inline function that would either call skb_set_tail_pointer or do the -\u003etail \u003d -\u003edata + len depending on the definition of NET_SKBUFF_DATA_USES_OFFSET.\n\nIs that something doable? Or are we just bringing code from an upstream and \"fixing\" it here would mean diverging and creating a lot of pain for whatever is following up?",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 872,
+        "endChar": 6
+      },
+      "revId": "ffbcc935bda3841e542e07686ad38ef47a29f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

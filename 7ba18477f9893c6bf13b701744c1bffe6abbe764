@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "3ee9eefa_f43af6f7",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-24T07:42:43Z",
+      "side": 1,
+      "message": "Not a bad idea. Actually I\u0027m not very used to the structure of modules in nouveau, so I hoped someone will point the correct place in review (and fortunately I wasn\u0027t wrong about it, thanks :)).",
+      "parentUuid": "3ee9eefa_d1e02448",
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ee3ba1e_ac078320",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.c",
         "patchSetId": 2
@@ -42,6 +60,24 @@
         "endLine": 129,
         "endChar": 18
       },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "febd96e6_57388cda",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-24T07:42:43Z",
+      "side": 1,
+      "message": "In nouveau_gart_manager_new() in nouveau_ttm.c, which seems to be the function which actually creates nvkm_mem objects.",
+      "parentUuid": "9ee3ba1e_ac078320",
       "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

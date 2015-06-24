@@ -22,6 +22,30 @@
       "revId": "c08284a350b3d601b8d708a64fdf2d6a77683fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de02928c_c99d15ec",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-06-24T18:19:19Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e (119000000-118963000)/119000000\n0.00031092436974789915\n\nSeems to be under the slop, removing.",
+      "parentUuid": "9e701a1a_c75840d0",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "c08284a350b3d601b8d708a64fdf2d6a77683fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

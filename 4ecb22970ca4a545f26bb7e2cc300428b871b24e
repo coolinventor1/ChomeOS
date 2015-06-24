@@ -16,6 +16,24 @@
       "revId": "4ecb22970ca4a545f26bb7e2cc300428b871b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_9f18b334",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfgp2p.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-06-24T22:37:02Z",
+      "side": 1,
+      "message": "You are right, however we are not using this branch of ifdef.",
+      "parentUuid": "feecb63d_5fe10b93",
+      "revId": "4ecb22970ca4a545f26bb7e2cc300428b871b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

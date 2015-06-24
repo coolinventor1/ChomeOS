@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eea6a20_038d7087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "Please include an ANDROID: tag in the change description.",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_82b85cb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "Please use the BUG\u003d header which is standard for ChromeOS:\n\nBUG\u003db/18580958\n\nThat should work... Or I think what we really want is:\n\nBUG\u003db:18580958\n\nWe also use a standard TEST\u003d header so either something like:\n\nTEST\u003dnone\n\nOr a description of what kind of testing was done with this feature (e.g. this was enabled on a device and the logs were checked etc.)",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_438db8b4",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "As far as I can tell, struct dhd_dump or the dhd_dump_t typedef are not really used in this patch... Could this be removed?",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_e33b2c88",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2254,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "It would have been cleaner to use struct ethhdr from linux/if_ether.h and ntohs() to convert the protocol number (or better yet, use htons() on the ETHER_TYPE_802_1X which can be resolved at compile time and do the comparison in net order.)",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_1c69551d",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "To me it looks this would be cleaner if it used struct udphdr from linux/udp.h and ntohs() to get the ports numbers in host format.",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_23735462",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "I find it a lot more common to see port numbers in decimal rather than hex, for instance I knew DHCP is on ports 67 (server) and 68 (client) but had to convert to see that 0x44 matches it.",
+      "range": {
+        "startLine": 2313,
+        "startChar": 22,
+        "endLine": 2313,
+        "endChar": 28
+      },
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_3ff363eb",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "Again, using a struct (even if you define it just for this purpose) would have been more friendly than using apparently random offsets such as 249/250. Also ntohs() should make the intention clear.",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_43f938f7",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2844,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-06-24T23:48:51Z",
+      "side": 1,
+      "message": "This block is pretty much duplicated from dhd_sendpkt, I wish there was some more code reuse here, for instance a more general \"debug\" routine that could be called from either tx or rx code taking a skb from either one of them and a \"RX\" or \"TX\" mode that could be printed using a \"... [%s]\" format on the DHD_ERROR messages.",
+      "revId": "72c1c40447d7eaa171ce1001cd769e33c5fc0898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

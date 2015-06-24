@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feecb63d_5fe10b93",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfgp2p.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-24T22:31:41Z",
+      "side": 1,
+      "message": "We already tried to use cfgdev on line 1555, shouldn\u0027t we check it there? In what cases we\u0027ll end up with NULLs for cfgdev and cfg-\u003ep2p_wdev?",
+      "revId": "4ecb22970ca4a545f26bb7e2cc300428b871b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

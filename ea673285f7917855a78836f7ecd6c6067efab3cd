@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "5ec1426b_da6605a2",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T15:24:58Z",
+      "side": 1,
+      "message": "In the future sounds like we are using a different codebase, but if this really were generic it would make sense to put it someplace common rather than having yet another copy of it.",
+      "parentUuid": "febd96e6_57940c13",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e0fe678_063cfc51",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 2

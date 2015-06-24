@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7ec9a69b_d34154ef",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0fe678_668df087",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e0fe678_e99d316f",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2015-06-23T18:38:28Z",
       "side": 1,
       "message": "All of this code is totally unused by you since this is a static function and you only call it with GET_MAXL.\n\n...some of the stuff above is also unused, since the whole \"descend\" is used just for the purpose of running this code here.\n\nBasically all you\u0027re doing here is counting entries in the OPP table.\n\n...and you\u0027re counting in a way that is inconsistent with the way mali is counting, which isn\u0027t good.  Mali is not ignoring duplicates.\n\nInstead of all of this, why not just have mali_kbase_rk just pass in the number of states???",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "febd96e6_57940c13",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "I consider generic in future, but you are right, we just need the max state for now, i will modify it",
+      "parentUuid": "7e0fe678_e99d316f",
       "range": {
         "startLine": 122,
         "startChar": 1,
@@ -82,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "9ee3ba1e_8c4f2737",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0fe678_063cfc51",
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e0fe678_c962f5b7",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 2
@@ -93,6 +159,30 @@
       "writtenOn": "2015-06-23T18:38:28Z",
       "side": 1,
       "message": "As per above, don\u0027t pass in \"dev\" here.  Just pass in num_states.\n\nThen this entire CL can just be changing the use of MAX_STATE to use the one passed in, right?",
+      "range": {
+        "startLine": 214,
+        "startChar": 56,
+        "endLine": 214,
+        "endChar": 74
+      },
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ec48e7c_3cedfdff",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "we need dev in the thermal_of_cooling_device_register(), so i will pass dev and max_state here",
+      "parentUuid": "7e0fe678_c962f5b7",
       "range": {
         "startLine": 214,
         "startChar": 56,
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "3ee9eefa_d47c92e4",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "in the thermal_of_cooling_device_register(), we need dev-\u003eof_node;",
+      "parentUuid": "9e149a89_074238f2",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 24
+      },
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e149a89_e7343ce9",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 2
@@ -145,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "febd96e6_37919823",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e149a89_e7343ce9",
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e0fe678_06afdcee",
         "filename": "drivers/thermal/device_cooling.c",
         "patchSetId": 2
@@ -156,6 +288,24 @@
       "writtenOn": "2015-06-23T18:38:28Z",
       "side": 1,
       "message": "If you decide to keep the opp reading here, should probably use \"goto\" error handling.\n\n...you\u0027re missing dev_pm_opp_free_cpufreq_table() here, right?",
+      "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ec9a69b_933bdc89",
+        "filename": "drivers/thermal/device_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-06-24T12:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0fe678_06afdcee",
       "revId": "ea673285f7917855a78836f7ecd6c6067efab3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

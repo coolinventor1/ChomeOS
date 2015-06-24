@@ -170,41 +170,14 @@ static bool mtk_hdmi_video_change_vpll(struct mediatek_hdmi_context
 				       *hdmi_context, u32 clock,
 				       enum HDMI_DISPLAY_COLOR_DEPTH depth)
 {
-	enum mtk_hdmi_hw_ref_clk ref_clk;
-	bool ret;
+	int ret;
 
-	if (clk_prepare_enable(hdmi_context->tvd_clk)) {
-		mtk_hdmi_err("enable tvd clk failed!\n");
-		return false;
-	}
-
-	if (clock <= 27000000) {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 8 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-
-		ref_clk = HDMI_REF_CLK_27MHZ;
-	} else if (clock <= 74000000) {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 4 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-		ref_clk = HDMI_REF_CLK_74MHZ;
-
-	} else {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 4 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-		ref_clk = HDMI_REF_CLK_148MHZ;
-	}
-
-	mtk_hdmi_hw_set_pll(hdmi_context, ref_clk, depth);
-	ret = mtk_hdmi_hw_config_sys(hdmi_context, ref_clk);
+	ret = mtk_hdmi_hw_set_clock(hdmi_context, clock);
+	mtk_hdmi_hw_set_pll(hdmi_context, clock, depth);
+	mtk_hdmi_hw_config_sys(hdmi_context);
 	mtk_hdmi_hw_set_deep_color_mode(hdmi_context, depth);
 
-	return ret;
+	return true;
 }
 
 static bool mtk_hdmi_video_set_display_mode(struct mediatek_hdmi_context
@@ -215,8 +188,7 @@ static bool mtk_hdmi_video_set_display_mode(struct mediatek_hdmi_context
 	mtk_hdmi_hw_reset(hdmi_context, false);
 	mtk_hdmi_hw_enable_notice(hdmi_context, true);
 	mtk_hdmi_hw_write_int_mask(hdmi_context, 0xff);
-	mtk_hdmi_hw_enable_dvi_mode(hdmi_context, false);
-
+	mtk_hdmi_hw_enable_dvi_mode(hdmi_context, hdmi_context->dvi_mode);
 	mtk_hdmi_hw_ncts_auto_write_enable(hdmi_context, true);
 
 	mtk_hdmi_hw_msic_setting(hdmi_context, mode);
@@ -509,6 +481,11 @@ bool mtk_hdmi_hpd_high(struct mediatek_hdmi_context *hdmi_context)
 	return mtk_hdmi_hw_is_hpd_high(hdmi_context);
 }
 
+void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi_context *hdmi_context)
+{
+	mtk_hdmi_hw_clear_htplg_irq(hdmi_context);
+}
+
 bool mtk_hdmi_output_init(void *private_data)
 {
 	struct mediatek_hdmi_context *hdmi_context = private_data;
@@ -535,10 +512,52 @@ bool mtk_hdmi_output_init(void *private_data)
 
 	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
 	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
 
 	hdmi_context->init = true;
 
 	return true;
+}
+
+void mtk_hdmi_audio_enable(struct mediatek_hdmi_context *hctx)
+{
+	mtk_hdmi_aud_enable_packet(hctx, true);
+	hctx->audio_enable = true;
+}
+
+void mtk_hdmi_audio_disabe(struct mediatek_hdmi_context *hctx)
+{
+	mtk_hdmi_aud_enable_packet(hctx, false);
+	hctx->audio_enable = false;
+}
+
+bool mtk_hdmi_audio_set_param(struct mediatek_hdmi_context *hctx,
+			      struct hdmi_audio_param *param)
+{
+	if (!hctx->audio_enable) {
+		mtk_hdmi_err("hdmi audio is in disable state!\n");
+		return false;
+	}
+
+	hctx->aud_codec = param->aud_codec;
+	hctx->aud_hdmi_fs = param->aud_hdmi_fs;
+	hctx->aud_sampe_size = param->aud_sampe_size;
+	hctx->aud_input_type = param->aud_input_type;
+	hctx->aud_i2s_fmt = param->aud_i2s_fmt;
+	hctx->aud_mclk = param->aud_mclk;
+	hctx->iec_frame_fs = param->iec_frame_fs;
+	hctx->aud_input_chan_type = param->aud_input_chan_type;
+	memcpy(hctx->hdmi_l_channel_state, param->hdmi_l_channel_state,
+	       sizeof(hctx->hdmi_l_channel_state));
+	memcpy(hctx->hdmi_r_channel_state, param->hdmi_r_channel_state,
+	       sizeof(hctx->hdmi_r_channel_state));
+
+	return mtk_hdmi_aud_output_config(hctx, &hctx->display_node->mode);
+}
+
+bool mtk_hdmi_detect_dvi_monitor(struct mediatek_hdmi_context *hctx)
+{
+	return hctx->dvi_mode;
 }
 
 bool mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,

@@ -67,8 +67,27 @@ static void hdmi_encoder_mode_set(struct drm_encoder *encoder,
 		return;
 	}
 
+	mtk_hdmi_info("current display mode information: name:%s, hdisplay:%d\n",
+		      adjusted_mode->name,
+		      adjusted_mode->hdisplay);
+	mtk_hdmi_info("hsync_start:%d,hsync_end:%d, htotal:%d, hskew:%d, vdisplay:%d\n",
+		      adjusted_mode->hsync_start,
+		      adjusted_mode->hsync_end,
+		      adjusted_mode->htotal,
+		      adjusted_mode->hskew,
+		      adjusted_mode->vdisplay);
+	mtk_hdmi_info("vsync_start:%d, vsync_end:%d, vtotal:%d, vscan:%d, flag:%d\n",
+		      adjusted_mode->vsync_start,
+		      adjusted_mode->vsync_end,
+		      adjusted_mode->vtotal,
+		      adjusted_mode->vscan,
+		      adjusted_mode->flags);
+
 	mtk_hdmi_display_set_vid_format(hdmi_context->display_node,
 					adjusted_mode);
+
+	memcpy(&hdmi_context->display_node->mode, adjusted_mode,
+	       sizeof(struct drm_display_mode));
 }
 
 static void hdmi_encoder_prepare(struct drm_encoder *encoder)
@@ -87,10 +106,8 @@ static enum drm_connector_status hdmi_conn_detect(struct drm_connector *conn,
 						  bool force)
 {
 	struct mediatek_hdmi_context *hdmi_context = hdmi_ctx_from_conn(conn);
-	int val;
 
-	val = gpio_get_value(hdmi_context->htplg_gpio);
-	if (val == 1)
+	if (hdmi_context->hpd)
 		return connector_status_connected;
 	else
 		return connector_status_disconnected;
@@ -118,6 +135,8 @@ static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
 	edid = drm_get_edid(conn, hdmi_context->ddc_adpt);
 	if (!edid)
 		return -ENODEV;
+
+	hdmi_context->dvi_mode = !drm_detect_hdmi_monitor(edid);
 
 	drm_mode_connector_update_edid_property(conn, edid);
 
@@ -249,6 +268,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	struct device_node *prenode;
 	struct mediatek_hdmi_context *hdmi_context = NULL;
 	struct meidatek_hdmi_display_node *display_node = NULL;
+	struct mediatek_hdmi_audio_data *audio_data = NULL;
 
 	hdmi_context = platform_get_drvdata(to_platform_device(dev));
 	if (!hdmi_context) {
@@ -281,6 +301,40 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	if (!mtk_hdmi_display_init(hdmi_context->display_node))
 		mtk_hdmi_err("init display failed!\n");
 
+	hdmi_context->audio_pdev_info =
+		kzalloc(sizeof(*hdmi_context->audio_pdev_info), GFP_KERNEL);
+	if (!hdmi_context->audio_pdev_info) {
+		ret = -ENOMEM;
+		mtk_hdmi_err("no memory!\n");
+		goto errcode;
+	}
+
+	memset(hdmi_context->audio_pdev_info,
+	       0, sizeof(*hdmi_context->audio_pdev_info));
+	hdmi_context->audio_pdev_info->parent = dev;
+	hdmi_context->audio_pdev_info->id = PLATFORM_DEVID_NONE;
+	hdmi_context->audio_pdev_info->name = "mediatek,mt8173-hdmi-audio";
+	hdmi_context->audio_pdev_info->dma_mask = DMA_BIT_MASK(32);
+
+	audio_data = kzalloc(sizeof(*audio_data), GFP_KERNEL);
+	if (!audio_data) {
+		ret = -ENOMEM;
+		mtk_hdmi_err("no memory!\n");
+		goto errcode;
+	}
+	memset(audio_data, 0, sizeof(*audio_data));
+	audio_data->irq = hdmi_context->irq;
+	audio_data->mediatek_hdmi = hdmi_context;
+	audio_data->enable = mtk_hdmi_audio_enable;
+	audio_data->disable = mtk_hdmi_audio_disabe;
+	audio_data->set_audio_param = mtk_hdmi_audio_set_param;
+	audio_data->hpd_detect = mtk_hdmi_hpd_high;
+	audio_data->detect_dvi_monitor = mtk_hdmi_detect_dvi_monitor;
+
+	hdmi_context->audio_pdev_info->data = audio_data;
+	hdmi_context->audio_pdev_info->size_data = sizeof(*audio_data);
+	hdmi_context->audio_pdev =
+		platform_device_register_full(hdmi_context->audio_pdev_info);
 	hdmi_context->drm_dev = data;
 	mtk_hdmi_info(" hdmi_context = %p, data = %p , display_node = %p\n",
 		      hdmi_context, data, display_node);
@@ -289,6 +343,10 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 	return ret;
 
 errcode:
+	if (!audio_data)
+		kfree(audio_data);
+	if (!hdmi_context->audio_pdev_info)
+		kfree(hdmi_context->audio_pdev_info);
 	return ret;
 }
 
@@ -299,6 +357,13 @@ static void mtk_hdmi_unbind(struct device *dev,
 
 	hdmi_context = platform_get_drvdata(to_platform_device(dev));
 	mtk_hdmi_destroy_conn_enc(hdmi_context);
+
+	platform_device_unregister(hdmi_context->audio_pdev);
+	if (!hdmi_context->audio_pdev_info->data)
+		kfree(hdmi_context->audio_pdev_info->data);
+
+	if (!hdmi_context->audio_pdev_info)
+		kfree(hdmi_context->audio_pdev_info);
 
 	hdmi_context->drm_dev = NULL;
 }
@@ -330,6 +395,25 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 {
 	struct device_node *np = pdev->dev.of_node;
 	struct device_node *i2c_np = NULL;
+	struct pinctrl *htplg_pinctrl;
+	struct pinctrl_state *htplg_state;
+
+	htplg_pinctrl = devm_pinctrl_get(&pdev->dev);
+	if(IS_ERR(htplg_pinctrl)) {
+		mtk_hdmi_err("find htplg pinctrl err!\n");
+		goto errcode;
+	}
+
+	htplg_state = pinctrl_lookup_state(htplg_pinctrl, "default");
+	if(IS_ERR(htplg_state)) {
+		mtk_hdmi_err("find htplg pinctrl state err!\n");
+		goto errcode;
+	}
+
+	if(pinctrl_select_state(htplg_pinctrl, htplg_state)) {
+		mtk_hdmi_err("find htplg pinctrl select state err!\n");
+		goto errcode;
+	}
 
 	hdmi_context->flt_n_5v_gpio = of_get_gpio(np, 0);
 	if (hdmi_context->flt_n_5v_gpio < 0) {
@@ -347,203 +431,8 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 		goto errcode;
 	}
 
-	hdmi_context->htplg_gpio = of_get_gpio(np, 2);
-	if (hdmi_context->htplg_gpio < 0) {
-		mtk_hdmi_err
-		    ("get htplg_gpio failed! hdmi_context->htplg_gpio = %d\n",
-		     hdmi_context->htplg_gpio);
-		goto errcode;
-	}
-
-	hdmi_context->tvd_clk = of_clk_get_by_name(np, "tvdpll-clk");
-	if (IS_ERR(hdmi_context->tvd_clk)) {
-		mtk_hdmi_err(" get tvd_clk failed : %p ,\n",
-			     hdmi_context->tvd_clk);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->tvd_clk)) {
-		mtk_hdmi_err(" get tvd_clk failed : %p ,\n",
-			     hdmi_context->tvd_clk);
-		goto errcode;
-	}
-
-	hdmi_context->dpi_clk_mux = of_clk_get_by_name(np, "dpi-clk-mux");
-	if (IS_ERR(hdmi_context->dpi_clk_mux)) {
-		mtk_hdmi_err(" get dpi_clk_mux failed : %p ,\n",
-			     hdmi_context->dpi_clk_mux);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->dpi_clk_mux)) {
-		mtk_hdmi_err(" get dpi_clk_mux failed : %p ,\n",
-			     hdmi_context->dpi_clk_mux);
-		goto errcode;
-	}
-
-	hdmi_context->dpi_clk_div2 = of_clk_get_by_name(np, "dpi-clk-div2");
-	if (IS_ERR(hdmi_context->dpi_clk_div2)) {
-		mtk_hdmi_err(" get dpi_clk_div1 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div2);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->dpi_clk_div2)) {
-		mtk_hdmi_err(" get dpi_clk_div2 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div2);
-		goto errcode;
-	}
-
-	hdmi_context->dpi_clk_div4 = of_clk_get_by_name(np, "dpi-clk-div4");
-	if (IS_ERR(hdmi_context->dpi_clk_div4)) {
-		mtk_hdmi_err(" get dpi_clk_div4 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div4);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->dpi_clk_div4)) {
-		mtk_hdmi_err(" get dpi_clk_div4 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div4);
-		goto errcode;
-	}
-
-	hdmi_context->dpi_clk_div8 = of_clk_get_by_name(np, "dpi-clk-div8");
-	if (IS_ERR(hdmi_context->dpi_clk_div8)) {
-		mtk_hdmi_err(" get dpi_clk_div4 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div8);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->dpi_clk_div8)) {
-		mtk_hdmi_err(" get dpi_clk_div8 failed : %p ,\n",
-			     hdmi_context->dpi_clk_div8);
-		goto errcode;
-	}
-
-	hdmi_context->hdmitx_clk_mux = of_clk_get_by_name(np, "hdmitx-clk-mux");
-	if (IS_ERR(hdmi_context->hdmitx_clk_mux)) {
-		mtk_hdmi_err(" get hdmitx_clk_mux failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_mux);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmitx_clk_mux)) {
-		mtk_hdmi_err(" get hdmitx_clk_mux failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_mux);
-		goto errcode;
-	}
-
-	hdmi_context->hdmitx_clk_div1 =
-	    of_clk_get_by_name(np, "hdmitx-clk-div1");
-	if (IS_ERR(hdmi_context->hdmitx_clk_div1)) {
-		mtk_hdmi_err(" get hdmitx_clk_div1 failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_div1);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmitx_clk_div1)) {
-		mtk_hdmi_err(" get hdmitx_clk_div1 failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_div1);
-		goto errcode;
-	}
-
-	hdmi_context->hdmitx_clk_div2 =
-	    of_clk_get_by_name(np, "hdmitx-clk-div2");
-	if (IS_ERR(hdmi_context->hdmitx_clk_div2)) {
-		mtk_hdmi_err(" get hdmitx_clk_div2 failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_div2);
-		goto errcode;
-	}
-
-	if (clk_prepare_enable(hdmi_context->hdmitx_clk_div2)) {
-			mtk_hdmi_err(" get hdmitx_clk_div2 failed : %p ,\n",
-				     hdmi_context->hdmitx_clk_div2);
-			goto errcode;
-	}
-
-	hdmi_context->hdmitx_clk_div3 =
-	    of_clk_get_by_name(np, "hdmitx-clk-div3");
-	if (IS_ERR(hdmi_context->hdmitx_clk_div3)) {
-		mtk_hdmi_err(" get hdmitx_clk_div3 failed : %p ,\n",
-			     hdmi_context->hdmitx_clk_div3);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmitx_clk_div3)) {
-			mtk_hdmi_err(" get hdmitx_clk_div3 failed : %p ,\n",
-				     hdmi_context->hdmitx_clk_div3);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_id_clk_gate =
-	    of_clk_get_by_name(np, "hdmi-id-clk-gate");
-	if (IS_ERR(hdmi_context->hdmi_id_clk_gate)) {
-		mtk_hdmi_err(" get hdmi_id_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_id_clk_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_id_clk_gate)) {
-			mtk_hdmi_err(" get hdmi_id_clk_gate failed : %p ,\n",
-				     hdmi_context->hdmi_id_clk_gate);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_pll_clk_gate =
-	    of_clk_get_by_name(np, "hdmi-pll-clk-gate");
-	if (IS_ERR(hdmi_context->hdmi_pll_clk_gate)) {
-		mtk_hdmi_err(" get hdmi_pll_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_pll_clk_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_pll_clk_gate)) {
-			mtk_hdmi_err(" get hdmi_pll_clk_gate failed : %p ,\n",
-				     hdmi_context->hdmi_pll_clk_gate);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_dpi_clk_gate =
-	    of_clk_get_by_name(np, "dpi-clk-gate");
-	if (IS_ERR(hdmi_context->hdmi_dpi_clk_gate)) {
-		mtk_hdmi_err(" get hdmi_dpi_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_dpi_clk_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_dpi_clk_gate)) {
-			mtk_hdmi_err(" get hdmi_dpi_clk_gate failed : %p ,\n",
-				     hdmi_context->hdmi_dpi_clk_gate);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_dpi_eng_clk_gate =
-	    of_clk_get_by_name(np, "dpi-eng-clk-gate");
-	if (IS_ERR(hdmi_context->hdmi_dpi_eng_clk_gate)) {
-		mtk_hdmi_err(" get hdmi_dpi_eng_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_dpi_eng_clk_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_dpi_eng_clk_gate)) {
-			mtk_hdmi_err(" get hdmi_dpi_eng_clk_gate failed : %p ,\n",
-				     hdmi_context->hdmi_dpi_eng_clk_gate);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_aud_bclk_gate =
-	    of_clk_get_by_name(np, "aud-bclk-gate");
-	if (IS_ERR(hdmi_context->hdmi_aud_bclk_gate)) {
-		mtk_hdmi_err(" get hdmi_dpi_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_aud_bclk_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_aud_bclk_gate)) {
-			mtk_hdmi_err(" get hdmi_aud_bclk_gate failed : %p ,\n",
-				     hdmi_context->hdmi_aud_bclk_gate);
-			goto errcode;
-	}
-
-	hdmi_context->hdmi_aud_spdif_gate =
-	    of_clk_get_by_name(np, "aud-spdif-gate");
-	if (IS_ERR(hdmi_context->hdmi_aud_spdif_gate)) {
-		mtk_hdmi_err(" get hdmi_dpi_clk_gate failed : %p ,\n",
-			     hdmi_context->hdmi_aud_spdif_gate);
-		goto errcode;
-	}
-	if (clk_prepare_enable(hdmi_context->hdmi_aud_spdif_gate)) {
-			mtk_hdmi_err(" get hdmi_aud_spdif_gate failed : %p ,\n",
-				     hdmi_context->hdmi_aud_spdif_gate);
-			goto errcode;
-	}
+	mediatek_hdmi_get_all_clk_from_dt(hdmi_context, np, errcode);
+	mediatek_hdmi_enable_all_clk(hdmi_context, errcode);
 
 	hdmi_context->sys_regs = mtk_hdmi_resource_ioremap(pdev, 0);
 	if (IS_ERR(hdmi_context->sys_regs)) {
@@ -552,14 +441,27 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 	}
 
 	hdmi_context->pll_regs = mtk_hdmi_resource_ioremap(pdev, 1);
-	if (IS_ERR(hdmi_context->sys_regs)) {
+	if (IS_ERR(hdmi_context->pll_regs)) {
 		mtk_hdmi_err(" mem resource ioremap failed!\n");
 		goto errcode;
 	}
 
 	hdmi_context->grl_regs = mtk_hdmi_resource_ioremap(pdev, 2);
-	if (IS_ERR(hdmi_context->sys_regs)) {
+	if (IS_ERR(hdmi_context->grl_regs)) {
 		mtk_hdmi_err(" mem resource ioremap failed!\n");
+		goto errcode;
+	}
+
+	hdmi_context->cec_regs = mtk_hdmi_resource_ioremap(pdev, 3);
+	if (IS_ERR(hdmi_context->cec_regs)) {
+		mtk_hdmi_err(" mem resource ioremap failed!\n");
+		goto errcode;
+	}
+
+	hdmi_context->irq = irq_of_parse_and_map(np, 0);
+	if (hdmi_context->irq < 0) {
+		mtk_hdmi_err(" get irq failed, irq = %d !\n",
+			     hdmi_context->irq);
 		goto errcode;
 	}
 
@@ -575,39 +477,13 @@ static int mtk_hdmi_dt_parse_pdata(struct mediatek_hdmi_context *hdmi_context,
 		goto errcode;
 	}
 
+	mtk_hdmi_info("irq:%d\n", hdmi_context->irq);
 	mtk_hdmi_info("hdmi_context->ddc_adpt :0x%p\n", hdmi_context->ddc_adpt);
 	mtk_hdmi_info("hdmi_context->en_5v_gpio :%d\n",
 		      hdmi_context->en_5v_gpio);
 	mtk_hdmi_info("hdmi_context->flt_n_5v_gpio :%d\n",
 		      hdmi_context->flt_n_5v_gpio);
-	mtk_hdmi_info("hdmi_context->htplg_gpio :%d\n",
-		      hdmi_context->htplg_gpio);
-	mtk_hdmi_info("hdmi_context->tvd_clk :0x%p\n", hdmi_context->tvd_clk);
-	mtk_hdmi_info("hdmi_context->dpi_clk_mux :0x%p\n",
-		      hdmi_context->dpi_clk_mux);
-	mtk_hdmi_info("hdmi_context->dpi_clk_div2 :0x%p\n",
-		      hdmi_context->dpi_clk_div2);
-	mtk_hdmi_info("hdmi_context->dpi_clk_div4 :0x%p\n",
-		      hdmi_context->dpi_clk_div4);
-	mtk_hdmi_info("hdmi_context->dpi_clk_div8 :0x%p\n",
-		      hdmi_context->dpi_clk_div8);
-	mtk_hdmi_info("hdmi_context->hdmitx_clk_mux :0x%p\n",
-		      hdmi_context->hdmitx_clk_mux);
-	mtk_hdmi_info("hdmi_context->hdmitx_clk_div1 :0x%p\n",
-		      hdmi_context->hdmitx_clk_div1);
-	mtk_hdmi_info("hdmi_context->hdmitx_clk_div2 :0x%p\n",
-		      hdmi_context->hdmitx_clk_div2);
-	mtk_hdmi_info("hdmi_context->hdmitx_clk_div3 :0x%p\n",
-		      hdmi_context->hdmitx_clk_div3);
-	mtk_hdmi_info("hdmi_context->hdmi_id_clk_gate :0x%p\n",
-		      hdmi_context->hdmi_id_clk_gate);
-	mtk_hdmi_info("hdmi_context->hdmi_pll_clk_gate :0x%p\n",
-		      hdmi_context->hdmi_pll_clk_gate);
-	mtk_hdmi_info("hdmi_context->hdmi_dpi_clk_gate :0x%p\n",
-		      hdmi_context->hdmi_dpi_clk_gate);
-	mtk_hdmi_info("hdmi_context->hdmi_dpi_eng_clk_gate :0x%p\n",
-		      hdmi_context->hdmi_dpi_eng_clk_gate);
-	mtk_hdmi_info("hdmi_context :0x%p\n", hdmi_context);
+	mtk_hdmi_info("set htplg pinctrl success!");
 
 	return 0;
 
@@ -615,30 +491,27 @@ errcode:
 	return -ENXIO;
 }
 
-static int mtk_hdmi_thread(void *data)
-{
-	struct mediatek_hdmi_context *hdmi_context = data;
-	int val;
-
-	while (!kthread_should_stop()) {
-		msleep_interruptible(200);
-		val = gpio_get_value(hdmi_context->htplg_gpio);
-		if (hdmi_context->hpd != val) {
-			mtk_hdmi_info
-			    ("hotplug event! hctx hpd=%d,val=%d\n",
-			     hdmi_context->hpd, val);
-			hdmi_context->hpd = val;
-			if (hdmi_context->drm_dev)
-				drm_helper_hpd_irq_event(hdmi_context->drm_dev);
-		}
-	}
-
-	return 0;
-}
-
 static irqreturn_t hdmi_flt_n_5v_irq_thread(int irq, void *arg)
 {
 	mtk_hdmi_err("detected 5v pin error status\n");
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t hdmi_htplg_isr_thread(int irq, void *arg)
+{
+	struct mediatek_hdmi_context *hdmi_context = arg;
+	bool hpd;
+
+	mtk_hdmi_htplg_irq_clr(hdmi_context);
+	hpd = mtk_hdmi_hpd_high(hdmi_context);
+
+	if (hdmi_context->hpd != hpd) {
+		mtk_hdmi_info("hotplug event!, hdmi_context->hpd = %d, hpd = %d\n",
+		      hdmi_context->hpd, hpd);
+		hdmi_context->hpd = hpd;
+		if (hdmi_context->drm_dev)
+			drm_helper_hpd_irq_event(hdmi_context->drm_dev);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -671,12 +544,6 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		goto errcode;
 	}
 
-	ret = gpio_direction_input(hctx->htplg_gpio);
-	if (ret) {
-		mtk_hdmi_err("config htplg_gpio failed! ret = %d\n", ret);
-		goto errcode;
-	}
-
 	hctx->flt_n_5v_irq = gpio_to_irq(hctx->flt_n_5v_gpio);
 	if (hctx->flt_n_5v_irq < 0) {
 		mtk_hdmi_err("hdmi_context->flt_n_5v_irq = %d\n",
@@ -694,10 +561,13 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		goto errcode;
 	}
 
-	hctx->kthread = kthread_run(mtk_hdmi_thread, hctx, "mtk hdmi thread");
-	if (IS_ERR(hctx->kthread)) {
-		mtk_hdmi_err("create kthread failed !\n");
-		ret = PTR_ERR(hctx->kthread);
+	ret = devm_request_threaded_irq(&pdev->dev, hctx->irq,
+					NULL, hdmi_htplg_isr_thread,
+					IRQF_SHARED | IRQF_TRIGGER_LOW |
+					IRQF_ONESHOT,
+					"hdmi hpd", hctx);
+	if (ret) {
+		mtk_hdmi_err("failed to register hdmi hpd interrupt\n");
 		goto errcode;
 	}
 

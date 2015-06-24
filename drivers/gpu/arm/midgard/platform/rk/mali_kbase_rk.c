@@ -178,7 +178,7 @@ static int kbase_rk_update_level(struct kbase_device *kbdev)
 	if (level == current_level)
 		return 0;
 
-	dev_dbg(kbdev->dev, "Using operating point %d: (%lu Hz, %lu mV) for %lu Hz\n",
+	dev_info(kbdev->dev, "Using operating point %d: (%lu Hz, %lu mV) for %lu Hz\n",
 		level, kbase_rk->fv_table[level].freq,
 		kbase_rk->fv_table[level].volt, freq);
 
@@ -275,7 +275,7 @@ static int gpufreq_thermal_notifier(struct notifier_block *nb,
 	mutex_lock(&kbase_rk->set_level_lock);
 	if ((level != kbase_rk->thermal_throttling_level) &&
 	    (level > kbase_rk->requested_level))
-		dev_dbg(kbdev->dev, "Throttling GPU from opp %d to opp %d\n",
+		dev_info(kbdev->dev, "Throttling GPU from opp %d to opp %d\n",
 			kbase_rk->requested_level, level);
 
 	kbase_rk->thermal_throttling_level = level;

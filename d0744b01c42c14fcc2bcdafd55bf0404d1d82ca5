@@ -46,6 +46,30 @@
       "revId": "d0744b01c42c14fcc2bcdafd55bf0404d1d82ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0f82b1_0dd1f541",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-24T17:47:51Z",
+      "side": 1,
+      "message": "Actually, that seems to underestimate the bandwidth significantly...",
+      "parentUuid": "de02928c_a681e64e",
+      "range": {
+        "startLine": 542,
+        "startChar": 25,
+        "endLine": 542,
+        "endChar": 47
+      },
+      "revId": "d0744b01c42c14fcc2bcdafd55bf0404d1d82ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

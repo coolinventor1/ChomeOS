@@ -743,10 +743,66 @@ static int tmp401_probe(struct i2c_client *client,
 	return 0;
 }
 
+#ifdef CONFIG_PM
+static int tmp401_suspend(struct device *dev)
+{
+	struct tmp401_data *data = dev_get_drvdata(dev);
+	struct i2c_client *client = data->client;
+	int config, config_orig;
+
+	/* Enable shutdown if necessary */
+	config = i2c_smbus_read_byte_data(client, TMP401_CONFIG_READ);
+	if (config < 0) {
+		dev_warn(&client->dev, "Read register failed!\n");
+		return -ENODEV;
+	}
+
+	config_orig = config;
+	config |= TMP401_CONFIG_SHUTDOWN;
+
+	if (config != config_orig)
+		i2c_smbus_write_byte_data(client, TMP401_CONFIG_WRITE, config);
+
+	return 0;
+}
+
+static int tmp401_resume(struct device *dev)
+{
+	struct tmp401_data *data = dev_get_drvdata(dev);
+	struct i2c_client *client = data->client;
+	int config, config_orig;
+
+	/* Disable shutdown if necessary */
+	config = i2c_smbus_read_byte_data(client, TMP401_CONFIG_READ);
+	if (config < 0) {
+		dev_warn(&client->dev, "Initialization failed!\n");
+		return -ENODEV;
+	}
+
+	config_orig = config;
+	config &= ~TMP401_CONFIG_SHUTDOWN;
+
+	if (config != config_orig)
+		i2c_smbus_write_byte_data(client, TMP401_CONFIG_WRITE, config);
+
+	return 0;
+}
+
+static const struct dev_pm_ops tmp401_dev_pm_ops = {
+	.suspend	= tmp401_suspend,
+	.resume		= tmp401_resume,
+};
+
+#define TMP401_DEV_PM_OPS (&tmp401_dev_pm_ops)
+#else
+#define	TMP401_DEV_PM_OPS NULL
+#endif /* CONFIG_PM */
+
 static struct i2c_driver tmp401_driver = {
 	.class		= I2C_CLASS_HWMON,
 	.driver = {
 		.name	= "tmp401",
+		.pm	= TMP401_DEV_PM_OPS,
 	},
 	.probe		= tmp401_probe,
 	.id_table	= tmp401_id,

@@ -8,7 +8,6 @@
 #include <dt-bindings/thermal/tegra124-soctherm.h>
 #include <dt-bindings/thermal/tegra210-dfll-trips.h>
 #include <dt-bindings/reset/tegra210-car.h>
-#include "tegra210-edp.dtsi"
 
 #include "skeleton.dtsi"
 #include "tegra210-throttle.dtsi"
@@ -947,7 +946,7 @@
 	thermal-zones {
 		status = "okay";
 
-		cpu_therm: cpu {
+		cpu {
 			polling-delay-passive = <1000>;
 			polling-delay = <0>;
 

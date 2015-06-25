@@ -22,6 +22,30 @@
       "revId": "896d68070282e01257c29b4650a5b1c53f0afffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_7bc85fb4",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3204,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-25T16:23:54Z",
+      "side": 0,
+      "message": "Oh, yes. From Mark Brown\u0027s previous comment when I sent the old machine driver (with regulator in it), he said it\u0027s wrong to set voltage in the driver. I studied and found set_voltage is used when a driver needs to dynamically change the voltage (it is called a dynamic driver in Documentation/power/regulator/consumer.txt). For a codec, it uses the same voltage, and the voltage should be set in the board level. In our case that should be the regulator setting in mt8173-oak.dtsi. I will send another patch for the dts.",
+      "parentUuid": "7ef8c6fa_1bf67b08",
+      "range": {
+        "startLine": 3204,
+        "startChar": 7,
+        "endLine": 3204,
+        "endChar": 57
+      },
+      "revId": "896d68070282e01257c29b4650a5b1c53f0afffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

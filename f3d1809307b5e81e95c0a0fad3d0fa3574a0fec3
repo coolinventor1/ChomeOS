@@ -96,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "de8ff2ab_e136a0a2",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_676c412e",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_8bca393b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "I don\u0027t know either.  I added them because of Dmitry\u0027s comment on patch set 1: \"I guess you should always use gpio_get_value_cansleep() and user workqueue instead of timer.\"  It\u0027s possible that a different change made it unnecessary.",
+      "parentUuid": "fe0596c3_1a0f9936",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eea6a20_15311e7b",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "1eea6a20_c7ca6d11",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_15311e7b",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0596c3_fa82a508",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -130,6 +202,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "Having a break after a return statement is useless.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 8
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0596c3_7aae951d",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0596c3_fa82a508",
       "range": {
         "startLine": 128,
         "startChar": 0,
@@ -188,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "9efd7aeb_cb61e18c",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beeebe34_8caecf1a",
+      "range": {
+        "startLine": 242,
+        "startChar": 16,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eea6a20_b5caf20f",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -199,6 +319,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "Use devm_regulator_get()",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_cb98c1fe",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_b5caf20f",
       "range": {
         "startLine": 250,
         "startChar": 25,
@@ -257,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "feecb63d_6e56dfa3",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efd7aeb_b0e04047",
+      "range": {
+        "startLine": 291,
+        "startChar": 24,
+        "endLine": 291,
+        "endChar": 35
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0596c3_7aedf5fe",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -268,6 +436,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "Use devm_request_irq()",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_6eab7f0c",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0596c3_7aedf5fe",
       "range": {
         "startLine": 324,
         "startChar": 8,
@@ -303,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "de8ff2ab_61129011",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efd7aeb_90f38417",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 15
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beeebe34_ecb83337",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -314,6 +530,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "Using the devm_* APIs should eliminate a lot of this.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 2
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be731e93_15be7420",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beeebe34_ecb83337",
       "range": {
         "startLine": 373,
         "startChar": 0,
@@ -373,6 +613,54 @@
     },
     {
       "key": {
+        "uuid": "be731e93_35bb7031",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feecb63d_d377d4ff",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe6116bc_5a1bb1a2",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_67556148",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eea6a20_9559aed4",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -384,6 +672,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "Newline needed between declarations and code (same goes for resume).",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 47
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beeebe34_f79120a7",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_9559aed4",
       "range": {
         "startLine": 409,
         "startChar": 0,
@@ -431,6 +743,54 @@
       "side": 1,
       "message": "or:\n\nstatic SIMPLE_DEV_PM_OPS(bluedroid_pm_ops, bluedroi_pm_suspend, bluedroid_pm_resume);",
       "parentUuid": "1eea6a20_9587ee94",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_0e93d3e0",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eea6a20_9587ee94",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be731e93_55c8ecb3",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T22:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efd7aeb_eb977dc8",
       "range": {
         "startLine": 428,
         "startChar": 0,

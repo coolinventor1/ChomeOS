@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beeebe34_ec4f9335",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T17:28:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure what to do if I can\u0027t sleep.  I added the message so we could see when it doesn\u0027t sleep.  I think it would be good to know if the 5 second timeout makes sense.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beeebe34_cc8297db",
+        "filename": "include/uapi/linux/tty.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-25T17:28:26Z",
+      "side": 1,
+      "message": "I\u0027ll change this to a tab in the next upload.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

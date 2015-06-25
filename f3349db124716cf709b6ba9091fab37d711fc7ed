@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0942dc_9ae0cd47",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "I think it is better to name the individual gpios rather than an array.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0942dc_5a42b5bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "This is common to all oak, and should be in mt8173-oak.dtsi",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0942dc_badb1198",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "I think you can remove this too, now",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e5366ca_43224635",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "I think it would be better to name the individual gpio properties rather than an array.",
+      "range": {
+        "startLine": 578,
+        "startChar": 3,
+        "endLine": 578,
+        "endChar": 8
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee3ae4b_07ba9a5e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "These two also belong in the board mt8183-oak.dtsi",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 46
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ee0623c_e5d4d0b7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:52:32Z",
+      "side": 1,
+      "message": "lower case c",
+      "range": {
+        "startLine": 580,
+        "startChar": 28,
+        "endLine": 580,
+        "endChar": 29
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

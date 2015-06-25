@@ -41,6 +41,8 @@ struct host1x_client;
 struct host1x_client_ops {
 	int (*init)(struct host1x_client *client);
 	int (*exit)(struct host1x_client *client);
+	int (*set_clk_rate)(struct host1x_client *client, unsigned int data,
+				unsigned int type);
 };
 
 struct host1x_client {

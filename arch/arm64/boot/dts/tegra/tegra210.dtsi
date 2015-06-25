@@ -53,17 +53,8 @@
 			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&tegra_car TEGRA210_CLK_VI>,
 				 <&tegra_car TEGRA210_CLK_CSI>,
-				 <&tegra_car TEGRA210_CLK_CSUS>,
-				 <&tegra_car TEGRA210_CLK_CAMERA_SCLK>,
-				 <&tegra_car TEGRA210_CLK_CILAB>,
-				 <&tegra_car TEGRA210_CLK_CILCD>,
-				 <&tegra_car TEGRA210_CLK_CILE>,
-				 <&tegra_car TEGRA210_CLK_VI_SENSOR>,
-				 <&tegra_car TEGRA210_CLK_VI_SENSOR2>,
-				 <&tegra_car TEGRA210_CLK_VIM2_CLK>;
-			clock-names = "vi", "csi", "csus", "sclk", "cilab",
-				      "cilcd", "cile", "vi_sensor",
-				      "vi_sensor2", "vim2_clk";
+				 <&tegra_car TEGRA210_CLK_VIA_EMC>;
+			clock-names = "vi", "csi", "emc";
 			resets = <&tegra_car 20>;
 			reset-names = "vi";
 			iommus = <&mc TEGRA_SWGROUP_VI>;
@@ -153,8 +144,9 @@
 			compatible = "nvidia,tegra210-isp";
 			reg = <0x0 0x54600000 0x0 0x00040000>;
 			interrupts = <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>;
-			clocks = <&tegra_car TEGRA210_CLK_ISP>;
-			clock-names = "isp";
+			clocks = <&tegra_car TEGRA210_CLK_ISP>,
+				 <&tegra_car TEGRA210_CLK_ISPA_EMC>;
+			clock-names = "isp", "emc";
 			resets = <&tegra_car TEGRA210_CLK_ISP>;
 			reset-names = "isp";
 			iommus = <&mc TEGRA_SWGROUP_ISP2>;

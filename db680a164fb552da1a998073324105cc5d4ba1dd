@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5366ca_c3db9697",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T14:36:51Z",
+      "side": 1,
+      "message": "Seems like we will be burning a lot of power keeping these regulators always on.\n\nShouldn\u0027t these be enabled only when needed?\n\nIn any case, that would change existing behavior, so, if necessary, fix in a separate patch.",
+      "range": {
+        "startLine": 3212,
+        "startChar": 7,
+        "endLine": 3212,
+        "endChar": 28
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e5366ca_e3e01248",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T14:36:51Z",
+      "side": 1,
+      "message": "This will return 0.  It should return -ENODEV.",
+      "range": {
+        "startLine": 3232,
+        "startChar": 2,
+        "endLine": 3232,
+        "endChar": 18
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e5366ca_2342aabd",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3365,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T14:36:51Z",
+      "side": 1,
+      "message": "Isn\u0027t this fatal?",
+      "range": {
+        "startLine": 3365,
+        "startChar": 3,
+        "endLine": 3365,
+        "endChar": 58
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e5366ca_03452ec4",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T14:36:51Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 3368,
+        "startChar": 7,
+        "endLine": 3368,
+        "endChar": 8
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_3bf9b7f8",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T14:36:51Z",
+      "side": 1,
+      "message": "free_irq too (yes it is wrong in the original driver, so fix in a separate patch).",
+      "range": {
+        "startLine": 3371,
+        "startChar": 7,
+        "endLine": 3371,
+        "endChar": 18
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

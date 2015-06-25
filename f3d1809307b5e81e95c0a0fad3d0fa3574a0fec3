@@ -25,6 +25,352 @@
     },
     {
       "key": {
+        "uuid": "beeebe34_f7dda051",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "I think this is appropriate.",
+      "parentUuid": "beeebe34_ec4f9335",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0596c3_1a0f9936",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure there\u0027s any need to use the *_cansleep GPIO operations here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_15311e7b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "dev_dbg()?  Same goes for the other two cases.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0596c3_fa82a508",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Having a break after a return statement is useless.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 8
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beeebe34_ec867363",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed (see my comment on rfkill_alloc() below).",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 57
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beeebe34_8caecf1a",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Use devm_kzalloc()",
+      "range": {
+        "startLine": 242,
+        "startChar": 16,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_b5caf20f",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Use devm_regulator_get()",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_b3e05047",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Use the GPIO descriptor-based API instead.  See include/linux/gpio/consumer.h.",
+      "range": {
+        "startLine": 258,
+        "startChar": 28,
+        "endLine": 258,
+        "endChar": 67
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_b0e04047",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Just use \"bluedroid_pm\" here instead of having a useless match-\u003edata.",
+      "range": {
+        "startLine": 291,
+        "startChar": 24,
+        "endLine": 291,
+        "endChar": 35
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0596c3_7aedf5fe",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Use devm_request_irq()",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_90f38417",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Instead of always returning ENODEV on failure, it\u0027s probably better to return the actual error code that the failing function (e.g. bluetooth_pm_tty_init()) returned.",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 15
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beeebe34_ecb83337",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Using the devm_* APIs should eliminate a lot of this.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 2
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feecb63d_d377d4ff",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "suspend/resume should either be guarded by #ifdef CONFIG_PM_SLEEP or declared with __maybe_unused.",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_9559aed4",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "Newline needed between declarations and code (same goes for resume).",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 47
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eea6a20_9587ee94",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-25T17:54:52Z",
+      "side": 1,
+      "message": "SET_SYSTEM_SLEEP_PM_OPS()",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beeebe34_cc8297db",
         "filename": "include/uapi/linux/tty.h",
         "patchSetId": 5

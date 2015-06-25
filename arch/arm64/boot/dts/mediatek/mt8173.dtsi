@@ -316,10 +316,26 @@
 				     <GIC_SPI 147 IRQ_TYPE_LEVEL_HIGH>;
 
 			hdmi_pin: xxx {
+
+				/*hdmi htplg pin*/
 				pins1 {
 					pinmux = <MT8173_PIN_21_HTPLG__FUNC_HTPLG>;
 					input-enable;
 					bias-pull-down;
+				};
+
+				/*hdmi flt 5v pin*/
+				pins2 {
+					pinmux = <MT8173_PIN_42_DSI_TE__FUNC_GPIO42>;
+					input-enable;
+					bias-pull-up;
+				};
+
+				/*hdmi 5v pin*/
+				pins3 {
+					pinmux = <MT8173_PIN_127_LCM_RST__FUNC_GPIO127>;
+					output-enable;
+					bias-pull-up;
 				};
 			};
 
@@ -449,7 +465,7 @@
 		};
 
 		hdmi0: hdmi@10209100 {
-			compatible = "mediatek,mt8173-drm-hdmi";
+			compatible = "mediatek,mt8173-hdmi";
 			interrupts = <GIC_SPI 167 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&infracfg CLK_INFRA_CEC>,
 				 <&apmixedsys CLK_APMIXED_TVDPLL>,

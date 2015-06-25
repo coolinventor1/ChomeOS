@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0942dc_5a7475ad",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-25T04:29:23Z",
+      "side": 1,
+      "message": "Nit: s/if it/if it is/",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee3ae4b_e1b84637",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-25T04:29:23Z",
+      "side": 1,
+      "message": "Do we need to retest when using wait_event? Also, maybe it\u0027d be safer to have a timeout?",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_3b7d3794",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-25T04:29:23Z",
+      "side": 1,
+      "message": "Perhaps we should inline s5p_mfc_ctx_idle and acquire spinlock once?",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

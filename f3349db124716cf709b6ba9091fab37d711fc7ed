@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "3ee3ae4b_47a4a23e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:02:20Z",
+      "side": 1,
+      "message": "(1) Please restore the spaces after \u0027:\u0027 and before \u0027{\u0027.\n\nAlso, \"hdmi\" should be good enough.  No need for \"hdmi0\".",
+      "range": {
+        "startLine": 379,
+        "startChar": 2,
+        "endLine": 379,
+        "endChar": 7
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ee0623c_45dadce1",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 4
@@ -110,6 +133,29 @@
         "startChar": 22,
         "endLine": 419,
         "endChar": 24
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee3ae4b_87aeaa1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:02:20Z",
+      "side": 1,
+      "message": "These labels would be more readable if the had an \u0027_\u0027, and the node names can have \u0027-\u0027.  For example:\n\nhdmi_ddc: hdmi-ddc@11012000 {",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 19
       },
       "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -179,6 +225,29 @@
         "startChar": 28,
         "endLine": 580,
         "endChar": 29
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_fb30ef78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:02:20Z",
+      "side": 1,
+      "message": "hdmi_dpi: hdmi-dpi@1401d000 {",
+      "range": {
+        "startLine": 792,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 10
       },
       "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de75323f_d15046df",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2015-06-25T14:55:47Z",
+      "side": 1,
+      "message": "Did you test that with the legacy API? drm_crtc_helper_set_mode calls -\u003eprepare on encoders involved in the mode set.",
+      "parentUuid": "5e0942dc_fa4aa927",
+      "range": {
+        "startLine": 1297,
+        "startChar": 24,
+        "endLine": 1297,
+        "endChar": 26
+      },
+      "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e0942dc_da4fe535",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2015-06-25T07:58:54Z",
       "side": 1,
       "message": "This should do the trick. IIRC, this function will get called during resume but anyway, I\u0027ll confirm.",
+      "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e252642_93cf3c20",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2015-06-25T14:55:47Z",
+      "side": 1,
+      "message": "It doesn\u0027t toggle on dpms, and the dsi/panel interaction is such that we need to do a full modeset as opposed to just enabling the encoder/panel.",
+      "parentUuid": "5e0942dc_da4fe535",
       "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

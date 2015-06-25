@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eea6a20_5dc0ec1e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-25T20:21:53Z",
+      "side": 1,
+      "message": "why do you need to EXPORT_SYMBOL? AFAIK this doesn\u0027t go cross-module (and if it does, it really shouldn\u0027t anyway).",
+      "revId": "68797ab04fc4bd6b25fe75765c092bd25e98d406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

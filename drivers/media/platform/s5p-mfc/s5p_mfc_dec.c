@@ -1052,8 +1052,16 @@ static int reqbufs_capture(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx,
 		ctx->capture_state = QUEUE_BUFS_MMAPED;
 
 		s5p_mfc_try_ctx(ctx);
-		s5p_mfc_wait_for_done_ctx(ctx, S5P_MFC_R2H_CMD_INIT_BUFFERS_RET,
-					  0);
+		ret = s5p_mfc_wait_for_done_ctx(ctx,
+					S5P_MFC_R2H_CMD_INIT_BUFFERS_RET, 0);
+		if (ret) {
+			ctx->capture_state = QUEUE_FREE;
+			s5p_mfc_hw_call(dev->mfc_ops, release_codec_buffers,
+					ctx);
+			reqbufs->count = 0;
+			vb2_reqbufs(&ctx->vq_dst, reqbufs);
+			goto out;
+		}
 	} else {
 		mfc_err("Buffers have already been requested\n");
 		ret = -EINVAL;

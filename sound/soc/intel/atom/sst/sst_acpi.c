@@ -60,7 +60,7 @@ struct sst_machines {
 #define SST_BYT_IMR_VIRT_START	0xc0000000 /* virtual addr in LPE */
 #define SST_BYT_IMR_VIRT_END	0xc01fffff
 #define SST_BYT_SHIM_PHY_ADDR	0xff340000
-#define SST_BYT_MBOX_PHY_ADDR	0xff344000
+#define SST_BYT_MBOX_PHY_ADDR	0xFF327000
 #define SST_BYT_DMA0_PHY_ADDR	0xff298000
 #define SST_BYT_DMA1_PHY_ADDR	0xff29c000
 #define SST_BYT_SSP0_PHY_ADDR	0xff2a0000
@@ -113,8 +113,8 @@ static const struct sst_res_info byt_rvp_res_info = {
 	.iram_offset = 0x0c0000,
 	.iram_size = 0x14000,
 	.dram_offset = 0x100000,
-	.dram_size = 0x28000,
-	.mbox_offset = 0x144000,
+	.dram_size = 0x27000,
+	.mbox_offset = 0x127000,
 	.mbox_size = 0x1000,
 	.acpi_lpe_res_index = 0,
 	.acpi_ddr_index = 2,

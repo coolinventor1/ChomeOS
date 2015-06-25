@@ -111,6 +111,47 @@
     },
     {
       "key": {
+        "uuid": "3ee3ae4b_478dc2b4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:13:31Z",
+      "side": 1,
+      "message": "Sorry, a better field order for this node would be:\n\n  compatible\n  clocks\n  clock-names\n  interrupts\n  pinctrl-names\n  pinctrl-0\n  \u003chdmi specific fields\u003e\n  status",
+      "parentUuid": "7e5366ca_032c4e22",
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee3ae4b_278a3e9e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:13:31Z",
+      "side": 1,
+      "message": "The standard field name for ddc is:\n  ddc-i2c-bus",
+      "range": {
+        "startLine": 415,
+        "startChar": 3,
+        "endLine": 415,
+        "endChar": 10
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ee0623c_45dadce1",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 4

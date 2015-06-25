@@ -444,7 +444,15 @@ static void it6151_enable(struct drm_bridge *bridge)
 {
 	struct it6151_bridge *ite_bridge =
 		container_of(bridge, struct it6151_bridge, bridge);
+	int err;
 
+	regulator_set_voltage(ite_bridge->power_supplies,
+		1800000, 1800000);
+	err = regulator_enable(ite_bridge->power_supplies);
+	if (err < 0) {
+		DRM_ERROR("failed to enable supply: %d\n", err);
+		return;
+	}
 	gpio_direction_output(ite_bridge->gpio_rst_n, 0);
 	usleep_range(10, 20);
 	gpio_direction_output(ite_bridge->gpio_rst_n, 1);
@@ -465,8 +473,10 @@ static void it6151_disable(struct drm_bridge *bridge)
 
 	ite_bridge->enabled = false;
 
+	regulator_disable(ite_bridge->power_supplies);
+
 	if (gpio_is_valid(ite_bridge->gpio_rst_n))
-		gpio_set_value(ite_bridge->gpio_rst_n, 1);
+		gpio_set_value(ite_bridge->gpio_rst_n, 0);
 }
 
 static void it6151_post_disable(struct drm_bridge *bridge)
@@ -551,12 +561,23 @@ int it6151_bridge_attach(struct drm_bridge *bridge)
 		&it6151_connector_helper_funcs);
 
 	drm_connector_register(&ite_bridge->connector);
+
+	ite_bridge->connector.dpms = DRM_MODE_DPMS_OFF;
+	ite_bridge->connector.encoder = bridge->encoder;
 	drm_mode_connector_attach_encoder(&ite_bridge->connector,
 		bridge->encoder);
 
 	return ret;
 }
 
+static bool it6151_bridge_mode_fixup(struct drm_bridge *bridge,
+		const struct drm_display_mode *mode,
+		struct drm_display_mode *adjusted_mode)
+{
+	adjusted_mode->hdisplay = ALIGN(mode->hdisplay, 4);
+
+	return true;
+}
 
 static struct drm_bridge_funcs it6151_bridge_funcs = {
 	.pre_enable = it6151_pre_enable,
@@ -564,6 +585,7 @@ static struct drm_bridge_funcs it6151_bridge_funcs = {
 	.disable = it6151_disable,
 	.post_disable = it6151_post_disable,
 	.attach = it6151_bridge_attach,
+	.mode_fixup = it6151_bridge_mode_fixup,
 };
 
 static int it6151_probe(struct i2c_client *client,
@@ -615,20 +637,6 @@ static int it6151_probe(struct i2c_client *client,
 		return PTR_ERR(ite_bridge->power_supplies);
 	}
 
-	ret = regulator_set_voltage(ite_bridge->power_supplies,
-		1800000, 1800000);
-	if (ret != 0)	{
-		dev_err(dev, "failed to set ite_bridge voltage:  %d\n", ret);
-		return PTR_ERR(ite_bridge->power_supplies);
-	}
-
-	ret = regulator_enable(ite_bridge->power_supplies);
-	if (ret != 0) {
-		dev_err(dev, "Failed to enable ite_bridge voltage: %d\n", ret);
-		return PTR_ERR(ite_bridge->power_supplies);
-	}
-
-
 	ret = of_property_read_u32(dev->of_node, "reg",	&tx_reg);
 	if (ret) {
 		DRM_ERROR("Can't read reg value\n");
@@ -677,6 +685,57 @@ static int it6151_remove(struct i2c_client *client)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int it6151_suspend(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct it6151_bridge *ite_bridge = i2c_get_clientdata(client);
+	int ret = 0;
+
+	if (!ite_bridge) {
+		dev_err(&client->dev, "%s: ite_bridge is null\n", __func__);
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	it6151_disable(&ite_bridge->bridge);
+
+	return 0;
+
+errcode:
+	dev_err(&client->dev, "%s: suspend failed\n", __func__);
+	return ret;
+}
+
+static int it6151_resume(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct it6151_bridge *ite_bridge = i2c_get_clientdata(client);
+	int ret = 0;
+
+	if (!ite_bridge) {
+		dev_err(&client->dev, "%s: ite_bridge is null\n", __func__);
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	it6151_enable(&ite_bridge->bridge);
+
+	return 0;
+
+errcode:
+	dev_err(&client->dev, "%s: resume failed\n", __func__);
+	return ret;
+}
+
+static const struct dev_pm_ops it6151_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(it6151_suspend, it6151_resume)
+};
+#endif
+
+
 static const struct i2c_device_id it6151_i2c_table[] = {
 	{"ite,it6151", 0},
 	{},
@@ -697,6 +756,10 @@ static struct i2c_driver it6151_driver = {
 		.name	= "ite,it6151",
 		.owner	= THIS_MODULE,
 		.of_match_table = it6151_match,
+#ifdef CONFIG_PM_SLEEP
+		.pm = &it6151_pm_ops,
+#endif
+
 	},
 };
 module_i2c_driver(it6151_driver);

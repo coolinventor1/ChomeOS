@@ -71,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "5ee0623c_45dadce1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:57:34Z",
+      "side": 1,
+      "message": "Don\u0027t change indentation here.  In other words, align \u0027\u003c\u0027 with:\n\n  reg \u003d \u003c",
+      "range": {
+        "startLine": 417,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 4
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_bb366773",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T12:57:34Z",
+      "side": 1,
+      "message": "lowercase",
+      "range": {
+        "startLine": 419,
+        "startChar": 22,
+        "endLine": 419,
+        "endChar": 24
+      },
+      "revId": "f3349db124716cf709b6ba9091fab37d711fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5366ca_43224635",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 4

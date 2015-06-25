@@ -103,6 +103,7 @@ static void s5p_mfc_watchdog_worker(struct work_struct *work)
 		s5p_mfc_ctx_done_locked(ctx);
 		s5p_mfc_wake_up_ctx(ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	}
+	set_bit(0, &dev->hw_error);
 	clear_bit(0, &dev->hw_lock);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
@@ -289,6 +290,8 @@ static void s5p_mfc_handle_sys_init(struct s5p_mfc_dev *dev,
 {
 	assert_spin_locked(&dev->irqlock);
 
+	if (err)
+		set_bit(0, &dev->hw_error);
 	s5p_mfc_wake_up_dev(dev, reason, err);
 	clear_bit(0, &dev->hw_lock);
 	clear_bit(0, &dev->enter_suspend);
@@ -427,7 +430,6 @@ static int s5p_mfc_open(struct file *file)
 		ret = -EBUSY;
 		goto err_no_ctx;
 	}
-	dev->num_inst++;	/* It is guarded by mfc_mutex in vfd */
 	/* Allocate memory for context */
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx) {
@@ -480,20 +482,35 @@ static int s5p_mfc_open(struct file *file)
 
 	ctx->fh.ctrl_handler = &ctx->ctrl_handler;
 	ctx->inst_no = MFC_NO_INSTANCE_SET;
-	/* Load firmware if this is the first instance */
-	if (dev->num_inst == 1) {
+	/*
+	 * Load firmware if this is the first instance.
+	 *
+	 * Note that at this point we might have watchdog handler
+	 * running in parallel and doing clean-up, so we need to
+	 * skip the initialization if hw_error flag is set, as
+	 * watchdog code will do it for us.
+	 */
+	if (!dev->num_inst && !test_bit(0, &dev->hw_error)) {
 		dev->watchdog_timer.expires = jiffies +
 					msecs_to_jiffies(MFC_WATCHDOG_INTERVAL);
 		add_timer(&dev->watchdog_timer);
 		ret = s5p_mfc_power_on();
 		if (ret < 0) {
 			mfc_err("power on failed\n");
-			goto err_pwr_enable;
+			goto err_ctrls_setup;
 		}
 		/* Init the FW */
 		ret = s5p_mfc_ctrl_ops_call(dev, init_hw, dev);
-		if (ret)
-			goto err_init_hw;
+		if (ret) {
+			/*
+			 * If watchdog woke us up, it will handle further
+			 * clean-up of hardware state.
+			 */
+			if (!work_busy(&dev->watchdog_work))
+				goto err_init_hw;
+			else
+				goto err_ctrls_setup;
+		}
 	}
 	/* Init videobuf2 queues */
 	if (s5p_mfc_init_vb2_queue(&ctx->vq_dst, &ctx->fh,
@@ -503,6 +520,7 @@ static int s5p_mfc_open(struct file *file)
 		goto err_queue_init;
 
 	init_waitqueue_head(&ctx->queue);
+	++dev->num_inst;
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 	list_add_tail(&ctx->ctx_list, &dev->ctx_list);
@@ -514,15 +532,15 @@ static int s5p_mfc_open(struct file *file)
 
 	/* Deinit when failure occured */
 err_queue_init:
-	if (dev->num_inst == 1)
+	if (!dev->num_inst)
 		s5p_mfc_ctrl_ops_call(dev, deinit_hw, dev);
 err_init_hw:
-err_pwr_enable:
-	if (dev->num_inst == 1) {
+	if (!dev->num_inst) {
 		if (s5p_mfc_power_off() < 0)
 			mfc_err("power off failed\n");
 		del_timer_sync(&dev->watchdog_timer);
 		s5p_mfc_clock_off(dev);
+		clear_bit(0, &dev->hw_error);
 	}
 err_ctrls_setup:
 	s5p_mfc_dec_ctrls_delete(ctx);
@@ -531,7 +549,6 @@ err_fh_del:
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx);
 err_alloc:
-	dev->num_inst--;
 err_no_ctx:
 	mutex_unlock(&dev->mfc_mutex);
 	mfc_debug_leave();
@@ -570,7 +587,13 @@ static int s5p_mfc_release(struct file *file)
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
 	dev->num_inst--;
-	if (dev->num_inst == 0) {
+	/*
+	 * At this point we might have watchdog handler running in parallel
+	 * and doing clean-up, so we need to skip deinitialization when
+	 * we see hw_error flag set, because all the hardware state is
+	 * invalid anyway and watchdog code will clean up all the rest.
+	 */
+	if (dev->num_inst == 0 && !test_bit(0, &dev->hw_error)) {
 		mfc_debug(2, "Last instance\n");
 		s5p_mfc_ctrl_ops_call(dev, deinit_hw, dev);
 		del_timer_sync(&dev->watchdog_timer);
@@ -1034,6 +1057,19 @@ static int s5p_mfc_suspend(struct device *dev)
 	if (ret) {
 		clear_bit(0, &m_dev->enter_suspend);
 		clear_bit(0, &m_dev->hw_lock);
+		/*
+		 * Most likely we are screwed here anyway, because an
+		 * error here means a severe hardware failure, but to
+		 * clean-up properly, we must clear the hw_error flag,
+		 * so after releasing last instance, the hardware gets
+		 * deinitialized properly.
+		 *
+		 * We need to wait for the potentially running watchdog
+		 * to finish its clean-up, so we don't overwrite the
+		 * hw_error flag set there.
+		 */
+		flush_work(&m_dev->watchdog_work);
+		clear_bit(0, &m_dev->hw_error);
 	}
 	return ret;
 }
@@ -1042,10 +1078,28 @@ static int s5p_mfc_resume(struct device *dev)
 {
 	struct platform_device *pdev = to_platform_device(dev);
 	struct s5p_mfc_dev *m_dev = platform_get_drvdata(pdev);
+	int ret;
 
 	if (m_dev->num_inst == 0)
 		return 0;
-	return s5p_mfc_ctrl_ops_call(m_dev, wakeup, m_dev);
+	ret = s5p_mfc_ctrl_ops_call(m_dev, wakeup, m_dev);
+	if (ret) {
+		/*
+		 * Most likely we are screwed here anyway, because an
+		 * error here means a severe hardware failure, but to
+		 * clean-up properly, we must clear the hw_error flag,
+		 * so after releasing last instance, the hardware gets
+		 * deinitialized properly.
+		 *
+		 * We need to wait for the potentially running watchdog
+		 * to finish its clean-up, so we don't overwrite the
+		 * hw_error flag set there.
+		 */
+		flush_work(&m_dev->watchdog_work);
+		clear_bit(0, &m_dev->hw_error);
+		return ret;
+	}
+	return 0;
 }
 #endif
 

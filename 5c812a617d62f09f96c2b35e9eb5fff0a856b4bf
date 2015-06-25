@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0942dc_dabec550",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-06-25T09:37:54Z",
+      "side": 1,
+      "message": "The original phy config is wrong for 297MHz, the data jitter is too large, so we can not land this patch for now.",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "5c812a617d62f09f96c2b35e9eb5fff0a856b4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

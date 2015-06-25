@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1eea6a20_676c412e",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-25T18:48:41Z",
+      "side": 1,
+      "message": "If we don\u0027t use _cansleep() this code will not work on boards that gave gpios connected to a slow buses. *cansleep() does not say that is has to sleep, but that it is allowed to sleep if it needs.",
+      "parentUuid": "fe0596c3_1a0f9936",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eea6a20_15311e7b",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -325,6 +349,30 @@
     },
     {
       "key": {
+        "uuid": "1eea6a20_67556148",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-25T18:48:41Z",
+      "side": 1,
+      "message": "__maybe_unused is better as it allows wider compile comverage.",
+      "parentUuid": "feecb63d_d377d4ff",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eea6a20_9559aed4",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 5
@@ -359,6 +407,30 @@
       "writtenOn": "2015-06-25T17:54:52Z",
       "side": 1,
       "message": "SET_SYSTEM_SLEEP_PM_OPS()",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "f3d1809307b5e81e95c0a0fad3d0fa3574a0fec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_eb977dc8",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-25T18:48:41Z",
+      "side": 1,
+      "message": "or:\n\nstatic SIMPLE_DEV_PM_OPS(bluedroid_pm_ops, bluedroi_pm_suspend, bluedroid_pm_resume);",
+      "parentUuid": "1eea6a20_9587ee94",
       "range": {
         "startLine": 428,
         "startChar": 0,

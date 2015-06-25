@@ -70,6 +70,30 @@
       "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef8c6fa_5b6da3f5",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-06-25T03:05:40Z",
+      "side": 1,
+      "message": "Since Anndy told to me he found some leakage from this reset gpio on minnie.",
+      "parentUuid": "b98a589d_952a6f30",
+      "range": {
+        "startLine": 3637,
+        "startChar": 29,
+        "endLine": 3637,
+        "endChar": 31
+      },
+      "revId": "8e1d28864f39b18b318659c424c3b45bbdfaf4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

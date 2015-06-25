@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be707e50_1077aab4",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-25T15:13:58Z",
+      "side": 1,
+      "message": "At what point is the changeover?  The way you\u0027ve specified it now anything \u003e 148.5 will use these new settings.  That means we\u0027ll use them for:\n\n\t154000000,\n\t162000000,\n\t172800000,\n\t297000000,\n\nIs that right?",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "e87a76d29c8810595013a219a7c01c6df0415205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

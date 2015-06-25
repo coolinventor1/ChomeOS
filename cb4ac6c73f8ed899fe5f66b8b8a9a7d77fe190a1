@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0942dc_ba2671c1",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T04:49:47Z",
+      "side": 1,
+      "message": "GO before GS.\n\nThis is my fault.  I should have asked you to run this script first before uploading the patch:\n\n  chromeos/scripts/kernelconfig oldconfig",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 24
+      },
+      "revId": "cb4ac6c73f8ed899fe5f66b8b8a9a7d77fe190a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

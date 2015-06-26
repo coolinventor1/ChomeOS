@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3e4d6e5a_d1eec4af",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-06-26T06:38:59Z",
+      "side": 1,
+      "message": "Yes, drm_crtc_helper_set_mode calls -\u003eprepare but it also calls -\u003edisable. drm_crtc_prepare_encoders does that.",
+      "parentUuid": "de75323f_d15046df",
+      "range": {
+        "startLine": 1297,
+        "startChar": 24,
+        "endLine": 1297,
+        "endChar": 26
+      },
+      "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e0942dc_da4fe535",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "It doesn\u0027t toggle on dpms, and the dsi/panel interaction is such that we need to do a full modeset as opposed to just enabling the encoder/panel.",
       "parentUuid": "5e0942dc_da4fe535",
+      "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e4a2243_d5d86e64",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-06-26T06:38:59Z",
+      "side": 1,
+      "message": "I agree. Setting mode_changed to true looks good to me.",
+      "parentUuid": "7e252642_93cf3c20",
       "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "4cfefee5c2e88f97ebbd455ccaf9443f0ce983a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5676ec_0fd02570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-06-26T06:21:08Z",
+      "side": 1,
+      "message": "It\u0027s 304.416MHz. Sorry for the typo.",
+      "parentUuid": "7e6d26b3_9377fc00",
+      "revId": "4cfefee5c2e88f97ebbd455ccaf9443f0ce983a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -38,6 +38,11 @@ cpu_thermal: cpu_thermal {
 			hysteresis = <2000>; /* millicelsius */
 			type = "passive";
 		};
+		cpu_alert2: cpu_alert2 {
+			temperature = <80000>; /* millicelsius */
+			hysteresis = <2000>; /* millicelsius */
+			type = "passive";
+		};
 		cpu_crit: cpu_crit {
 			temperature = <100000>; /* millicelsius */
 			hysteresis = <2000>; /* millicelsius */
@@ -56,6 +61,12 @@ cpu_thermal: cpu_thermal {
 			cooling-device =
 				<&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 		};
+		map2 {
+			trip = <&cpu_alert2>;
+			cooling-device =
+				<&cpu0 12 12>;
+		};
+
 	};
 };
 
@@ -73,6 +84,11 @@ gpu_thermal: gpu_thermal {
 			hysteresis = <2000>; /* millicelsius */
 			type = "passive";
 		};
+		gpu_alert1: gpu_alert1 {
+			temperature = <80000>; /* millicelsius */
+			hysteresis = <2000>; /* millicelsius */
+			type = "passive";
+		};
 		gpu_crit: gpu_crit {
 			temperature = <100000>; /* millicelsius */
 			hysteresis = <2000>; /* millicelsius */
@@ -86,5 +102,11 @@ gpu_thermal: gpu_thermal {
 			cooling-device =
 				<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 		};
+		map1 {
+			trip = <&gpu_alert1>;
+			cooling-device =
+				<&gpu 4 4>;
+		};
+
 	};
 };

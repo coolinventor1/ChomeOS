@@ -3061,6 +3061,8 @@ static struct tegra_clk_init_table common_init_table[] __initdata = {
 	{TEGRA210_CLK_PLL_C4, TEGRA210_CLK_CLK_MAX, 1000000000, 0},
 	{TEGRA210_CLK_SDMMC4, TEGRA210_CLK_PLL_C4_OUT2, 200000000, 0},
 	{TEGRA210_CLK_PLL_DP, TEGRA210_CLK_CLK_MAX, 270000000, 0},
+	/* HACK: Display underruns are observed with EMC rates < 1Ghz */
+	{TEGRA210_CLK_FLOOR_EMC, TEGRA210_CLK_CLK_MAX, 1065600000, 1},
 	/* This MUST be the last entry. */
 	{TEGRA210_CLK_CLK_MAX, TEGRA210_CLK_CLK_MAX, 0, 0},
 };

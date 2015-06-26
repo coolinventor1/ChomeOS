@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe5676ec_72199680",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-26T10:00:59Z",
+      "side": 1,
+      "message": "yes, I am not sure why, but I saw every codec driver with regulator support uses this pattern...possibly because the required regulators should not change frequently for a codec. \nMaybe I should just follow this?\nyes, struct rt5645_priv should be in the .c file.",
+      "parentUuid": "fe5676ec_4f1b0da3",
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5366ca_c3db9697",
         "filename": "sound/soc/codecs/rt5645.c",
         "patchSetId": 1

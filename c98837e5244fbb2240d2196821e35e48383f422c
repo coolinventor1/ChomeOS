@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5384ddcb_a8683f9b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:14:53Z",
+      "side": 1,
+      "message": "Ah, I missed the fact that you are trying to read it.",
+      "parentUuid": "138ee5ef_4637260c",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 2
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138ee5ef_038b50a5",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 7
@@ -282,6 +306,78 @@
       "writtenOn": "2015-06-26T23:05:17Z",
       "side": 1,
       "message": "Which points out the fact that there is no call to free_irq() :)",
+      "parentUuid": "f390710b_c5d9ee98",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93a1f560_22076a24",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:14:53Z",
+      "side": 1,
+      "message": "Because you are using devm().",
+      "parentUuid": "934c958c_ede97da9",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934c958c_ade26598",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:14:53Z",
+      "side": 1,
+      "message": "If BT is blocked you do not want to wake up on it... I\u0027d say the suspend code should say:\n\nif (!bluedroid_pm-\u003eis_blocked)\n    bluedroid_pm-\u003eirq_wake \u003d enable_irq_wake(bluedroid_pm-\u003ehost_wake_irq) \u003d\u003d 0;\n\nand resume should do:\n\nif (bluedroid_pm-\u003eirq_wake) {\n    disable_irq_wake(...);\n    bluedroid_pm-\u003eirq_wake \u003d false;\n}",
+      "parentUuid": "138ee5ef_668a6a27",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_e82167d8",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:14:53Z",
+      "side": 1,
+      "message": "No, it should be done on every system state transitions as we might be reconfiguring interrupt controller.",
       "parentUuid": "f390710b_c5d9ee98",
       "range": {
         "startLine": 321,

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5384ddcb_68dc7757",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f390710b_2511ba8b",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5384ddcb_e55bd0c9",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-26T22:19:38Z",
       "side": 1,
       "message": "Should it really be high (active)?",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_e5ff522a",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "I think so.  It\u0027s supposed to be shut down until the user turns it on.  The fact that it\u0027s called bt_reg_on is confusing, though.  I\u0027ll change it if that would help.",
+      "parentUuid": "5384ddcb_e55bd0c9",
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "138ee5ef_4637260c",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "Will I still be able to test it?  I read it in line 82.",
+      "parentUuid": "f390710b_45c4fe84",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 2
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138ee5ef_038b50a5",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 7
@@ -70,6 +130,24 @@
       "writtenOn": "2015-06-26T22:19:38Z",
       "side": 1,
       "message": "Extra empty line, please drop.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934c958c_2dd67535",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138ee5ef_038b50a5",
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "138ee5ef_c642565d",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a1f560_7fcaeb15",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138ee5ef_c3848893",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 7
@@ -104,6 +200,47 @@
       "writtenOn": "2015-06-26T22:19:38Z",
       "side": 1,
       "message": "Unneeded comment.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384ddcb_2832ef1c",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138ee5ef_c3848893",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_668a6a27",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T22:53:20Z",
+      "side": 1,
+      "message": "This seems broken.  Shouldn\u0027t I be able to disable the IRQ even if I am blocked?  If I\u0027m blocked when I resume, I never get the IRQ back.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

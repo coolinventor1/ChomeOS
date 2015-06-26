@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "be8a3e9d_c0028012",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-26T12:57:43Z",
+      "side": 1,
+      "message": "If helper_funcs-\u003eget_crtc() is defined, which it\u0027s not.",
+      "parentUuid": "3e4d6e5a_d1eec4af",
+      "range": {
+        "startLine": 1297,
+        "startChar": 24,
+        "endLine": 1297,
+        "endChar": 26
+      },
+      "revId": "ae089d7f01cc3b0ba9b3f3a640ca8b77749810d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e0942dc_da4fe535",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3e4d6e5a_f1ed8883",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-26T10:24:23Z",
+      "side": 1,
+      "message": "There are a few good counter-examples:\ngrep \"supplies\\[ARR\" *\nak5386.c:\tstruct regulator_bulk_data supplies[ARRAY_SIZE(supply_names)];\ncs4270.c:\tstruct regulator_bulk_data supplies[ARRAY_SIZE(supply_names)];\nsta32x.c:\tstruct regulator_bulk_data supplies[ARRAY_SIZE(sta32x_supply_names)];\nsta350.c:\tstruct regulator_bulk_data supplies[ARRAY_SIZE(sta350_supply_names)];\ntas5086.c:\tstruct\t\tregulator_bulk_data supplies[ARRAY_SIZE(supply_names)];\nwm8350.c:\tstruct regulator_bulk_data supplies[ARRAY_SIZE(supply_names)];\n\nBut, yes, the vast majority uses NUM_SUPPLIES. And well, it\u0027s not _that_ error prone as you\u0027ll hit a compile error if you try to add another supply to this list.\n\nSo, well, up to you ,-)",
+      "parentUuid": "fe5676ec_72199680",
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5366ca_c3db9697",
         "filename": "sound/soc/codecs/rt5645.c",
         "patchSetId": 1

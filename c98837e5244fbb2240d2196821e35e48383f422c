@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "93a1f560_42de3606",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:21:24Z",
+      "side": 1,
+      "message": "This needs CHROMIUM: prefix.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_0894cb47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T23:21:24Z",
+      "side": 1,
+      "message": "This is a changelog, we need explanation of what the driver is doing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f390710b_2511ba8b",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 7

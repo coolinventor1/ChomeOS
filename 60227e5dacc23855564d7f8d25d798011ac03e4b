@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e542ae3_d0715c8c",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-26T08:45:35Z",
+      "side": 1,
+      "message": "I\u0027d put a return 0 here...",
+      "revId": "60227e5dacc23855564d7f8d25d798011ac03e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5676ec_f2390602",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-26T08:45:35Z",
+      "side": 1,
+      "message": "...and then changed this into \nif (!\u003d QUEUE_FREE)\n error from l.1066 here and return",
+      "revId": "60227e5dacc23855564d7f8d25d798011ac03e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e4d6e5a_9150bcde",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-26T08:45:35Z",
+      "side": 1,
+      "message": "...then this and below would go one indent left.",
+      "revId": "60227e5dacc23855564d7f8d25d798011ac03e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e542ae3_f0766081",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-26T08:45:35Z",
+      "side": 1,
+      "message": "...and unified this failure case with the new error case in l.1058 under the out label.",
+      "revId": "60227e5dacc23855564d7f8d25d798011ac03e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5676ec_124f6a87",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-26T08:45:35Z",
+      "side": 1,
+      "message": "Does s5p_mfc_wait_for_done_ctx still return 0 or 1? We\u0027d probably prefer to change 1 to a -Exx code, since this goes out to vb2.",
+      "revId": "60227e5dacc23855564d7f8d25d798011ac03e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

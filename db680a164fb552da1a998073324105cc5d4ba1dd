@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fe5676ec_4f1b0da3",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-26T01:19:27Z",
+      "side": 1,
+      "message": "The \"hardcoded\" RT5645_NUM_SUPPLIES feels odd and error-prone.\n\nCan you use automatic size here (rt5645_supply_names[] \u003d {...}), move \"struct rt5645_priv\" to this file (after all rt5645_priv should not be in the header file), and use ARRAY_SIZE(rt5645_supply_names) to set the size of the supplies array?",
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5366ca_c3db9697",
         "filename": "sound/soc/codecs/rt5645.c",
         "patchSetId": 1
@@ -37,6 +54,30 @@
       "side": 1,
       "message": "Yes, I want to keep the same behavior first, so I called this a \"basic\" support of regulator. If required, more detailed disable/enable controls can be added later.",
       "parentUuid": "7e5366ca_c3db9697",
+      "range": {
+        "startLine": 3212,
+        "startChar": 7,
+        "endLine": 3212,
+        "endChar": 28
+      },
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5676ec_0f2105d7",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3212,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-26T01:19:27Z",
+      "side": 1,
+      "message": "This goes in pair with MCLK enable/disable, actually. So, at least, clock+regulator should be disabled on suspend/resume, or, better, at runtime when the clock/regulator is not used (but that\u0027s a bit tricky)",
+      "parentUuid": "5ee0623c_25f6b808",
       "range": {
         "startLine": 3212,
         "startChar": 7,

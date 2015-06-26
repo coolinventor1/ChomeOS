@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e542ae3_d0923cdb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-26T13:03:36Z",
+      "side": 1,
+      "message": "This is not defined yet.  It is added in CL:273455:\n\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c: In function \u0027mtk_drm_crtc_update_cb\u0027:\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:136:36: error: \u0027const struct mediatek_drm_crtc_ops\u0027 has no member named \u0027ovl_layer_addr\u0027\n  if (mtk_crtc-\u003eops \u0026\u0026 mtk_crtc-\u003eops-\u003eovl_layer_addr)\n                                    ^\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:137:16: error: \u0027const struct mediatek_drm_crtc_ops\u0027 has no member named \u0027ovl_layer_addr\u0027\n   mtk_crtc-\u003eops-\u003eovl_layer_addr(mtk_crtc,",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "94d72528a1d86740b1a2c92c79db0ded9a3eb286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

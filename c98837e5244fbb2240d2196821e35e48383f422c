@@ -268,6 +268,30 @@
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934c958c_ede97da9",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T23:05:17Z",
+      "side": 1,
+      "message": "Which points out the fact that there is no call to free_irq() :)",
+      "parentUuid": "f390710b_c5d9ee98",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

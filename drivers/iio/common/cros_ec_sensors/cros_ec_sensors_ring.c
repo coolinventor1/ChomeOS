@@ -61,6 +61,14 @@ enum {
 	ALL_TS
 };
 
+#define CROS_EC_SENSOR_MAX 16
+
+struct cros_ec_fifo_info {
+	struct ec_response_motion_sense_fifo_info info;
+	uint16_t lost[CROS_EC_SENSOR_MAX];
+};
+
+
 struct cros_ec_sensors_ring_sample {
 	uint8_t sensor_id;
 	uint8_t flag;
@@ -80,13 +88,20 @@ struct cros_ec_sensors_ring_state {
 	struct cros_ec_sensors_ring_sample *ring;
 
 	struct iio_trigger *trig;
-	struct ec_response_motion_sense_fifo_info fifo_info;
 	s64    fifo_timestamp[ALL_TS];
+	struct ec_response_motion_sense_fifo_info fifo_info;
 };
 
 static const struct iio_info ec_sensors_info = {
 	.driver_module = THIS_MODULE,
 };
+
+static uint64_t cros_ec_get_time_ns(void)
+{
+	struct timespec ts;
+	get_monotonic_boottime(&ts);
+	return timespec_to_ns(&ts);
+}
 
 /*
  * accel_capture - the trigger handler function
@@ -104,7 +119,7 @@ static irqreturn_t cros_ec_ring_handler(int irq, void *p)
 	struct iio_poll_func *pf = p;
 	struct iio_dev *indio_dev = pf->indio_dev;
 	struct cros_ec_sensors_ring_state *state = iio_priv(indio_dev);
-	struct ec_response_motion_sense_fifo_info fifo_info;
+	struct cros_ec_fifo_info fifo_info;
 	s64    fifo_timestamp, current_timestamp;
 	int    i, j, axis, number_data, ret;
 	uint32_t sensor_mask = 0;
@@ -114,22 +129,30 @@ static irqreturn_t cros_ec_ring_handler(int irq, void *p)
 
 	/* Get FIFO information */
 	CROS_EC_SENSORS_LOCK(state);
-	memcpy(&fifo_info, &state->fifo_info, sizeof(fifo_info));
+	memcpy(&fifo_info, &state->fifo_info, sizeof(state->fifo_info));
 	fifo_timestamp = state->fifo_timestamp[NEW_TS];
 	CROS_EC_SENSORS_UNLOCK(state);
-	if (fifo_info.lost)
-		dev_warn(&indio_dev->dev, "Lost vector: %d\n", fifo_info.lost);
 
 	/* Copy elements in the main fifo */
 #if 0
 	dev_warn(&indio_dev->dev, "call for %d element\n", fifo_info.count);
 #endif
+	if (fifo_info.info.total_lost) {
+		/* Need to retrieve the number of lost vectors per sensor */
+		CROS_EC_SENSORS_PARAM(state)->cmd = MOTIONSENSE_CMD_FIFO_INFO;
+		if (send_motion_host_cmd(&state->core))
+			goto ring_handler_end;
+		memcpy(&fifo_info, &CROS_EC_SENSORS_RESP(state)->fifo_info,
+		       sizeof(fifo_info));
+		fifo_timestamp = cros_ec_get_time_ns();
+	}
+
 	current_timestamp = state->fifo_timestamp[LAST_TS];
 	out = state->ring;
-	for (i = 0; i < fifo_info.count; i += number_data) {
+	for (i = 0; i < fifo_info.info.count; i += number_data) {
 		CROS_EC_SENSORS_PARAM(state)->cmd = MOTIONSENSE_CMD_FIFO_READ;
 		CROS_EC_SENSORS_PARAM(state)->fifo_read.max_data_vector =
-			fifo_info.count - i;
+			fifo_info.info.count - i;
 		ret = send_motion_host_cmd(&state->core);
 		if (ret != 0) {
 			dev_warn(&indio_dev->dev, "Fifo error: %d\n", ret);
@@ -153,9 +176,20 @@ static irqreturn_t cros_ec_ring_handler(int irq, void *p)
 					 fifo_info.timestamp,
 					 in->timestamp);
 #endif
+				if (in->timestamp > fifo_info.info.timestamp) {
+					dev_warn(&indio_dev->dev,
+						 "Overrunning FIFO: %lld: %d - %d,"
+						 "%d - %d:%d\n",
+						 fifo_timestamp,
+						 fifo_info.info.timestamp,
+						 in->timestamp,
+						 fifo_info.info.count,
+						 i, j);
+				}
+
 				current_timestamp = fifo_timestamp -
-					(((int64_t)fifo_info.timestamp * 1000) -
-					 ((int64_t)in->timestamp * 1000));
+					((int64_t)fifo_info.info.timestamp * 1000) +
+					((int64_t)in->timestamp * 1000);
 			}
 			out->timestamp = current_timestamp;
 			if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {
@@ -215,11 +249,22 @@ static irqreturn_t cros_ec_ring_handler(int irq, void *p)
 		struct cros_ec_sensors_ring_sample *older_unprocess_out =
 			state->ring;
 		struct cros_ec_sensors_ring_sample *next_out;
-		int count = 1;
+		int count;
+		int lost;
+
+		if (fifo_info.info.total_lost) {
+			lost = fifo_info.lost[i];
+			dev_warn(&indio_dev->dev,
+				 "Sensor %d lost vectors: %d out of %d\n",
+				 i, fifo_info.lost[i], fifo_info.info.total_lost);
+		} else {
+			lost = 0;
+		}
 
 		if (!(sensor_mask & (1 << i)))
 			continue;
 
+		count = lost + 1;
 		for (out = state->ring; out <= last_out; out = next_out) {
 			s64 time_period;
 
@@ -245,6 +290,10 @@ static irqreturn_t cros_ec_ring_handler(int irq, void *p)
 			if (next_out <= last_out)
 				count++;
 			time_period = (timestamp - older_timestamp) / count;
+
+			/* Fill for the lost events once. */
+			older_timestamp += lost * time_period;
+			lost = 0;
 			for (; older_unprocess_out <= out;
 					older_unprocess_out++) {
 				if (older_unprocess_out->sensor_id != i)
@@ -292,8 +341,8 @@ static int cros_ec_ring_event(struct notifier_block *nb,
 
 	CROS_EC_SENSORS_LOCK(state);
 	memcpy(&state->fifo_info, &ec->event_data.data.sensor_fifo.info,
-			sizeof(state->fifo_info));
-	state->fifo_timestamp[NEW_TS] = iio_get_time_ns();
+			ec->event_size);
+	state->fifo_timestamp[NEW_TS] = cros_ec_get_time_ns();
 	CROS_EC_SENSORS_UNLOCK(state);
 
 	/*
@@ -386,7 +435,7 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (state->ring == NULL)
 		return -ENOMEM;
 
-	state->fifo_timestamp[LAST_TS] = iio_get_time_ns();
+	state->fifo_timestamp[LAST_TS] = cros_ec_get_time_ns();
 
 	indio_dev->channels = cros_ec_ring_channels;
 	indio_dev->num_channels = ARRAY_SIZE(cros_ec_ring_channels);

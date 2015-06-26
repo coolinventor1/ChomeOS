@@ -1641,7 +1641,13 @@ enum motionsense_command {
 
 	/*
 	 * EC Rate command is a setter/getter command for the EC sampling rate
-	 * of all motion sensors in milliseconds.
+	 * in milliseconds.
+	 * It is per sensor, the EC run sample task  at the minimum of all
+	 * sensors EC_RATE.
+	 * For sensors without hardware FIFO, EC_RATE should be equals to 1/ODR
+	 * to collect all the sensor samples.
+	 * For sensor with hardware FIFO, EC_RATE is used as the maximal delay
+	 * to process of all motion sensors in milliseconds.
 	 */
 	MOTIONSENSE_CMD_EC_RATE = 2,
 
@@ -1730,13 +1736,15 @@ struct ec_response_motion_sensor_data {
 
 struct ec_response_motion_sense_fifo_info {
 	/* Size of the fifo */
-	uint32_t size;
+	uint16_t size;
 	/* Amount of space used in the fifo */
-	uint32_t count;
-	/* Lost events since the last fifo_info */
-	uint32_t lost;
+	uint16_t count;
 	/* TImestamp recorded in us */
 	uint32_t timestamp;
+	/* Total amout of vector lost */
+	uint16_t total_lost;
+	/* Lost events since the last fifo_info, per sensors */
+	uint16_t lost[0];
 } __packed;
 
 struct ec_response_motion_sense_fifo_data {
@@ -1786,7 +1794,7 @@ struct ec_params_motion_sense {
 			 * kb_wake_angle: angle to wakup AP.
 			 */
 			int16_t data;
-		} ec_rate, kb_wake_angle;
+		} kb_wake_angle;
 
 		/* Used for MOTIONSENSE_CMD_INFO, MOTIONSENSE_CMD_DATA. */
 		struct {
@@ -1807,7 +1815,7 @@ struct ec_params_motion_sense {
 
 			/* Data to set or EC_MOTION_SENSE_NO_VALUE to read. */
 			int32_t data;
-		} sensor_odr, sensor_range;
+		} ec_rate, sensor_odr, sensor_range;
 		struct {
 		} fifo_info;
 		struct {

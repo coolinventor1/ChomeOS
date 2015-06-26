@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "fe6116bc_4b2e8546",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-26T15:56:07Z",
+      "side": 1,
+      "message": "[    1.264134] bluedroid_pm bluedroid_pm.0: regulator avdd not available error \u003d -517\n\n#define EPROBE_DEFER\t517\t/* Driver requests probe retry */\n\nYes.",
+      "parentUuid": "9e99fafb_a24adaf8",
+      "revId": "2e994f5c8828a5d1805a639805f073f33017b894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e99fafb_e2822209",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 6

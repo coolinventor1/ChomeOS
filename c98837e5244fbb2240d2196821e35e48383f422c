@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f390710b_2511ba8b",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "I\u0027d rather we checked the error right here and returned if regulator_enable() failed. Also an error message might be useful here.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384ddcb_e55bd0c9",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "Should it really be high (active)?",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_45c4fe84",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "Looking at the code some more I do not think this should be described as a gpio, but rather as an interrupt, so you define it in dts\n\n     interrupts \u003d \u003c\u0026gpio NN IRQ_TYPE_EDGE_RISING\u003e;\n\nand use \n\n     irq \u003d platform_get_irq(\u0026pdev-\u003edev, 0);\n\nto fetch it.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 2
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_038b50a5",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "Extra empty line, please drop.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93a1f560_7fcaeb15",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "Unneeded comment.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_c3848893",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-26T22:19:38Z",
+      "side": 1,
+      "message": "Unneeded comment.",
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

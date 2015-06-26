@@ -244,6 +244,30 @@
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_c5d9ee98",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-06-26T22:57:20Z",
+      "side": 1,
+      "message": "Truly, I don\u0027t know why original code has this call. enable_irq_wake() enables PM wakeup mode for specific IRQ. It should be turn ON once, and turned OFF on before free_irq().",
+      "parentUuid": "138ee5ef_668a6a27",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe5676ec_6f29b112",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-26T05:53:29Z",
+      "side": 1,
+      "message": "Ehh. Good catch.",
+      "parentUuid": "5e0942dc_5a7475ad",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee3ae4b_e1b84637",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3e4d6e5a_71199880",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-26T05:53:29Z",
+      "side": 1,
+      "message": "For completeness, yes, but based on usage of s5p_mfc_wait_for_done_dev() in the driver (used only in low level initialzation code, so after one error no subsequent wait_for_done_dev will be executed before deinit and clearing of dev-\u003ehw_error) and the fact that an error will also cause hw_lock to be released, we don\u0027t have to.\n\nTimeout is handled by watchdog timer, so we are sure that something will end up waking us up.",
+      "parentUuid": "3ee3ae4b_e1b84637",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef8c6fa_3b7d3794",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2015-06-25T04:29:23Z",
       "side": 1,
       "message": "Perhaps we should inline s5p_mfc_ctx_idle and acquire spinlock once?",
+      "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e542ae3_107da493",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-26T05:53:29Z",
+      "side": 1,
+      "message": "In fact we don\u0027t even need the spin_lock below, because when wait_event returns, there will be no other tasks running that could affect state of the context - assured by dev-\u003emfc_mutex held.",
+      "parentUuid": "7ef8c6fa_3b7d3794",
       "revId": "ae379a09cdd4cf59b548c2fee33b0ba2a7325cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

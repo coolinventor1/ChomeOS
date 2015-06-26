@@ -16,6 +16,24 @@
       "revId": "68797ab04fc4bd6b25fe75765c092bd25e98d406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e542ae3_90def44e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-06-26T01:10:11Z",
+      "side": 1,
+      "message": "When the patch was introduced upstream, the nouveau_platform was built as another module, aka nouveau_platform.ko. Now we definitely don\u0027t need this export because nouveau_platform is built with all other nouveau code.",
+      "parentUuid": "1eea6a20_5dc0ec1e",
+      "revId": "68797ab04fc4bd6b25fe75765c092bd25e98d406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "e87a76d29c8810595013a219a7c01c6df0415205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deca92dd_a692c6ab",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-26T13:28:21Z",
+      "side": 1,
+      "message": "...but does it help or hurt 154, 162, 172.8 ?",
+      "parentUuid": "7e6d26b3_734c20bf",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "e87a76d29c8810595013a219a7c01c6df0415205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

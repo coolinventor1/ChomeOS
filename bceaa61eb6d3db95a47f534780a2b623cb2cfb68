@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5676ec_b2a4dec2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-26T09:05:48Z",
+      "side": 1,
+      "message": "There should be a Signed-off-by entry by whoever at Analogix wrote the patch, and/or sent it to you.",
+      "revId": "bceaa61eb6d3db95a47f534780a2b623cb2cfb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e542ae3_b0ca1810",
+        "filename": "drivers/gpu/drm/bridge/anx7814/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-26T09:05:48Z",
+      "side": 1,
+      "message": "Should be built only if CONFIG_SLIMPORT_COLORADO3 is set.",
+      "revId": "bceaa61eb6d3db95a47f534780a2b623cb2cfb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

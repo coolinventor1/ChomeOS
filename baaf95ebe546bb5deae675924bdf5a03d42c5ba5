@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53277df4_2a529fe2",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-29T20:28:16Z",
+      "side": 1,
+      "message": "This assignment is no longer necessary.",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 30
+      },
+      "revId": "baaf95ebe546bb5deae675924bdf5a03d42c5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

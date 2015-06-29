@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3436d7f_1e026d13",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:50:21Z",
+      "side": 1,
+      "message": "You can probably perform a vmap() in that case too and save some CPU address space by not removing line 422. But maybe we don\u0027t really care on 64-bit?",
+      "revId": "549faebe57e7880e5545b2d35911780138ab864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

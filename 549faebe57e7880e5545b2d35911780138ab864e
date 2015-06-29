@@ -16,6 +16,41 @@
       "revId": "549faebe57e7880e5545b2d35911780138ab864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a3a180_0607fc23",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T15:24:02Z",
+      "side": 1,
+      "message": "This is roughly how we do it in nvgpu, too. There\u0027s no constraint on vmalloc space like in 32-bit, so no need to use NO_KERNEL_MAPPING.",
+      "parentUuid": "d3436d7f_1e026d13",
+      "revId": "549faebe57e7880e5545b2d35911780138ab864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3333e921_8432a81a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T15:24:02Z",
+      "side": 1,
+      "message": "There dummy writes are not needed in direct to mem case. I guess what they really accomplish in this case is adding a write combine barrier.\n\nThe two dummy read/write cycles should be replaced with a barrier in direct to mem case.",
+      "revId": "549faebe57e7880e5545b2d35911780138ab864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

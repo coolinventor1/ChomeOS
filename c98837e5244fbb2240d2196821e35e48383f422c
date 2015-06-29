@@ -428,6 +428,102 @@
       "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_86b8ce66",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T19:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f390710b_e82167d8",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_88669ba2",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T19:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c958c_ade26598",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384ddcb_a814bff8",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T19:50:14Z",
+      "side": 1,
+      "message": "Right.  Thanks for the reminder.",
+      "parentUuid": "93a1f560_22076a24",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_48de5306",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T19:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c958c_ede97da9",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 1
+      },
+      "revId": "c98837e5244fbb2240d2196821e35e48383f422c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

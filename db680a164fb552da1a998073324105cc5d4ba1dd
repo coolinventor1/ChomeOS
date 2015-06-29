@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f3deb1f5_6f4d7113",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-29T03:55:07Z",
+      "side": 1,
+      "message": "OK, thanks! I will modify the NUM_SUPPLIES to ARRAY_SIZE.",
+      "parentUuid": "3e4d6e5a_f1ed8883",
+      "revId": "db680a164fb552da1a998073324105cc5d4ba1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5366ca_c3db9697",
         "filename": "sound/soc/codecs/rt5645.c",
         "patchSetId": 1

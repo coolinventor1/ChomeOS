@@ -50,6 +50,7 @@
 #define MAX8973_CHIPID2					0x5
 
 #define MAX8973_MAX_VOUT_REG				2
+#define MAX8973_MAX_REG					4
 
 /* MAX8973_VOUT */
 #define MAX8973_VOUT_ENABLE				BIT(7)
@@ -105,9 +106,11 @@ struct max8973_chip {
 	struct regulator_desc desc;
 	struct regmap *regmap;
 	bool enable_external_control;
+	bool enable_state;
 	int dvs_gpio;
 	int ext_control_gpio;
 	int lru_index[MAX8973_MAX_VOUT_REG];
+	int cache_reg_val[MAX8973_MAX_REG];
 	int curr_vout_val[MAX8973_MAX_VOUT_REG];
 	int curr_vout_reg;
 	int curr_gpio_val;
@@ -286,6 +289,90 @@ static int max8973_set_ramp_delay(struct regulator_dev *rdev,
 		dev_err(max->dev, "register %d update failed, %d",
 				MAX8973_CONTROL1, ret);
 	return ret;
+}
+static int max8973_dcdc_enable(struct regulator_dev *rdev)
+{
+	struct max8973_chip *max = rdev_get_drvdata(rdev);
+	int ret;
+	int i;
+
+	if (max->enable_external_control
+		&& gpio_is_valid(max->ext_control_gpio)) {
+		for (i = 0; i < MAX8973_MAX_REG; ++i) {
+			ret = regmap_write(max->regmap, i,
+						 max->cache_reg_val[i]);
+			regmap_read(max->regmap, i, &max->cache_reg_val[i]);
+			if (ret < 0) {
+				dev_err(max->dev,
+					"reg %d write failed, err = %d\n",
+					i, ret);
+				return ret;
+			}
+		}
+	}
+
+	ret = regmap_update_bits(max->regmap, MAX8973_VOUT,
+				MAX8973_VOUT_ENABLE, MAX8973_VOUT_ENABLE);
+	if (ret < 0) {
+		dev_err(max->dev, "reg %d update failed, err = %d\n",
+			MAX8973_VOUT, ret);
+		return ret;
+	}
+
+	if (max->enable_external_control
+		&& gpio_is_valid(max->ext_control_gpio)) {
+		/* Make sure the gpio pin is set */
+		gpio_set_value_cansleep(max->ext_control_gpio, 1);
+		gpio_get_value_cansleep(max->ext_control_gpio);
+	}
+
+	max->enable_state = true;
+	return 0;
+}
+
+static int max8973_dcdc_disable(struct regulator_dev *rdev)
+{
+	struct max8973_chip *max = rdev_get_drvdata(rdev);
+	int ret;
+	int i;
+
+	if (max->enable_external_control
+		&& gpio_is_valid(max->ext_control_gpio)) {
+		for (i = 0; i < MAX8973_MAX_REG; ++i) {
+			ret = regmap_read(max->regmap, i,
+						&max->cache_reg_val[i]);
+			if (ret < 0) {
+				dev_err(max->dev,
+					"reg %d read failed, err = %d\n",
+					i, ret);
+				return ret;
+			}
+		}
+		gpio_set_value_cansleep(max->ext_control_gpio, 0);
+	} else {
+		ret = regmap_update_bits(max->regmap, MAX8973_VOUT,
+						MAX8973_VOUT_ENABLE, 0);
+		if (ret < 0) {
+			dev_err(max->dev,
+				"reg %d update failed, err = %d\n",
+				MAX8973_VOUT, ret);
+			return ret;
+		}
+	}
+
+	max->enable_state = false;
+	return 0;
+}
+
+static int max8973_dcdc_is_enabled(struct regulator_dev *rdev)
+{
+	struct max8973_chip *max = rdev_get_drvdata(rdev);
+
+	if (max->enable_external_control
+		&& gpio_is_valid(max->ext_control_gpio))
+		return max->enable_state;
+	else
+		return regulator_is_enabled_regmap(rdev);
 }
 
 static const struct regulator_ops max8973_dcdc_ops = {
@@ -566,32 +653,27 @@ static int max8973_probe(struct i2c_client *client,
 		max->ops.enable = regulator_enable_regmap;
 		max->ops.disable = regulator_disable_regmap;
 		max->ops.is_enabled = regulator_is_enabled_regmap;
-
-		/*
-		 * External control is not configured, but external pin is
-		 * provided so ensure it does not affect regulator state.
-		 * (EN Pin to LOW for MAX8973, nSHDN pin HIGH for MAX77621)
-		 */
-		if (gpio_is_valid(max->ext_control_gpio)) {
-			gpio_flags = (max->id == MAX77621) ?
-				GPIOF_OUT_INIT_HIGH : GPIOF_OUT_INIT_LOW;
-			ret = devm_gpio_request_one(max->dev,
-				max->ext_control_gpio, gpio_flags,
-				"max8973-enable");
-			if (ret < 0) {
-				dev_err(max->dev, "failed to request external control gpio: %d\n",
-					ret);
-				return ret;
-			}
-		}
 	} else if (gpio_is_valid(max->ext_control_gpio)) {
-		config.ena_gpio = max->ext_control_gpio;
-		if (max->id == MAX77621) {
-			config.ena_gpio_flags = GPIOF_OUT_INIT_HIGH;
-			config.ena_gpio_invert = false;
-		} else {
-			config.ena_gpio_flags = GPIOF_OUT_INIT_LOW;
-			config.ena_gpio_invert = true;
+		max->ops.enable = max8973_dcdc_enable;
+		max->ops.disable = max8973_dcdc_disable;
+		max->ops.is_enabled = max8973_dcdc_is_enabled;
+	}
+
+	/*
+	 * Regardless of enabing external control or not, external
+	 * pin is provided so ensure it does not affect regulator state.
+	 * (EN Pin to LOW for MAX8973, nSHDN pin HIGH for MAX77621)
+	 */
+	if (gpio_is_valid(max->ext_control_gpio)) {
+		gpio_flags = (max->id == MAX77621) ?
+			GPIOF_OUT_INIT_HIGH : GPIOF_OUT_INIT_LOW;
+		ret = devm_gpio_request_one(max->dev,
+			max->ext_control_gpio, gpio_flags,
+			"max8973-enable");
+		if (ret < 0) {
+			dev_err(max->dev, "failed to request external control gpio: %d\n",
+				ret);
+			return ret;
 		}
 	}
 
@@ -633,6 +715,21 @@ static int max8973_probe(struct i2c_client *client,
 	if (ret < 0) {
 		dev_err(max->dev, "Max8973 Init failed, err = %d\n", ret);
 		return ret;
+	}
+
+	if (max->enable_external_control
+		&& gpio_is_valid(max->ext_control_gpio)) {
+		int i;
+		for (i = 0; i < MAX8973_MAX_REG; ++i) {
+			ret = regmap_read(max->regmap, i,
+					&max->cache_reg_val[i]);
+			if (ret < 0) {
+				dev_err(max->dev,
+					"reg %d read failed, err = %d\n",
+					i, ret);
+				return ret;
+			}
+		}
 	}
 
 	config.dev = &client->dev;

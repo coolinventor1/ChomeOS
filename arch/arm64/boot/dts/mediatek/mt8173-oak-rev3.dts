@@ -1,0 +1,47 @@
+/*
+ * Copyright 2015 MediaTek Inc.
+ * Author: Eddie Huang <eddie.huang@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/dts-v1/;
+#include "mt8173-oak.dtsi"
+
+/ {
+	model = "Mediatek Oak rev3 board";
+	compatible = "google,oak-rev3", "google,oak", "mediatek,mt8173";
+};
+
+&dsi_out {
+	remote-endpoint = <&dsi_in>;
+};
+
+&i2c4 {
+	#address-cells = <0x1>;
+	#size-cells = <0>;
+
+	ps8640: edp-bridge@18 {
+		compatible = "parade,ps8640";
+		reg = <0x18>;
+		edid_reg = <0x50>;
+		power-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
+		power-1v2-gpios = <&pio 30 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
+		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
+		disp-bdg-supply = <&mt6397_vgp2_reg>;
+		mediatek,panel = <&panel>;
+		port {
+			dsi_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+};

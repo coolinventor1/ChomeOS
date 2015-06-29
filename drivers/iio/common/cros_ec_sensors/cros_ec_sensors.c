@@ -361,9 +361,16 @@ static int ec_sensors_read(struct iio_dev *indio_dev,
 			*val = CROS_EC_SENSORS_RESP(st)->kb_wake_angle.ret;
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
+		if (sensor_num == UNKNOWN_SENSOR_NUM) {
+			dev_err(&indio_dev->dev,
+				"frequency: index must not channel angle\n");
+			ret = -EIO;
+		}
+
 		CROS_EC_SENSORS_PARAM(st)->cmd = MOTIONSENSE_CMD_EC_RATE;
 		CROS_EC_SENSORS_PARAM(st)->ec_rate.data =
 			EC_MOTION_SENSE_NO_VALUE;
+		CROS_EC_SENSORS_PARAM(st)->ec_rate.sensor_num = sensor_num;
 
 		if (send_motion_host_cmd(&st->core))
 			ret = -EIO;
@@ -450,6 +457,7 @@ static int ec_sensors_write(struct iio_dev *indio_dev,
 	case IIO_CHAN_INFO_SAMP_FREQ:
 		CROS_EC_SENSORS_PARAM(st)->cmd = MOTIONSENSE_CMD_EC_RATE;
 		CROS_EC_SENSORS_PARAM(st)->ec_rate.data = val;
+		CROS_EC_SENSORS_PARAM(st)->sensor_range.sensor_num = sensor_num;
 
 		if (send_motion_host_cmd(&st->core))
 			return -EIO;

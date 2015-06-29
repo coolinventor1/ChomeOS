@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f390710b_be1ab073",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T19:50:14Z",
+      "side": 1,
+      "message": "I\u0027m assuming that all of these operations are safe whether or not the tty, work, and lock have been initialized.",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 45
+      },
+      "revId": "ce81f8c672e1d7a14f26546ebc4e7cdc518098be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

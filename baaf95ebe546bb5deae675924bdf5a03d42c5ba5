@@ -22,6 +22,30 @@
       "revId": "baaf95ebe546bb5deae675924bdf5a03d42c5ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f6419f_6b8ae174",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:41:13Z",
+      "side": 1,
+      "message": "Good catch.  Done.",
+      "parentUuid": "53277df4_2a529fe2",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 30
+      },
+      "revId": "baaf95ebe546bb5deae675924bdf5a03d42c5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -71,6 +71,16 @@
 
 	panel: panel {
 		compatible = "innolux,n116bge";
+		power-supply = <&panel_fixed_3v3>;
+	};
+
+	panel_fixed_3v3: fixedregulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "PANEL_3V3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&pio 41 0>;
+		enable-active-high;
 	};
 
 	sdio_fixed_3v3: fixedregulator@0 {

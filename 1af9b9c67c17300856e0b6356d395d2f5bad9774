@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73a3a180_a62e2895",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T16:22:22Z",
+      "side": 1,
+      "message": "These should retrigger call to DVFS, instead of the timer based calls used now.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3333e921_640cc446",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T16:22:22Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird you define the first parameter with name pmu in one patch, and rename to priv in a following patch.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3333e921_c4103058",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T16:22:22Z",
+      "side": 1,
+      "message": "There\u0027s no such flag.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "133a65f6_608af26b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T16:22:22Z",
+      "side": 1,
+      "message": "Ok, seems pmu_perfmon_cmd definition was just in wrong patch. This one deletes it and replaces with the real one.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3333e921_e417344a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-06-29T16:22:22Z",
+      "side": 1,
+      "message": "No such flag.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -20,6 +20,10 @@
 	compatible = "google,oak-rev2", "google,oak", "mediatek,mt8173";
 };
 
+&backlight_lcd {
+    power-supply = <&mt6397_vio18_reg>;
+};
+
 &dsi_out {
 	remote-endpoint = <&dsi_in>;
 };

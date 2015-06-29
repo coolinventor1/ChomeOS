@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3deb1f5_8f553596",
+        "filename": "drivers/gpu/drm/nouveau/dispnv04/crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "This will only be used for dGPU, so you probably can keep it L2-cached.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 13,
+        "endLine": 1132,
+        "endChar": 15
+      },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee9eefa_d1e02448",
         "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
         "patchSetId": 2
@@ -37,6 +60,132 @@
       "side": 1,
       "message": "Not a bad idea. Actually I\u0027m not very used to the structure of modules in nouveau, so I hoped someone will point the correct place in review (and fortunately I wasn\u0027t wrong about it, thanks :)).",
       "parentUuid": "3ee9eefa_d1e02448",
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934d75b1_1c8f1536",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "As a future optimization: doing this operation per-object might prove to be more costly than it should, especially since we are flushing the whole cache every time. Hopefully we can find a single point (job submission?) where all these syncs can be factorized into one.",
+      "range": {
+        "startLine": 514,
+        "startChar": 30,
+        "endLine": 514,
+        "endChar": 32
+      },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3436d7f_1e8f0d36",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "Is this one actually necessary? Dumb displays are sometimes used as framebuffers, so I suspect there are ways to perform the synchronization explicitly?",
+      "range": {
+        "startLine": 885,
+        "startChar": 11,
+        "endLine": 885,
+        "endChar": 38
+      },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b33ef9ea_1dd433e4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fbcon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "Is it necessary to make this one uncached as well?",
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53bbfd9f_4a61738a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "I think we should also make cacheable \u003d false if NOUVEAU_GEM_DOMAIN_COHERENT is set (otherwise coherency at all times between CPU and GPU will not be guaranteed).",
+      "range": {
+        "startLine": 254,
+        "startChar": 51,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934d75b1_5c899d2c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "I wonder if this single invalidate would not be enough (e.g. no need to invalidate when flushing every single object). What do you think?",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 28
+      },
+      "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3deb1f5_4fb3cd8a",
+        "filename": "drivers/gpu/drm/nouveau/nv50_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-06-29T04:25:06Z",
+      "side": 1,
+      "message": "Again, it is probably not required to bother about making these objects uncached, since they are only used on dGPU.",
       "revId": "7ba18477f9893c6bf13b701744c1bffe6abbe764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

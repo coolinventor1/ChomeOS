@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93a1f560_03658d13",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fbb585_0cba570e",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93fbb585_2cdc7356",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-29T19:58:03Z",
       "side": 1,
       "message": "Should disable vdd_3v3 if enabling vdd_1v8 fails.",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 3
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "332a09c0_09336932",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fbb585_2cdc7356",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "53277df4_4a2393b1",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f390710b_7e2428bc",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138ee5ef_87c52506",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-29T19:58:03Z",
       "side": 1,
       "message": "Just propagate the return value of rfkill_register().",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f6419f_eb2b7135",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138ee5ef_87c52506",
       "range": {
         "startLine": 289,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "132185e2_a8fa1bb1",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f390710b_7ecf4856",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 0
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73f6419f_8bf74dc9",
         "filename": "drivers/misc/bluedroid_pm.c",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-29T19:58:03Z",
       "side": 1,
       "message": "IMO it\u0027s cleaner to use multiple goto labels and then jump to the appropriate one depending on where we fail, e.g.:\n\n    ...\nfree_wakelock:\n    wake_lock_destroy(...);\nunregister_rfkill:\n    rfkill_unregister(...);\nfree_rfkill:\n    rfkill_destroy(...);\n    return ret;",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 37
+      },
+      "revId": "e6c57def96a9600ba142cf432b9c00be4028cf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "132185e2_4816ff84",
+        "filename": "drivers/misc/bluedroid_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1117279
+      },
+      "writtenOn": "2015-06-29T20:17:06Z",
+      "side": 1,
+      "message": "I refactored a little and removed the goto labels completely.  What do you think?",
+      "parentUuid": "73f6419f_8bf74dc9",
       "range": {
         "startLine": 309,
         "startChar": 0,

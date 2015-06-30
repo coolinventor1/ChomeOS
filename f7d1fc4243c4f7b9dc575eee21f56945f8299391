@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5383fd1c_c4d592ae",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-30T23:21:59Z",
+      "side": 1,
+      "message": "Maybe you should refcount it? Also it would be great if you split this issue from the reset control fix.",
+      "revId": "f7d1fc4243c4f7b9dc575eee21f56945f8299391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

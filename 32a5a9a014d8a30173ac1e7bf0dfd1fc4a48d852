@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13afc590_d81aed74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-06-30T12:12:45Z",
+      "side": 1,
+      "message": "Weird CR here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33b849d4_b961bf08",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-06-30T12:12:45Z",
+      "side": 1,
+      "message": "You should get rid of EXPORT_SYMBOL here and below as well. You also have to modify the commit message to fit the code change.",
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

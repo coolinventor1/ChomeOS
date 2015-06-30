@@ -10,6 +10,8 @@
 #ifndef TEGRA_DC_H
 #define TEGRA_DC_H 1
 
+#include <drm/drm_crtc.h>
+
 #define DC_CMD_GENERAL_INCR_SYNCPT		0x000
 #define DC_CMD_GENERAL_INCR_SYNCPT_CNTRL	0x001
 #define  SYNCPT_CNTRL_NO_STALL   (1 << 8)
@@ -448,5 +450,9 @@
 #define DC_WINBUF_AD_UFLOW_STATUS		0xbca
 #define DC_WINBUF_BD_UFLOW_STATUS		0xdca
 #define DC_WINBUF_CD_UFLOW_STATUS		0xfca
+
+void tegra_dc_update_emc_pre_commit(struct drm_crtc *crtc,
+				    struct drm_crtc_state *old_crtc_state);
+void tegra_dc_update_emc_post_commit(struct drm_crtc *crtc);
 
 #endif /* TEGRA_DC_H */

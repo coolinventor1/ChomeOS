@@ -516,6 +516,8 @@ void mediatek_drm_debugfs_init(struct drm_device *dev)
 	struct platform_device *pdev;
 	struct mtk_dsi *dsi;
 
+	return;
+
 	DRM_INFO("mediatek_drm_debugfs_init\n");
 	mtkdrm_dbgfs = debugfs_create_file("mtkdrm", S_IFREG | S_IRUGO |
 			S_IWUSR | S_IWGRP, NULL, (void *)0, &debug_fops);

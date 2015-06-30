@@ -14,15 +14,19 @@
 #ifndef MEDIATEK_DRM_DDP_COMP_H
 #define MEDIATEK_DRM_DDP_COMP_H
 
+#define OVL_LAYER_NR	4
+
 void mediatek_ovl_enable_vblank(void __iomem *disp_base);
 void mediatek_ovl_disable_vblank(void __iomem *disp_base);
 void mediatek_ovl_clear_vblank(void __iomem *disp_base);
 void mediatek_od_enable_vblank(void __iomem *drm_disp_base);
 void mediatek_od_disable_vblank(void __iomem *drm_disp_base);
 void mediatek_od_clear_vblank(void __iomem *drm_disp_base);
+void mediatek_ovl_layer_on(void __iomem *ovl_base);
+void mediatek_ovl_layer_off(void __iomem *ovl_base);
 void mediatek_ovl_layer_addr(void __iomem *ovl_base,
 	unsigned int addr);
-void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
+void mediatek_ovl_layer_config(void __iomem *ovl_base,
 		unsigned int addr, unsigned int width, unsigned int height,
 		unsigned int pitch,	unsigned int format);
 void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,

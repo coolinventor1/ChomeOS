@@ -16,6 +16,24 @@
       "revId": "fa0f595ae94e19fbe9bd3906e742cb15076f82e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13afc590_b83459e6",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-30T15:53:24Z",
+      "side": 1,
+      "message": "Ehm, it was supposed to be return -EIO in the if block directly.",
+      "parentUuid": "f3b151f2_bad52daf",
+      "revId": "fa0f595ae94e19fbe9bd3906e742cb15076f82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

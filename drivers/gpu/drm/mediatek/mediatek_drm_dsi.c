@@ -50,335 +50,292 @@
 #define DSI_VIDEO_FIFO_DEPTH (1920 / 4)
 #define DSI_HOST_FIFO_DEPTH 64
 
-#define DSI_START		0x00
+#define DSI_START	0x00
 
 #define	DSI_CON_CTRL	0x10
-#define		DSI_RESET		(1)
+#define DSI_RESET	BIT(0)
 
 #define	DSI_MODE_CTRL	0x14
-#define		MODE	2
-#define		CMD_MODE	0
-#define		SYNC_PULSE_MODE	1
-#define		SYNC_EVENT_MODE	2
-#define		BURST_MODE	3
-#define		FRM_MODE	(1<<16)
-#define		MIX_MODE	(1<<17)
+#define MODE		(3)
+#define CMD_MODE	0
+#define SYNC_PULSE_MODE	1
+#define SYNC_EVENT_MODE	2
+#define BURST_MODE	3
+#define FRM_MODE	BIT(16)
+#define MIX_MODE	BIT(17)
 
 #define DSI_TXRX_CTRL	0x18
-#define		VC_NUM	(2<<0)
-#define		LANE_NUM	(0xf<<2)
-#define		DIS_EOT		(1<<6)
-#define		NULL_EN		(1<<7)
-#define		TE_FREERUN	(1<<8)
-#define		EXT_TE_EN	(1<<9)
-#define		EXT_TE_EDGE	(1<<10)
-#define		MAX_RTN_SIZE	(0xf<<12)
-#define		HSTX_CKLP_EN	(1<<16)
+#define VC_NUM		(2 << 0)
+#define LANE_NUM	(0xf << 2)
+#define DIS_EOT		BIT(6)
+#define NULL_EN		BIT(7)
+#define TE_FREERUN	BIT(8)
+#define EXT_TE_EN	BIT(9)
+#define EXT_TE_EDGE	BIT(10)
+#define MAX_RTN_SIZE	(0xf << 12)
+#define HSTX_CKLP_EN	BIT(16)
 
 #define DSI_PSCTRL		0x1c
-#define		DSI_PS_WC		0x3fff
-#define		DSI_PS_SEL	 (2<<16)
-#define			PACKED_PS_16BIT_RGB565		(0<<16)
-#define			LOOSELY_PS_18BIT_RGB666		(1<<16)
-#define			PACKED_PS_18BIT_RGB666		(2<<16)
-#define			PACKED_PS_24BIT_RGB888		(3<<16)
+#define DSI_PS_WC		0x3fff
+#define DSI_PS_SEL		(3 << 16)
+#define PACKED_PS_16BIT_RGB565	(0 << 16)
+#define LOOSELY_PS_18BIT_RGB666	(1 << 16)
+#define PACKED_PS_18BIT_RGB666	(2 << 16)
+#define PACKED_PS_24BIT_RGB888	(3 << 16)
 
 #define DSI_VSA_NL		0x20
 #define DSI_VBP_NL		0x24
 #define DSI_VFP_NL		0x28
-
 #define DSI_VACT_NL		0x2C
-
 #define DSI_HSA_WC		0x50
 #define DSI_HBP_WC		0x54
 #define DSI_HFP_WC		0x58
 
-#define	DSI_HSTX_CKL_WC	0x64
+#define DSI_HSTX_CKL_WC	0x64
 
 #define DSI_PHY_LCCON	0x104
-	#define LC_HS_TX_EN					(1)
-	#define LC_ULPM_EN					(1<<1)
-	#define LC_WAKEUP_EN				(1<<2)
+#define LC_HS_TX_EN	BIT(0)
+#define LC_ULPM_EN	BIT(1)
+#define LC_WAKEUP_EN	BIT(2)
 
 #define DSI_PHY_LD0CON	0x108
-#define		LD0_HS_TX_EN	(1)
-#define		LD0_ULPM_EN	(1<<1)
-#define		LD0_WAKEUP_EN	(1<<2)
+#define LD0_HS_TX_EN	BIT(0)
+#define LD0_ULPM_EN	BIT(1)
+#define LD0_WAKEUP_EN	BIT(2)
 
-#define	DSI_PHY_TIMECON0	0x0110
-#define		LPX		(0xff<<0)
-#define		HS_PRPR		(0xff<<8)
-#define		HS_ZERO		(0xff<<16)
-#define		HS_TRAIL	(0xff<<24)
+#define DSI_PHY_TIMECON0	0x110
+#define LPX		(0xff << 0)
+#define HS_PRPR		(0xff << 8)
+#define HS_ZERO		(0xff << 16)
+#define HS_TRAIL	(0xff << 24)
 
-#define	DSI_PHY_TIMECON1	0x0114
-#define		TA_GO		(0xff<<0)
-#define		TA_SURE		(0xff<<8)
-#define		TA_GET		(0xff<<16)
-#define		DA_HS_EXIT	(0xff<<24)
+#define DSI_PHY_TIMECON1	0x114
+#define TA_GO		(0xff << 0)
+#define TA_SURE		(0xff << 8)
+#define TA_GET		(0xff << 16)
+#define DA_HS_EXIT	(0xff << 24)
 
-#define	DSI_PHY_TIMECON2	0x0118
-#define		CONT_DET	(0xff<<0)
-#define		CLK_ZERO	(0xff<<16)
-#define		CLK_TRAIL	(0xff<<24)
+#define DSI_PHY_TIMECON2	0x118
+#define CONT_DET	(0xff << 0)
+#define CLK_ZERO	(0xff << 16)
+#define CLK_TRAIL	(0xff << 24)
 
-#define	DSI_PHY_TIMECON3	0x011c
-#define		CLK_HS_PRPR	(0xff<<0)
-#define		CLK_HS_POST	(0xff<<8)
-#define		CLK_HS_EXIT	(0xff<<16)
+#define DSI_PHY_TIMECON3	0x11c
+#define CLK_HS_PRPR	(0xff << 0)
+#define CLK_HS_POST	(0xff << 8)
+#define CLK_HS_EXIT	(0xff << 16)
 
-#define	MIPITX_DSI0_CON		0x00
-#define		RG_DSI0_LDOCORE_EN	(1)
-#define		RG_DSI0_CKG_LDOOUT_EN	(1<<1)
-#define		RG_DSI0_BCLK_SEL	(3<<2)
-#define		RG_DSI0_LD_IDX_SEL	(7<<4)
-#define		RG_DSI0_PHYCLK_SEL	(2<<8)
-#define		RG_DSI0_DSICLK_FREQ_SEL	(1<<10)
-#define		RG_DSI0_LPTX_CLMP_EN	(1<<11)
+#define MIPITX_DSI0_CON		0x00
+#define RG_DSI0_LDOCORE_EN	BIT(0)
+#define RG_DSI0_CKG_LDOOUT_EN	BIT(1)
+#define RG_DSI0_BCLK_SEL	(3 << 2)
+#define RG_DSI0_LD_IDX_SEL	(7 << 4)
+#define RG_DSI0_PHYCLK_SEL	(2 << 8)
+#define RG_DSI0_DSICLK_FREQ_SEL	BIT(10)
+#define RG_DSI0_LPTX_CLMP_EN	BIT(11)
 
 #define	MIPITX_DSI0_CLOCK_LANE	0x04
-#define		RG_DSI0_LNTC_LDOOUT_EN		(1)
-#define		RG_DSI0_LNTC_CKLANE_EN		(1<<1)
-#define		RG_DSI0_LNTC_LPTX_IPLUS1	(1<<2)
-#define		RG_DSI0_LNTC_LPTX_IPLUS2	(1<<3)
-#define		RG_DSI0_LNTC_LPTX_IMINUS	(1<<4)
-#define		RG_DSI0_LNTC_LPCD_IPLUS		(1<<5)
-#define		RG_DSI0_LNTC_LPCD_IMLUS		(1<<6)
-#define		RG_DSI0_LNTC_RT_CODE		(0xf<<8)
+#define RG_DSI0_LNTC_LDOOUT_EN		BIT(0)
+#define RG_DSI0_LNTC_CKLANE_EN		BIT(1)
+#define RG_DSI0_LNTC_LPTX_IPLUS1	BIT(2)
+#define RG_DSI0_LNTC_LPTX_IPLUS2	BIT(3)
+#define RG_DSI0_LNTC_LPTX_IMINUS	BIT(4)
+#define RG_DSI0_LNTC_LPCD_IPLUS		BIT(5)
+#define RG_DSI0_LNTC_LPCD_IMLUS		BIT(6)
+#define RG_DSI0_LNTC_RT_CODE		(0xf << 8)
 
 #define	MIPITX_DSI0_DATA_LANE0	0x08
-#define		RG_DSI0_LNT0_LDOOUT_EN		(1)
-#define		RG_DSI0_LNT0_CKLANE_EN		(1<<1)
-#define		RG_DSI0_LNT0_LPTX_IPLUS1	(1<<2)
-#define		RG_DSI0_LNT0_LPTX_IPLUS2	(1<<3)
-#define		RG_DSI0_LNT0_LPTX_IMINUS	(1<<4)
-#define		RG_DSI0_LNT0_LPCD_IPLUS		(1<<5)
-#define		RG_DSI0_LNT0_LPCD_IMINUS	(1<<6)
-#define		RG_DSI0_LNT0_RT_CODE		(0xf<<8)
+#define RG_DSI0_LNT0_LDOOUT_EN		BIT(0)
+#define RG_DSI0_LNT0_CKLANE_EN		BIT(1)
+#define RG_DSI0_LNT0_LPTX_IPLUS1	BIT(2)
+#define RG_DSI0_LNT0_LPTX_IPLUS2	BIT(3)
+#define RG_DSI0_LNT0_LPTX_IMINUS	BIT(4)
+#define RG_DSI0_LNT0_LPCD_IPLUS		BIT(5)
+#define RG_DSI0_LNT0_LPCD_IMINUS	BIT(6)
+#define RG_DSI0_LNT0_RT_CODE		(0xf << 8)
 
 #define	MIPITX_DSI0_DATA_LANE1	0x0c
-#define		RG_DSI0_LNT1_LDOOUT_EN		(1)
-#define		RG_DSI0_LNT1_CKLANE_EN		(1<<1)
-#define		RG_DSI0_LNT1_LPTX_IPLUS1	(1<<2)
-#define		RG_DSI0_LNT1_LPTX_IPLUS2	(1<<3)
-#define		RG_DSI0_LNT1_LPTX_IMINUS	(1<<4)
-#define		RG_DSI0_LNT1_LPCD_IPLUS		(1<<5)
-#define		RG_DSI0_LNT1_LPCD_IMINUS	(1<<6)
-#define		RG_DSI0_LNT1_RT_CODE		(0xf<<8)
+#define RG_DSI0_LNT1_LDOOUT_EN		BIT(0)
+#define RG_DSI0_LNT1_CKLANE_EN		BIT(1)
+#define RG_DSI0_LNT1_LPTX_IPLUS1	BIT(2)
+#define RG_DSI0_LNT1_LPTX_IPLUS2	BIT(3)
+#define RG_DSI0_LNT1_LPTX_IMINUS	BIT(4)
+#define RG_DSI0_LNT1_LPCD_IPLUS		BIT(5)
+#define RG_DSI0_LNT1_LPCD_IMINUS	BIT(6)
+#define RG_DSI0_LNT1_RT_CODE		(0xf << 8)
 
 #define	MIPITX_DSI0_DATA_LANE2	0x10
-#define		RG_DSI0_LNT2_LDOOUT_EN		(1)
-#define		RG_DSI0_LNT2_CKLANE_EN		(1<<1)
-#define		RG_DSI0_LNT2_LPTX_IPLUS1	(1<<2)
-#define		RG_DSI0_LNT2_LPTX_IPLUS2	(1<<3)
-#define		RG_DSI0_LNT2_LPTX_IMINUS	(1<<4)
-#define		RG_DSI0_LNT2_LPCD_IPLUS		(1<<5)
-#define		RG_DSI0_LNT2_LPCD_IMINUS	(1<<6)
-#define		RG_DSI0_LNT2_RT_CODE		(0xf<<8)
+#define RG_DSI0_LNT2_LDOOUT_EN		BIT(0)
+#define RG_DSI0_LNT2_CKLANE_EN		BIT(1)
+#define RG_DSI0_LNT2_LPTX_IPLUS1	BIT(2)
+#define RG_DSI0_LNT2_LPTX_IPLUS2	BIT(3)
+#define RG_DSI0_LNT2_LPTX_IMINUS	BIT(4)
+#define RG_DSI0_LNT2_LPCD_IPLUS		BIT(5)
+#define RG_DSI0_LNT2_LPCD_IMINUS	BIT(6)
+#define RG_DSI0_LNT2_RT_CODE		(0xf << 8)
 
 #define	MIPITX_DSI0_DATA_LANE3	0x14
-#define		RG_DSI0_LNT3_LDOOUT_EN		(1)
-#define		RG_DSI0_LNT3_CKLANE_EN		(1<<1)
-#define		RG_DSI0_LNT3_LPTX_IPLUS1	(1<<2)
-#define		RG_DSI0_LNT3_LPTX_IPLUS2	(1<<3)
-#define		RG_DSI0_LNT3_LPTX_IMINUS	(1<<4)
-#define		RG_DSI0_LNT3_LPCD_IPLUS		(1<<5)
-#define		RG_DSI0_LNT3_LPCD_IMINUS	(1<<6)
-#define		RG_DSI0_LNT3_RT_CODE		(0xf<<8)
+#define RG_DSI0_LNT3_LDOOUT_EN		BIT(0)
+#define RG_DSI0_LNT3_CKLANE_EN		BIT(1)
+#define RG_DSI0_LNT3_LPTX_IPLUS1	BIT(2)
+#define RG_DSI0_LNT3_LPTX_IPLUS2	BIT(3)
+#define RG_DSI0_LNT3_LPTX_IMINUS	BIT(4)
+#define RG_DSI0_LNT3_LPCD_IPLUS		BIT(5)
+#define RG_DSI0_LNT3_LPCD_IMINUS	BIT(6)
+#define RG_DSI0_LNT3_RT_CODE		(0xf << 8)
 
 #define	MIPITX_DSI_TOP_CON	0x40
-#define		RG_DSI_LNT_INTR_EN		(1)
-#define		RG_DSI_LNT_HS_BIAS_EN		(1<<1)
-#define		RG_DSI_LNT_IMP_CAL_EN		(1<<2)
-#define		RG_DSI_LNT_TESTMODE_EN		(1<<3)
-#define		RG_DSI_LNT_IMP_CAL_CODE		(0xf<<4)
-#define		RG_DSI_LNT_AIO_SEL		(7<<8)
-#define		RG_DSI_PAD_TIE_LOW_EN		(1<<11)
-#define		RG_DSI_DEBUG_INPUT_EN		(1<<12)
-#define		RG_DSI_PRESERVE			(7<<13)
+#define RG_DSI_LNT_INTR_EN		BIT(0)
+#define RG_DSI_LNT_HS_BIAS_EN		BIT(1)
+#define RG_DSI_LNT_IMP_CAL_EN		BIT(2)
+#define RG_DSI_LNT_TESTMODE_EN		BIT(3)
+#define RG_DSI_LNT_IMP_CAL_CODE		(0xf << 4)
+#define RG_DSI_LNT_AIO_SEL		(7 << 8)
+#define RG_DSI_PAD_TIE_LOW_EN		BIT(11)
+#define RG_DSI_DEBUG_INPUT_EN		BIT(12)
+#define RG_DSI_PRESERVE			(7 << 13)
 
 #define	MIPITX_DSI_BG_CON	0x44
-#define		RG_DSI_BG_CORE_EN		1
-#define		RG_DSI_BG_CKEN			(1<<1)
-#define		RG_DSI_BG_DIV			(0x3<<2)
-#define		RG_DSI_BG_FAST_CHARGE		(1<<4)
-#define		RG_DSI_V12_SEL			(7<<5)
-#define		RG_DSI_V10_SEL			(7<<8)
-#define		RG_DSI_V072_SEL			(7<<11)
-#define		RG_DSI_V04_SEL			(7<<14)
-#define		RG_DSI_V032_SEL			(7<<17)
-#define		RG_DSI_V02_SEL			(7<<20)
-#define		RG_DSI_BG_R1_TRIM		(0xf<<24)
-#define		RG_DSI_BG_R2_TRIM		(0xf<<28)
+#define RG_DSI_BG_CORE_EN		BIT(0)
+#define RG_DSI_BG_CKEN			BIT(1)
+#define RG_DSI_BG_DIV			(0x3 << 2)
+#define RG_DSI_BG_FAST_CHARGE		BIT(4)
+#define RG_DSI_V12_SEL			(7 << 5)
+#define RG_DSI_V10_SEL			(7 << 8)
+#define RG_DSI_V072_SEL			(7 << 11)
+#define RG_DSI_V04_SEL			(7 << 14)
+#define RG_DSI_V032_SEL			(7 << 17)
+#define RG_DSI_V02_SEL			(7 << 20)
+#define RG_DSI_BG_R1_TRIM		(0xf << 24)
+#define RG_DSI_BG_R2_TRIM		(0xf << 28)
 
 #define	MIPITX_DSI_PLL_CON0	0x50
-#define		RG_DSI0_MPPLL_PLL_EN		(1<<0)
-#define		RG_DSI0_MPPLL_PREDIV		(3<<1)
-#define		RG_DSI0_MPPLL_TXDIV0		(3<<3)
-#define		RG_DSI0_MPPLL_TXDIV1		(3<<5)
-#define		RG_DSI0_MPPLL_POSDIV		(7<<7)
-#define		RG_DSI0_MPPLL_MONVC_EN		(1<<10)
-#define		RG_DSI0_MPPLL_MONREF_EN		(1<<11)
-#define		RG_DSI0_MPPLL_VOD_EN		(1<<12)
+#define RG_DSI0_MPPLL_PLL_EN		BIT(0)
+#define RG_DSI0_MPPLL_PREDIV		(3 << 1)
+#define RG_DSI0_MPPLL_TXDIV0		(3 << 3)
+#define RG_DSI0_MPPLL_TXDIV1		(3 << 5)
+#define RG_DSI0_MPPLL_POSDIV		(7 << 7)
+#define RG_DSI0_MPPLL_MONVC_EN		BIT(10)
+#define RG_DSI0_MPPLL_MONREF_EN		BIT(11)
+#define RG_DSI0_MPPLL_VOD_EN		BIT(12)
 
 #define	MIPITX_DSI_PLL_CON1	0x54
-#define		RG_DSI0_MPPLL_SDM_FRA_EN	(1)
-#define		RG_DSI0_MPPLL_SDM_SSC_PH_INIT	(1<<1)
-#define		RG_DSI0_MPPLL_SDM_SSC_EN	(1<<2)
-#define		RG_DSI0_MPPLL_SDM_SSC_PRD	(0xffff<<16)
+#define RG_DSI0_MPPLL_SDM_FRA_EN	BIT(0)
+#define RG_DSI0_MPPLL_SDM_SSC_PH_INIT	BIT(1)
+#define RG_DSI0_MPPLL_SDM_SSC_EN	BIT(2)
+#define RG_DSI0_MPPLL_SDM_SSC_PRD	(0xffff << 16)
 
 #define	MIPITX_DSI_PLL_CON2	0x58
 
 #define	MIPITX_DSI_PLL_PWR	0x68
-#define		RG_DSI_MPPLL_SDM_PWR_ON		(1<<0)
-#define		RG_DSI_MPPLL_SDM_ISO_EN		(1<<1)
-#define		RG_DSI_MPPLL_SDM_PWR_ACK	(1<<8)
+#define RG_DSI_MPPLL_SDM_PWR_ON		BIT(0)
+#define RG_DSI_MPPLL_SDM_ISO_EN		BIT(1)
+#define RG_DSI_MPPLL_SDM_PWR_ACK	BIT(8)
 
 #define	MIPITX_DSI_SW_CTRL	0x80
-#define		SW_CTRL_EN			(1<<0)
+#define SW_CTRL_EN			BIT(0)
 
 #define	MIPITX_DSI_SW_CTRL_CON0	0x84
-#define		SW_LNTC_LPTX_PRE_OE		(1<<0)
-#define		SW_LNTC_LPTX_OE			(1<<1)
-#define		SW_LNTC_LPTX_P			(1<<2)
-#define		SW_LNTC_LPTX_N			(1<<3)
-#define		SW_LNTC_HSTX_PRE_OE		(1<<4)
-#define		SW_LNTC_HSTX_OE			(1<<5)
-#define		SW_LNTC_HSTX_ZEROCLK		(1<<6)
-#define		SW_LNT0_LPTX_PRE_OE		(1<<7)
-#define		SW_LNT0_LPTX_OE			(1<<8)
-#define		SW_LNT0_LPTX_P			(1<<9)
-#define		SW_LNT0_LPTX_N			(1<<10)
-#define		SW_LNT0_HSTX_PRE_OE		(1<<11)
-#define		SW_LNT0_HSTX_OE			(1<<12)
-#define		SW_LNT0_LPRX_EN			(1<<13)
-#define		SW_LNT1_LPTX_PRE_OE		(1<<14)
-#define		SW_LNT1_LPTX_OE			(1<<15)
-#define		SW_LNT1_LPTX_P			(1<<16)
-#define		SW_LNT1_LPTX_N			(1<<17)
-#define		SW_LNT1_HSTX_PRE_OE		(1<<18)
-#define		SW_LNT1_HSTX_OE			(1<<19)
-#define		SW_LNT2_LPTX_PRE_OE		(1<<20)
-#define		SW_LNT2_LPTX_OE			(1<<21)
-#define		SW_LNT2_LPTX_P			(1<<22)
-#define		SW_LNT2_LPTX_N			(1<<23)
-#define		SW_LNT2_HSTX_PRE_OE		(1<<24)
-#define		SW_LNT2_HSTX_OE			(1<<25)
+#define SW_LNTC_LPTX_PRE_OE		BIT(0)
+#define SW_LNTC_LPTX_OE			BIT(1)
+#define SW_LNTC_LPTX_P			BIT(2)
+#define SW_LNTC_LPTX_N			BIT(3)
+#define SW_LNTC_HSTX_PRE_OE		BIT(4)
+#define SW_LNTC_HSTX_OE			BIT(5)
+#define SW_LNTC_HSTX_ZEROCLK		BIT(6)
+#define SW_LNT0_LPTX_PRE_OE		BIT(7)
+#define SW_LNT0_LPTX_OE			BIT(8)
+#define SW_LNT0_LPTX_P			BIT(9)
+#define SW_LNT0_LPTX_N			BIT(10)
+#define SW_LNT0_HSTX_PRE_OE		BIT(11)
+#define SW_LNT0_HSTX_OE			BIT(12)
+#define SW_LNT0_LPRX_EN			BIT(13)
+#define SW_LNT1_LPTX_PRE_OE		BIT(14)
+#define SW_LNT1_LPTX_OE			BIT(15)
+#define SW_LNT1_LPTX_P			BIT(16)
+#define SW_LNT1_LPTX_N			BIT(17)
+#define SW_LNT1_HSTX_PRE_OE		BIT(18)
+#define SW_LNT1_HSTX_OE			BIT(19)
+#define SW_LNT2_LPTX_PRE_OE		BIT(20)
+#define SW_LNT2_LPTX_OE			BIT(21)
+#define SW_LNT2_LPTX_P			BIT(22)
+#define SW_LNT2_LPTX_N			BIT(23)
+#define SW_LNT2_HSTX_PRE_OE		BIT(24)
+#define SW_LNT2_HSTX_OE			BIT(25)
 
 #define NS_TO_CYCLE(n, c)    ((n) / c + (((n) % c) ? 1 : 0))
 
-static inline unsigned long mtk_dsi_readl(struct mtk_dsi *dsi,
-	unsigned long reg)
+static void mtk_dsi_tx_mask(struct mtk_dsi *dsi, u32 offset, u32 mask, u32 data)
 {
-	return readl(dsi->dsi_reg_base + (reg << 2));
+	u32 temp = readl(dsi->dsi_tx_reg_base + offset);
+
+	writel((temp & ~mask) | data, dsi->dsi_tx_reg_base + offset);
 }
 
-static inline void mtk_dsi_writel(struct mtk_dsi *dsi, unsigned long value,
-				    unsigned long reg)
+static void mtk_dsi_mask(struct mtk_dsi *dsi, u32 offset, u32 mask, u32 data)
 {
-	writel(value, dsi->dsi_reg_base + (reg << 2));
+	u32 temp = readl(dsi->dsi_reg_base + offset);
+
+	writel((temp & ~mask) | data, dsi->dsi_reg_base + offset);
 }
 
 static void dsi_phy_clk_switch_off(struct mtk_dsi *dsi)
 {
-	u32 tmp_reg;
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON0, RG_DSI0_MPPLL_PLL_EN, 0);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
-	tmp_reg = (tmp_reg & (~RG_DSI0_MPPLL_PLL_EN));
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_TOP_CON, RG_DSI_PAD_TIE_LOW_EN,
+		RG_DSI_PAD_TIE_LOW_EN);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
-		tmp_reg = (tmp_reg | (RG_DSI_PAD_TIE_LOW_EN));
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_CLOCK_LANE, RG_DSI0_LNTC_LDOOUT_EN, 0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE0, RG_DSI0_LNT0_LDOOUT_EN, 0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE1, RG_DSI0_LNT1_LDOOUT_EN, 0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE2, RG_DSI0_LNT2_LDOOUT_EN, 0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE3, RG_DSI0_LNT3_LDOOUT_EN, 0);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_CLOCK_LANE);
-	tmp_reg = tmp_reg & (~RG_DSI0_LNTC_LDOOUT_EN);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_CLOCK_LANE);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_PWR, RG_DSI_MPPLL_SDM_ISO_EN |
+		RG_DSI_MPPLL_SDM_PWR_ON, RG_DSI_MPPLL_SDM_ISO_EN);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE0);
-	tmp_reg = tmp_reg & (~RG_DSI0_LNT0_LDOOUT_EN);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_TOP_CON, RG_DSI_LNT_HS_BIAS_EN, 0);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE1);
-	tmp_reg = tmp_reg & (~RG_DSI0_LNT1_LDOOUT_EN);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE1);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_CON, RG_DSI0_CKG_LDOOUT_EN |
+			RG_DSI0_LDOCORE_EN, 0);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE2);
-	tmp_reg = tmp_reg & (~RG_DSI0_LNT2_LDOOUT_EN);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE2);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_BG_CON, RG_DSI_BG_CKEN |
+			RG_DSI_BG_CORE_EN, 0);
 
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE3);
-	tmp_reg = tmp_reg & (~RG_DSI0_LNT3_LDOOUT_EN);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE3);
-
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
-	tmp_reg = tmp_reg | RG_DSI_MPPLL_SDM_ISO_EN;
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
-
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
-	tmp_reg = tmp_reg & (~RG_DSI_MPPLL_SDM_PWR_ON);
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
-
-		tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
-		tmp_reg = (tmp_reg & (~(RG_DSI_LNT_HS_BIAS_EN)));
-		writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
-
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_CON);
-	tmp_reg = tmp_reg & (~(RG_DSI0_CKG_LDOOUT_EN |
-		RG_DSI0_LDOCORE_EN));
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_CON);
-
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_BG_CON);
-	tmp_reg = tmp_reg & (~(RG_DSI_BG_CKEN | RG_DSI_BG_CORE_EN));
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_BG_CON);
-
-	tmp_reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
-		tmp_reg = (tmp_reg & (~(RG_DSI0_MPPLL_PREDIV |
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON0, RG_DSI0_MPPLL_PREDIV |
 			RG_DSI0_MPPLL_TXDIV0 | RG_DSI0_MPPLL_TXDIV1 |
-			RG_DSI0_MPPLL_POSDIV)));
-	writel(tmp_reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
+			RG_DSI0_MPPLL_POSDIV, 0);
 }
 
 static void dsi_phy_clk_setting(struct mtk_dsi *dsi)
 {
-	unsigned int data_rate = dsi->vm.pixelclock * 3 * 21/(1 * 1000 * 10);
-	unsigned int txdiv = 0;
-	unsigned int txdiv0 = 0;
-	unsigned int txdiv1 = 0;
-	unsigned int pcw = 0;
+	unsigned int data_rate = dsi->vm.pixelclock * 3 * 21 / (1 * 1000 * 10);
+	unsigned int txdiv;
+	unsigned int txdiv0;
+	unsigned int txdiv1;
+	unsigned int pcw;
 	u32 reg;
 	u32 temp;
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_BG_CON);
-	reg = (reg & (~RG_DSI_V032_SEL)) | (4<<17);
-	reg = (reg & (~RG_DSI_V04_SEL)) | (4<<14);
-	reg = (reg & (~RG_DSI_V072_SEL)) | (4<<11);
-	reg = (reg & (~RG_DSI_V10_SEL)) | (4<<8);
-	reg = (reg & (~RG_DSI_V12_SEL)) | (4<<5);
-	reg = (reg & (~RG_DSI_BG_CKEN)) | (1<<1);
-	reg = (reg & (~RG_DSI_BG_CORE_EN)) | (1);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_BG_CON);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_BG_CON, RG_DSI_V032_SEL |
+		RG_DSI_V04_SEL | RG_DSI_V072_SEL | RG_DSI_V10_SEL |
+		RG_DSI_V12_SEL | RG_DSI_BG_CKEN | RG_DSI_BG_CORE_EN,
+		(4 << 17) | (4 << 14) | (4 << 11) | (4 << 8) | (4 << 5) |
+		RG_DSI_BG_CKEN | RG_DSI_BG_CORE_EN);
 
 	usleep_range(30, 100);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
-	reg = (reg & (~RG_DSI_LNT_IMP_CAL_CODE)) | (8<<4);
-	reg = (reg & (~RG_DSI_LNT_HS_BIAS_EN)) | (1<<1);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_TOP_CON, RG_DSI_LNT_IMP_CAL_CODE |
+		RG_DSI_LNT_HS_BIAS_EN, (8 << 4) | RG_DSI_LNT_HS_BIAS_EN);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_CON);
-	reg = (reg & (~RG_DSI0_CKG_LDOOUT_EN)) | (1<<1);
-	reg = (reg & (~RG_DSI0_LDOCORE_EN)) | (1);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_CON);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_CON, RG_DSI0_CKG_LDOOUT_EN |
+		RG_DSI0_LDOCORE_EN, RG_DSI0_CKG_LDOOUT_EN | RG_DSI0_LDOCORE_EN);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
-	reg = (reg & (~RG_DSI_MPPLL_SDM_PWR_ON)) | (1<<0);
-	reg = (reg & (~RG_DSI_MPPLL_SDM_ISO_EN));
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_PWR);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_PWR, RG_DSI_MPPLL_SDM_PWR_ON |
+		RG_DSI_MPPLL_SDM_ISO_EN, RG_DSI_MPPLL_SDM_PWR_ON);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
-	reg = (reg & (~RG_DSI0_MPPLL_PLL_EN));
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON0, RG_DSI0_MPPLL_PLL_EN, 0);
 
 	if (data_rate > 1250) {
 		txdiv = 1;
@@ -405,135 +362,136 @@ static void dsi_phy_clk_setting(struct mtk_dsi *dsi)
 		txdiv0 = 2;
 		txdiv1 = 2;
 	} else {
+		txdiv = 0;
+		txdiv0 = 0;
+		txdiv1 = 0;
 	}
 
 	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
 
 	switch (txdiv) {
 	case 1:
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (0<<3);
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (0<<5);
-
+		reg &= ~RG_DSI0_MPPLL_TXDIV0;
+		reg &= ~RG_DSI0_MPPLL_TXDIV1;
 		break;
 	case 2:
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (1<<3);
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (0<<5);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (1 << 3);
+		reg &= ~RG_DSI0_MPPLL_TXDIV1;
 		break;
 	case 4:
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2<<3);
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (0<<5);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2 << 3);
+		reg &= ~RG_DSI0_MPPLL_TXDIV1;
 		break;
 	case 8:
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2<<3);
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (1<<5);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2 << 3);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (1 << 5);
 		break;
 	case 16:
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2<<3);
-		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (2<<5);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV0)) | (2 << 3);
+		reg = (reg & (~RG_DSI0_MPPLL_TXDIV1)) | (2 << 5);
 		break;
-
 	default:
 		break;
 	}
 	reg = (reg & (~RG_DSI0_MPPLL_PREDIV));
 	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
 
+	/**
+	 * PLL PCW config
+	 * PCW bit 24~30 = floor(pcw)
+	 * PCW bit 16~23 = (pcw - floor(pcw))*256
+	 * PCW bit 8~15 = (pcw*256 - floor(pcw)*256)*256
+	 * PCW bit 8~15 = (pcw*256*256 - floor(pcw)*256*256)*256
+	 * pcw = data_Rate*4*txdiv/(26*2);//Post DIV =4, so need data_Rate*4
+	 */
 	pcw = data_rate * txdiv / 13;
 	temp = data_rate * txdiv % 13;
-	reg = ((pcw & 0x7f)<<24) + (((256 * temp / 13) & 0xff)<<16)
-		+ (((256 * (256 * temp % 13)/13) & 0xff)<<8)
-		+ ((256 * (256 * (256 * temp % 13) % 13) / 13) & 0xff);
+	reg = ((pcw & 0x7f) << 24) + (((256 * temp / 13) & 0xff) << 16) +
+		(((256 * (256 * temp % 13) / 13) & 0xff) << 8) +
+		((256 * (256 * (256 * temp % 13) % 13) / 13) & 0xff);
 	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON2);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON1);
-	reg = (reg & (~RG_DSI0_MPPLL_SDM_FRA_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON1);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON1, RG_DSI0_MPPLL_SDM_FRA_EN,
+		RG_DSI0_MPPLL_SDM_FRA_EN);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_CLOCK_LANE);
-	reg = (reg & (~RG_DSI0_LNTC_LDOOUT_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_CLOCK_LANE);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_CLOCK_LANE, RG_DSI0_LNTC_LDOOUT_EN,
+		RG_DSI0_LNTC_LDOOUT_EN);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE0, RG_DSI0_LNT0_LDOOUT_EN,
+		RG_DSI0_LNT0_LDOOUT_EN);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE1, RG_DSI0_LNT1_LDOOUT_EN,
+		RG_DSI0_LNT1_LDOOUT_EN);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE2, RG_DSI0_LNT2_LDOOUT_EN,
+		RG_DSI0_LNT2_LDOOUT_EN);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI0_DATA_LANE3, RG_DSI0_LNT3_LDOOUT_EN,
+		RG_DSI0_LNT3_LDOOUT_EN);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE0);
-	reg = (reg & (~RG_DSI0_LNT0_LDOOUT_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE0);
-
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE1);
-	reg = (reg & (~RG_DSI0_LNT1_LDOOUT_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE1);
-
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE2);
-	reg = (reg & (~RG_DSI0_LNT2_LDOOUT_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE2);
-
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE3);
-	reg = (reg & (~RG_DSI0_LNT3_LDOOUT_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI0_DATA_LANE3);
-
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
-	reg = (reg & (~RG_DSI0_MPPLL_PLL_EN)) | (1<<0);
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON0);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON0, RG_DSI0_MPPLL_PLL_EN,
+		RG_DSI0_MPPLL_PLL_EN);
 
 	usleep_range(20, 100);
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON1);
-	reg = (reg & (~RG_DSI0_MPPLL_SDM_SSC_EN));
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_PLL_CON1);
 
-	reg = readl(dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
-	reg = (reg & (~RG_DSI_PAD_TIE_LOW_EN));
-	writel(reg, dsi->dsi_tx_reg_base + MIPITX_DSI_TOP_CON);
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_PLL_CON1, RG_DSI0_MPPLL_SDM_SSC_EN, 0);
+
+	mtk_dsi_tx_mask(dsi, MIPITX_DSI_TOP_CON, RG_DSI_PAD_TIE_LOW_EN, 0);
 }
 
 static void dsi_phy_timconfig(struct mtk_dsi *dsi)
 {
-	u32 timcon0 = 0;
-	u32 timcon1 = 0;
-	u32 timcon2 = 0;
-	u32 timcon3 = 0;
+	u32 timcon0;
+	u32 timcon1;
+	u32 timcon2;
+	u32 timcon3;
 	unsigned int lane_no = dsi->lanes;
 	unsigned int cycle_time;
 	unsigned int ui;
 	unsigned int hs_trail_m, hs_trail_n;
 
-	ui = 1000/(250 * 2) + 0x01;
-	cycle_time = 8000/(250 * 2) + 0x01;
+	ui = 1000 / (250 * 2) + 0x01;
+	cycle_time = 8000 / (250 * 2) + 0x01;
 
 	hs_trail_m = lane_no;
 	hs_trail_n =  NS_TO_CYCLE(((lane_no * 4 * ui) + 60), cycle_time);
 
-	timcon0 = (timcon0 & (~HS_TRAIL)) | (8<<24);
-	timcon0 = (timcon0 & (~HS_PRPR)) | 0x6<<8;
+	timcon0 = readl(dsi->dsi_reg_base + DSI_PHY_TIMECON0);
+	timcon0 = (timcon0 & (~HS_TRAIL)) | (8 << 24);
+	timcon0 = (timcon0 & (~HS_PRPR)) | 0x6 << 8;
 
 	if ((timcon0 & HS_PRPR) == 0)
-		timcon0 = (timcon0 & (~HS_PRPR)) | 1<<8;
+		timcon0 = (timcon0 & (~HS_PRPR)) | 1 << 8;
 
-	timcon0 = (timcon0 & (~HS_ZERO)) | 0xa << 16;
-	timcon0 = (timcon0 & (~LPX)) | 5;
+	timcon0 =  (timcon0 & (~HS_ZERO)) | 0xa << 16;
+	timcon0 =  (timcon0 & (~LPX)) | 5;
 
 	if ((timcon0 & LPX) == 0)
 		timcon0 =  (timcon0 & (~LPX)) | 1;
 
-	timcon1 = (timcon1 & (~TA_GET)) | (5 * (timcon0 & LPX)<<16);
+	timcon1 = readl(dsi->dsi_reg_base + DSI_PHY_TIMECON1);
+	timcon1 = (timcon1 & (~TA_GET)) | (5 * (timcon0 & LPX) << 16);
 	timcon1 = (timcon1 & (~TA_SURE)) | ((3 * (timcon0 & LPX) / 2) << 8);
 	timcon1 =  (timcon1 & (~TA_GO)) | (4 * (timcon0 & LPX));
-	timcon1 = (timcon1 & (~DA_HS_EXIT)) | (7<<24);
+	timcon1 = (timcon1 & (~DA_HS_EXIT)) | (7 << 24);
+
+	timcon2 = readl(dsi->dsi_reg_base + DSI_PHY_TIMECON2);
 	timcon2 = (timcon2 & (~CLK_TRAIL)) | ((NS_TO_CYCLE(0x64, cycle_time) +
 		0xa) << 24);
 
-	if (((timcon2 & CLK_TRAIL)>>24) < 2)
-		timcon2 = (timcon2 & (~CLK_TRAIL)) | (2<<24);
+	if (((timcon2 & CLK_TRAIL) >> 24) < 2)
+		timcon2 = (timcon2 & (~CLK_TRAIL)) | (2 << 24);
 
-	timcon2 = (timcon2 & (~CONT_DET));
+	timcon2 &= ~CONT_DET;
+
+	timcon3 = readl(dsi->dsi_reg_base + DSI_PHY_TIMECON3);
 	timcon3 =  (timcon3 & (~CLK_HS_PRPR)) | NS_TO_CYCLE(0x40, cycle_time);
 	if ((timcon3 & CLK_HS_PRPR) == 0)
-		timcon3 = (timcon3 & (~CLK_HS_PRPR)) | 1;
+		timcon3 |= CLK_HS_PRPR;
 
 	timcon2 = (timcon2 & (~CLK_ZERO)) |
 		(NS_TO_CYCLE(0x190 - (timcon3 & CLK_HS_PRPR) * cycle_time,
-		cycle_time)<<16);
+		cycle_time) << 16);
 
-	timcon3 =  (timcon3 & (~CLK_HS_EXIT)) | ((2 * (timcon0 & LPX))<<16);
+	timcon3 =  (timcon3 & (~CLK_HS_EXIT)) | ((2 * (timcon0 & LPX)) << 16);
 	timcon3 =  (timcon3 & (~CLK_HS_POST)) | (NS_TO_CYCLE((80 + 52 * ui),
-		cycle_time)<<8);
+		cycle_time) << 8);
 
 	writel(timcon0, dsi->dsi_reg_base + DSI_PHY_TIMECON0);
 	writel(timcon1, dsi->dsi_reg_base + DSI_PHY_TIMECON1);
@@ -581,46 +539,26 @@ err_dsi0_engine_clk_cg:
 
 static void dsi_clk_ulp_mode_enter(struct mtk_dsi *dsi)
 {
-	u32 tmp_reg1;
-
-	tmp_reg1 = readl(dsi->dsi_reg_base + DSI_PHY_LCCON);
-	tmp_reg1 = tmp_reg1 & (~LC_HS_TX_EN);
-	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
-	tmp_reg1 = tmp_reg1 & (~LC_ULPM_EN);
-	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_HS_TX_EN, 0);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_ULPM_EN, 0);
 }
 
 static void dsi_clk_ulp_mode_leave(struct mtk_dsi *dsi)
 {
-	u32 tmp_reg1;
-
-	tmp_reg1 = readl(dsi->dsi_reg_base + DSI_PHY_LCCON);
-	tmp_reg1 = tmp_reg1 & (~LC_ULPM_EN);
-	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
-	tmp_reg1 = tmp_reg1 | LC_WAKEUP_EN;
-	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
-	tmp_reg1 = tmp_reg1 & (~LC_WAKEUP_EN);
-	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_ULPM_EN, 0);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_WAKEUP_EN, LC_WAKEUP_EN);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_WAKEUP_EN, 0);
 }
 
 static void dsi_lane0_ulp_mode(struct mtk_dsi *dsi, bool enter)
 {
-	u32 tmp_reg1;
-
-	tmp_reg1 = readl(dsi->dsi_reg_base + DSI_PHY_LD0CON);
-
 	if (enter) {
-		tmp_reg1 = tmp_reg1 & (~LD0_HS_TX_EN);
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LD0CON);
-		tmp_reg1 = tmp_reg1 & (~LD0_ULPM_EN);
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LD0CON);
+		mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_HS_TX_EN, 0);
+		mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_ULPM_EN, 0);
 	} else {
-		tmp_reg1 = tmp_reg1 & (~LD0_ULPM_EN);
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LD0CON);
-		tmp_reg1 = tmp_reg1 | LD0_WAKEUP_EN;
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LD0CON);
-		tmp_reg1 = tmp_reg1 & (~LD0_WAKEUP_EN);
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LD0CON);
+		mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_ULPM_EN, 0);
+		mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_WAKEUP_EN, LD0_WAKEUP_EN);
+		mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_WAKEUP_EN, 0);
 	}
 }
 
@@ -635,17 +573,10 @@ static bool dsi_clk_hs_state(struct mtk_dsi *dsi)
 
 static void dsi_clk_hs_mode(struct mtk_dsi *dsi, bool enter)
 {
-	u32 tmp_reg1;
-
-	tmp_reg1 = readl(dsi->dsi_reg_base + DSI_PHY_LCCON);
-
-	if (enter && !dsi_clk_hs_state(dsi)) {
-		tmp_reg1 = tmp_reg1 | LC_HS_TX_EN;
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
-	} else if (!enter && dsi_clk_hs_state(dsi)) {
-		tmp_reg1 = tmp_reg1 & (~LC_HS_TX_EN);
-		writel(tmp_reg1, dsi->dsi_reg_base + DSI_PHY_LCCON);
-	}
+	if (enter && !dsi_clk_hs_state(dsi))
+		mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_HS_TX_EN, LC_HS_TX_EN);
+	else if (!enter && dsi_clk_hs_state(dsi))
+		mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_HS_TX_EN, 0);
 }
 
 static void  dsi_set_mode(struct mtk_dsi *dsi)
@@ -713,13 +644,13 @@ static void dsi_rxtx_control(struct mtk_dsi *dsi)
 
 	switch (dsi->lanes) {
 	case 1:
-		tmp_reg = 1<<2;
+		tmp_reg = 1 << 2;
 		break;
 	case 2:
-		tmp_reg = 3<<2;
+		tmp_reg = 3 << 2;
 		break;
 	case 3:
-		tmp_reg = 7<<2;
+		tmp_reg = 7 << 2;
 		break;
 	case 4:
 		tmp_reg = 0xf << 2;
@@ -732,7 +663,7 @@ static void dsi_rxtx_control(struct mtk_dsi *dsi)
 	writel(tmp_reg, dsi->dsi_reg_base + DSI_TXRX_CTRL);
 }
 
-void dsi_ps_control(struct mtk_dsi *dsi)
+static void dsi_ps_control(struct mtk_dsi *dsi)
 {
 	unsigned int dsi_tmp_buf_bpp;
 	u32 tmp_reg1 = 0;
@@ -761,7 +692,6 @@ void dsi_ps_control(struct mtk_dsi *dsi)
 	}
 
 	tmp_reg1 = tmp_reg1 + ((dsi->vm.hactive * dsi_tmp_buf_bpp) & DSI_PS_WC);
-
 	writel(tmp_reg1, dsi->dsi_reg_base + DSI_PSCTRL);
 }
 
@@ -812,8 +742,6 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
 	clk_disable_unprepare(dsi->dsi0_engine_clk_cg);
 	clk_disable_unprepare(dsi->dsi0_digital_clk_cg);
-
-	usleep_range(10000, 20000);
 
 	dsi_phy_clk_switch_off(dsi);
 }
@@ -884,7 +812,7 @@ static void mtk_dsi_encoder_destroy(struct drm_encoder *encoder)
 }
 
 static const struct drm_encoder_funcs mtk_dsi_encoder_funcs = {
-	.destroy	= mtk_dsi_encoder_destroy,
+	.destroy = mtk_dsi_encoder_destroy,
 };
 
 static void mtk_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
@@ -908,8 +836,8 @@ static void mtk_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 }
 
 static bool mtk_dsi_encoder_mode_fixup(struct drm_encoder *encoder,
-			       const struct drm_display_mode *mode,
-			       struct drm_display_mode *adjusted_mode)
+		const struct drm_display_mode *mode,
+		struct drm_display_mode *adjusted_mode)
 {
 	return true;
 }
@@ -922,7 +850,8 @@ static void mtk_dsi_encoder_prepare(struct drm_encoder *encoder)
 }
 
 static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
-	struct drm_display_mode *mode, struct drm_display_mode *adjusted)
+		struct drm_display_mode *mode,
+		struct drm_display_mode *adjusted)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
@@ -995,8 +924,8 @@ static int mtk_dsi_connector_get_modes(struct drm_connector *connector)
 	return 1;
 }
 
-static struct drm_encoder *
-mtk_dsi_connector_best_encoder(struct drm_connector *connector)
+static struct drm_encoder *mtk_dsi_connector_best_encoder(
+		struct drm_connector *connector)
 {
 	struct mtk_dsi *dsi = connector_to_dsi(connector);
 
@@ -1032,7 +961,7 @@ struct bridge_init {
 };
 
 static int mtk_drm_attach_lcm_bridge(struct drm_bridge *bridge,
-	struct drm_encoder *encoder)
+		struct drm_encoder *encoder)
 {
 	int ret;
 
@@ -1054,9 +983,10 @@ static int mtk_dsi_create_conn_enc(struct mtk_dsi *dsi)
 	ret = drm_encoder_init(dsi->drm_dev, &dsi->encoder,
 			&mtk_dsi_encoder_funcs, DRM_MODE_ENCODER_DSI);
 
-	if (ret)
-		goto errcode;
-
+	if (ret) {
+		DRM_ERROR("Failed to encoder init to drm\n");
+		return ret;
+	}
 	drm_encoder_helper_add(&dsi->encoder, &mtk_dsi_encoder_helper_funcs);
 
 	dsi->encoder.possible_crtcs = 1;
@@ -1067,29 +997,37 @@ static int mtk_dsi_create_conn_enc(struct mtk_dsi *dsi)
 		return 0;
 
 	ret = drm_connector_init(dsi->drm_dev, &dsi->conn,
-		&mtk_dsi_connector_funcs, DRM_MODE_CONNECTOR_DSI);
-	if (ret)
-		goto errcode;
+			&mtk_dsi_connector_funcs, DRM_MODE_CONNECTOR_DSI);
+	if (ret) {
+		DRM_ERROR("Failed to connector init to drm\n");
+		goto errconnector;
+	}
 
 	drm_connector_helper_add(&dsi->conn, &mtk_dsi_connector_helper_funcs);
 
 	ret = drm_connector_register(&dsi->conn);
-	if (ret)
-		goto errcode;
+	if (ret) {
+		DRM_ERROR("Failed to connector register to drm\n");
+		goto errconnectorreg;
+	}
 
 	dsi->conn.dpms = DRM_MODE_DPMS_OFF;
 	dsi->conn.encoder = &dsi->encoder;
 
 	drm_mode_connector_attach_encoder(&dsi->conn, &dsi->encoder);
 
-	if (dsi->panel)
+	if (dsi->panel) {
 		ret = drm_panel_attach(dsi->panel, &dsi->conn);
-
+		if (ret) {
+			DRM_ERROR("Failed to attact panel to drm\n");
+			return ret;
+		}
+	}
 	return 0;
 
-errcode:
+errconnector:
 	drm_encoder_cleanup(&dsi->encoder);
-	drm_connector_unregister(&dsi->conn);
+errconnectorreg:
 	drm_connector_cleanup(&dsi->conn);
 
 	return ret;
@@ -1111,6 +1049,7 @@ static int mtk_dsi_bind(struct device *dev, struct device *master,
 	dsi = platform_get_drvdata(to_platform_device(dev));
 	if (!dsi) {
 		ret = -EFAULT;
+		DRM_ERROR("Failed to get driver data from dsi device\n");
 		goto errcode;
 	}
 
@@ -1129,7 +1068,7 @@ errcode:
 }
 
 static void mtk_dsi_unbind(struct device *dev, struct device *master,
-	void *data)
+		void *data)
 {
 	struct mtk_dsi *dsi = NULL;
 
@@ -1140,46 +1079,8 @@ static void mtk_dsi_unbind(struct device *dev, struct device *master,
 }
 
 static const struct component_ops mtk_dsi_component_ops = {
-	.bind	= mtk_dsi_bind,
-	.unbind	= mtk_dsi_unbind,
-};
-
-static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
-	struct mipi_dsi_device *device)
-{
-	struct mtk_dsi *dsi = host_to_mtk(host);
-
-	dsi->mode_flags = device->mode_flags;
-	dsi->format = device->format;
-	dsi->lanes = device->lanes;
-
-	dsi->panel = of_drm_find_panel(device->dev.of_node);
-	if (dsi->panel) {
-		if (dsi->conn.dev)
-			drm_helper_hpd_irq_event(dsi->conn.dev);
-	}
-
-	return 0;
-}
-
-static int mtk_dsi_host_detach(struct mipi_dsi_host *host,
-	struct mipi_dsi_device *device)
-{
-	struct mtk_dsi *dsi = host_to_mtk(host);
-
-	if (dsi->panel && &device->dev == dsi->panel->dev) {
-		if (dsi->conn.dev)
-			drm_helper_hpd_irq_event(dsi->conn.dev);
-
-		dsi->panel = NULL;
-	}
-
-	return 0;
-}
-
-static const struct mipi_dsi_host_ops mtk_dsi_host_ops = {
-	.attach = mtk_dsi_host_attach,
-	.detach = mtk_dsi_host_detach,
+	.bind = mtk_dsi_bind,
+	.unbind = mtk_dsi_unbind,
 };
 
 static int mtk_dsi_probe(struct platform_device *pdev)
@@ -1190,8 +1091,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int ret;
 
-	dsi = kzalloc(sizeof(*dsi), GFP_KERNEL);
-
+	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE;
 	dsi->format = MIPI_DSI_FMT_RGB888;
 	dsi->lanes = 4;
@@ -1222,7 +1122,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dsi->dsi_reg_base = devm_ioremap_resource(dev, regs);
-
 	if (IS_ERR(dsi->dsi_reg_base)) {
 		dev_err(dev, "cannot get dsi->dsi_reg_base\n");
 		return PTR_ERR(dsi->dsi_reg_base);
@@ -1246,14 +1145,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, dsi);
 
 	ret = component_add(&pdev->dev, &mtk_dsi_component_ops);
-	if (ret)
-		goto err_del_component;
+	if (ret) {
+		dev_err(dev, "cannot get dsi->dsi_tx_reg_base\n");
+		return -EPROBE_DEFER;
+	}
 
 	return 0;
-
-err_del_component:
-	component_del(&pdev->dev, &mtk_dsi_component_ops);
-	return -EPROBE_DEFER;
 }
 
 static int mtk_dsi_remove(struct platform_device *pdev)
@@ -1277,7 +1174,7 @@ struct platform_driver mtk_dsi_driver = {
 	.driver = {
 		.name = "mtk-dsi",
 		.of_match_table = mtk_dsi_of_match,
-		.owner	= THIS_MODULE,
+		.owner = THIS_MODULE,
 	},
 };
 

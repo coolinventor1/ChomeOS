@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53985d8f_05489403",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-07-01T17:05:11Z",
+      "side": 1,
+      "message": "Don\u0027t need to ref count this, we are the only user for this entry",
+      "range": {
+        "startLine": 1676,
+        "startChar": 0,
+        "endLine": 1676,
+        "endChar": 33
+      },
+      "revId": "a0f0f3cefeb7745d2a97b1d0e206c3eff42e238a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

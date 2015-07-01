@@ -12,6 +12,7 @@
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
+#include <linux/extcon.h>
 #include <linux/firmware.h>
 #include <linux/interrupt.h>
 #include <linux/irq.h>
@@ -225,6 +226,11 @@ struct tegra_xhci_hcd {
 	struct tegra_xusb_mbox_msg mbox_req;
 	struct mbox_client mbox_client;
 	struct mbox_chan *mbox_chan;
+
+	struct extcon_dev *vbus_extcon;
+	struct notifier_block vbus_nb;
+	struct work_struct vbus_work;
+	bool otg_port_owned;
 
 	struct tegra_xhci_ipfs_context ipfs_ctx;
 	struct tegra_xhci_fpci_context fpci_ctx;
@@ -638,6 +644,32 @@ static void tegra_xhci_mbox_rx(struct mbox_client *cl, void *data)
 	}
 }
 
+static void tegra_xhci_vbus_work(struct work_struct *work)
+{
+	struct tegra_xhci_hcd *tegra = container_of(work, struct tegra_xhci_hcd,
+						    vbus_work);
+
+	mutex_lock(&tegra->lock);
+	if (extcon_get_cable_state(tegra->vbus_extcon, "USB"))
+		tegra->otg_port_owned = false;
+	else
+		tegra->otg_port_owned = true;
+	mutex_unlock(&tegra->lock);
+
+	pm_runtime_resume(tegra->dev);
+}
+
+static int tegra_xhci_vbus_notifier(struct notifier_block *nb,
+				    unsigned long action, void *data)
+{
+	struct tegra_xhci_hcd *tegra = container_of(nb, struct tegra_xhci_hcd,
+						    vbus_nb);
+
+	schedule_work(&tegra->vbus_work);
+
+	return NOTIFY_OK;
+}
+
 static irqreturn_t tegra_xhci_padctl_irq(int irq, void *dev_id)
 {
 	struct tegra_xhci_hcd *tegra = dev_id;
@@ -935,21 +967,38 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	if (ret)
 		goto powergate_xusbc;
 
+	INIT_WORK(&tegra->vbus_work, tegra_xhci_vbus_work);
+	tegra->vbus_extcon = extcon_get_extcon_dev_by_cable(&pdev->dev, "vbus");
+	if (!IS_ERR(tegra->vbus_extcon)) {
+		tegra->vbus_nb.notifier_call = tegra_xhci_vbus_notifier;
+		extcon_register_notifier(tegra->vbus_extcon, &tegra->vbus_nb);
+		if (extcon_get_cable_state(tegra->vbus_extcon, "USB"))
+			tegra->otg_port_owned = false;
+		else
+			tegra->otg_port_owned = true;
+	} else if (PTR_ERR(tegra->vbus_extcon) == -EPROBE_DEFER) {
+		ret = -EPROBE_DEFER;
+		goto disable_clk;
+	} else {
+		dev_info(&pdev->dev, "no vbus extcon found\n");
+		tegra->otg_port_owned = true;
+	}
+
 	tegra->supplies = devm_kcalloc(&pdev->dev, tegra->soc->num_supplies,
 				       sizeof(*tegra->supplies), GFP_KERNEL);
 	if (!tegra->supplies) {
 		ret = -ENOMEM;
-		goto disable_clk;
+		goto unregister_extcon;
 	}
 	for (i = 0; i < tegra->soc->num_supplies; i++)
 		tegra->supplies[i].supply = tegra->soc->supply_names[i];
 	ret = devm_regulator_bulk_get(&pdev->dev, tegra->soc->num_supplies,
 				      tegra->supplies);
 	if (ret)
-		goto disable_clk;
+		goto unregister_extcon;
 	ret = regulator_bulk_enable(tegra->soc->num_supplies, tegra->supplies);
 	if (ret)
-		goto disable_clk;
+		goto unregister_extcon;
 
 	INIT_WORK(&tegra->mbox_req_work, tegra_xhci_mbox_work);
 	tegra->mbox_client.dev = &pdev->dev;
@@ -1005,6 +1054,10 @@ put_mbox:
 	mbox_free_channel(tegra->mbox_chan);
 disable_regulator:
 	regulator_bulk_disable(tegra->soc->num_supplies, tegra->supplies);
+unregister_extcon:
+	cancel_work_sync(&tegra->vbus_work);
+	if (!IS_ERR(tegra->vbus_extcon))
+		extcon_unregister_notifier(tegra->vbus_extcon, &tegra->vbus_nb);
 disable_clk:
 	tegra_xhci_clk_disable(tegra);
 powergate_xusbc:
@@ -1192,10 +1245,16 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra, bool runtime)
 	 * Wake events must be set before starting the XUSB_SS power-down
 	 * sequence.
 	 */
-	for (i = 0; i < tegra->soc->num_phys[USB3_PHY]; i++)
+	for (i = 0; i < tegra->soc->num_phys[USB3_PHY]; i++) {
+		if (i == 0 && !tegra->otg_port_owned)
+			continue;
 		tegra_xusb_usb3_phy_wake_enable(tegra->phys[USB3_PHY][i]);
-	for (i = 0; i < tegra->soc->num_phys[UTMI_PHY]; i++)
+	}
+	for (i = 0; i < tegra->soc->num_phys[UTMI_PHY]; i++) {
+		if (i == 0 && !tegra->otg_port_owned)
+			continue;
 		tegra_xusb_utmi_phy_wake_enable(tegra->phys[UTMI_PHY][i]);
+	}
 	for (i = 0; i < tegra->soc->num_phys[HSIC_PHY]; i++)
 		tegra_xusb_hsic_phy_wake_enable(tegra->phys[HSIC_PHY][i]);
 
@@ -1224,6 +1283,9 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra, bool runtime)
 		enum usb_device_speed speed;
 
 		if (!phy)
+			continue;
+
+		if (i == 0 && !tegra->otg_port_owned)
 			continue;
 
 		tegra_xusb_utmi_phy_get_pad_config(phy, &config);

@@ -18,6 +18,7 @@
 #include <dt-bindings/reset-controller/mt8173-resets.h>
 #include <dt-bindings/iommu/mt8173-iommu-port.h>
 #include "mt8173-pinfunc.h"
+#include <dt-bindings/thermal/thermal.h>
 
 / {
 	compatible = "mediatek,mt8173";
@@ -68,6 +69,7 @@
 			>;
 			enable-method = "psci";
 			cpu-idle-states = <&CPU_SLEEP_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu1: cpu@1 {
@@ -110,6 +112,7 @@
 				1989000 1125000
 			>;
 			cpu-idle-states = <&CPU_SLEEP_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu3: cpu@101 {
@@ -179,6 +182,107 @@
 		clock-frequency = <32000>;
 		clock-output-names = "clk32k";
 	};
+
+
+        thermal-zones {
+                cpu_thermal0: cpu_thermal0 {
+                        polling-delay-passive = <1000>; /* milliseconds */
+                        polling-delay = <0>; /* milliseconds */
+
+                        thermal-sensors = <&thermal 0>;
+
+                        trips {
+                                cpu_passive0: cpu_passive0 {
+                                        temperature = <68000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "passive";
+                                };
+                                cpu_crit0 {
+                                        temperature = <100000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "critical";
+                                };
+                        };
+
+			cooling-maps {
+				map0 {
+					trip = <&cpu_passive0>;
+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				};
+			};
+                };
+
+                cpu_thermal1: cpu_thermal1 {
+                        polling-delay-passive = <1000>; /* milliseconds */
+                        polling-delay = <0>; /* milliseconds */
+
+                        thermal-sensors = <&thermal 1>;
+
+                        trips {
+                                cpu_passive1: cpu_passive1 {
+                                        temperature = <68000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "passive";
+                                };
+
+                                cpu_crit1 {
+                                        temperature = <100000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "critical";
+                                };
+                        };
+                };
+
+                cpu_thermal2: cpu_thermal2 {
+                        polling-delay-passive = <1000>; /* milliseconds */
+                        polling-delay = <0>; /* milliseconds */
+
+                        thermal-sensors = <&thermal 2>;
+
+                        trips {
+                                cpu_passive2: cpu_passive2 {
+                                        temperature = <68000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "passive";
+                                };
+
+                                cpu_crit2 {
+                                        temperature = <100000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "critical";
+                                };
+			};
+
+                        cooling-maps {
+                                map2 {
+                                        trip = <&cpu_passive2>;
+                                        cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+                                };
+                        };
+                };
+
+                cpu_thermal3: cpu_thermal3 {
+                        polling-delay-passive = <1000>; /* milliseconds */
+                        polling-delay = <0>; /* milliseconds */
+
+                        thermal-sensors = <&thermal 3>;
+
+                        trips {
+                                cpu_passive3: cpu_passive3 {
+                                        temperature = <68000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "passive";
+                                };
+
+                                cpu_crit3 {
+                                        temperature = <100000>; /* millicelsius */
+                                        hysteresis = <2000>; /* millicelsius */
+                                        type = "critical";
+                                };
+                        };
+                };
+        };
+
 
 	timer {
 		compatible = "arm,armv8-timer";
@@ -390,6 +494,11 @@
 			interrupts = <GIC_PPI 9
 				(GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
 		};
+
+		auxadc: auxadc@11001000 {
+                        compatible = "mediatek,mt8173-auxadc";
+                        reg = <0 0x11001000 0 0x1000>;
+                };
 
 		uart0: serial@11002000 {
 			compatible = "mediatek,mt8173-uart",
@@ -810,6 +919,19 @@
 				 <&vencltsys CLK_VENCLT_CKE0>;
 			clock-names = "apb", "smi";
 		};
+
+                thermal: thermal@1100b000 {
+                        #thermal-sensor-cells = <1>;
+                        compatible = "mediatek,mt8173-thermal";
+                        reg = <0 0x1100b000 0 0x1000>;
+                        interrupts = <0 70 IRQ_TYPE_LEVEL_LOW>;
+                        clocks = <&pericfg CLK_PERI_THERM>, <&pericfg CLK_PERI_AUXADC>;
+                        clock-names = "therm", "auxadc";
+                        resets = <&pericfg MT8173_PERI_THERM_SW_RST>;
+                        reset-names = "therm";
+                        auxadc = <&auxadc>;
+                        apmixedsys = <&apmixedsys>;
+                };
 	};
 };
 

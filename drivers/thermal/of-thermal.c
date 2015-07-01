@@ -102,86 +102,69 @@ struct __thermal_zone {
 	const struct thermal_zone_of_device_ops *ops;
 };
 
-/***   Automatic trip handling   ***/
-
-static int of_thermal_set_trips(struct thermal_zone_device *tz, long temp)
+static int of_thermal_set_trips(struct thermal_zone_device *tz,
+                              int low, int high)
 {
-	struct __thermal_zone *data = tz->devdata;
-	long low = LONG_MIN, high = LONG_MAX;
-	int i;
+       struct __thermal_zone *data = tz->devdata;
 
-	/* Hardware trip points not supported */
-	if (!data->ops->set_trips)
-		return 0;
+       if (!data->ops || !data->ops->set_trips)
+               return -ENOSYS;
 
-	/* No need to change trip points */
-	if (temp > data->prev_low_trip && temp < data->prev_high_trip)
-		return 0;
-
-	for (i = 0; i < data->ntrips; ++i) {
-		struct __thermal_trip *trip = data->trips + i;
-		long trip_low = trip->temperature - trip->hysteresis;
-
-		if (trip_low < temp && trip_low > low)
-			low = trip_low;
-
-		if (trip->temperature > temp && trip->temperature < high)
-			high = trip->temperature;
-	}
-
-	dev_dbg(&tz->device,
-		"temperature %ld, updating trip points to %ld, %ld\n",
-		temp, low, high);
-
-	data->prev_low_trip = low;
-	data->prev_high_trip = high;
-
-	return data->ops->set_trips(data->sensor_data, low, high);
+       return data->ops->set_trips(data->sensor_data, low, high);
 }
 
 /***   DT thermal zone device callbacks   ***/
 
 static int of_thermal_get_temp(struct thermal_zone_device *tz,
-			       unsigned long *temp)
+			       int *temp)
 {
 	struct __thermal_zone *data = tz->devdata;
 	int err;
 
-	if (!data->ops->get_temp)
+	if (!data->ops)
 		return -EINVAL;
 
 	err = data->ops->get_temp(data->sensor_data, temp);
 	if (err)
 		return err;
 
-	err = of_thermal_set_trips(tz, *temp);
-	if (err)
-		return err;
-
 	return 0;
+}
+
+/**
+ * of_thermal_set_emul_temp - function to set emulated temperature
+ *
+ * @tz:	pointer to a thermal zone
+ * @temp:	temperature to set
+ *
+ * This function gives the ability to set emulated value of temperature,
+ * which is handy for debugging
+ *
+ * Return: zero on success, error code otherwise
+ */
+static int of_thermal_set_emul_temp(struct thermal_zone_device *tz,
+				    int temp)
+{
+	struct __thermal_zone *data = tz->devdata;
+
+	if (!data->ops || !data->ops->set_emul_temp)
+		return -ENOSYS;
+
+	return data->ops->set_emul_temp(data->sensor_data, temp);
 }
 
 static int of_thermal_get_trend(struct thermal_zone_device *tz, int trip,
 				enum thermal_trend *trend)
 {
 	struct __thermal_zone *data = tz->devdata;
-	long dev_trend;
 	int r;
 
-	if (!data->ops->get_trend)
-		return -EINVAL;
+	if (!data->ops || !data->ops->get_trend)
+		return -ENOSYS;
 
-	r = data->ops->get_trend(data->sensor_data, &dev_trend);
+	r = data->ops->get_trend(data->sensor_data, trip, trend);
 	if (r)
 		return r;
-
-	/* TODO: These intervals might have some thresholds, but in core code */
-	if (dev_trend > 0)
-		*trend = THERMAL_TREND_RAISING;
-	else if (dev_trend < 0)
-		*trend = THERMAL_TREND_DROPPING;
-	else
-		*trend = THERMAL_TREND_STABLE;
 
 	return 0;
 }
@@ -272,14 +255,10 @@ static int of_thermal_set_mode(struct thermal_zone_device *tz,
 
 static int of_thermal_update_trips(struct thermal_zone_device *tz)
 {
-	long temp;
+	int temp;
 	int err;
 
 	err = of_thermal_get_temp(tz, &temp);
-	if (err)
-		return err;
-
-	err = of_thermal_set_trips(tz, temp);
 	if (err)
 		return err;
 
@@ -300,7 +279,7 @@ static int of_thermal_get_trip_type(struct thermal_zone_device *tz, int trip,
 }
 
 static int of_thermal_get_trip_temp(struct thermal_zone_device *tz, int trip,
-				    unsigned long *temp)
+				    int *temp)
 {
 	struct __thermal_zone *data = tz->devdata;
 
@@ -313,7 +292,7 @@ static int of_thermal_get_trip_temp(struct thermal_zone_device *tz, int trip,
 }
 
 static int of_thermal_set_trip_temp(struct thermal_zone_device *tz, int trip,
-				    unsigned long temp)
+				    int temp)
 {
 	struct __thermal_zone *data = tz->devdata;
 	int err;
@@ -332,7 +311,7 @@ static int of_thermal_set_trip_temp(struct thermal_zone_device *tz, int trip,
 }
 
 static int of_thermal_get_trip_hyst(struct thermal_zone_device *tz, int trip,
-				    unsigned long *hyst)
+				    int *hyst)
 {
 	struct __thermal_zone *data = tz->devdata;
 
@@ -345,7 +324,7 @@ static int of_thermal_get_trip_hyst(struct thermal_zone_device *tz, int trip,
 }
 
 static int of_thermal_set_trip_hyst(struct thermal_zone_device *tz, int trip,
-				    unsigned long hyst)
+				    int hyst)
 {
 	struct __thermal_zone *data = tz->devdata;
 	int err;
@@ -364,7 +343,7 @@ static int of_thermal_set_trip_hyst(struct thermal_zone_device *tz, int trip,
 }
 
 static int of_thermal_get_crit_temp(struct thermal_zone_device *tz,
-				    unsigned long *temp)
+				    int *temp)
 {
 	struct __thermal_zone *data = tz->devdata;
 	int i;
@@ -378,7 +357,12 @@ static int of_thermal_get_crit_temp(struct thermal_zone_device *tz,
 	return -EINVAL;
 }
 
-static struct thermal_zone_device_ops of_thermal_ops = {
+static const struct thermal_zone_device_ops of_thermal_ops = {
+	.get_temp = of_thermal_get_temp,
+	.set_trips = of_thermal_set_trips,
+	.get_trend = of_thermal_get_trend,
+	.set_emul_temp = of_thermal_set_emul_temp,
+
 	.get_mode = of_thermal_get_mode,
 	.set_mode = of_thermal_set_mode,
 
@@ -412,14 +396,15 @@ thermal_zone_of_add_sensor(struct device_node *zone,
 	if (!ops)
 		return ERR_PTR(-EINVAL);
 
+        if (!ops->get_temp)
+                return ERR_PTR(-EINVAL);
+
 	mutex_lock(&tzd->lock);
 	tz->ops = ops;
 	tz->sensor_data = data;
 
 	of_thermal_update_trips(tzd);
 
-	tzd->ops->get_temp = of_thermal_get_temp;
-	tzd->ops->get_trend = of_thermal_get_trend;
 	mutex_unlock(&tzd->lock);
 
 	return tzd;
@@ -546,8 +531,6 @@ void thermal_zone_of_sensor_unregister(struct device *dev,
 		return;
 
 	mutex_lock(&tzd->lock);
-	tzd->ops->get_temp = NULL;
-	tzd->ops->get_trend = NULL;
 
 	tz->ops = NULL;
 	tz->sensor_data = NULL;
@@ -858,7 +841,6 @@ int __init of_parse_thermal_zones(void)
 {
 	struct device_node *np, *child;
 	struct __thermal_zone *tz;
-	struct thermal_zone_device_ops *ops;
 
 	np = of_find_node_by_name(NULL, "thermal-zones");
 	if (!np) {
@@ -882,15 +864,9 @@ int __init of_parse_thermal_zones(void)
 			continue;
 		}
 
-		ops = kmemdup(&of_thermal_ops, sizeof(*ops), GFP_KERNEL);
-		if (!ops)
-			goto exit_free;
-
 		tzp = kzalloc(sizeof(*tzp), GFP_KERNEL);
-		if (!tzp) {
-			kfree(ops);
+		if (!tzp)
 			goto exit_free;
-		}
 
 		/*
 		 * Do not attach hwmon device unless explicitly requested,
@@ -900,14 +876,13 @@ int __init of_parse_thermal_zones(void)
 
 		zone = thermal_zone_device_register(child->name, tz->ntrips,
 						    0, tz,
-						    ops, tzp,
+						    &of_thermal_ops, tzp,
 						    tz->passive_delay,
 						    tz->polling_delay);
 		if (IS_ERR(zone)) {
 			pr_err("Failed to build %s zone %ld\n", child->name,
 			       PTR_ERR(zone));
 			kfree(tzp);
-			kfree(ops);
 			of_thermal_free_zone(tz);
 			/* attempting to build remaining zones still */
 			continue;

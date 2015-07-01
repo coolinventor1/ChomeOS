@@ -170,6 +170,10 @@ struct tegra_dc {
 	struct iommu_domain *domain;
 
 	bool reg_initialized;
+	bool panel_self_refresh;
+	bool te_polar_high;
+	int display_mode;
+
 };
 
 static inline struct tegra_dc *

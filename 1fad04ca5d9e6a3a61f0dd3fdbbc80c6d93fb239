@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73b0010a_1b76bbfb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:29:35Z",
+      "side": 1,
+      "message": "Why can\u0027t you use drm_gem_prime_import \u0026 drm_gem_prime_export?",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 44
+      },
+      "revId": "1fad04ca5d9e6a3a61f0dd3fdbbc80c6d93fb239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "b371991d_48f0df8b",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "As you mentioned in offline, these fb functions will be replaced by put_fb_to_free and get_fb_from_free in vdec_h264_decode.c.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "934d75b1_7cd9f91b",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16
@@ -64,6 +81,24 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "This is not very efficient. Suppose there are 8 other participants in Hangout. It\u0027s 8 decoders. 30 frames per second. This function is called 240 times per second. Every call needs to scan the array whose size is 21. Maybe we\u0027ll need a queue to store the index of free slots.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_9b508bd8",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "We can consider to use a hash table for non-free fb and a linked list for free fb? include/linux/hashtable.h and include/linux/list.h. Or we can have a pointer in vdec_fb that points to the position of frm_bufs. We can revisit this later.",
+      "parentUuid": "b33ef9ea_5d7a3b65",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +326,23 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_7bd93fea",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "As you mentioned in the chat, this entire function is not used and can be removed.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3deb1f5_d28d22ba",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16
@@ -376,6 +428,159 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_5bd683ba",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "add an error log",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_aeef77ae",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Move this to line 219 together with other assignments.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f231e5_4fe7edd3",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Release |h_vdec| or move switch (line 208-218) to the beginning of the this function.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_8893b729",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/FAIL/invalid format/ is easier to know the value is |fmt| when we read the log.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_a890731d",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Remove. h_vdec is allocated from kzalloc and the default value is already false.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_c88daf08",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "If h\u003d\u003dNULL indicates a programming bug, we don\u0027t need to check it. The code will crash later in line 238 and we\u0027ll fix it.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_4e437314",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "If all the cases are empty, using an if is simpler.\nif (h-\u003efmt !\u003d VIDEO_FMT_H264 \u0026\u0026 h-\u003efmt !\u003d VIDEO_FMT_VP8 \u0026\u0026 h-\u003efmt !\u003d VIDEO_FMT_VP9) {\n  ...\n}",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_3b8857a6",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Maybe add VIDEO_FMT_VP9 when it\u0027s supported in another CL? vdec_if_create doesn\u0027t have VIDEO_FMT_VP9.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_70561054",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/status/dec_status/ to be consistent with the header file.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3436d7f_beac197a",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16
@@ -421,6 +626,142 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "As discussed, return error here if vdec_find_free_fb returns error.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_50530c62",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_bb2d8720",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "combine with previous line",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_f3db2a5e",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/pr_debug/pr_err/",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_7b481fe1",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "As discussed, remove |flush_all_flag|.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_6e006fc0",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/vdec_get_disp_frame_buffer/vdec_get_type_disp_frame_buffer/",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_f32d6ad1",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Remove because vdec_if_get_param already check this. The return value can also be removed.\n\nAs discussed, internal functions do not need parameters check if invalid values indicate a bug. Check parameters if the function is external to this file. If a NULL parameter indicates a bug and the parameter will be de-referenced in this function, I won\u0027t check it because the code will crash and we\u0027ll catch it soon.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f231e5_8f795572",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/vdec_get_type_free_frame_buffer/vdec_get_free_frame_buffer/",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_9bed2b40",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Remove because vdec_if_get_param already checks this. Remove return value.",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -489,6 +830,57 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "As discussed, please ask the original author when this can happen. That is, when can the decoder find no free fb but vdec_drv_if still finds a free fb? If this won\u0027t happen, we should remove this part of code (line 359-364).\n\nIf this code is needed, the question is why this is done here. We should find a place to free all fb, not making it a side-effect of vdec_get_type_free_frame_buffer.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f231e5_4f436d14",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "print an error log",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_8e25db6e",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "not used? If yes, remove.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_4b845916",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "add an error log",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -659,6 +1051,40 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "enum vdec_video_fmt",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_e87b4b32",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "s/handle/@handle/. Same for other parameters below.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_bb16a7d2",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T09:34:05Z",
+      "side": 1,
+      "message": "Is this output? If yes, please document it.",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

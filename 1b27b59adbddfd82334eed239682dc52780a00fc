@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b371991d_8b20112d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:22:51Z",
+      "side": 1,
+      "message": "remove extra blank line",
+      "revId": "1b27b59adbddfd82334eed239682dc52780a00fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_eeb21f86",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:22:51Z",
+      "side": 1,
+      "message": "Use the BIT() macro",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "1b27b59adbddfd82334eed239682dc52780a00fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_ab1dcdef",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:22:51Z",
+      "side": 1,
+      "message": "no tabs in line like this. Use spaces",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "1b27b59adbddfd82334eed239682dc52780a00fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

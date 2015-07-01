@@ -73,6 +73,8 @@
 #define  DRM_MODE_FLAG_3D_TOP_AND_BOTTOM	(7<<14)
 #define  DRM_MODE_FLAG_3D_SIDE_BY_SIDE_HALF	(8<<14)
 
+/* Panel mode flags */
+#define DRM_PANEL_FLAG_PREFER_ONE_SHOT         (1 << 19)
 
 /* DPMS flags */
 /* bit compatible with the xorg definitions. */

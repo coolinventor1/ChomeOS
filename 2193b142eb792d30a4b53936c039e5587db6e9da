@@ -16,6 +16,24 @@
       "revId": "2193b142eb792d30a4b53936c039e5587db6e9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_25290e94",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-01T01:59:47Z",
+      "side": 1,
+      "message": "That is not for DSI/internal panels normally. I guess HDMI may need this.",
+      "parentUuid": "33cf6974_61077623",
+      "revId": "2193b142eb792d30a4b53936c039e5587db6e9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

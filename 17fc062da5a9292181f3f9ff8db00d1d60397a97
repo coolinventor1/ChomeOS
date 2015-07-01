@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "339be98e_358bc8f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-07-01T00:28:49Z",
+      "side": 1,
+      "message": "This is pretty good.  Can you enhance this test line to include a test on a byt board with a speaker as well?",
+      "revId": "17fc062da5a9292181f3f9ff8db00d1d60397a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,8 @@
 
 #define CPUQUIET_NAME_LEN 16
 
+#define NR_BOOST_CPUS 		CONFIG_NR_BOOST_CPUS
+
 struct cpuquiet_governor {
 	char			name[CPUQUIET_NAME_LEN];
 	struct list_head	governor_list;
@@ -40,6 +42,8 @@ struct cpuquiet_driver {
 	int (*wake_cpu)		(unsigned int cpunumber, bool sync);
 	int			avg_hotplug_latency_ms;
 };
+
+extern unsigned int nr_boost_cpus;
 
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);
 extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);

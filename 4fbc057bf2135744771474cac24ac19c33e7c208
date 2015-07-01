@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f231e5_2f8ee903",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "if ctx \u003d\u003d NULL indicates a bug, we don\u0027t need to check it. It will crash in line 613 and we\u0027ll fix it. Remove here and line 620.",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_3079a8ed",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "mtk_vdec_lock sets curr_dec_ctx to ctx-\u003eidx. Do we need to reset it (for example -1) here?",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_f061e034",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "Document mtk_vdec_lock and mtk_vdec_unlock. For mtk_vdec_lock, mention |curr_dec_ctx| will be set to the index of |ctx|.",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_d066dc4a",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "s/dec_mutex/enc_mutex/",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_fb0c2fca",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "Remove the comment here. The comment should go to line 378.",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_b05b587d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "Remove the comment here. The comment should go to line 386.",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_88749747",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "s/dec_mutex/enc_mutex/",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_db1173de",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-01T07:47:53Z",
+      "side": 1,
+      "message": "s/dec_mutex/enc_mutex/",
+      "revId": "4fbc057bf2135744771474cac24ac19c33e7c208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

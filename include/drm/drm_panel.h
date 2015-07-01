@@ -28,6 +28,9 @@
 
 #define DRM_PANEL_FLAG_PREFER_ONE_SHOT         (1 << 0)
 
+#define DRM_PANEL_FLAG_TE_POLARITY_MASK        (1 << 1)
+#define DRM_PANEL_FLAG_TE_POLARITY_HIGH        (1 << 1)
+
 struct drm_connector;
 struct drm_device;
 struct drm_panel;

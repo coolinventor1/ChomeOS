@@ -25,6 +25,9 @@
 
 #define CPUQUIET_NAME_LEN 16
 
+#define NR_BOOST_CPUS 		CONFIG_NR_BOOST_CPUS
+#define SAFE_TO_BOOST() 	(num_online_cpus() <= NR_BOOST_CPUS)
+
 struct cpuquiet_governor {
 	char			name[CPUQUIET_NAME_LEN];
 	struct list_head	governor_list;

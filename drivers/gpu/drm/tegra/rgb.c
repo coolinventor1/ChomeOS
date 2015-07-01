@@ -168,7 +168,7 @@ static void tegra_rgb_encoder_mode_set(struct drm_encoder *encoder,
 	value = SC0_H_QUALIFIER_NONE | SC1_H_QUALIFIER_NONE;
 	tegra_dc_writel(rgb->dc, value, DC_DISP_SHIFT_CLOCK_OPTIONS);
 
-	tegra_dc_commit(rgb->dc);
+	tegra_dc_commit(rgb->dc, false);
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
@@ -183,7 +183,7 @@ static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
 		drm_panel_disable(output->panel);
 
 	tegra_dc_write_regs(rgb->dc, rgb_disable, ARRAY_SIZE(rgb_disable));
-	tegra_dc_commit(rgb->dc);
+	tegra_dc_commit(rgb->dc, false);
 
 	if (output->panel)
 		drm_panel_unprepare(output->panel);

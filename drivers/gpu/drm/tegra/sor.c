@@ -1261,7 +1261,7 @@ static void tegra_sor_encoder_mode_set(struct drm_encoder *encoder,
 	value |= SOR_ENABLE;
 	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
-	tegra_dc_commit(dc);
+	tegra_dc_commit(dc, false);
 
 	err = tegra_sor_attach(sor);
 	if (err < 0) {
@@ -1318,7 +1318,7 @@ static void tegra_sor_encoder_disable(struct drm_encoder *encoder)
 		value &= ~SOR_ENABLE;
 		tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
-		tegra_dc_commit(dc);
+		tegra_dc_commit(dc, false);
 	}
 
 	err = tegra_sor_power_down(sor);

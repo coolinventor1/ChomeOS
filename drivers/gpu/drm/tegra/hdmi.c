@@ -1030,7 +1030,7 @@ static void tegra_hdmi_encoder_mode_set(struct drm_encoder *encoder,
 	value |= HDMI_ENABLE;
 	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
-	tegra_dc_commit(dc);
+	tegra_dc_commit(dc, false);
 
 	/* TODO: add HDCP support */
 }
@@ -1049,7 +1049,7 @@ static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder)
 		value &= ~HDMI_ENABLE;
 		tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
-		tegra_dc_commit(dc);
+		tegra_dc_commit(dc, false);
 	}
 }
 

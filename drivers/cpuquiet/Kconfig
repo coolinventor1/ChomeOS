@@ -9,6 +9,12 @@ config CPU_QUIET
 
 if CPU_QUIET
 
+config NR_BOOST_CPUS
+    int "Maximum number of boost CPUs (0-3)"
+    range 0 3
+    depends on SMP
+    default "3"
+
 config CPU_QUIET_STATS
 	bool "per CPU statistics"
 	depends on SYSFS
@@ -41,6 +47,16 @@ config CPU_QUIET_GOVERNOR_RUNNABLE
 
 	 If in doubt say Y.
 
+config CPU_QUIET_GOVERNOR_SMARTCORES
+	bool "'smart cores' governor"
+	default y
+	help
+	 Scale the number of CPUs online depending on the load of CPUs.
+	 This governor will scale the number of CPUs online depending
+	 on the load of CPUs.
+
+	 If in doubt say Y.
+
 choice
 	prompt "Default CPUQuiet governor"
 	default CPU_QUIET_DEFAULT_GOV_USERSPACE
@@ -59,6 +75,13 @@ config CPU_QUIET_DEFAULT_GOV_RUNNABLE
 	select CPU_QUIET_GOVERNOR_RUNNABLE
 	help
 	 Use the CPUQuiet governor 'runnable threads' as default.
+
+config CPU_QUIET_DEFAULT_GOV_SMARTCORES
+	bool "smart cores"
+	select CPU_QUIET_GOVERNOR_SMARTCORES
+	help
+	 Use the CPUQuiet governor 'smart cores' as default.
+
 endchoice
 
 menu "Rockchip CPUquiet Driver"

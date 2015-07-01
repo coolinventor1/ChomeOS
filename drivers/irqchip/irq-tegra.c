@@ -24,6 +24,7 @@
 
 #include <linux/io.h>
 #include <linux/irq.h>
+#include <linux/irqchip/arm-gic.h>
 #include <linux/irqdomain.h>
 #include <linux/of_address.h>
 #include <linux/slab.h>
@@ -366,6 +367,8 @@ static int __init tegra_ictlr_init(struct device_node *node,
 		err = -ENOMEM;
 		goto out_unmap;
 	}
+
+	gic_arch_extn.irq_set_wake = tegra_set_wake;
 
 	tegra_ictlr_syscore_init();
 

@@ -170,6 +170,9 @@ struct tegra_dc {
 	struct iommu_domain *domain;
 
 	bool reg_initialized;
+
+	bool ready;
+	bool panel_self_refresh;
 };
 
 static inline struct tegra_dc *
@@ -243,6 +246,7 @@ struct tegra_output {
 	const struct edid *edid;
 	unsigned int hpd_irq;
 	int hpd_gpio;
+	int panel_flags;
 
 	struct drm_encoder encoder;
 	struct drm_connector connector;

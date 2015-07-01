@@ -77,6 +77,12 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	if (!private)
 		return -ENOMEM;
 
+	mutex_init(&private->commit_lock);
+	INIT_WORK(&private->commit_work, rockchip_drm_atomic_work);
+	init_completion(&private->commit_complete);
+	complete(&private->commit_complete);
+	private->drm = drm_dev;
+
 	drm_dev->dev_private = private;
 
 #ifdef CONFIG_DRM_DMA_SYNC
@@ -277,7 +283,7 @@ const struct vm_operations_struct rockchip_drm_vm_ops = {
 
 static struct drm_driver rockchip_drm_driver = {
 	.driver_features	= DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME
-					| DRIVER_RENDER,
+					| DRIVER_RENDER | DRIVER_ATOMIC,
 	.load			= rockchip_drm_load,
 	.unload			= rockchip_drm_unload,
 	.open			= rockchip_drm_open,

@@ -921,6 +921,7 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 
 	tegra_dsi_disable(dsi);
 
+	output->connector.dpms = DRM_MODE_DPMS_OFF;
 	return;
 }
 
@@ -1018,6 +1019,8 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
+
+	output->connector.dpms = DRM_MODE_DPMS_ON;
 
 	return;
 }

@@ -2241,7 +2241,7 @@ int cpufreq_boost_trigger_state(int state)
 	unsigned long flags;
 	int ret = 0;
 
-	if (!cpufreq_driver->boost_supported)
+	if (!cpufreq_boost_supported())
 		return -EINVAL;
 
 	if (cpufreq_driver->boost_enabled == state)

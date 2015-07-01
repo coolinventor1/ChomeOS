@@ -16,6 +16,24 @@
       "revId": "a79b44da3202066c08685a4f9621ad552b53f852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a6f9d3_6c3503e0",
+        "filename": "drivers/platform/chromeos_vbc_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000253
+      },
+      "writtenOn": "2015-07-01T03:16:21Z",
+      "side": 1,
+      "message": "D\u0027oh! I also caught that earlier (I wrote this patch before the 3.14 version), but must\u0027ve forgotten to amend my patch or something. Thanks for catching that.",
+      "parentUuid": "33c4c97c_62d62cbb",
+      "revId": "a79b44da3202066c08685a4f9621ad552b53f852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

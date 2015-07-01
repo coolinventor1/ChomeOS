@@ -22,6 +22,30 @@
       "revId": "a0f0f3cefeb7745d2a97b1d0e206c3eff42e238a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3028d8c_a9be59ff",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_stats.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-01T18:16:46Z",
+      "side": 1,
+      "message": "Your patch description says otherwise ;) (you do end up trying to remove it twice thus teher are many users) but I won;t fight with you about it as the worst thing that may happen is that debugfs disappears a moment to early.",
+      "parentUuid": "53985d8f_05489403",
+      "range": {
+        "startLine": 1676,
+        "startChar": 0,
+        "endLine": 1676,
+        "endChar": 33
+      },
+      "revId": "a0f0f3cefeb7745d2a97b1d0e206c3eff42e238a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

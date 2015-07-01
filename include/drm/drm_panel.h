@@ -26,6 +26,8 @@
 
 #include <linux/list.h>
 
+#define DRM_PANEL_FLAG_PREFER_ONE_SHOT         (1 << 0)
+
 struct drm_connector;
 struct drm_device;
 struct drm_panel;

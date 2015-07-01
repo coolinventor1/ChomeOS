@@ -16,6 +16,24 @@
       "revId": "c9b37f3b4e2e21174a571cf971c603373feeb7ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_107c642a",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_intr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-01T05:31:50Z",
+      "side": 1,
+      "message": "When a hardware error occurs, we don\u0027t schedule runs anymore and the wait would never end. Even though the watchdog would make all existing contexts not ready by changing their state to ERROR, it would not prevent new contexts from being opened and ioctls from trying to execute hardware commands and then waiting for them to finish. This would be especially bad because the waiting process would hold dev-\u003emfc_mutex and it would deadlock with the watchdog also trying to acquire it.",
+      "parentUuid": "13f0a5db_1066a4cd",
+      "revId": "c9b37f3b4e2e21174a571cf971c603373feeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

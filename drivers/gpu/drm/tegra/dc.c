@@ -23,6 +23,7 @@
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_panel.h>
 
 struct tegra_dc_window_soc_info {
 	bool supports_h_filter;
@@ -313,6 +314,26 @@ static inline bool win_use_v_filter(struct tegra_dc *dc,
 {
 	return dc->soc->windows[index].supports_v_filter &&
 		(window->src.h != (window->dst.h << 16));
+}
+
+static struct tegra_output *tegra_dc_get_output(struct tegra_dc *dc)
+{
+	struct drm_crtc *crtc = &dc->base;
+	struct drm_device *dev = crtc->dev;
+	struct drm_encoder *encoder;
+	struct tegra_output *output;
+
+	list_for_each_entry(encoder,
+		&dev->mode_config.encoder_list,
+		    head) {
+		if (encoder->crtc == crtc) {
+			output = encoder_to_output(encoder);
+			return output;
+		}
+	}
+
+	WARN(1, "dc has not any output\n");
+	return NULL;
 }
 
 static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
@@ -1099,11 +1120,18 @@ u32 tegra_dc_get_vblank_counter(struct tegra_dc *dc)
 void tegra_dc_enable_vblank(struct tegra_dc *dc)
 {
 	unsigned long value, flags;
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return;
 
 	spin_lock_irqsave(&dc->lock, flags);
 
 	value = tegra_dc_readl(dc, DC_CMD_INT_MASK);
-	value |= VBLANK_INT;
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value |= MSF_INT;
+	else
+		value |= VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 	spin_unlock_irqrestore(&dc->lock, flags);
@@ -1112,11 +1140,18 @@ void tegra_dc_enable_vblank(struct tegra_dc *dc)
 void tegra_dc_disable_vblank(struct tegra_dc *dc)
 {
 	unsigned long value, flags;
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return;
 
 	spin_lock_irqsave(&dc->lock, flags);
 
 	value = tegra_dc_readl(dc, DC_CMD_INT_MASK);
-	value &= ~VBLANK_INT;
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value &= ~MSF_INT;
+	else
+		value &= ~VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 	spin_unlock_irqrestore(&dc->lock, flags);
@@ -1265,10 +1300,67 @@ static int tegra_dc_wait_idle(struct tegra_dc *dc, unsigned long timeout)
 	return wait_for(tegra_dc_idle(dc), timeout);
 }
 
+static void tegra_dc_set_display(struct tegra_dc *dc)
+{
+	struct tegra_output *output;
+	u32 value;
+
+	output = tegra_dc_get_output(dc);
+	if (unlikely(!output))
+		return;
+
+	/* interlacing isn't supported yet, so disable it */
+	if (dc->soc->supports_interlacing) {
+		value = tegra_dc_readl(dc, DC_DISP_INTERLACE_CONTROL);
+		value &= ~INTERLACE_ENABLE;
+		tegra_dc_writel(dc, value, DC_DISP_INTERLACE_CONTROL);
+	}
+
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		/* enable MSF & set MSF polarity */
+		value = MSF_ENABLE | MSF_LSPI;
+		if ((output->panel_flags & DRM_PANEL_FLAG_TE_POLARITY_MASK)
+			== DRM_PANEL_FLAG_TE_POLARITY_LOW)
+			value |= MSF_POLARITY_LOW;
+		tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND_OPTION0);
+	}
+
+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+	value &= ~DISP_CTRL_MODE_MASK;
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		/* set non-continuous mode */
+		value |= DISP_CTRL_MODE_NC_DISPLAY;
+	} else
+		value |= DISP_CTRL_MODE_C_DISPLAY;
+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+
+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
+	value |= PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
+		 PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
+
+}
+
 static void tegra_crtc_disable(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	u32 value;
+
+	if (dc->panel_is_off)
+		return;
+	else if (!dc->ready) {
+		/*
+		 * dc is disabled, but panel is not turned off yet.
+		 * If panel is required to be turned off now, the
+		 * drm vblank should be disabled.
+		 */
+		if (!dc->panel_self_refresh) {
+			drm_crtc_vblank_off(crtc);
+			dc->panel_is_off = true;
+			dc->reg_initialized = false;
+		}
+		return;
+	}
 
 	if (!tegra_dc_idle(dc)) {
 		tegra_dc_stop(dc);
@@ -1303,9 +1395,29 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 		tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
 	}
 
-	drm_crtc_vblank_off(crtc);
+	if (!dc->panel_self_refresh) {
+		drm_crtc_vblank_off(crtc);
+		dc->panel_is_off = true;
+	} else
+		tegra_dc_disable_vblank(dc);
 
-	dc->reg_initialized = false;
+	if (!dc->panel_self_refresh)
+		dc->reg_initialized = false;
+
+	dc->ready = false;
+}
+
+static void tegra_crtc_enable(struct drm_crtc *crtc)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+
+	if (dc->ready)
+		return;
+
+	tegra_dc_set_display(dc);
+
+	tegra_dc_enable_vblank(dc);
+	dc->ready = true;
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -1421,6 +1533,7 @@ static void tegra_dc_commit_state(struct tegra_dc *dc,
 static void tegra_dc_init_hw(struct tegra_dc *dc)
 {
 	u32 value;
+	struct tegra_output *output;
 
 	if (dc->reg_initialized)
 		return;
@@ -1452,7 +1565,12 @@ static void tegra_dc_init_hw(struct tegra_dc *dc)
 		WINDOW_B_THRESHOLD(1) | WINDOW_C_THRESHOLD(1);
 	tegra_dc_writel(dc, value, DC_DISP_DISP_MEM_HIGH_PRIORITY_TIMER);
 
-	value = VBLANK_INT | WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT;
+	value = WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT;
+	output = tegra_dc_get_output(dc);
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value |= MSF_INT;
+	else
+		value |= VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_ENABLE);
 
 	value = WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT;
@@ -1469,7 +1587,6 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	struct drm_display_mode *mode = &crtc->state->adjusted_mode;
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
-	u32 value;
 
 	tegra_dc_init_hw(dc);
 
@@ -1478,24 +1595,13 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	/* program display mode */
 	tegra_dc_set_timings(dc, mode);
 
-	/* interlacing isn't supported yet, so disable it */
-	if (dc->soc->supports_interlacing) {
-		value = tegra_dc_readl(dc, DC_DISP_INTERLACE_CONTROL);
-		value &= ~INTERLACE_ENABLE;
-		tegra_dc_writel(dc, value, DC_DISP_INTERLACE_CONTROL);
-	}
+	tegra_dc_set_display(dc);
 
-	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-	value &= ~DISP_CTRL_MODE_MASK;
-	value |= DISP_CTRL_MODE_C_DISPLAY;
-	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+	if (drm_crtc_vblank_get(crtc))
+		drm_crtc_vblank_on(crtc);
 
-	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
-	value |= PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
-		 PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
-	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
-
-	tegra_dc_commit(dc);
+	dc->panel_is_off = false;
+	dc->ready = true;
 }
 
 static void tegra_crtc_prepare(struct drm_crtc *crtc)
@@ -1603,13 +1709,23 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return;
 
 	tegra_dc_writel(dc, state->planes << 8, DC_CMD_STATE_CONTROL);
-	tegra_dc_writel(dc, state->planes, DC_CMD_STATE_CONTROL);
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		tegra_dc_writel(dc,
+			state->planes | GENERAL_ACT_REQ | NC_HOST_TRIG,
+			DC_CMD_STATE_CONTROL);
+	else
+		tegra_dc_writel(dc, state->planes, DC_CMD_STATE_CONTROL);
 }
 
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
 	.disable = tegra_crtc_disable,
+	.enable = tegra_crtc_enable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set_nofb = tegra_crtc_mode_set_nofb,
 	.prepare = tegra_crtc_prepare,
@@ -1623,9 +1739,21 @@ static irqreturn_t tegra_dc_irq(int irq, void *data)
 {
 	struct tegra_dc *dc = data;
 	unsigned long status;
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return IRQ_HANDLED;
 
 	status = tegra_dc_readl(dc, DC_CMD_INT_STATUS);
 	tegra_dc_writel(dc, status, DC_CMD_INT_STATUS);
+
+	if (status & MSF_INT) {
+		/*
+		dev_dbg(dc->dev, "MSF_INT received.\n");
+		*/
+		drm_crtc_handle_vblank(&dc->base);
+		tegra_dc_finish_page_flip(dc);
+	}
 
 	if (status & FRAME_END_INT) {
 		/*
@@ -2432,6 +2560,10 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	dc->syncpt = host1x_syncpt_request(&pdev->dev, flags);
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
+
+	dc->ready = false;
+	dc->panel_self_refresh = false;
+	dc->panel_is_off = true;
 
 	platform_set_drvdata(pdev, dc);
 

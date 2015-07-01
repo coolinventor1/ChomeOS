@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_1bc47b9f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T10:35:34Z",
+      "side": 1,
+      "message": "For many reasons, but the simplest is:\n\nhttps://www.kernel.org/doc/Documentation/CodingStyle\n\nChapter 12: Macros, Enums and RTL\n\nGenerally, inline functions are preferable to macros resembling functions.",
+      "parentUuid": "b371991d_65c226cb",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b8c43c_0ab58f3d",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.h",
         "patchSetId": 14

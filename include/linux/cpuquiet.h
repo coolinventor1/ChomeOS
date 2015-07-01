@@ -25,6 +25,8 @@
 
 #define CPUQUIET_NAME_LEN 16
 
+#define NR_BOOST_CPUS 		CONFIG_NR_BOOST_CPUS
+
 struct cpuquiet_governor {
 	char			name[CPUQUIET_NAME_LEN];
 	struct list_head	governor_list;
@@ -41,6 +43,8 @@ struct cpuquiet_platform_info {
 };
 
 extern int cpuquiet_init(struct cpuquiet_platform_info *plat_info);
+extern unsigned int nr_boost_cpus;
+
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);
 extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);
 extern int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync);

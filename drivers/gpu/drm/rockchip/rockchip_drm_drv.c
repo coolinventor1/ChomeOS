@@ -138,6 +138,8 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	/* init kms poll for handling hpd */
 	drm_kms_helper_poll_init(drm_dev);
 
+	drm_mode_config_reset(drm_dev);
+
 	/*
 	 * enable drm irq mode.
 	 * - with irq_enabled = true, we can use the vblank feature.

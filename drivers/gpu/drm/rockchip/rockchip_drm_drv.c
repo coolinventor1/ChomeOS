@@ -380,8 +380,6 @@ static int rockchip_drm_sys_resume(struct device *dev)
 	}
 	drm_modeset_unlock_all(drm);
 
-	drm_helper_resume_force_mode(drm);
-
 	if (changed)
 		drm_kms_helper_hotplug_event(drm);
 

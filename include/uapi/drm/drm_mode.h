@@ -76,6 +76,10 @@
 /* Panel mode flags */
 #define DRM_PANEL_FLAG_PREFER_ONE_SHOT         (1 << 19)
 
+#define DRM_PANEL_FLAG_TE_POLARITY_MASK        (1 << 20)
+#define DRM_PANEL_FLAG_TE_POLARITY_HIGH        (1 << 20)
+#define DRM_PANEL_FLAG_TE_POLARITY_LOW         (0 << 20)
+
 /* DPMS flags */
 /* bit compatible with the xorg definitions. */
 #define DRM_MODE_DPMS_ON	0

@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_db94d396",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T10:50:01Z",
+      "side": 1,
+      "message": "It sounds like a documentation typo.\nCan you correct the register map table?",
+      "parentUuid": "f3f231e5_af5ad94f",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "f6084ed9d954d988b9e3ce78447363a44550cc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b10858_65172e76",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
         "patchSetId": 14

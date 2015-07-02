@@ -19,13 +19,11 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
  * DEALINGS IN THE SOFTWARE.
  */
+
 #include "gf100.h"
+#include "gk20a.h"
 
-struct gk20a_fb_priv {
-	struct nvkm_fb base;
-};
-
-static int
+int
 gk20a_fb_init(struct nvkm_object *object)
 {
 	struct gk20a_fb_priv *priv = (void *)object;
@@ -39,7 +37,7 @@ gk20a_fb_init(struct nvkm_object *object)
 	return 0;
 }
 
-static int
+int
 gk20a_fb_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	      struct nvkm_oclass *oclass, void *data, u32 size,
 	      struct nvkm_object **pobject)

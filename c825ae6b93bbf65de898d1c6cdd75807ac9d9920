@@ -150,6 +150,30 @@
       "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_092f6945",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-07-02T10:48:28Z",
+      "side": 1,
+      "message": "Thanks for your really quickly support, we have some confusion about the usage between macro and function, may i ask that under what condition the macro can be used ? because if replacing these macros with function, the source code will increase several hundred lines.",
+      "parentUuid": "73a64129_cbea756e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 12
+      },
+      "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

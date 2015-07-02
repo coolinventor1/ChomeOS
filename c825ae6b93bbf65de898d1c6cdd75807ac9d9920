@@ -126,6 +126,30 @@
       "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_cbea756e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-02T10:09:06Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "73a64129_ebe5b19e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 12
+      },
+      "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

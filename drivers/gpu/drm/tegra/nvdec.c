@@ -23,10 +23,22 @@
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/iomap.h>
 #include <linux/iommu.h>
 
 #include "drm.h"
 #include "falcon.h"
+
+#define MC_SECURITY_CAREVEOUT1				0x70019c0c
+#define MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET		0x04
+#define MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET	0x08
+
+struct nvdec_bl_shared_data {
+	uint ls_fw_start_addr;
+	uint ls_fw_size;
+	uint wpr_addr;
+	uint wpr_size;
+};
 
 struct nvdec_config {
 	const char *ucode_name;
@@ -35,7 +47,8 @@ struct nvdec_config {
 };
 
 struct nvdec {
-	struct falcon falcon;
+	struct falcon falcon_bl;
+	struct falcon falcon_ls;
 
 	struct tegra_drm_client client;
 
@@ -60,9 +73,15 @@ static int nvdec_power_off(struct device *dev)
 	struct nvdec *nvdec = dev_get_drvdata(dev);
 	int err;
 
-	err = falcon_power_off(&nvdec->falcon);
+	err = falcon_power_off(&nvdec->falcon_bl);
 	if (err)
 		return err;
+
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		err = falcon_power_off(&nvdec->falcon_ls);
+		if (err)
+			return err;
+	}
 
 	err = reset_control_assert(nvdec->rst);
 	if (err)
@@ -78,9 +97,17 @@ static int nvdec_power_on(struct device *dev)
 	struct nvdec *nvdec = dev_get_drvdata(dev);
 	int err;
 
-	err = falcon_power_on(&nvdec->falcon);
+	err = falcon_power_on(&nvdec->falcon_bl);
 	if (err)
 		return err;
+
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		err = falcon_power_on(&nvdec->falcon_ls);
+		if (err) {
+			falcon_power_off(&nvdec->falcon_bl);
+			return err;
+		}
+	}
 
 	return tegra_powergate_sequence_power_up(nvdec->config->powergate_id,
 						 nvdec->clk, nvdec->rst);
@@ -92,7 +119,7 @@ static void nvdec_reset(struct device *dev)
 
 	nvdec_power_off(dev);
 	nvdec_power_on(dev);
-	falcon_boot(&nvdec->falcon, nvdec->config->ucode_name);
+	falcon_boot(&nvdec->falcon_bl, nvdec->config->ucode_name);
 }
 
 static int nvdec_init(struct host1x_client *client)
@@ -174,16 +201,70 @@ static int nvdec_open_channel(struct tegra_drm_client *client,
 {
 	struct nvdec *nvdec = to_nvdec(client);
 	int err;
+	void __iomem *wpr;
 
-	err = falcon_boot(&nvdec->falcon, nvdec->config->ucode_name);
-	if (err)
-		return err;
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		err = falcon_read_ucode(&nvdec->falcon_bl, "nvhost_nvdec_bl020_prod.fw");
+		if (err)
+			return err;
+
+		err = falcon_read_ucode(&nvdec->falcon_ls, "nvhost_nvdec020_prod.fw");
+		if (err)
+			goto error_nvdec_free_ucode_bl;
+	} else {
+		err = falcon_read_ucode(&nvdec->falcon_bl, "nvhost_nvdec020_ns.fw");
+		if (err)
+			return err;
+	}
+
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		u32 fb_data_offset = 0;
+		u32 wpr_addr_lo, wpr_addr_hi;
+		struct nvdec_bl_shared_data shared_data;
+
+		fb_data_offset = (nvdec->falcon_bl.os.bin_data_offset +
+					nvdec->falcon_bl.os.data_offset)/(sizeof(u32));
+
+		shared_data.ls_fw_start_addr = nvdec->falcon_ls.ucode_paddr >> 8;
+		shared_data.ls_fw_size = nvdec->falcon_ls.ucode_size;
+
+		wpr = ioremap(MC_SECURITY_CAREVEOUT1, 0x0c);
+		if(!wpr)
+			panic("Failed to ioremap MC registers");
+
+		wpr_addr_lo = readl(wpr);
+		wpr_addr_hi = readl(wpr + MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET);
+
+		shared_data.wpr_addr = ((wpr_addr_hi & 0xFF) << 24)
+					| ((wpr_addr_lo & 0xFFFFFF00) >> 8);
+		shared_data.wpr_size = readl(wpr + MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET);
+		shared_data.wpr_size *= 128*1024;
+
+		memcpy(nvdec->falcon_bl.ucode_vaddr + fb_data_offset,
+				&shared_data, sizeof(shared_data));
+	}
+
+	err = falcon_boot(&nvdec->falcon_bl, nvdec->config->ucode_name);
+	if (err) {
+		dev_err(nvdec->dev, "Failed to boot falcon");
+		goto error_nvdec_channel_exit;
+	}
 
 	context->channel = host1x_channel_get(nvdec->channel);
-	if (!context->channel)
-		return -ENOMEM;
+	if (!context->channel) {
+		dev_err(nvdec->dev, "Failed to get host1x channel");
+		err = -ENOMEM;
+		goto error_nvdec_channel_exit;
+	}
 
 	return 0;
+
+error_nvdec_channel_exit:
+	iounmap(wpr);
+	falcon_free_ucode(&nvdec->falcon_ls);
+error_nvdec_free_ucode_bl:
+	falcon_free_ucode(&nvdec->falcon_bl);
+	return err;
 }
 
 static void nvdec_close_channel(struct tegra_drm_context *context)
@@ -290,9 +371,9 @@ static int nvdec_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	nvdec->falcon.regs = devm_ioremap_resource(&pdev->dev, regs);
-	if (IS_ERR(nvdec->falcon.regs))
-		return PTR_ERR(nvdec->falcon.regs);
+	nvdec->falcon_bl.regs = devm_ioremap_resource(&pdev->dev, regs);
+	if (IS_ERR(nvdec->falcon_bl.regs))
+		return PTR_ERR(nvdec->falcon_bl.regs);
 
 	nvdec->clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(nvdec->clk)) {
@@ -305,8 +386,13 @@ static int nvdec_probe(struct platform_device *pdev)
 		return PTR_ERR(nvdec->rst);
 	}
 
-	nvdec->falcon.dev = dev;
-	nvdec->falcon.ops = &nvdec_falcon_ops;
+	nvdec->falcon_bl.dev = dev;
+	nvdec->falcon_bl.ops = &nvdec_falcon_ops;
+
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		nvdec->falcon_ls.dev = dev;
+		nvdec->falcon_ls.ops = &nvdec_falcon_ops;
+	}
 
 	INIT_LIST_HEAD(&nvdec->client.base.list);
 	nvdec->client.base.ops = &nvdec_client_ops;
@@ -320,10 +406,18 @@ static int nvdec_probe(struct platform_device *pdev)
 	INIT_LIST_HEAD(&nvdec->client.list);
 	nvdec->client.ops = &nvdec_ops;
 
-	err = falcon_init(&nvdec->falcon);
+	err = falcon_init(&nvdec->falcon_bl);
 	if (err) {
-		dev_err(dev, "failed initializing falcon helper\n");
+		dev_err(dev, "failed initializing falcon bl helper\n");
 		return err;
+	}
+
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		err = falcon_init(&nvdec->falcon_ls);
+		if (err) {
+			dev_err(dev, "failed initializing falcon ls helper\n");
+			goto error_falcon_exit_bl;
+		}
 	}
 
 	platform_set_drvdata(pdev, nvdec);
@@ -347,7 +441,11 @@ static int nvdec_probe(struct platform_device *pdev)
 error_nvdec_power_off:
 	nvdec_power_off(&pdev->dev);
 error_falcon_exit:
-	falcon_exit(&nvdec->falcon);
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		falcon_exit(&nvdec->falcon_ls);
+	}
+error_falcon_exit_bl:
+	falcon_exit(&nvdec->falcon_bl);
 	return err;
 }
 
@@ -363,7 +461,10 @@ static int nvdec_remove(struct platform_device *pdev)
 
 	nvdec_power_off(&pdev->dev);
 
-	falcon_exit(&nvdec->falcon);
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
+		falcon_exit(&nvdec->falcon_ls);
+	}
+	falcon_exit(&nvdec->falcon_bl);
 
 	return err;
 }

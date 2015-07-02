@@ -887,6 +887,23 @@
     },
     {
       "key": {
+        "uuid": "b39c39d9_0d43f114",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "not used. remove.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3deb1f5_72fb1673",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16
@@ -904,6 +921,23 @@
     },
     {
       "key": {
+        "uuid": "53d77d7e_8a9eabe4",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "kfree((struct vdec_handle *)handle); is enough",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b33ef9ea_fd3fc78f",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16
@@ -915,6 +949,40 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "Remove return int. This is always 0.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_cb0b952d",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_util.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "Does this indicate a bug? If yes, pr_err.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_e91db569",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_util.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "This can be replaced by vdec_rm_fb_from_list and vdec_add_fb_to_list. vdec_mv_fb_between_lists is only used once. Just call those two functions instead.",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -955,6 +1023,91 @@
     },
     {
       "key": {
+        "uuid": "d3a1ad0d_2e0067bf",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "s/vdec_get_param_type/vdec_get_param_type/",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_097be99f",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "not used. Remove all unused enums.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d77d7e_cac1c3c6",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "s/GET_TYPE_DISP_FRAME_BUFFER/GET_PARAM_DISP_FRAME_BUFFER/GET_TYPE_DISP_FRAME_BUFFER/. |vdec_get_type| is a type. But these names are not a type. I think using GET_PARAM is more clear.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_6efa6f3b",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "Two GET is redundant. s/GET_TYPE_GET_PICTURE_INFO/GET_PARAM_PICTURE_INFO/. Same below.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_8b018d11",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "QUERY is redundant. GET already means QUERY. s/GET_TYPE_QUERY_VIDEO_DPB_SIZE/GET_PARAM_VIDEO_DPB_SIZE/. Same for all others.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3436d7f_fe7ea124",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 16
@@ -966,6 +1119,23 @@
       "writtenOn": "2015-06-29T09:31:29Z",
       "side": 1,
       "message": "As discussed, this is not used. Remove.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_ceea836e",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "not used. remove.",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1085,6 +1255,23 @@
       "writtenOn": "2015-07-01T09:34:05Z",
       "side": 1,
       "message": "Is this output? If yes, please document it.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_ce25636e",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_util.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T05:51:41Z",
+      "side": 1,
+      "message": "not needed.",
       "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

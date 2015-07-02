@@ -79,8 +79,35 @@ static int mt8173_rt5650_rt5676_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+static int mt8173_rt5650_rt5676_hw_free(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	int i, ret;
+
+	for (i = 0; i < rtd->num_codecs; i++) {
+		struct snd_soc_dai *codec_dai = rtd->codec_dais[i];
+
+		/* sysclk from MCLK */
+		/* FIXME: Would an internal clock be better so that we can
+		 * switch off MCLK oscillator at runtime, while keeping
+		 * headset detection? (RT5650 only...) */
+		ret = snd_soc_dai_set_sysclk(codec_dai, 0, MCLK_FOR_CODECS,
+					     SND_SOC_CLOCK_IN);
+		if (ret)
+			return ret;
+
+		/* Disable the PLL */
+		ret = snd_soc_dai_set_pll(codec_dai, 0, 0, 0, 0);
+		if (ret)
+			return ret;
+	}
+	return 0;
+}
+
+
 static struct snd_soc_ops mt8173_rt5650_rt5676_ops = {
 	.hw_params = mt8173_rt5650_rt5676_hw_params,
+	.hw_free = mt8173_rt5650_rt5676_hw_free,
 };
 
 static struct snd_soc_jack mt8173_rt5650_rt5676_jack;

@@ -40,6 +40,7 @@
 #define AUXADC_CON1_CHANNEL(x)	(1 << (x))
 
 /* Thermal Controller Registers */
+#define TS_CON1       0x604
 #define TEMPMONCTL0		0x000
 #define TEMPMONCTL1		0x004
 #define TEMPMONCTL2		0x008
@@ -553,6 +554,129 @@ static u64 of_get_phys_base(struct device_node *np)
 	return of_translate_address(np, regaddr_p);
 }
 
+
+#ifdef CONFIG_PM_SLEEP
+
+/* disable ALL periodoc temperature sensing point */
+static void thermal_disable_all_periodoc_temp_sensing(struct platform_device *pdev)
+{
+	int i = 0;
+	u32 val;
+	struct mtk_thermal *mt = platform_get_drvdata(pdev);
+
+	dev_dbg(&pdev->dev, "thermal_disable_all_periodoc_temp_sensing\n");
+
+	/*config bank0,1,2,3 */
+	for (i = 0; i < MT8173_NUM_BANKS; i++) {
+		val = readl(mt->thermal_base + PTPCORESEL);
+		val &= ~0xf;
+		val |= i;
+		writel(val, mt->thermal_base + PTPCORESEL);
+		writel(0x00000000, mt->thermal_base + TEMPMONCTL0);
+	}
+}
+
+/* pause ALL periodoc temperature sensing point */
+static void thermal_pause_all_periodoc_temp_sensing(struct platform_device *pdev)
+{
+	int i = 0, temp;
+	u32 val;
+	struct mtk_thermal *mt = platform_get_drvdata(pdev);
+
+	dev_dbg(&pdev->dev, "thermal_pause_all_periodoc_temp_sensing\n");
+
+	/*config bank0,1,2,3 */
+	for (i = 0; i < MT8173_NUM_BANKS; i++) {
+		val = readl(mt->thermal_base + PTPCORESEL);
+		val &= ~0xf;
+		val |= i;
+		writel(val, mt->thermal_base + PTPCORESEL);
+		temp = readl(mt->thermal_base + TEMPMSRCTL1);
+		writel((temp | 0x10E), mt->thermal_base + TEMPMSRCTL1);	/* set bit1=bit2=bit3=1 to pause sensing point 0,1,2 */
+	}
+}
+
+static int mtkthermal_suspend(struct platform_device *pdev, pm_message_t state)
+{
+	int cnt = 0;
+	int temp = 0;
+	struct mtk_thermal *mt = platform_get_drvdata(pdev);
+
+	dev_info(&pdev->dev, "MTK thermal suspend\n");
+
+	while (cnt < 50) {
+
+		temp = readl(mt->thermal_base + THAHBST0) >> 16;
+
+		if (cnt > 20)
+			printk(KERN_CRIT "THAHBST0 = 0x%x,cnt=%d, %d\n", temp, cnt, __LINE__);
+
+		if (temp == 0x0) {
+			/* pause all periodoc temperature sensing point 0~2 */
+			thermal_pause_all_periodoc_temp_sensing(pdev);	/* TEMPMSRCTL1 */
+			break;
+		}
+
+		udelay(2);
+		cnt++;
+	}
+
+	/* disable periodic temp measurement on sensor 0~2 */
+	thermal_disable_all_periodoc_temp_sensing(pdev);	/* TEMPMONCTL0 */
+
+	/* disable clock */
+	clk_disable_unprepare(mt->clk_peri_therm);
+
+	/*TSCON1[5:4]=2'b11, Buffer off */
+	writel(readl(mt->thermal_base + TS_CON1) | 0x00000030, mt->thermal_base + TS_CON1);	/* turn off the sensor buffer to save power */
+
+  return 0;
+}
+
+static int mtkthermal_resume(struct platform_device *pdev)
+{
+	struct mtk_thermal *mt = platform_get_drvdata(pdev);
+	int ret = 0, i = 0;
+
+	dev_info(&pdev->dev, "MTK thermal resume\n");
+
+	ret = clk_prepare_enable(mt->clk_auxadc);
+
+	if (ret) {
+		dev_err(&pdev->dev, "Can't enable auxadc clk: %d\n", ret);
+		return ret;
+	}
+
+	reset_control_reset(mt->reset);
+
+	ret = clk_prepare_enable(mt->clk_peri_therm);
+	if (ret) {
+		dev_err(&pdev->dev, "Can't enable peri clk: %d\n", ret);
+		return ret;
+	}
+
+	/*
+	 * These calibration values should finally be provided by the
+	 * firmware or fuses. For now use default values.
+	 */
+	mt->adc_ge = ((512 - 512) * 10000) / 4096;
+	mt->adc_oe = 512 - 512;
+	mt->degc_cali = 40;
+	mt->o_slope = 0;
+	mt->vts = 260;
+
+	for (i = 0; i < MT8173_NUM_BANKS; i++) {
+		struct mtk_thermal_bank *bank = &mt->banks[i];
+		bank->id = i;
+		bank->mt = mt;
+		mtk_thermal_init_bank(&mt->banks[i]);
+	}
+
+    return 0;
+}
+
+#endif
+
 static int mtk_thermal_probe(struct platform_device *pdev)
 {
 	int ret, i;
@@ -710,6 +834,10 @@ static const struct of_device_id mtk_thermal_of_match[] = {
 static struct platform_driver mtk_thermal_driver = {
 	.probe = mtk_thermal_probe,
 	.remove = mtk_thermal_remove,
+#ifdef CONFIG_PM_SLEEP
+	.suspend = mtkthermal_suspend,
+	.resume = mtkthermal_resume,
+#endif
 	.driver = {
 		.name = THERMAL_NAME,
 		.of_match_table = mtk_thermal_of_match,

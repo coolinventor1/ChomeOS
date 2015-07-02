@@ -989,6 +989,261 @@
     },
     {
       "key": {
+        "uuid": "73a64129_eb79317a",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Remove. This means a bug and will be caught immediately.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_cb7ef55f",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Let\u0027s modify the output after kzalloc succeeds. Move this to line 44.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_ab6a8997",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "add an error log",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_095c89f8",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_6969c59e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Combine with line 64",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_ad99fd00",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_0b5c7df8",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Combine with line 85. Same for other functions.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_496681ce",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "pr_err",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d77d7e_cd88bd2c",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "remove and just return err in line 113",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_ed9305db",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Let\u0027s be consistent with vdec_common_if so it\u0027s easier to grep. s/vdec_if_h264_get_dispbuf/vdec_if_h264_get_display_buffer/. Same for vdec_if_h264_get_freebuf.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_6d88b5a7",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Is NULL a bug or valid value? If it\u0027s a bug, remove the check. Same for line 148 and 170.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_09912921",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Document these variables.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_a96a9d97",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_base.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */. Can we use struct mtk_vcodec_ctx * here so we don\u0027t need to look at the implementation to figure out what this is?",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_295fcdf0",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_base.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Document what variables are input and what are output. Please put output together.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_6b8ee104",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_base.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-02T08:58:22Z",
+      "side": 1,
+      "message": "Document the variables. Document |status| is output.",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3436d7f_5e707552",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_base.h",
         "patchSetId": 16

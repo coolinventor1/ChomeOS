@@ -445,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "b39c39d9_d0c3427c",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-03T01:39:13Z",
+      "side": 1,
+      "message": "checkpatch will report WARNING when add error log here.\nWARNING: Possible unnecessary \u0027out of memory\u0027 message\n#38: FILE: drivers/media/platform/mediatek/common/vdec_drv_if.c:38:\n+       if (!h_vdec) {\n+               mtk_vcodec_err(\"failed to create vdec handle!\");",
+      "parentUuid": "73b0010a_5bd683ba",
+      "revId": "82bba765d9ef5f5eea2dee13547a261b7a111664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3d9ad70_aeef77ae",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 16

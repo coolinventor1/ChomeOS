@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "53d77d7e_5e29153d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "These should be derived from the hdmi .dts port node graph.",
+      "range": {
+        "startLine": 238,
+        "startChar": 40,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_b17afae5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "devm_kzalloc().  But better to just embed this in struct mediatek_hdmi_context, then there would be no need to alloc here.",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 9
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_2cf07bd9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "You just kzalloc\u0027ed this.  It will already be 0s.",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 51
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_8c0b6760",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "devm_kzalloc().  But better to just embed this in struct mediatek_hdmi_context, then there would be no need to alloc here.",
+      "range": {
+        "startLine": 318,
+        "startChar": 13,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_0cedb703",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "This is backwards - this says to free it only if already NULL.  Also, it wouldn\u0027t be needed if using devm_kzalloc(), or if these structs were just embedded in mediatek_hdmi.",
+      "range": {
+        "startLine": 361,
+        "startChar": 5,
+        "endLine": 361,
+        "endChar": 6
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3a1ad0d_910b7e60",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 40
@@ -117,6 +232,190 @@
     },
     {
       "key": {
+        "uuid": "33da09aa_ccda7f58",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "Hmm.  What does this interrupt indicate?  Is there some action we should take other than just printing an error message?   (like perhaps restarting the HDMI interface)",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 1
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_6c055345",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "How could this not be set?",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 28
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_917ffed5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "devm_kzalloc",
+      "range": {
+        "startLine": 522,
+        "startChar": 8,
+        "endLine": 522,
+        "endChar": 15
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d77d7e_1e2f9d45",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "also, don\u0027t forget to clean up the debugfs in remove().",
+      "range": {
+        "startLine": 593,
+        "startChar": 22,
+        "endLine": 593,
+        "endChar": 26
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_6cea73ed",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "Don\u0027t put #if here, provide a stub mtk_drm_hdmi_debugfs_init() in the header file that provides its forward declaration.\n\n#ifdef CONFIG_DEBUG_FS\nint mtk_drm_hdmi_debugfs_init(struct mtk_hdmi *hdmi);\nvoid mtk_drm_hdmi_debugfs_fini(struct mtk_hdmi *hdmi);\n#else\nint mtk_drm_hdmi_debugfs_init(struct mtk_hdmi *hdmi)\n{\n  return 0;\n}\n\nvoid mtk_drm_hdmi_debugfs_fini(struct mtk_hdmi *hdmi)\n{\n  return 0;\n}\n#endif",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 7
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_d1898677",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "Use devm_ then no need to manually kfree",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 14
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d77d7e_9e426df2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "How is this possible?",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 2
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_11baee2a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "\"drm\" is a software specific implementation detail.  A better compatible is:\n\n  mediatek,mt8173-hdmi",
+      "range": {
+        "startLine": 681,
+        "startChar": 17,
+        "endLine": 681,
+        "endChar": 41
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53d77d7e_4d768dfc",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.c",
         "patchSetId": 40
@@ -133,6 +432,75 @@
         "startChar": 7,
         "endLine": 103,
         "endChar": 11
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_0ba11df7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "Check this error.  Probably best to propagate up any error to the caller.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 6
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_4b9b25c1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "How is this possible?",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 2
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_2cc99b9d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "check for errors",
+      "range": {
+        "startLine": 578,
+        "startChar": 1,
+        "endLine": 579,
+        "endChar": 28
       },
       "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -173,6 +541,190 @@
         "startChar": 7,
         "endLine": 14,
         "endChar": 28
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_0cf817b9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "This replaces these 123 lines of macros with 111 lines of functions :-)\n\n(Note: I didn\u0027t even compile test this, so there are probably still some bugs in there...)\n\n\n// In .h file\nenum mtk_hdmi_clk id {\n\tMTK_HDMI_CLK_CEC,\n\tMTK_HDMI_CLK_TVDPLL,\n\tMTK_HDMI_CLK_DPI_SEL,\n\tMTK_HDMI_CLK_DPI_DIV2,\n\tMTK_HDMI_CLK_DPI_DIV4,\n\tMTK_HDMI_CLK_DPI_DIV8,\n\tMTK_HDMI_CLK_HDMI_SEL,\n\tMTK_HDMI_CLK_HDMI_DIV1,\n\tMTK_HDMI_CLK_HDMI_DIV2,\n\tMTK_HDMI_CLK_HDMI_DIV3,\n\tMTK_HDMI_CLK_HDMI_PIXEL,\n\tMTK_HDMI_CLK_HDMI_PLL,\n\tMTK_HDMI_CLK_DPI_PIXEL,\n\tMTK_HDMI_CLK_DPI_ENGING,\n\tMTK_HDMI_CLK_AUD_BCLK,\n\tMTK_HDMI_CLK_AUD_SPDIF,\n}\n\n// In .c file\nstatic const char * const mtk_hdmi_clk_name[] \u003d {\n\t\"cec\",\n\t\"tvdpll\",\n\t\"dpi_sel\",\n\t\"dpi_div2\",\n\t\"dpi_div4\",\n\t\"dpi_div8\",\n\t\"hdmi_sel\",\n\t\"hdmi_div1\",\n\t\"hdmi_div2\",\n\t\"hdmi_div3\",\n\t\"hdmi_pixel\",\n\t\"hdmi_pll\",\n\t\"dpi_pixel\",\n\t\"dpi_enging\",\n\t\"aud_bclk\",\n\t\"aud_spdif\",\n};\n\nint mtk_hdmi_of_clk_get(struct mtk_hdmi *hdmi, struct device_node *np)\n{\n\tint i;\n\tstruct clk *clk;\n\n\tfor (i \u003d 0; i \u003c ARRAY_SIZE(mtk_hdmi_clk_name); i++) {\n\t\thdmi-\u003eclk[i] \u003d of_clk_get_by_name(np, mtk_hdmi_clk_name[i]);\n\t\tif (IS_ERR(hdmi-\u003eclk[i]))\n\t\t\treturn PTR_ERR(hdmi-\u003eclk[i]);\n\t}\n\treturn 0;\n}\n\nint mtk_hdmi_clk_enable(struct mtk_hdmi *hdmi, enum mtk_hdmi_clk id)\n{\n\tint ret;\n\n\tret \u003d clk_prepare_enable(hdmi-\u003eclk[id]);\n\tif (ret)\n\t\tdev_err(hdmi-\u003edev, \"failed to enable clk %s! errno \u003d %d\\n\",\n\tmtk_hdmi_clk_name[id], ret);\n\treturn ret;\n}\n\nint mtk_hdmi_clk_enable_all(struct mtk_hdmi *hdmi)\n{\n\tint i, ret;\n\n\tfor (i \u003d 0; i \u003c ARRAY_SIZE(mtk_hdmi_clk_name); i++) {\n\t\tret \u003d mtk_hdmi_clk_enable(hdmi, i);\n\t\tif (ret)\n\t\t\tgoto err_disable;\n\t}\n\n\treturn 0;\nerr_disable:\n\tfor (; i; i--)\n\t\tret \u003d mtk_hdmi_clk_disable(hdmi, i - 1);\n}\n\nvoid mtk_hdmi_clk_disable_all(struct mtk_hdmi *hdmi)\n{\n\tfor (i \u003d ARRAY_SIZE(mtk_hdmi_clk_name); i; i--)\n\t\tclk_disable_unprepare(hdmi-\u003eclk[i - 1]);\n}\n\nint mtk_hdmi_clk_set_rate(struct mtk_hdmi *hdmi, enum mtk_hdmi_clk id, unsigned long rate)\n{\n\tint ret;\n\n\tret \u003d clk_set_rate(hdmi-\u003eclk[id], rate);\n\tif (ret)\n\t\tdev_err(hdmi-\u003edev, \"failed to set clk %s rate to %lu! errno \u003d %d\\n\",\n\t\t\tmtk_hdmi_clk_name[id], rate, ret);\n\n\treturn ret;\n}\n\nint mtk_hdmi_clk_sel_div(struct mediatek_hdmi *hdmi, enum mtk_hdmi_clk id,\n\t\t\t enum mtk_hdmi_clk parent_id)\n{\n\tint ret;\n\n\tret \u003d clk_set_parent(hdmi-\u003eclk[id], hdmi-\u003eclk[parent_id]);\n\tif (ret)\n\t\tdev_err(hdmi-\u003edev, \"failed to set clk %s parent to %s! errno \u003d %d\\n\",\n\t\t\tmtk_hdmi_clk_name[id], mtk_hdmi_clk_name[parent_id],\n\t\t\tret);\n\treturn ret;\n}",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_10f82ab9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "The problem with these macros is that they can only be used in specific code context because they directly access externally defined symbols, (ie, hdmi_context-\u003ecec_regs).\n\nAlso, for pure functions like this, there is not much point in defining macros.  It is preferred to write type-safe helper functions:\n\n u32 mtk_hdmi_read_cec(struct mtk_hdmi *hdmi, u32 offset)\n {\n   return readl(hdmi-\u003ecec_regs + addr);\n }\n\n void mtk_hdmi_write_cec(struct mtk_hdmi *hdmi, u32 offset, u32 val)\n {\n   writel(val, hdmi-\u003ecec_regs + addr);\n }\n\n u32 mtk_hdmi_mask_cec(struct mtk_hdmi *hdmi, u32 offset, u32 val, u32 mask)\n {\n   u32 tmp \u003d mtk_hdmi_read_cec(hdmi, offset);\n   tmp \u0026\u003d ~mask;\n   tmp |\u003d val;\n   mtk_hdmi_write_cec(hdmi, offset, tmp);\n }\n\netc...\n\n\nHowever, since we you actually have several such banks, the following is a good use of macros, like this:\n\n\n#define MTK_HDMI_READ_BANK(bank) \\\nstatic u32 mtk_hdmi_read_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\tu32 offset) \\\n{ \\\n\treturn readl(hdmi-\u003ebank##_regs + offset); \\\n}\n#define MTK_HDMI_WRITE_BANK(bank) \\\nstatic void mtk_hdmi_write_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\t  u32 offset, u32 val) \\\n{ \\\n\twritel(val, hdmi-\u003ebank##_regs + offset); \\\n}\n#define MTK_HDMI_MASK_BANK(bank) \\\nstatic void mtk_hdmi_mask_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\t u32 offset,  u32 val, u32 mask) \\\n{ \\\n\tu32 tmp \u003d mtk_hdmi_read_##bank(hdmi, offset) \u0026 ~mask; \\\n\ttmp |\u003d val \u0026 mask; \\\n\tmtk_hdmi_write_##bank(hdmi, offset, val); \\\n}\n#define MTK_HDMI_ACCESS_BANK(bank) \\\n\t\tMTK_HDMI_READ_BANK(bank) \\\n\t\tMTK_HDMI_WRITE_BANK(bank) \\\n\t\tMTK_HDMI_MASK_BANK(bank)\n\nMTK_HDMI_ACCESS_BANK(grl)\nMTK_HDMI_ACCESS_BANK(pll)\nMTK_HDMI_ACCESS_BANK(sys)\nMTK_HDMI_ACCESS_BANK(cec)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_0ba47d3d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "I recommend the following more succinct form:\n\n  struct mtk_hdmi *hdmi",
+      "range": {
+        "startLine": 194,
+        "startChar": 27,
+        "endLine": 194,
+        "endChar": 69
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_51f1160a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "It is might be more readable to use the if/else to set a local variable, and then use that variable in a longer common place:\n\n u32 cfg_4;\n\n cfg_4 \u003d (black) ? GEN_RGB : NORMAL_PATH;\n\n hdmi_grl_write_msk(VIDEO_CFG_4, cfg_4, VIDEO_SOURCE_SEL);\n\n\nSame applies for most of these functions.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 65
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_911b7e2e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "no need to 0-init these variables.",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 28
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_d125066e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "You are basically just writing two registers here, hdmi_con0 and hdmi_con1.  Just set the value in a local variables first, and then write the registers once.",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 24
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_6d79d5ec",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "What are these \"internal\" registers?\n\nPlease document these registers and fields, and use a proper method to iomap these register blocks.\n\nThis looks like it is part of the \"mcusys\" syscon region, but I did not find these registers defined in the Datasheet.",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 2
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_10edca03",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "These two blocks set identical registers.  It would be easier to read if you first build your register values into local variables (hdmi_con3, hdmi_con4, hdmi_con5, hdmi_con6) in the if/else, and then wrote them out after the if/else block.\n\nIt would also save a lot of unnecessary reading masking and re-writing",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 2
       },
       "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

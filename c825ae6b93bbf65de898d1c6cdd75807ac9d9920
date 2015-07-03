@@ -82,6 +82,52 @@
     },
     {
       "key": {
+        "uuid": "53d77d7e_10a4ac3d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "This error message is not needed; of_clk_get_by_name() will already print a message if it fails.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_a999fd00",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "What is \"enging\"?  Is this a typo for \"engine\"?  \n\nIf so, please correct in the .dtsi, too.",
+      "range": {
+        "startLine": 145,
+        "startChar": 41,
+        "endLine": 145,
+        "endChar": 47
+      },
+      "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe5676ec_32ab8e5f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
         "patchSetId": 33
@@ -165,6 +211,30 @@
       "side": 1,
       "message": "Thanks for your really quickly support, we have some confusion about the usage between macro and function, may i ask that under what condition the macro can be used ? because if replacing these macros with function, the source code will increase several hundred lines.",
       "parentUuid": "73a64129_cbea756e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 12
+      },
+      "revId": "c825ae6b93bbf65de898d1c6cdd75807ac9d9920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33da09aa_69b1c57b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T09:11:48Z",
+      "side": 1,
+      "message": "Generally speaking, don\u0027t use macros for functions like behavior.  Macros are usually used to do \"templating\" - to generalize specific behavior, like \"min_t()\", or to make a wrapper that which cannot easily be expressed in functional C code like wait_for().\n\n\nI wouldn\u0027t worry that it adds a few more lines.  And any way, there are probably other ways to make the above code more succinct which we can explore when it is no longer implemented using macros.  The resulting code definitely will not be \"several hundred\" lines longer than this 123 lines of macros.",
+      "parentUuid": "33da09aa_092f6945",
       "range": {
         "startLine": 73,
         "startChar": 0,

@@ -801,6 +801,30 @@
     },
     {
       "key": {
+        "uuid": "33b12958_97840ce8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_regs.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-03T10:02:52Z",
+      "side": 1,
+      "message": "Actually I think this is not that important.\nThe only problem is it is sometimes hard to avoid collisions with this many short names.",
+      "parentUuid": "33da09aa_a93d7d80",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b39c39d9_2dd34d7c",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_regs.h",
         "patchSetId": 40

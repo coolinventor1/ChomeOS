@@ -3474,6 +3474,24 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_5a4d85c8",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "SPM is a abbreviation for System Power Manager. This\u0027s won\u0027t be used in VPU. I will remove this.",
+      "parentUuid": "6d2e5992_05b26677",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ada93160_08494741",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -3576,6 +3594,24 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_f51802ad",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Sorry, the VPU device will be a platform device. The global driver data will be moved. The vpu_dev will be pass to all vpu_* function.",
+      "parentUuid": "ed42494b_c489fcbe",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d2e5992_65ac8a17",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -3661,6 +3697,24 @@
     },
     {
       "key": {
+        "uuid": "ad213187_140e82e8",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Since vpu will be a platform device, request_irq will be replaced with devm_request_irq. We will use return value of devm_request_irq for the function return.",
+      "parentUuid": "6d2e5992_e5975ac1",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed42494b_44a18c1d",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -3672,6 +3726,24 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "The caller doesn\u0027t have the return value of vpu_ipi_registration(). This is an internal function. There\u0027s no need to check invalid parameters. Using assertion is enough.\n\nvoid vpu_ipi_registration() {\n  assert (id \u003c VPU_NR_IPI \u0026\u0026 handler !\u003d NULL);\n  ipi_desc[id].name \u003d name;\n  ...\n}",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd26659c_556476ca",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "vpu_ipi_registration would be called by h264 video decode. I think it still need to check invalid parameters?",
+      "parentUuid": "ed42494b_44a18c1d",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -3695,6 +3767,24 @@
     },
     {
       "key": {
+        "uuid": "4d3355d7_04a3aa7f",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "We will use |vpu_running|.",
+      "parentUuid": "6d2e5992_8033e426",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d338df4_b60aa51f",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -3706,6 +3796,24 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "Is this an error? pr_err?",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_74b97656",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "pr_err",
+      "parentUuid": "8d338df4_b60aa51f",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -4069,6 +4177,24 @@
     },
     {
       "key": {
+        "uuid": "3901083e_51ba342f",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Functions vpu_get_log_buf, vpu_print_func, logger_ipi_handler and buf_full_ipi_handler will be removed since we will use uart3 for vpu debug purpose.",
+      "parentUuid": "ada93160_85bf629c",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ada93160_e5b2d6d5",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -4086,6 +4212,29 @@
     },
     {
       "key": {
+        "uuid": "1908c462_3060482d",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Functions vpu_get_log_buf, vpu_print_func, logger_ipi_handler and buf_full_ipi_handler will be removed since we will use uart3 for vpu debug purpose.",
+      "range": {
+        "startLine": 436,
+        "startChar": 12,
+        "endLine": 436,
+        "endChar": 32
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8da8ed5c_646b4aa0",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -4097,6 +4246,29 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "Please have a consistent line wrapping for buf_full_ipi_handler and vpu_init_ipi_handler. Now buf_full_ipi_handler has |id| in one line and  vpu_init_ipi_handler has |id| and |data| in one line. The parameters should fit in two lines.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_14ef6231",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "The function definition will be move to probe function of vpu platform driver. we will use platform_get_resource, devm_ioremap_resource, platform_get_irq and so on for register mapping.",
+      "range": {
+        "startLine": 455,
+        "startChar": 11,
+        "endLine": 455,
+        "endChar": 22
+      },
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -4222,6 +4394,24 @@
     },
     {
       "key": {
+        "uuid": "ad213187_9428b205",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "This code will be removed since vpu_load_firmware will check if vpu is running before loading vpu firmware.",
+      "parentUuid": "8da8ed5c_44fbaef6",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8da8ed5c_e7297c83",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -4233,6 +4423,24 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "Function parameter check should be done at the beginning of the function. Move to line 497.",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_f4272630",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "The parameters check will be moved to function vpu_load_firmware.",
+      "parentUuid": "8da8ed5c_e7297c83",
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -4375,6 +4583,24 @@
     },
     {
       "key": {
+        "uuid": "4d3355d7_24050ecd",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "The parameters check will be moved to function vpu_load_firmware. The function will return nothing (void).",
+      "parentUuid": "ada93160_c88a4f1c",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d338df4_167059d5",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -4494,6 +4720,24 @@
     },
     {
       "key": {
+        "uuid": "f90a105c_7292d6db",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Functions vpu_get_log_buf, vpu_print_func, logger_ipi_handler and buf_full_ipi_handler will be removed since we will use uart3 for vpu debug purpose.",
+      "parentUuid": "8d338df4_9619e97b",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d2e5992_2032f020",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
         "patchSetId": 1
@@ -4522,6 +4766,29 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "I don\u0027t see a special reason to use MACRO for LOG_BUF. It\u0027s only used once and the name is similar (LOG_BUF vs __log_buf). Just expand it directly.\n\nvpu_log_buf[i] \u003d __log_buf[(log_start_idx) \u0026 LOG_BUF_MASK];",
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1908c462_d073bc0b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "Functions vpu_get_log_buf, vpu_print_func, logger_ipi_handler and buf_full_ipi_handler will be removed since we will use uart3 for vpu debug purpose.",
+      "range": {
+        "startLine": 641,
+        "startChar": 12,
+        "endLine": 641,
+        "endChar": 26
+      },
       "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -4624,6 +4891,30 @@
       "writtenOn": "2015-05-12T13:29:25Z",
       "side": 1,
       "message": "Only used in mtk_vpu_core.c. No need to expose it. Move this and ipi_handler_t to mtk_vpu_core.c.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "36ffb18837cb0b181e5ec4f5c4b3761bdc29ad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd26659c_7ae6c15b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-03T01:46:16Z",
+      "side": 1,
+      "message": "This function would be called by h264 video decode.",
+      "parentUuid": "6d2e5992_a004a046",
       "range": {
         "startLine": 44,
         "startChar": 4,

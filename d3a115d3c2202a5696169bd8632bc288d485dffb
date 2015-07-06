@@ -16,6 +16,24 @@
       "revId": "d3a115d3c2202a5696169bd8632bc288d485dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b338b9b1_6dd0d53b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-06T23:59:48Z",
+      "side": 1,
+      "message": "Thanks, I will add a comment for now. :)",
+      "parentUuid": "b3eef934_40c9309c",
+      "revId": "d3a115d3c2202a5696169bd8632bc288d485dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

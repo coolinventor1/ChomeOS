@@ -28,6 +28,11 @@
 	regulator-always-on = "false";
 };
 
+&mt6397_vgp2_reg {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
 &pmic {
 	interrupts = <5 IRQ_TYPE_LEVEL_HIGH>;
 };

@@ -328,7 +328,7 @@ thermal_zone_of_add_sensor(struct device_node *zone,
 	struct thermal_zone_device *tzd;
 	struct __thermal_zone *tz;
 
-	tzd = thermal_zone_get_zone_by_node(zone);
+	tzd = thermal_zone_get_zone_by_name(zone->name);
 	if (IS_ERR(tzd))
 		return ERR_PTR(-EPROBE_DEFER);
 
@@ -830,10 +830,7 @@ int __init of_parse_thermal_zones(void)
 			kfree(ops);
 			of_thermal_free_zone(tz);
 			/* attempting to build remaining zones still */
-			continue;
 		}
-
-		zone->np = child;
 	}
 	of_node_put(np);
 
@@ -874,7 +871,7 @@ void of_thermal_destroy_zones(void)
 		if (!of_device_is_available(child))
 			continue;
 
-		zone = thermal_zone_get_zone_by_node(child);
+		zone = thermal_zone_get_zone_by_name(child->name);
 		if (IS_ERR(zone))
 			continue;
 

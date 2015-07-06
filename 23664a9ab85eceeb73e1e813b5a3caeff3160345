@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b39c39d9_130e743c",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-06T07:31:28Z",
+      "side": 1,
+      "message": "I don\u0027t see this binding documented anywhere.",
+      "revId": "23664a9ab85eceeb73e1e813b5a3caeff3160345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

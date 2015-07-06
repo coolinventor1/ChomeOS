@@ -453,6 +453,12 @@ static int mediatek_drm_init(void)
 		return err;
 	}
 
+	err = platform_driver_register(&mtk_dsi_driver);
+	if (err < 0) {
+		DRM_DEBUG_DRIVER("register dsi driver fail.\n");
+		return err;
+	}
+
 	err = platform_driver_register(&mediatek_drm_platform_driver);
 	if (err < 0)
 		return err;
@@ -464,6 +470,7 @@ static void mediatek_drm_exit(void)
 {
 	platform_driver_unregister(&mediatek_drm_platform_driver);
 	platform_driver_unregister(&mediatek_crtc_ddp_driver);
+	platform_driver_unregister(&mtk_dsi_driver);
 	platform_driver_unregister(&mediatek_ddp_driver);
 }
 

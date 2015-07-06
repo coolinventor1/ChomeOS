@@ -22,6 +22,173 @@
       "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_f35f503e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "Right, definitely not UPSTREAM.  Since this was never publicly posted it should be CHROMIUM.  If Heiko wants to post it then it could be FROMLIST.  ...or he could post it and you could add your tags and he could land it and you could make it UPSTREAM.  ;)",
+      "parentUuid": "f3ba3136_6f1c3199",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "334da95a_71d0b83b",
+        "filename": "drivers/soc/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "nit: everyone else has tabs here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_f3b11000",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "I wonder if we need to turn SIDDQ off to save power too?  See the phy-rockchip-usb",
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "135425e3_d0d5dc28",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "probably not needed in the final version.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f356b1ec_4fd30d49",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "s/where/were",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "534a1d43_32f8f0b9",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "resolve?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 57
+      },
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "334da95a_51ead4ec",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "static const?\n\n__initdata?",
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_137e8c8f",
+        "filename": "drivers/soc/rockchip/rockchip_usb_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T17:33:25Z",
+      "side": 1,
+      "message": "__initdata?",
+      "revId": "059dd8f55af29ab8500e98b0919d02b5790e5f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

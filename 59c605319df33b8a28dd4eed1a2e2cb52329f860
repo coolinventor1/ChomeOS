@@ -525,6 +525,24 @@
     },
     {
       "key": {
+        "uuid": "73a64129_ee849f5f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-07-06T09:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a64129_ab160904",
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b39c39d9_0dd0116c",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
         "patchSetId": 40
@@ -536,6 +554,30 @@
       "writtenOn": "2015-07-02T10:42:23Z",
       "side": 1,
       "message": "Can save a bunch of typing by using:\n\n  struct mediatek_hdmi",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_57caa63f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-07-06T09:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39c39d9_0dd0116c",
       "range": {
         "startLine": 14,
         "startChar": 7,
@@ -571,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "73a64129_ce89e377",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ctrl.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-07-06T09:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33da09aa_0cf817b9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b39c39d9_10f82ab9",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
         "patchSetId": 40
@@ -582,6 +648,30 @@
       "writtenOn": "2015-07-03T09:11:48Z",
       "side": 1,
       "message": "The problem with these macros is that they can only be used in specific code context because they directly access externally defined symbols, (ie, hdmi_context-\u003ecec_regs).\n\nAlso, for pure functions like this, there is not much point in defining macros.  It is preferred to write type-safe helper functions:\n\n u32 mtk_hdmi_read_cec(struct mtk_hdmi *hdmi, u32 offset)\n {\n   return readl(hdmi-\u003ecec_regs + addr);\n }\n\n void mtk_hdmi_write_cec(struct mtk_hdmi *hdmi, u32 offset, u32 val)\n {\n   writel(val, hdmi-\u003ecec_regs + addr);\n }\n\n u32 mtk_hdmi_mask_cec(struct mtk_hdmi *hdmi, u32 offset, u32 val, u32 mask)\n {\n   u32 tmp \u003d mtk_hdmi_read_cec(hdmi, offset);\n   tmp \u0026\u003d ~mask;\n   tmp |\u003d val;\n   mtk_hdmi_write_cec(hdmi, offset, tmp);\n }\n\netc...\n\n\nHowever, since we you actually have several such banks, the following is a good use of macros, like this:\n\n\n#define MTK_HDMI_READ_BANK(bank) \\\nstatic u32 mtk_hdmi_read_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\tu32 offset) \\\n{ \\\n\treturn readl(hdmi-\u003ebank##_regs + offset); \\\n}\n#define MTK_HDMI_WRITE_BANK(bank) \\\nstatic void mtk_hdmi_write_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\t  u32 offset, u32 val) \\\n{ \\\n\twritel(val, hdmi-\u003ebank##_regs + offset); \\\n}\n#define MTK_HDMI_MASK_BANK(bank) \\\nstatic void mtk_hdmi_mask_##bank(struct mediatek_hdmi_context *hdmi, \\\n\t\t\t\t u32 offset,  u32 val, u32 mask) \\\n{ \\\n\tu32 tmp \u003d mtk_hdmi_read_##bank(hdmi, offset) \u0026 ~mask; \\\n\ttmp |\u003d val \u0026 mask; \\\n\tmtk_hdmi_write_##bank(hdmi, offset, val); \\\n}\n#define MTK_HDMI_ACCESS_BANK(bank) \\\n\t\tMTK_HDMI_READ_BANK(bank) \\\n\t\tMTK_HDMI_WRITE_BANK(bank) \\\n\t\tMTK_HDMI_MASK_BANK(bank)\n\nMTK_HDMI_ACCESS_BANK(grl)\nMTK_HDMI_ACCESS_BANK(pll)\nMTK_HDMI_ACCESS_BANK(sys)\nMTK_HDMI_ACCESS_BANK(cec)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "59c605319df33b8a28dd4eed1a2e2cb52329f860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b39c39d9_f3200860",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-07-06T09:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39c39d9_10f82ab9",
       "range": {
         "startLine": 22,
         "startChar": 0,

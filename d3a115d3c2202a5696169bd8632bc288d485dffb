@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3eef934_40c9309c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-06T19:13:40Z",
+      "side": 1,
+      "message": "I know the topic of naming has been beaten to death in emails, so feel free to ignore this comment if you feel like it.\n\nBut I feel this is not \"addr_bit\". It indicates the bit number that enables IOMMU translation, or the number of bits in physical addresses.\n\nSo translation_enable_bit or something like that sounds more like what it really is.\n\nIt you want to keep this, just add a comment indicating what this bit really means.",
+      "revId": "d3a115d3c2202a5696169bd8632bc288d485dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -23,6 +23,7 @@
 #include "mediatek_drm_fb.h"
 #include "mediatek_drm_gem.h"
 #include "mediatek_drm_drv.h"
+#include "mediatek_drm_ddp_comp.h"
 
 
 static const uint32_t formats[] = {
@@ -207,7 +208,7 @@ static void mediatek_plane_attach_zpos_property(struct drm_plane *plane,
 	prop = dev_priv->plane_zpos_property;
 	if (!prop) {
 		prop = drm_property_create_range(dev, DRM_MODE_PROP_IMMUTABLE,
-						 "zpos", 0, 1);
+						 "zpos", 0, OVL_LAYER_NR - 1);
 		if (!prop)
 			return;
 

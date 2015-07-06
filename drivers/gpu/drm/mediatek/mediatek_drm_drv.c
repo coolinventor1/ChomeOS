@@ -412,6 +412,12 @@ static int mtk_drm_init(void)
 		return err;
 	}
 
+	err = platform_driver_register(&mtk_dsi_driver);
+	if (err < 0) {
+		DRM_DEBUG_DRIVER("register dsi driver fail.\n");
+		return err;
+	}
+
 	err = platform_driver_register(&mtk_drm_platform_driver);
 	if (err < 0)
 		return err;
@@ -422,6 +428,7 @@ static int mtk_drm_init(void)
 static void mtk_drm_exit(void)
 {
 	platform_driver_unregister(&mtk_drm_platform_driver);
+	platform_driver_unregister(&mtk_dsi_driver);
 	platform_driver_unregister(&mtk_crtc_ddp_driver);
 	platform_driver_unregister(&mtk_ddp_driver);
 }

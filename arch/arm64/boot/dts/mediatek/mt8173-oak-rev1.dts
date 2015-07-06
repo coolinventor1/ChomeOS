@@ -92,7 +92,6 @@
 
 &i2c3 {
 	status = "okay";
-
 	ite6151: edp-bridge@5c {
 		compatible = "ite,it6151";
 		reg = <0x5c>;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "731ba15b_23ed0a04",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-06T20:18:03Z",
+      "side": 1,
+      "message": "Should sync w/ gfx \u0026 CUDA teams on this. In gm20b gfx contexts we want to use 64k large pages because that\u0027s implied by sparse texture. But compute wants to use 128k because of better TLB efficiency.\n\nIn nvgpu we\u0027re here enabling \"Use page size from PDB\" bit, and defining large page size per context, and adding an API for defining large page size per context.\n\nPerhaps that\u0027s future development? Before that we\u0027d need to make sure we choose the best large page size.",
+      "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

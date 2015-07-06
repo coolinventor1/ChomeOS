@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ae9dfa_55ae1e1f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-06T19:42:20Z",
+      "side": 1,
+      "message": "I didn\u0027t see this getting used?",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ae9dfa_b5994a01",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-06T19:42:20Z",
+      "side": 1,
+      "message": "We use 64kB big pages by default in gm20b.",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

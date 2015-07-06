@@ -122,6 +122,7 @@ static void crtc_ext_power_off(struct crtc_ext_context *ctx)
 	clk_unprepare(ctx->gamma_disp_clk);
 }
 
+void atf_entry(unsigned long addr, unsigned long val);
 static void crtc_ext_hw_init(struct crtc_ext_context *ctx)
 {
 	unsigned int width, height;
@@ -138,6 +139,9 @@ static void crtc_ext_hw_init(struct crtc_ext_context *ctx)
 	DRM_INFO("ext_disp_path_power_on %dx%d\n", width, height);
 	ext_disp_path_power_on(width, height, ctx->ovl1_regs, ctx->rdma1_regs,
 			ctx->color1_regs);
+
+	DRM_INFO("invoke_psci_fn for HDMI protected register\n");
+	atf_entry(0x14000904, 0x80000000);
 }
 
 static void crtc_ext_hw_fini(struct crtc_ext_context *ctx)

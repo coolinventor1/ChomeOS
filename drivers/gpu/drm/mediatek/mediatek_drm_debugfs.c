@@ -30,6 +30,22 @@
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_drv.h"
 
+#include <uapi/linux/psci.h>
+#include <asm/compiler.h>
+#include <asm/cpu_ops.h>
+#include <asm/errno.h>
+#include <asm/psci.h>
+#include <asm/smp_plat.h>
+#include <asm/suspend.h>
+#include <asm/system_misc.h>
+
+static int (*invoke_psci_fn)(u64, u64, u64, u64);
+typedef int (*psci_initcall_t)(const struct device_node *);
+
+asmlinkage int __invoke_psci_fn_hvc(u64, u64, u64, u64);
+asmlinkage int __invoke_psci_fn_smc(u64, u64, u64, u64);
+
+
 struct crtc_main_context {
 	struct device		*dev;
 	struct drm_device	*drm_dev;
@@ -442,6 +458,26 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_hdmi_base[4] + i + 4),
 			readl(gdrm_hdmi_base[4] + i + 8),
 			readl(gdrm_hdmi_base[4] + i + 12));
+	} else if (0 == strncmp(opt, "atfw:", 5)) {
+		char *p = (char *)opt + 5;
+		char *np;
+		unsigned long addr, val;
+
+		np = strsep(&p, "=");
+		if (kstrtoul(np, 16, &addr))
+			goto error;
+
+		if (p == NULL)
+			goto error;
+
+		np = strsep(&p, "=");
+		if (kstrtoul(np, 16, &val))
+			goto error;
+
+		DRM_INFO("DBG_YT invoke_psci_fn\n");
+		invoke_psci_fn = __invoke_psci_fn_smc;
+
+		invoke_psci_fn(0x82000003, addr, val, 0x123456789ABCDEF);
 	} else {
 	    goto error;
 	}
@@ -459,6 +495,14 @@ static void process_dbg_cmd(char *cmd)
 	memset(debug_buffer, 0, sizeof(debug_buffer));
 	while ((tok = strsep(&cmd, " ")) != NULL)
 		process_dbg_opt(tok);
+}
+
+void atf_entry(unsigned long addr, unsigned long val)
+{
+	DRM_INFO("DBG_YT atf_entry\n");
+	invoke_psci_fn = __invoke_psci_fn_smc;
+
+	invoke_psci_fn(0x82000003, addr, val, 0x123456789ABCDEF);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "38ebc664_415a9251",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:26:16Z",
+      "side": 1,
+      "message": "The nvkm_vma is not global, and it\u0027s just used to record a range of memory space. The bp_list here is to track the mapping information for a vma and to ensure the same buffer won\u0027t be mapped into IOMMU twice due to DRM_IOCTL_NOUVEAU_GEM_SET_TILING. So we compare the pde and pte numbers here only. The PDE is needed for comparison.",
+      "parentUuid": "53ae9dfa_35a71a46",
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38ebc664_c11c629a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:26:16Z",
+      "side": 1,
+      "message": "As a reminder I should remove this and the unlock below.",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ae9dfa_15a4963d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 8
@@ -30,6 +71,47 @@
       "writtenOn": "2015-07-06T19:32:50Z",
       "side": 1,
       "message": "Please add some comment on what\u0027s happening here.\n\nWhy is update_kind called? Why do we just update kind for if() path, but do mapping in the else path?",
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a64129_716ff0f3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:26:16Z",
+      "side": 1,
+      "message": "Generally the mapping is done with the DRM_IOCTL_PRIME_HANDLE_TO_FD, but we have the DRM_IOCTL_NOUVEAU_GEM_SET_TILING would map the same buffer again with the updated kind information. This check is to ensure we won\u0027t map the buffer into IOMMU twice.",
+      "parentUuid": "53ae9dfa_15a4963d",
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38ebc664_e11f668c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:26:16Z",
+      "side": 1,
+      "message": "I should remove this.",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 13
+      },
       "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

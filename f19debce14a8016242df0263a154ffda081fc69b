@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "383906d1_3416bed6",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "This patch adds code for the case when this is \u003dy, not \u003dn, why \u003dn here?",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_725338e8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "It\u0027s not safe to use uint for adresses and sizes. We have addr_t for physical addresses, void* for virtual, size_t for sizes.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_14629436",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Do we need to power_off bl here?",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_f35df0f6",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "We need to clean up what was done by successful call to this in l.205.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_5755c420",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "size_t please.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_13d3cccd",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Could you please explain this line?",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_175f3c41",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "We have to:\n- check that ioremap doesn\u0027t fail\n- iounmap afterwards",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_776a089a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "You can just map all registers at once in one ioremap call.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_3320085e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "This comment is not needed.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_af2c994e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "No new line here please.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_8f29d53e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be | instead of + ?\nAlso, are we assuming that uint is 64 bit (which we should not), or is wpr_add_hi always at most 8 bit?",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_772f8ac9",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "We should mask out all the unused bits.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_374da042",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Please map all registers in one call.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_6f60f188",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "This line is too long.\nAlso, we shouldn\u0027t be memcpying a structure that is not packed.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_547fecd5",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "falcon_boot() runs falcon_read_ucode(). Looks like we are leaking what was allocated in our own call to falcon_read_ucode above? Could we instead adapt falcon_boot to support what we are doing here during boot? We could have a new falcon op callback if that\u0027s absolutely required here. I\u0027m assuming we can\u0027t do what we are doing above after calling falcon_boot?",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_733fa077",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Please go through the cleanup path like all the other error paths here.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b27d202a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "We should clean up in reverse order.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_5344a4ff",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-07T10:59:56Z",
+      "side": 1,
+      "message": "Here as well.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

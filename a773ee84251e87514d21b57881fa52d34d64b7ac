@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_0fede53c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "struct mtk_ddp",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_923fbc3f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "unnecessary  ()",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_b732c2f7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "mtk_ddp_probe / mtk_ddp_remove",
+      "range": {
+        "startLine": 134,
+        "startChar": 11,
+        "endLine": 134,
+        "endChar": 20
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_b342d8bd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "This file is ddp_comp, but the contents are for ovl.  This is very confusing.  Perhaps we can make it more clear by: \n\n (1) rename the file mtk_ddp_ovl.c and rename all of the functions mtk_ddp_ovl_*()\n\n (2) or add a big comment at the top of this file explaining the relationship between mtk_ddp_comp and ovl",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_4fe3ed54",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "spaces around \u003c\u003c and no ()",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_332fe818",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "#define for these should be fine",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_72de9888",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "unregister mediatek_ddp_driver",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 13
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_57d36efe",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T15:20:40Z",
+      "side": 1,
+      "message": "Move all of the zpos property initialization to this patch",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 54
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "981e7258_77f78a88",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T16:02:53Z",
+      "side": 1,
+      "message": "Yes, I have the global buffer management with radix tree in mmu/gk20a.c. I can\u0027t move this check into the global buffer management because the *mapping* from update_kind is just to update the existing entry in GMMU and can\u0027t increase the refcount for a buffer.",
+      "parentUuid": "93201584_e7edbc3e",
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ebc664_c11c629a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 8

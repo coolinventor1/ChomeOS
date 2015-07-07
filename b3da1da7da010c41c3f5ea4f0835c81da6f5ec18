@@ -1,0 +1,752 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_afb5b9ba",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: No need for parentheses for simple numerals.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_b429a017",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Incorrect style of multi-line comment.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_13806cd0",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Stray tab after #define.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_141bb4fc",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "See clamp() macro [1]. The code above could be rewritten to:\n\nposition_clamped \u003d clamp(position, info-\u003econfig.pos_actual_low, info-\u003econfig.pos_actual_high);\nif (position_clamped !\u003d position)\n        dev_err(); // or rather dev_warn() since this function continues after it.\n\n// Use position_clamped further in the code.\n\n[1] http://lxr.free-electrons.com/source/include/linux/kernel.h#L754",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_5386e4f1",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Is this condition supposed to always evaluate to true, or CAMDEV_USE_MFI is 0, or \u0026 should be rather here instead of |?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_337b6872",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Note that we don\u0027t seem to have this symbol defined in chromeos-3.18 kernel. If the condition above indeed evaluates to true, then this function becomes basically a no-op.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_543a6256",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Please check error codes properly and bail out after first failure.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_14edfa3c",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Could 8 and (1 \u003c\u003c 2) be defined as macros?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_342fde18",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_93e11cc0",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Hmm, why couldn\u0027t you use full IOCTL defines instead of numbers only?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_0fdde506",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Unnecessary braces.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_d4d412b4",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Not very helpful message. (many occurrences)",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_afcb7941",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "How is this possible if open powers the device on?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_33a24888",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Unnecessary braces.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_34bc7057",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "sizeof(info-\u003econfig)",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f2ea889b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Incorrect indentation.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_d48bfca1",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "cal.pos_low will be unitialized if (info-\u003econfig.pos_working_low \u003d\u003d 0).",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_32a25088",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "cal.pos_high will be unitialized if (info-\u003econfig.pos_working_high \u003d\u003d 0).",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f2c16825",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Hmm, doesn\u0027t the focuser need some kind of mutual exclusion like sensors? Currently it looks like multiple processes could open the focuser and not only issue multiple hardware writes in parallel, but also access the info struct without any synchronization.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_945344b0",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "If this device can be opened multiple times, then first release will break other instances, because power_off is not reference counted. Should only one open be allowed like with sensors?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_72ce985a",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Double blank line.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_ef3861db",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "This field is always present in this struct, so I\u0027m not sure what\u0027s the reason to surround it with #ifdef.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_346a3067",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this Analog Devices? Please find the correct vendor prefix in Documentation/devicetree/bindings/vendor-prefixes.txt .",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_d4be52ad",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Why pdata is being changed here?\n\nWell, anyway, this should be fixed after removing non-DT support, so everything lands in ad5823_info struct.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_1224ecb8",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Proper error code needs to be returned to handle potential probe deferrals. Moreover, with DT, you could just safely test pdata-\u003egpio for \u003c 0.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d23544e3",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "What\u0027s this?\n\nBy the way, is this binding documented anywhere?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_922fbc91",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Property name not really matching DT conventions. Whenever possible, \"-\" should be used to separate words.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_9429043f",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Nothing to do in case of error. Just return from here.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_d4609205",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "This driver can be simplified by keeping only DT support and removing unnecessary indirection.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_73f7a088",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Please don\u0027t change the global structure. Instead, please add struct miscdevice field to struct ad5823_info and initialize it using the global struct which would work only as a template.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_f44cb695",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "This should be registered at the end of probe, when all the resources are already claimed and the driver is ready to take requests from userspace.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_748b2629",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Do we even have such kconfig symbol in chromeos-3.18? I believe this driver should simply require TEGRA_CAMERA or the module that provides this API through a \"depends on\" clause in Kconfig.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_f473985d",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Unnecessary tab alignment of \u003d.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_d3be74ad",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "CodingStyle: Labels should be lowercase and name the action performed after the jump, e.g. err_regulator_disable.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_34391090",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "I don\u0027t see any regulator_enable() in probe path.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_2f1f8962",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "I guess you could get rid of the whole error path here just by moving misc_register() to the end of initialization sequence.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_4f2acd88",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "I don\u0027t see any gpio_request() in this driver, while I believe it should be there. Still, there is a devm_ variant available, so this free can be removed.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_d391d422",
+        "filename": "drivers/media/i2c/camera_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Where are those implemented?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_34011e77",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Incorrect alignment. Please use tabs to align #define values.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d291c422",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "nit: Incorrect alignment + parentheses unnecessary for numerals.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_6f8111d8",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Anyway, is this header even necessary? It doesn\u0027t seem to be exposed to userspace and the only user of it is the driver, so all the definitions here could be simply moved to main driver source file.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_f4a4b80a",
+        "filename": "include/media/camera.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Where are all those definitions used? Is some source code still missing or maybe this should be part of another CL?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_94c20a95",
+        "filename": "include/media/nvc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Should this be a part of another CL? Where are those definitions used?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_b49e40af",
+        "filename": "include/media/nvc_focus.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-07T08:08:14Z",
+      "side": 1,
+      "message": "Should this be a part of another CL? Where are those definitions used?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

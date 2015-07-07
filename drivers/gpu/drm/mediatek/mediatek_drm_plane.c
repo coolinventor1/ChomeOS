@@ -142,10 +142,12 @@ mediatek_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	mediatek_crtc->flip_obj = to_mtk_gem_obj(mtk_fb->gem_obj[0]);
 
-	if (mediatek_crtc->flip_obj && mediatek_crtc->ops &&
-		mediatek_crtc->ops->ovl_layer_addr)
-		mediatek_crtc->ops->ovl_layer_addr(mediatek_crtc,
-			mediatek_crtc->flip_obj->dma_addr);
+	if (mtk_fb->gem_obj[0]->dma_buf && mtk_fb->gem_obj[0]->dma_buf->resv) {
+		mtk_drm_crtc_update_sync(mediatek_crtc,
+			mtk_fb->gem_obj[0]->dma_buf->resv);
+	} else {
+		mtk_drm_crtc_update_cb(NULL, mediatek_crtc);
+	}
 
 	return 0;
 }

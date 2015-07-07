@@ -134,6 +134,29 @@
     },
     {
       "key": {
+        "uuid": "5836badf_520cb4ae",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T16:50:32Z",
+      "side": 1,
+      "message": "I believe one of the points of componentization is to avoid this platform_driver_register stuff.  Each \"sub platform driver\" can do its own module_platform_driver, and through component binding defer its own probe until all of its dependent components have been bound.",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 31
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_72de9888",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2

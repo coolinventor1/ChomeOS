@@ -16,6 +16,24 @@
       "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_4fb9ad17",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:45:31Z",
+      "side": 1,
+      "message": "From long time ago, I had the impression that we will support the 128k big page and only. Obviously that situation has changed now.",
+      "parentUuid": "731ba15b_23ed0a04",
+      "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

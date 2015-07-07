@@ -15,6 +15,7 @@
 #ifndef MEDIATEL_DRM_CRTC_H
 #define MEDIATEL_DRM_CRTC_H
 
+#include <drm/drm_sync_helper.h>
 
 struct mtk_drm_crtc;
 struct mediatek_drm_crtc_ops {
@@ -53,6 +54,12 @@ struct mtk_drm_crtc {
 	struct mtk_drm_gem_obj *flip_obj;
 	const struct mediatek_drm_crtc_ops	*ops;
 	void				*ctx;
+
+	unsigned fence_context;
+	atomic_t fence_seqno;
+	struct fence *fence;
+	struct drm_reservation_cb rcb;
+	struct fence *pending_fence;
 	bool pending_needs_vblank;
 
 	bool pending_ovl_config;
@@ -78,6 +85,9 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(
 	void *ctx);
 void mtk_drm_crtc_irq(struct mtk_drm_crtc *mtk_crtc);
 void mtk_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc);
+void mtk_drm_crtc_update_cb(struct drm_reservation_cb *rcb, void *params);
+int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
+	struct reservation_object *resv);
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
 

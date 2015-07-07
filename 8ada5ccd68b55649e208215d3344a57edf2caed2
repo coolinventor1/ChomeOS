@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "93201584_e7edbc3e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-07T15:45:48Z",
+      "side": 1,
+      "message": "In that case this check should be global - same buffer must not be mapped to SMMU twice even if it\u0027s mapped in two different GPU contexts.\n\nBut don\u0027t you have the duplicate check elsewhere where you use radix tree?",
+      "parentUuid": "38ebc664_415a9251",
+      "revId": "8ada5ccd68b55649e208215d3344a57edf2caed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ebc664_c11c629a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 8

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736d61b3_9f19b6aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-07T19:37:07Z",
+      "side": 1,
+      "message": "Wrong commit hash. 6b99c68cb5dd274d79451e5135f9450f7c01ca52",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "d1d903d541ea54a6d854d9a1de3eaf3f136324cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1343,18 +1343,6 @@ static int s5p_mfc_init_decode_v6(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
-static inline void s5p_mfc_set_flush(struct s5p_mfc_ctx *ctx, int flush)
-{
-	struct s5p_mfc_dev *dev = ctx->dev;
-	const struct s5p_mfc_regs *mfc_regs = dev->mfc_regs;
-
-	if (flush) {
-		WRITEL(ctx->inst_no, mfc_regs->instance_id);
-		s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
-				S5P_FIMV_H2R_CMD_FLUSH_V6, NULL);
-	}
-}
-
 /* Decode a single frame */
 static int s5p_mfc_decode_one_frame_v6(struct s5p_mfc_ctx *ctx,
 			enum s5p_mfc_decode_arg last_frame)
@@ -1715,6 +1703,7 @@ static int s5p_mfc_run_v6(struct s5p_mfc_ctx *ctx)
 	if (ctx->type == MFCINST_DECODER) {
 		switch (ctx->state) {
 		case MFCINST_FINISHING:
+		case MFCINST_FLUSH:
 			s5p_mfc_run_dec_last_frames(ctx);
 			return 0;
 		case MFCINST_RUNNING:
@@ -1729,9 +1718,6 @@ static int s5p_mfc_run_v6(struct s5p_mfc_ctx *ctx)
 			return s5p_mfc_run_init_dec(ctx);
 		case MFCINST_HEAD_PARSED:
 			return s5p_mfc_run_init_dec_buffers(ctx);
-		case MFCINST_FLUSH:
-			s5p_mfc_set_flush(ctx, ctx->dpb_flush_flag);
-			return 0;
 		case MFCINST_RES_CHANGE_INIT:
 			s5p_mfc_run_dec_last_frames(ctx);
 			return 0;

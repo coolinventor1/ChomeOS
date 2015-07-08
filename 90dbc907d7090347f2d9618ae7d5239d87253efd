@@ -16,6 +16,23 @@
       "revId": "90dbc907d7090347f2d9618ae7d5239d87253efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f356b1ec_899ecd66",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T17:03:28Z",
+      "side": 1,
+      "message": "my understanding is this shoudl go in drm.h",
+      "revId": "90dbc907d7090347f2d9618ae7d5239d87253efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

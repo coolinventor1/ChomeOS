@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e87a65_4839938e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T10:47:00Z",
+      "side": 1,
+      "message": "shouldn\u0027t this function also grab the mutex?",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "731ba15b_8c2d0bd3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T10:47:00Z",
+      "side": 1,
+      "message": "you are leaking a reference, you need to use of_node_put in the exit and in the error paths",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93201584_7818897c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T10:47:00Z",
+      "side": 1,
+      "message": "the standard way is \n#ifdef CONFIG_THERMAL",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58e87a65_283e4f78",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T10:47:00Z",
+      "side": 1,
+      "message": "probably indent this over 3 lines, at least I think upstream expects that:\n{\n  return -EINVAL;\n}",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93201584_982385b4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T10:47:00Z",
+      "side": 1,
+      "message": "same",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

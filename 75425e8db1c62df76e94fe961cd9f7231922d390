@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d3260d9c_295969d2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-08T20:00:39Z",
+      "side": 1,
+      "message": "It looks like we have iommu_map_sg() in upstream, but tegra-smmu.c does not implement iommu_ops.map_sg, so that\u0027ll still not help in perf.\n\nhttps://chromium-review.googlesource.com/#/c/178476/ seems to have some instance of Hiroshi\u0027s patch to implement smmu_iommu_map_sg.",
+      "parentUuid": "f80dae2c_16104d55",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ae9dfa_55ae1e1f",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 8

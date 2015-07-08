@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "58e87a65_08570b51",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1110420
+      },
+      "writtenOn": "2015-07-08T19:33:55Z",
+      "side": 1,
+      "message": "This will have a perf impact, so we should get this sorted out.\n\nIn another patch I suggested taking a look at the map_sg APIs that we have in downstream kernel. With them GPU driver can just call once map_sg and it\u0027ll flow down to SMMU driver and be handled in one loop.",
+      "parentUuid": "f356b1ec_11d4bfb1",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ae9dfa_55ae1e1f",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 8

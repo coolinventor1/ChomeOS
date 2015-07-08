@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3260d9c_e9d3d1c9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T17:03:28Z",
+      "side": 1,
+      "message": "nit: kernel coding syle requires braces if the else part has braces",
+      "revId": "f83586d89574907eaef8164f242449bb7d6d54f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58e87a65_08494be3",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T17:03:28Z",
+      "side": 1,
+      "message": "this..",
+      "revId": "f83586d89574907eaef8164f242449bb7d6d54f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "731ba15b_4ccdd355",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T17:03:28Z",
+      "side": 1,
+      "message": "and this should go into drm.h",
+      "revId": "f83586d89574907eaef8164f242449bb7d6d54f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93201584_3859b1d2",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-08T17:03:28Z",
+      "side": 1,
+      "message": "if you don\u0027t add fnuction declaration to this header, this shouldn\u0027t be needed",
+      "revId": "f83586d89574907eaef8164f242449bb7d6d54f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

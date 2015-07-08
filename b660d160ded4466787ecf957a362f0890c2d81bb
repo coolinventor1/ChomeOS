@@ -1,0 +1,832 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981e7258_1a8abd21",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "As discussed, this also needs lock. vdec_h264_vpu.h functions are not thread safe for the same decoder instance.",
+      "range": {
+        "startLine": 168,
+        "startChar": 19,
+        "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_1706168f",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/__VDEC_H264_IPI_H__/_VDEC_H264_IPI_H_/ to be consistent with other header files in this CL.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_529dd23f",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document all ipi msg structs in this file must be 48 bytes.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_55349e19",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document this. The instance here refers to decoder instance?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_dace79d3",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document this. What\u0027s ILSEQ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_125f4a41",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document this. Which ID is invalid?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "534a1d43_4745acc5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Please document VDEC_SHMEM_HDR_BS and VDEC_SHMEM_VSI.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "534a1d43_6742b0c0",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "If you can guarantee VPU side compiler also has sizeof(unsigned int)\u003d\u003d4, this is fine. If not, uint32_t is more clear.",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_196bf96c",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Let\u0027s change all addresses in this file from unsigned long to unsigned long long for two reasons.\n(1) We want the same vdec_h264_ipi.h for 32-bit and 64-bit ARM. VPU_IPI_MSG_LEN requires the struct must be 48 bytes, which means you\u0027ll need to change |vdec_inst| to unsigned long long in 32-bit ARM, which is not portable.\n\n(2) Since VPU is 32-bit, VPU needs to use unsigned long to work with 32-bit ARM and unsigned long long with 64-bit ARM. It\u0027s better for VPU to use the exact same structs in this file, so VPU side can use the same code for both 32-bit and 64-bit ARM.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80dae2c_f143a812",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document the type is vdec_h264_ipi_msg_status. Same for other status.\ns/VPU exeuction result/VPU execution result (enum vdec_h264_ipi_msg_status)/",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_59a73144",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document VPU is 32-bit.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f356b1ec_58358cdf",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "move this befor evdec_fb_addr",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_997f0921",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "bs_pa is from vdec_mem_info.pa, which is unsigned long. s/unsigned int/unsigned long long/? Same for |fb_pa|.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736d61b3_f9b71d73",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document what are the valid values. For example, 1 means resolution has changed and 0 means resolution is the same.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_1524d6b8",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Define 7 as a constant and share it with struct vdec_h264_vpu_inst.",
+      "range": {
+        "startLine": 178,
+        "startChar": 26,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "135425e3_d0fa316e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document this. Why there\u0027s no corresponding struct vdec_h264_ipi_comm like others?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_5ae27519",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "10 seconds is too long. Change it to a lower value. Maybe 2000?\n\ns/TIMOUT/TIMEOUT/",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b5198a81",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/uintptr_t */void */. uintptr_t is the same as unsigned long here. uintptr_t means it can hold the range of a pointer. uintptr_t * doesn\u0027t make sense.",
+      "range": {
+        "startLine": 39,
+        "startChar": 49,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_55013e0e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "shmem_va[i] \u003d vpu_mapping_dm_addr(inst-\u003edev, (void *)vpu_addr); is enough. |va| is not required.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_76fc2e82",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Define 7 as a constant in vdec_h264_ipi.h.",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_a529563e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Add a comment to say this function runs in interrupt context and it means there\u0027s a IPI MSG from VPU.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b2e4fecf",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Extract this line and line 86 to line 82. inst-\u003evpu.failure \u003d msg-\u003estatus; is enough.\n\ninst-\u003evpu.failure \u003d msg-\u003estatus;\nif (msg-\u003estatus \u003d\u003d VDEC_IPI_MSG_STATUS_OK) {\n  switch (msg-\u003emsg_id) {\n    ...\n  }\n}",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_1a5f5d41",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Still add VPU_IPIMSG_H264_DEC_END_ACK, VPU_IPIMSG_H264_DEC_SET_PARAM_ACK, and VPU_IPIMSG_H264_DEC_DEINIT_ACK here. So it\u0027s obvious they are valid.\n\ncase VPU_IPIMSG_H264_DEC_END_ACK:\ncase VPU_IPIMSG_H264_DEC_SET_PARAM_ACK:\ncase VPU_IPIMSG_H264_DEC_DEINIT_ACK:\nbreak;",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_15ddf606",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Add error message here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_7298d651",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "nit: return -1 to be consistent with other functions in this file? Other functions return negative values for errors. Same for line 124.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_7a509132",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Initialize vdec_h264_inst here? Clear singaled, failure, and param[7] to 0.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_7a39b100",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/msg\u003d/msg id\u003d/. So it\u0027s obvious the first four bytes of |msg| is msg id.",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_65112edd",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "return err?",
+      "range": {
+        "startLine": 142,
+        "startChar": 10,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_fa0f0137",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/int/enum vdec_h264_ipi_msg_status/. Same for other functions.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_5a01550e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "return err?",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 15
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b28e3e01",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "memset(\u0026msg, 0, sizeof(msg)); Same for all struct vdec_h264_ipi_xxx msg below in this file.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b2199e81",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Please document the variables of this struct.",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_56a7f2c8",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "It\u0027s nice to change this to hdr_bs or hdr_bs_buf to be consistent with VDEC_SHMEM_HDR_BS.",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_35d8fa16",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/int/enum vdec_h264_ipi_msg_status/?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_12f62a89",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Define 7 as a constant in vdec_h264_ipi.h.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_d291c222",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Document these functions are not thread-safe for the same decoder instance.\n\n\nAs discussed, the reason is |signaled|. In h264_dec_vpu_wait_ack, wait_event_interruptible_timeout waits |signaled| to be 1. Suppose wait_event_interruptible_timeout returns and the execution has not reached line 127. If another thread calls vdec_h264_vpu_get_param, |signaled| will be 1 and wait_event_interruptible_timeout will return immediately.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_16b17aff",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Can we change all vdec_inst from void * to struct vdec_h264_inst *? So we don\u0027t need casting and read the implementation to know the exact type.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_957566aa",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "bs_pa and fb_pa are from vdec_mem_info.pa, which is unsigned long.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_7add3151",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/unsigned int/vdec_h264_ipi_msg_param_id/",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d5064ed4",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Can we combine vdec_pic_info and vdec_seq_info since pic_st will be removed? Or maybe remove vdec_pic_info and its GET_PARAM?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_55f25e67",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "As discussed, this can be removed.",
+      "range": {
+        "startLine": 68,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b2407e07",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "s/bot/bottom/ because other three do not use abbreviation.",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

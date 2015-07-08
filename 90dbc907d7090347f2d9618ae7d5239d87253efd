@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e87a65_e85987d1",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-07-08T15:33:53Z",
+      "side": 1,
+      "message": "You probably want a log statement here to see how often this happens.  Also you probably want to set the bandwidth rather than just return in this case.",
+      "revId": "90dbc907d7090347f2d9618ae7d5239d87253efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

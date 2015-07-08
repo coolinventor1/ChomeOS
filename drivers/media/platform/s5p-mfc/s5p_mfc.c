@@ -324,13 +324,6 @@ static void s5p_mfc_handle_close_instance(struct s5p_mfc_ctx *ctx)
 	ctx->state = MFCINST_FREE;
 }
 
-static void s5p_mfc_handle_dpb_flush(struct s5p_mfc_ctx *ctx)
-{
-	assert_spin_locked(&ctx->dev->irqlock);
-
-	ctx->state = MFCINST_RUNNING;
-}
-
 static void s5p_mfc_handle_sys_init(struct s5p_mfc_dev *dev,
 				    unsigned int err)
 {
@@ -402,10 +395,6 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 
 	case S5P_MFC_R2H_CMD_COMPLETE_SEQ_RET:
 		s5p_mfc_handle_stream_complete(ctx);
-		break;
-
-	case S5P_MFC_R2H_CMD_DPB_FLUSH_RET:
-		s5p_mfc_handle_dpb_flush(ctx);
 		break;
 
 	default:

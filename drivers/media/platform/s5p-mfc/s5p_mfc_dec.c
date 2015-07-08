@@ -423,17 +423,14 @@ static bool s5p_mfc_ctx_ready(struct s5p_mfc_ctx *ctx)
 		break;
 	/* Context is to return last frame */
 	case MFCINST_FINISHING:
-		return !ctx->stopping;
+		return true;
 	/* Context is to free instance ID */
 	case MFCINST_RETURN_INST:
-		return true;
-	/* DPB flush in progress */
-	case MFCINST_FLUSH:
 		return true;
 	/* Resolution change flush in progress */
 	case MFCINST_RES_CHANGE_INIT:
 	case MFCINST_RES_CHANGE_FLUSH:
-		return !ctx->stopping;
+		return true;
 	/* Resolution change flush finished */
 	case MFCINST_RES_CHANGE_END:
 		if (ctx->src_queue_cnt >= 1 && !ctx->stopping)
@@ -532,7 +529,6 @@ static void s5p_mfc_handle_frame_all_extracted(struct s5p_mfc_ctx *ctx)
 
 	assert_spin_locked(&dev->irqlock);
 
-	ctx->state = MFCINST_FINISHED;
 	ctx->sequence++;
 	while (!list_empty(&ctx->dst_queue)) {
 		dst_buf = list_entry(ctx->dst_queue.next,
@@ -688,14 +684,14 @@ static int s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx, unsigned int reason,
 
 	/* All frames remaining in the buffer have been extracted  */
 	if (dst_frame_status == S5P_FIMV_DEC_STATUS_DECODING_EMPTY) {
-		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
-			s5p_mfc_handle_frame_all_extracted(ctx);
-			ctx->state = MFCINST_RES_CHANGE_END;
+		s5p_mfc_handle_frame_all_extracted(ctx);
 
+		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
+			ctx->state = MFCINST_RES_CHANGE_END;
 			return 0;
-		} else {
-			s5p_mfc_handle_frame_all_extracted(ctx);
 		}
+
+		ctx->state = MFCINST_FINISHED;
 	}
 
 	if (dec_frame_status == S5P_FIMV_DEC_STATUS_DECODING_DISPLAY)
@@ -1535,7 +1531,6 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 	s5p_mfc_wait_for_done_ctx(ctx);
 
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		enum s5p_mfc_inst_state state;
 		bool flush = false;
 
 		spin_lock_irqsave(&dev->irqlock, flags);
@@ -1545,13 +1540,8 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 		ctx->dst_queue_cnt = 0;
 		ctx->dpb_flush_flag = 1;
 		ctx->dec_dst_flag = 0;
-		state = ctx->state;
-		if (state == MFCINST_RUNNING ||
-		    state == MFCINST_FINISHING ||
-		    state == MFCINST_RES_CHANGE_INIT ||
-		    state == MFCINST_RES_CHANGE_FLUSH) {
-			state = ctx->state;
-			ctx->state = MFCINST_FLUSH;
+		if (ctx->state == MFCINST_RUNNING) {
+			ctx->state = MFCINST_FINISHING;
 			flush = true;
 		}
 		spin_unlock_irqrestore(&dev->irqlock, flags);
@@ -1560,19 +1550,6 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 			s5p_mfc_try_ctx(ctx);
 			if (s5p_mfc_wait_for_done_ctx(ctx))
 				mfc_err("Err flushing buffers\n");
-
-			/*
-			 * Even though this instance should not be running at
-			 * this point, another one might have crashed the
-			 * hardware and triggered watchdog worker, which might
-			 * have changed the state of all instances to
-			 * MFCINST_ERROR.
-			 */
-			spin_lock_irqsave(&dev->irqlock, flags);
-			if (ctx->state != MFCINST_ERROR &&
-			    state >= MFCINST_RES_CHANGE_INIT)
-				ctx->state = MFCINST_RES_CHANGE_END;
-			spin_unlock_irqrestore(&dev->irqlock, flags);
 		}
 	}
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {

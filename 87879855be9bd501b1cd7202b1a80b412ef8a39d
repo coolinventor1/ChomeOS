@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5836badf_f273a85d",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Not used?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "87879855be9bd501b1cd7202b1a80b412ef8a39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_b313f810",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-08T09:34:16Z",
+      "side": 1,
+      "message": "Since there\u0027s only one enum, can we make vdec_fb.status a boolean? Maybe change the name to no_display?\nstruct vdec_fb {\n  ...\n  bool no_display;\n}",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "87879855be9bd501b1cd7202b1a80b412ef8a39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

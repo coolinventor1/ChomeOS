@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "7819be71_b98e3701",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T02:44:55Z",
+      "side": 1,
+      "message": "Actually the \"if (dev-pdev)\" case is for dGPU. So for Tegra GPUs we don\u0027t evict. I\u0027m not sure if we should though.",
+      "parentUuid": "b3219987_59dd9383",
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b849d4_b961bf08",
         "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
         "patchSetId": 4

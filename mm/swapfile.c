@@ -2186,15 +2186,15 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 		if (error < 0)
 			return error;
 		p->flags |= SWP_BLKDEV;
-#if 0
 	} else if (S_ISREG(inode->i_mode)) {
 		p->bdev = inode->i_sb->s_bdev;
 		mutex_lock(&inode->i_mutex);
 		if (IS_SWAPFILE(inode))
 			return -EBUSY;
-#endif
-	} else
+	} else {
+		printk("%s: neither ISBLK nor ISREG\n", __func__);
 		return -EINVAL;
+	}
 
 	return 0;
 }
@@ -2437,18 +2437,22 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	inode = mapping->host;
 	/* If S_ISREG(inode->i_mode) will do mutex_lock(&inode->i_mutex); */
 	error = claim_swapfile(p, inode);
-	if (unlikely(error))
+	if (unlikely(error)) {
+		printk("%s: couldn't claim swapfile\n", __func__);
 		goto bad_swap;
+	}
 
 	/*
 	 * Read the swap header.
 	 */
 	if (!mapping->a_ops->readpage) {
+		printk("%s: no mapping for readpage\n", __func__);
 		error = -EINVAL;
 		goto bad_swap;
 	}
 	page = read_mapping_page(mapping, 0, swap_file);
 	if (IS_ERR(page)) {
+		printk("%s: couldn't read_mapping_page\n", __func__);
 		error = PTR_ERR(page);
 		goto bad_swap;
 	}
@@ -2456,6 +2460,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 
 	maxpages = read_swap_header(p, swap_header, inode);
 	if (unlikely(!maxpages)) {
+		printk("%s: !maxpages\n", __func__);
 		error = -EINVAL;
 		goto bad_swap;
 	}
@@ -2493,12 +2498,15 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	}
 
 	error = swap_cgroup_swapon(p->type, maxpages);
-	if (error)
+	if (error) {
+		printk("%s: swap_cgroup_swapon\n", __func__);
 		goto bad_swap;
+	}
 
 	nr_extents = setup_swap_map_and_extents(p, swap_header, swap_map,
 		cluster_info, maxpages, &span);
 	if (unlikely(nr_extents < 0)) {
+		printk("%s: setup_swap_map_and_extents()\n", __func__);
 		error = nr_extents;
 		goto bad_swap;
 	}

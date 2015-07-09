@@ -22,6 +22,30 @@
       "revId": "bedae1c16eda9eac8316cf43711a9c7154c8c3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_ab75a5a9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-07-09T01:23:58Z",
+      "side": 1,
+      "message": "That\u0027s must for Marvell 8897 SDIO wifi device.",
+      "parentUuid": "383906d1_a07a642d",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "bedae1c16eda9eac8316cf43711a9c7154c8c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

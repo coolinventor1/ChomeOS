@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "58e87a65_2ba76998",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-09T00:32:39Z",
+      "side": 1,
+      "message": "...go in the clock driver",
+      "parentUuid": "93201584_b394e295",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "15c3c8ff19c308aec31eba7dfcd9d6de222d7daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93201584_938fe684",
         "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
         "patchSetId": 4

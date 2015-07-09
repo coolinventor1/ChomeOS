@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a11261_6bfc6d82",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-09T22:48:55Z",
+      "side": 1,
+      "message": "I see that you\u0027re checking if the requested clock is within slot factor of the best clock, should it be the other way? best clock should be within the slop factor of the clock we want to achieve.",
+      "range": {
+        "startLine": 217,
+        "startChar": 17,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "10b5431b6bef6b01efb0141d19455644f492708b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

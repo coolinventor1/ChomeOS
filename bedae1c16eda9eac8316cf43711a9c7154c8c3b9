@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98a11261_df5d3ff7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-09T16:42:05Z",
+      "side": 1,
+      "message": "I think the best you\u0027ll get is a comment here (which would be nice).\n\nAt a higher level the MMC nodes are probably equivalent.  It\u0027s just convention that puts WiFi here I\u0027d imagine.  Saying \u0026mmc3 refers to the label in mt8173.dtsi, right?  Can\u0027t call it \"SDIO\" or \"WiFi\" there...",
+      "parentUuid": "7819be71_872556bb",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "bedae1c16eda9eac8316cf43711a9c7154c8c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_a07a642d",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Why does the Marvell 8897 SDIO WiFi device need power in system suspend?",
       "parentUuid": "383906d1_ab75a5a9",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "bedae1c16eda9eac8316cf43711a9c7154c8c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "789c5e2a_5bde2388",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-09T16:42:05Z",
+      "side": 1,
+      "message": "Because it does.  It has on all previous products.\n\n\t\tif (!(pm_flag \u0026 MMC_PM_KEEP_POWER)) {\n\t\t\tpr_err(\"%s: cannot remain alive while host is\"\n\t\t\t\t\" suspended\\n\", sdio_func_id(func));\n\t\t\treturn -ENOSYS;\n\t\t}",
+      "parentUuid": "f8420e4b_f85dc5f6",
       "range": {
         "startLine": 303,
         "startChar": 0,

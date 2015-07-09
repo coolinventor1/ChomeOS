@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_58b97117",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-09T10:19:27Z",
+      "side": 1,
+      "message": "Koro,\n\nWith this: https://patchwork.kernel.org/patch/6752891/\n\nWhy will we ever need this audiosys node?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 4
+      },
+      "revId": "5c76eb78aef8ac779e0325470eaaa2a9a198c591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

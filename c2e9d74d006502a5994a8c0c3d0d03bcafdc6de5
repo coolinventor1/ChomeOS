@@ -16,6 +16,24 @@
       "revId": "c2e9d74d006502a5994a8c0c3d0d03bcafdc6de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "789c5e2a_04cfdcd0",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-09T21:00:57Z",
+      "side": 1,
+      "message": "Seems like we should do that in dw_hdmi_rockchip_mode_valid(), not here.\n\nCan we do it in a future change?",
+      "parentUuid": "d8970a01_f21f10e5",
+      "revId": "c2e9d74d006502a5994a8c0c3d0d03bcafdc6de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

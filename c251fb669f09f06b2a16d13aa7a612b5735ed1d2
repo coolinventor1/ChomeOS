@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_58585100",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 34
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-09T17:02:05Z",
+      "side": 1,
+      "message": "According to the mt8173 datasheet, these devices are called MSDC (Memory stick and SD Controller).\n \nSo, first, I think these should be msdc nodes, not \"mmc\":\n  \n\n\nFurthermore, the mt8173 datasheet has four MSDC chapters called:\n\n  MSDC(eMMC)\n  MSDC(SD)\n  MSDC(SDIO)\n  MSDC(SDIO3.0+)\n\nOne might think they correspond to the 4 msdc devices enumerated here.\n\nHowever, at a glance, I can\u0027t really see any difference between these four chapters.\n\nIs there a functional difference between any of these four msdc devices?\n\nIf so, then we should probably label them appropriately, like:\n\n  emmc: msdc@11230000\n  sd: msdc@11240000\n  sdio: msdc@11250000\n  sdio3: msdc@11260000\n\nIf the msdc are truly all equivalent, however, then we can probably keep with what we have:\n\n  mdsc0: msdc@11230000\n  mdsc1: msdc@11240000\n  mdsc2: msdc@11250000\n  mdsc3: msdc@11260000",
+      "range": {
+        "startLine": 490,
+        "startChar": 2,
+        "endLine": 490,
+        "endChar": 20
+      },
+      "revId": "c251fb669f09f06b2a16d13aa7a612b5735ed1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

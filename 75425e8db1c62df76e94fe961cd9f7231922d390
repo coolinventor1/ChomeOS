@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58115a41_24a55b05",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T01:34:28Z",
+      "side": 1,
+      "message": "Sure. :)",
+      "parentUuid": "736d61b3_a4d659b7",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f356b1ec_11d4bfb1",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 8
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "b81fb653_4decf488",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T01:34:28Z",
+      "side": 1,
+      "message": "The -\u003egk20a_vm_map_sg_iommu() only handles one big page, e.g 128K, right now. And if the scatterlist\u0027s length can\u0027t be divided by 32, I can\u0027t map it to GMMU. So I have to move the iommu_map_sg() call upto to the mmu code (mmu/base.c), and that looks weird. Besides, The -\u003egk20a_vm_map_iommu() can\u0027t use iommu_map_sg(). And as Terje mentioned, the iommu_map_sg() in chromeos-3.18 just calls default_iommu_map_sg() which just does the similar as here and would not help in perf I guess.",
+      "parentUuid": "d3260d9c_295969d2",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ae9dfa_55ae1e1f",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 8
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Also obviously this doesn\u0027t apply on gm20b, is there a followup patch for that?",
       "parentUuid": "38ebc664_e1608605",
+      "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8246aa6_dd19dc80",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T01:34:28Z",
+      "side": 1,
+      "message": "Yes, it\u0027s overridden in mmu/gm20b.c. And we still need one map for gk20a. I\u0027m trying not to break anything for gk20a so that we can upstream this code later without much pain.",
+      "parentUuid": "736d61b3_022e1dcd",
       "revId": "75425e8db1c62df76e94fe961cd9f7231922d390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

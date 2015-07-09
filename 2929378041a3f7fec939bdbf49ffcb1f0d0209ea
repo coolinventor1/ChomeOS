@@ -651,6 +651,23 @@
     },
     {
       "key": {
+        "uuid": "f8420e4b_b2fabe36",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "Actually, isn\u0027t it an error? Shouldn\u0027t you clean up and return an error code?",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_6f9b51f7",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -697,6 +714,23 @@
     },
     {
       "key": {
+        "uuid": "5836badf_f53272aa",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "See line 90.",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_4fa08d27",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -714,6 +748,23 @@
         "endLine": 109,
         "endChar": 17
       },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d52f6e42",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "See line 100.",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -760,6 +811,23 @@
     },
     {
       "key": {
+        "uuid": "f8420e4b_12ecea87",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "Runtime PM seems to be never enabled. Do you even need it for a virtual device?",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_3295b0c1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -800,6 +868,23 @@
         "endLine": 207,
         "endChar": 17
       },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_35391a90",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "Hmm, how do you create GEMs without a GEM creation ioctl? Only dumb GEMs?",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -869,6 +954,40 @@
         "endLine": 290,
         "endChar": 41
       },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_fa5dc1f6",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "Could we avoid introducing fake devices in DT? I believe existing drivers already manage to load without fake nodes.",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_5665b296",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T04:02:30Z",
+      "side": 1,
+      "message": "This could be removed.",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

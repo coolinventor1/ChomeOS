@@ -34,6 +34,24 @@
       "revId": "c2e9d74d006502a5994a8c0c3d0d03bcafdc6de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "387026c3_4279486d",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-09T21:14:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/284642",
+      "parentUuid": "789c5e2a_04cfdcd0",
+      "revId": "c2e9d74d006502a5994a8c0c3d0d03bcafdc6de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

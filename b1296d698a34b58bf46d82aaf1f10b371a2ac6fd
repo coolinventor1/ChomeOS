@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "383906d1_5a1f2461",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Use H264_DEC_LOGD and H264_DEC_LOGE. Please replace all pr_err , pr_info and pr_debug in this LC.",
+      "revId": "b1296d698a34b58bf46d82aaf1f10b371a2ac6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

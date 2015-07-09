@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8970a01_f21f10e5",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-09T20:08:02Z",
+      "side": 1,
+      "message": "can we protect against overflow? If in the future someone sends a higher clock through the EDID, we multiply it by 1000 and it overflows an int32 (so 2GHz clocks), we might fix it up into a very low clock and think that we can handle it (when really we can\u0027t). HDMI maxes out at 600MHz today so we\u0027re not that far off.",
+      "revId": "c2e9d74d006502a5994a8c0c3d0d03bcafdc6de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

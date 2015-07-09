@@ -891,6 +891,24 @@
     },
     {
       "key": {
+        "uuid": "981e7258_5da70fc9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-09T04:06:00Z",
+      "side": 1,
+      "message": "Without open source GL driver, the is no mainline gpu driver.\nWithout mainline 3D driver, there is no need for non-dumb gem buffers.\nWithout non-dbug gem buffers, there are no GEM creation ioctls.\n\nThus, this \"ioctls \u003d\u003d 0\" is what is sent mainline.\nFor CHROMIUM, we maintain an additional patch to add in GEM buffer creation ioctls.",
+      "parentUuid": "5836badf_35391a90",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_739b20f7",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2

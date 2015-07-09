@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "b3219987_59dd9383",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-09T00:39:07Z",
+      "side": 1,
+      "message": "we can\u0027t evict before we have idled all the channels, can we? I think that since we don\u0027t have relocation support it would cause page faults. But maybe ttm will idle first. In any case, I\u0027d argue for idling the channels first, it feels more natural. Also what if the channel memory lives in vram?",
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b849d4_b961bf08",
         "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
         "patchSetId": 4

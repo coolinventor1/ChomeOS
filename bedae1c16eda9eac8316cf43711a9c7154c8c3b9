@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5836badf_bb673bcb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-09T17:01:59Z",
+      "side": 1,
+      "message": "Well, the .dtsi isn\u0027t set yet, we can still change it in CL:270745.  In fact, I\u0027ll comment over there.",
+      "parentUuid": "98a11261_df5d3ff7",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "bedae1c16eda9eac8316cf43711a9c7154c8c3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_a07a642d",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 6

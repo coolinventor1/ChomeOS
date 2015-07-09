@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "383906d1_1ac2bc29",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T08:51:42Z",
+      "side": 1,
+      "message": "Please replace all pr_err and pr_debug with mtk_vcodec_err and mtk_vcodec_debug.",
+      "revId": "05b586f5cda135b28534435d60f7dc12b2d8302a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

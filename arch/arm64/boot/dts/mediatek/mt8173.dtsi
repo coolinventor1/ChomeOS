@@ -156,7 +156,7 @@
 	};
 
 	psci {
-		compatible = "arm,psci-1.0";
+		compatible = "arm,psci-0.2";
 		method = "smc";
 	};
 

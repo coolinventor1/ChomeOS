@@ -135,13 +135,15 @@ static inline int mtk_hdmi_clk_enable(struct mediatek_hdmi *hdmi,
 	container_of(e, struct mediatek_hdmi, encoder)
 #define hdmi_ctx_from_conn(e)	\
 	container_of(e, struct mediatek_hdmi, conn)
-int mtk_hdmi_output_init(void *private_data);
+int mtk_hdmi_output_init(struct mediatek_hdmi *hdmi_context);
 int mtk_hdmi_hpd_high(struct mediatek_hdmi *hdmi_context);
 void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi *hdmi_context);
 int mtk_hdmi_signal_on(struct mediatek_hdmi *hdmi_context);
 int mtk_hdmi_signal_off(struct mediatek_hdmi *hdmi_context);
 int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 				      void *private_data);
+void mtk_hdmi_power_on(struct mediatek_hdmi *hdmi_context);
+void mtk_hdmi_power_off(struct mediatek_hdmi *hdmi_context);
 void mtk_hdmi_audio_enable(struct mediatek_hdmi *hctx);
 void mtk_hdmi_audio_disabe(struct mediatek_hdmi *hctx);
 int mtk_hdmi_audio_set_param(struct mediatek_hdmi *hctx,

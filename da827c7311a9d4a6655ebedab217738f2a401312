@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5836badf_f84829e1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "Don\u0027t you need to do this while holding dev-\u003eevent_lock?",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_79c41f09",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "Don\u0027t you need to free the mtk_drm_crtc struct which contains crtc?",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_78355966",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "FYI, the proper callbacks for power control for atomic drivers are:\n - .enable() - to power on the CRTC _after_ mode setting and plane updates,\n - .prepare() - to prepare the CRTC for mode setting, instead of fully powering it off by .disable() _before_ mode setting and plane updates, if target CRTC state is \"enabled\",\n - .disable() - to power off the CRTC _before_ mode setting and plane updates, if .prepare() callback is not provided or target CRTC state is \"disabled\".\n\nin Rockchip VOP driver (there is a new version by the way, see [1]), I used the distinction between .prepare() and .disable() to eliminate full power cycle on enable-\u003eenable modesets:\n - .disable() would do full power down of the CRTC,\n - .prepare() would blank the screen or even do nothing (depending on what the hardware needs before modesetting),\n - .enable() would do power on only if the CRTC isn\u0027t already powered on.\n\nAlso note that due to the way the power callbacks are used with atomic API, you might need to check hardware power state in crtcs\u0027s atomic_begin(), atomic_flush(), .modeset_nofb() and plane\u0027s .atomic_update() and if it\u0027s powered down then skip the operation. Then programming of all state including set mode and planes would need to be done in your .enable() in this case.\n\n[1] https://chromium-review.googlesource.com/#/q/topic:rockchip-atomic",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_982fdd91",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the point of this comment. Could you explain?",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b5cbc841",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "Does this wait for the CRTC to be disabled or just makes this pending?",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_4b84f95e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this callback is ever used when the driver is atomic.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_f5c15025",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T07:39:42Z",
+      "side": 1,
+      "message": "I can see that all of the mtk_drm_crtc_ functions are just wrappers that call respective ops from an ops struct. Could we just get rid of those wrappers (together with  mtk_crtc_finish_page_flip()) and let the CRTC sub drivers register their own drm_crtc_funcs and drm_crtc_helper_funcs? That would lead to a _very_small_ code duplication, but would remove a level of indirection which would be a huge step towards increasing readability.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

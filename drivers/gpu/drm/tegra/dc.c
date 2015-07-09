@@ -23,6 +23,11 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
 
+struct tegra_dc_window_soc_info {
+	bool has_h_filter;
+	bool has_v_filter;
+};
+
 struct tegra_dc_soc_info {
 	bool supports_border_color;
 	bool supports_interlacing;
@@ -31,6 +36,7 @@ struct tegra_dc_soc_info {
 	unsigned int pitch_align;
 	bool has_powergate;
 	bool has_v2_blend;
+	struct tegra_dc_window_soc_info window[MAX_DC_WINDOWS];
 };
 
 struct tegra_plane {
@@ -242,6 +248,20 @@ static inline u32 compute_initial_dda(unsigned int in)
 	return dfixed_frac(inf);
 }
 
+static inline bool win_use_h_filter(struct tegra_dc *dc,
+	const struct tegra_dc_window *window, unsigned int index)
+{
+	return dc->soc->window[index].has_h_filter &&
+		(window->src.w != window->dst.w);
+}
+
+static inline bool win_use_v_filter(struct tegra_dc *dc,
+	const struct tegra_dc_window *window, unsigned int index)
+{
+	return dc->soc->window[index].has_v_filter &&
+		(window->src.h != window->dst.h);
+}
+
 static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 				  const struct tegra_dc_window *window)
 {
@@ -379,6 +399,12 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	} else if (window->bits_per_pixel < 24) {
 		value |= COLOR_EXPAND;
 	}
+
+	if (win_use_h_filter(dc, window, index))
+		value |= H_FILTER_ENABLE;
+
+	if (win_use_v_filter(dc, window, index))
+		value |= V_FILTER_ENABLE;
 
 	if (window->bottom_up)
 		value |= V_DIRECTION;
@@ -1396,6 +1422,24 @@ static irqreturn_t tegra_dc_irq(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
+static void tegra_dc_set_scaling_filter(struct tegra_dc *dc)
+{
+	unsigned i;
+	unsigned v0 = 128;
+	unsigned v1 = 0;
+
+	/* linear horizontal and vertical filters */
+	for (i = 0; i < 16; i++) {
+		tegra_dc_writel(dc, (v1 << 16) | (v0 << 8),
+				DC_WIN_H_FILTER_P(i));
+
+		tegra_dc_writel(dc, v0,
+				DC_WIN_V_FILTER_P(i));
+		v0 -= 8;
+		v1 += 8;
+	}
+}
+
 static int tegra_dc_show_regs(struct seq_file *s, void *data)
 {
 	struct drm_info_node *node = s->private;
@@ -1693,7 +1737,7 @@ static int tegra_dc_init(struct host1x_client *client)
 	struct drm_plane *primary = NULL;
 	struct drm_plane *cursor = NULL;
 	u32 value;
-	int err;
+	int err, i;
 
 	if (tegra->domain) {
 		err = iommu_attach_device(tegra->domain, dc->dev);
@@ -1795,6 +1839,13 @@ static int tegra_dc_init(struct host1x_client *client)
 	if (dc->soc->supports_border_color)
 		tegra_dc_writel(dc, 0, DC_DISP_BORDER_COLOR);
 
+	/* initialize scaling filter coefficients */
+	for (i = 0; i < 3; i++) {
+		tegra_dc_writel(dc, WINDOW_A_SELECT << i,
+				DC_CMD_DISPLAY_WINDOW_HEADER);
+		tegra_dc_set_scaling_filter(dc);
+	}
+
 	return 0;
 
 cleanup:
@@ -1852,6 +1903,9 @@ static const struct tegra_dc_soc_info tegra20_dc_soc_info = {
 	.pitch_align = 8,
 	.has_powergate = false,
 	.has_v2_blend = false,
+	.window = {{.has_v_filter = false, .has_h_filter = false},
+			{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = false, .has_h_filter = true}},
 };
 
 static const struct tegra_dc_soc_info tegra30_dc_soc_info = {
@@ -1862,6 +1916,9 @@ static const struct tegra_dc_soc_info tegra30_dc_soc_info = {
 	.pitch_align = 8,
 	.has_powergate = false,
 	.has_v2_blend = false,
+	.window = {{.has_v_filter = false, .has_h_filter = false},
+			{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = false, .has_h_filter = true}},
 };
 
 static const struct tegra_dc_soc_info tegra114_dc_soc_info = {
@@ -1872,6 +1929,9 @@ static const struct tegra_dc_soc_info tegra114_dc_soc_info = {
 	.pitch_align = 64,
 	.has_powergate = true,
 	.has_v2_blend = false,
+	.window = {{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true}},
 };
 
 static const struct tegra_dc_soc_info tegra124_dc_soc_info = {
@@ -1882,6 +1942,9 @@ static const struct tegra_dc_soc_info tegra124_dc_soc_info = {
 	.pitch_align = 64,
 	.has_powergate = true,
 	.has_v2_blend = true,
+	.window = {{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true}},
 };
 
 static const struct tegra_dc_soc_info tegra210_dc_soc_info = {
@@ -1891,6 +1954,9 @@ static const struct tegra_dc_soc_info tegra210_dc_soc_info = {
 	.supports_block_linear = true,
 	.pitch_align = 64,
 	.has_powergate = true,
+	.window = {{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true},
+			{.has_v_filter = true, .has_h_filter = true}},
 };
 
 static const struct of_device_id tegra_dc_of_match[] = {

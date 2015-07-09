@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "58115a41_f71f178c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T02:13:31Z",
+      "side": 1,
+      "message": "Probably no. Generally we don\u0027t put the power sequence into the clock driver.",
+      "parentUuid": "58e87a65_2ba76998",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "15c3c8ff19c308aec31eba7dfcd9d6de222d7daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93201584_938fe684",
         "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
         "patchSetId": 4

@@ -315,7 +315,7 @@ static void cros_ec_cleanup_console_log(struct cros_ec_debugfs *debug_info)
 
 int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 {
-	struct cros_ec_platform *ec_platform = dev_get_platdata(ec->dev);
+	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(ec->dev);
 	const char *name = ec_platform->ec_name;
 	struct cros_ec_debugfs *debug_info;
 	int ret;

@@ -488,10 +488,8 @@ void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi *hdmi_context)
 	mtk_hdmi_hw_clear_htplg_irq(hdmi_context);
 }
 
-int mtk_hdmi_output_init(void *private_data)
+int mtk_hdmi_output_init(struct mediatek_hdmi *hdmi_context)
 {
-	struct mediatek_hdmi *hdmi_context = private_data;
-
 	if (hdmi_context->init)
 		return -EINVAL;
 
@@ -511,15 +509,25 @@ int mtk_hdmi_output_init(void *private_data)
 	hdmi_context->aud_input_chan_type = HDMI_AUD_CHAN_TYPE_2_0;
 	hdmi_context->hdmi_l_channel_state[2] = 2;
 	hdmi_context->hdmi_r_channel_state[2] = 2;
-
-	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
-	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
-	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
-
 	hdmi_context->init = true;
 
 	return 0;
 }
+
+void mtk_hdmi_power_on(struct mediatek_hdmi *hdmi_context)
+{
+	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
+	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
+}
+
+void mtk_hdmi_power_off(struct mediatek_hdmi *hdmi_context)
+{
+	mtk_hdmi_hw_make_reg_writabe(hdmi_context, false);
+	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_disable(hdmi_context);
+}
+
 
 void mtk_hdmi_audio_enable(struct mediatek_hdmi *hctx)
 {

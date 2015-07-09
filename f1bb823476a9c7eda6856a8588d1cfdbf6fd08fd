@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "981e7258_fd7edb8d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-09T04:36:39Z",
+      "side": 1,
+      "message": "Yes, you are right, will fix it.",
+      "parentUuid": "58e87a65_4839938e",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "731ba15b_8c2d0bd3",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-08T10:47:00Z",
       "side": 1,
       "message": "you are leaking a reference, you need to use of_node_put in the exit and in the error paths",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_26c32c80",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-09T04:36:39Z",
+      "side": 1,
+      "message": "Will fix it.",
+      "parentUuid": "731ba15b_8c2d0bd3",
       "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "383906d1_06c82896",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-09T04:36:39Z",
+      "side": 1,
+      "message": "oh, it\u0027s my mistake, will fix it.",
+      "parentUuid": "93201584_7818897c",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58e87a65_283e4f78",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-08T10:47:00Z",
       "side": 1,
       "message": "probably indent this over 3 lines, at least I think upstream expects that:\n{\n  return -EINVAL;\n}",
+      "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_35f11891",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-09T04:36:39Z",
+      "side": 1,
+      "message": "Will fix it.",
+      "parentUuid": "58e87a65_283e4f78",
       "revId": "f1bb823476a9c7eda6856a8588d1cfdbf6fd08fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

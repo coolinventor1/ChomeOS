@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7819be71_1c79996e",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "As discussed, remove vdec_get_disp_frame_buffer and vdec_get_free_frame_buffer. Remove vdec_common_if.get_display_buffer and get_free_buffer. Use vdec_common_if.get_param.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_1a8abd21",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 21
@@ -17,6 +34,114 @@
         "startLine": 168,
         "startChar": 19,
         "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_3d5d7370",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/inst/(struct vdec_h264_inst *)h_inst/. Remove local variable |inst|.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b542a8bd",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "not used",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_9d7487f5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/frmae/frame/",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_072386e2",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/m_mvbuf/mv_buf/ to be consistent with the name in vdec_h264_vsi.\n\nAs discussed, document ppl_buf and mv_buf are working buffers of the hardware.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_465d106f",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Change to vdec_h264_init and vdec_h264_deinit for consistency?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_55e37c54",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_if.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "vdec_h264_if.c is just a wrapper and the code doesn\u0027t contain much logic. Can we remove vdec_h264_if.c completely and use vdec_h264_decode.c directly?\n\nAnother option is to move some code of vdec_h264_decode.c to vdec_h264_if.c, like vdec_drv_vp8_if.c.",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
         "endChar": 28
       },
       "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
@@ -613,6 +738,86 @@
     },
     {
       "key": {
+        "uuid": "5836badf_5801750e",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "If h264_dec_vpu_send_msg returns error, we shouldn\u0027t read the value of param[0].",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_2bed353d",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "|err| is error code like EBUSY but vpu.failure is enum vdec_h264_ipi_msg_status. You mentioned you would remove vdec_h264_ipi_msg_status.",
+      "range": {
+        "startLine": 291,
+        "startChar": 31,
+        "endLine": 291,
+        "endChar": 33
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_3806b128",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "add an error message",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_fdf01bdc",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Move \\n to the macro H264_DEC_LOGX. See mtk_vcodec_debug for example.",
+      "range": {
+        "startLine": 327,
+        "startChar": 28,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_b2199e81",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h",
         "patchSetId": 21
@@ -767,6 +972,171 @@
     },
     {
       "key": {
+        "uuid": "981e7258_7d352b66",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "|in| is not used at all? Can we remove this?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_1d2e37ca",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Can we just reuse fourcc V4L2_PIX_FMT_H264, V4L2_PIX_FMT_VP8, and V4L2_PIX_FMT_VP9? So we don\u0027t need to add a new enum.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_1524d4b8",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Will we add more status here? If not, change this to a boolean.\ns/enum vdec_status *status/bool *res_chg/",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_5cd391fe",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Let\u0027s document the types of input and output for each one. For example, for GET_PARAM_DISP_FRAME_BUFFER, input is not used, output is struct vdec_fb *.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_381fd162",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/GET_PARAM_PICTURE_INFO/GET_PARAM_PIC_INFO/ to be consistent with VDEC_H264_GET_PIC_INFO.",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_7953ffe7",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/GET_PARAM_FRAME_CROP_INFO/GET_PARAM_CROP_INFO/ to be consistent with VDEC_H264_GET_CROP_INFO.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_5d34af19",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/GET_PARAM_VIDEO_DPB_SIZE/GET_PARAM_DPB_SIZE/ to be consistent with VDEC_H264_GET_DPB_SIZE.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_d5352ce3",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "As discussed, vdec_ringbuf will be removed.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_cbc589a0",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "As discussed, disp_w and disp_h can be removed.",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_d5064ed4",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 21
@@ -801,6 +1171,40 @@
         "endLine": 68,
         "endChar": 20
       },
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_f946ef24",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "s/numbers/number/. I suppose it\u0027s only one number?",
+      "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_1952cbe0",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-09T09:20:16Z",
+      "side": 1,
+      "message": "Please change width and height to buf_w and buf_h to be consistne with vdec_pic_info.",
       "revId": "b660d160ded4466787ecf957a362f0890c2d81bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -88,6 +88,91 @@
     },
     {
       "key": {
+        "uuid": "383906d1_9a0c6cc9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be used anywhere in this file.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_680b2b60",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_878b1628",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_5a1604d7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "What is an \"unknown\" pixel format?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_385d9170",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Since these are supposed to be ready values for register bitfields, please just use numerals.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_4fe3ed54",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -134,6 +219,160 @@
     },
     {
       "key": {
+        "uuid": "5836badf_58685516",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "I agree. Moreover #define for these should be preferred because those are not enumerations, but ready bitfield masks. Also please prefix them properly with register names and use BIT() macro.",
+      "parentUuid": "7819be71_332fe818",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b8506155",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Why is this enabled?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_08fa77b2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Why is this always 0?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_d8c44186",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Uhh, actually OVL_INPUT_FORMAT doesn\u0027t contain values for register usage...\n\nPlease rename OVL_COLOR_BASE to OVL_COLOR_RGB_SWAP and use BIT(13) as its value. Then just write (fmt \u003c\u003c 12) to DISP_REG_OVL_L0_CON. Then you can get rid of this if and rgb_swap variable.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_5ae8442d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "When could pitch be 0?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_6790fa51",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "What are these magical values? Please define appropriate bitfields.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_4785fe11",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Could you define the shifts as macros?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_a79cd26f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "If this is a constant then why bother checking? If the driver supports only direct link mode at the moment, then it\u0027s another reason to remove this for now, together with RDMA_MODE enum.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_88068758",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Similar comment as for line 271.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_520cb4ae",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -151,6 +390,24 @@
         "endLine": 316,
         "endChar": 31
       },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_08f157de",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-09T11:07:34Z",
+      "side": 1,
+      "message": "Actually you need to know who are you waiting for. You can either learn that by scanning the DT for known compatible strings (which are known only by \"sub platform drivers\") or a virtual node in DT (which doesn\u0027t really follow the DT principles...).",
+      "parentUuid": "5836badf_520cb4ae",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "87b11a20aa6cc536ec475261dfe98f85648d2f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_da532561",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T02:16:04Z",
+      "side": 1,
+      "message": "Yes, we should use -\u003ehas_gpu_clamps here. While this patch was introduced upstream, the -\u003ehas_gpu_clamps stuff had not been merged.",
+      "parentUuid": "b3219987_39a4573e",
+      "revId": "87b11a20aa6cc536ec475261dfe98f85648d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

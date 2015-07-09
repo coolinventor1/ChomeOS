@@ -10,6 +10,7 @@
 #ifndef TEGRA_DC_H
 #define TEGRA_DC_H 1
 
+#define MAX_DC_WINDOWS	3
 #define DC_CMD_GENERAL_INCR_SYNCPT		0x000
 #define DC_CMD_GENERAL_INCR_SYNCPT_CNTRL	0x001
 #define  SYNCPT_CNTRL_NO_STALL   (1 << 8)
@@ -339,11 +340,13 @@
 #define DC_WIN_CSC_KVB				0x618
 
 #define DC_WIN_WIN_OPTIONS			0x700
-#define H_DIRECTION  (1 <<  0)
-#define V_DIRECTION  (1 <<  2)
-#define COLOR_EXPAND (1 <<  6)
-#define CSC_ENABLE   (1 << 18)
-#define WIN_ENABLE   (1 << 30)
+#define H_DIRECTION     (1 <<  0)
+#define V_DIRECTION     (1 <<  2)
+#define COLOR_EXPAND    (1 <<  6)
+#define H_FILTER_ENABLE (1 <<  8)
+#define V_FILTER_ENABLE (1 << 10)
+#define CSC_ENABLE      (1 << 18)
+#define WIN_ENABLE      (1 << 30)
 
 #define DC_WIN_BYTE_SWAP			0x701
 #define BYTE_SWAP_NOSWAP  (0 << 0)

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18dc42fc_904234be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-10T18:14:58Z",
+      "side": 1,
+      "message": "\"id\" appears to mean \"index\" and not identifier. Could you disambiguate the description please?",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d586cf_11840c5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-10T18:14:58Z",
+      "side": 1,
+      "message": "Awkward language in this last sentence. Maybe this is better:\n\"For devices which support calibration, calibbias attribute will change after requesting calibration as if calibbias had been written by the user.\"",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d23ae8_7534621a",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-10T18:14:58Z",
+      "side": 1,
+      "message": "Don\u0027t need the \"\u003d 0\". I\u0027m flagging this only because my personal preference is to have declarations with assignment on a single line. Those need to be easy to find/see if they are important to correct operation.",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d23ae8_b56acadf",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-10T18:14:58Z",
+      "side": 1,
+      "message": "It seems really weird to return a parameter without touching it or even checking it. Is this really correct?",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

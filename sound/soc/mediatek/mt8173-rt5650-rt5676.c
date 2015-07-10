@@ -45,6 +45,7 @@ static const struct snd_soc_dapm_route mt8173_rt5650_rt5676_routes[] = {
 	{"IN1P", NULL, "Headset Mic"},
 	{"IN1N", NULL, "Headset Mic"},
 	{"Sub AIF2RX", NULL, "Headset Mic"}, /* IF2 DAC from 5650  */
+	{"DSP Capture", NULL, "Sub DSP Buffer"},
 };
 
 static const struct snd_kcontrol_new mt8173_rt5650_rt5676_controls[] = {
@@ -179,6 +180,17 @@ static struct snd_soc_dai_link mt8173_rt5650_rt5676_dais[] = {
 		.codec_dai_name = "rt5677-aif2",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
 			   SND_SOC_DAIFMT_CBM_CFM,
+	},
+
+	/* Non-DPCM links */
+	{ /* FIXME: These hardcoded names are not cool. */
+		.name = "Codec DSP",
+		.stream_name = "Wake on Voice",
+		.cpu_name = "spi32765.0",
+		.cpu_dai_name = "spi32765.0",
+		.codec_name = "rt5677.2-002c",
+		.codec_dai_name = "rt5677-dspbuffer",
+		.platform_name = "spi32765.0",
 	},
 
 };

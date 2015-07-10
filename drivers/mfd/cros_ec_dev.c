@@ -503,6 +503,14 @@ static int cros_ec_sensors_register(struct cros_ec_dev *ec)
 	}
 	ret = mfd_add_devices(ec->dev, 0, sensor_cells, id,
 			      NULL, 0, NULL);
+	if (ret)
+		goto end_sensor_register;
+
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO))
+		ret = mfd_add_devices(ec->dev, 0, cros_ec_sensors_ring_devs,
+				ARRAY_SIZE(cros_ec_sensors_ring_devs),
+				NULL, 0, NULL);
+
 end_sensor_register:
 	kfree(sensor_cells);
 	kfree(sensor_platforms);

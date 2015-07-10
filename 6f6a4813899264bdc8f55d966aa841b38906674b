@@ -16,6 +16,24 @@
       "revId": "6f6a4813899264bdc8f55d966aa841b38906674b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_d20662d4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-10T11:36:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "73a3a180_26deb805",
+      "revId": "6f6a4813899264bdc8f55d966aa841b38906674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

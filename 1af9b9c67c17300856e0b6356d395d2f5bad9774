@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d3d9ad70_8eb15b01",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-10T11:36:32Z",
+      "side": 1,
+      "message": "we have raised a separate bug to handle this.\n\nhttp://nvbugs/1656163",
+      "parentUuid": "73a3a180_a62e2895",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3333e921_640cc446",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_3b1bb77b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-10T11:36:32Z",
+      "side": 1,
+      "message": "followed a uniform pattern now.",
+      "parentUuid": "3333e921_640cc446",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3333e921_c4103058",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-06-29T16:22:22Z",
       "side": 1,
       "message": "There\u0027s no such flag.",
+      "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f231e5_cf3cfdf3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-10T11:36:32Z",
+      "side": 1,
+      "message": "OOPS !! removed it.\n\nFor now, i am enabling Perfmon sampling by default for both\ngk20a and gm20b.",
+      "parentUuid": "3333e921_c4103058",
       "revId": "1af9b9c67c17300856e0b6356d395d2f5bad9774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

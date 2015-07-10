@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c09616_8daf811a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-10T20:35:45Z",
+      "side": 1,
+      "message": "same here can we make it resilient to failure?",
+      "revId": "b3cfd4684282d4465931b185f9a043e74b778c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -391,6 +391,18 @@ static int mtk_drm_init(void)
 {
 	int err;
 
+	err = platform_driver_register(&mtk_ddp_driver);
+	if (err < 0) {
+		DRM_DEBUG_DRIVER("register ddp driver fail.\n");
+		return err;
+	}
+
+	err = platform_driver_register(&mtk_crtc_ddp_driver);
+	if (err < 0) {
+		DRM_DEBUG_DRIVER("register crtc_ddp driver fail.\n");
+		return err;
+	}
+
 	err = platform_driver_register(&mtk_drm_platform_driver);
 	if (err < 0)
 		return err;
@@ -401,6 +413,8 @@ static int mtk_drm_init(void)
 static void mtk_drm_exit(void)
 {
 	platform_driver_unregister(&mtk_drm_platform_driver);
+	platform_driver_unregister(&mtk_crtc_ddp_driver);
+	platform_driver_unregister(&mtk_ddp_driver);
 }
 
 module_init(mtk_drm_init);

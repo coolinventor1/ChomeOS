@@ -297,6 +297,10 @@ static void crtc_ddp_irq(struct crtc_ddp_context *ctx)
 		mtk_crtc->pending_needs_vblank = false;
 	}
 	spin_unlock_irqrestore(&dev->event_lock, flags);
+
+	for (i = 0; i < OVL_LAYER_NR; i++) {
+		mtk_plane_finish_page_flip(&ctx->planes[i]);
+	}
 }
 
 irqreturn_t crtc_ddp_irq_handler(int irq, void *dev_id)

@@ -181,6 +181,17 @@ static struct snd_soc_dai_link mt8173_rt5650_rt5676_dais[] = {
 			   SND_SOC_DAIFMT_CBM_CFM,
 	},
 
+	/* Non-DPCM links */
+	{ /* FIXME: These hardcoded names are not cool. */
+		.name = "Codec DSP",
+		.stream_name = "Wake on Voice",
+		.cpu_name = "spi32765.0",
+		.cpu_dai_name = "spi32765.0",
+		.codec_name = "rt5677.2-002c",
+		.codec_dai_name = "rt5677-dspbuffer",
+		.platform_name = "spi32765.0",
+	},
+
 };
 
 static struct snd_soc_codec_conf mt8173_rt5650_rt5676_codec_conf[] = {

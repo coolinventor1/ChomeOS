@@ -333,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "78753eb8_137bac71",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-07-10T15:14:12Z",
+      "side": 1,
+      "message": "Or ing might be more intuitive to the reader.",
+      "parentUuid": "7819be71_3c7b3572",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_772f8ac9",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -508,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "58d23ae8_325270e1",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-07-10T15:14:12Z",
+      "side": 1,
+      "message": "Probably meant the other paths above that use IS_ERR() - something like if (IS_ERR(falcon_init(...))...",
+      "parentUuid": "7819be71_c7d10e42",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_b27d202a",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -537,6 +573,24 @@
       "side": 1,
       "message": "You mean to say we should call falcon_exit(ls) before falcon_exit(bl) ?",
       "parentUuid": "5836badf_b27d202a",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d586cf_11064c28",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-07-10T15:14:12Z",
+      "side": 1,
+      "message": "I am going to guess that posciak@ missed the two exits were different.  But I could be wrong.",
+      "parentUuid": "5836badf_38e8f12c",
       "revId": "f19debce14a8016242df0263a154ffda081fc69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

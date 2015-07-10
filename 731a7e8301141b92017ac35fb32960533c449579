@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78753eb8_16295ac1",
+        "filename": "drivers/memory/tegra/mc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-10T18:08:36Z",
+      "side": 1,
+      "message": "maybe assert that we hold the mutex?",
+      "revId": "731a7e8301141b92017ac35fb32960533c449579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

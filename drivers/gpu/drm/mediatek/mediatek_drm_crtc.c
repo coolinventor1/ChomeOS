@@ -25,6 +25,19 @@
 
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 {
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	struct drm_device *dev = crtc->dev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->event_lock, flags);
+	if (mtk_crtc->fence)
+		drm_fence_signal_and_put(&mtk_crtc->fence);
+
+	if (mtk_crtc->pending_fence)
+		drm_fence_signal_and_put(&mtk_crtc->pending_fence);
+	spin_unlock_irqrestore(&dev->event_lock, flags);
+
 	drm_crtc_cleanup(crtc);
 }
 
@@ -126,7 +139,9 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (mtk_crtc->ops->crtc_commit)
+	if (mtk_crtc->pending_config)
+		mtk_crtc->pending_commit = true;
+	else if (mtk_crtc->ops->crtc_commit)
 		mtk_crtc->ops->crtc_commit(mtk_crtc);
 }
 
@@ -175,6 +190,9 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm,
 		return ERR_PTR(ret);
 
 	drm_crtc_helper_add(&mtk_crtc->base, &mtk_crtc_helper_funcs);
+
+	mtk_crtc->fence_context = fence_context_alloc(1);
+	atomic_set(&mtk_crtc->fence_seqno, 0);
 
 	return mtk_crtc;
 }

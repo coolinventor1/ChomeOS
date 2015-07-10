@@ -230,12 +230,23 @@ void mtk_drm_crtc_commit(struct mtk_drm_crtc *crtc)
 		}
 }
 
+void mtk_drm_crtc_check_flush(struct mtk_drm_crtc *mtk_crtc)
+{
+	if (mtk_crtc->do_flush && !mtk_crtc->pending_update) {
+		if (mtk_crtc->event)
+			mtk_crtc->pending_needs_vblank = true;
+		mtk_drm_crtc_commit(mtk_crtc);
+		mtk_crtc->do_flush = false;
+	}
+}
+
 static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 				      struct drm_crtc_state *old_crtc_state)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	mtk_drm_crtc_commit(mtk_crtc);
+	mtk_crtc->do_flush = true;
+	mtk_drm_crtc_check_flush(mtk_crtc);
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
@@ -363,6 +374,15 @@ static void mtk_crtc_ddp_irq(struct mtk_crtc_ddp_context *ctx)
 	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
+	spin_lock_irqsave(&dev->event_lock, flags);
+	if (mtk_crtc->pending_needs_vblank) {
+		mtk_drm_crtc_finish_page_flip(mtk_crtc);
+		mtk_crtc->pending_needs_vblank = false;
+
+		for (i = 0; i < OVL_LAYER_NR; i++)
+			mtk_plane_finish_page_flip(&ctx->planes[i]);
+	}
+	spin_unlock_irqrestore(&dev->event_lock, flags);
 }
 
 static irqreturn_t mtk_crtc_ddp_irq_handler(int irq, void *dev_id)

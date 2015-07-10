@@ -15,6 +15,7 @@
 #ifndef MEDIATEL_DRM_CRTC_H
 #define MEDIATEL_DRM_CRTC_H
 
+#include <drm/drm_sync_helper.h>
 
 struct mtk_drm_crtc;
 struct mediatek_drm_crtc_ops {
@@ -50,6 +51,8 @@ struct mtk_drm_crtc {
 	const struct mediatek_drm_crtc_ops	*ops;
 
 	struct drm_pending_vblank_event		*event;
+	unsigned int				pending_update;
+	bool					do_flush;
 	bool					pending_needs_vblank;
 };
 
@@ -60,6 +63,7 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm,
 		const struct mediatek_drm_crtc_ops *ops, void *ctx);
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
+void mtk_drm_crtc_check_flush(struct mtk_drm_crtc *mtk_crtc);
 void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc);
 
 #endif /* MEDIATEL_DRM_CRTC_H */

@@ -76,6 +76,10 @@
 	};
 };
 
+&thermal {
+	#include "rk3288-mickey-thermal.dtsi"
+};
+
 &vcc50_hdmi {
 	enable-active-high;
 	gpio = <&gpio7 11 GPIO_ACTIVE_HIGH>;

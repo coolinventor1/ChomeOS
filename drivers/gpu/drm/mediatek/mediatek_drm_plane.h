@@ -26,6 +26,11 @@ struct mtk_drm_plane {
 	unsigned int			disp_size;
 
 	struct mtk_drm_gem_obj		*flip_obj;
+	unsigned			fence_context;
+	atomic_t			fence_seqno;
+	struct drm_reservation_cb	rcb;
+	struct fence			*fence;
+	struct fence			*pending_fence;
 };
 
 void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane);

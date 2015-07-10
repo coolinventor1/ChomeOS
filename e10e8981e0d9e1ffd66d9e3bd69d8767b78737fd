@@ -22,6 +22,29 @@
       "revId": "e10e8981e0d9e1ffd66d9e3bd69d8767b78737fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_a3c84445",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-10T07:38:43Z",
+      "side": 1,
+      "message": "Can we define this lock in struct nvkm_mmu? So that later the gk20a/gm20b mmu drivers can reuse the gf100_l2_{flush, invalidate} functions without re-defining the lock in their own priv structs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "e10e8981e0d9e1ffd66d9e3bd69d8767b78737fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

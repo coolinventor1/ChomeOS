@@ -259,9 +259,8 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (mtk_crtc->event)
-		mtk_crtc->pending_needs_vblank = true;
-	mtk_crtc->ops->crtc_commit(mtk_crtc);
+	mtk_crtc->do_flush = true;
+	mtk_drm_crtc_check_flush(mtk_crtc);
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {

@@ -45,6 +45,9 @@ struct mediatek_drm_crtc_ops {
 struct mtk_drm_crtc {
 	struct drm_crtc			base;
 
+	unsigned int			cursor_x, cursor_y;
+	unsigned int			cursor_w, cursor_h;
+	struct drm_gem_object		*cursor_obj;
 	unsigned int			pipe;
 	struct drm_pending_vblank_event	*event;
 	struct mtk_drm_gem_obj *flip_obj;

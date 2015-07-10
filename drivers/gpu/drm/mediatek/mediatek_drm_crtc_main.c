@@ -62,6 +62,12 @@ struct crtc_main_context {
 	unsigned int		pending_ovl_height;
 	unsigned int		pending_ovl_pitch;
 	unsigned int		pending_ovl_format;
+
+	bool			pending_ovl_cursor_config;
+	bool			pending_ovl_cursor_enable;
+	unsigned int		pending_ovl_cursor_addr;
+	int			pending_ovl_cursor_x;
+	int			pending_ovl_cursor_y;
 };
 
 
@@ -261,12 +267,25 @@ static void crtc_main_plane_config(struct mtk_drm_crtc *crtc,
 		ctx->pending_ovl_format = crtc->base.primary->fb->pixel_format;
 }
 
+static void crtc_main_ovl_layer_config_cursor(struct mtk_drm_crtc *crtc,
+	bool enable, dma_addr_t addr)
+{
+	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
+
+	ctx->pending_ovl_cursor_enable = enable;
+	ctx->pending_ovl_cursor_addr = addr;
+	ctx->pending_ovl_cursor_x = crtc->cursor_x;
+	ctx->pending_ovl_cursor_y = crtc->cursor_y;
+	ctx->pending_ovl_cursor_config = true;
+}
+
 static const struct mediatek_drm_crtc_ops crtc_main_crtc_ops = {
 	.dpms = crtc_main_dpms,
 	.enable_vblank = crtc_main_enable_vblank,
 	.disable_vblank = crtc_main_disable_vblank,
 	.crtc_config = crtc_main_config,
 	.plane_config = crtc_main_plane_config,
+	.ovl_layer_config_cursor = crtc_main_ovl_layer_config_cursor,
 	.crtc_commit = crtc_main_commit,
 };
 
@@ -280,6 +299,8 @@ static void crtc_main_irq(struct crtc_main_context *ctx)
 		ctx->pending_config = false;
 
 		mediatek_ovl_layer_off(ctx->ovl0_regs);
+		mediatek_ovl_layer_config_cursor(ctx->ovl0_regs,
+			false, 0, 0, 0, 0, 0);
 
 		mediatek_ovl_config(ctx->ovl0_regs,
 			ctx->pending_width,
@@ -301,6 +322,18 @@ static void crtc_main_irq(struct crtc_main_context *ctx)
 
 		if (ctx->pending_ovl_enable)
 			mediatek_ovl_layer_on(ctx->ovl0_regs);
+	}
+
+	if (ctx->pending_ovl_cursor_config) {
+		ctx->pending_ovl_cursor_config = false;
+
+		mediatek_ovl_layer_config_cursor(ctx->ovl0_regs,
+			ctx->pending_ovl_cursor_enable,
+			ctx->pending_ovl_cursor_addr,
+			ctx->pending_ovl_cursor_x,
+			ctx->pending_ovl_cursor_y,
+			ctx->pending_ovl_width,
+			ctx->pending_ovl_height);
 	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);

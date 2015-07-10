@@ -15,6 +15,8 @@
 #ifndef MEDIATEL_DRM_CRTC_H
 #define MEDIATEL_DRM_CRTC_H
 
+#include <drm/drm_sync_helper.h>
+
 /*
  * MediaTek specific crtc structure.
  *
@@ -38,6 +40,8 @@ struct mtk_drm_crtc {
 	void					*ctx;
 
 	struct drm_pending_vblank_event		*event;
+	unsigned int				pending_update;
+	bool					do_flush;
 	bool					pending_needs_vblank;
 };
 
@@ -45,6 +49,7 @@ struct mtk_drm_crtc {
 
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
+void mtk_drm_crtc_check_flush(struct mtk_drm_crtc *mtk_crtc);
 void mtk_drm_crtc_plane_config(struct mtk_drm_crtc *crtc, unsigned int idx,
 				  bool enable, dma_addr_t addr);
 void mtk_drm_crtc_commit(struct mtk_drm_crtc *crtc);

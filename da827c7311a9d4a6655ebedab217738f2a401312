@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "383906d1_1dfbd6ef",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-07-10T03:52:07Z",
+      "side": 1,
+      "message": "Mediatek does not implement mode fixup. But DRM framework does not check function pointer is NULL or not and just call in.\n\nin mode_fixup(),\n\n\t\tfuncs \u003d crtc-\u003ehelper_private;\n\t\tret \u003d funcs-\u003emode_fixup(crtc, \u0026crtc_state-\u003emode,\n\t\t\t\t\t\u0026crtc_state-\u003eadjusted_mode);",
+      "parentUuid": "5836badf_982fdd91",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_b5cbc841",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 3
@@ -81,6 +99,24 @@
       "writtenOn": "2015-07-09T07:39:42Z",
       "side": 1,
       "message": "Does this wait for the CRTC to be disabled or just makes this pending?",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_48950fc0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-07-10T03:52:07Z",
+      "side": 1,
+      "message": "The naming is not suitable. This function does not wait for anything. But pending writing register to vblank period.",
+      "parentUuid": "f8420e4b_b5cbc841",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -115,6 +151,24 @@
       "writtenOn": "2015-07-09T07:39:42Z",
       "side": 1,
       "message": "I can see that all of the mtk_drm_crtc_ functions are just wrappers that call respective ops from an ops struct. Could we just get rid of those wrappers (together with  mtk_crtc_finish_page_flip()) and let the CRTC sub drivers register their own drm_crtc_funcs and drm_crtc_helper_funcs? That would lead to a _very_small_ code duplication, but would remove a level of indirection which would be a huge step towards increasing readability.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_c8afdf19",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-07-10T03:52:07Z",
+      "side": 1,
+      "message": "This is a good idea. We plan to merge crtc_main.c and crtc_ext.c. All these can be done in the same time.",
+      "parentUuid": "f8420e4b_f5c15025",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

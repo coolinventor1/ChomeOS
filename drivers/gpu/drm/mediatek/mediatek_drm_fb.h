@@ -15,6 +15,7 @@
 #define MEDIATEK_DRM_FB_H
 
 #define MAX_FB_OBJ	3
+#define FBDEV_BPP	16
 
 /*
  * mtk specific framebuffer structure.

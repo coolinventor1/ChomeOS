@@ -397,6 +397,12 @@ static int cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
 			       NULL, 0, NULL);
 }
 
+static const struct mfd_cell cros_ec_sensors_ring_devs[] = {
+	{
+		.name = "cros-ec-ring",
+	},
+};
+
 static int cros_ec_sensors_register(struct cros_ec_dev *ec)
 {
 	/*
@@ -497,6 +503,14 @@ static int cros_ec_sensors_register(struct cros_ec_dev *ec)
 	}
 	ret = mfd_add_devices(ec->dev, 0, sensor_cells, id,
 			      NULL, 0, NULL);
+	if (ret)
+		goto end_sensor_register;
+
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO))
+		ret = mfd_add_devices(ec->dev, 0, cros_ec_sensors_ring_devs,
+				ARRAY_SIZE(cros_ec_sensors_ring_devs),
+				NULL, 0, NULL);
+
 end_sensor_register:
 	kfree(sensor_cells);
 	kfree(sensor_platforms);

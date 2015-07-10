@@ -20,6 +20,7 @@
 #include <linux/reservation.h>
 
 #include "mediatek_drm_crtc.h"
+#include "mediatek_drm_ddp_comp.h"
 #include "mediatek_drm_drv.h"
 #include "mediatek_drm_fb.h"
 #include "mediatek_drm_gem.h"
@@ -132,6 +133,10 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 
 	if (!old_state->crtc)
 		return;
+
+	if (mtk_crtc && mtk_crtc->ops->plane_config)
+		for (i= 0; i < OVL_LAYER_NR; i++)
+			mtk_crtc->ops->plane_config(mtk_crtc, i, false, 0);
 
 	if (mtk_crtc->ops->crtc_commit)
 		mtk_crtc->ops->crtc_commit(mtk_crtc);

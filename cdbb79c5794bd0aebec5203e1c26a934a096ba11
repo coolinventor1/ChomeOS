@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "981e7258_4843cfe7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-10T02:46:22Z",
+      "side": 1,
+      "message": "Hmm, sorry, I didn\u0027t notice that, will move it in \"#ifdef __KERNEL__\"",
+      "parentUuid": "98a11261_2b39858f",
+      "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8970a01_b842c9bd",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "383906d1_dd778ef8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-10T02:46:22Z",
+      "side": 1,
+      "message": "I have test this patch with runtime suspend/resuem, the gm20b_clk_fini() will be called when suspend/resume,and pass the \"suspend\" parmeter, so I add this bool to check if the throttle driver need to work.\n\nHow about to name it as \"in_suspend\"?",
+      "parentUuid": "d8970a01_b842c9bd",
+      "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8970a01_18465dd5",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2015-07-09T23:35:21Z",
       "side": 1,
       "message": "I think the kernel coding style requires the braces on the same line as the function for empty functions?",
+      "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_0795c60e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-10T02:46:22Z",
+      "side": 1,
+      "message": "I have tried to use \"{ return; }\", but when I run scripts/checkpatch.pl to check this patch, it return warning to suggest to remove it.\n\nAnyway, I will check it again.",
+      "parentUuid": "d8970a01_18465dd5",
       "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

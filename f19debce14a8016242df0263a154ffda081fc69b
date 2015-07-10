@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f8b76eb3_c77ebe8e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-10T15:47:48Z",
+      "side": 1,
+      "message": "We prefer to reply \"Done\" when a new patchset that actually does that change is uploaded. Otherwise we lose track of whether things have actually been done. I would appreciate it if you could please follow this workflow, to help us track everything. Thanks!",
+      "parentUuid": "981e7258_1d06378f",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_f35df0f6",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -351,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "b8a97660_65e2661a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-10T15:47:48Z",
+      "side": 1,
+      "message": "Yes, but the customary way to do this is to OR and mask. Otherwise it\u0027s confusing and may introduce subtle bugs.",
+      "parentUuid": "78753eb8_137bac71",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_772f8ac9",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -544,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "d8ae2a65_2638f6f9",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-10T15:47:48Z",
+      "side": 1,
+      "message": "There is an error cleanup path with labels at the end of the function. We jump to it from different failure points in this function to clean up what was already allocated/initialized before the failure. We do this in reverse order to creation/initialization.\n\nWe can\u0027t just return from here, we have to clean up what was done already until this point, before this failed, which means we have to falcon_exit(bl). You need to jump to error_falcon_exit from here, and add another label for falcon_exit(ls), and jump to it from l.417, to clean up the initialization done by the code you added. And the order of the exits has to be reversed for this to work.",
+      "parentUuid": "58d23ae8_325270e1",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_b27d202a",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -591,6 +645,24 @@
       "side": 1,
       "message": "I am going to guess that posciak@ missed the two exits were different.  But I could be wrong.",
       "parentUuid": "5836badf_38e8f12c",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38be6691_693ec5eb",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-10T15:47:48Z",
+      "side": 1,
+      "message": "My point is the way the error path works is that we jump to it from different failure points. For it to work correctly, bl has to be cleaned up after ls, because it is created before it. Otherwise the error path won\u0027t work correctly.\n\nPlease analyze what all the goto statements on errors in this function do and let me know if this is not clear and I\u0027ll provide examples.",
+      "parentUuid": "38d586cf_11064c28",
       "revId": "f19debce14a8016242df0263a154ffda081fc69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

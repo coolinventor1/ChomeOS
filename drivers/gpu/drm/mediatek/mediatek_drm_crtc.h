@@ -15,6 +15,7 @@
 #ifndef MEDIATEL_DRM_CRTC_H
 #define MEDIATEL_DRM_CRTC_H
 
+#include <drm/drm_sync_helper.h>
 
 struct mtk_drm_crtc;
 struct mediatek_drm_crtc_ops {
@@ -56,6 +57,14 @@ struct mtk_drm_crtc {
 	const struct mediatek_drm_crtc_ops	*ops;
 	bool				enabled;
 	void				*ctx;
+
+	unsigned fence_context;
+	atomic_t fence_seqno;
+	struct fence *fence;
+	struct drm_reservation_cb rcb;
+	struct fence *pending_fence;
+	bool pending_config;
+	bool pending_commit;
 	bool pending_needs_vblank;
 };
 

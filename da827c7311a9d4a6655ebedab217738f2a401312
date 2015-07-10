@@ -123,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "f8420e4b_184889ff",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-10T04:18:31Z",
+      "side": 1,
+      "message": "However crtc .disable() callback must make sure that after the function returns the crtc is disabled.\n\nOtherwise, if we have an atomic commit with target crtc state \"disabled\", then it will release GEM references before the hardware actually stops using the buffers.",
+      "parentUuid": "981e7258_48950fc0",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_4b84f95e",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 3
@@ -169,6 +187,24 @@
       "side": 1,
       "message": "This is a good idea. We plan to merge crtc_main.c and crtc_ext.c. All these can be done in the same time.",
       "parentUuid": "f8420e4b_f5c15025",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_a7de12ce",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-10T04:18:31Z",
+      "side": 1,
+      "message": "Thanks. Looking forward.",
+      "parentUuid": "981e7258_c8afdf19",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

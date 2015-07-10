@@ -34,6 +34,81 @@ static void mediatek_drm_crtc_pending_ovl_cursor_config(
 		mtk_crtc->ops->ovl_layer_config_cursor(mtk_crtc, enable, addr);
 }
 
+static int mtk_drm_crtc_cursor_set(struct drm_crtc *crtc,
+	struct drm_file *file_priv,	uint32_t handle,
+	uint32_t width,	uint32_t height)
+{
+	struct drm_device *dev = crtc->dev;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct drm_gem_object *obj;
+	struct mtk_drm_gem_obj *mtk_gem;
+
+	if (!handle) {
+		/* turn off cursor */
+		obj = NULL;
+		mtk_gem = NULL;
+		goto finish;
+	}
+
+	if ((width != 64) || (height != 64)) {
+		DRM_ERROR("bad cursor width or height %dx%d\n", width, height);
+		return -EINVAL;
+	}
+
+	obj = drm_gem_object_lookup(dev, file_priv, handle);
+	if (!obj) {
+		DRM_ERROR("not find cursor obj %x crtc %p\n", handle, mtk_crtc);
+		return -ENOENT;
+	}
+
+	mtk_gem = to_mtk_gem_obj(obj);
+
+finish:
+	if (mtk_crtc->cursor_obj)
+		drm_gem_object_unreference_unlocked(mtk_crtc->cursor_obj);
+
+	mtk_crtc->cursor_w = width;
+	mtk_crtc->cursor_h = height;
+	mtk_crtc->cursor_obj = obj;
+
+	if (mtk_gem) {
+		mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc,
+			true, mtk_gem->dma_addr);
+	} else {
+		mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc,
+			false, 0);
+	}
+
+	return 0;
+}
+
+static int mtk_drm_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_drm_gem_obj *mtk_gem;
+
+	if (!mtk_crtc->cursor_obj) {
+		/* DRM_ERROR("mtk_drm_crtc_cursor_move no obj [%p]\n", crtc); */
+		return 0;
+	}
+
+	mtk_gem = to_mtk_gem_obj(mtk_crtc->cursor_obj);
+
+	if (x < 0)
+		x = 0;
+
+	if (y < 0)
+		y = 0;
+
+	mtk_crtc->cursor_x = x;
+	mtk_crtc->cursor_y = y;
+
+	mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc,
+		true, mtk_gem->dma_addr);
+
+	return 0;
+}
+
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 {
 	drm_crtc_cleanup(crtc);
@@ -177,6 +252,8 @@ static void mtk_crtc_atomic_flush(struct drm_crtc *crtc)
 }
 
 static const struct drm_crtc_funcs mediatek_crtc_funcs = {
+	.cursor_set		= mtk_drm_crtc_cursor_set,
+	.cursor_move	= mtk_drm_crtc_cursor_move,
 	.set_config		= drm_atomic_helper_set_config,
 	.page_flip		= drm_atomic_helper_page_flip,
 	.destroy		= mtk_drm_crtc_destroy,

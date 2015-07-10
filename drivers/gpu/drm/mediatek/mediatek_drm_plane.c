@@ -34,9 +34,88 @@ void mediatek_plane_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_device *dev = mtk_crtc->base.dev;
 
+	if (mtk_crtc->fence)
+		drm_fence_signal_and_put(&mtk_crtc->fence);
+	mtk_crtc->fence = mtk_crtc->pending_fence;
+	mtk_crtc->pending_fence = NULL;
+
 	drm_send_vblank_event(dev, mtk_crtc->event->pipe, mtk_crtc->event);
 	drm_crtc_vblank_put(&mtk_crtc->base);
 	mtk_crtc->event = NULL;
+}
+
+static void mediatek_plane_update_cb(struct drm_reservation_cb *rcb,
+	void *params)
+{
+	struct mtk_drm_crtc *mtk_crtc = params;
+	struct drm_device *dev = mtk_crtc->base.dev;
+	unsigned long flags;
+
+	if (mtk_crtc->flip_obj && mtk_crtc->ops &&
+		mtk_crtc->ops->plane_config)
+		mtk_crtc->ops->plane_config(mtk_crtc, true,
+			mtk_crtc->flip_obj->dma_addr);
+
+	if (mtk_crtc->pending_commit && mtk_crtc->ops->crtc_commit) {
+		mtk_crtc->ops->crtc_commit(mtk_crtc);
+		mtk_crtc->pending_commit = false;
+	}
+
+	mtk_crtc->pending_config = false;
+
+	spin_lock_irqsave(&dev->event_lock, flags);
+	if (mtk_crtc->event) {
+		mtk_crtc->pending_needs_vblank = true;
+	} else {
+		if (mtk_crtc->fence)
+			drm_fence_signal_and_put(&mtk_crtc->fence);
+		mtk_crtc->fence = mtk_crtc->pending_fence;
+		mtk_crtc->pending_fence = NULL;
+	}
+	spin_unlock_irqrestore(&dev->event_lock, flags);
+}
+
+static int mediatek_plane_update_sync(struct mtk_drm_crtc *mtk_crtc,
+	struct reservation_object *resv)
+{
+	struct fence *fence;
+	int ret;
+
+	ww_mutex_lock(&resv->lock, NULL);
+	ret = reservation_object_reserve_shared(resv);
+	if (ret < 0) {
+		DRM_ERROR("Reserving space for shared fence failed: %d.\n",
+			ret);
+		goto err_mutex;
+	}
+
+	fence = drm_sw_fence_new(mtk_crtc->fence_context,
+		atomic_add_return(1, &mtk_crtc->fence_seqno));
+	if (IS_ERR(fence)) {
+		ret = PTR_ERR(fence);
+		DRM_ERROR("Failed to create fence: %d.\n", ret);
+		goto err_mutex;
+	}
+	mtk_crtc->pending_config = true;
+	mtk_crtc->pending_fence = fence;
+	drm_reservation_cb_init(&mtk_crtc->rcb, mediatek_plane_update_cb,
+		mtk_crtc);
+	ret = drm_reservation_cb_add(&mtk_crtc->rcb, resv, false);
+	if (ret < 0) {
+		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
+		goto err_fence;
+	}
+	drm_reservation_cb_done(&mtk_crtc->rcb);
+	reservation_object_add_shared_fence(resv, mtk_crtc->pending_fence);
+	ww_mutex_unlock(&resv->lock);
+	return 0;
+err_fence:
+	fence_put(mtk_crtc->pending_fence);
+	mtk_crtc->pending_fence = NULL;
+err_mutex:
+	ww_mutex_unlock(&resv->lock);
+
+	return ret;
 }
 
 static int mediatek_check_plane(struct drm_plane *plane,
@@ -83,10 +162,12 @@ mediatek_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	mediatek_crtc->flip_obj = to_mtk_gem_obj(mtk_fb->gem_obj[0]);
 
-	if (mediatek_crtc->flip_obj && mediatek_crtc->ops &&
-		mediatek_crtc->ops->plane_config)
-		mediatek_crtc->ops->plane_config(mediatek_crtc,
-			true, mediatek_crtc->flip_obj->dma_addr);
+	if (mtk_fb->gem_obj[0]->dma_buf && mtk_fb->gem_obj[0]->dma_buf->resv) {
+		mediatek_plane_update_sync(mediatek_crtc,
+			mtk_fb->gem_obj[0]->dma_buf->resv);
+	} else {
+		mediatek_plane_update_cb(NULL, mediatek_crtc);
+	}
 
 	return 0;
 }

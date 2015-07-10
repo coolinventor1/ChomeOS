@@ -44,6 +44,9 @@ static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
 	.atomic_check = drm_atomic_helper_check,
 	.atomic_commit = mtk_atomic_commit,
+#ifdef CONFIG_DRM_MEDIATEK_FBDEV
+	.output_poll_changed = mtk_drm_mode_output_poll_changed,
+#endif
 };
 
 static int mtk_drm_kms_init(struct drm_device *dev)
@@ -109,6 +112,12 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	drm_kms_helper_poll_init(dev);
 	drm_mode_config_reset(dev);
 
+#ifdef CONFIG_DRM_MEDIATEK_FBDEV
+	err = mtk_fbdev_create(dev);
+	if (err)
+		goto err_larb_get;
+#endif
+
 	return 0;
 
 err_larb_get:
@@ -128,6 +137,10 @@ err_crtc:
 static void mtk_drm_kms_deinit(struct drm_device *dev)
 {
 	drm_kms_helper_poll_fini(dev);
+
+#ifdef CONFIG_DRM_MEDIATEK_FBDEV
+	mtk_fbdev_destroy(dev);
+#endif
 
 	drm_vblank_cleanup(dev);
 	drm_mode_config_cleanup(dev);

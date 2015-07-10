@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5836badf_5b3a8f56",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-10T07:41:27Z",
+      "side": 1,
+      "message": "Nit: This variable can\u0027t be defined before other variable declarations. Otherwise we get compiler warning.",
+      "parentUuid": "93201584_59690f9e",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 7
+      },
+      "revId": "e10e8981e0d9e1ffd66d9e3bd69d8767b78737fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_a3c84445",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.h",
         "patchSetId": 3

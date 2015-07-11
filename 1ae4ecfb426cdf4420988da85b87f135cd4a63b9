@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8c54a25_0e5dcb6f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-11T01:04:29Z",
+      "side": 1,
+      "message": "why this +1?",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8c54a25_51b4d622",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-11T01:04:29Z",
+      "side": 1,
+      "message": "can you assert that therm_mutex is held?",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8c54a25_71b9d217",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-11T01:04:29Z",
+      "side": 1,
+      "message": "you need to release the reference after you\u0027re done using the node, i.e. after thermal_of_cooling_device_register.",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c09616_cda4a90b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-11T01:04:29Z",
+      "side": 1,
+      "message": "for empty functions, please put the {} on the same line as the declaration",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c09616_ad4d9dbe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gm20b.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-11T01:04:29Z",
+      "side": 1,
+      "message": "can just we propagate the error value which is already in vfloor? I know that it\u0027s always EINVAL right now, but it would be more future proof",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

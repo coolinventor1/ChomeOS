@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58d23ae8_06612a07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-12T06:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18dc42fc_904234be",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38d586cf_11840c5e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-10T18:14:58Z",
       "side": 1,
       "message": "Awkward language in this last sentence. Maybe this is better:\n\"For devices which support calibration, calibbias attribute will change after requesting calibration as if calibbias had been written by the user.\"",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18dc42fc_bff1430d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-12T06:17:13Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "38d586cf_11840c5e",
       "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "78753eb8_bc264545",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-12T06:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d23ae8_7534621a",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58d23ae8_b56acadf",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-10T18:14:58Z",
       "side": 1,
       "message": "It seems really weird to return a parameter without touching it or even checking it. Is this really correct?",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d586cf_3ac32580",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-12T06:17:13Z",
+      "side": 1,
+      "message": "We are checking is in strtobool.\nAnything but \u00271\u0027 will be rejected.\n\nSee similar code for sysfs attributes.\nhttps://cs.corp.google.com/p#search/\u0026type\u003dcs\u0026q\u003d%22return%20ret%20?%20ret%20:%20len;%22%20package:%5Echromeos_public$",
+      "parentUuid": "58d23ae8_b56acadf",
       "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

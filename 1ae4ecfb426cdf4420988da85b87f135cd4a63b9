@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58feba70_32de9087",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:53:44Z",
+      "side": 1,
+      "message": "Let me explain it.\n\nThere has thermal_table[]\u003d{-10, 10, 30, 50, 70}, it mean we will use different voltages in the different temperature range. In here, the highest range is not 50C~70C, it should be 70 ~ 70+, in this range, the lo_temp is 70, the hi_temp is 70+1. Indeed, our GPU HW team defined this range and developed this calculation, the SW just followed the formula.",
+      "parentUuid": "d8c54a25_0e5dcb6f",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c54a25_51b4d622",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-11T01:04:29Z",
       "side": 1,
       "message": "can you assert that therm_mutex is held?",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8f1caa3_ce3fa33e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:53:44Z",
+      "side": 1,
+      "message": "sure, will comment it.",
+      "parentUuid": "d8c54a25_51b4d622",
       "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1808c262_50c18cc4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:53:44Z",
+      "side": 1,
+      "message": "thanks, will fix it.",
+      "parentUuid": "d8c54a25_71b9d217",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c09616_cda4a90b",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
         "patchSetId": 6
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b8ec16cf_0d86d1f0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:53:44Z",
+      "side": 1,
+      "message": "will fix it.",
+      "parentUuid": "b8c09616_cda4a90b",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c09616_ad4d9dbe",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gm20b.c",
         "patchSetId": 6
@@ -81,6 +153,24 @@
       "writtenOn": "2015-07-11T01:04:29Z",
       "side": 1,
       "message": "can just we propagate the error value which is already in vfloor? I know that it\u0027s always EINVAL right now, but it would be more future proof",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_8b60ed04",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gm20b.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:53:44Z",
+      "side": 1,
+      "message": "Yes, you are right, will fix it.",
+      "parentUuid": "b8c09616_ad4d9dbe",
       "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

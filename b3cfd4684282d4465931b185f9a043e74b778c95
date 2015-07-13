@@ -16,6 +16,24 @@
       "revId": "b3cfd4684282d4465931b185f9a043e74b778c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_ed19c580",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-13T02:00:11Z",
+      "side": 1,
+      "message": "IIUC, if we fail suspend, the PM framework will not continue suspending, and it will resume all the devices including the suspended devices and the one causing fail.\nBack to here, the PM framework will call \"nouveau_do_resume\" to bring back a good GPU if suspending Nouveau is failed. So we may not need to add another \"nouveau_do_resume\" here",
+      "parentUuid": "b8c09616_8daf811a",
+      "revId": "b3cfd4684282d4465931b185f9a043e74b778c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

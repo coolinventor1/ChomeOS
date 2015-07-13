@@ -252,10 +252,7 @@ static int xhci_plat_suspend(struct device *dev)
 	 * also applies to runtime suspend.
 	 */
 	usleep_range(10000, 11000);
-	if (xhci->quirks & XHCI_MTK_HOST)
-		ret = usb_phy_set_suspend(hcd->usb_phy, 1);
-	else
-		ret = xhci_suspend(xhci, device_may_wakeup(dev));
+	ret = xhci_suspend(xhci, device_may_wakeup(dev));
 	pm_runtime_put(dev);
 
 	return ret;
@@ -268,10 +265,7 @@ static int xhci_plat_resume(struct device *dev)
 	int ret;
 
 	pm_runtime_get_sync(dev);
-	if (xhci->quirks & XHCI_MTK_HOST)
-		ret = usb_phy_set_suspend(hcd->usb_phy, 0);
-	else
-		ret = xhci_resume(xhci, 0);
+	ret = xhci_resume(xhci, 0);
 	pm_runtime_put(dev);
 
 	return ret;

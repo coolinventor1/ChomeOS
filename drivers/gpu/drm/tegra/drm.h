@@ -176,6 +176,8 @@ struct tegra_dc_window {
 	unsigned int stride[2];
 	unsigned long base[3];
 	bool bottom_up;
+	bool right_left;
+	bool scan_column;
 
 	struct tegra_bo_tiling tiling;
 	u32 format;
@@ -192,6 +194,7 @@ int tegra_dc_state_setup_clock(struct tegra_dc *dc,
 			       struct drm_crtc_state *crtc_state,
 			       struct clk *clk, unsigned long pclk,
 			       unsigned int div);
+bool tegra_dc_feature_has_scan_column(struct tegra_dc *dc);
 
 struct tegra_output {
 	struct device_node *of_node;

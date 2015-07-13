@@ -16,6 +16,24 @@
       "revId": "67abe8af935a5f38ca27696a371e8d0d33c46120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c2f255_d4c55ca0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2015-07-13T23:36:23Z",
+      "side": 1,
+      "message": "Doing so creates a chain of dependency commits, some of which are intertwined with the atomic context.  I would recommend avoiding it until we get the atomic stuff backported.",
+      "parentUuid": "98975254_a0940214",
+      "revId": "67abe8af935a5f38ca27696a371e8d0d33c46120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

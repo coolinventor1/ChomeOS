@@ -16,6 +16,52 @@
       "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_15399401",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1107520
+      },
+      "writtenOn": "2015-07-13T22:05:00Z",
+      "side": 1,
+      "message": "3 is ok if you\u0027re choosing to ignore that the two heads have a different number of windows.",
+      "range": {
+        "startLine": 1843,
+        "startChar": 17,
+        "endLine": 1843,
+        "endChar": 18
+      },
+      "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c2f255_74d3a8cc",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1107520
+      },
+      "writtenOn": "2015-07-13T22:05:00Z",
+      "side": 1,
+      "message": "T210 has 4 windows, architecturally we could have 32 windows in the future. Where did you get 3 from?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

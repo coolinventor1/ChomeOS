@@ -159,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "98fbd285_ac8ea3b2",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-13T13:05:14Z",
+      "side": 1,
+      "message": "Yes, We agree it. But the two smi is so much different.\n\nin mt8135, we write a register directly to enable iommu, but in mt8173 we have to open the power domain of the subsys and enable the clocks, then the register of enable iommu could be wrote.\nand some registers of bandwidth control which we don\u0027t add right now is different.\n\nI think it\u0027s difficult to write them in one driver. so we prepare to write two smi drivers currently.",
+      "parentUuid": "b8ec16cf_103eeae9",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ec16cf_2dc46d08",
         "filename": "drivers/soc/mediatek/mt8173-smi.c",
         "patchSetId": 10

@@ -728,9 +728,17 @@
 
 &spi {
 	status = "okay";
+	#address-cells = <0x1>;
+	#size-cells = <0>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi_pins>;
 	pad-select = <0>;
+
+	rt5676_spi: audio-codec@0 {
+		compatible = "realtek,rt5676";
+		reg = <0>;
+		spi-max-frequency = <6000000>;
+	};
 };
 
 &uart0 {

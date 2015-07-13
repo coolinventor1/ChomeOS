@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "78f61e9f_abd16974",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-13T12:01:33Z",
+      "side": 1,
+      "message": "We have 2-generation SMI. \n1) like mt8135, the register of enable/disable iommu is in the base of smi_common_ao who will always on.\n2) like mt8173, the register of enable/disable iommu is in the base of each local arbiter.\n\nThen what name may be better?. \ncurrently I may write like this:\nmtk-smi-gen1.c -\u003elike mt8173\nmtk-smi-gen2.c -\u003elike mt8135\n\nis it ok? or other names.\nThanks",
+      "parentUuid": "98fbd285_4c8a9f22",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ec16cf_2dc46d08",
         "filename": "drivers/soc/mediatek/mt8173-smi.c",
         "patchSetId": 10

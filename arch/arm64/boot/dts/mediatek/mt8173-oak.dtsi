@@ -784,6 +784,12 @@
 	pinctrl-0 = <&spi_pins_a>;
 	mediatek,pad-select = <0>;
 	status = "okay";
+
+	rt5676_spi: audio-codec@0 {
+		compatible = "realtek,rt5676";
+		reg = <0>;
+		spi-max-frequency = <6000000>;
+	};
 };
 
 &uart0 {

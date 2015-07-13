@@ -34,6 +34,24 @@
       "revId": "87b11a20aa6cc536ec475261dfe98f85648d2f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_8b1f4d8d",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-13T02:30:57Z",
+      "side": 1,
+      "message": "Use the -\u003ehas_gpu_clamps now.",
+      "parentUuid": "981e7258_da532561",
+      "revId": "87b11a20aa6cc536ec475261dfe98f85648d2f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

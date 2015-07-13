@@ -660,6 +660,7 @@
 	pinctrl-0 = <&spi_pins_a>;
 	mediatek,pad-select = <1>;
 	status = "okay";
+
 	/* clients */
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
@@ -687,7 +688,13 @@
 				reg = <0x4c>;
 			};
 		};
-	};
+
+/* Comment out rt5676 for now
+	rt5676_spi: audio-codec@0 {
+		compatible = "realtek,rt5676-spi";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+	};*/
 };
 
 &uart0 {

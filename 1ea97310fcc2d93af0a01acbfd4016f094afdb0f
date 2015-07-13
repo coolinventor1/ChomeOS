@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98fbd285_2c3f5378",
+        "filename": "arch/arm/boot/dts/rk3288-mickey-thermal.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-07-13T09:59:36Z",
+      "side": 1,
+      "message": "i think i prefer to change it to 80000, i have got a device with mockup today, and play 1080p@60fps online video, found after 50 minute the temperature will stable at 77C~78c, if we reduce GPU frequency from 77C, when the frequency reduce to 200M or 100M, the drop frame will increase fast.",
+      "range": {
+        "startLine": 85,
+        "startChar": 18,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "1ea97310fcc2d93af0a01acbfd4016f094afdb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

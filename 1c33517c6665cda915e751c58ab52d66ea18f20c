@@ -499,6 +499,30 @@
       "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_02b30ad5",
+        "filename": "include/linux/mtk-smi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-13T06:17:34Z",
+      "side": 1,
+      "message": "Hi Daniel.\n    Thanks for your review so detail. The others I will improve next time.\n    About here, The other module who call larb_get don\u0027t the real type which is a internal structure in smi.",
+      "parentUuid": "78f61e9f_ab7e898c",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

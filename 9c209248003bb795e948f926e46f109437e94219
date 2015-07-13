@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78f61e9f_0b3ebde9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T04:11:38Z",
+      "side": 1,
+      "message": "Grumpy face :-(.\n\nNext time, please include a BUG\u003d with a link to a cros bug that includes a boot log showing why and how the systems failed to boot.",
+      "revId": "9c209248003bb795e948f926e46f109437e94219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

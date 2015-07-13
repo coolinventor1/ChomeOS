@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "987af2a8_e68e6002",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T18:19:35Z",
+      "side": 1,
+      "message": "Can we just add one more entry to the table then? It would make things easier to read...",
+      "parentUuid": "58feba70_32de9087",
+      "revId": "1ae4ecfb426cdf4420988da85b87f135cd4a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c54a25_51b4d622",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
         "patchSetId": 6

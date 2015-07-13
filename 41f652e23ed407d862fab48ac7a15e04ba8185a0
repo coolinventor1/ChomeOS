@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987af2a8_89b1bf01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-13T19:25:12Z",
+      "side": 1,
+      "message": "Could you also refer to this bug?\nchrome-os-partner:41814\n\nThis line should look like : \nBUG\u003dchrome-os-partner:40741,chrome-os-partner:41814",
+      "revId": "41f652e23ed407d862fab48ac7a15e04ba8185a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

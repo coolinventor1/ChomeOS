@@ -16,6 +16,24 @@
       "revId": "a2a71fe4e0f8e86bf330c7cd495a274d09357a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d586cf_9a8811a7",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T17:32:41Z",
+      "side": 1,
+      "message": "I prefer to have them when the body is more than 1 line (even if these lines are comments).",
+      "parentUuid": "3801063e_b40f0e38",
+      "revId": "a2a71fe4e0f8e86bf330c7cd495a274d09357a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

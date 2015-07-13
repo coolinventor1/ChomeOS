@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18dc42fc_2abc3357",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T18:19:35Z",
+      "side": 1,
+      "message": "this seems racy, you release the mutex and then read uv, there is a window where uv can change. You can do something like that to fix it:\n\nret \u003d vold-\u003evid[i].uv\nmutex_unlock()\nreturn ret;",
+      "revId": "3c95d8821c9a3dc3a6ab429abe392efe91349ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18dc42fc_4ac177c4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T18:19:35Z",
+      "side": 1,
+      "message": "nit: one blank line before the includes",
+      "revId": "3c95d8821c9a3dc3a6ab429abe392efe91349ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d586cf_ba9b95be",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T18:19:35Z",
+      "side": 1,
+      "message": "same nit",
+      "revId": "3c95d8821c9a3dc3a6ab429abe392efe91349ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

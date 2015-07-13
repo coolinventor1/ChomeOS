@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98975254_a0940214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T22:39:22Z",
+      "side": 1,
+      "message": "can you do a proper cherry-pick of that one?",
+      "revId": "67abe8af935a5f38ca27696a371e8d0d33c46120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

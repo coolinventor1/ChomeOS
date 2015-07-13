@@ -175,6 +175,8 @@ struct tegra_dc_window {
 	unsigned int bits_per_pixel;
 	unsigned int stride[2];
 	unsigned long base[3];
+	bool scan_column;
+	bool right_left;
 	bool bottom_up;
 
 	struct tegra_bo_tiling tiling;

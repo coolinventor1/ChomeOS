@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78f61e9f_0bad1df7",
+        "filename": "include/linux/irqchip/arm-gic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T17:04:37Z",
+      "side": 1,
+      "message": "This was already defined on line 27",
+      "range": {
+        "startLine": 31,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "c3f486103c39b35744ee9527ef28c09e265815d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

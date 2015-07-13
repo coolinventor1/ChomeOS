@@ -16,6 +16,24 @@
       "revId": "731a7e8301141b92017ac35fb32960533c449579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_ad7e9d8c",
+        "filename": "drivers/memory/tegra/mc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-13T02:31:22Z",
+      "side": 1,
+      "message": "Maybe not necessary, I think. Because this function is not called by other functions but \"tegra_mc_flush\". And \"tegra_mc_flush\" has applied lock/unlock around calling \"tegra_mc_flush_done.\"",
+      "parentUuid": "78753eb8_16295ac1",
+      "revId": "731a7e8301141b92017ac35fb32960533c449579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

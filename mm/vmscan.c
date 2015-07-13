@@ -407,6 +407,11 @@ unsigned long shrink_slab(struct shrink_control *shrinkctl,
 	struct shrinker *shrinker;
 	unsigned long freed = 0;
 
+	static unsigned long shrink_slab_wait;
+
+	if (shrink_slab_wait && !time_after(jiffies, shrink_slab_wait))
+		return 0;
+
 	if (nr_pages_scanned == 0)
 		nr_pages_scanned = SWAP_CLUSTER_MAX;
 
@@ -438,6 +443,9 @@ unsigned long shrink_slab(struct shrink_control *shrinkctl,
 	}
 	up_read(&shrinker_rwsem);
 out:
+	if (!freed)
+		shrink_slab_wait = jiffies + 10;
+
 	cond_resched();
 	return freed;
 }

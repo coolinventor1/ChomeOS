@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187d22ed_6b24bdba",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:49:01Z",
+      "side": 1,
+      "message": "I think __packed usually goes after the declaration, so \n\nstruct {\n    ...\n} __packed sensor_offset;",
+      "revId": "510e2449f33a3fee781bf41e57ea4bb5bf8869be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

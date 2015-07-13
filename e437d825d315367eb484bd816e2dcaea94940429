@@ -16,6 +16,24 @@
       "revId": "e437d825d315367eb484bd816e2dcaea94940429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_6b4dc141",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-13T08:01:57Z",
+      "side": 1,
+      "message": "The data structure \"priv\" will be used in vpu_init_ipi_handler function.",
+      "parentUuid": "5836badf_155296e0",
+      "revId": "e437d825d315367eb484bd816e2dcaea94940429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

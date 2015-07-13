@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98fbd285_2c8bd329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "space before (",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b815f684_05651298",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "No need to indent the commit message body.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_4bb1e5fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "nit - commit message body actually has a ~72 character width.  (not strictly enforced, but I believe that is what the red line here means).",
+      "range": {
+        "startLine": 10,
+        "startChar": 72,
+        "endLine": 10,
+        "endChar": 81
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_6c85db12",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "depends on ARCH_MEDIATEK || COMPILE_TEST",
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_4c8a9f22",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "Is this really mt8173 specific?  I think mtk-smi would be a better name given the other files in this directory.",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_2dc46d08",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "no ()",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_42fc3269",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "Just directly use BIT(port) where needed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_6dce7528",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "This is usually \"dev\";  I also do not see where it is used.",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_4dec5989",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "struct mtk_smi_common *smi",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_0dc9b11e",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "space not tab",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_ad005dc1",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "struct mtk_smi_common *smi",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_62f13690",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "space, not tab",
+      "range": {
+        "startLine": 109,
+        "startChar": 47,
+        "endLine": 109,
+        "endChar": 48
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_eb9ff162",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "*larbpriv",
+      "range": {
+        "startLine": 145,
+        "startChar": 37,
+        "endLine": 145,
+        "endChar": 56
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_8dfda133",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "error codes as hex are not very useful.  Use %d\n\n Here and in mtk_smi_probe",
+      "range": {
+        "startLine": 170,
+        "startChar": 44,
+        "endLine": 170,
+        "endChar": 48
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_2b8bb929",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": ".remove \u003d \n\n  to unprepare the clocks",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 29
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_2cfc7381",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "mtk_smi_common_probe()",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 24
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_82f63a87",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "Just \"smi\" should be enough",
+      "range": {
+        "startLine": 248,
+        "startChar": 24,
+        "endLine": 248,
+        "endChar": 31
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_add7bdb6",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "name labels by what the clean up, not by what error causes us to goto.  In other words, this should be :\n\n  goto err_unprepare_apb\n\nSame in  mtk_smi_larb_probe()",
+      "range": {
+        "startLine": 272,
+        "startChar": 7,
+        "endLine": 272,
+        "endChar": 20
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_cc75efa9",
+        "filename": "drivers/soc/mediatek/mt8173-smi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": ".remove \u003d \n\n  to unprepare the clocks",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 24
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_4b8a8522",
+        "filename": "include/linux/mtk-smi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "space not tab",
+      "range": {
+        "startLine": 23,
+        "startChar": 47,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_0d1b712e",
+        "filename": "include/linux/mtk-smi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "enable",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_ab7e898c",
+        "filename": "include/linux/mtk-smi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:51:47Z",
+      "side": 1,
+      "message": "These should be accepting real types, not generic devices.",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

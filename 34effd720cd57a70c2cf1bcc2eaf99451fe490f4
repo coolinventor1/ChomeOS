@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ccfa7c_223f2e78",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-13T08:58:22Z",
+      "side": 1,
+      "message": "You might want to change the copyright here. :)",
+      "range": {
+        "startLine": 2,
+        "startChar": 29,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "34effd720cd57a70c2cf1bcc2eaf99451fe490f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

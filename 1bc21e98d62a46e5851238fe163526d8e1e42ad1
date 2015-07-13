@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187d22ed_e87a732e",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T21:56:23Z",
+      "side": 1,
+      "message": "you need to use the new #define here",
+      "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ccfa7c_65d78032",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "This patch adds code for the case when this is \u003dy, not \u003dn, why \u003dn here?",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b815f684_c83f8f3e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "Because we are copying this structure directly, it has an expected format. We should use a fixed-width types (u32, u64, etc.) and make the structure packed.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_45e27c19",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "size_t please.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_05cf949e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "Please #define the size together with register offsets.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_b0f9d6bf",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "We should not panic if ioremap fails, but clean up and error-out gracefully.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_6c431be8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "Please shift first, then mask.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_ac5ce3c2",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "The structure should be packed.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_25dd7852",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-13T12:11:17Z",
+      "side": 1,
+      "message": "We must iounmap(wpr) on the success path as well.",
+      "revId": "853ca6f514e467b1c1c7c355728d1a141421e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

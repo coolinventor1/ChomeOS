@@ -79,11 +79,12 @@
 			GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH
 			GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
 		dma-channels = <10>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	sound {
 		compatible = "nvidia,tegra-audio-t210ref-mobile-rt5677";
+		status = "disabled";
 		nvidia,model = "tegra-snd-t210ref-mobile-rt5677";
 		nvidia,hp-det-gpios = <&rt5677 1 GPIO_ACTIVE_HIGH>;
 		nvidia,spkr-en-gpios = <&rt5677 4 GPIO_ACTIVE_HIGH>;

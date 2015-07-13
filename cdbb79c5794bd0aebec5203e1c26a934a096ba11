@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "78f61e9f_cb6af5e0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:56:00Z",
+      "side": 1,
+      "message": "done in patch set 6. :)",
+      "parentUuid": "b8c09616_9078faa0",
+      "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8970a01_18465dd5",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
         "patchSetId": 5
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Why not just a single line:\n\ngm20b_clk_throttle_cdev_unregister(struct gm20b_clk_priv *priv) { }",
       "parentUuid": "7819be71_0795c60e",
+      "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_eb6d31fb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-13T03:56:00Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "f8de8ef5_2f48c9ff",
       "revId": "cdbb79c5794bd0aebec5203e1c26a934a096ba11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

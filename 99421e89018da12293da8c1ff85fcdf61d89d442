@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9870321a_64b14aff",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-13T21:26:39Z",
+      "side": 1,
+      "message": "OK, let\u0027s see here, new values:\n\n symbol: 0x8029 \u003d 1000 0000 0010 1001 \u003d 1 000000000 10 1 0 0 1\n \u003d\u003e ck_symon:   1\n \u003d\u003e tx_trbon:   0\n \u003d\u003e tx_traon:   0\n \u003d\u003e tx_symon:   1\n \u003d\u003e slopeboost: 10 (10-20%)\n \u003d\u003e override:   1\n\n term (RTERM): 0x4 \u003d\u003e 100 Ohm\n\n vlev: 0x01cd \u003d 0000 0001 1100 1101\n \u003d\u003e sup_ck_lvl: 01101 (13)\n \u003d\u003e sup_tx_lvl: 01110 (14)\n\n ...strangely the docs you sent seem to indicate that ck_lvl and tx_llvl\n ought to be the same, but you have them different.\n\n From the table, the above makes PREEMPH \u003d 0.00\n\n ...hmmm, I\u0027m not sure what you want for swing, but if you do .500 for swing:\n  VLO \u003d 3.3 - (.5) - ((.5 * 50) / (200))\n  VLO \u003d 2.675\n  VHI \u003d 3.175\n  \n ...but then I\u0027m not sure how that translates into TXLVL / CKLVL.\n\n---\n\nOld values:\n\n symbol: 0x8039 \u003d 1000 0000 0011 1001 \u003d 1 000000000 11 1 0 0 1\n \u003d\u003e same as above, but slopeboost: 11 (20-35%)\n\n term: 0x5 \u003d\u003e 133 Ohm\n\n vlev: 0x028d \u003d\u003e 0000 0010 1000 1101\n \u003d\u003e sup_ck_lvl: 01101 (13)\n \u003d\u003e cup_tx_lvl: 10100 (20)\n\n---\n\nWhere did your values come from, anyway?",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 51
+      },
+      "revId": "99421e89018da12293da8c1ff85fcdf61d89d442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

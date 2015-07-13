@@ -139,6 +139,24 @@
       "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_a8923b5c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-13T20:42:58Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t clear: I was talking about usage of \"len\".\n\nAnd yes, this makes sense to me now. Thanks for the other examples.\n\nIt looks like the \"set\" sysfs functions to pretend they\u0027ve consumed the entire contents of buf by returning the \"len\" value passed in.\n\nI was expecting something like \"len \u003d sprintf(...)\" which is normal for \"show\" sysfs attributes.",
+      "parentUuid": "38d586cf_3ac32580",
+      "revId": "3991fcaa14fc8e204387f362a48de012b32a6b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58987a8f_d1f02e8f",
+        "filename": "drivers/pinctrl/pinctrl-tegra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-14T22:06:22Z",
+      "side": 1,
+      "message": "One quick comment, guys. This should be named tegra_pinctrl_clear_parked_bits, as it\u0027s not a generic pinctrl function.",
+      "range": {
+        "startLine": 627,
+        "startChar": 12,
+        "endLine": 627,
+        "endChar": 37
+      },
+      "revId": "56b50df5d299d66b81497c06ae9962689ca7c4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

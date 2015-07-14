@@ -158,11 +158,6 @@
 	};
 };
 
-&gpu {
-	mfgsys-power-supply = <&mt6397_vgpu_reg>;
-	status = "okay";
-};
-
 &i2c0 {
 	status = "okay";
 
@@ -214,7 +209,6 @@
 				regulator-min-microamp	= <2000000>;
 				regulator-max-microamp	= <3000000>;
 				regulator-ramp-delay = <10000>;
-				regulator-always-on;
 			};
 		};
 	};

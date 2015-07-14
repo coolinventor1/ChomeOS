@@ -207,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "58c15a6b_bad6b133",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-14T00:47:05Z",
+      "side": 1,
+      "message": "OK. I will try it. Thanks.",
+      "parentUuid": "b815f684_0896c79e",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "1c33517c6665cda915e751c58ab52d66ea18f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ec16cf_2dc46d08",
         "filename": "drivers/soc/mediatek/mt8173-smi.c",
         "patchSetId": 10

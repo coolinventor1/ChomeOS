@@ -1,0 +1,361 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58c15a6b_5a44351b",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Clear inst-\u003evsi-\u003eppl_buf_pa to be symmetric to allocate_all_working_buf.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_3a41810b",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "clear vsi-\u003emv_buf_pa[i] to be symmetric to allocate_all_working_buf",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_7a47f921",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "- Make this line a function and also call it from line 256.\n- Please document why 4 or how this formula is generated.\n- Is 16 the size of a macroblock? Make it a #define.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_fea78117",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "just return alloc_mv_buf(inst, mv_buf_sz, false); because alloc_mv_buf returns -ENOMEM if failed.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_1e9c6db5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "s/check_start_code/find_start_code/",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_21cf089f",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "The implementation has several issues.\n- It should return -EILSEQ if the first byte is not 0.\n- It shouldn\u0027t return 2 if the data is 0x0, 0x1.\n- It continues to scan the entire buffer if the data is all 0x0.\n\nCan we do this?\n\nif (data_sz \u003e\u003d 3 \u0026\u0026 data[0] \u003d\u003d 0 \u0026\u0026 data[1] \u003d\u003d 0 \u0026\u0026 data[2] \u003d\u003d 1) {\n  *offset \u003d 3;\n  return 0;\n}\nif (data_sz \u003e\u003d 4 \u0026\u0026 data[0] \u003d\u003d 0 \u0026\u0026 data[1] \u003d\u003d 0 \u0026\u0026 data[2] \u003d\u003d 0 \u0026\u0026 data[3] \u003d\u003d 1) {\n  *offset \u003d 4;\n  return 0;\n}\nreturn -EILSEQ;",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_bc690174",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Document this is flush.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_5c1d5deb",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "When is hdr_bs_buf used? Is it used later in this function?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_8b1f2de6",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "combine with the previous line",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_ae915723",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "No need to call mtk_vcodec_wait_for_done_ctx and vdec_h264_vpu_dec_end if nal_type !\u003d NON_IDR_SLICE or NON_IDR_SLICE?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_1c27d543",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Is this a bug or this can happen? If this means a bug, change to LOGE.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_bdcd8b2b",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "return vdec_h264_vpu_get_param(inst, param_id, out);",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_e164809d",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "((value) \u0026 0x1F) to avoid operator precedence problem.\n\nSame for next line: (((value) \u0026 0x60) \u003e\u003e 5)",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_cb5695a1",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "This is only used by vdec_h264_decode.c. Move this to vdec_h264_decode.c. Same for BUF_HDR_PARSING_SZ, BUF_PREDICTION_SZ, BUF_PP_SZ, and BUF_LD_SZ. Please help check all #define and structs in this file. If they are only used by vdec_h264_decode.c, move them there.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_c9405109",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "s/h264_fb_list/h264_fb/. This is a single fb, not a list.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_e93d1598",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Document this variable.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_beb1f952",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "- s/pointer/index/. It\u0027s an index, not a pointer.\n- s/w/write_idx/ and s/r/read_idx/. Please make it more readable. It\u0027s hard to know what it is from the name.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_89465924",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "s/hw/HW/",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_6b1be1fb",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "As discussed, these are all DMA address? If yes, update the comments and s/mv_buf_pa/mv_buf_dma_addr/. Also replace other pa throughout this patch.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_a16e7877",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Document the type of this.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_8e949b14",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-14T14:52:34Z",
+      "side": 1,
+      "message": "Please document this. What does NO_FRAME mean?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

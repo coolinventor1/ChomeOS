@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78929e67_6e8a0f23",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-14T11:08:33Z",
+      "side": 1,
+      "message": "Please do not make source code executable.\nThere is probably something wrong with your git settings.",
+      "revId": "c7ae7c907fc14fb07bd5b43728c9e7c50bb09d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -322,7 +322,7 @@ static int mtk_thermal_bank_temperature(struct mtk_thermal_bank *bank)
 	return max;
 }
 
-static int mtk_read_temp(void *data, int *temp)
+static int mtk_read_temp(void *data, long *temp)
 {
 	struct mtk_thermal_bank *bank = data;
 

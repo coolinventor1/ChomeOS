@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78929e67_8b948d14",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-14T04:57:19Z",
+      "side": 1,
+      "message": "I believe the coherency model is as you say, _unless_ TTM_PL_FLAG_UNCACHED is set, which is the case when full coherency must be guaranteed. FYI, TTM_PL_FLAG_UNCACHED is set in effect of setting GEM_DOMAIN_COHERENT bit while creating a GEM.",
+      "parentUuid": "18a442b9_50bc0c58",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c33659_7552c8e1",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "58c15a6b_9a89ad2f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-14T04:57:19Z",
+      "side": 1,
+      "message": "Well, the problem is that pushbuffers are also cached and basically we don\u0027t have any way to differentiate them from any other buffers, because nvgralloc simply imports them through prime, without any metadata.\n\nSo for the GPU to have coherent view on the pushbuffer we need to invalidate here. Experimentally verified that otherwise we end up with GPU crash as soon as one BO is reused as pushbuffer in different context.",
+      "parentUuid": "b8c33659_7552c8e1",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589a3a79_d2af2419",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk20a.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2015-07-14T03:53:00Z",
       "side": 1,
       "message": "what do you need the spinlock for? You are probably protected by other DRM mutexes, aren\u0027t you?",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_29d3adff",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-14T04:57:19Z",
+      "side": 1,
+      "message": "Hmm, looking at end result, we can have invalidate called from pushbuffer submit ioctl and flush from GEM cpu_prep. If they are indeed mutually exclusive then we can safely remove this spinlock.",
+      "parentUuid": "589a3a79_d2af2419",
       "revId": "7371527442e9d9e3461c72697215c32aef73a585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

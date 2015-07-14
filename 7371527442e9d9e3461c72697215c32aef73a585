@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d8ab8a9c_7e0131c4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-14T05:03:43Z",
+      "side": 1,
+      "message": "We also need to do flush/invalidate when mapping/unmapping big pages which is based on IOMMU. So I guess we still need the lock here.",
+      "parentUuid": "3886662e_29d3adff",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_1e8c6d07",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gm107.c",
         "patchSetId": 6

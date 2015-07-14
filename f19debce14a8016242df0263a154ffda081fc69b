@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b871761d_7989ef73",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-07-14T20:20:09Z",
+      "side": 1,
+      "message": "I second Pawel\u0027s concern.  Do we plan on eventually enabling CONFIG_NVDEC_BOOTLOADER?\n\nAlso, config changes should go in a separate CL, to make this patch more mobile across other kernel trees.",
+      "parentUuid": "383906d1_3416bed6",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_725338e8",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 1
@@ -30,6 +48,29 @@
       "writtenOn": "2015-07-07T10:59:56Z",
       "side": 1,
       "message": "It\u0027s not safe to use uint for adresses and sizes. We have addr_t for physical addresses, void* for virtual, size_t for sizes.",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8889637_dc8e5902",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-07-14T20:20:09Z",
+      "side": 1,
+      "message": "Can you add some comment describing what these two actually are?  falcon_bl is bootloader?  What\u0027s ls?  Anyway, it\u0027s not obvious to me.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 25
+      },
       "revId": "f19debce14a8016242df0263a154ffda081fc69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -83,6 +124,29 @@
       "side": 1,
       "message": "We prefer to reply \"Done\" when a new patchset that actually does that change is uploaded. Otherwise we lose track of whether things have actually been done. I would appreciate it if you could please follow this workflow, to help us track everything. Thanks!",
       "parentUuid": "981e7258_1d06378f",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "786b7e31_4fd380fe",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-07-14T20:20:09Z",
+      "side": 1,
+      "message": "These ucode filenames (for \"nvhost_nvdec020_prod.fw\" and \"nvhost_nvdec_020_ns.fw\" also) should probably be gotten from struct nvdec_config.  As in, in struct nvdec_config, maybe rename ucode_name, and add more of the same.  I can\u0027t suggest any names because I have no idea what these bl, ls, ns abbreviations actually mean.",
+      "range": {
+        "startLine": 205,
+        "startChar": 45,
+        "endLine": 205,
+        "endChar": 73
+      },
       "revId": "f19debce14a8016242df0263a154ffda081fc69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -521,6 +585,24 @@
       "side": 1,
       "message": "falcon.c is common to multiple drivers like nvenc, vic, nvjpg etc.\nUnlike other drivers, nvdec driver loads two firmware bl and ls. \nInside falcon_boot(), there will be no call to falcon_read_ucode only for nvdec driver since ucode_valid is set to true as we have already read the ucode.",
       "parentUuid": "981e7258_547fecd5",
+      "revId": "f19debce14a8016242df0263a154ffda081fc69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b871761d_34585e00",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-07-14T20:20:09Z",
+      "side": 1,
+      "message": "Agree with Viranjan.  I\u0027m not sure there\u0027s a leak here.  As I understand it:\n\nWe call falcon_read_ucode for falcon_bl and possibly falcon_ls.  These calls allocate buffers to hold firmware via tegra_bo_create().  In any case, falcon_bl-\u003eucode_valid and possibly falcon_ls-\u003eucode_valid gets flipped to true.\n\nThen, we call falcon_boot with falcon_bl, which ordinarily will try to read firmware (allocating buffers to hold the firmware), but because ucode_valid is true, that part is skipped.\n\nStill, the flow is weird and took me a while to figure it out (if I even have it correct).  It seems to me that what you really want to do is load the two firmwares, do your firmware modifications, and THEN boot the falcon?\n\nSeems things might be cleaner if you modified the behavior of falcon_boot() (this involves changing all of the other falcon clients as well).  Make falcon_boot() only handle the booting (everything from falcon_wait_mem_scrubbing onwards).  Where each falcon client calls falcon_boot(), have them call both falcon_read_ucode() and then falcon_boot().  Move the check of falcon-\u003eucode_valid into falcon_read_ucode().\n\nThen your case stays the same, but it\u0027s far more obvious what\u0027s going on, and the other falcon clients behave the exact same way in regards to first calling falcon_read_ucode() and then calling falcon_boot().",
+      "parentUuid": "383906d1_fa601805",
       "revId": "f19debce14a8016242df0263a154ffda081fc69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

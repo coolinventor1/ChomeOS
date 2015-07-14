@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "589a3a79_32add0f7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-14T05:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187d22ed_e87a732e",
+      "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c33659_15399401",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -53,6 +71,30 @@
       "writtenOn": "2015-07-13T22:05:00Z",
       "side": 1,
       "message": "T210 has 4 windows, architecturally we could have 32 windows in the future. Where did you get 3 from?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "1bc21e98d62a46e5851238fe163526d8e1e42ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_52b25456",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-14T05:28:52Z",
+      "side": 1,
+      "message": "Yes Jon, we could have 32 windows, but afaik number of windows currently supported in TegraDRM are 3, so initializing only 3 windows.",
+      "parentUuid": "98c2f255_74d3a8cc",
       "range": {
         "startLine": 13,
         "startChar": 8,

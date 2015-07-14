@@ -16,6 +16,24 @@
       "revId": "d4e9b4d04c153945bcb21214e9d042079966a738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_0ba2e5b9",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-14T15:32:20Z",
+      "side": 1,
+      "message": "tegra_xhci_padctl_irq() is actually a threaded IRQ, so pm_runtime_resume() is safe here.",
+      "parentUuid": "d8ab8a9c_fe48a105",
+      "revId": "d4e9b4d04c153945bcb21214e9d042079966a738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187d22ed_31a07227",
+        "filename": "drivers/firmware/google/Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: What happens if you configure CONFIG_GOOGLE_VPD\u003dm (and/or CONFIG_GOOGLE_MEMCONSOLE_OF\u003dm)? Does that include the coreboot table code in both modules? Or does it throw duplicate definition errors during linking or module loading somehow?\n\nEither way, that\u0027s one of the reasons why it would be nice to factor the coreboot table stuff out into a separate driver... then it could be a separate module and we wouldn\u0027t need to have the code twice. (Not a big deal for Chrome OS since we\u0027re currently compiling them both in anyway, I think... but still.)",
+      "range": {
+        "startLine": 3,
+        "startChar": 29,
+        "endLine": 3,
+        "endChar": 43
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_d3e1de97",
+        "filename": "drivers/firmware/google/Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "Why is vpd.o listed here and not as part of vpd-helper-y? (I think that actually does make a difference when building it as a module somehow, although I can\u0027t quite recall what right now... but I vaguely remember that there was a reason we do this two-step linking here.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 28,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_73c10ac5",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: redundant with bin_attr.size",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_712042d4",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: redundant with bin_attr.size",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_09f25e10",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: do-while instead of initializing here might be clearer?",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_d1db968e",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: goto fail, kfree(sec-\u003eraw_name), iounmap()?",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_310cf2ae",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: goto fail2, sysfs_remove_bin_file()?",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_c9f77601",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "Not sure if this matters, but these should probably be deallocated in the reverse order they were allocated.",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_5116c6d6",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "nit: check if ro_size is 0 first? (same for RW)",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

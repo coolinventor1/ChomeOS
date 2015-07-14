@@ -36,12 +36,19 @@
 			255
 		>;
 		default-brightness-level = <9>;
-		power-supply = <&mt6397_vio18_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&disp_pwm0_pins>;
 		status = "okay";
+	};
+
+	bl_fixed_reg: fixedregulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "bl_fixed";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
 	};
 
 	chosen {
@@ -143,16 +150,6 @@
 	proc-supply = <&mt6397_vpca15_reg>;
 };
 
-&cpu2 {
-	proc-supply = <&da9211_vcpu_reg>;
-	sram-supply = <&mt6397_vsramca7_reg>;
-};
-
-&cpu3 {
-	proc-supply = <&da9211_vcpu_reg>;
-	sram-supply = <&mt6397_vsramca7_reg>;
-};
-
 &dsi {
 	mediatek,width = <1368>;
 	mediatek,height = <768>;
@@ -203,37 +200,6 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5676_irq>;
 		status = "okay";
-	};
-};
-
-&i2c1 {
-	status = "okay";
-
-	buck: da9211@68 {
-		compatible = "dlg,da9211";
-		reg = <0x68>;
-
-		regulators {
-			da9211_vcpu_reg: BUCKA {
-				regulator-name = "VBUCKA";
-				regulator-min-microvolt = < 700000>;
-				regulator-max-microvolt = <1310000>;
-				regulator-min-microamp	= <2000000>;
-				regulator-max-microamp	= <4400000>;
-				regulator-ramp-delay = <10000>;
-				regulator-always-on;
-			};
-
-			da9211_vgpu_reg: BUCKB {
-				regulator-name = "VBUCKB";
-				regulator-min-microvolt = < 700000>;
-				regulator-max-microvolt = <1310000>;
-				regulator-min-microamp	= <2000000>;
-				regulator-max-microamp	= <3000000>;
-				regulator-ramp-delay = <10000>;
-				regulator-always-on;
-			};
-		};
 	};
 };
 

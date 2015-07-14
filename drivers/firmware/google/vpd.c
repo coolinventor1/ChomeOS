@@ -185,14 +185,14 @@ int vpd_section_destroy(struct vpd_section *sec)
 	return 0;
 }
 
-int vpd_ro_coreboot_init(phys_addr_t physaddr)
+bool vpd_ro_coreboot_init(phys_addr_t physaddr)
 {
-	return vpd_section_init("ro", &ro_vpd, physaddr);
+	return vpd_section_init("ro", &ro_vpd, physaddr) == 0;
 }
 
-int vpd_rw_coreboot_init(phys_addr_t physaddr)
+bool vpd_rw_coreboot_init(phys_addr_t physaddr)
 {
-	return vpd_section_init("rw", &rw_vpd, physaddr);
+	return vpd_section_init("rw", &rw_vpd, physaddr) == 0;
 }
 
 static int vpd_of_probe(struct platform_device *pdev)

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3886662e_8973b95e",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Yes, there are in \nhttps://chromium-review.googlesource.com/269878/\nhttps://chromium-review.googlesource.com/278161\nhttps://chromium-review.googlesource.com/278350",
+      "parentUuid": "f8420e4b_d591ac22",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_98b23dcf",
         "filename": "drivers/media/platform/mediatek/Makefile",
         "patchSetId": 26
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_1cad9520",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_98b23dcf",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "58c15a6b_3debbbf0",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "This directory /drivers/media/platform/mediatek/include add in\nhttps://chromium-review.googlesource.com/269878/\n\nRemove drivers/media/platform/mediatek/vpu/include",
+      "parentUuid": "5836badf_7881d9d7",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_f894a914",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "This says 1 planes, but the format has 2 planes...?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_dd0a7f5b",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Yes.\nBecause we will add format convert in decoder driver, we will remove V4L2_PIX_FMT_MT21 and will change to V4L2_PIX_FMT_NV12 or V4L2_PIX_FMT_NV21.\n\nSince our decoder HW use 1 buffer for two planes, this config will be change to \n\t{\n\t\t.name\t\t\u003d \"4:2:0 1 Planes Y/CbCr\",\n\t\t.fourcc\t\t\u003d V4L2_PIX_FMT_NV12,\n\t\t.type\t\t        \u003d MTK_FMT_FRAME,\n\t\t.num_planes\t\u003d 1,\n\t},\n\nIs this ok?",
+      "parentUuid": "5836badf_f894a914",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "78929e67_2e2ac787",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "This is one of decoder HW capability and does not be used for now",
+      "parentUuid": "f8420e4b_f5fa70e9",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_b8dbc18f",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -115,6 +205,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Please explain what this function is doing. Some cases call buf_done, some call buf_queue, but nothing here seems to be about \"getting\" a \"free\" buffer, especially since the caller of this function does not use the return value in any meaningful way.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_c97db129",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "This is because display frame buffer cannot be reused (since it may be in decoder reference list) only after decoder driver told it can be.\nAfter decode 1 frame, we use get_display_buffer to get next available display buffer and use get_free_buffer to get next can be free (reused) buffer.\nFree buffer can be in user space for DRM display, or in vb2 queue or wait to queue to vb2 queue.\nWhen user space qbuf capture buffer, if this buffer still in decoder reference list, it cannot queue to vb2 queue until it is get from get_free_buffer.",
+      "parentUuid": "5836badf_b8dbc18f",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "98b592fa_fc9ae9f1",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "ctx-\u003estate is a bit map.\nIt is use to indicate that what states this ctx go through.\nIf this ctx already has header parsed, the MTK_STATE_HEADER bit will be set.\nBy using this, we could easy to debug what happen to this ctx.\nIf ctx-\u003estate only identify current state, its more difficult for us to debug if something wrong",
+      "parentUuid": "383906d1_7a2ae888",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_07fa66b2",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -166,6 +292,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Please store virtual addresses as void* and don\u0027t cast.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_a1243872",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_07fa66b2",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "98b592fa_dc9f2de0",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "will fix thix",
+      "parentUuid": "383906d1_da32f4f8",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_5d96ef9f",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -200,6 +362,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "mutex_lock for dst, but not for src?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_9d14077d",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "dst buf info can be read/update in two thread (v4l2 thread, decode work thread).\nbut src buf info only update by v4l2 thread, read by decode work thread.",
+      "parentUuid": "981e7258_5d96ef9f",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "3886662e_294e4d10",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "There is dependency between these two functions.\nWe should get all displayable buffers from decoder driver first, that make decoder driver know these buffers are returned for display.\nAfter that we should get all reusable buffer from get_free_buffer.\nThat\u0027s why we cannot use one loop for these two steps.",
+      "parentUuid": "f8420e4b_35b23856",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_e7f64ace",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -234,6 +432,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Why do we need both clean_*() functions and this worker to call v4l2_m2m_buf_done() ? Is this because of display reordering?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_0eceeb58",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "We only call v4l2_m2m_buf_done when decode success.\nIf decode fail because resolution change, we don\u0027t need to insert src buf back to vb2 queue or add a variable to stored decode fail src buf for next time decode.",
+      "parentUuid": "7819be71_e7f64ace",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -274,6 +490,24 @@
     },
     {
       "key": {
+        "uuid": "3886662e_494381e7",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_872f96c8",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_a7005236",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -285,6 +519,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Please use buf-\u003elength",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_9c99a5fd",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_a7005236",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -308,6 +560,24 @@
     },
     {
       "key": {
+        "uuid": "3886662e_69484501",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_dda1dff8",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_1aebdca1",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -319,6 +589,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Why do we need to do this and the following line?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_411454f8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "Because frame buffer size is alignment according HW requirements, there may be garbage in padding bytes that cause MD5 checking fail.",
+      "parentUuid": "383906d1_1aebdca1",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -342,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "78929e67_eec8bf46",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "When clean buffer, we want to make sure buffer information are cleaned too.",
+      "parentUuid": "383906d1_fae7f8d2",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_b59e28af",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
         "patchSetId": 26
@@ -353,6 +659,24 @@
       "writtenOn": "2015-07-14T10:34:35Z",
       "side": 1,
       "message": "Are we assuming that we have at most 10 jobs running? Can we instead abort any next job after the current one?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_895c99c3",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-07-14T13:22:42Z",
+      "side": 1,
+      "message": "No.This is for waiting decode work thread complete current job.\nWe still add a timeout here in case that something wrong that make system hang.",
+      "parentUuid": "f8420e4b_b59e28af",
       "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

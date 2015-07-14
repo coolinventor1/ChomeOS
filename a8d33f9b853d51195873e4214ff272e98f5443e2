@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ab8a9c_9e2d1dcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-14T00:45:31Z",
+      "side": 1,
+      "message": "This should be UPSTREAM.\n\n(BACKPORT is used only when conflicts need to be resolved, which is not the case here)",
+      "revId": "a8d33f9b853d51195873e4214ff272e98f5443e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_dae16515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-14T00:45:31Z",
+      "side": 1,
+      "message": "I\u0027d rather you kept BUG/TEST from the original merge (CL:283819), i.e.:\nBUG\u003dchrome-os-partner:40529\nTEST\u003dbuild and boot oak-rev2",
+      "revId": "a8d33f9b853d51195873e4214ff272e98f5443e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

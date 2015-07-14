@@ -2,6 +2,148 @@
   "comments": [
     {
       "key": {
+        "uuid": "98c2f255_77c1eac4",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "These would be more correctly named supports_*_filter.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_150c34c7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "I think a better way to solve this would be:\n\nstruct tegra_dc_soc_info {\n    ...\n    const struct tegra_dc_window_soc_info *windows;\n    unsigned int num_windows;\n};\n\nThat way we don\u0027t have to reserve a fixed number of windows and additionally get a field to encode the number of supported windows on a given SoC. Like Jon says we\u0027d technically need to consider number of windows per head, but I think we can live without it for now and address it in a separate patch when we need it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8a4cecc_3fb04778",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "Indentation doesn\u0027t look correct. Please align parameters on subsequent lines with the first parameter on the first line.\n\nWhile at it, I think it\u0027d be useful to keep the same signature as tegra_dc_setup_window() for consistency.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d88d4a46_51ac16aa",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "I\u0027m thinking we should store a pointer to the window\u0027s SoC info structure within tegra_dc_window, so we don\u0027t have to keep indexing over and over again.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18a282bf_00a886e6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "Perhaps we could also pass in the SoC info structure for this window here, so that it can be directly associated with the plane.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389d8670_14cefa58",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "These three lines can all be collapsed into a single one.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8a4cecc_7fa6cf4a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "This is a little brief. Might be useful to describe what these values mean.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8a6d6d3_9d99a3fd",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "i should be unsigned.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98b592fa_1cf8f53d",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -13,6 +155,81 @@
       "writtenOn": "2015-07-14T08:32:42Z",
       "side": 1,
       "message": "You will want to put this in dc enable function, otherwise the H/V filter registers will not get programmed when dc resumes from suspend.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8a6d6d3_dd104bdc",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "These are per-window registers, so I think they should be set by the planes\u0027 -\u003eatomic_update() when the plane is enabled. The DRM core should take care to properly call that already on resume.",
+      "parentUuid": "98b592fa_1cf8f53d",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389bc68e_61b99634",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "This is really cumbersome. In my opinion a capabilities or flags field would work slightly better here:\n\n    .windows \u003d {\n        [0] \u003d {\n            .capabilities \u003d 0,\n        },\n        [1] \u003d {\n            .capabilities \u003d TEGRA_WINDOW_CAP_FILTER_HORIZONTAL |\n                            TEGRA_WINDOW_CAP_FILTER_VERTICAL;\n        },\n        [2] \u003d {\n            .capabilities \u003d TEGRA_WINDOW_CAP_FILTER_HORIZONTAL;\n        },\n    },\n\nThough perhaps if you reformat the above a little, the booleans will look acceptable too.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8a4cecc_7f8fefb0",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "Unrelated, but there doesn\u0027t seem to be v2 blend support for Tegra210. Is that intentional or was it because the Tegra210 support came from my tree and that doesn\u0027t have v2 blend support?",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_f585f88e",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:33:57Z",
+      "side": 1,
+      "message": "Let\u0027s avoid this please. I\u0027ll provide guidance on a possible alternative further below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
       "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

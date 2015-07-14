@@ -1,0 +1,19 @@
+RT5677 audio CODEC - SPI interface
+
+This driver is for the SPI portion of the device only and will only function
+when used in conjunction with the matching i2c driver.
+
+Required properties:
+
+- compatible : "realtek,rt5677" or "realtek,rt5676".
+
+For required properties on SPI, please consult
+Documentation/devicetree/bindings/spi/spi-bus.txt
+
+Example:
+
+rt5677 {
+	compatible = "realtek,rt5677";
+	reg = <0>;
+        spi-max-frequency = <6000000>;
+};

@@ -30,6 +30,7 @@
 #include <linux/firmware.h>
 #include <linux/acpi.h>
 
+#include "rt5677.h"
 #include "rt5677-spi.h"
 #include "rt5677-hotword.h"
 
@@ -236,6 +237,13 @@ static int rt5677_spi_remove(struct spi_device *spi)
 	return rt5677_hotword_free(&spi->dev);
 }
 
+static const struct spi_device_id rt5677_spi_id[] = {
+	{ "rt5677", RT5677 },
+	{ "rt5676", RT5676 },
+	{ }
+};
+MODULE_DEVICE_TABLE(spi, rt5677_spi_id);
+
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id rt5677_spi_acpi_id[] = {
 	{ "RT5677AA", 0 },
@@ -252,6 +260,7 @@ static struct spi_driver rt5677_spi_driver = {
 	},
 	.probe = rt5677_spi_probe,
 	.remove = rt5677_spi_remove,
+	.id_table = rt5677_spi_id,
 };
 module_spi_driver(rt5677_spi_driver);
 
